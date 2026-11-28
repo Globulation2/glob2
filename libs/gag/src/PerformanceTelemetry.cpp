@@ -12,6 +12,7 @@
 #include <utility>
 #include <bit>
 #include <cstring>
+#include <iterator>
 #include <string_view>
 
 namespace PerformanceTelemetry
@@ -23,6 +24,32 @@ constexpr Descriptor descriptors[] = {
 #include <PerformanceScopes.inc>
 #undef PERF_SCOPE
 };
+// Gauges declare their unit and memory role with the metric; scopes leave them empty.
+constexpr const char *gaugeUnits[] = {
+#define PERF_SCOPE(id, name, stride) nullptr,
+#define PERF_GAUGE(id, name, unit, role) #unit,
+#include <PerformanceScopes.inc>
+#undef PERF_GAUGE
+#undef PERF_SCOPE
+};
+constexpr MemoryRole memoryRoles[] = {
+#define PERF_SCOPE(id, name, stride) MemoryRole::NotMemory,
+#define PERF_GAUGE(id, name, unit, role) MemoryRole::role,
+#include <PerformanceScopes.inc>
+#undef PERF_GAUGE
+#undef PERF_SCOPE
+};
+static_assert(std::size(gaugeUnits) == ScopeCount && std::size(memoryRoles) == ScopeCount);
+struct MemorySources
+{
+	std::mutex mutex;
+	std::array<std::pair<MemorySource, void *>, 16> entries{};
+};
+MemorySources &memorySources()
+{
+	static MemorySources sources;
+	return sources;
+}
 thread_local Scope *top = nullptr;
 unsigned index(Id id)
 {
@@ -48,6 +75,8 @@ const char *measurementPopulation(unsigned id)
 		return "presented_frame_counter_deltas";
 	if (Id(id) == Id::RenderDeferred || Id(id) == Id::SceneReused)
 		return "observed_frame_events";
+	if (gaugeUnits[id] && std::string_view(descriptors[id].name).starts_with("memory."))
+		return "memory_sample_gauge";
 	return "completed_operations";
 }
 void printBudget(std::ostream &out, const char *name, const Budget &b)
@@ -120,8 +149,44 @@ const Descriptor &descriptor(unsigned id)
 {
 	return descriptors[id];
 }
+MemoryRole memoryRole(unsigned id)
+{
+	return id < ScopeCount ? memoryRoles[id] : MemoryRole::NotMemory;
+}
+void MemoryTally::set(Id scope, std::uint64_t value)
+{
+	bytes[unsigned(scope)] = value;
+	present[unsigned(scope)] = true;
+}
+void MemoryTally::add(Id scope, std::uint64_t value)
+{
+	bytes[unsigned(scope)] += value;
+	present[unsigned(scope)] = true;
+}
+bool registerMemorySource(MemorySource source, void *context)
+{
+	auto &sources = memorySources();
+	std::lock_guard lock(sources.mutex);
+	for (auto &entry : sources.entries)
+		if (!entry.first)
+		{
+			entry = {source, context};
+			return true;
+		}
+	return false;
+}
+void unregisterMemorySource(MemorySource source, void *context)
+{
+	auto &sources = memorySources();
+	std::lock_guard lock(sources.mutex);
+	for (auto &entry : sources.entries)
+		if (entry.first == source && entry.second == context)
+			entry = {};
+}
 const char *unit(unsigned id)
 {
+	if (gaugeUnits[id])
+		return gaugeUnits[id];
 	const std::string_view name(descriptors[id].name);
 	if (name.ends_with(".wait_tick") || name.ends_with(".incomplete_deadline") ||
 		Id(id) == Id::TickWaited)
@@ -161,6 +226,8 @@ const char *category(unsigned id)
 		return "ai";
 	if (name.starts_with("save."))
 		return "saves";
+	if (name.starts_with("memory."))
+		return "memory";
 	return "engine";
 }
 Collector::Collector() = default;
@@ -500,8 +567,12 @@ void Collector::reset()
 {
 	const auto next = session + 1;
 	const auto oldClock = clock;
+	const auto oldReader = memoryReader;
+	const bool oldSample = sampleMemory;
 	*this = Collector{};
 	clock = oldClock;
+	memoryReader = oldReader;
+	sampleMemory = oldSample;
 	session = next;
 	enabled = true;
 	output = std::getenv("GLOB2_TEAM_TIMELINE") != nullptr;
@@ -725,6 +796,8 @@ void Collector::capture(std::uint64_t tick, bool force, bool final)
 	const auto outputStart = clock();
 	if (!history)
 		history = std::make_unique<History>(historyBytes());
+	if (sampleMemory)
+		recordMemory();
 	// Write into the retained slot directly: no large temporary or second copy.
 	auto &retained = history->appendSlot();
 	retained.tickStart = tickStart;
@@ -796,6 +869,65 @@ void Collector::capture(std::uint64_t tick, bool force, bool final)
 				std::cout << '\n';
 			}
 	}
+}
+void Collector::recordMemory()
+{
+	if (!enabled)
+		return;
+	const auto started = clock();
+	MemoryTally tally;
+	{
+		auto &sources = memorySources();
+		std::lock_guard lock(sources.mutex);
+		for (const auto &[source, context] : sources.entries)
+			if (source)
+				source(context, tally);
+	}
+	tally.add(Id::MemoryTelemetry, sizeof(Collector) + (history ? history->bytes() : 0));
+	std::uint64_t owners = 0, gpu = 0;
+	bool anyOwner = false;
+	for (unsigned i = 0; i < ScopeCount; ++i)
+	{
+		const auto role = memoryRoles[i];
+		if (!tally.present[i] || role == MemoryRole::NotMemory || role == MemoryRole::Total ||
+			role == MemoryRole::Derived)
+			continue;
+		record(Id(i), tally.bytes[i]);
+		if (role == MemoryRole::Owner)
+		{
+			owners += tally.bytes[i];
+			anyOwner = true;
+		}
+		else if (role == MemoryRole::Gpu)
+			gpu += tally.bytes[i];
+	}
+	const auto attributed = owners + (GAGCore::ProcessMemory::gpuInProcess() ? gpu : 0);
+	const auto totals = memoryReader ? memoryReader() : GAGCore::ProcessMemory::Totals{};
+	if (totals.peak)
+		record(Id::MemoryPeak, *totals.peak);
+	if (totals.gpuDriver)
+		record(Id::MemoryGPUDriver, *totals.gpuDriver);
+	if (anyOwner || totals.footprint)
+		record(Id::MemoryAttributed, attributed);
+	if (totals.footprint)
+	{
+		const auto footprint = *totals.footprint;
+		record(Id::MemoryFootprint, footprint);
+		record(Id::MemoryUnattributed, footprint >= attributed ? footprint - attributed : 0);
+		// More attributed than the process holds: some owner is counted twice.
+		if (footprint < attributed)
+			record(Id::MemoryUnattributedNegative, 1);
+	}
+	if (totals.heapInUse)
+	{
+		const auto heap = *totals.heapInUse;
+		record(Id::MemoryHeapInUse, heap);
+		if (totals.footprint)
+			record(Id::MemoryNonHeap, *totals.footprint > heap ? *totals.footprint - heap : 0);
+		// Owners are heap memory; GPU resources are not.
+		record(Id::MemoryUnattributedHeap, heap >= owners ? heap - owners : 0);
+	}
+	record(Id::MemorySample, clock() - started);
 }
 Scope::Scope(Id scope, int actor) : id(scope), actorIndex(actor)
 {

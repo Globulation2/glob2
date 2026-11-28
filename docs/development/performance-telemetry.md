@@ -519,6 +519,48 @@ about 22% and the typical error 6-7%. The `*_upper_ns` fields keep the previous
 meaning, the slot's upper edge capped at the maximum, for checks that need an "at
 most" bound.
 
+### Memory metrics
+
+Memory is measured beside the other metrics, as ordinary scopes under the `memory.`
+prefix and category. They live in the same history, exports and panel. Gauges are
+declared in `PerformanceScopes.inc` with `PERF_GAUGE(id, name, unit, role)`, which
+carries their unit and role. Their schema population is `memory_sample_gauge`. Once
+per captured window (at most a second or 512 ticks), `Collector::capture` takes one
+memory sample on the main thread, timed as the ns scope `memory.sample`:
+
+| Scope | Meaning |
+| --- | --- |
+| `memory.process.footprint` | What the OS charges the process: macOS/iOS `phys_footprint`, Windows private bytes, Linux and Android resident set (`/proc/self/statm`), browser wasm memory size |
+| `memory.process.peak` | Peak resident set (`getrusage`; Windows peak working set) |
+| `memory.process.heap_in_use` | Bytes the C allocator has handed out: glibc `mallinfo2` (`uordblks + hblkhd`), macOS `malloc_zone_statistics`, Android and browser `mallinfo` |
+| `memory.process.non_heap` | Footprint minus heap in use: thread stacks, mapped files, driver memory, allocator slack |
+| `memory.gpu.driver` | Per-process GPU memory from Linux DRM fdinfo (`drm-resident-*`, else `drm-memory-*`, one figure per DRM client) |
+| `memory.attributed` | Sum of the disjoint owners, plus GPU owners where the process total contains them |
+| `memory.unattributed` | Footprint minus attributed, clamped at zero |
+| `memory.unattributed.heap` | Heap in use minus the (heap) owners, clamped at zero: where leaks and forgotten caches show up |
+| `memory.unattributed_negative` | Count of samples where attributed exceeded the footprint, which signals double counting |
+| `memory.telemetry` | The collector and its history |
+
+A platform that does not expose a figure records no value for it; absence is not
+zero. Readers in `libs/gag/src/ProcessMemory.cpp` are cheap enough to call every window.
+
+Owners report through a small registry: `registerMemorySource(source, context)` adds
+a function that fills a `MemoryTally` with Owner, Gpu and Subset gauges during the
+sample, and `unregisterMemorySource` removes it. Each `PERF_GAUGE` role states how a
+gauge enters the sums. **Owner** gauges are disjoint parts of the process total and
+are summed into `memory.attributed`. **Subset** gauges ("of which") are exported but
+never summed. **Gpu** gauges are device resources, added to `memory.attributed` only
+on unified memory (`GAGCore::ProcessMemory::gpuInProcess`: Android and Apple silicon by
+default, `GLOB2_PERF_MEMORY_GPU_IN_PROCESS=0|1` overrides). A wrong default shows up as
+`memory.unattributed_negative`. Sources run on the main thread and only read sizes:
+measurement never allocates in, changes or reorders what it measures, so it cannot
+affect the simulation. Data owned by other threads reaches a source as a published
+copy, never by reading live containers. Owner sizes are estimates of owned heap
+from container capacities; allocator overhead lands in `memory.unattributed`.
+
+Headless `game run` exports these records only with `--telemetry team-timeline`,
+because structured headless commands clear `GLOB2_TEAM_TIMELINE` from the environment.
+
 ### Performance export version 3
 
 Existing `GLOB2_PERF_*` records and fields retain their meaning, except that
