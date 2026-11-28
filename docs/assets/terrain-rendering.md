@@ -836,9 +836,9 @@ edge for linear sampling; the keyframes a frame installs upload as one rectangle
 per band. The cells the view shows and a margin of two cells want the keyframes
 `k` to `k + 2`, the current one first, at most 2048 cells a frame and 8192 in
 flight, counted like pages until each job is destroyed. A job whose key the view
-has passed, or whose key's snapshot has since been taken again as a new
-generation, is cancelled and purged with its snapshot rather than composed;
-`dropKeyframes` cancels every job the same way. Stand-ins (other densities and the resident base) animate the same way
+has passed is cancelled and purged with its snapshot rather than composed, and
+`dropKeyframes` cancels every job the same way; a job of an older generation of
+its key still runs, since its keyframe shows until the new one arrives. Stand-ins (other densities and the resident base) animate the same way
 at their own density. A cell with neither keyframe yet shows its page's still
 pixels; a page arriving over a fallback holds its fade, for at most 500 ms,
 until its visible animated cells have keyframes. Keyframe sets of pages the view

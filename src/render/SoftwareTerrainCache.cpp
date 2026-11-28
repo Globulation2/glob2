@@ -1921,16 +1921,13 @@ void SoftwareTerrainCache::updateKeyframes(TerrainVisual::Compositor &compositor
 	// The view's key, from which keyframes are wanted: behind `now` while the
 	// workers have not given every shown cell the keys after it.
 	std::int64_t base = keyBase(now);
-	// Keyframes of keys the view has passed are never drawn, and those of an
-	// older generation than their key's snapshot are composed again from it:
-	// their jobs go, with the snapshots they hold, instead of composing
-	// behind current work.
+	// Keyframes of keys the view has passed are never drawn: their jobs go,
+	// with the snapshots they hold, instead of composing behind current work.
+	// (A job of an older generation of its key still runs: its keyframe shows
+	// until the new generation's replaces it.)
 	std::erase_if(keyframeJobs, [&](const std::shared_ptr<KeyframeJob> &job)
 	{
-		if (job->done.load(std::memory_order_acquire))
-			return false;
-		const auto *snapshot = keySnapshot(job->key);
-		if (job->key >= base && snapshot && snapshot->generation == job->generation)
+		if (job->key >= base || job->done.load(std::memory_order_acquire))
 			return false;
 		cancelKeyframeJob(*job);
 		return true;
