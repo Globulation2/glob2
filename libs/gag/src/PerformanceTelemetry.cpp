@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <PerformanceTelemetry.h>
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <iomanip>
 #include <iostream>
+#include <limits>
+#include <mutex>
 #include <utility>
 #include <bit>
 #include <cstring>
@@ -61,10 +64,23 @@ void printMetric(std::ostream &out, const Metric &m, unsigned stride, const char
 		out << " mean_ns=na stddev_ns=na max_ns=na total_ns=na self_ns=na";
 		return;
 	}
+	const auto histogram = [&]
+	{
+		out << " histogram=\"";
+		for (unsigned i = 0; i < m.time.histogram.size(); ++i)
+		{
+			if (i)
+				out << ',';
+			out << m.time.histogram[i];
+		}
+		out << "\"";
+	};
 	if (std::strcmp(units, "ns"))
 	{
 		out << " unit=" << units << " total_value=" << m.time.total << " mean_value=" << m.time.mean
-			<< " max_value=" << m.time.maximum;
+			<< " max_value=" << m.time.maximum << " p50_value=" << m.time.percentile(.5)
+			<< " p95_value=" << m.time.percentile(.95) << " p99_value=" << m.time.percentile(.99);
+		histogram();
 		return;
 	}
 	out << " mean_ns=" << m.time.mean
@@ -83,15 +99,10 @@ void printMetric(std::ostream &out, const Metric &m, unsigned stride, const char
 	else
 		out << "na";
 	out << " p50_ns=" << m.time.percentile(.5) << " p95_ns=" << m.time.percentile(.95)
-		<< " p99_ns=" << m.time.percentile(.99);
-	out << " histogram=\"";
-	for (unsigned i = 0; i < m.time.histogram.size(); ++i)
-	{
-		if (i)
-			out << ',';
-		out << m.time.histogram[i];
-	}
-	out << "\"";
+		<< " p99_ns=" << m.time.percentile(.99) << " p50_upper_ns=" << m.time.percentileUpper(.5)
+		<< " p95_upper_ns=" << m.time.percentileUpper(.95)
+		<< " p99_upper_ns=" << m.time.percentileUpper(.99);
+	histogram();
 	if (m.selfComplete && stride == 1 && m.calls == m.time.count)
 		out << " self_ns=" << m.self
 			<< " self_cpu_ns=" << (m.cpuSamples == m.time.count ? std::to_string(m.selfCPU) : "na");
@@ -156,21 +167,64 @@ Collector::Collector() = default;
 Collector::~Collector() = default;
 Collector::Collector(Collector &&) noexcept = default;
 Collector &Collector::operator=(Collector &&) noexcept = default;
-std::uint64_t Moments::percentile(double fraction) const
+std::uint64_t slotLower(unsigned slot)
 {
-	if (!count)
+	const unsigned b = slot / 2;
+	if (b == 0)
 		return 0;
-	const auto target = std::uint64_t(std::ceil(std::clamp(fraction, 0.0, 1.0) * count));
+	if (b == 1)
+		return 1;
+	const auto base = std::uint64_t(1) << (b - 1);
+	if (b >= MaxPower)
+		return base;
+	return slot & 1 ? base + (base >> 1) : base;
+}
+std::uint64_t slotUpper(unsigned slot)
+{
+	const unsigned b = slot / 2;
+	if (b == 0)
+		return 0;
+	if (b == 1)
+		return 1;
+	if (b >= MaxPower)
+		return ~std::uint64_t(0);
+	const auto base = std::uint64_t(1) << (b - 1);
+	return slot & 1 ? 2 * base - 1 : base + (base >> 1) - 1;
+}
+unsigned Moments::percentileSlot(double fraction) const
+{
+	const auto target = std::max<std::uint64_t>(
+		1, std::uint64_t(std::ceil(std::clamp(fraction, 0.0, 1.0) * count)));
 	std::uint64_t sum = 0;
 	for (unsigned i = 0; i < histogram.size(); ++i)
 	{
 		sum += histogram[i];
-		if (sum >= std::max<std::uint64_t>(1, target))
-			return std::min(maximum, i == 64 ? ~std::uint64_t(0)
-									 : i     ? (std::uint64_t(1) << i) - 1
-											 : 0);
+		if (sum >= target)
+			return i;
 	}
-	return maximum;
+	return HistogramSlots - 1;
+}
+std::uint64_t Moments::percentile(double fraction) const
+{
+	if (!count)
+		return 0;
+	const unsigned slot = percentileSlot(fraction);
+	const unsigned b = slot / 2;
+	if (b >= MaxPower)
+		return maximum;
+	if (b < 2)
+		return std::min(maximum, slotLower(slot));
+	// Geometric middle: 2^(b-1)*sqrt(1.5) for the lower half, 2^(b-1)*sqrt(3) for the upper.
+	const double base = std::ldexp(1.0, int(b) - 1);
+	const auto middle = std::uint64_t(std::llround(base * (slot & 1 ? 1.7320508075688772
+																	 : 1.2247448713915890)));
+	return std::min(maximum, std::max(slotLower(slot), middle));
+}
+std::uint64_t Moments::percentileUpper(double fraction) const
+{
+	if (!count)
+		return 0;
+	return std::min(maximum, slotUpper(percentileSlot(fraction)));
 }
 void Window::merge(const Window &other)
 {
@@ -193,14 +247,78 @@ void Window::merge(const Window &other)
 	if (presentationBudgetNs != other.presentationBudgetNs)
 		presentationBudgetNs = 0;
 }
-History::History()
+namespace
 {
-	for (std::size_t i = 0; i < Capacity; ++i)
+struct HistoryChoice
+{
+	std::mutex mutex;
+	std::size_t selected = 0;
+};
+HistoryChoice &historyChoice()
+{
+	static HistoryChoice choice;
+	return choice;
+}
+std::atomic<unsigned> liveHistories{0};
+} // namespace
+bool selectHistoryBytes(std::size_t bytes)
+{
+	if (!bytes)
+		return false;
+	auto &choice = historyChoice();
+	std::lock_guard lock(choice.mutex);
+	if (choice.selected)
+		return false;
+	choice.selected = bytes;
+	if (liveHistories.load(std::memory_order_relaxed))
+	{
+		std::cerr << "Performance telemetry: history budget " << bytes / (1024 * 1024)
+				  << " MiB applies from the next session; the current history keeps its size\n";
+		return false;
+	}
+	return true;
+}
+std::size_t historyBytes()
+{
+	if (const char *value = std::getenv("GLOB2_PERF_HISTORY_MIB"))
+		if (const long mib = std::strtol(value, nullptr, 10); mib > 0)
+			return std::size_t(mib) * 1024 * 1024;
+	auto &choice = historyChoice();
+	std::lock_guard lock(choice.mutex);
+	return choice.selected ? choice.selected : DefaultHistoryBytes;
+}
+void resetHistorySelectionForTesting()
+{
+	auto &choice = historyChoice();
+	std::lock_guard lock(choice.mutex);
+	choice.selected = 0;
+}
+std::size_t historyCapacity(std::size_t bytes)
+{
+	const std::size_t fixed = sizeof(History);
+	const std::size_t perWindow = sizeof(Window) + sizeof(std::uint16_t);
+	const std::size_t windows = bytes > fixed ? (bytes - fixed) / perWindow : 0;
+	return std::clamp<std::size_t>(windows, 8, std::numeric_limits<std::uint16_t>::max());
+}
+History::History(std::size_t byteLimit)
+	: slots(historyCapacity(byteLimit)), order(slots.size())
+{
+	for (std::size_t i = 0; i < order.size(); ++i)
 		order[i] = std::uint16_t(i);
+	liveHistories.fetch_add(1, std::memory_order_relaxed);
+}
+History::~History()
+{
+	liveHistories.fetch_sub(1, std::memory_order_relaxed);
+}
+std::size_t History::bytes() const
+{
+	return sizeof(History) + slots.capacity() * sizeof(Window) +
+		   order.capacity() * sizeof(std::uint16_t);
 }
 Window &History::appendSlot()
 {
-	if (size == Capacity)
+	if (size == capacity())
 	{
 		// Merge the adjacent pair with the finest combined coverage. This
 		// preserves detail across the whole match instead of repeatedly folding
@@ -221,7 +339,8 @@ Window &History::appendSlot()
 			}
 		window(best).merge(window(best + 1));
 		const auto freed = order[best + 1];
-		std::move(order.begin() + best + 2, order.begin() + size, order.begin() + best + 1);
+		std::move(order.begin() + std::ptrdiff_t(best + 2), order.begin() + std::ptrdiff_t(size),
+				  order.begin() + std::ptrdiff_t(best + 1));
 		order[--size] = freed;
 	}
 	++revision;
@@ -230,7 +349,7 @@ Window &History::appendSlot()
 void Moments::add(std::uint64_t ns)
 {
 	++count;
-	++histogram[std::bit_width(ns)];
+	++histogram[histogramSlot(ns)];
 	total += ns;
 	maximum = std::max(maximum, ns);
 	const double delta = double(ns) - mean;
@@ -532,10 +651,11 @@ void Collector::describe(const std::string &metadata)
 	for (unsigned i = 0; i < ScopeCount; ++i)
 		std::cout << "GLOB2_PERF_SCHEMA session=" << session << " scope=" << descriptors[i].name
 				  << " stride=" << descriptors[i].stride
-				  << " stddev=population schema_version=2 unit=" << unit(i)
+				  << " stddev=population schema_version=3 unit=" << unit(i)
 				  << " category=" << category(i) << " source=" << measurementSource(i)
 				  << " cpu_source=unavailable aggregation=inclusive "
-					 "percentile=histogram_upper_bound population="
+					 "histogram_layout=pow2_half_cap40 percentile=histogram_geometric_mid "
+					 "percentile_upper=histogram_upper_bound population="
 				  << measurementPopulation(i) << '\n';
 }
 void Collector::write(std::ostream &out, const char *record, std::uint64_t tick, bool cumulative)
@@ -604,7 +724,7 @@ void Collector::capture(std::uint64_t tick, bool force, bool final)
 		return;
 	const auto outputStart = clock();
 	if (!history)
-		history = std::make_unique<History>();
+		history = std::make_unique<History>(historyBytes());
 	// Write into the retained slot directly: no large temporary or second copy.
 	auto &retained = history->appendSlot();
 	retained.tickStart = tickStart;

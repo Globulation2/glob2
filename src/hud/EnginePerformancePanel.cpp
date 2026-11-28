@@ -84,7 +84,7 @@ void EnginePerformancePanel::refresh()
 	points.clear();
 	if (!h)
 		return;
-	points.reserve(pt::History::Capacity);
+	points.reserve(h->capacity());
 	for (std::size_t i = 0; i < h->size; ++i)
 	{
 		const auto &w = h->window(i);
