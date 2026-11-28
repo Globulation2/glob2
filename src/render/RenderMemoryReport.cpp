@@ -28,7 +28,13 @@ std::string fields(const MapRenderState &render)
 	// for: on phones they share the process's memory.
 	const auto backend = globalContainer && globalContainer->gfx ? globalContainer->gfx->portableTextureMemory()
 		: std::pair<std::uint64_t, std::uint64_t>{};
+	// On-demand HD sprite draws since launch, those that drew native because
+	// the device had no room for the frame, and HD blocks evicted for room.
+	const auto hd = GAGCore::Sprite::highResolutionDrawCounts();
 	return GAGCore::RenderMemory::fields(GAGCore::RenderMemory::report()) +
+		" hd_sprite_draws=" + std::to_string(hd.drawn) +
+		" hd_sprite_room_refusals=" + std::to_string(hd.room) +
+		" hd_sprite_evictions=" + std::to_string(hd.evicted) +
 		" cpu_high_resolution_bytes=" + std::to_string(GAGCore::Sprite::highResolutionStats().cpuBytes) +
 		" cpu_team_color_bytes=" + std::to_string(GAGCore::Sprite::teamColorStats().cpuBytes) +
 		" team_color_frames=" + std::to_string(GAGCore::Sprite::teamColorStats().frames) +
