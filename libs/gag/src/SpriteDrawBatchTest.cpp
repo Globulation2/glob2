@@ -3,6 +3,8 @@
 #include <GraphicContext.h>
 #include <Toolkit.h>
 #include <SpriteDrawBatch.h>
+#include <PerformanceTelemetry.h>
+#include <RenderMemory.h>
 #include <RenderBackend.h>
 #include <memory>
 #include <cstring>
@@ -280,3 +282,40 @@ TEST_CASE("ordered portable resource sprite batch retains pixels [display]") { b
 TEST_CASE("resource sprite batch recovers from submission errors") { batchFailures(); }
 
 TEST_CASE("portable HD team recolours keep only their texture once drawn [display]") { portableTeamColourRelease(); }
+
+TEST_CASE("renderer memory owners split surface pixels without double counting")
+{
+    using PerformanceTelemetry::Id;
+    glob2test::ToolkitScope toolkit;
+    auto *gfx = GAGCore::Toolkit::initGraphic(64, 64, 0, "renderer memory owners");
+    GAGCore::Sprite units, icons;
+    REQUIRE(units.load("data/gfx/unit"));
+    REQUIRE(icons.load("data/gfx/ressource"));
+    units.setBaseColor(200, 30, 30);
+    gfx->drawSprite(0, 0, &units, 0);
+    gfx->drawSprite(0, 0, &icons, 0);
+    PerformanceTelemetry::MemoryTally tally;
+    GAGCore::RenderMemory::memorySource(gfx, tally);
+    const auto value = [&](Id id) { return tally.bytes[unsigned(id)]; };
+    const auto pixels = GAGCore::DrawableSurface::residentPixels();
+    CHECK(value(Id::MemorySpritesNative) > 0);
+    // The sprite owners and the remainder are disjoint parts of every live drawable's pixels.
+    CHECK(value(Id::MemorySpritesNative) + value(Id::MemorySpritesHD) + value(Id::MemoryTeamColour) +
+              value(Id::MemorySurfacesOther) == pixels.surfaceBytes);
+    CHECK(value(Id::MemoryUploadStaging) == pixels.preparedBytes);
+    CHECK(tally.present[unsigned(Id::MemoryRenderGPU)]);
+    CHECK(PerformanceTelemetry::memoryRole(unsigned(Id::MemoryRenderGPU)) == PerformanceTelemetry::MemoryRole::Gpu);
+    // A terrain owner claims its drawables from the remainder without counting them twice.
+    const auto other = value(Id::MemorySurfacesOther);
+    tally.move(Id::MemorySurfacesOther, Id::MemoryRenderTerrain, 64);
+    CHECK(value(Id::MemorySurfacesOther) == other - std::min<std::uint64_t>(other, 64));
+    CHECK(value(Id::MemoryRenderTerrain) == 64);
+    // The graphic context registered the source: a captured window records it.
+    auto collector = std::make_unique<PerformanceTelemetry::Collector>();
+    collector->reset();
+    collector->output = false;
+    collector->capture(1, true);
+    REQUIRE(collector->history);
+    CHECK(collector->history->window(0).metrics[unsigned(Id::MemorySpritesNative)].calls == 1);
+}
+

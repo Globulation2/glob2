@@ -4,6 +4,7 @@
 #include <GestureScroll.h>
 #include <GameplayRecording.h>
 #include <PerformanceTelemetry.h>
+#include <RenderMemory.h>
 #include "GraphicContextPrivate.h"
 #include <SoftwareFramePresenter.h>
 #include <RenderDevice.h>
@@ -523,6 +524,8 @@ int GraphicContext::maximumTextureSize() const
 #ifdef __EMSCRIPTEN__
         if (delayedWebGPU) { nextBackend = RendererBackend::WebGPU; nextBackendPersists = false; backendStatus.phase = RendererSwitchPhase::Queued; }
 #endif
+		// Before any map view registers its terrain, which claims surfaces from this source.
+		PerformanceTelemetry::registerMemorySource(RenderMemory::memorySource, this);
 	}
 
 	GraphicContext::~GraphicContext(void)
@@ -530,6 +533,7 @@ int GraphicContext::maximumTextureSize() const
 		// must run before SDL_Quit(): ~CursorManager() runs too late, after this
 		// destructor's body, and SDL_DestroyCursor() after SDL_Quit() is undefined
 		cursorManager.releaseNativeCursor();
+		PerformanceTelemetry::unregisterMemorySource(RenderMemory::memorySource, this);
         retirePresentationSurface();
 		_gc = nullptr;
 		TTF_Quit();

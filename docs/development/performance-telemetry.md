@@ -558,6 +558,30 @@ affect the simulation. Data owned by other threads reaches a source as a publish
 copy, never by reading live containers. Owner sizes are estimates of owned heap
 from container capacities; allocator overhead lands in `memory.unattributed`.
 
+#### Rendering owners
+
+The graphic context registers `GAGCore::RenderMemory::memorySource` when it is created,
+before any map view exists. The engine then registers the main view's terrain
+(`RenderMemoryReport::addTerrainMemory`). Together they report:
+
+| Scope | Role | What it counts |
+| --- | --- | --- |
+| `memory.render.sprites.native` | Owner | CPU pixels of native sprite frames, rotated originals and atlases (`Sprite::cpuMemory`) |
+| `memory.render.sprites.hd` | Owner | The same for HD frames and HD atlases |
+| `memory.render.team_colour` | Owner | Team-coloured copies: rotation maps and the dynamic team-colour cache |
+| `memory.render.surfaces_other` | Owner | Every other live drawable's pixels (`DrawableSurface::residentPixels` minus the sprite owners): menus, text, overview, minimap |
+| `memory.render.upload_staging` | Owner | Prepared upload pixels, mips and compressed blocks not yet released |
+| `memory.render.device_snapshots` | Owner | CPU restoration snapshots a presentation device's registry holds |
+| `memory.render.terrain` | Owner | Compositor sources, terrain page and base pixels, parked page pixels and masks |
+| `memory.render.gpu` | Gpu | The device's `resourceBytes` (the figure `render.resource_bytes` records each frame), else the tracked GPU bytes, plus direct terrain and portable textures without a device |
+
+The sprite split has no overlap: team-coloured copies are counted apart from the
+frames they came from. Terrain pages are drawables too, so the terrain source moves
+their pixels out of `memory.render.surfaces_other` with `MemoryTally::move`; it must
+register after the graphic context's source, which it does. The surface and sprite
+walks visit each live drawable once per sample, a few thousand on a loaded map.
+`render.resource_bytes` keeps its name, meaning and per-frame recording.
+
 Headless `game run` exports these records only with `--telemetry team-timeline`,
 because structured headless commands clear `GLOB2_TEAM_TIMELINE` from the environment.
 

@@ -106,6 +106,9 @@ struct MemoryTally
 	std::array<bool, ScopeCount> present{};
 	void set(Id scope, std::uint64_t value);
 	void add(Id scope, std::uint64_t value);
+	//! Move up to `value` bytes reported under `from` to `to`: an owner that a broader
+	//! source already counted claims its part. `to` gains the whole value.
+	void move(Id from, Id to, std::uint64_t value);
 };
 //! Called on the main thread during each window's memory sample. A source reads only
 //! sizes, never changes what it measures, and must not register or unregister sources.

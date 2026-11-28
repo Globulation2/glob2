@@ -819,6 +819,36 @@ namespace GAGCore
         }
     }
 
+    void Sprite::cpuMemory(RenderMemory::SpriteCpuBytes &bytes)
+    {
+        const auto pixels = [](const DrawableSurface *surface) -> std::size_t
+        {
+            if (!surface || !surface->sdlsurface || !surface->sdlsurface->pixels) return 0;
+            return std::size_t(surface->sdlsurface->pitch) * surface->sdlsurface->h;
+        };
+        const auto addSprite = [&](const Sprite &source, bool highResolution)
+        {
+            auto &frames = highResolution ? bytes.highResolution : bytes.native;
+            const auto addRotated = [&](const RotatedImage *rotated, std::size_t &original)
+            {
+                if (!rotated) return;
+                original += pixels(rotated->orig);
+                for (const auto &colored : rotated->rotationMap) bytes.teamColour += pixels(colored.second);
+            };
+            for (const auto *image : source.images) frames += pixels(image);
+            for (const auto *rotated : source.rotated) addRotated(rotated, frames);
+            for (const auto *image : source.experimentImages) bytes.highResolution += pixels(image);
+            for (const auto *rotated : source.experimentRotated) addRotated(rotated, bytes.highResolution);
+            for (const auto &node : source.teamColorList) bytes.teamColour += pixels(node.surface.get());
+            frames += pixels(source.atlas.get());
+        };
+        for (const auto *sprite : loadedSprites)
+        {
+            addSprite(*sprite, false);
+            if (sprite->highResolutionAtlas) addSprite(*sprite->highResolutionAtlas, true);
+        }
+    }
+
     Sprite::HighResolutionStats Sprite::highResolutionStats()
     {
         HighResolutionStats stats;

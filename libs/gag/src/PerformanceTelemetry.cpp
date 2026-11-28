@@ -163,6 +163,12 @@ void MemoryTally::add(Id scope, std::uint64_t value)
 	bytes[unsigned(scope)] += value;
 	present[unsigned(scope)] = true;
 }
+void MemoryTally::move(Id from, Id to, std::uint64_t value)
+{
+	auto &source = bytes[unsigned(from)];
+	source -= std::min(source, value);
+	add(to, value);
+}
 bool registerMemorySource(MemorySource source, void *context)
 {
 	auto &sources = memorySources();
