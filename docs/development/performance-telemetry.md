@@ -471,7 +471,9 @@ submission/presentation/capture wall time, capture completions, latency,
 and drops. Tracked resource memory is not total GPU/driver memory. Legacy OpenGL has
 no render device: there the gauge is the renderer's tracked texture and render-target
 bytes, and each second a `GLOB2_RENDER_MEMORY` record lists them by owner with the
-decoded pixels held in memory ([renderer memory](rendering-benchmarks.md#renderer-memory)). Frame intervals
+decoded pixels held in memory ([renderer memory](rendering-benchmarks.md#renderer-memory)).
+Device renderers write the same record, with the device's resource bytes;
+`GLOB2_RENDER_MEMORY_MS` writes it on any renderer without the rest of the telemetry. Frame intervals
 and consecutive interval changes describe presentation returns, not display scanout.
 Headless sessions do not fabricate rendering measurements. Capture latency is a
 frame-level counter delta: its mean divides accumulated latency by completed

@@ -164,7 +164,10 @@ selection is independent of renderer backend selection (`--renderer`).
 Animated water is slower in parallel groups than in immediate mode: every
 crossfade step publishes a new `CpuMaterials` snapshot of the full HD variants, which
 jobs then sample with a stride, and groups recompose uniform animated cells into
-their pages rather than drawing them from shared tiles.
+their pages rather than drawing them from shared tiles. A snapshot lives as long as
+the last job, page or queued task that holds it; the render memory report counts the
+live ones (`cpu_compositor_pinned_generations`) and the distinct texture bytes they
+hold (`cpu_compositor_pinned_bytes`), so work that pins old generations shows there.
 These are development overrides, not gameplay settings; set them before launch. The
 recorder reads execution mode when its backend is created. `GLOB2_RENDER_WORKERS=N`
 accepts 1–64 and caps admitted scene/graphics concurrency at the smaller of the

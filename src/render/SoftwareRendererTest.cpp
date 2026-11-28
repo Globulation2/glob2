@@ -4,6 +4,7 @@
 #include "HeadlessGame.h"
 #include "DrawFixtures.h"
 #include "render/SoftwareTerrainCache.h"
+#include "render/BackgroundWork.h"
 #include "scene/SceneMap.h"
 #include <RenderBackend.h>
 #include "ScopedEnvironment.h"
@@ -1518,4 +1519,101 @@ TEST_CASE("eligible quad runs fence intervening arbitrary geometry in painter or
         CHECK(snapshot(actual.get()) == snapshot(expected.get()));
         CHECK(backend->operations().rasterFallbacks == 1);
     }
+}
+
+TEST_SUITE("BackgroundWork")
+{
+	TEST_CASE("each priority starts in submission order, First before Visible before Ahead")
+	{
+		BackgroundWork::Queue queue;
+		std::vector<int> order;
+		const auto task = [&](int id) { return BackgroundWork::Queue::Task{[&order, id] { order.push_back(id); }, {}}; };
+		queue.push(task(20), BackgroundWork::Priority::Ahead);
+		queue.push(task(10), BackgroundWork::Priority::Visible);
+		queue.push(task(1), BackgroundWork::Priority::First);
+		queue.push(task(11), BackgroundWork::Priority::Visible);
+		queue.push(task(2), BackgroundWork::Priority::First);
+		queue.push(task(3), BackgroundWork::Priority::First);
+		queue.push(task(21), BackgroundWork::Priority::Ahead);
+		BackgroundWork::Queue::Task next;
+		while (queue.pop(next))
+			next.run();
+		CHECK(order == std::vector<int>{1, 2, 3, 10, 11, 20, 21});
+		CHECK(queue.empty());
+	}
+	TEST_CASE("a purge drops cancelled tasks, and what they hold, from every priority")
+	{
+		BackgroundWork::Queue queue;
+		struct Job
+		{
+			std::atomic<bool> cancelled{false};
+		};
+		auto kept = std::make_shared<Job>(), dropped = std::make_shared<Job>();
+		const std::weak_ptr<Job> watch = dropped;
+		for (auto priority : {BackgroundWork::Priority::First, BackgroundWork::Priority::Visible,
+							  BackgroundWork::Priority::Ahead})
+		{
+			queue.push({[kept] {}, BackgroundWork::Cancel(kept, &kept->cancelled)}, priority);
+			queue.push({[dropped] {}, BackgroundWork::Cancel(dropped, &dropped->cancelled)}, priority);
+		}
+		queue.push({[] {}, {}}, BackgroundWork::Priority::Visible); // No flag: never purged.
+		dropped->cancelled = true;
+		dropped.reset();
+		std::deque<BackgroundWork::Queue::Task> out;
+		CHECK(queue.purge(out) == 3);
+		CHECK(queue.size() == 4);
+		CHECK_FALSE(watch.expired()); // The caller destroys the purged tasks.
+		out.clear();
+		CHECK(watch.expired());
+		BackgroundWork::Queue::Task next;
+		std::size_t left = 0;
+		while (queue.pop(next))
+			left += !next.cancelled();
+		CHECK(left == 4);
+	}
+	TEST_CASE("cancelled tasks queued behind busy workers never run and go with a purge")
+	{
+		const unsigned workers = BackgroundWork::workers();
+		if (!workers)
+		{
+			// Inline hosts: a task runs when submitted unless already cancelled.
+			auto flag = std::make_shared<std::atomic<bool>>(true);
+			bool ran = false;
+			BackgroundWork::submit([&] { ran = true; }, BackgroundWork::Priority::Visible, flag);
+			CHECK_FALSE(ran);
+			return;
+		}
+		// Hold every worker so the tasks below stay queued.
+		std::promise<void> release;
+		std::shared_future<void> released = release.get_future().share();
+		std::atomic<unsigned> holding{0};
+		for (unsigned i = 0; i < workers; ++i)
+			BackgroundWork::submit([released, &holding] { ++holding; released.wait(); }, BackgroundWork::Priority::First);
+		while (holding < workers)
+			std::this_thread::yield();
+		struct Job
+		{
+			std::atomic<bool> cancelled{false};
+			std::atomic<int> runs{0};
+		};
+		auto cancelled = std::make_shared<Job>(), live = std::make_shared<Job>();
+		const std::weak_ptr<Job> watch = cancelled;
+		for (int i = 0; i < 4; ++i)
+		{
+			BackgroundWork::submit([job = cancelled] { ++job->runs; }, BackgroundWork::Priority::Visible,
+								   BackgroundWork::Cancel(cancelled, &cancelled->cancelled));
+			BackgroundWork::submit([job = live] { ++job->runs; }, BackgroundWork::Priority::Ahead,
+								   BackgroundWork::Cancel(live, &live->cancelled));
+		}
+		cancelled->cancelled = true;
+		cancelled.reset();
+		// Queued, the cancelled job is still held until the purge drops it.
+		CHECK_FALSE(watch.expired());
+		CHECK(BackgroundWork::purgeCancelled() == 4);
+		CHECK(watch.expired());
+		release.set_value();
+		while (live->runs < 4)
+			std::this_thread::yield();
+		CHECK(live->runs == 4);
+	}
 }
