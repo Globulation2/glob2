@@ -25,7 +25,7 @@ public:
                 SDL_SetSurfaceBlendMode(pixels.get(), SDL_BLENDMODE_NONE);
                 if (!SDL_BlitSurface(pixels.get(), &source, frame->getSDLSurface(), &target))
                     throw std::runtime_error("Cannot slice map spritesheet");
-                frame->markPixelsChanged(); images.push_back(frame.release()); rotated.push_back(nullptr);
+                frame->markPixelsChanged(); frame->freezePixels(); images.push_back(frame.release()); rotated.push_back(nullptr);
             }
     }
 };

@@ -35,7 +35,8 @@ RenderBudget RenderBudget::desktop()
 #else
     constexpr Terrain terrain{128 * MiB, 256 * MiB, 256 * MiB, 64 * MiB};
 #endif
-    return {512 * MiB, {256 * MiB, 64 * MiB, 128 * MiB, 32 * MiB}, 64 * MiB, terrain};
+    constexpr std::array<std::size_t, 4> classes{256 * MiB, 64 * MiB, 128 * MiB, 32 * MiB};
+    return {512 * MiB, classes, 64 * MiB, terrain, {512 * MiB, classes}};
 }
 // Phones share one memory pool between the CPU and GPU, and Android starts
 // killing a backgrounded game long before desktop limits. Each class keeps at
@@ -45,25 +46,39 @@ RenderBudget RenderBudget::desktop()
 // desktop coverage masks. The total covers those classes plus transient work.
 RenderBudget RenderBudget::mobile()
 {
-    return {160 * MiB, {48 * MiB, 32 * MiB, 64 * MiB, 16 * MiB}, 32 * MiB, {128 * MiB, 128 * MiB, 64 * MiB, 16 * MiB}};
+    constexpr std::array<std::size_t, 4> classes{48 * MiB, 32 * MiB, 64 * MiB, 16 * MiB};
+    return {160 * MiB, classes, 32 * MiB, {128 * MiB, 128 * MiB, 64 * MiB, 16 * MiB}, {160 * MiB, classes}};
 }
 // A 16 GB desktop, or Apple silicon, whose GPU shares that memory: a 2x view
 // zoomed out over a large map wants more terrain pages and HD frames resident
 // than desktop() holds, and evicting them costs a recomposition or an upload
-// each time they return. Half the 512 MiB General class (192 MiB) is room for
-// every HD unit, building and decor frame at once.
+// each time they return. 3/8 of the 512 MiB General class (192 MiB) is room
+// for every HD unit, building and decor frame at once; those retained frames
+// are the only copy of their pixels. General snapshots of pixels their owners
+// keep (native frames, atlas sources, team layers) get the 160 MiB desktop()
+// leaves them beside its 96 MiB of HD frames: more would only duplicate CPU
+// memory for uploads the owners can repeat. The terrain classes keep their
+// device caps, since the terrain budgets above bound their owners.
 RenderBudget RenderBudget::desktopLarge()
 {
-    return {1024 * MiB, {512 * MiB, 64 * MiB, 256 * MiB, 64 * MiB}, 96 * MiB, {256 * MiB, 512 * MiB, 384 * MiB, 128 * MiB}};
+    constexpr std::array<std::size_t, 4> classes{512 * MiB, 64 * MiB, 256 * MiB, 64 * MiB};
+    auto snapshots = classes;
+    snapshots[std::size_t(TextureDescriptor::BudgetClass::General)] = 160 * MiB;
+    return {1024 * MiB, classes, 96 * MiB, {256 * MiB, 512 * MiB, 384 * MiB, 128 * MiB}, {1024 * MiB, snapshots}};
 }
 // A phone with about 8 GB (the High tier). mobile()'s 48 MiB General class
 // leaves 18 MiB for HD frames, less than a busy view draws, so they evict and
 // upload again every few seconds. 128 MiB leaves 48 MiB; terrain pages and
 // direct terrain double. The total stays far below what Android lets a
-// foreground game on such a phone hold.
+// foreground game on such a phone hold. General snapshots of pixels owners
+// keep stay at mobile()'s whole 48 MiB class, which holds the 22.4 MiB HD
+// terrain block twice; retained HD frames still get their 48 MiB.
 RenderBudget RenderBudget::mobileLarge()
 {
-    return {320 * MiB, {128 * MiB, 32 * MiB, 96 * MiB, 32 * MiB}, 48 * MiB, {128 * MiB, 192 * MiB, 128 * MiB, 32 * MiB}};
+    constexpr std::array<std::size_t, 4> classes{128 * MiB, 32 * MiB, 96 * MiB, 32 * MiB};
+    auto snapshots = classes;
+    snapshots[std::size_t(TextureDescriptor::BudgetClass::General)] = mobile().classes[std::size_t(TextureDescriptor::BudgetClass::General)];
+    return {320 * MiB, classes, 48 * MiB, {128 * MiB, 192 * MiB, 128 * MiB, 32 * MiB}, {320 * MiB, snapshots}};
 }
 std::optional<RenderBudget> RenderBudget::named(std::string_view name)
 {
@@ -105,24 +120,86 @@ const RenderBudget &platformRenderBudget()
             : platformIsMobile() ? RenderBudget::mobile() : RenderBudget::desktop();
         if (const char *value = std::getenv("GLOB2_RENDER_BUDGET"))
             if (const auto named = RenderBudget::named(value)) budget = *named;
-        // GLOB2_RENDER_BUDGET_TOTAL_MIB replaces the total alone, for tests
-        // and memory experiments that need the combined limit to bind.
+        // GLOB2_RENDER_BUDGET_TOTAL_MIB replaces the device total alone, for
+        // tests and memory experiments that need the combined limit to bind;
+        // the snapshot limits stay within it (snapshotTotal).
         if (const char *total = std::getenv("GLOB2_RENDER_BUDGET_TOTAL_MIB"))
             if (const long mib = std::strtol(total, nullptr, 10); mib > 0) budget.total = std::size_t(mib) * MiB;
         return budget;
     }();
     return chosen;
 }
+// `bytes` and `classes` count every live revision; `marked` the ones retain()
+// holds. Unmarked bytes (bytes less marked) must also fit the snapshot limits.
+// A revision outliving its slot in queued work counts as unmarked until it
+// goes, so unmarked counts saturate rather than wrap.
+namespace {
+constexpr const char *FrozenOwnerProperty = "glob2.frozen_owner";
+struct FrozenOwner { std::weak_ptr<SDL_Surface> owner; };
+}
+void publishFrozenSurface(const std::shared_ptr<SDL_Surface> &surface)
+{
+    if (!surface) return;
+    const SDL_PropertiesID props = SDL_GetSurfaceProperties(surface.get());
+    if (!props) throw std::runtime_error(SDL_GetError());
+    auto *record = new FrozenOwner{surface};
+    // The record goes with the surface's properties: once its last owner
+    // destroys it, or when withdrawn.
+    if (!SDL_SetPointerPropertyWithCleanup(props, FrozenOwnerProperty, record,
+            [](void *, void *value) { delete static_cast<FrozenOwner *>(value); }, nullptr))
+        throw std::runtime_error(SDL_GetError());
+}
+void withdrawFrozenSurface(SDL_Surface *surface)
+{
+    if (!surface) return;
+    if (const SDL_PropertiesID props = SDL_GetSurfaceProperties(surface))
+        SDL_ClearProperty(props, FrozenOwnerProperty);
+}
+std::shared_ptr<SDL_Surface> frozenSurfaceOwner(SDL_Surface *surface)
+{
+    if (!surface) return {};
+    const SDL_PropertiesID props = SDL_GetSurfaceProperties(surface);
+    if (!props) return {};
+    SDL_LockProperties(props);
+    std::shared_ptr<SDL_Surface> owner;
+    if (auto *record = static_cast<FrozenOwner *>(SDL_GetPointerProperty(props, FrozenOwnerProperty, nullptr)))
+        owner = record->owner.lock();
+    SDL_UnlockProperties(props);
+    return owner && owner.get() == surface ? owner : nullptr;
+}
 struct RenderResources::Budget {
-    std::size_t bytes = 0, limit;
-    std::array<std::size_t,4> classes{}, classLimits{};
-    Budget(std::size_t limit, const std::array<std::size_t,4> &limits) : limit(limit)
+    // `shared`: revisions holding their owners' frozen pixels (no copy), for reports.
+    std::size_t bytes = 0, limit, marked = 0, snapshotLimit, shared = 0;
+    std::array<std::size_t,4> classes{}, classLimits{}, markedClasses{}, snapshotClassLimits{};
+    Budget(std::size_t limit, const std::array<std::size_t,4> &limits) : Budget(limit, limits, limit, limits) {}
+    Budget(std::size_t limit, const std::array<std::size_t,4> &limits, std::size_t snapshots, const std::array<std::size_t,4> &snapshotLimits)
+        : limit(limit), snapshotLimit(std::min(snapshots, limit))
     {
-        for (std::size_t i = 0; i < limits.size(); ++i) classLimits[i] = std::min(limits[i], limit);
+        for (std::size_t i = 0; i < limits.size(); ++i) {
+            classLimits[i] = std::min(limits[i], limit);
+            snapshotClassLimits[i] = std::min(snapshotLimits[i], snapshotLimit);
+        }
     }
+    static std::size_t room(std::size_t limit, std::size_t used) { return limit - std::min(limit, used); }
+    std::size_t admissible(std::size_t category) const
+    {
+        const auto unmarked = bytes - std::min(marked, bytes);
+        const auto unmarkedClass = classes[category] - std::min(markedClasses[category], classes[category]);
+        return std::min({room(limit, bytes), room(classLimits[category], classes[category]),
+                         room(snapshotLimit, unmarked), room(snapshotClassLimits[category], unmarkedClass)});
+    }
+    bool admits(std::size_t category, std::size_t value) const { return value <= admissible(category); }
 };
+namespace {
+std::array<std::size_t,4> snapshotClasses(const RenderBudget &limits)
+{
+    std::array<std::size_t,4> result{};
+    for (std::size_t i = 0; i < result.size(); ++i) result[i] = limits.snapshotClassLimit(TextureDescriptor::BudgetClass(i));
+    return result;
+}
+}
 RenderResources::RenderResources(const RenderBudget &limits, std::size_t count)
-    : budget(std::make_shared<Budget>(limits.total, limits.classes)),
+    : budget(std::make_shared<Budget>(limits.total, limits.classes, limits.snapshotTotal(), snapshotClasses(limits))),
       geometryBudget(std::make_shared<Budget>(limits.geometry, std::array<std::size_t,4>{})), maximumSlots(count),
       identity(registryIdentity.fetch_add(1,std::memory_order_relaxed))
 {
@@ -130,7 +207,7 @@ RenderResources::RenderResources(const RenderBudget &limits, std::size_t count)
         throw std::invalid_argument("Too many texture slots");
 }
 RenderResources::RenderResources(std::size_t bytes, std::size_t count)
-    : RenderResources(RenderBudget{bytes, platformRenderBudget().classes, platformRenderBudget().geometry, platformRenderBudget().terrain}, count) {}
+    : RenderResources(RenderBudget{bytes, platformRenderBudget().classes, platformRenderBudget().geometry, platformRenderBudget().terrain, {}}, count) {}
 TextureSnapshot RenderResources::copy(TextureHandle handle, SDL_Surface *source,
                                       std::uint64_t revision, TextureDescriptor descriptor, std::span<const RenderMipLevel> mipLevels)
 {
@@ -161,7 +238,7 @@ TextureSnapshot RenderResources::copy(TextureHandle handle, SDL_Surface *source,
             expectedW = std::max(1, expectedW / 2); expectedH = std::max(1, expectedH / 2);
         }
         if (bytes == 0) throw std::invalid_argument("Compressed texture requires a 4x4 base level");
-        if (bytes > budget->classLimits[category] - budget->classes[category] || bytes > budget->limit - budget->bytes) return {};
+        if (!budget->admits(category, bytes)) return {};
         for (const auto &level : mipLevels) {
             if (level.width < 4 || level.height < 4) break;
             blocks.emplace_back(level.blocks.begin(), level.blocks.end());
@@ -197,7 +274,7 @@ TextureSnapshot RenderResources::copy(TextureHandle handle, SDL_Surface *source,
             validatedW = std::max(1, validatedW/2); validatedH = std::max(1, validatedH/2);
         }
         if (!finalSeen) throw std::invalid_argument("Authored mip chain must reach one texel");
-        if (authoredBytes > budget->limit - budget->bytes || authoredBytes > budget->classLimits[category] - budget->classes[category]) return {};
+        if (authoredBytes > std::numeric_limits<std::size_t>::max() || !budget->admits(category, std::size_t(authoredBytes))) return {};
         for (std::size_t index = 0; index < mipLevels.size(); ++index) {
             const auto &level = mipLevels[index];
             if (level.width != expectedW || level.height != expectedH ||
@@ -232,12 +309,34 @@ TextureSnapshot RenderResources::copy(TextureHandle handle, SDL_Surface *source,
         throw std::invalid_argument("Authored mip descriptor requires supplied levels");
     }
     const std::size_t bytes = std::size_t(source->pitch) * source->h + mipBytes;
-    if (bytes > budget->classLimits[category] - budget->classes[category]) return {};
-    if (bytes > budget->limit - budget->bytes) return {};
+    // Frozen owner pixels are shared: the snapshot keeps them alive, and the
+    // owner copies them before any write (DrawableSurface::thawPixels). They
+    // are admitted and charged exactly as a copy would be, snapshot limits
+    // included, so which textures stay resident does not change: exempting
+    // them kept more textures on the device and spent the memory saved.
+    if (!authoredBase)
+        if (auto shared = frozenSurfaceOwner(source)) {
+            if (!budget->admits(category, bytes)) return {};
+            descriptor.width = source->w;
+            descriptor.height = source->h;
+            descriptor.format = source->format;
+            auto accounting = budget;
+            budget->bytes += bytes; budget->classes[category] += bytes;
+            budget->shared += bytes;
+            std::shared_ptr<SDL_Surface> held(source, [accounting, bytes, category, owner = std::move(shared)](SDL_Surface *) mutable {
+                owner.reset();
+                accounting->bytes -= bytes; accounting->classes[category] -= bytes;
+                accounting->shared -= bytes;
+            });
+            auto result = std::make_shared<TextureRevision>(TextureRevision{handle, descriptor, revision, std::move(held), bytes, std::move(mips)});
+            result->sharesOwnerPixels = true;
+            return result;
+        }
+    if (!budget->admits(category, bytes)) return {};
     SDL_Surface *pixels = authoredBase ? authoredBase.get() : SDL_DuplicateSurface(source);
     if (!pixels) throw std::runtime_error(SDL_GetError());
     const std::size_t allocated = std::size_t(pixels->pitch) * pixels->h + mipBytes;
-    if (allocated > budget->limit - budget->bytes || allocated > budget->classLimits[category] - budget->classes[category]) { if (!authoredBase) SDL_DestroySurface(pixels); return {}; }
+    if (!budget->admits(category, allocated)) { if (!authoredBase) SDL_DestroySurface(pixels); return {}; }
     descriptor.width = pixels->w;
     descriptor.height = pixels->h;
     descriptor.format = pixels->format;
@@ -269,7 +368,31 @@ bool RenderResources::update(TextureHandle handle, SDL_Surface *source, std::uin
     if (!snapshot(handle)) return false;
     auto copied = copy(handle, source, revision, descriptor, mipLevels);
     if (!copied) return false;
-    slots[handle.slot].current = std::move(copied);
+    auto &slot = slots[handle.slot];
+    const bool marked = slot.retained;
+    unmark(slot);
+    slot.current = std::move(copied);
+    if (marked) mark(slot);
+    return true;
+}
+void RenderResources::mark(Slot &slot)
+{
+    const auto category = std::size_t(slot.current->descriptor.budgetClass);
+    slot.retained = slot.current->bytes;
+    budget->marked += slot.retained; budget->markedClasses[category] += slot.retained;
+}
+void RenderResources::unmark(Slot &slot)
+{
+    if (!slot.retained) return;
+    const auto category = std::size_t(slot.current->descriptor.budgetClass);
+    budget->marked -= slot.retained; budget->markedClasses[category] -= slot.retained;
+    slot.retained = 0;
+}
+bool RenderResources::retain(TextureHandle handle)
+{
+    if (!snapshot(handle)) return false;
+    auto &slot = slots[handle.slot];
+    if (!slot.retained) mark(slot);
     return true;
 }
 TextureSnapshot RenderResources::snapshot(TextureHandle handle) const
@@ -281,12 +404,28 @@ bool RenderResources::erase(TextureHandle handle)
 {
     if (!snapshot(handle)) return false;
     auto &slot = slots[handle.slot];
+    unmark(slot);
     slot.current.reset();
     ++slot.generation;
     return true;
 }
 std::size_t RenderResources::retainedBytes() const { return budget->bytes; }
+std::size_t RenderResources::onlyCopyBytes() const { return budget->marked; }
+std::size_t RenderResources::sharedBytes() const { return budget->shared; }
 std::size_t RenderResources::byteLimit() const { return budget->limit; }
+std::size_t RenderResources::snapshotByteLimit() const { return budget->snapshotLimit; }
+std::size_t RenderResources::snapshotClassLimit(TextureDescriptor::BudgetClass category) const
+{
+    const auto index = std::size_t(category);
+    if (index >= budget->snapshotClassLimits.size()) throw std::invalid_argument("Invalid texture budget class");
+    return budget->snapshotClassLimits[index];
+}
+std::size_t RenderResources::admissibleBytes(TextureDescriptor::BudgetClass category) const
+{
+    const auto index = std::size_t(category);
+    if (index >= budget->classes.size()) throw std::invalid_argument("Invalid texture budget class");
+    return budget->admissible(index);
+}
 std::size_t RenderResources::classLimit(TextureDescriptor::BudgetClass category) const
 {
     const auto index = std::size_t(category);

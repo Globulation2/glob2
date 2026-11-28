@@ -39,10 +39,18 @@ struct Report
 	//! (RenderResources), and the part retained for surfaces whose own pixels
 	//! were released.
 	std::size_t deviceSnapshotBytes = 0, deviceRetainedBytes = 0;
+	// Of deviceSnapshotBytes: snapshots sharing frozen owner pixels (no copy).
+	std::size_t deviceSharedBytes = 0;
+	// Writes marked on frozen pixels (DrawableSurface::frozenPixelWrites): zero unless a writer skipped thawing.
+	std::uint64_t frozenPixelWrites = 0;
 	//! Image decodes since launch, and the pixels they produced.
 	std::uint64_t imageDecodes = 0, imageDecodedBytes = 0;
 	//! The process's peak resident set, or zero where it is not measured.
 	std::size_t peakResidentBytes = 0;
+	//! The process's physical footprint now and at its peak (Apple's
+	//! phys_footprint: dirty and compressed memory, including the GPU driver's
+	//! unified-memory allocations), or zero where it is not measured.
+	std::size_t footprintBytes = 0, peakFootprintBytes = 0;
 };
 Report report();
 //! Tracked GPU bytes in constant time: surface textures, array pages and auxiliary targets.

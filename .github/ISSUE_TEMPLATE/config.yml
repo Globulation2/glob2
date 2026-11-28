@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or find a game
+    url: https://discord.gg/rQn3Br6AFA
+    about: Chat with players and developers on the Globulation 2 Discord.
+  - name: Learn to play
+    url: https://glob2.online/learn/
+    about: Guides, the handbook and strategy on glob2.online.
+  - name: Report a security problem
+    url: https://github.com/Globulation2/glob2/blob/master/SECURITY.md
+    about: Report vulnerabilities privately by email or Discord, not in a public issue.

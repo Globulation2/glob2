@@ -22,6 +22,7 @@ namespace GAGCore
 {
 	void DrawableSurface::drawCircle(int x, int y, int radius, const Color& _color)
 	{
+		thawPixels();
 		// we want to modify the color
 		Color color = _color;
 
@@ -69,51 +70,61 @@ namespace GAGCore
 
 	void DrawableSurface::drawCircle(float x, float y, float radius, const Color& color)
 	{
+		thawPixels();
 		drawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(radius), color);
 	}
 
 	// Uint8 (r, g, b, a) compat overloads
 	void DrawableSurface::drawCircle(int x, int y, int radius, Uint8 r, Uint8 g, Uint8 b, Uint8 a)
 	{
+		thawPixels();
 		drawCircle(x, y, radius, Color(r, g, b, a));
 	}
 	void DrawableSurface::drawVertLine(int x, int y, int l, Uint8 r, Uint8 g, Uint8 b, Uint8 a)
 	{
+		thawPixels();
 		prepareDraw();
 		 _drawVertLine(x, y, l, Color(r, g, b, a));
 	}
 	void DrawableSurface::drawHorzLine(int x, int y, int l, Uint8 r, Uint8 g, Uint8 b, Uint8 a)
 	{
+		thawPixels();
 		prepareDraw();
 		_drawHorzLine(x, y, l, Color(r, g, b, a));
 	}
 	void DrawableSurface::drawLine(int x1, int y1, int x2, int y2, Uint8 r, Uint8 g, Uint8 b, Uint8 a)
 	{
+		thawPixels();
 		drawLine(x1, y1, x2, y2, Color(r, g, b, a));
 	}
 
 	void DrawableSurface::drawSurface(int x, int y, DrawableSurface *surface, Uint8 alpha)
 	{
+		thawPixels();
 		drawSurface(x, y, surface, surface->getTexX(), surface->getTexY(), surface->getW(), surface->getH(), alpha);
 	}
 
 	void DrawableSurface::drawSurface(float x, float y, DrawableSurface *surface, Uint8 alpha)
 	{
+		thawPixels();
 		drawSurface(x, y, surface, surface->getTexX(), surface->getTexY(), surface->getW(), surface->getH(), alpha);
 	}
 
 	void DrawableSurface::drawSurface(int x, int y, int w, int h, DrawableSurface *surface, Uint8 alpha)
 	{
+		thawPixels();
 		drawSurface(x, y, w, h, surface, surface->getTexX(), surface->getTexY(), surface->getW(), surface->getH(), alpha);
 	}
 
 	void DrawableSurface::drawSurface(float x, float y, float w, float h, DrawableSurface *surface, Uint8 alpha)
 	{
+		thawPixels();
 		drawSurface(x, y, w, h, surface, surface->getTexX(), surface->getTexY(), surface->getW(), surface->getH(), alpha);
 	}
 
 	void DrawableSurface::drawSurface(int x, int y, DrawableSurface *surface, int sx, int sy, int sw, int sh, Uint8 alpha)
 	{
+		thawPixels();
 		prepareDraw();
 		if (surface == _gc && _gc->nativeSoftware)
 		{
@@ -246,11 +257,13 @@ namespace GAGCore
 
 	void DrawableSurface::drawSurface(float x, float y, DrawableSurface *surface, int sx, int sy, int sw, int sh, Uint8 alpha)
 	{
+		thawPixels();
 		drawSurface(static_cast<int>(x), static_cast<int>(y), surface, sx, sy, sw, sh, alpha);
 	}
 
 	void DrawableSurface::drawSurface(int x, int y, int w, int h, DrawableSurface *surface, int sx, int sy, int sw, int sh,  Uint8 alpha)
 	{
+		thawPixels();
 		prepareDraw();
 		if ((w <= 0) || (h <= 0) || (sw <= 0) || (sh <= 0))
 			return;
@@ -269,11 +282,13 @@ namespace GAGCore
 
 	void DrawableSurface::drawSurface(float x, float y, float w, float h, DrawableSurface *surface, int sx, int sy, int sw, int sh, Uint8 alpha)
 	{
+		thawPixels();
 		drawSurface(static_cast<int>(x), static_cast<int>(y), static_cast<int>(w), static_cast<int>(h), surface, sx, sy, sw, sh, alpha);
 	}
 
 	void DrawableSurface::drawSprite(int x, int y, Sprite *sprite, unsigned index,  Uint8 alpha)
 	{
+		thawPixels();
 		drawSprite(static_cast<float>(x), static_cast<float>(y), sprite, index, alpha);
 	}
 
@@ -288,6 +303,7 @@ namespace GAGCore
 	// the caller then draws the layers separately.
 	bool DrawableSurface::drawTeamShaderSprite(float x, float y, float w, float h, Sprite *sprite, unsigned index, Uint8 alpha)
 	{
+		thawPixels();
 		if (this != _gc || !(_gc->getOptionFlags() & GraphicContext::USEGPU) || !_gc->hasUnitShader())
 			return false;
 		DrawableSurface *base, *team;
@@ -319,6 +335,7 @@ namespace GAGCore
 	bool DrawableSurface::drawDeviceTeamLayer(float x, float y, float w, float h, Sprite *sprite, unsigned index,
 	                                          bool experiment, Uint8 alpha)
 	{
+		thawPixels();
 		if (this != _gc || !_gc->hasDeviceTeamColor())
 			return false;
 		// The layer prepareDrawSurface would recolour, uncoloured: the shader
@@ -342,6 +359,7 @@ namespace GAGCore
 	bool DrawableSurface::drawHighResolution(float x, float y, float w, float h, Sprite *sprite, unsigned index,
 	                                         Uint8 alpha)
 	{
+		thawPixels();
 		if (this != _gc)
 			return false;
 		// A released frame lives only in the renderer's texture (portable) or
@@ -400,6 +418,7 @@ namespace GAGCore
 
 	void DrawableSurface::drawSprite(float x, float y, Sprite *sprite, unsigned index,  Uint8 alpha)
 	{
+		thawPixels();
 		// check bounds
 		assert(sprite);
 		if (!sprite->checkBound(index))
@@ -435,6 +454,7 @@ namespace GAGCore
 
 	void DrawableSurface::drawSprite(int x, int y, int w, int h, Sprite *sprite, unsigned index, Uint8 alpha)
 	{
+		thawPixels();
 		// check bounds
 		assert(sprite);
 		if (!sprite->checkBound(index))
@@ -464,6 +484,7 @@ namespace GAGCore
 
 	void DrawableSurface::drawSprite(float x, float y, float w, float h, Sprite *sprite, unsigned index, Uint8 alpha)
 	{
+		thawPixels();
 		// check bounds
 		assert(sprite);
 		if (!sprite->checkBound(index))
@@ -489,6 +510,7 @@ namespace GAGCore
 
 	void DrawableSurface::drawString(int x, int y, Font *font, const std::string &msg, int w, Uint8 alpha)
 	{
+		thawPixels();
 		std::string output(msg);
 		std::string::size_type pos = output.find('\n', 0);
 		if(pos != std::string::npos)
@@ -521,6 +543,7 @@ namespace GAGCore
 
 	void DrawableSurface::drawString(float x, float y, Font *font, const std::string &msg, float w, Uint8 alpha)
 	{
+		thawPixels();
 		std::string output(msg);
 		std::string::size_type pos = output.find('\n', 0);
 		if(pos != std::string::npos)
@@ -553,6 +576,7 @@ namespace GAGCore
 
 	void DrawableSurface::drawAlphaMap(std::span<const float> map, int mapW, int mapH, int x, int y, int cellW, int cellH, const Color &color)
 	{
+		thawPixels();
 		assert(mapW * mapH <= static_cast<int>(map.size()));
 
 		for (int dy=0; dy < mapH-1; dy++)
@@ -562,6 +586,7 @@ namespace GAGCore
 
 	void DrawableSurface::drawAlphaMap(std::span<const unsigned char> map, int mapW, int mapH, int x, int y, int cellW, int cellH, const Color &color)
 	{
+		thawPixels();
 		assert(mapW * mapH <= static_cast<int>(map.size()));
 
 		for (int dy=0; dy < mapH-1; dy++)
@@ -572,6 +597,7 @@ namespace GAGCore
 	// compat
 	void DrawableSurface::drawString(int x, int y, Font *font, int i)
 	{
+		thawPixels();
 		std::stringstream str;
 		str << i;
 		this->drawString(x, y, font, str.str());

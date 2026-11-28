@@ -1464,6 +1464,9 @@ snapshot: it leaves the least-recently-used eviction list (an intrusive list, so
 admission evicts in constant time) and draws with `blitCached` in the sampling it
 was recorded with. Retained snapshots are capped at half of each budget class, so
 ordinary admission always has room, and at most 16 surfaces are released a frame.
+The registry marks them too (`RenderResources::retain`): a retained snapshot is its
+texture's only pixels, so it counts against the device limits alone, never the
+[snapshot limits](#snapshot-limits) that bound copies of pixels their owners keep.
 A device reset keeps them, and context recovery moves every snapshot to the
 replacement adapter (`adoptDeviceTextures`), so neither reloads anything. A backend
 switch or a failed recovery drops them; `Sprite::discardUnbackedHighResolution`
@@ -1516,8 +1519,31 @@ limit bounds the composed ground shadow masks (`ShadowMask`, 64 MiB on desktop,
 textures share the General class with HD frames.
 `GLOB2_RENDER_BUDGET=desktop|mobile|desktop-large|mobile-large`
 overrides the choice to measure one budget on another device, and
-`GLOB2_RENDER_BUDGET_TOTAL_MIB` replaces the total alone (the class limits stay),
-for tests and memory experiments that need the combined limit to bind. Test binaries
+`GLOB2_RENDER_BUDGET_TOTAL_MIB` replaces the device total alone (the class limits
+stay, and the snapshot limits stay within it), for tests and memory experiments
+that need the combined limit to bind.
+
+#### Snapshot limits
+
+Every snapshot in `RenderResources` counts against the device limits above, since
+any of them can become a texture. Most also duplicate pixels their owner keeps
+(native frames, atlas sources, terrain materials, HD team layers), so the registry
+bounds those, every snapshot not retained, by a second set of limits
+(`RenderBudget::Snapshots`; `RenderResources::snapshotClassLimit`,
+`admissibleBytes`). When one is full, admission evicts the least recently drawn
+unretained snapshot as it does for a full device class; its owner copies and
+uploads it again on its next draw. The standard budgets set them equal to their
+device limits, where retained HD frames and copies share one General class. The
+large budgets grow the device General class for retained HD frames, which are no
+copy, but not the room for copies: `desktopLarge` gives General snapshots 160 MiB,
+what `desktop` leaves them beside its 96 MiB of HD frames, and `mobileLarge` keeps
+the standard phone's 48 MiB, the least that holds the 22.4 MiB authored HD terrain
+block twice. Under the doubled class, the stress replay (programmable GL, Retina)
+had kept about 210 MiB of General copies against about 150 MiB under `desktop`.
+The terrain classes keep their device caps, since `RenderBudget::Terrain` already
+bounds the direct pass and the GPU page cache that own them. With half the large
+General class retained and the snapshot cap full, both still fit the class. GPU
+devices keep accounting their own textures against the device limits. Test binaries
 choose the platform's standard budget before any fixture runs, so results do not
 depend on the test machine's memory. WebGPU keeps its own limits.
 
@@ -1799,6 +1825,8 @@ These paths change presentation work only; simulation and saved state are unchan
 `RenderFrame` records ordered packets with explicit clips, transforms, targets, blending and depth. Adjacent compatible packets batch without reordering. The recorder flushes at 4096 commands and bounds geometry storage; a rejected submission abandons the incomplete frame rather than exposing partial output.
 
 `RenderResources` supplies generation-checked logical texture and buffer handles, immutable content revisions, retained restoration pixels and per-class budgets. Mutation preserves the content referenced by older submissions. Deletion retires a logical identity while its snapshots remain owned by submitted work. Backends maintain their own allocation generations and upload revisions.
+
+A revision copies its source pixels unless their owner has frozen them. `DrawableSurface::freezePixels` declares pixels final: decoded sprite frames (native, team and HD layers), the sprite atlases and recoloured or silhouette clones once built. The surface then records its owner, weakly, in its SDL properties (`publishFrozenSurface`), and `RenderResources::copy` shares that surface instead of duplicating it (`TextureRevision::sharesOwnerPixels`), so the owner's pixels and the restoration snapshot are one allocation, which lives until both let go. SDL never copies the record to a duplicate, so only the frozen surface itself is shared. Every write through the surface (its drawing methods, `shiftHSV`, `setRes`, `loadImage`, terrain `takePixels`) thaws it first: it takes the pixels back when nothing shares them, else writes a copy, so a snapshot keeps exactly the pixels it was taken from. Marking a raw write on frozen pixels asserts in debug builds. A shared revision is admitted and charged exactly like a copy, the [snapshot limits](#snapshot-limits) included, so the same textures stay resident and only the memory is saved (exempting them kept more textures on the device, which spent the saving); `device_shared_bytes` reports the shared part of `device_snapshot_bytes`. Surfaces rewritten in place (terrain pages and atlases, overview pages, shadow masks, previews, skin pages) stay unfrozen and copied.
 
 `RenderDevice` owns submission, completion, capture and presentation. The software device and existing drawing adapter exercise the contract without hardware. Capture tickets retain frame identity, recording generation, dimensions, timestamps and semantic context; cancellation and telemetry stay bounded. A fake asynchronous device tests admission, retained revisions, deletion, cancellation and recovery.
 

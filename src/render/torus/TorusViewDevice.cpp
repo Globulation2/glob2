@@ -281,7 +281,11 @@ bool TorusView::drawDevice(const PresentationFrame &frame, GameGUI *gui, int tea
             // depth or second atlas. The completed main image covers progress.
             // Reserve bounded authored source chains and upload staging separately.
             // The platform's limits (smaller on phones), as the device enforces them.
-            const std::size_t targetBudget = GAGCore::platformRenderBudget().classLimit(GAGCore::TextureDescriptor::BudgetClass::TerrainPage);
+            // Tiles are snapshots their surfaces keep, so the registry's
+            // snapshot limits bind them too.
+            const std::size_t targetBudget = std::min(
+                GAGCore::platformRenderBudget().classLimit(GAGCore::TextureDescriptor::BudgetClass::TerrainPage),
+                resources.snapshotClassLimit(GAGCore::TextureDescriptor::BudgetClass::TerrainPage));
             const std::size_t deviceBudget = GAGCore::platformRenderBudget().total;
             constexpr std::size_t uploadReserve = 8u * 1024 * 1024;
             // The largest HD authored terrain block is ~22.4 MiB including
@@ -291,7 +295,7 @@ bool TorusView::drawDevice(const PresentationFrame &frame, GameGUI *gui, int tea
             for (const auto &tile : candidate) count += std::size_t(tile.textureW) * tile.textureH;
             const auto resident = std::min(deviceBudget, device.telemetry().resourceBytes);
             const auto deviceHeadroom = deviceBudget - resident;
-            const auto logicalHeadroom = resources.byteLimit() - std::min(resources.byteLimit(), resources.retainedBytes());
+            const auto logicalHeadroom = resources.admissibleBytes(GAGCore::TextureDescriptor::BudgetClass::TerrainPage);
             bool okay = !candidate.empty() && count <= targetBudget / 4 && count <= logicalHeadroom / 4 &&
                 deviceHeadroom >= uploadReserve + sourceReserve &&
                 count <= (deviceHeadroom - uploadReserve - sourceReserve) / 4 &&
