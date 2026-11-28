@@ -2963,6 +2963,69 @@ TEST_SUITE("TerrainPresentation")
 		for (const auto &copy : cache.copies)
 			CHECK(copy.chunk->span == cache.pageTiles);
 	}
+	TEST_CASE("a portable stand-in page never shows cells explored since it was composed [display]")
+	{
+		// Rapid camera jumps composed pages of one density early in a match;
+		// a later zoom drew them as stand-ins, with the cells explored since
+		// still black, until the view's own pages arrived.
+		glob2test::ScopedEnvironment hdPath("GLOB2_EXPERIMENT_TEXTURE_DIR",
+											highResolutionFixture().string().c_str());
+		glob2test::HeadlessGlobals globals({.display = true, .width = 256, .height = 256,
+			.screenFlags = Uint32(GAGCore::GraphicContext::PORTABLEGPU)});
+		REQUIRE(globals->gfx->backendSwitchStatus().active == GAGCore::RendererBackend::PortableSDL);
+		glob2test::HeadlessGame fixture({.wDec = 7, .hDec = 7});
+		GAGCore::Sprite::setHighResolution(true);
+		auto &map = fixture.game.map;
+		const Uint32 team = fixture.team->me;
+		map.unsetMapDiscovered();
+		map.setMapDiscovered(0, 0, 4, 16, team);
+		SceneMap scene;
+		glob2test::observeMap(map, scene);
+		SoftwareTerrainCache cache;
+		cache.deferBuilds = true;
+		const float screenPixel = 1.f / float(globals->gfx->getRasterScale());
+		const auto frame = [&](float zoom, int right, int bottom)
+		{
+			globals->gfx->beginMapTransform(zoom * screenPixel, 0, 0, 0, 0, 256, 256);
+			REQUIRE(cache.prepare(scene, *globals->terrain, 0, 0, right, bottom, 0, 0, team, false));
+			cache.draw(*globals->gfx);
+			globals->gfx->endMapTransform();
+		};
+		// The native page over the view, composed with most cells undiscovered.
+		for (Patience waiting; waiting();)
+		{
+			frame(1, 7, 7);
+			if (cache.pendingPages() == 0 && cache.complete() &&
+				std::all_of(cache.copies.begin(), cache.copies.end(), [&](const auto &copy)
+					{ return copy.chunk->scale == 1 && copy.chunk->downsample == 1; }))
+				break;
+			std::this_thread::sleep_for(std::chrono::milliseconds(1));
+		}
+		const auto undiscovered = [&](const SoftwareTerrainCache::Chunk &page)
+		{
+			return std::any_of(page.tiles.begin(), page.tiles.begin() + page.span * SoftwareTerrainCache::ChunkTiles,
+							   [](const auto &tile) { return !tile.discovered; });
+		};
+		REQUIRE(std::any_of(cache.chunks.begin(), cache.chunks.end(), [&](const auto &chunk)
+			{ return chunk->x == 0 && chunk->y == 0 && chunk->scale == 1 && undiscovered(*chunk); }));
+		// The team explores the rest, then the view zooms into HD before its pages compose.
+		map.setMapDiscovered(0, 0, map.getW(), map.getH(), team);
+		glob2test::observeMap(map, scene);
+		frame(3, 5, 5);
+		REQUIRE(cache.samplingResolution() == 4);
+		// Whatever stands in shows the cells as discovered, or the overview does.
+		for (const auto &copy : cache.copies)
+		{
+			CAPTURE(copy.chunk->scale);
+			CAPTURE(copy.chunk->downsample);
+			const int x0 = copy.clip.x / 32, y0 = copy.clip.y / 32;
+			const int x1 = std::min(copy.chunk->span, (copy.clip.x + copy.clip.w) / 32);
+			const int y1 = std::min(copy.chunk->span, (copy.clip.y + copy.clip.h) / 32);
+			for (int y = y0; y < y1; ++y)
+				for (int x = x0; x < x1; ++x)
+					CHECK(copy.chunk->tiles[y * SoftwareTerrainCache::ChunkTiles + x].discovered);
+		}
+	}
 	TEST_CASE("a portable jump to pages never composed draws the resident base, not the overview [display]")
 	{
 		glob2test::HeadlessGlobals globals({.display = true, .width = 256, .height = 256,

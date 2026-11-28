@@ -2828,6 +2828,41 @@ bool SoftwareTerrainCache::prepareAtResolution(const SceneMap &map, GAGCore::Spr
 				return true;
 			});
 		}
+		// Whether a composed page still shows the map as it is now: its
+		// terrain and its discovered cells. A page another density composed
+		// earlier, under less discovery, would otherwise stand in with
+		// undiscovered (black) cells where the map has been explored since.
+		// A page found current is stamped, so later frames skip the scan.
+		const auto showsMapNow = [&](Chunk &page) -> bool
+		{
+			if (page.seed != map.terrainSeed())
+				return false;
+			const int span = page.span;
+			if (page.recipeTerrainRevision != terrainRevision)
+			{
+				std::array<Uint32, SourceSpan * SourceSpan> sources{};
+				for (int y = -SourceHalo; y <= span + SourceHalo; ++y)
+					for (int x = -SourceHalo; x <= span + SourceHalo; ++x)
+						sources[(y + SourceHalo) * SourceSpan + x + SourceHalo] = map.vertexTerrainAt(page.x + x, page.y + y);
+				if (sources != page.sources)
+					return false;
+				page.recipeTerrainRevision = terrainRevision;
+			}
+			if (page.discoveryStamped && page.discoveryWhole == wholeMap &&
+				(wholeMap || (page.discoveryRevision == map.discoveryRevision() && page.discoveryTeams == visibleTeams)))
+				return true;
+			for (int y = 0; y < span; ++y)
+				for (int x = 0; x < span; ++x)
+					if ((wholeMap || map.isMapPartiallyDiscovered(page.x + x - 1, page.y + y - 1, page.x + x + 1,
+																  page.y + y + 1, visibleTeams)) !=
+						page.tiles[y * ChunkTiles + x].discovered)
+						return false;
+			page.discoveryRevision = map.discoveryRevision();
+			page.discoveryTeams = visibleTeams;
+			page.discoveryWhole = wholeMap;
+			page.discoveryStamped = true;
+			return true;
+		};
 		// The resident base page holding world tile (wx, wy), when it shows the
 		// map as it is now: a page whose terrain or discovered cells changed
 		// draws nothing and composes again.
@@ -2841,38 +2876,8 @@ bool SoftwareTerrainCache::prepareAtResolution(const SceneMap &map, GAGCore::Spr
 			Chunk *base = basePages[std::size_t(row) * baseColumns + column].get();
 			if (!base || !base->valid || !base->image)
 				return nullptr;
-			const int px = column * ChunkTiles, py = row * ChunkTiles;
-			if (base->seed != map.terrainSeed())
+			if (!showsMapNow(*base))
 				base->valid = false;
-			else if (base->recipeTerrainRevision != terrainRevision)
-			{
-				std::array<Uint32, SourceSpan * SourceSpan> sources{};
-				for (int y = -SourceHalo; y <= ChunkTiles + SourceHalo; ++y)
-					for (int x = -SourceHalo; x <= ChunkTiles + SourceHalo; ++x)
-						sources[(y + SourceHalo) * SourceSpan + x + SourceHalo] = map.vertexTerrainAt(px + x, py + y);
-				if (sources == base->sources)
-					base->recipeTerrainRevision = terrainRevision;
-				else
-					base->valid = false;
-			}
-			if (base->valid && !(base->discoveryWhole == wholeMap &&
-				(wholeMap || (base->discoveryRevision == map.discoveryRevision() && base->discoveryTeams == visibleTeams))))
-			{
-				for (int y = 0; y < ChunkTiles && base->valid; ++y)
-					for (int x = 0; x < ChunkTiles; ++x)
-						if ((wholeMap || map.isMapPartiallyDiscovered(px + x - 1, py + y - 1, px + x + 1, py + y + 1,
-																	  visibleTeams)) != base->tiles[y * ChunkTiles + x].discovered)
-						{
-							base->valid = false;
-							break;
-						}
-				if (base->valid)
-				{
-					base->discoveryRevision = map.discoveryRevision();
-					base->discoveryTeams = visibleTeams;
-					base->discoveryWhole = wholeMap;
-				}
-			}
 			return base->valid ? base : nullptr;
 		};
 		// The page at its nearest other density; never the view's own density.
@@ -2901,7 +2906,9 @@ bool SoftwareTerrainCache::prepareAtResolution(const SceneMap &map, GAGCore::Spr
 				}
 				else if ((chunk->x & ~(pageTiles - 1)) == wx && (chunk->y & ~(pageTiles - 1)) == wy)
 					cells = chunk->span * chunk->span;
-				if (!cells)
+				// Pages of other densities are checked only when their own
+				// density is in view: one stale since must not stand in.
+				if (!cells || !showsMapNow(*chunk))
 					continue;
 				auto &density = densities[{chunk->scale, chunk->downsample}];
 				density.first.push_back(chunk.get());
