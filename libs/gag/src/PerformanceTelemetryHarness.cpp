@@ -617,4 +617,108 @@ TEST_SUITE("PerformanceTelemetry")
 		CHECK_FALSE(c.history);
 		c.clock = clock;
 	}
+	TEST_CASE("memory sample: attributed and unattributed arithmetic, negative clamp, sources")
+	{
+		static GAGCore::ProcessMemory::Totals totals;
+		struct Owners
+		{
+			std::uint64_t telemetryless = 0;
+			unsigned calls = 0;
+		};
+		static const auto source = [](void *context, MemoryTally &out)
+		{
+			auto &owners = *static_cast<Owners *>(context);
+			++owners.calls;
+			// An owner and a subset of it: only the owner counts.
+			out.add(Id::MemoryTelemetry, owners.telemetryless);
+			out.set(Id::MemoryAttributed, 999999); // Derived: ignored
+		};
+		auto c = std::make_unique<Collector>();
+		c->clock = fakeClock;
+		c->memoryReader = [] { return totals; };
+		timeNs = 100;
+		c->reset();
+		c->output = false;
+		Owners owners{1000};
+		REQUIRE(registerMemorySource(source, &owners));
+		totals = {};
+		totals.footprint = std::uint64_t(1) << 30;
+		totals.heapInUse = std::uint64_t(1) << 29;
+		totals.peak = std::uint64_t(3) << 29;
+		glob2test::ScopedEnvironment gpu("GLOB2_PERF_MEMORY_GPU_IN_PROCESS", "0");
+		c->capture(1, true);
+		REQUIRE(c->history);
+		const auto &w = c->history->window(0).metrics;
+		const auto value = [&](Id id) { return w[unsigned(id)].time.maximum; };
+		const auto telemetry = value(Id::MemoryTelemetry);
+		CHECK(telemetry == 1000 + sizeof(Collector) + c->history->bytes());
+		CHECK(w[unsigned(Id::MemoryTelemetry)].calls == 1);
+		CHECK(value(Id::MemoryAttributed) == telemetry);
+		CHECK(value(Id::MemoryAttributed) + value(Id::MemoryUnattributed) == value(Id::MemoryFootprint));
+		CHECK(value(Id::MemoryNonHeap) == (std::uint64_t(1) << 29));
+		CHECK(value(Id::MemoryUnattributedHeap) == (std::uint64_t(1) << 29) - telemetry);
+		CHECK(value(Id::MemoryPeak) == (std::uint64_t(3) << 29));
+		CHECK(w[unsigned(Id::MemoryUnattributedNegative)].calls == 0);
+		CHECK(w[unsigned(Id::MemoryGPUDriver)].calls == 0); // absent, not zero
+		CHECK(w[unsigned(Id::MemorySample)].calls == 1);
+		CHECK(std::string(unit(unsigned(Id::MemoryFootprint))) == "bytes");
+		CHECK(std::string(unit(unsigned(Id::MemoryUnattributedNegative))) == "count");
+		CHECK(std::string(unit(unsigned(Id::MemorySample))) == "ns");
+		CHECK(std::string(category(unsigned(Id::MemoryFootprint))) == "memory");
+		CHECK(memoryRole(unsigned(Id::MemoryTelemetry)) == MemoryRole::Owner);
+		CHECK(memoryRole(unsigned(Id::Tick)) == MemoryRole::NotMemory);
+		// Double counting: attributed exceeds the footprint; clamp and count it.
+		owners.telemetryless = std::uint64_t(2) << 30;
+		timeNs += 1000;
+		c->capture(2, true);
+		const auto &late = c->history->window(1).metrics;
+		CHECK(late[unsigned(Id::MemoryUnattributed)].time.maximum == 0);
+		CHECK(late[unsigned(Id::MemoryUnattributedNegative)].calls == 1);
+		CHECK(late[unsigned(Id::MemoryUnattributedHeap)].time.maximum == 0);
+		CHECK(owners.calls == 2); // one sample per window
+		// An unregistered source stops contributing.
+		unregisterMemorySource(source, &owners);
+		timeNs += 1000;
+		c->capture(3, true);
+		CHECK(owners.calls == 2);
+		CHECK(c->history->window(2).metrics[unsigned(Id::MemoryTelemetry)].time.maximum ==
+			  sizeof(Collector) + c->history->bytes());
+		// Without an OS footprint, only what the sources report is recorded.
+		totals = {};
+		timeNs += 1000;
+		c->capture(4, true);
+		const auto &none = c->history->window(3).metrics;
+		CHECK(none[unsigned(Id::MemoryFootprint)].calls == 0);
+		CHECK(none[unsigned(Id::MemoryUnattributed)].calls == 0);
+		CHECK(none[unsigned(Id::MemoryAttributed)].calls == 1);
+	}
+	TEST_CASE("memory sample: GPU bytes count only where the process total contains them")
+	{
+		struct Gpu
+		{
+			static void source(void *, MemoryTally &out) { out.set(Id::RenderMemory, 0); }
+		};
+		CHECK(memoryRole(unsigned(Id::MemoryFootprint)) == MemoryRole::Total);
+		{
+			glob2test::ScopedEnvironment on("GLOB2_PERF_MEMORY_GPU_IN_PROCESS", "1");
+			CHECK(GAGCore::ProcessMemory::gpuInProcess());
+		}
+		{
+			glob2test::ScopedEnvironment off("GLOB2_PERF_MEMORY_GPU_IN_PROCESS", "0");
+			CHECK_FALSE(GAGCore::ProcessMemory::gpuInProcess());
+		}
+		(void)&Gpu::source;
+	}
+	TEST_CASE("the process memory reader reports this process on Linux")
+	{
+#if defined(__linux__)
+		const auto totals = GAGCore::ProcessMemory::read();
+		REQUIRE(totals.footprint);
+		CHECK(*totals.footprint > 1024 * 1024);
+		REQUIRE(totals.peak);
+		CHECK(*totals.peak >= *totals.footprint / 2);
+#else
+		(void)GAGCore::ProcessMemory::read();
+#endif
+	}
 }

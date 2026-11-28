@@ -1,4 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// PERF_SCOPE(id, name, stride): a duration in ns unless PerformanceTelemetry::unit says otherwise.
+// PERF_GAUGE(id, name, unit, role): a gauge sampled once per window with its unit and
+// memory role (see PerformanceTelemetry::MemoryRole). Includers that only define
+// PERF_SCOPE see gauges as stride-1 scopes. Append new lines: ids index exports.
+#ifndef PERF_GAUGE
+#define PERF_GAUGE(id, name, unit, role) PERF_SCOPE(id, name, 1)
+#define PERF_GAUGE_DEFAULTED
+#endif
 PERF_SCOPE(Loop, "loop", 1)
 PERF_SCOPE(Work, "loop.work", 1)
 PERF_SCOPE(Tick, "simulation.tick", 1)
@@ -322,3 +330,18 @@ PERF_SCOPE(GraphicsOwner, "compute.roles.graphics_owner", 1)
 PERF_SCOPE(GraphicsWorker, "compute.roles.graphics_worker", 1)
 PERF_SCOPE(SceneOwner, "compute.roles.scene_owner", 1)
 PERF_SCOPE(SceneWorker, "compute.roles.scene_worker", 1)
+PERF_SCOPE(MemorySample, "memory.sample", 1)
+PERF_GAUGE(MemoryFootprint, "memory.process.footprint", bytes, Total)
+PERF_GAUGE(MemoryPeak, "memory.process.peak", bytes, Total)
+PERF_GAUGE(MemoryHeapInUse, "memory.process.heap_in_use", bytes, Total)
+PERF_GAUGE(MemoryNonHeap, "memory.process.non_heap", bytes, Derived)
+PERF_GAUGE(MemoryGPUDriver, "memory.gpu.driver", bytes, Total)
+PERF_GAUGE(MemoryAttributed, "memory.attributed", bytes, Derived)
+PERF_GAUGE(MemoryUnattributed, "memory.unattributed", bytes, Derived)
+PERF_GAUGE(MemoryUnattributedHeap, "memory.unattributed.heap", bytes, Derived)
+PERF_GAUGE(MemoryUnattributedNegative, "memory.unattributed_negative", count, Derived)
+PERF_GAUGE(MemoryTelemetry, "memory.telemetry", bytes, Owner)
+#ifdef PERF_GAUGE_DEFAULTED
+#undef PERF_GAUGE
+#undef PERF_GAUGE_DEFAULTED
+#endif

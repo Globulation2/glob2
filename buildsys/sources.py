@@ -888,6 +888,7 @@ GAG_SOURCES = (
     'ParallelPresentationWork.cpp',
     'ThreadSupport.cpp',
     'PerformanceTelemetry.cpp',
+    'ProcessMemory.cpp',
     'BackgroundFileWriter.cpp',
     'Sha1.cpp',
     'RenderBackend.cpp',

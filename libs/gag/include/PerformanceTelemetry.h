@@ -8,6 +8,7 @@
 #include <string>
 #include <memory>
 #include <vector>
+#include <ProcessMemory.h>
 #include <limits>
 #include <utility>
 
@@ -83,6 +84,37 @@ struct Descriptor
 };
 const char *unit(unsigned id);
 const char *category(unsigned id);
+//! How a memory gauge enters the accounting. Total: an OS figure. Owner: bytes of the
+//! process total that one area owns, disjoint from every other owner and summed into
+//! memory.attributed. Gpu: device resources, attributed only where the process total
+//! contains them (GAGCore::ProcessMemory::gpuInProcess). Subset: an "of which" part of
+//! an owner, never summed. Derived: computed by the collector from the others.
+enum class MemoryRole : unsigned char
+{
+	NotMemory,
+	Total,
+	Owner,
+	Gpu,
+	Subset,
+	Derived
+};
+MemoryRole memoryRole(unsigned id);
+//! The figures memory sources report for one sample. Owner, Gpu and Subset gauges only.
+struct MemoryTally
+{
+	std::array<std::uint64_t, ScopeCount> bytes{};
+	std::array<bool, ScopeCount> present{};
+	void set(Id scope, std::uint64_t value);
+	void add(Id scope, std::uint64_t value);
+};
+//! Called on the main thread during each window's memory sample. A source reads only
+//! sizes, never changes what it measures, and must not register or unregister sources.
+using MemorySource = void (*)(void *context, MemoryTally &out);
+//! Bounded list (16); false when it is full. Main thread only.
+bool registerMemorySource(MemorySource source, void *context);
+//! Once it returns, the source is no longer called.
+void unregisterMemorySource(MemorySource source, void *context);
+using MemoryReader = GAGCore::ProcessMemory::Totals (*)();
 const Descriptor &descriptor(unsigned id);
 struct SlowTick
 {
@@ -117,6 +149,11 @@ struct Collector
 	std::string mode = "startup";
 	unsigned windowFlags = 0, totalFlags = 0;
 	Clock clock = now;
+	//! Process totals for the memory sample; tests inject their own.
+	MemoryReader memoryReader = GAGCore::ProcessMemory::read;
+	//! One memory sample per captured window: OS totals, registered sources and the
+	//! attributed and unattributed remainder.
+	bool sampleMemory = true;
 	std::unique_ptr<History> history;
 	std::array<SlowTick, 64> slowTicks{};
 	void slowTick(const SlowTick &tick);
@@ -144,6 +181,8 @@ struct Collector
 				   const std::string &newMode);
 	void presented();
 	void capture(std::uint64_t tick, bool force = false, bool final = false);
+	//! Record the memory gauges into the current window (capture calls it).
+	void recordMemory();
 	void describe(const std::string &metadata);
 	void write(std::ostream &out, const char *record, std::uint64_t tick, bool cumulative);
 };
