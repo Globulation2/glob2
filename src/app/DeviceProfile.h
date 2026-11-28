@@ -129,6 +129,9 @@ struct DeviceProfile
 	// Whether HD artwork is encoded as BC7 where the device samples it
 	// (GAGCore::AssetImage::bc7Wanted), set once at startup; value = threads.
 	DeviceDecision bc7Artwork() const;
+	// Performance telemetry history budget (PerformanceTelemetry::selectHistoryBytes):
+	// 8 MiB on Low, 16 MiB on Mid, 32 MiB on High. Applied once at startup.
+	unsigned perfHistoryMiB() const;
 	// Colonies in a new game, the player's included; 0 keeps the setup's own default.
 	int newGameColonies() const;
 	// key=value fields for performance telemetry and the startup log.
@@ -146,7 +149,8 @@ struct DeviceProfile
 	// cores, Android's ActivityManager) and honours GLOB2_DEVICE_TIER.
 	static const DeviceProfile &current();
 	// Startup: applies a --device-tier override, selects the render budget
-	// (GAGCore::selectPlatformRenderBudget) and, on desktop windowed runs,
+	// (GAGCore::selectPlatformRenderBudget) and the performance telemetry history
+	// budget (PerformanceTelemetry::selectHistoryBytes) and, on desktop windowed runs,
 	// starts the background Vulkan VRAM probe. Logs the profile once.
 	static void initialize(std::optional<DeviceTier> commandLine, bool probeVram);
 	// Non-blocking, once a frame: folds a finished VRAM probe into current().

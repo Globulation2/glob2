@@ -640,6 +640,9 @@ override decides it outright. `GLOB2_DEVICE_TIER=low|mid|high` or
 more hardware threads encode HD artwork as BC7 where the device samples it, others
 as BC3 (`DeviceProfile::bc7Artwork`, `hd_blocks=bc7|bc3` in telemetry; see
 [texture preparation](#runtime-backend-selection)); the tier does not change it.
+The tier also sizes the performance telemetry history: 8 MiB on Low, 16 MiB on Mid
+and 32 MiB on High (`DeviceProfile::perfHistoryMiB`, `perf_history_mib` in
+telemetry; see [history budget](../development/performance-telemetry.md#history-budget)).
 
 **Auto semantics.** Adaptive settings have an Auto state, and Auto is the
 default; Original and High resolution are explicit choices that the device never

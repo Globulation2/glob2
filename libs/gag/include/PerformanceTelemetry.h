@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include <array>
+#include <bit>
+#include <cstddef>
 #include <cstdint>
 #include <iosfwd>
 #include <string>
@@ -20,15 +22,37 @@ enum class Id : unsigned
 	Count
 };
 constexpr unsigned ScopeCount = static_cast<unsigned>(Id::Count);
+//! Histogram layout `pow2_half_cap40`: each power of two [2^(b-1), 2^b) is split at
+//! its midpoint into two slots, 2b and 2b+1. Slot 0 holds zero, slot 2 holds one,
+//! slot 2*MaxPower is the overflow slot for every value >= 2^(MaxPower-1), and the
+//! last slot stays empty so the lookup needs no branch.
+constexpr unsigned MaxPower = 40;
+constexpr unsigned HistogramSlots = 2 * MaxPower + 2;
+constexpr unsigned histogramSlot(std::uint64_t v)
+{
+	const unsigned width = unsigned(std::bit_width(v));
+	const unsigned b = width < MaxPower ? width : MaxPower;
+	const unsigned half = b >= 2 && b < MaxPower ? unsigned(v >> (b - 2)) & 1u : 0u;
+	return 2 * b + half;
+}
 struct Moments
 {
 	std::uint64_t count = 0, total = 0, maximum = 0;
 	double mean = 0, m2 = 0;
 	void add(std::uint64_t ns);
 	void merge(const Moments &other);
-	std::array<std::uint64_t, 65> histogram{};
+	std::array<std::uint64_t, HistogramSlots> histogram{};
+	//! Geometric middle of the slot holding the quantile, capped at maximum and never
+	//! below the slot's lower edge (about +-22% worst case).
 	std::uint64_t percentile(double fraction) const;
+	//! Upper edge of the slot holding the quantile, capped at maximum: an "at most" bound.
+	std::uint64_t percentileUpper(double fraction) const;
+	//! Histogram slot holding the quantile.
+	unsigned percentileSlot(double fraction) const;
 };
+//! Inclusive lower and upper edges of a histogram slot, and its reported middle.
+std::uint64_t slotLower(unsigned slot);
+std::uint64_t slotUpper(unsigned slot);
 struct Metric
 {
 	std::uint64_t calls = 0, self = 0;
@@ -134,15 +158,29 @@ struct Window
 	std::array<char, 24> mode{};
 	void merge(const Window &other);
 };
+//! History size budget. The device profile chooses it from the device tier before the
+//! first capture: the first choice stands, and returns false once a history exists
+//! (that session keeps its size; the next Collector::reset applies the choice).
+//! GLOB2_PERF_HISTORY_MIB (a positive integer) overrides it. Default 16 MiB.
+constexpr std::size_t DefaultHistoryBytes = 16 * 1024 * 1024;
+bool selectHistoryBytes(std::size_t bytes);
+std::size_t historyBytes();
+//! Forget the selection; tests only.
+void resetHistorySelectionForTesting();
+//! Windows retained in a history of the given size: at least 8, at most 65,535.
+std::size_t historyCapacity(std::size_t bytes);
 struct History
 {
-	static constexpr std::size_t ByteLimit = 12 * 1024 * 1024;
-	static constexpr std::size_t Capacity =
-		(ByteLimit - 64 * sizeof(SlowTick) - 128) / (sizeof(Window) + sizeof(std::uint16_t));
 	std::array<SlowTick, 64> slowTicks{};
 	std::size_t size = 0;
 	std::uint64_t revision = 0;
-	History();
+	explicit History(std::size_t byteLimit = historyBytes());
+	~History();
+	History(const History &) = delete;
+	History &operator=(const History &) = delete;
+	std::size_t capacity() const { return slots.size(); }
+	//! Heap and object bytes this history holds.
+	std::size_t bytes() const;
 	Window &window(std::size_t i) { return slots[order[i]]; }
 	const Window &window(std::size_t i) const { return slots[order[i]]; }
 	// Reserve a logical tail slot. The caller overwrites the complete window.
@@ -150,11 +188,9 @@ struct History
 	void append(Window &&value) { appendSlot() = std::move(value); }
 
   private:
-	std::array<Window, Capacity> slots{};
-	std::array<std::uint16_t, Capacity> order{};
+	std::vector<Window> slots;
+	std::vector<std::uint16_t> order;
 };
-static_assert(History::Capacity >= 8);
-static_assert(sizeof(History) <= 12 * 1024 * 1024);
 Collector &collector();
 //! Make collector() return c on the calling thread (null restores its own). The
 //! simulation thread records into a collector its runner owns, so the main thread

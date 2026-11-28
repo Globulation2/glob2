@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "Glob2Test.h"
+#include "ScopedEnvironment.h"
 #include <algorithm>
 #include <string>
 #include <cstdint>
@@ -278,7 +279,7 @@ TEST_SUITE("PerformanceTelemetry")
 		CHECK(latency);
 		CHECK(wall);
 	}
-	TEST_CASE("histogram merges preserve population and percentile upper bounds")
+	TEST_CASE("histogram merges preserve population and percentile estimates")
 	{
 		Moments a, b;
 		for (auto value : {0, 1, 2, 3, 100})
@@ -290,8 +291,106 @@ TEST_SUITE("PerformanceTelemetry")
 			count += n;
 		CHECK(count == 6);
 		CHECK(a.total == 306);
-		CHECK(a.percentile(.5) == 3);
-		CHECK(a.percentile(.99) == 200);
+		CHECK(a.percentile(.5) == 2); // [2, 2]: the slot holds one value (old layout: 3)
+		CHECK(a.percentileUpper(.5) == 2);
+		CHECK(a.percentile(.99) == 200); // capped at the maximum
+		CHECK(a.percentileUpper(.99) == 200);
+	}
+	TEST_CASE("histogram slots split each power of two at its midpoint and cap at 2^39")
+	{
+		const std::pair<std::uint64_t, unsigned> cases[] = {
+			{0, 0},	  {1, 2},	{2, 4},	  {3, 5},	{4, 6},	  {5, 6},	{6, 7},
+			{7, 7},	  {8, 8},	{11, 8},  {12, 9},	{15, 9},  {16, 10}, {23, 10},
+			{24, 11}, {31, 11}, {32, 12}, {(std::uint64_t(1) << 39) - 1, 79},
+			{std::uint64_t(1) << 39, 80}, {~std::uint64_t(0), 80}};
+		for (const auto &[value, slot] : cases)
+		{
+			CAPTURE(value);
+			CHECK(histogramSlot(value) == slot);
+			CHECK(slotLower(slot) <= value);
+			CHECK(value <= slotUpper(slot));
+		}
+		static_assert(HistogramSlots == 82);
+		static_assert(histogramSlot(~std::uint64_t(0)) < HistogramSlots - 1);
+		// Adjacent slots tile the whole range without gaps (slots 1 and 3 never hold values).
+		for (unsigned slot = 4; slot < 2 * MaxPower; ++slot)
+			CHECK(slotLower(slot + 1) == slotUpper(slot) + 1);
+	}
+	TEST_CASE("percentiles report the geometric middle within 22.5 percent and never exceed the maximum")
+	{
+		std::uint64_t state = 0x9e3779b97f4a7c15ULL;
+		const auto next = [&]
+		{
+			state ^= state << 13;
+			state ^= state >> 7;
+			state ^= state << 17;
+			return state;
+		};
+		for (unsigned trial = 0; trial < 2000; ++trial)
+		{
+			// One value per trial isolates the slot estimate from rank effects.
+			const auto value = (next() >> (next() % 60)) | 1;
+			Moments m;
+			m.add(value);
+			m.maximum = ~std::uint64_t(0); // the cap would hide the estimate
+			const auto estimate = m.percentile(.5);
+			CAPTURE(value);
+			CHECK(estimate >= slotLower(histogramSlot(value)));
+			if (value < (std::uint64_t(1) << 39))
+				CHECK(std::abs(double(estimate) - double(value)) <= 0.225 * double(value) + 1);
+		}
+		Moments many;
+		std::vector<std::uint64_t> values;
+		for (unsigned i = 0; i < 5000; ++i)
+		{
+			values.push_back(next() % 10000000 + 1);
+			many.add(values.back());
+		}
+		std::sort(values.begin(), values.end());
+		for (double f : {.5, .95, .99})
+		{
+			const auto truth = double(values[std::size_t(std::ceil(f * values.size())) - 1]);
+			CHECK(std::abs(double(many.percentile(f)) - truth) <= 0.225 * truth);
+			CHECK(many.percentile(f) <= many.maximum);
+			CHECK(many.percentileUpper(f) >= truth);
+			CHECK(many.percentileUpper(f) <= many.maximum);
+		}
+	}
+	TEST_CASE("merging histograms equals adding every value to one")
+	{
+		Moments a, b, all;
+		for (std::uint64_t v = 0; v < 4000; v += 7)
+		{
+			(v % 3 ? a : b).add(v * v);
+			all.add(v * v);
+		}
+		a.merge(b);
+		CHECK(a.histogram == all.histogram);
+		CHECK(a.count == all.count);
+		CHECK(a.total == all.total);
+		CHECK(a.maximum == all.maximum);
+	}
+	TEST_CASE("byte and count scopes export value percentiles and histograms")
+	{
+		auto c = std::make_unique<Collector>();
+		c->clock = fakeClock;
+		timeNs = 100;
+		c->reset();
+		c->output = false;
+		c->record(Id::RenderMemory, 1000);
+		c->record(Id::RenderMemory, 3000);
+		std::ostringstream out;
+		c->write(out, "GLOB2_PERF_SAMPLE", 1, false);
+		const auto text = out.str();
+		const auto line = text.substr(text.find("scope=render.resource_bytes"));
+		CHECK(line.find(" unit=bytes") != std::string::npos);
+		CHECK(line.find(" p50_value=") != std::string::npos);
+		CHECK(line.find(" p99_value=") != std::string::npos);
+		const auto h = line.find("histogram=\"");
+		REQUIRE(h != std::string::npos);
+		const auto end = line.find('"', h + 11);
+		const auto list = line.substr(h + 11, end - h - 11);
+		CHECK(std::count(list.begin(), list.end(), ',') == int(HistogramSlots) - 1);
 	}
 	TEST_CASE("slow ticks retain the largest observations across absorption and reset")
 	{
@@ -324,8 +423,14 @@ TEST_SUITE("PerformanceTelemetry")
 	}
 	TEST_CASE("bounded history compacts complete coverage without losing counts or moments")
 	{
-		auto history = std::make_unique<History>();
-		const auto n = History::Capacity * 4;
+		for (const std::size_t mib : {8, 16, 32})
+		{
+		CAPTURE(mib);
+		auto history = std::make_unique<History>(mib * 1024 * 1024);
+		const auto capacity = history->capacity();
+		CHECK(history->bytes() <= mib * 1024 * 1024);
+		CHECK(capacity >= mib * 4); // about 4 windows per MiB with today's scope count
+		const auto n = capacity * 4;
 		for (std::size_t i = 0; i < n; ++i)
 		{
 			Window w;
@@ -339,7 +444,7 @@ TEST_SUITE("PerformanceTelemetry")
 			m.cpuSamples = 1;
 			m.cpuNs = 4;
 			history->append(std::move(w));
-			CHECK(history->size <= History::Capacity);
+			CHECK(history->size <= capacity);
 		}
 		Moments combined;
 		std::uint64_t ticks = 0, calls = 0, cpu = 0, end = 0;
@@ -362,13 +467,55 @@ TEST_SUITE("PerformanceTelemetry")
 		CHECK(combined.count == n);
 		CHECK(combined.mean == 10);
 		CHECK(coarsened);
-		CHECK(sizeof(History) <= 12 * 1024 * 1024);
+		CHECK(history->size == capacity);
+		}
+	}
+	TEST_CASE("history capacity has a floor of eight windows and follows the byte budget")
+	{
+		CHECK(historyCapacity(0) == 8);
+		CHECK(historyCapacity(1024) == 8);
+		CHECK(historyCapacity(std::size_t(1) << 40) == 65535);
+		CHECK(historyCapacity(32u << 20) > historyCapacity(16u << 20));
+		CHECK(historyCapacity(16u << 20) > historyCapacity(8u << 20));
+		CHECK(std::make_unique<History>(1024)->capacity() == 8);
+	}
+	TEST_CASE("history budget: environment override, first choice stands, late choice waits for reset")
+	{
+		resetHistorySelectionForTesting();
+		{
+			glob2test::ScopedEnvironment env("GLOB2_PERF_HISTORY_MIB", "8");
+			CHECK(historyBytes() == 8u << 20);
+		}
+		CHECK(historyBytes() == DefaultHistoryBytes);
+		auto c = std::make_unique<Collector>();
+		c->clock = fakeClock;
+		timeNs = 100;
+		c->reset();
+		c->output = false;
+		c->capture(1, true);
+		REQUIRE(c->history);
+		CHECK(c->history->capacity() == historyCapacity(DefaultHistoryBytes));
+		// A history exists: the choice is refused for this session but kept.
+		CHECK_FALSE(selectHistoryBytes(32u << 20));
+		CHECK(c->history->capacity() == historyCapacity(DefaultHistoryBytes));
+		c->reset();
+		c->capture(2, true);
+		CHECK(c->history->capacity() == historyCapacity(32u << 20));
+		// The first choice stands.
+		CHECK_FALSE(selectHistoryBytes(8u << 20));
+		CHECK(historyBytes() == 32u << 20);
+		c.reset();
+		resetHistorySelectionForTesting();
+		CHECK(selectHistoryBytes(8u << 20));
+		CHECK(historyBytes() == 8u << 20);
+		resetHistorySelectionForTesting();
 	}
 	TEST_CASE("history compaction preserves surviving physical slots")
 	{
-		auto history = std::make_unique<History>();
-		std::array<const Window *, History::Capacity> addresses{};
-		for (std::size_t i = 0; i < History::Capacity; ++i)
+		auto history = std::make_unique<History>(8u << 20);
+		const auto capacity = history->capacity();
+		std::vector<const Window *> addresses(capacity);
+		for (std::size_t i = 0; i < capacity; ++i)
 		{
 			auto w = std::make_unique<Window>();
 			w->tickStart = i;
@@ -379,16 +526,16 @@ TEST_SUITE("PerformanceTelemetry")
 			addresses[i] = &history->window(i);
 		}
 		auto w = std::make_unique<Window>();
-		w->tickStart = History::Capacity;
-		w->tickEnd = History::Capacity + 1;
-		w->startNs = History::Capacity * 10;
-		w->endNs = (History::Capacity + 1) * 10;
+		w->tickStart = capacity;
+		w->tickEnd = capacity + 1;
+		w->startNs = capacity * 10;
+		w->endNs = (capacity + 1) * 10;
 		history->append(std::move(*w));
 		CHECK(&history->window(0) == addresses[0]);
 		CHECK(history->window(0).windows == 2);
-		for (std::size_t i = 1; i + 1 < History::Capacity; ++i)
+		for (std::size_t i = 1; i + 1 < capacity; ++i)
 			CHECK(&history->window(i) == addresses[i + 1]);
-		CHECK(&history->window(History::Capacity - 1) == addresses[1]);
+		CHECK(&history->window(capacity - 1) == addresses[1]);
 	}
 	TEST_CASE("capture fully overwrites recycled slots and late GPU lookup follows logical history")
 	{
@@ -400,7 +547,7 @@ TEST_SUITE("PerformanceTelemetry")
 		c->mode = "long previous mode";
 		c->budgetNs = 7;
 		c->presentationBudgetNs = 11;
-		for (std::size_t i = 0; i < History::Capacity; ++i)
+		const auto previousWindow = [&](std::size_t tick)
 		{
 			c->windowFlags = Suspended;
 			c->workBudget.add(15, 7);
@@ -408,13 +555,17 @@ TEST_SUITE("PerformanceTelemetry")
 			c->tickBudget.add(30, 7);
 			c->record(Id::GPUTime, 10);
 			timeNs += 1000000000ULL;
-			c->capture(i + 1, true);
-		}
+			c->capture(tick, true);
+		};
+		previousWindow(1);
+		const auto capacity = c->history->capacity();
+		for (std::size_t i = 1; i < capacity; ++i)
+			previousWindow(i + 1);
 		c->mode = "live";
 		c->budgetNs = 0;
 		c->presentationBudgetNs = 0;
 		timeNs += 1000000000ULL;
-		c->capture(History::Capacity + 1, true);
+		c->capture(capacity + 1, true);
 		const auto &tail = c->history->window(c->history->size - 1);
 		CHECK(tail.windows == 1);
 		CHECK(tail.flags == 0);
@@ -427,10 +578,10 @@ TEST_SUITE("PerformanceTelemetry")
 		std::array<char, 24> mode{};
 		std::copy_n("live", 4, mode.begin());
 		CHECK(tail.mode == mode);
-		for (std::size_t i = 0; i < History::Capacity * 2; ++i)
+		for (std::size_t i = 0; i < capacity * 2; ++i)
 		{
 			timeNs += 1000000000ULL;
-			c->capture(History::Capacity + 2 + i, true);
+			c->capture(capacity + 2 + i, true);
 		}
 		// After repeated compaction, logical ordering differs from physical slots.
 		// A delayed GPU result must still find the interval containing its timestamp.
@@ -440,7 +591,7 @@ TEST_SUITE("PerformanceTelemetry")
 		c->gpuResult(9, start, 300);
 		CHECK(c->history->window(1).metrics[unsigned(Id::GPUTime)].time.total == before + 300);
 		CHECK(c->history->window(c->history->size - 1).metrics[unsigned(Id::GPUTime)].calls == 0);
-		CHECK(c->total[unsigned(Id::GPUTime)].time.total == History::Capacity * 10 + 300);
+		CHECK(c->total[unsigned(Id::GPUTime)].time.total == capacity * 10 + 300);
 	}
 	TEST_CASE("one-second windows retain history without exports and late GPU samples update "
 			  "original windows")

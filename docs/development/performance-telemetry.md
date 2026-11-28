@@ -59,7 +59,7 @@ using gameplay RNG. This spreads sampling across periodic callers, but does not 
 estimate statistically unbiased for every workload.
 
 Each scope retains fixed-size online moments: count, integer total/maximum, mean, M2,
-and an integer duration histogram.
+and an integer histogram (layout below).
 There is no event log, per-event allocation, string lookup, or sorting. Nesting is bounded at
 64 timed scopes; player attribution retains at most 128 controller generations per session.
 Overflow reports dropped records/samples and continues the game normally.
@@ -384,7 +384,7 @@ Inclusive wall scopes overlap; do not sum parents and children. Exclusive wall
 views require complete child coverage.
 
 Windows close after 512 ticks or one second, on execution-mode changes, and at
-finalization. A fixed history allocation of at most 12 MiB preserves the entire
+finalization. A history allocated once per session preserves the entire
 session by merging the adjacent windows with the finest combined coverage, breaking
 ties by age. Retained windows occupy stationary slots: compaction moves only small
 logical-order indices and reuses the merged-away slot. Capture copies the current
@@ -395,7 +395,7 @@ modes. Window `boundaries` is a bit mask: 1 renderer/device generation change,
 elapsed time, not proof that the application was backgrounded. The 64 slowest owner ticks retain wall cost, required-join costs and phase
 deltas (orders, units, buildings, map, statistics, AI, world capture, checksums).
 The owner collector, simulation mailbox, simulation collector, shared worker sink,
-executor summaries and causal sidecars fit the remaining 4 MiB allowance, including
+executor summaries and causal sidecars fit a further 4 MiB allowance, including
 the retained decorative menu executor and bounded chart/GPU presentation storage.
 Timing banks are allocated before workers start: the serial menu needs only one,
 while the foreground executor reserves banks for its configured participants.
@@ -488,14 +488,51 @@ bounds each sample to 32 render passes; larger samples are marked invalid rather
 than reporting a truncated duration. Late results update the original retained
 window by timestamp, including a compacted window.
 
-### Performance export version 2
+### History budget
 
-Existing `GLOB2_PERF_*` records and fields retain their meaning. Schema records add
-units, category, source and aggregation information. Duration samples add
-approximate histogram upper-bound percentiles and a quoted
-comma-separated integer histogram (bucket zero is zero; bucket n covers
-`[2^(n-1), 2^n-1]`). Counter/gauge scopes use `total_value`, `mean_value` and
-`max_value` with their declared units rather than pretending bytes are nanoseconds.
+The history's size follows the device tier (`DeviceProfile::perfHistoryMiB`): 8 MiB
+on Low, 16 MiB on Mid and 32 MiB on High, about 35, 70 and 140 windows with today's
+scopes. `DeviceProfile::initialize` selects it with
+`PerformanceTelemetry::selectHistoryBytes` before the first capture; headless tools
+that never call it use the 16 MiB default, and `GLOB2_PERF_HISTORY_MIB=<n>` overrides
+both. The first choice stands. A choice made after a history exists is logged and
+applies from the next `Collector::reset`, so that session keeps its size. A
+history holds at least 8 and at most 65,535 windows. A smaller budget means a coarser
+timeline across the whole session, never a shorter one: charts and readers use each
+window's start and end, never an assumed window count. `GLOB2_DEVICE_PROFILE` and the
+startup log record the tier's choice as `perf_history_mib`.
+
+### Histogram layout
+
+Every scope, whatever its unit, keeps 82 histogram slots (`histogram_layout=pow2_half_cap40`).
+Each power of two `[2^(b-1), 2^b)` splits at its midpoint into slot `2b` (lower half) and
+slot `2b+1` (upper half): boundaries run 16, 24, 32, 48, 64, 96, 128, and so on. Slot 0
+holds zero, slot 2 holds one, and slot 80 is the overflow slot for every value of
+`2^39` or more (about nine minutes in nanoseconds, 512 GiB in bytes); slots 1, 3 and 81
+stay empty. The lookup is one count-leading-zeros instruction and a shift.
+
+Percentiles (`p50_ns`, `p95_ns`, `p99_ns`, `p50_value`...) report the geometric middle
+of the slot holding the quantile: `2^(b-1)*sqrt(1.5)` for a lower half and
+`2^(b-1)*sqrt(3)` for an upper half, capped at the maximum, rounded and never below
+the slot's lower edge; the overflow slot reports the maximum. The worst-case error is
+about 22% and the typical error 6-7%. The `*_upper_ns` fields keep the previous
+meaning, the slot's upper edge capped at the maximum, for checks that need an "at
+most" bound.
+
+### Performance export version 3
+
+Existing `GLOB2_PERF_*` records and fields retain their meaning, except that
+duration percentiles are now central estimates. Schema records (`schema_version=3`)
+add units, category, source and aggregation information, `histogram_layout` and
+`percentile=histogram_geometric_mid`. Duration samples add `p50_ns`/`p95_ns`/`p99_ns`,
+their `p50_upper_ns`/`p95_upper_ns`/`p99_upper_ns` upper bounds and a quoted
+comma-separated 82-slot histogram. Counter/gauge scopes use `total_value`, `mean_value`
+and `max_value` with their declared units rather than pretending bytes are nanoseconds,
+and add `p50_value`/`p95_value`/`p99_value` and the same histogram. Readers that index
+histogram slots read `histogram_layout`; schema records without it are version 2,
+whose 65 buckets are powers of two (bucket zero is zero; bucket n covers
+`[2^(n-1), 2^n-1]`) and whose percentiles are upper bounds. Windows merge slot by
+slot; one process uses one layout.
 Reserved CPU fields are unavailable in new wall-time records. Readers still preserve
 CPU fields in historical exports without reinterpreting them as wall time.
 

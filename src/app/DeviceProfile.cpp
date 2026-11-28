@@ -3,6 +3,7 @@
 
 #include <AssetLoader.h>
 #include <MobilePlatform.h>
+#include <PerformanceTelemetry.h>
 #include <RenderResources.h>
 #include <ThreadSupport.h>
 
@@ -104,6 +105,20 @@ DeviceDecision DeviceProfile::highResolutionArtwork() const
 	return {true, reason, reasonValue};
 }
 
+unsigned DeviceProfile::perfHistoryMiB() const
+{
+	switch (tier)
+	{
+	case DeviceTier::Low:
+		return 8;
+	case DeviceTier::Mid:
+		return 16;
+	case DeviceTier::High:
+		break;
+	}
+	return 32;
+}
+
 DeviceDecision DeviceProfile::largeRenderBudget() const
 {
 	if (inputs.browser)
@@ -198,7 +213,7 @@ std::string DeviceProfile::telemetryFields() const
 		<< " serial_runtime=" << int(inputs.serialRuntime) << " auto_map_size=" << (1 << newMapSize().shift)
 		<< " auto_colonies=" << newGameColonies()
 		<< " render_budget=" << (largeRenderBudget().on ? "large" : "standard")
-		<< " hd_blocks=" << (bc7Artwork().on ? "bc7" : "bc3");
+		<< " hd_blocks=" << (bc7Artwork().on ? "bc7" : "bc3") << " perf_history_mib=" << perfHistoryMiB();
 	return out.str();
 }
 
@@ -424,6 +439,10 @@ void DeviceProfile::initialize(std::optional<DeviceTier> commandLine, bool probe
 										  : (large ? GAGCore::RenderBudget::desktopLarge() : GAGCore::RenderBudget::desktop());
 		if (!GAGCore::selectPlatformRenderBudget(budget))
 			SDL_Log("Render budget already in use; keeping %s", GAGCore::RenderBudget::name(GAGCore::platformRenderBudget()));
+		// Before the first telemetry capture; a later choice applies from the next session.
+		if (!PerformanceTelemetry::selectHistoryBytes(std::size_t(s.profile->perfHistoryMiB()) * 1024 * 1024))
+			SDL_Log("Performance history budget already chosen; keeping %zu MiB",
+					PerformanceTelemetry::historyBytes() / (1024 * 1024));
 		// Before the first presentation device chooses its block format.
 		GAGCore::AssetImage::bc7Wanted = s.profile->bc7Artwork().on;
 	}

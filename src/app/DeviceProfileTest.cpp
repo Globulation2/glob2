@@ -199,6 +199,15 @@ TEST_SUITE("DeviceProfile")
 		CHECK(DeviceProfile::classify(inputs(16384, 6)).telemetryFields().find("hd_blocks=bc3") != std::string::npos);
 	}
 
+	TEST_CASE("performance history budget follows the tier")
+	{
+		CHECK(DeviceProfile::classify(inputs(16384), DeviceTier::Low).perfHistoryMiB() == 8);
+		CHECK(DeviceProfile::classify(inputs(16384), DeviceTier::Mid).perfHistoryMiB() == 16);
+		CHECK(DeviceProfile::classify(inputs(2048), DeviceTier::High).perfHistoryMiB() == 32);
+		CHECK(DeviceProfile::classify(inputs(16384), DeviceTier::Low).telemetryFields().find("perf_history_mib=8") !=
+			  std::string::npos);
+	}
+
 	TEST_CASE("telemetry fields record the tier and every input")
 	{
 		auto in = inputs(2765, 8, true);
