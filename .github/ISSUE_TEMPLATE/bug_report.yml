@@ -1,0 +1,68 @@
+name: Bug report
+description: Something in the game, the website's online service or a build doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please search [existing issues](https://github.com/Globulation2/glob2/issues) first.
+        For a security problem, contact the maintainers privately as described in the [security policy](https://github.com/Globulation2/glob2/blob/master/SECURITY.md) instead.
+        If the game crashed, the in-game **Report a Problem** entry in the main menu can send the crash details too.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The shortest sequence that shows the problem. Mention the map, number of players and game speed if they matter.
+      placeholder: |
+        1. Start a custom game on ...
+        2. ...
+        3. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Android
+        - iPhone or iPad
+        - Browser (app.glob2.online)
+        - Browser (another site, such as itch.io)
+        - Online service (accounts, rooms, ratings)
+        - Source build
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Game version
+      description: Shown in the main menu, or the commit for a source build.
+      placeholder: 0.11.9.2
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where you got the game
+      description: For example Microsoft Store, App Store, Snap, Flatpak, a download from glob2.online, or a distribution package.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Device and system
+      description: Operating system version, CPU or device model, graphics card, and browser if relevant.
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Logs, saves, replays or screenshots
+      description: Drag files here. A save, replay or map that reproduces the problem helps the most. Remove anything private first.
