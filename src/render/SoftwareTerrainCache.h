@@ -8,6 +8,7 @@
 #include <cmath>
 #include <array>
 #include <cstdint>
+#include <cstdlib>
 #include <limits>
 #include <map>
 #include <memory>
@@ -290,6 +291,9 @@ class SoftwareTerrainCache
 	}
 	struct KeyframeJob;
 	std::vector<std::shared_ptr<KeyframeJob>> keyframeJobs;
+	// Cancels a keyframe job: its queued task never runs, its slots stop
+	// waiting for it, and its reservation goes with its last reference.
+	void cancelKeyframeJob(KeyframeJob &);
 	// Uniform uncalmed animated cells share one keyframe per variant at each
 	// page density: by material, scale and reduction.
 	std::map<std::tuple<unsigned, int, int>, std::shared_ptr<KeyframeSet>> uniformKeyframes;
@@ -372,10 +376,36 @@ class SoftwareTerrainCache
     std::uint64_t gpuPageGeneration = 0;
 	// Pages composed by background workers while the view draws stand-ins.
 	std::vector<std::shared_ptr<TerrainPendingPage>> pending;
+public:
+	// What this cache's background composition still holds: pages and their
+	// pixel bytes, and keyframe items. A page or keyframe job charges it when
+	// launched and releases it in its destructor (Reservation), when the last
+	// queued task or worker drops it, not when the cache forgets it: a
+	// cancelled page still queued keeps its slot until its tasks go. Shared,
+	// so work outliving the cache releases safely.
+	struct InFlight
+	{
+		std::atomic<std::size_t> pages{0}, pageBytes{0}, keyframeItems{0};
+	};
+	struct InFlightUsage
+	{
+		std::size_t pages = 0, pageBytes = 0, keyframeItems = 0;
+	};
+	InFlightUsage inFlightUsage() const
+	{
+		return {inFlight->pages.load(), inFlight->pageBytes.load(), inFlight->keyframeItems.load()};
+	}
+private:
+	std::shared_ptr<InFlight> inFlight = std::make_shared<InFlight>();
+	// Cancellations since the last purge of the workers' queue.
+	bool purgeWanted = false;
+	std::uint64_t publishMismatches = 0;
+	void purgeCancelledWork();
 	bool incomplete = false;
 	// The last material snapshot given to workers (see prepareAtResolution).
 	std::shared_ptr<const TerrainVisual::Compositor::CpuMaterials> workerMaterials;
 	std::uint64_t materialsUsed = 0; // Frame of the last launch that used it.
+	std::uint64_t workerStillEpoch = 0; // stillEpoch() when workerMaterials was taken.
 	std::uint64_t resetGeneration = 0; // GraphicContext::renderResetGeneration last seen.
 	// A missing page found no build slot last frame, so animation refreshes wait.
 	bool coldBacklog = false;
@@ -432,6 +462,12 @@ class SoftwareTerrainCache
 		return {sharedKeyframeCells, calmOverlayCells, ownKeyframeCells, stillKeyframeCells, tornKeyframeCells};
 	}
 	std::size_t pendingPages() const { return pending.size(); }
+	//! Diagnostic: check each page composed in the background as it is
+	//! published (its size for its density, and its cells' recipes while the
+	//! terrain is unchanged), logging TERRAIN_PAGE_MISMATCH and counting
+	//! failures. On with GLOB2_TERRAIN_PAGE_CHECK=1; costs a describe per cell.
+	bool checkPublishedPages = std::getenv("GLOB2_TERRAIN_PAGE_CHECK") != nullptr;
+	std::uint64_t publishedPageMismatches() const { return publishMismatches; }
 	// Benchmark override for comparing stable page density with adaptive sampling.
 	int benchmarkDownsample = 0;
 	bool prepare(const SceneMap &, GAGCore::Sprite &, int left, int top, int right, int bottom,

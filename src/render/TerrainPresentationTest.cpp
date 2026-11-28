@@ -22,6 +22,7 @@
 #include "terrain/TerrainCatalogIO.h"
 #include "scene/SceneMap.h"
 #include "SoftwareTerrainCache.h"
+#include "BackgroundWork.h"
 #include "OverviewTerrainCache.h"
 #include <Toolkit.h>
 #include "MapRenderState.h"
@@ -50,6 +51,9 @@
 #include <algorithm>
 #include <chrono>
 #include <thread>
+#include <atomic>
+#include <random>
+#include <future>
 #include <set>
 #include <cstdio>
 #include <filesystem>
@@ -3004,6 +3008,123 @@ TEST_SUITE("TerrainPresentation")
 			CHECK(copy.chunk->resident);
 			CHECK(copy.chunk->downsample == 2);
 		}
+	}
+	TEST_CASE("a portable view's cancelled pages keep their slots until their queued tasks go [display]")
+	{
+		glob2test::HeadlessGlobals globals({.display = true, .width = 256, .height = 256,
+			.screenFlags = Uint32(GAGCore::GraphicContext::PORTABLEGPU)});
+		REQUIRE(globals->gfx->backendSwitchStatus().active == GAGCore::RendererBackend::PortableSDL);
+		const unsigned workers = BackgroundWork::workers();
+		if (!workers)
+		{
+			MESSAGE("No background workers: pages compose inline");
+			return;
+		}
+		glob2test::HeadlessGame fixture({.wDec = 7, .hDec = 7, .discovered = true});
+		SceneMap scene;
+		glob2test::observeMap(fixture.game.map, scene);
+		SoftwareTerrainCache cache;
+		cache.deferBuilds = true;
+		const auto frame = [&](int vx, int vy)
+		{
+			globals->gfx->beginMapTransform(1, 0, 0, 0, 0, 256, 256);
+			REQUIRE(cache.prepare(scene, *globals->terrain, 0, 0, 7, 7, vx, vy, fixture.team->me, true));
+			cache.draw(*globals->gfx);
+			globals->gfx->endMapTransform();
+		};
+		// Every worker held, so the view's pages stay queued.
+		std::promise<void> release;
+		std::shared_future<void> released = release.get_future().share();
+		std::atomic<unsigned> holding{0};
+		for (unsigned i = 0; i < workers; ++i)
+			BackgroundWork::submit([released, &holding] { ++holding; released.wait(); }, BackgroundWork::Priority::First);
+		while (holding < workers)
+			std::this_thread::yield();
+		struct Release
+		{
+			std::promise<void> &promise;
+			bool done = false;
+			~Release() { if (!done) promise.set_value(); }
+		} guard{release};
+		frame(0, 0);
+		auto usage = cache.inFlightUsage();
+		REQUIRE(usage.pages > 0);
+		CHECK(usage.pages == cache.pendingPages());
+		CHECK(usage.pageBytes > 0);
+		// Other references to the view's pages, standing in for workers that
+		// are composing them when the view leaves.
+		auto held = cache.pending;
+		// The view leaves for long enough that its pages are cancelled: their
+		// queued tasks go with the purge though no worker reached them, and
+		// only the held references keep those pages' slots and bytes.
+		for (int i = 0; i < 12; ++i)
+			frame(64, 64);
+		const auto cancelled = std::size_t(std::count_if(held.begin(), held.end(), [&](const auto &page)
+			{ return std::find(cache.pending.begin(), cache.pending.end(), page) == cache.pending.end(); }));
+		REQUIRE(cancelled > 0);
+		usage = cache.inFlightUsage();
+		CHECK(usage.pages == cache.pendingPages() + cancelled);
+		const auto bytesWithHeld = usage.pageBytes;
+		held.clear();
+		usage = cache.inFlightUsage();
+		CHECK(usage.pages == cache.pendingPages());
+		CHECK(usage.pageBytes < bytesWithHeld);
+		guard.done = true;
+		release.set_value();
+		for (Patience waiting; waiting() && cache.pendingPages();)
+		{
+			frame(64, 64);
+			std::this_thread::sleep_for(std::chrono::milliseconds(1));
+		}
+		CHECK(cache.pendingPages() == 0);
+		usage = cache.inFlightUsage();
+		CHECK(usage.pages == 0);
+		CHECK(usage.pageBytes == 0);
+	}
+	TEST_CASE("a portable view under a seeded random camera keeps few material snapshots alive [display]")
+	{
+		glob2test::ScopedEnvironment hdPath("GLOB2_EXPERIMENT_TEXTURE_DIR",
+											highResolutionFixture().string().c_str());
+		// One worker falls behind a camera that jumps every frame, as a fast
+		// replay's does: queued work then outlives the pages it was for.
+		glob2test::ScopedEnvironment oneWorker("GLOB2_BACKGROUND_RENDER_WORKERS", "1");
+		glob2test::HeadlessGlobals globals({.display = true, .width = 512, .height = 512,
+			.screenFlags = Uint32(GAGCore::GraphicContext::PORTABLEGPU)});
+		REQUIRE(globals->gfx->backendSwitchStatus().active == GAGCore::RendererBackend::PortableSDL);
+		glob2test::HeadlessGame fixture({.wDec = 7, .hDec = 7, .discovered = true});
+		GAGCore::Sprite::setHighResolution(true);
+		SceneMap scene;
+		glob2test::observeMap(fixture.game.map, scene);
+		const std::size_t before = TerrainVisual::Compositor::cpuSnapshotUsage().generations;
+		std::size_t most = 0;
+		{
+			SoftwareTerrainCache cache;
+			cache.deferBuilds = true;
+			cache.checkPublishedPages = true;
+			const float screenPixel = 1.f / float(globals->gfx->getRasterScale());
+			std::mt19937 random(7);
+			for (int step = 0; step < 300; ++step)
+			{
+				// A random place at a random density (native to HD), the
+				// animation clock running.
+				const int vx = int(random() % 128), vy = int(random() % 128), pick = int(random() % 4);
+				const float zoom = float(pick + 1);
+				const int span = 512 / 32 / (pick + 1) + 1;
+				globals->gfx->beginMapTransform(zoom * screenPixel, 0, 0, 0, 0, 512, 512);
+				REQUIRE(cache.prepare(scene, *globals->terrain, 0, 0, span, span, vx, vy, fixture.team->me, true,
+									  AnimationTime{step * 3}));
+				cache.draw(*globals->gfx);
+				globals->gfx->endMapTransform();
+				most = std::max(most, TerrainVisual::Compositor::cpuSnapshotUsage().generations - before);
+				const auto usage = cache.inFlightUsage();
+				CHECK(usage.pageBytes <= 64u * 1024 * 1024 + 16u * 1024 * 1024);
+				CHECK(usage.keyframeItems <= 8192u + 2048u);
+			}
+			CHECK(cache.publishedPageMismatches() == 0);
+		}
+		GAGCore::Sprite::finishHighResolution();
+		MESSAGE("most live material snapshots: " << most);
+		CHECK(most <= 6);
 	}
 	TEST_CASE("portable pages without HD artwork sample coverage at the display density [display]")
 	{

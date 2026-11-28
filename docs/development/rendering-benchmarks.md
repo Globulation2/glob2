@@ -531,6 +531,7 @@ and as `RENDER_MEMORY` when a pass ends:
 | `cpu_high_resolution_bytes` | The HD artwork share of those pixels |
 | `cpu_prepared_bytes` | Upload staging not yet released: converted pixels, mip chains, compressed blocks |
 | `cpu_compositor_bytes` | The terrain compositor's own copies of material pixels |
+| `cpu_compositor_pinned_generations`, `cpu_compositor_pinned_bytes` | Terrain material snapshots (`Compositor::CpuMaterials`) still alive anywhere in the process, and the distinct texture bytes they hold, shared pixels counted once (including those the compositor still holds); a count far above the handful the portable renderer's keys and pages use means queued work is pinning old generations |
 | `gpu_surface_bytes` | Sprite and atlas textures |
 | `gpu_array_bytes` | Texture-array pages, which duplicate their source textures |
 | `gpu_direct_terrain_bytes`, `gpu_terrain_page_bytes` | Direct terrain atlases and composed terrain pages |
