@@ -84,10 +84,18 @@ def prepare(glob2):
 class Game:
     """The MCP client of one game window."""
 
-    def __init__(self, port):
+    def __init__(self, port, pid=None):
         self.bridge = mcp_stdio.Bridge(f'http://127.0.0.1:{port}/mcp', timeout=30)
         self.token = None
         self.calls = 0
+        self.pid = pid
+        self.focus_retries = 0
+
+    def raise_window(self):
+        """Bring the game back in front; the MCP server cancels input while it lacks focus."""
+        if sys.platform == 'darwin' and self.pid:
+            subprocess.run(['osascript', '-e', 'tell application "System Events" to set frontmost of '
+                            f'(first process whose unix id is {self.pid}) to true'], capture_output=True)
 
     def wait_ready(self, process, timeout=120):
         deadline = time.monotonic() + timeout
@@ -101,19 +109,26 @@ class Game:
                 time.sleep(0.5)
         raise TimeoutError('The game never answered on its MCP port')
 
-    def call(self, name, **arguments):
+    def call(self, name, attempts=10, **arguments):
         if self.token is not None and name not in ('ui_status', 'ui_acquire_control'):
             arguments.setdefault('token', self.token)
-        self.calls += 1
-        reply = self.bridge.forward({'jsonrpc': '2.0', 'id': self.calls, 'method': 'tools/call',
-                                     'params': {'name': name, 'arguments': arguments}})
-        if not reply or 'error' in reply:
-            raise RuntimeError(f'{name}: {reply}')
-        result = reply.get('result', {})
-        content = result.get('structuredContent', {})
-        if result.get('isError'):
+        for attempt in range(attempts):
+            self.calls += 1
+            reply = self.bridge.forward({'jsonrpc': '2.0', 'id': self.calls, 'method': 'tools/call',
+                                         'params': {'name': name, 'arguments': arguments}})
+            if not reply or 'error' in reply:
+                raise RuntimeError(f'{name}: {reply}')
+            result = reply.get('result', {})
+            content = result.get('structuredContent', {})
+            if not result.get('isError'):
+                return content, result
+            # Another window took focus: the server cancelled this input but kept our lease.
+            if 'focus' in str(content) and attempt + 1 < attempts:
+                self.focus_retries += 1
+                self.raise_window()
+                time.sleep(0.5)
+                continue
             raise RuntimeError(f'{name}: {content or result}')
-        return content, result
 
     def acquire(self, attempts=20):
         """Take control, retrying while the window has not settled (focus changes cancel input)."""
@@ -235,11 +250,14 @@ def run_renderer(args, renderer, port, directory):
     log = directory / 'game.log'
     rng = random.Random(args.seed)
     footprints, started, ended = [], time.monotonic(), None
+    jumps = skipped = 0
+    game = None
     with log.open('w') as output:
         process = subprocess.Popen(command, cwd=ROOT, env=environment, stdout=output, stderr=subprocess.STDOUT)
         try:
-            game = Game(port)
+            game = Game(port, process.pid)
             game.wait_ready(process)
+            game.raise_window()
             game.acquire()
             # The spectator panel holds the fog switch; the replay may already be playing.
             for _ in range(20):
@@ -260,26 +278,46 @@ def run_renderer(args, renderer, port, directory):
                 elapsed = step - started
                 if elapsed >= next_check:
                     next_check = elapsed + 2
-                    if game.control('continue')[1] is not None:  # The replay-ended dialog.
-                        ended = elapsed
-                        break
+                    try:
+                        if game.control('continue')[1] is not None:  # The replay-ended dialog.
+                            ended = elapsed
+                            break
+                    except RuntimeError as error:
+                        print(f'{renderer}: end check skipped: {error}', file=sys.stderr)
                     footprint = process_footprint(process.pid)
                     if footprint:
                         footprints.append(footprint)
                 if args.screenshot_seconds and elapsed >= next_shot:
                     next_shot = elapsed + args.screenshot_seconds
-                    game.screenshot(directory / f'shot_{int(elapsed):04d}.png')
-                # A random spot of the map, then a random absolute zoom.
-                game.call('ui_click', x=mx + rng.randrange(mw), y=my + rng.randrange(mh))
+                    try:
+                        game.screenshot(directory / f'shot_{int(elapsed):04d}.png')
+                    except RuntimeError as error:
+                        print(f'{renderer}: screenshot skipped: {error}', file=sys.stderr)
+                # A random spot of the map, then a random absolute zoom. The
+                # camera path is drawn before any input, so a skipped step
+                # leaves the rest of the path unchanged.
+                spot = (mx + rng.randrange(mw), my + rng.randrange(mh))
                 x, y = vx + vw // 8 + rng.randrange(vw * 3 // 4), vy + vh // 8 + rng.randrange(vh * 3 // 4)
-                game.call('ui_scroll', x=x, y=y, dy=-ZOOM_OUT_STEPS)
                 steps = rng.randint(0, ZOOM_IN_STEPS)
-                if steps:
-                    game.call('ui_scroll', x=x, y=y, dy=steps)
-                if rng.random() < 0.02:
-                    game.call('ui_renew_control')
+                renew = rng.random() < 0.02
+                try:
+                    game.call('ui_click', x=spot[0], y=spot[1])
+                    game.call('ui_scroll', x=x, y=y, dy=-ZOOM_OUT_STEPS)
+                    if steps:
+                        game.call('ui_scroll', x=x, y=y, dy=steps)
+                    if renew:
+                        game.call('ui_renew_control')
+                    jumps += 1
+                except RuntimeError as error:
+                    if process.poll() is not None:
+                        break
+                    skipped += 1
+                    print(f'{renderer}: camera step skipped: {error}', file=sys.stderr)
                 time.sleep(max(0.0, args.step_ms / 1000 - (time.monotonic() - step)))
-            game.screenshot(directory / 'final.png')
+            try:
+                game.screenshot(directory / 'final.png')
+            except RuntimeError as error:
+                print(f'{renderer}: final screenshot skipped: {error}', file=sys.stderr)
         finally:
             if process.poll() is None:
                 process.terminate()
@@ -289,7 +327,8 @@ def run_renderer(args, renderer, port, directory):
                     process.kill()
     summary = summarize(log.read_text(errors='replace'), footprints)
     summary.update(renderer=renderer, seconds=round((ended or time.monotonic() - started), 1),
-                   replay_finished=ended is not None, command=[str(part) for part in command])
+                   replay_finished=ended is not None, camera_jumps=jumps, skipped_steps=skipped,
+                   focus_retries=game.focus_retries if game else 0, command=[str(part) for part in command])
     if not args.keep_profile:
         shutil.rmtree(profile, ignore_errors=True)
     return summary
@@ -310,7 +349,8 @@ def table(results, baseline=None):
             cells += [mib(summary['peaks'].get(key)), mib(summary['plateau'].get(key))]
             lines.append('| ' + ' | '.join(cells) + ' |')
         note = 'replay finished' if summary.get('replay_finished') else 'stopped at --max-seconds'
-        lines += [f'\n{summary.get("samples", 0)} reports over {summary.get("seconds")} s ({note})\n']
+        lines += [f'\n{summary.get("samples", 0)} reports over {summary.get("seconds")} s ({note}); '
+                  f'{summary.get("camera_jumps", 0)} camera jumps, {summary.get("skipped_steps", 0)} skipped\n']
     return '\n'.join(lines)
 
 
@@ -338,14 +378,22 @@ def main():
     if not Path(args.replay).exists():
         raise SystemExit(f'{args.replay} is missing; pass --prepare to record the standard match')
     directory = OUTPUT / args.label
+    directory.mkdir(parents=True, exist_ok=True)
     results = {}
     for index, renderer in enumerate(filter(None, args.renderers.split(','))):
-        results[renderer] = run_renderer(args, renderer, args.port + index, directory / renderer)
+        try:
+            results[renderer] = run_renderer(args, renderer, args.port + index, directory / renderer)
+        except Exception as error:  # One renderer's failure must not discard the others.
+            print(f'{renderer}: failed: {error}', file=sys.stderr)
+            continue
         print(f'{renderer}: peak footprint {results[renderer]["peaks"].get("footprint_bytes", 0) / MIB:,.0f} MiB',
               file=sys.stderr)
-    (directory / 'summary.json').write_text(json.dumps(
-        {'binary': str(args.binary), 'replay': str(args.replay), 'speed': args.speed, 'step_ms': args.step_ms,
-         'seed': args.seed, 'renderers': results}, indent=2) + '\n')
+        # Saved after each renderer, so a later failure keeps finished results.
+        (directory / 'summary.json').write_text(json.dumps(
+            {'binary': str(args.binary), 'replay': str(args.replay), 'speed': args.speed, 'step_ms': args.step_ms,
+             'seed': args.seed, 'renderers': results}, indent=2) + '\n')
+    if not results:
+        raise SystemExit('No renderer finished')
     baseline = None
     if args.compare:
         baseline = json.loads((OUTPUT / args.compare / 'summary.json').read_text())['renderers']

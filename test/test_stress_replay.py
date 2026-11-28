@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 import sys
 import unittest
+import unittest.mock
 
 TOOL = Path(__file__).resolve().parents[1] / 'tools/rendering/stress_replay.py'
 spec = importlib.util.spec_from_file_location('stress_replay', TOOL)
@@ -64,6 +65,43 @@ class SpeedTests(unittest.TestCase):
     def test_unknown_speed_is_an_error(self):
         with self.assertRaises(RuntimeError):
             stress.set_speed(FakeGame(0), '3x')
+
+
+class FakeBridge:
+    """Replies with the queued results in turn, recording each request's arguments."""
+
+    def __init__(self, *results):
+        self.results = list(results)
+        self.requests = []
+
+    def forward(self, message):
+        self.requests.append(message['params']['arguments'])
+        return {'jsonrpc': '2.0', 'id': message['id'], 'result': self.results.pop(0)}
+
+
+class CallTests(unittest.TestCase):
+    def game(self, *results):
+        game = stress.Game(1)
+        game.bridge = FakeBridge(*results)
+        game.token = 'lease'
+        game.raise_window = lambda: None
+        return game
+
+    def test_focus_loss_retries_the_same_input(self):
+        cancelled = {'isError': True, 'structuredContent': {'error': 'Input cancelled on window focus loss; '
+                                                                     'controller lease retained'}}
+        game = self.game(cancelled, {'structuredContent': {'ok': True}})
+        with unittest.mock.patch.object(stress.time, 'sleep'):
+            content, _ = game.call('ui_click', x=3, y=4)
+        self.assertEqual(content, {'ok': True})
+        self.assertEqual(game.focus_retries, 1)
+        self.assertEqual(game.bridge.requests, [{'x': 3, 'y': 4, 'token': 'lease'}] * 2)
+
+    def test_other_tool_errors_are_not_retried(self):
+        game = self.game({'isError': True, 'structuredContent': {'error': 'Unknown control'}})
+        with self.assertRaises(RuntimeError):
+            game.call('ui_act', key='missing')
+        self.assertEqual(len(game.bridge.requests), 1)
 
 
 class SummaryTests(unittest.TestCase):
