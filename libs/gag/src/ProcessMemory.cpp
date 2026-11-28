@@ -11,7 +11,6 @@
 #include <windows.h>
 #include <psapi.h>
 #elif defined(__EMSCRIPTEN__)
-#include <emscripten/heap.h>
 #include <malloc.h>
 #else
 #include <sys/resource.h>
@@ -148,7 +147,8 @@ Totals read()
 		totals.peak = std::uint64_t(counters.PeakWorkingSetSize);
 	}
 #elif defined(__EMSCRIPTEN__)
-	totals.footprint = std::uint64_t(emscripten_get_heap_size());
+	// The wasm linear memory, in 64 KiB pages; a compiler builtin, not a browser API.
+	totals.footprint = std::uint64_t(__builtin_wasm_memory_size(0)) * 65536;
 	const struct mallinfo info = mallinfo();
 	totals.heapInUse = std::uint64_t(unsigned(info.uordblks));
 #elif defined(__APPLE__)
