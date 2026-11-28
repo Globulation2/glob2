@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report this. Please search [existing issues](https://github.com/Globulation2/glob2/issues) first.
-        For a security problem, use [private reporting](https://github.com/Globulation2/glob2/security/advisories/new) instead.
+        For a security problem, contact the maintainers privately as described in the [security policy](https://github.com/Globulation2/glob2/blob/master/SECURITY.md) instead.
         If the game crashed, the in-game **Report a Problem** entry in the main menu can send the crash details too.
   - type: textarea
     id: what-happened

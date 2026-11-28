@@ -5,9 +5,15 @@ before anyone can use them against players.
 
 ## Report a vulnerability
 
-Use GitHub's private reporting:
-[open a security advisory](https://github.com/Globulation2/glob2/security/advisories/new).
-Only you and the maintainers can see it. Include:
+Contact the maintainers privately:
+
+- **Email:** bradley.allen.arsenault@gmail.com, with "Globulation 2 security"
+  in the subject.
+- **Discord:** send a direct message to a maintainer on the
+  [Globulation 2 server](https://discord.gg/rQn3Br6AFA). Ask in a public channel
+  who to message if you're unsure, but keep the details private.
+
+Include:
 
 - what an attacker can do, and what they need first (a crafted map, save or
   replay, a malicious room or relay message, an account on the online service);
@@ -15,8 +21,8 @@ Only you and the maintainers can see it. Include:
   online service), or the commit for a source build;
 - steps or a minimal file that reproduces it.
 
-A maintainer replies in the advisory, works on the fix there with you, and
-can credit you in the advisory once it is published.
+A maintainer replies privately, works with you on the fix, and can credit you
+in the release notes once it ships.
 Please don't test against other players' accounts or data, and don't run load
 or denial-of-service tests against `app.glob2.online`.
 
