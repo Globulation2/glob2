@@ -58,6 +58,8 @@ GAUGES = (
     ('device_retained_bytes', '  of which retained for released pixels'),
     ('device_resource_bytes', 'Render device resources'),
     ('cpu_compositor_bytes', 'Terrain compositor copies'),
+    ('cpu_compositor_pinned_bytes', 'Terrain material snapshots alive'),
+    ('cpu_compositor_pinned_generations', '  snapshot generations (count)'),
     ('cpu_terrain_page_bytes', 'Terrain page CPU bytes'),
     ('gpu_backend_texture_bytes', 'Portable renderer textures'),
 )
@@ -335,8 +337,11 @@ def run_renderer(args, renderer, port, directory):
 
 
 def table(results, baseline=None):
-    def mib(value):
-        return 'n/a' if value is None else f'{value / MIB:,.0f}'
+    def mib(value, key=''):
+        if value is None:
+            return 'n/a'
+        # Counts, not bytes, print as they are.
+        return f'{value:,}' if key.endswith('_generations') else f'{value / MIB:,.0f}'
     lines = []
     for renderer, summary in results.items():
         before = (baseline or {}).get(renderer)
@@ -345,8 +350,8 @@ def table(results, baseline=None):
         for key, name in GAUGES:
             cells = [name]
             if before:
-                cells += [mib(before['peaks'].get(key)), mib(before['plateau'].get(key))]
-            cells += [mib(summary['peaks'].get(key)), mib(summary['plateau'].get(key))]
+                cells += [mib(before['peaks'].get(key), key), mib(before['plateau'].get(key), key)]
+            cells += [mib(summary['peaks'].get(key), key), mib(summary['plateau'].get(key), key)]
             lines.append('| ' + ' | '.join(cells) + ' |')
         note = 'replay finished' if summary.get('replay_finished') else 'stopped at --max-seconds'
         lines += [f'\n{summary.get("samples", 0)} reports over {summary.get("seconds")} s ({note}); '
