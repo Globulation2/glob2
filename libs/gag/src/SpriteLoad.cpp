@@ -314,6 +314,8 @@ bool SpriteLoad::pollUntil(std::chrono::steady_clock::time_point deadline) {
             const bool exclusive = impl->pixels.use_count() == 1 && image.use_count() == 1;
             const bool prepareGPU = !Sprite::highResolutionDeferred(impl->name) && !impl->pixels->atlas;
             auto result = DrawableSurface::fromAssetImage(*image, exclusive, prepareGPU);
+            // Decoded frames are final: device snapshots share their pixels.
+            result->freezePixels();
             if (prepareGPU) result->prepareTexture();
             return result.release();
         };
@@ -347,6 +349,7 @@ bool SpriteLoad::pollUntil(std::chrono::steady_clock::time_point deadline) {
         auto lease=modern?reserveSpriteAtlasMemory(std::size_t(pixels->pitch)*pixels->h):nullptr;
         if(legacy || lease) {
             auto atlas=DrawableSurface::fromAssetImage(*impl->pixels->atlas,impl->pixels.use_count()==1,legacy);
+            atlas->freezePixels(); // Replaced whole, never written in place.
 #ifdef HAVE_OPENGL
             if(legacy)atlas->uploadToTexture();
 #endif

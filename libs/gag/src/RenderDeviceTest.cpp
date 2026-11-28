@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "Glob2Test.h"
 #include <RenderDevice.h>
+#include <SDLGraphicContext.h>
 #include <deque>
 #include <array>
 #include <cstring>
@@ -817,5 +818,102 @@ TEST_SUITE("RenderDevice")
         device->reset();
         CHECK_FALSE(device->pollCapture(result));
         CHECK(device->telemetry().captureDrops == 3);
+    }
+}
+
+TEST_SUITE("FrozenPixels")
+{
+    TEST_CASE("a frozen owner's restoration snapshot shares its pixels and outlives the owner")
+    {
+        RenderResources resources;
+        auto *owner = new DrawableSurface(4, 4);
+        paint(owner->getSDLSurface(), 10, 20, 30);
+        owner->markPixelsChanged();
+        owner->freezePixels();
+        REQUIRE(owner->pixelsFrozen());
+        const auto handle = resources.create(owner->getSDLSurface(), owner->contentRevision());
+        REQUIRE(handle);
+        auto snapshot = resources.snapshot(handle);
+        CHECK(snapshot->sharesOwnerPixels);
+        CHECK(snapshot->pixels.get() == owner->getSDLSurface());
+        // Charged like a copy, so admission is unchanged, and counted as shared.
+        CHECK(resources.retainedBytes() == std::size_t(snapshot->pixels->pitch) * 4);
+        CHECK(resources.sharedBytes() == resources.retainedBytes());
+        delete owner;
+        // The snapshot keeps the pixels for a later restore.
+        CHECK(pixel(snapshot->pixels.get(), 0).g == 20);
+        snapshot.reset();
+        CHECK(resources.erase(handle));
+        CHECK(resources.retainedBytes() == 0);
+        CHECK(resources.sharedBytes() == 0);
+    }
+    TEST_CASE("writing a frozen owner leaves its shared snapshots with the pixels they were taken from")
+    {
+        RenderResources resources;
+        DrawableSurface owner(4, 4);
+        paint(owner.getSDLSurface(), 10, 20, 30);
+        owner.freezePixels();
+        const auto handle = resources.create(owner.getSDLSurface(), owner.contentRevision());
+        const auto before = resources.snapshot(handle);
+        REQUIRE(before->sharesOwnerPixels);
+        // A draw into the owner thaws it: it writes a copy of its own.
+        owner.drawFilledRect(0, 0, 4, 4, Color(200, 100, 50));
+        CHECK_FALSE(owner.pixelsFrozen());
+        CHECK(owner.getSDLSurface() != before->pixels.get());
+        CHECK(pixel(before->pixels.get(), 0).r == 10);
+        Uint8 r, g, b, a;
+        REQUIRE(SDL_ReadSurfacePixel(owner.getSDLSurface(), 0, 0, &r, &g, &b, &a));
+        CHECK(r == 200);
+        // Unfrozen pixels are copied, as before.
+        REQUIRE(resources.update(handle, owner.getSDLSurface(), owner.contentRevision()));
+        const auto after = resources.snapshot(handle);
+        CHECK_FALSE(after->sharesOwnerPixels);
+        CHECK(after->pixels.get() != owner.getSDLSurface());
+        CHECK(pixel(after->pixels.get(), 0).r == 200);
+        CHECK(resources.sharedBytes() == std::size_t(before->pixels->pitch) * 4);
+    }
+    TEST_CASE("a thaw with no snapshot sharing the pixels takes them back without a copy")
+    {
+        DrawableSurface owner(4, 4);
+        owner.freezePixels();
+        SDL_Surface *pixels = owner.getSDLSurface();
+        CHECK(frozenSurfaceOwner(pixels).get() == pixels);
+        owner.drawPixel(1, 1, Color(1, 2, 3));
+        CHECK_FALSE(owner.pixelsFrozen());
+        CHECK(owner.getSDLSurface() == pixels);
+        CHECK_FALSE(frozenSurfaceOwner(pixels));
+    }
+    TEST_CASE("only the frozen surface itself is shared, never a copy of it")
+    {
+        DrawableSurface owner(4, 4);
+        owner.freezePixels();
+        Surface copy(SDL_DuplicateSurface(owner.getSDLSurface()), SDL_DestroySurface);
+        REQUIRE(copy);
+        CHECK_FALSE(frozenSurfaceOwner(copy.get()));
+        RenderResources resources;
+        const auto handle = resources.create(copy.get(), 1);
+        CHECK_FALSE(resources.snapshot(handle)->sharesOwnerPixels);
+        CHECK(resources.sharedBytes() == 0);
+    }
+    TEST_CASE("a device draws a frozen owner from the shared snapshot after the owner changes")
+    {
+        auto output = surface(4, 1);
+        auto device = makeSoftwareRenderDevice(output.get());
+        RenderResources resources;
+        auto backend = makeDeviceRenderBackend(*device, resources, 4, 1);
+        DrawableSurface owner(1, 1);
+        paint(owner.getSDLSurface(), 40, 80, 120);
+        owner.freezePixels();
+        backend->fill({0, 0, 4, 1}, {0, 0, 0, 255});
+        backend->blit(&owner, owner.getSDLSurface(), owner.contentRevision(), false, SDL_Rect{0, 0, 1, 1},
+                      SDL_FRect{0, 0, 1, 1}, 255);
+        CHECK(resources.sharedBytes() > 0);
+        // The owner draws over its pixels after the packet was recorded.
+        owner.drawFilledRect(0, 0, 1, 1, Color(250, 0, 0));
+        backend->present();
+        Surface captured(backend->capture(), SDL_DestroySurface);
+        REQUIRE(captured);
+        CHECK(pixel(captured.get(), 0).b == 120);
+        CHECK(pixel(captured.get(), 0).r == 40);
     }
 }

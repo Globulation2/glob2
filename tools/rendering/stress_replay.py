@@ -56,6 +56,7 @@ GAUGES = (
     ('cpu_prepared_bytes', 'Upload staging'),
     ('device_snapshot_bytes', 'Device restoration snapshots'),
     ('device_retained_bytes', '  of which retained for released pixels'),
+    ('device_shared_bytes', '  of which shared with frozen owners (no copy)'),
     ('device_resource_bytes', 'Render device resources'),
     ('cpu_compositor_bytes', 'Terrain compositor copies'),
     ('cpu_compositor_pinned_bytes', 'Terrain material snapshots alive'),

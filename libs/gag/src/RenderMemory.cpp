@@ -81,7 +81,11 @@ Report report()
 	if (_gc)
 	{
 		if (auto *device = _gc->renderDevice()) result.deviceResourceBytes = device->telemetry().resourceBytes;
-		if (auto *resources = _gc->renderResources()) result.deviceSnapshotBytes = resources->retainedBytes();
+		if (auto *resources = _gc->renderResources())
+		{
+			result.deviceSnapshotBytes = resources->retainedBytes();
+			result.deviceSharedBytes = resources->sharedBytes();
+		}
 		result.deviceRetainedBytes = _gc->retainedDeviceSnapshotBytes();
 	}
 	const auto decodes = AssetLoader::decodeTotals();
@@ -100,7 +104,8 @@ std::string fields(const Report &report)
 		" gpu_surface_bytes=" + std::to_string(report.gpuSurfaceBytes) +
 		" gpu_array_bytes=" + std::to_string(report.gpuArrayBytes) +
 		" device_snapshot_bytes=" + std::to_string(report.deviceSnapshotBytes) +
-		" device_retained_bytes=" + std::to_string(report.deviceRetainedBytes);
+		" device_retained_bytes=" + std::to_string(report.deviceRetainedBytes) +
+		" device_shared_bytes=" + std::to_string(report.deviceSharedBytes);
 	for (unsigned i = 0; i < unsigned(Auxiliary::Count); ++i)
 		text += std::string(" ") + auxiliaryNames[i] + "=" + std::to_string(report.gpuAuxiliaryBytes[i]);
 	text += " device_resource_bytes=" + std::to_string(report.deviceResourceBytes);
