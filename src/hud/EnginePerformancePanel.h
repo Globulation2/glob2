@@ -51,13 +51,15 @@ class EnginePerformancePanel
 		std::vector<SeriesStyle> styles;
 		// Draw only series with a positive value somewhere in the shown range.
 		bool nonZeroOnly = false;
+		// Shown instead of the plot when nonZeroOnly leaves nothing to draw.
+		std::string emptyText = "No background waits in the shown range.";
 	};
 	std::vector<Chart> charts;
 	struct PlotBounds
 	{
 		int left = 0, right = 0;
 	};
-	std::array<PlotBounds, 7> chartPlots{};
+	std::array<PlotBounds, 9> chartPlots{};
 	void initCharts();
 	Glob2UI::Element explorer(const Glob2UI::Presentation &, std::function<void()> changed);
 	Glob2UI::Element taskCosts(const Glob2UI::Presentation &);

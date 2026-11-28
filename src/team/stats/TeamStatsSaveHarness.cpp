@@ -1664,9 +1664,9 @@ TEST_SUITE("TeamStatsSave")
 		CHECK(std::isnan(panel.points[0].value));
 		panel.scope = unsigned(PerformanceTelemetry::Id::RenderMemory);
 		panel.view = EnginePerformancePanel::View::Total;
-		CHECK(panel.viewUnit() == "bytes/min");
+		CHECK(panel.viewUnit() == "MiB/min");
 		panel.view = EnginePerformancePanel::View::PerTick;
-		CHECK(panel.viewUnit() == "bytes/tick");
+		CHECK(panel.viewUnit() == "MiB/tick");
 		panel.view = EnginePerformancePanel::View::Self;
 		panel.refresh();
 		CHECK(std::isnan(panel.points[0].value));
@@ -1674,6 +1674,68 @@ TEST_SUITE("TeamStatsSave")
 		CHECK(panel.viewUnit() == "FPS");
 		panel.scope = PerformanceTelemetry::ScopeCount + 9;
 		CHECK(panel.viewUnit() == "%");
+	}
+	TEST_CASE("memory charts plot MiB, group owners and hide owners without data")
+	{
+		using PerformanceTelemetry::Id;
+		glob2test::HeadlessGlobals globals;
+		auto &perf = PerformanceTelemetry::collector();
+		perf.history = std::make_unique<PerformanceTelemetry::History>();
+		constexpr std::uint64_t MiB = 1024 * 1024;
+		for (unsigned i = 0; i < 3; ++i)
+		{
+			auto w = std::make_unique<PerformanceTelemetry::Window>();
+			w->tickStart = i * 512;
+			w->tickEnd = (i + 1) * 512;
+			w->startNs = i * 1000000000ULL;
+			w->endNs = (i + 1) * 1000000000ULL;
+			const auto gauge = [&](Id id, std::uint64_t bytes)
+			{
+				w->metrics[unsigned(id)].calls = 1;
+				w->metrics[unsigned(id)].time.add(bytes);
+			};
+			gauge(Id::MemoryFootprint, 2048 * MiB);
+			gauge(Id::MemoryAttributed, 1536 * MiB);
+			gauge(Id::MemoryUnattributed, 512 * MiB);
+			gauge(Id::MemoryMapCells, 3 * MiB);
+			gauge(Id::MemoryMapVisibility, 1 * MiB);
+			gauge(Id::MemorySpritesHD, 100 * MiB);
+			gauge(Id::MemoryTeamColour, 20 * MiB);
+			perf.history->append(std::move(*w));
+		}
+		EnginePerformancePanel panel;
+		panel.initCharts();
+		const auto chart = [&](const char *title) -> auto &
+		{
+			return *std::find_if(panel.charts.begin(), panel.charts.end(),
+								 [&](const auto &c) { return c.title == title; });
+		};
+		auto &usage = chart("How much memory is the game using?");
+		REQUIRE(usage.series.size() == 3);
+		for (auto &s : usage.series)
+			s->refresh();
+		CHECK(usage.series[0]->points.back().value == 2048.);
+		CHECK(usage.series[2]->points.back().value == 512.);
+		auto &owners = chart("Where is the memory going?");
+		REQUIRE(owners.nonZeroOnly);
+		for (auto &s : owners.series)
+			s->refresh();
+		std::vector<std::string> shown;
+		for (auto n : panel.visibleSeries(owners))
+			shown.push_back(owners.labels[n]);
+		CHECK(shown == std::vector<std::string>{"Map", "Sprites"});
+		const auto value = [&](const char *label)
+		{
+			const auto n = std::size_t(std::find(owners.labels.begin(), owners.labels.end(), label) -
+									   owners.labels.begin());
+			return owners.series[n]->points.back().value;
+		};
+		CHECK(value("Map") == 4.);
+		CHECK(value("Sprites") == 120.);
+		panel.scope = unsigned(Id::MemoryFootprint);
+		panel.view = EnginePerformancePanel::View::Maximum;
+		CHECK(panel.viewUnit() == "MiB");
+		CHECK(std::string(PerformanceTelemetry::category(unsigned(Id::MemoryFootprint))) == "memory");
 	}
 	TEST_CASE("performance legends distinguish repeated paused tick windows")
 	{
@@ -1725,7 +1787,8 @@ TEST_SUITE("TeamStatsSave")
 		}
 		EnginePerformancePanel panel;
 		panel.initCharts();
-		const auto &render = panel.charts.back();
+		const auto &render = *std::find_if(panel.charts.begin(), panel.charts.end(),
+										   [](const auto &c) { return c.title == "Rendering work"; });
 		CHECK(render.series.size() == 3);
 		CHECK(render.series.back()->scope == unsigned(PerformanceTelemetry::Id::GPURenderPass));
 		panel.scope = unsigned(PerformanceTelemetry::Id::GPURenderPass);
