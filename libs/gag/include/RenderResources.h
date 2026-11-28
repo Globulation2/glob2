@@ -152,6 +152,15 @@ struct GeometryRevision
     std::size_t bytes = 0;
 };
 using GeometrySnapshot = std::shared_ptr<const GeometryRevision>;
+// Pixels whose owner has frozen them (DrawableSurface::freezePixels): the
+// surface itself records its owner, weakly, so a restoration snapshot taken
+// from it shares those pixels instead of copying them. SDL never copies the
+// record to another surface (SDL_DuplicateSurface leaves properties that
+// need cleanup behind), so only the frozen surface carries it.
+void publishFrozenSurface(const std::shared_ptr<SDL_Surface> &);
+void withdrawFrozenSurface(SDL_Surface *);
+//! The owner of `surface` when its pixels are frozen and still owned; else null.
+std::shared_ptr<SDL_Surface> frozenSurfaceOwner(SDL_Surface *);
 // A revision is immutable after publication. A queued/submitted packet retains
 // its own revision even when the logical texture is changed or deleted.
 struct TextureRevision
@@ -166,6 +175,8 @@ struct TextureRevision
     // Compressed revisions only, with null pixels and no mips: each level's
     // blocks, level zero first, ending before the first level under 4x4.
     std::vector<std::vector<std::byte>> blocks;
+    // `pixels` is the owner's frozen surface, shared rather than copied.
+    bool sharesOwnerPixels = false;
 };
 using TextureSnapshot = std::shared_ptr<const TextureRevision>;
 
@@ -206,6 +217,10 @@ class RenderResources
     std::size_t retainedBytes() const;
     //! The part of retainedBytes() that retain() marked.
     std::size_t onlyCopyBytes() const;
+    //! The part of retainedBytes() that shares frozen owners' pixels rather
+    //! than copying them. Admitted and charged as copies are (snapshot limits
+    //! included), so residency is unchanged; only the memory is saved.
+    std::size_t sharedBytes() const;
     std::size_t byteLimit() const;
     //! The most one budget class may retain, within byteLimit().
     std::size_t classLimit(TextureDescriptor::BudgetClass) const;

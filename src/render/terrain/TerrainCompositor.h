@@ -34,6 +34,7 @@ class Surface : public GAGCore::DrawableSurface
 	// Retire the renderer allocation while keeping expensive composed CPU pixels.
 	SDL_Surface *takePixels()
 	{
+		thawPixels(); // The caller writes them later.
 		auto *pixels = sdlsurface;
 		sdlsurface = nullptr;
 		return pixels;

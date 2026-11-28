@@ -540,6 +540,8 @@ and as `RENDER_MEMORY` when a pass ends:
 | `gpu_frame_cache_bytes`, `gpu_skin_atlas_bytes`, `gpu_view_tile_bytes` | Render targets no surface owns |
 | `device_resource_bytes` | A render device's own total (SDL GPU, Programmable GL, WebGPU): resident textures, depth, geometry and staging; the `gpu_*` surface rows stay zero on these devices |
 | `device_snapshot_bytes`, `device_retained_bytes` | The logical CPU copies `RenderResources` keeps for a device, which uploads from them again after evicting or losing a texture, and the part retained for surfaces whose own pixels were released; the difference, copies of pixels their owners keep, stays within the [snapshot limits](../architecture/rendering.md#snapshot-limits) |
+| `device_shared_bytes` | The part of `device_snapshot_bytes` that shares frozen owners' pixels (`DrawableSurface::freezePixels`) instead of copying them: no memory beyond the owners'. Charged against the snapshot limits as copies are, so the same textures stay resident |
+| `frozen_pixel_writes` | Raw writes marked on frozen pixels since launch: a writer that skipped `thawPixels()` (each also asserts in debug builds); zero in a correct build |
 | `image_decodes`, `image_decoded_bytes` | Image decodes since launch and the pixels they produced; growth during camera motion is streaming churn |
 | `peak_rss_bytes` | The process's peak resident set (zero on Windows and in the browser) |
 | `footprint_bytes`, `peak_footprint_bytes` | The process's physical footprint now and at its peak (macOS `phys_footprint`: dirty and compressed memory, the GPU driver's unified-memory allocations included; zero elsewhere) |

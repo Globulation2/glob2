@@ -133,8 +133,43 @@ const RenderBudget &platformRenderBudget()
 // holds. Unmarked bytes (bytes less marked) must also fit the snapshot limits.
 // A revision outliving its slot in queued work counts as unmarked until it
 // goes, so unmarked counts saturate rather than wrap.
+namespace {
+constexpr const char *FrozenOwnerProperty = "glob2.frozen_owner";
+struct FrozenOwner { std::weak_ptr<SDL_Surface> owner; };
+}
+void publishFrozenSurface(const std::shared_ptr<SDL_Surface> &surface)
+{
+    if (!surface) return;
+    const SDL_PropertiesID props = SDL_GetSurfaceProperties(surface.get());
+    if (!props) throw std::runtime_error(SDL_GetError());
+    auto *record = new FrozenOwner{surface};
+    // The record goes with the surface's properties: once its last owner
+    // destroys it, or when withdrawn.
+    if (!SDL_SetPointerPropertyWithCleanup(props, FrozenOwnerProperty, record,
+            [](void *, void *value) { delete static_cast<FrozenOwner *>(value); }, nullptr))
+        throw std::runtime_error(SDL_GetError());
+}
+void withdrawFrozenSurface(SDL_Surface *surface)
+{
+    if (!surface) return;
+    if (const SDL_PropertiesID props = SDL_GetSurfaceProperties(surface))
+        SDL_ClearProperty(props, FrozenOwnerProperty);
+}
+std::shared_ptr<SDL_Surface> frozenSurfaceOwner(SDL_Surface *surface)
+{
+    if (!surface) return {};
+    const SDL_PropertiesID props = SDL_GetSurfaceProperties(surface);
+    if (!props) return {};
+    SDL_LockProperties(props);
+    std::shared_ptr<SDL_Surface> owner;
+    if (auto *record = static_cast<FrozenOwner *>(SDL_GetPointerProperty(props, FrozenOwnerProperty, nullptr)))
+        owner = record->owner.lock();
+    SDL_UnlockProperties(props);
+    return owner && owner.get() == surface ? owner : nullptr;
+}
 struct RenderResources::Budget {
-    std::size_t bytes = 0, limit, marked = 0, snapshotLimit;
+    // `shared`: revisions holding their owners' frozen pixels (no copy), for reports.
+    std::size_t bytes = 0, limit, marked = 0, snapshotLimit, shared = 0;
     std::array<std::size_t,4> classes{}, classLimits{}, markedClasses{}, snapshotClassLimits{};
     Budget(std::size_t limit, const std::array<std::size_t,4> &limits) : Budget(limit, limits, limit, limits) {}
     Budget(std::size_t limit, const std::array<std::size_t,4> &limits, std::size_t snapshots, const std::array<std::size_t,4> &snapshotLimits)
@@ -274,6 +309,29 @@ TextureSnapshot RenderResources::copy(TextureHandle handle, SDL_Surface *source,
         throw std::invalid_argument("Authored mip descriptor requires supplied levels");
     }
     const std::size_t bytes = std::size_t(source->pitch) * source->h + mipBytes;
+    // Frozen owner pixels are shared: the snapshot keeps them alive, and the
+    // owner copies them before any write (DrawableSurface::thawPixels). They
+    // are admitted and charged exactly as a copy would be, snapshot limits
+    // included, so which textures stay resident does not change: exempting
+    // them kept more textures on the device and spent the memory saved.
+    if (!authoredBase)
+        if (auto shared = frozenSurfaceOwner(source)) {
+            if (!budget->admits(category, bytes)) return {};
+            descriptor.width = source->w;
+            descriptor.height = source->h;
+            descriptor.format = source->format;
+            auto accounting = budget;
+            budget->bytes += bytes; budget->classes[category] += bytes;
+            budget->shared += bytes;
+            std::shared_ptr<SDL_Surface> held(source, [accounting, bytes, category, owner = std::move(shared)](SDL_Surface *) mutable {
+                owner.reset();
+                accounting->bytes -= bytes; accounting->classes[category] -= bytes;
+                accounting->shared -= bytes;
+            });
+            auto result = std::make_shared<TextureRevision>(TextureRevision{handle, descriptor, revision, std::move(held), bytes, std::move(mips)});
+            result->sharesOwnerPixels = true;
+            return result;
+        }
     if (!budget->admits(category, bytes)) return {};
     SDL_Surface *pixels = authoredBase ? authoredBase.get() : SDL_DuplicateSurface(source);
     if (!pixels) throw std::runtime_error(SDL_GetError());
@@ -353,6 +411,7 @@ bool RenderResources::erase(TextureHandle handle)
 }
 std::size_t RenderResources::retainedBytes() const { return budget->bytes; }
 std::size_t RenderResources::onlyCopyBytes() const { return budget->marked; }
+std::size_t RenderResources::sharedBytes() const { return budget->shared; }
 std::size_t RenderResources::byteLimit() const { return budget->limit; }
 std::size_t RenderResources::snapshotByteLimit() const { return budget->snapshotLimit; }
 std::size_t RenderResources::snapshotClassLimit(TextureDescriptor::BudgetClass category) const
