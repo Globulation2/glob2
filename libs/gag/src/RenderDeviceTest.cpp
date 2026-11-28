@@ -491,6 +491,77 @@ TEST_SUITE("RenderDevice")
         CHECK(resources.create(wide.get(), 1));
         CHECK_FALSE(resources.create(wide.get(), 1)); // General is full.
     }
+    TEST_CASE("snapshot limits bind only snapshots not retained as their texture's only pixels")
+    {
+        using BudgetClass = TextureDescriptor::BudgetClass;
+        // Device General 32 bytes; General snapshots 16.
+        RenderResources resources(RenderBudget{64, {32, 8, 32, 8}, 64, {}, {64, {16, 8, 32, 8}}});
+        CHECK(resources.classLimit(BudgetClass::General) == 32);
+        CHECK(resources.snapshotClassLimit(BudgetClass::General) == 16);
+        auto wide = surface(4, 1); REQUIRE(wide); // 16 bytes
+        CHECK(resources.admissibleBytes(BudgetClass::General) == 16);
+        const auto first = resources.create(wide.get(), 1); REQUIRE(first);
+        CHECK(resources.admissibleBytes(BudgetClass::General) == 0);
+        CHECK_FALSE(resources.create(wide.get(), 1)); // Snapshot class full.
+        CHECK_FALSE(resources.retain(TextureHandle{}));
+        REQUIRE(resources.retain(first));
+        REQUIRE(resources.retain(first)); // Once only.
+        CHECK(resources.onlyCopyBytes() == 16);
+        CHECK(resources.admissibleBytes(BudgetClass::General) == 16);
+        const auto second = resources.create(wide.get(), 1); REQUIRE(second);
+        CHECK(resources.retainedBytes() == 32);
+        // The device class is full now, whatever is retained.
+        CHECK(resources.admissibleBytes(BudgetClass::General) == 0);
+        CHECK(resources.admissibleBytes(BudgetClass::TerrainPage) == 32);
+        // An update moves the mark to the new revision.
+        CHECK(resources.erase(second));
+        REQUIRE(resources.update(first, wide.get(), 2));
+        CHECK(resources.onlyCopyBytes() == 16);
+        CHECK(resources.snapshot(first)->contentRevision == 2);
+        // Erasing a retained slot returns its bytes to the snapshot limits;
+        // a revision queued work still holds counts as an ordinary snapshot.
+        auto queued = resources.snapshot(first);
+        CHECK(resources.erase(first));
+        CHECK(resources.onlyCopyBytes() == 0);
+        CHECK(resources.admissibleBytes(BudgetClass::General) == 0);
+        queued.reset();
+        CHECK(resources.retainedBytes() == 0);
+        CHECK(resources.admissibleBytes(BudgetClass::General) == 16);
+        // Zero snapshot limits take the device ones.
+        RenderResources plain(RenderBudget{64, {32, 8, 32, 8}, 64});
+        CHECK(plain.snapshotByteLimit() == 64);
+        CHECK(plain.snapshotClassLimit(BudgetClass::General) == 32);
+    }
+    TEST_CASE("retained snapshots keep their device room while snapshot limits evict the rest")
+    {
+        auto target = surface(); auto kept = surface(4, 1); REQUIRE(target); REQUIRE(kept);
+        std::array<Surface, 3> others{surface(4, 1), surface(4, 1), surface(4, 1)};
+        paint(kept.get(), 255, 0, 0);
+        for (std::size_t i = 0; i < others.size(); ++i) { REQUIRE(others[i]); paint(others[i].get(), 0, Uint8(80 * (i + 1)), 0); }
+        // Device General 32 bytes (half, 16, may be retained); snapshots 16.
+        RenderResources resources(RenderBudget{64, {32, 8, 32, 8}, 64, {}, {64, {16, 8, 32, 8}}});
+        auto device = makeSoftwareRenderDevice(target.get());
+        auto backend = makeDeviceRenderBackend(*device, resources, 2, 1);
+        const int key = 0; const SDL_Rect src{0, 0, 1, 1};
+        backend->blit(&key, kept.get(), 1, true, src, {0, 0, 1, 1}, 255);
+        REQUIRE(retainDeviceTexture(*backend, &key, 1));
+        CHECK(resources.onlyCopyBytes() == 16);
+        kept.reset();
+        // Each new texture evicts the previous one; the retained one stays.
+        for (int cycle = 0; cycle < 3; ++cycle)
+            for (auto &other : others) {
+                backend->blit(other.get(), other.get(), 1, true, src, {0, 0, 1, 1}, 255);
+                backend->present();
+                CHECK(pixel(target.get(), 0).g == pixel(other.get(), 0).g);
+                CHECK(resources.retainedBytes() - resources.onlyCopyBytes() <= 16);
+                CHECK(backend->hasTexture(&key, 1));
+            }
+        REQUIRE(backend->blitCached(&key, src, {1, 0, 1, 1}, 255));
+        backend->present();
+        CHECK(pixel(target.get(), 1).r == 255);
+        backend->forget(&key);
+        CHECK(resources.onlyCopyBytes() == 0);
+    }
     TEST_CASE("large budgets hold at least their standard ones, and every budget has a name")
     {
         constexpr std::size_t MiB = 1024 * 1024;
@@ -509,7 +580,39 @@ TEST_SUITE("RenderDevice")
             CHECK(large.terrain.direct >= standard.terrain.direct);
             CHECK(large.terrain.shadows >= standard.terrain.shadows);
             CHECK(large.terrain.cache >= large.terrain.resident);
+            // Snapshots of pixels owners keep get no more General room than
+            // the standard budget's, yet still hold the 22.4 MiB authored HD
+            // terrain block twice; the terrain classes, bounded by `terrain`,
+            // follow the device.
+            using BudgetClass = TextureDescriptor::BudgetClass;
+            CHECK(large.snapshotClassLimit(BudgetClass::General) <= standard.snapshotClassLimit(BudgetClass::General));
+            CHECK(large.snapshotClassLimit(BudgetClass::General) >= 2 * 22.4 * MiB);
+            CHECK(large.snapshotClassLimit(BudgetClass::TerrainPage) == large.classLimit(BudgetClass::TerrainPage));
+            CHECK(large.snapshotClassLimit(BudgetClass::TerrainMask) == large.classLimit(BudgetClass::TerrainMask));
+            for (const auto *budget : {&standard, &large}) {
+                CHECK(budget->snapshotTotal() <= budget->total);
+                for (std::size_t i = 0; i < 4; ++i)
+                    CHECK(budget->snapshotClassLimit(BudgetClass(i)) <= budget->classes[i]);
+            }
+            // Retained frames (up to half the device class) and a full General
+            // snapshot class fit the large device class together.
+            CHECK(large.classLimit(BudgetClass::General) / 2 + large.snapshotClassLimit(BudgetClass::General) <=
+                  large.classLimit(BudgetClass::General));
         }
+        // The standard budgets charge snapshots exactly as their devices.
+        for (const auto &standard : {RenderBudget::desktop(), RenderBudget::mobile()}) {
+            CHECK(standard.snapshotTotal() == standard.total);
+            for (std::size_t i = 0; i < 4; ++i)
+                CHECK(standard.snapshotClassLimit(TextureDescriptor::BudgetClass(i)) == standard.classes[i]);
+        }
+        // The large desktop budget keeps retained HD room (3/8 of the device
+        // General class) at 192 MiB, and General snapshots at the 160 MiB the
+        // standard one leaves beside its own 96 MiB of HD frames.
+        const auto desktopLarge = RenderBudget::desktopLarge(), desktopStandard = RenderBudget::desktop();
+        CHECK(desktopLarge.classLimit(TextureDescriptor::BudgetClass::General) / 8 * 3 == 192 * MiB);
+        CHECK(desktopLarge.snapshotClassLimit(TextureDescriptor::BudgetClass::General) ==
+              desktopStandard.classLimit(TextureDescriptor::BudgetClass::General) -
+              desktopStandard.classLimit(TextureDescriptor::BudgetClass::General) / 8 * 3);
         // A High phone's General class leaves HD frames (3/8 of it) more than
         // the 18 MiB the standard phone budget does.
         CHECK(RenderBudget::mobileLarge().classLimit(TextureDescriptor::BudgetClass::General) / 8 * 3 >= 48 * MiB);
@@ -524,6 +627,11 @@ TEST_SUITE("RenderDevice")
         auto custom = RenderBudget::desktop();
         custom.total += MiB;
         CHECK(std::string_view(RenderBudget::name(custom)) == "custom");
+        auto snapshotsOnly = RenderBudget::desktopLarge();
+        snapshotsOnly.snapshots = RenderBudget::desktopLarge().snapshots;
+        CHECK(std::string_view(RenderBudget::name(snapshotsOnly)) == "desktop-large");
+        snapshotsOnly.snapshots.classes[0] += MiB;
+        CHECK(std::string_view(RenderBudget::name(snapshotsOnly)) == "custom");
         // The test main chose the platform's budget first; later choices change nothing.
         const auto before = platformRenderBudget();
         CHECK_FALSE(selectPlatformRenderBudget(RenderBudget::desktopLarge()));
