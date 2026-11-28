@@ -470,6 +470,9 @@ class DeviceRenderBackend final : public RenderBackend
         if (snapshot->bytes > resources.classLimit(category) / 2 - std::min(held, resources.classLimit(category) / 2))
             return false;
         recent.erase(entry.recentPosition);
+        // The registry stops charging it to its snapshot limits: it is now
+        // the texture's only pixels, held within the device limits alone.
+        resources.retain(entry.handle);
         entry.retained = true; entry.retainedBytes = snapshot->bytes; entry.category = category;
         held += snapshot->bytes;
         return true;

@@ -1,0 +1,49 @@
+name: Idea or feature request
+description: Suggest a gameplay change, a new feature or an improvement to the tools.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Search [existing issues](https://github.com/Globulation2/glob2/issues) first, and feel free to talk it through on [Discord](https://discord.gg/rQn3Br6AFA) before writing it up.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation in a game, or the task, that this would make better.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+      description: How it would work from the player's or contributor's point of view.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Effects and alternatives
+      description: How it might change pacing, balance, multiplayer or existing saves and maps, and any other approaches you considered.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Gameplay and balance
+        - Interface and controls
+        - AI opponents
+        - Maps, generators and the editor
+        - Multiplayer and online
+        - Art, sound and music
+        - Platforms and performance
+        - MCP and AI agents
+        - Modding, scripting and tools
+        - Documentation
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to work on this myself.

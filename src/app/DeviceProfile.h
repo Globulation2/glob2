@@ -36,7 +36,8 @@ struct DeviceThresholds
 	// The large presentation budgets (GAGCore::RenderBudget::desktopLarge and
 	// mobileLarge): a High phone, or a desktop reporting at least this much
 	// memory (a "16 GB" machine reports a little under 16 GiB). Not in a
-	// browser, whose Wasm heap has a fixed maximum.
+	// browser, whose Wasm heap has a fixed maximum. They grow the device
+	// limits; General snapshots of pixels owners keep stay at the standard cap.
 	std::uint64_t largeBudgetDesktopMemoryAtLeastMiB = 15 * 1024;
 	// HD artwork as BC7 rather than BC3 (desktop GPUs that sample it): only
 	// with this many hardware threads or more, whose asset workers absorb

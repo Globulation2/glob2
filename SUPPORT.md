@@ -13,8 +13,8 @@ commit and build options. Attach relevant logs and a minimal map, save, replay,
 or screenshot when it helps reproduce the problem.
 
 Remove credentials, tokens, personal information, and private instance details
-from attachments. Public issues are visible to everyone. This repository does
-not document a private vulnerability-reporting contact or a response-time promise.
+from attachments. Public issues are visible to everyone. Report security
+problems privately instead, as described in the [security policy](SECURITY.md).
 
 ## Troubleshoot and contribute
 

@@ -531,6 +531,7 @@ and as `RENDER_MEMORY` when a pass ends:
 | `cpu_high_resolution_bytes` | The HD artwork share of those pixels |
 | `cpu_prepared_bytes` | Upload staging not yet released: converted pixels, mip chains, compressed blocks |
 | `cpu_compositor_bytes` | The terrain compositor's own copies of material pixels |
+| `cpu_compositor_pinned_generations`, `cpu_compositor_pinned_bytes` | Terrain material snapshots (`Compositor::CpuMaterials`) still alive anywhere in the process, and the distinct texture bytes they hold, shared pixels counted once (including those the compositor still holds); a count far above the handful the portable renderer's keys and pages use means queued work is pinning old generations |
 | `gpu_surface_bytes` | Sprite and atlas textures |
 | `gpu_array_bytes` | Texture-array pages, which duplicate their source textures |
 | `gpu_direct_terrain_bytes`, `gpu_terrain_page_bytes` | Direct terrain atlases and composed terrain pages |
@@ -538,9 +539,12 @@ and as `RENDER_MEMORY` when a pass ends:
 | `gpu_backend_texture_bytes`, `gpu_backend_peak_texture_bytes` | Textures the portable SDL renderer holds, current and peak, which no surface accounts for; on phones they share system memory |
 | `gpu_frame_cache_bytes`, `gpu_skin_atlas_bytes`, `gpu_view_tile_bytes` | Render targets no surface owns |
 | `device_resource_bytes` | A render device's own total (SDL GPU, Programmable GL, WebGPU): resident textures, depth, geometry and staging; the `gpu_*` surface rows stay zero on these devices |
-| `device_snapshot_bytes`, `device_retained_bytes` | The logical CPU copies `RenderResources` keeps so a device can restore its textures, and the part retained for surfaces whose own pixels were released |
+| `device_snapshot_bytes`, `device_retained_bytes` | The logical CPU copies `RenderResources` keeps for a device, which uploads from them again after evicting or losing a texture, and the part retained for surfaces whose own pixels were released; the difference, copies of pixels their owners keep, stays within the [snapshot limits](../architecture/rendering.md#snapshot-limits) |
+| `device_shared_bytes` | The part of `device_snapshot_bytes` that shares frozen owners' pixels (`DrawableSurface::freezePixels`) instead of copying them: no memory beyond the owners'. Charged against the snapshot limits as copies are, so the same textures stay resident |
+| `frozen_pixel_writes` | Raw writes marked on frozen pixels since launch: a writer that skipped `thawPixels()` (each also asserts in debug builds); zero in a correct build |
 | `image_decodes`, `image_decoded_bytes` | Image decodes since launch and the pixels they produced; growth during camera motion is streaming churn |
 | `peak_rss_bytes` | The process's peak resident set (zero on Windows and in the browser) |
+| `footprint_bytes`, `peak_footprint_bytes` | The process's physical footprint now and at its peak (macOS `phys_footprint`: dirty and compressed memory, the GPU driver's unified-memory allocations included; zero elsewhere) |
 
 `RENDER_MEMORY_SPRITE` lists the sixteen largest sprites with their native and
 HD pixel bytes and texture bytes. Tracked bytes are what the renderer asked for,
@@ -565,9 +569,44 @@ the `FRAME_RENDER_MEMORY` lines around frame N, to see what the trim freed. Set
 `GLOB2_RENDER_BUDGET=mobile` (or `mobile-large`, `desktop-large`) to run the scenario under the phone budgets (or the large ones).
 
 In the game client, legacy OpenGL records the same tracked GPU total as the
-`render.resource_bytes` gauge, and `GLOB2_TEAM_TIMELINE=1` adds a
-`GLOB2_RENDER_MEMORY` line with these fields once a second
+`render.resource_bytes` gauge. On every renderer, `GLOB2_RENDER_MEMORY_MS=N`
+writes a `GLOB2_RENDER_MEMORY` line with these fields every N milliseconds, and
+`GLOB2_RENDER_MEMORY_SPRITES=N` follows each with the N sprites holding the most
+pixels (`GLOB2_RENDER_MEMORY_SPRITE`); with performance telemetry written
+(`GLOB2_TEAM_TIMELINE=1`) the line comes once a second
 ([performance telemetry](performance-telemetry.md#rendering-and-gpu-timing)).
+
+## Renderer memory stress
+
+The scenario above pans a static save along a fixed path. `tools/rendering/stress_replay.py`
+is the stress: it watches a whole recorded match in a real game window, so the
+HUD, the replay and a colony that keeps building are all on screen, and moves
+the camera faster than a player would. `--prepare` records the match (the same
+map, four AIs, early victory off, so it plays until one colony wins, about
+137,000 ticks) under `artifacts/render-memory/stress/`. Each renderer in turn
+(`--renderers`, default `programmable-gl,sdl-gpu,portable-sdl`) then plays it
+at 40x (`--speed`) with fog of war off, while every 250 ms (`--step-ms`) the
+camera jumps to a random point of the minimap and then to a random zoom
+between the whole map and the closest zoom, from a fixed seed (`--seed`). The
+run ends with the replay, about two minutes a renderer.
+
+```sh
+python3 tools/dev_build.py perf=1 glob2
+python3 tools/rendering/stress_replay.py --prepare --label master
+python3 tools/rendering/stress_replay.py --label change --compare master
+```
+
+The script drives the game through its [MCP server](mcp-ui-server.md), so it
+needs a desktop session; each game gets its own user directory
+(`GLOB2_USER_DATA_DIR`), which leaves saved preferences alone. It sets
+`GLOB2_RENDER_MEMORY_MS` and prints, per renderer, the peak and the plateau
+(the median of the run's last third) of the process footprint and the main
+owners above; on Linux, where the game reports no footprint, it samples the
+resident set. A screenshot every 30 seconds (`--screenshot-seconds`) shows
+what was on screen. Put the table in any pull request that changes renderer
+memory, and compare peaks with plateaus: a peak far above the plateau is work
+or memory that piles up under motion, a plateau that keeps rising between runs
+is a leak.
 
 ## CPU presentation batches
 

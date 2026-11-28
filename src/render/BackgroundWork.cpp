@@ -4,11 +4,49 @@
 #include <algorithm>
 #include <condition_variable>
 #include <cstdlib>
-#include <deque>
 #include <mutex>
 #include <system_error>
 #include <thread>
 #include <vector>
+
+namespace BackgroundWork
+{
+void Queue::push(Task task, Priority priority)
+{
+	(priority == Priority::First ? first : priority == Priority::Visible ? visible : ahead).push_back(std::move(task));
+}
+
+bool Queue::pop(Task &task)
+{
+	for (auto *queue : {&first, &visible, &ahead})
+		if (!queue->empty())
+		{
+			task = std::move(queue->front());
+			queue->pop_front();
+			return true;
+		}
+	return false;
+}
+
+std::size_t Queue::purge(std::deque<Task> &dropped)
+{
+	const std::size_t before = dropped.size();
+	for (auto *queue : {&first, &visible, &ahead})
+	{
+		auto kept = std::stable_partition(queue->begin(), queue->end(), [](const Task &task) { return !task.cancelled(); });
+		std::move(kept, queue->end(), std::back_inserter(dropped));
+		queue->erase(kept, queue->end());
+	}
+	return dropped.size() - before;
+}
+
+void Queue::clear()
+{
+	first.clear();
+	visible.clear();
+	ahead.clear();
+}
+}
 
 namespace
 {
@@ -48,31 +86,38 @@ class Pool
 	}
 	~Pool()
 	{
+		BackgroundWork::Queue dropped;
 		{
 			std::lock_guard lock(mutex);
 			stop = true;
-			tasks.clear();
-			ahead.clear();
+			std::swap(dropped, queue);
 		}
 		wake.notify_all();
 		for (auto &thread : threads)
 			thread.join();
 	}
-	void submit(std::function<void()> task, BackgroundWork::Priority priority)
+	void submit(std::function<void()> task, BackgroundWork::Priority priority, BackgroundWork::Cancel cancel)
 	{
 		if (threads.empty())
 		{
-			task();
+			if (!cancel || !cancel->load(std::memory_order_relaxed))
+				task();
 			return;
 		}
 		{
 			std::lock_guard lock(mutex);
-			if (priority == BackgroundWork::Priority::First)
-				tasks.push_front(std::move(task));
-			else
-				(priority == BackgroundWork::Priority::Visible ? tasks : ahead).push_back(std::move(task));
+			queue.push({std::move(task), std::move(cancel)}, priority);
 		}
 		wake.notify_one();
+	}
+	std::size_t purgeCancelled()
+	{
+		std::deque<BackgroundWork::Queue::Task> dropped;
+		{
+			std::lock_guard lock(mutex);
+			queue.purge(dropped);
+		}
+		return dropped.size(); // Destroyed here, unlocked.
 	}
 	unsigned workers() const { return unsigned(threads.size()); }
 
@@ -81,19 +126,19 @@ class Pool
 	{
 		for (;;)
 		{
-			std::function<void()> task;
+			BackgroundWork::Queue::Task task;
 			{
 				std::unique_lock lock(mutex);
-				wake.wait(lock, [&] { return stop || !tasks.empty() || !ahead.empty(); });
+				wake.wait(lock, [&] { return stop || !queue.empty(); });
 				if (stop)
 					return;
-				auto &queue = tasks.empty() ? ahead : tasks;
-				task = std::move(queue.front());
-				queue.pop_front();
+				queue.pop(task);
 			}
+			if (task.cancelled())
+				continue; // Its closure goes here, unlocked.
 			try
 			{
-				task();
+				task.run();
 			}
 			catch (...)
 			{
@@ -103,7 +148,7 @@ class Pool
 	}
 	std::mutex mutex;
 	std::condition_variable wake;
-	std::deque<std::function<void()>> tasks, ahead;
+	BackgroundWork::Queue queue;
 	std::vector<std::thread> threads;
 	bool stop = false;
 };
@@ -117,6 +162,10 @@ Pool &pool()
 
 namespace BackgroundWork
 {
-void submit(std::function<void()> task, Priority priority) { pool().submit(std::move(task), priority); }
+void submit(std::function<void()> task, Priority priority, Cancel cancel)
+{
+	pool().submit(std::move(task), priority, std::move(cancel));
+}
+std::size_t purgeCancelled() { return pool().purgeCancelled(); }
 unsigned workers() { return pool().workers(); }
 }

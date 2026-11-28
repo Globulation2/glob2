@@ -21,6 +21,7 @@ std::string fields(const MapRenderState &render)
 {
 	const auto compositor = render.terrainCompositorDrawn.lock();
 	const std::size_t compositorBytes = compositor ? compositor->sourceBytes() : 0;
+	const auto snapshots = TerrainVisual::Compositor::cpuSnapshotUsage();
 	const auto *direct = render.existingDirectTerrain();
 	const auto *pages = render.existingTerrainCache();
 	// Textures of the portable SDL renderer, which no DrawableSurface accounts
@@ -32,6 +33,8 @@ std::string fields(const MapRenderState &render)
 		" cpu_team_color_bytes=" + std::to_string(GAGCore::Sprite::teamColorStats().cpuBytes) +
 		" team_color_frames=" + std::to_string(GAGCore::Sprite::teamColorStats().frames) +
 		" cpu_compositor_bytes=" + std::to_string(compositorBytes) +
+		" cpu_compositor_pinned_generations=" + std::to_string(snapshots.generations) +
+		" cpu_compositor_pinned_bytes=" + std::to_string(snapshots.bytes) +
 		" cpu_terrain_page_bytes=" + std::to_string(pages ? pages->bytes() : 0) +
 		" gpu_terrain_page_bytes=" + std::to_string(pages ? pages->residentTextureBytes() : 0) +
 		" gpu_direct_terrain_bytes=" + std::to_string(direct ? direct->textureBytes() : 0) +
