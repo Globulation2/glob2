@@ -105,6 +105,14 @@ class CallTests(unittest.TestCase):
 
 
 class SummaryTests(unittest.TestCase):
+    def test_counts_print_as_counts_not_mebibytes(self):
+        summary = {'peaks': {'hd_sprite_room_refusals': 30, 'hd_sprite_draws': 5106336},
+                   'plateau': {'hd_sprite_room_refusals': 29, 'hd_sprite_draws': 3970329},
+                   'samples': 1, 'seconds': 1.0, 'replay_finished': True}
+        text = stress.table({'sdl-gpu': summary})
+        self.assertIn('|   native for lack of device room (count) | 30 | 29 |', text)
+        self.assertIn('| HD sprite draws (count) | 5,106,336 | 3,970,329 |', text)
+
     def test_only_memory_lines_parse(self):
         self.assertIsNone(stress.parse_memory('GLOB2_RENDER_MEMORY_SPRITE sprite=data/gfx/unit frames=3'))
         self.assertEqual(stress.parse_memory('GLOB2_RENDER_MEMORY session=1 footprint_bytes=7')['footprint_bytes'], 7)
