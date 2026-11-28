@@ -398,6 +398,20 @@ TEST_CASE("the renderer memory report counts the decoded pixels surfaces hold") 
     CHECK(released.surfaces == before.surfaces);
     CHECK(released.surfaceBytes == before.surfaceBytes);
 }
+TEST_CASE("the renderer memory report carries the process footprint where the platform measures it") {
+    const auto report = GAGCore::RenderMemory::report();
+    const auto fields = GAGCore::RenderMemory::fields(report);
+    CHECK(fields.find(" footprint_bytes=" + std::to_string(report.footprintBytes)) != std::string::npos);
+    CHECK(fields.find(" peak_footprint_bytes=" + std::to_string(report.peakFootprintBytes)) != std::string::npos);
+#ifdef __APPLE__
+    // A running process always has a footprint, and its ledger peak covers it.
+    CHECK(report.footprintBytes > 0);
+    CHECK(report.peakFootprintBytes >= report.footprintBytes);
+#else
+    CHECK(report.footprintBytes == 0);
+    CHECK(report.peakFootprintBytes == 0);
+#endif
+}
 TEST_CASE("mip preparation preserves padded alpha weighted integer filtering") {
     for (const auto size : {std::pair<int, int>{7, 5}, {1, 9}, {9, 1}, {8, 8}}) for (int alphaMode : {0, 1, 2}) {
         auto *surface = SDL_CreateSurface(size.first, size.second, SDL_PIXELFORMAT_ARGB8888);

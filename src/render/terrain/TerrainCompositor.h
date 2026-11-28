@@ -34,6 +34,7 @@ class Surface : public GAGCore::DrawableSurface
 	// Retire the renderer allocation while keeping expensive composed CPU pixels.
 	SDL_Surface *takePixels()
 	{
+		thawPixels(); // The caller writes them later.
 		auto *pixels = sdlsurface;
 		sdlsurface = nullptr;
 		return pixels;
@@ -385,12 +386,24 @@ class Compositor
         std::vector<char> included;
         std::size_t bytes = 0;
         unsigned surfTime = 0; // Animation time of the surf phase, as prepared.
+        CpuMaterials() = default;
+        CpuMaterials(const CpuMaterials &) = delete;
+        CpuMaterials &operator=(const CpuMaterials &) = delete;
+        ~CpuMaterials();
         // Every recipe corner must be included in this immutable snapshot.
         void compose(const Recipe &, SDL_Surface *, int scale, const CellMask * = nullptr) const;
         void compose(const Recipe &, SDL_Surface *, int scale, CpuScratch &,
                      const CellMask * = nullptr, const Refresh * = nullptr, int reduction = 1) const;
         CellMask mask(const Recipe &, int scale) const;
     };
+    // Every published snapshot still alive in the process (held by queued or
+    // running composition, cached pages or the compositor's own publication),
+    // and the distinct texture bytes they hold, shared pixels counted once.
+    struct CpuSnapshotUsage
+    {
+        std::size_t generations = 0, bytes = 0;
+    };
+    static CpuSnapshotUsage cpuSnapshotUsage();
     std::shared_ptr<const CpuMaterials> cpuMaterials(std::span<const MaterialId> needed = {});
     std::size_t cpuMaterialBytes(std::span<const MaterialId> needed = {}) const;
     std::shared_ptr<const CpuMaterials> cpuMaterialsForRecipes(std::span<const Recipe> recipes);

@@ -10,6 +10,7 @@ namespace GAGCore
 {
 	void DrawableSurface::markPixelsChanged(std::span<const SDL_Rect> dirty)
 	{
+		notePixelWrite();
 		const auto previous = pixelRevision++;
 		if (_gc && _gc->portableRenderer && sdlsurface && !dirty.empty())
 			_gc->portableRenderer->prepareTextureRegions(this, sdlsurface, pixelRevision, previous, dirty,
@@ -17,6 +18,7 @@ namespace GAGCore
 	}
 	void DrawableSurface::drawPixel(int x, int y, const Color& color)
 	{
+		thawPixels();
 		prepareDraw();
 		// clip
 		if ((x<clipRect.x) || (x>=clipRect.x+clipRect.w) || (y<clipRect.y) || (y>=clipRect.y+clipRect.h))
@@ -51,17 +53,20 @@ namespace GAGCore
 
 	void DrawableSurface::drawPixel(float x, float y, const Color& color)
 	{
+		thawPixels();
 		drawPixel(static_cast<int>(x), static_cast<int>(y), color);
 	}
 
 	// compat
 	void DrawableSurface::drawPixel(int x, int y, Uint8 r, Uint8 g, Uint8 b, Uint8 a)
 	{
+		thawPixels();
 		drawPixel(x, y, Color(r, g, b, a));
 	}
 
 	void DrawableSurface::drawRect(int x, int y, int w, int h, const Color& color)
 	{
+		thawPixels();
 		prepareDraw();
 		_drawHorzLine(x, y, w, color);
 		_drawHorzLine(x, y+h-1, w, color);
@@ -71,17 +76,20 @@ namespace GAGCore
 
 	void DrawableSurface::drawRect(float x, float y, float w, float h, const Color& color)
 	{
+		thawPixels();
 		drawRect(static_cast<int>(x), static_cast<int>(y), static_cast<int>(w), static_cast<int>(h), color);
 	}
 
 	// compat
 	void DrawableSurface::drawRect(int x, int y, int w, int h, Uint8 r, Uint8 g, Uint8 b, Uint8 a)
 	{
+		thawPixels();
 		drawRect(x, y, w, h, Color(r, g, b, a));
 	}
 
 	void DrawableSurface::drawFilledRect(int x, int y, int w, int h, const Color& color)
 	{
+		thawPixels();
 		prepareDraw();
         SurfaceRaster::fill(sdlsurface, SDL_Rect{x, y, w, h}, color.applyAlpha(Color::ALPHA_OPAQUE).pack(), color.a);
 		markPixelsChanged();
@@ -89,16 +97,19 @@ namespace GAGCore
 
 	void DrawableSurface::drawFilledRect(float x, float y, float w, float h, const Color& color)
 	{
+		thawPixels();
 		drawFilledRect(static_cast<int>(x), static_cast<int>(y), static_cast<int>(w), static_cast<int>(h), color);
 	}
 
 	void DrawableSurface::drawFilledRect(int x, int y, int w, int h, Uint8 r, Uint8 g, Uint8 b, Uint8 a)
 	{
+		thawPixels();
 		drawFilledRect(x, y, w, h, Color(r, g, b, a));
 	}
 
 	void DrawableSurface::_drawVertLine(int x, int y, int l, const Color& color)
 	{
+		thawPixels();
 		// clip
 		// be sure we have to draw something
 		if ((x < clipRect.x) || (x >= clipRect.x + clipRect.w))
@@ -167,6 +178,7 @@ namespace GAGCore
 
 	void DrawableSurface::_drawHorzLine(int x, int y, int l, const Color& color)
 	{
+		thawPixels();
 		// clip
 		// be sure we have to draw something
 		if ((y < clipRect.y) || (y >= clipRect.y + clipRect.h))
@@ -232,6 +244,7 @@ namespace GAGCore
 
 	void DrawableSurface::drawLine(int x1, int y1, int x2, int y2, const Color& _color)
 	{
+		thawPixels();
 		prepareDraw();
 		// we want to modify the color
 		Color color = _color;
@@ -414,17 +427,20 @@ namespace GAGCore
 
 	void DrawableSurface::drawLine(float x1, float y1, float x2, float y2, const Color& color)
 	{
+		thawPixels();
 		drawRect(static_cast<int>(x1), static_cast<int>(y1), static_cast<int>(x2), static_cast<int>(y2), color);
 	}
 
 	void DrawableSurface::drawVertLine(int x, int y, int l, const Color& color)
 	{
+		thawPixels();
 		prepareDraw();
 		 _drawVertLine(x, y, l, color);
 	}
 
 	void DrawableSurface::drawHorzLine(int x, int y, int l, const Color& color)
 	{
+		thawPixels();
 		prepareDraw();
 		_drawHorzLine(x, y, l, color);
 	}

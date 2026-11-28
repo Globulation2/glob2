@@ -463,6 +463,7 @@ namespace GAGCore
         if(!page)return refuse();
         AssetImage image(page->pixels.release());
         auto replacement=DrawableSurface::fromAssetImage(image,true,false);
+        replacement->freezePixels(); // A changed frame builds a new page.
         atlas=std::move(replacement);atlasMemory=std::move(page->memory);
         atlasStamps=std::move(page->stamps);atlasRegions=std::move(page->regions);return true;
     }
@@ -723,6 +724,7 @@ namespace GAGCore
 				row[x] = SDL_MapSurfaceRGBA(pixels, color.r, color.g, color.b, a);
 			}
 		}
+		ds->freezePixels(); // Built: cached and drawn as it is.
 		const size_t bytes = static_cast<size_t>(pixels->w) * pixels->h * 4;
 		while (!silhouetteList.empty() && silhouetteBytes + bytes > silhouetteCacheCap)
 		{
@@ -758,6 +760,7 @@ namespace GAGCore
 			}
 			std::unique_ptr<DrawableSurface> ds(image->orig->clone());
 			applyTeamHueShift(*ds);
+			ds->freezePixels(); // Recoloured once, then drawn as it is.
 			// Count the first GPU upload toward the budget, matching every other
 			// GPU-backed entry rather than only discovering its cost on next draw.
 			if (Toolkit::gc && (Toolkit::gc->getOptionFlags() & GraphicContext::USEGPU))
@@ -773,6 +776,7 @@ namespace GAGCore
 		{
 			ds = image->orig->clone();
 			applyTeamHueShift(*ds);
+			ds->freezePixels();
 			image->rotationMap[actColor] = ds;
 		}
 		else
@@ -1962,6 +1966,7 @@ namespace GAGCore
             else
                 result = DrawableSurface::fromAssetImage(*image.value, image.exclusive, !deferred);
             result->highResolutionSampling = true;
+            result->freezePixels();
             // Every renderer samples a drawn HD frame's one level linearly, so
             // all show the same pixels (devices draw it with blitLinear).
             if (!deferred && (banded || highResolutionOnDemand())) result->singleLevelSampling = true;

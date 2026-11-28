@@ -3,7 +3,9 @@
 #include "TerrainArtBorder.h"
 #include "TerrainBuiltins.h"
 #include <atomic>
+#include <mutex>
 #include <unordered_map>
+#include <unordered_set>
 #include "map/TerrainRegistry.h"
 #include "TerrainCompiledPack.h"
 #include "TerrainPresentation.h"
@@ -2052,6 +2054,48 @@ std::size_t Compositor::cpuMaterialBytesSelected(std::span<const MaterialId> nee
         }
     return bytes;
 }
+namespace
+{
+// Published CPU snapshots alive anywhere in the process. A snapshot joins once
+// it is complete and leaves as its destructor starts, before its textures go,
+// so a report reads only immutable, complete snapshots.
+struct CpuSnapshotRegistry
+{
+    std::mutex mutex;
+    std::vector<const Compositor::CpuMaterials *> live;
+};
+CpuSnapshotRegistry &cpuSnapshotRegistry()
+{
+    static CpuSnapshotRegistry *registry = new CpuSnapshotRegistry; // Outlives static snapshots.
+    return *registry;
+}
+void registerCpuSnapshot(const Compositor::CpuMaterials *snapshot)
+{
+    auto &registry = cpuSnapshotRegistry();
+    std::lock_guard lock(registry.mutex);
+    registry.live.push_back(snapshot);
+}
+}
+Compositor::CpuMaterials::~CpuMaterials()
+{
+    auto &registry = cpuSnapshotRegistry();
+    std::lock_guard lock(registry.mutex);
+    std::erase(registry.live, this);
+}
+Compositor::CpuSnapshotUsage Compositor::cpuSnapshotUsage()
+{
+    auto &registry = cpuSnapshotRegistry();
+    std::lock_guard lock(registry.mutex);
+    CpuSnapshotUsage usage;
+    usage.generations = registry.live.size();
+    std::unordered_set<const MaterialPixels *> counted;
+    for (const auto *snapshot : registry.live)
+        for (const auto &set : snapshot->textures)
+            for (const auto &texture : set)
+                if (texture.pixels && counted.insert(texture.pixels.get()).second)
+                    usage.bytes += texture.pixels->capacity() * sizeof(MaterialPixels::value_type);
+    return usage;
+}
 std::shared_ptr<const Compositor::CpuMaterials> Compositor::cpuMaterials(std::span<const MaterialId> needed)
 {
     return cpuMaterialsSelected(needed, nullptr);
@@ -2121,6 +2165,7 @@ std::shared_ptr<const Compositor::CpuMaterials> Compositor::cpuMaterialsSelected
     next->surfTime = preparedTime;
     publishedRevisions = textureRevisions;
     publishedCpu = next;
+    registerCpuSnapshot(next.get());
     return next;
 }
 void Compositor::CpuMaterials::compose(const Recipe &recipe, SDL_Surface *target, int scale,

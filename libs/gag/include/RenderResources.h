@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include <SDL3/SDL.h>
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <deque>
@@ -76,7 +77,11 @@ struct TextureDescriptor
 // at once. A class limit is also the largest single texture of that class.
 struct RenderBudget
 {
-    std::size_t total = 0;                 // Textures, depth and transient device work together.
+    // Device textures: textures, depth and transient device work together.
+    // The registry (RenderResources) holds every snapshot within these too,
+    // since any snapshot can become a texture, and the device keeps retained
+    // HD frames within them (GraphicContext::deviceHighResolutionRoom).
+    std::size_t total = 0;
     std::array<std::size_t, 4> classes{};  // By TextureDescriptor::BudgetClass.
     std::size_t geometry = 0;              // Persistent device geometry.
     // The composed terrain page cache (SoftwareTerrainCache), the direct
@@ -90,8 +95,28 @@ struct RenderBudget
         std::size_t shadows = 0;  // Composed ground shadow masks (ShadowMask): CPU pixels and General textures.
         bool operator==(const Terrain &) const = default;
     } terrain;
+    // CPU restoration copies the registry keeps beside their owners' own
+    // pixels: every snapshot not retained (RenderResources::retain). They
+    // double memory the owner already holds, and evicting one costs only a
+    // re-copy and upload on its next draw, so the large budgets keep about the
+    // room their base profile leaves them beside its retained HD frames while
+    // the device caps above grow (the terrain classes' owners are bounded by
+    // `terrain`). A retained snapshot is its texture's only pixels and counts
+    // only against the device caps. Zero takes the matching device cap.
+    struct Snapshots
+    {
+        std::size_t total = 0;
+        std::array<std::size_t, 4> classes{};
+        bool operator==(const Snapshots &) const = default;
+    } snapshots;
     std::size_t classLimit(TextureDescriptor::BudgetClass category) const
     { return classes.at(std::size_t(category)); }
+    std::size_t snapshotTotal() const { return snapshots.total ? std::min(snapshots.total, total) : total; }
+    std::size_t snapshotClassLimit(TextureDescriptor::BudgetClass category) const
+    {
+        const auto limit = snapshots.classes.at(std::size_t(category));
+        return std::min(limit ? limit : classLimit(category), snapshotTotal());
+    }
     bool operator==(const RenderBudget &) const = default;
     static RenderBudget desktop();
     static RenderBudget mobile();
@@ -107,7 +132,8 @@ struct RenderBudget
 // mobile on phones and tablets (the Android and iOS builds, and the browser
 // build on them; GAGCore::platformIsMobile) and desktop elsewhere.
 // GLOB2_RENDER_BUDGET=<name> replaces it (measurement), and
-// GLOB2_RENDER_BUDGET_TOTAL_MIB replaces its total alone. Fixed at first use.
+// GLOB2_RENDER_BUDGET_TOTAL_MIB replaces its device total alone (snapshots
+// stay within it). Fixed at first use.
 const RenderBudget &platformRenderBudget();
 // The application's choice, from the device profile, made before any
 // presentation device exists. The first choice stands: false, changing
@@ -126,6 +152,15 @@ struct GeometryRevision
     std::size_t bytes = 0;
 };
 using GeometrySnapshot = std::shared_ptr<const GeometryRevision>;
+// Pixels whose owner has frozen them (DrawableSurface::freezePixels): the
+// surface itself records its owner, weakly, so a restoration snapshot taken
+// from it shares those pixels instead of copying them. SDL never copies the
+// record to another surface (SDL_DuplicateSurface leaves properties that
+// need cleanup behind), so only the frozen surface carries it.
+void publishFrozenSurface(const std::shared_ptr<SDL_Surface> &);
+void withdrawFrozenSurface(SDL_Surface *);
+//! The owner of `surface` when its pixels are frozen and still owned; else null.
+std::shared_ptr<SDL_Surface> frozenSurfaceOwner(SDL_Surface *);
 // A revision is immutable after publication. A queued/submitted packet retains
 // its own revision even when the logical texture is changed or deleted.
 struct TextureRevision
@@ -140,13 +175,16 @@ struct TextureRevision
     // Compressed revisions only, with null pixels and no mips: each level's
     // blocks, level zero first, ending before the first level under 4x4.
     std::vector<std::vector<std::byte>> blocks;
+    // `pixels` is the owner's frozen surface, shared rather than copied.
+    bool sharesOwnerPixels = false;
 };
 using TextureSnapshot = std::shared_ptr<const TextureRevision>;
 
 class RenderResources
 {
     struct Budget;
-    struct Slot { std::uint32_t generation = 1; TextureSnapshot current; };
+    // `retained` is the current revision's charge while retain() holds it.
+    struct Slot { std::uint32_t generation = 1; TextureSnapshot current; std::size_t retained = 0; };
     struct BufferSlot { std::uint32_t generation = 1; GeometrySnapshot current; };
     std::shared_ptr<Budget> budget, geometryBudget;
     std::vector<BufferSlot> buffers;
@@ -154,9 +192,12 @@ class RenderResources
     std::size_t maximumSlots;
     const std::uint64_t identity;
     TextureSnapshot copy(TextureHandle, SDL_Surface *, std::uint64_t, TextureDescriptor, std::span<const RenderMipLevel>);
+    void mark(Slot &);
+    void unmark(Slot &);
   public:
     explicit RenderResources(const RenderBudget & = platformRenderBudget(), std::size_t slotLimit = 16384);
-    // A total limit with the platform's class limits, each capped by it (tests).
+    // A total limit with the platform's class limits, each capped by it, and
+    // snapshot limits equal to them (tests).
     explicit RenderResources(std::size_t byteLimit, std::size_t slotLimit = 16384);
     RenderResources(const RenderResources &) = delete;
     RenderResources &operator=(const RenderResources &) = delete;
@@ -166,10 +207,28 @@ class RenderResources
     bool update(TextureHandle, SDL_Surface *, std::uint64_t revision, TextureDescriptor = {}, std::span<const RenderMipLevel> mipLevels = {});
     TextureSnapshot snapshot(TextureHandle) const;
     bool erase(TextureHandle);
+    //! Marks the current revision as the only copy of its pixels (its owner
+    //! released them): it counts against the device limits alone, not the
+    //! snapshot ones, until erased. A later update() moves the mark to the new
+    //! revision. False for a stale handle.
+    bool retain(TextureHandle);
+    //! Every live snapshot, retained or not, including revisions only queued
+    //! or submitted work still holds.
     std::size_t retainedBytes() const;
+    //! The part of retainedBytes() that retain() marked.
+    std::size_t onlyCopyBytes() const;
+    //! The part of retainedBytes() that shares frozen owners' pixels rather
+    //! than copying them. Admitted and charged as copies are (snapshot limits
+    //! included), so residency is unchanged; only the memory is saved.
+    std::size_t sharedBytes() const;
     std::size_t byteLimit() const;
     //! The most one budget class may retain, within byteLimit().
     std::size_t classLimit(TextureDescriptor::BudgetClass) const;
+    //! The most snapshots not marked by retain() may hold (RenderBudget::Snapshots).
+    std::size_t snapshotByteLimit() const;
+    std::size_t snapshotClassLimit(TextureDescriptor::BudgetClass) const;
+    //! The largest new unmarked snapshot of `category` that would be admitted now.
+    std::size_t admissibleBytes(TextureDescriptor::BudgetClass) const;
     std::uint64_t instanceIdentity() const { return identity; }
     BufferHandle createGeometry(GeometryLayout, std::span<const std::byte> vertices,
                                 std::span<const std::uint32_t> indices, std::uint64_t revision);
