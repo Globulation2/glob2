@@ -1,4 +1,6 @@
 config.*
+# GitHub reads the issue chooser from this file.
+!.github/ISSUE_TEMPLATE/config.yml
 options_cache.py
 libgag.a
 libusl.a
