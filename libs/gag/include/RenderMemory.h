@@ -39,6 +39,10 @@ struct Report
 	std::uint64_t imageDecodes = 0, imageDecodedBytes = 0;
 	//! The process's peak resident set, or zero where it is not measured.
 	std::size_t peakResidentBytes = 0;
+	//! The process's physical footprint now and at its peak (Apple's
+	//! phys_footprint: dirty and compressed memory, including the GPU driver's
+	//! unified-memory allocations), or zero where it is not measured.
+	std::size_t footprintBytes = 0, peakFootprintBytes = 0;
 };
 Report report();
 //! Tracked GPU bytes in constant time: surface textures, array pages and auxiliary targets.

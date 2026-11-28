@@ -355,6 +355,39 @@ void Engine::drawFrame(MainLoopState& st, bool everyFrame, const PresentationFra
             perf.record(PerformanceTelemetry::Id::SceneAge,
                         (now >= scene->tickTime ? now - scene->tickTime : 0) * 1000000ULL);
         }
+		// The renderer memory report (GLOB2_RENDER_MEMORY lines), on every renderer:
+		// every GLOB2_RENDER_MEMORY_MS milliseconds, else once a second while
+		// performance telemetry is written. It walks every live surface, so it
+		// stays off otherwise. GLOB2_RENDER_MEMORY_SPRITES=N adds the N sprites
+		// holding the most pixels.
+		const auto reportRenderMemory = [&]
+		{
+			static const std::uint64_t requestedInterval = []
+			{
+				const char *value = std::getenv("GLOB2_RENDER_MEMORY_MS");
+				const long milliseconds = value ? std::strtol(value, nullptr, 10) : 0;
+				return milliseconds > 0 ? std::uint64_t(milliseconds) * 1000000ULL : 0;
+			}();
+			static const std::size_t spriteLimit = []
+			{
+				const char *value = std::getenv("GLOB2_RENDER_MEMORY_SPRITES");
+				const long count = value ? std::strtol(value, nullptr, 10) : 0;
+				return count > 0 ? std::size_t(count) : std::size_t(0);
+			}();
+			const std::uint64_t interval = requestedInterval ? requestedInterval : perf.output ? 1000000000ULL : 0;
+			if (!interval || globalContainer->runNoX)
+				return;
+			const auto now = perf.clock();
+			if (now - st.renderMemoryReported < interval)
+				return;
+			st.renderMemoryReported = now;
+			std::cout << "GLOB2_RENDER_MEMORY session=" << perf.session << " elapsed_ns=" << now - perf.started << ' '
+					  << RenderMemoryReport::fields(gui.renderState()) << '\n';
+			if (spriteLimit)
+				std::cout << RenderMemoryReport::spriteLines("GLOB2_RENDER_MEMORY_SPRITE", spriteLimit);
+			// A stress run may end by terminating the process.
+			std::cout << std::flush;
+		};
 		if (auto *device = globalContainer->gfx->renderDevice())
 		{
 			GAGCore::GpuTimingResult gpuResult;
@@ -421,6 +454,7 @@ void Engine::drawFrame(MainLoopState& st, bool everyFrame, const PresentationFra
 			perf.renderDevice = reinterpret_cast<std::uintptr_t>(device);
 			perf.renderGeneration = device->generation();
 			perf.record(PerformanceTelemetry::Id::RenderMemory, counters.resourceBytes);
+			reportRenderMemory();
 		}
 		else
 		{
@@ -434,14 +468,7 @@ void Engine::drawFrame(MainLoopState& st, bool everyFrame, const PresentationFra
 			{
 				perf.record(PerformanceTelemetry::Id::RenderMemory,
 							RenderMemoryReport::trackedGpuBytes(gui.renderState()));
-				const auto now = perf.clock();
-				if (perf.output && now - st.renderMemoryReported >= 1000000000ULL)
-				{
-					st.renderMemoryReported = now;
-					std::cout << "GLOB2_RENDER_MEMORY session=" << perf.session
-							  << " elapsed_ns=" << now - perf.started << ' '
-							  << RenderMemoryReport::fields(gui.renderState()) << '\n';
-				}
+				reportRenderMemory();
 			}
 		}
 		if (globalContainer->gfx->presentedDeviceFrame())

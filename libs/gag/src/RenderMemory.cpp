@@ -7,8 +7,12 @@
 #include <RenderResources.h>
 #include <SDLGraphicContext.h>
 #include <algorithm>
+#include <tuple>
 #if !defined(_WIN32) && !defined(__EMSCRIPTEN__)
 #include <sys/resource.h>
+#endif
+#ifdef __APPLE__
+#include <mach/mach.h>
 #endif
 
 namespace GAGCore::RenderMemory
@@ -31,6 +35,21 @@ std::size_t peakResident()
 #else
 	return std::size_t(usage.ru_maxrss) * 1024;
 #endif
+#endif
+}
+//! Current and peak physical footprint; zeros where the platform has no such ledger.
+std::pair<std::size_t, std::size_t> footprint()
+{
+#ifdef __APPLE__
+	task_vm_info_data_t info{};
+	mach_msg_type_number_t count = TASK_VM_INFO_COUNT;
+	if (task_info(mach_task_self(), TASK_VM_INFO, reinterpret_cast<task_info_t>(&info), &count) != KERN_SUCCESS)
+		return {};
+	// The peak ledger arrived with revision 2 of the structure.
+	const std::size_t peak = count >= TASK_VM_INFO_REV2_COUNT ? std::size_t(info.ledger_phys_footprint_peak) : 0;
+	return {std::size_t(info.phys_footprint), peak};
+#else
+	return {};
 #endif
 }
 } // namespace
@@ -69,6 +88,7 @@ Report report()
 	result.imageDecodes = decodes.images;
 	result.imageDecodedBytes = decodes.bytes;
 	result.peakResidentBytes = peakResident();
+	std::tie(result.footprintBytes, result.peakFootprintBytes) = footprint();
 	return result;
 }
 
@@ -86,7 +106,9 @@ std::string fields(const Report &report)
 	text += " device_resource_bytes=" + std::to_string(report.deviceResourceBytes);
 	text += " image_decodes=" + std::to_string(report.imageDecodes) +
 		" image_decoded_bytes=" + std::to_string(report.imageDecodedBytes) +
-		" peak_rss_bytes=" + std::to_string(report.peakResidentBytes);
+		" peak_rss_bytes=" + std::to_string(report.peakResidentBytes) +
+		" footprint_bytes=" + std::to_string(report.footprintBytes) +
+		" peak_footprint_bytes=" + std::to_string(report.peakFootprintBytes);
 	return text;
 }
 
