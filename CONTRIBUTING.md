@@ -45,5 +45,7 @@ matrix on it. The fast gate alone does not establish platform coverage. Follow t
 
 ## Find help
 
+Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
+
 Use [Support](SUPPORT.md) for reporting problems. Engine, architecture, and gameplay
 proposals are welcome; include enough context to discuss their consequences.

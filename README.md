@@ -364,7 +364,9 @@ Good places to start: write a [map generator](docs/map-generators/README.md),
 tune an AI against the [tournament tools](docs/tools/tournaments.md), improve a
 translation in `content/data/texts.*.txt`, or pick up an
 [open issue](https://github.com/Globulation2/glob2/issues). Ask on
-[Discord](https://discord.gg/rQn3Br6AFA) any time.
+[Discord](https://discord.gg/rQn3Br6AFA) any time. Everyone taking part follows
+the [code of conduct](CODE_OF_CONDUCT.md), and security problems go through the
+[security policy](SECURITY.md).
 
 [Releases](docs/releases/README.md) covers packaging and every storefront. The
 public website lives in
