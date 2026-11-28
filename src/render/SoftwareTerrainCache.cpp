@@ -3050,7 +3050,10 @@ bool SoftwareTerrainCache::prepareAtResolution(const SceneMap &map, GAGCore::Spr
 				if (entry.stale[i] || paletteChanged(tile.recipe, materialChanged) ||
 					(!keyframing && tileSurfChanged(tile.recipe, entry.surfTime, compositor, now)))
 				{
-					if (shown[i])
+					// The round's snapshot holds the materials prepared for the
+					// view it started in. A cell it lacks a texture for would
+					// compose transparent: it stays stale for a round that has.
+					if (shown[i] && snapshotCovers(*phase.materials, tile.recipe))
 						changed.push_back(i);
 					else
 						page->skipped[i] = true;
@@ -3769,6 +3772,31 @@ bool SoftwareTerrainCache::prepareAtResolution(const SceneMap &map, GAGCore::Spr
 						any = behind(k, live, compositor.surfTime());
 					if (any)
 						round = AnimationRound{{frameMaterials(), std::move(live)}, {}};
+				}
+				// A round keeps the snapshot of the view it started in. After a
+				// jump, the pages drawn now can need materials that view did not
+				// prepare: start again from this frame's snapshot, which has them.
+				if (round && round->phase.materials != snapshot)
+				{
+					bool uncovered = false;
+					for (std::size_t k = 0; k < drawn.size() && !uncovered; ++k)
+					{
+						if (!behind(k, round->phase.revisions, round->phase.materials->surfTime))
+							continue;
+						for (int i = 0; i < ChunkTiles * ChunkTiles && !uncovered; ++i)
+							uncovered = shownCells[k][i] && drawn[k]->tiles[i].discovered &&
+								!snapshotCovers(*round->phase.materials, drawn[k]->tiles[i].recipe);
+					}
+					if (uncovered)
+					{
+						for (const auto &refresh : round->pages)
+						{
+							refresh->cancelled.store(true, std::memory_order_relaxed);
+							std::erase(pending, refresh);
+						}
+						round.reset();
+						continue;
+					}
 				}
 				if (round)
 				{

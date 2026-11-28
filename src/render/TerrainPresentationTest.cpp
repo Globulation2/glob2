@@ -3026,6 +3026,91 @@ TEST_SUITE("TerrainPresentation")
 					CHECK(copy.chunk->tiles[y * SoftwareTerrainCache::ChunkTiles + x].discovered);
 		}
 	}
+	TEST_CASE("a portable refresh round started before a jump never composes cells transparent [display]")
+	{
+		// A round refreshes drawn pages from the material snapshot of the
+		// frame it started in. Rapid camera jumps reached views whose
+		// materials that frame had evicted: their cells composed without a
+		// texture, transparent, and the backdrop showed through the terrain.
+		glob2test::ScopedEnvironment hdPath("GLOB2_EXPERIMENT_TEXTURE_DIR",
+											highResolutionFixture().string().c_str());
+		glob2test::HeadlessGlobals globals({.display = true, .width = 256, .height = 256,
+			.screenFlags = Uint32(GAGCore::GraphicContext::PORTABLEGPU)});
+		REQUIRE(globals->gfx->backendSwitchStatus().active == GAGCore::RendererBackend::PortableSDL);
+		glob2test::HeadlessGame fixture({.wDec = 7, .hDec = 7, .discovered = true});
+		GAGCore::Sprite::setHighResolution(true);
+		auto &map = fixture.game.map;
+		// Grass everywhere; sand only near view A, ice only near view B, each
+		// beyond the pages whose materials the other view prepares.
+		for (int y = 0; y < map.getH(); ++y)
+			for (int x = 0; x < map.getW(); ++x)
+				map.paintCell(x, y, (x + y) % 3 ? GRASS : x >= 16 && x < 48 ? SAND : x >= 80 && x < 112 ? ICE : GRASS);
+		SceneMap scene;
+		glob2test::observeMap(map, scene);
+		SoftwareTerrainCache cache;
+		cache.deferBuilds = true;
+		auto &gfx = *globals->gfx;
+		const float screenPixel = 1.f / float(gfx.getRasterScale());
+		// Native pages keep their pixels and take part in refresh rounds; an
+		// HD view prepares the materials from other sources, so returning to
+		// native density moves their revisions and puts drawn pages behind.
+		const auto frame = [&](int vx, int zoom = 1)
+		{
+			gfx.beginMapTransform(float(zoom) * screenPixel, 0, 0, 0, 0, 256, 256);
+			const int cells = 8 / zoom - 1;
+			REQUIRE(cache.prepare(scene, *globals->terrain, 0, 0, cells, cells, vx, 32, fixture.team->me, true));
+			cache.draw(gfx);
+			gfx.endMapTransform();
+		};
+		// The whole 128-cell map at 16 pixels a cell: 64 pages of 256 pixels.
+		const std::size_t wholeBase = 64u * 256 * 256 * 4;
+		const auto settle = [&](int vx)
+		{
+			int quiet = 0;
+			for (Patience waiting; waiting() && quiet < 8;)
+			{
+				frame(vx);
+				gfx.nextFrame();
+				// The resident base composes too: its launches prepare materials
+				// anywhere on the map.
+				quiet = cache.pendingPages() == 0 && cache.complete() && cache.baseTextureBytes() == wholeBase
+					? quiet + 1 : 0;
+				std::this_thread::sleep_for(std::chrono::milliseconds(1));
+			}
+			REQUIRE(quiet >= 8);
+			REQUIRE(cache.samplingResolution() == 1);
+		};
+		constexpr int A = 24, B = 88;
+		settle(B);
+		settle(A); // Ice leaves the prepared materials.
+		// B in HD: grass and ice prepared from their HD frames, sand evicted.
+		frame(B, 3);
+		gfx.nextFrame();
+		GAGCore::Sprite::finishHighResolution();
+		frame(B, 3);
+		gfx.nextFrame();
+		frame(B); // Native again: B's pages fall behind, and a round starts from a snapshot without sand.
+		gfx.nextFrame();
+		frame(A); // A's pages are behind that round's phase too.
+		gfx.nextFrame();
+		settle(A);
+		// Native pages keep their pixels: none of the page under view A is transparent.
+		const SoftwareTerrainCache::Chunk *page = nullptr;
+		for (const auto &chunk : cache.chunks)
+			if (chunk->x == 16 && chunk->y == 32 && chunk->scale == 1 && chunk->downsample == 1 && chunk->valid)
+				page = chunk.get();
+		REQUIRE(page);
+		const auto *pixels = chunkPixels(*page);
+		REQUIRE(pixels);
+		std::size_t transparent = 0;
+		for (int y = 0; y < pixels->h; ++y)
+		{
+			const auto *row = reinterpret_cast<const Uint32 *>(static_cast<const Uint8 *>(pixels->pixels) + y * pixels->pitch);
+			for (int x = 0; x < pixels->w; ++x)
+				transparent += (row[x] >> 24) == 0;
+		}
+		CHECK(transparent == 0);
+	}
 	TEST_CASE("a portable jump to pages never composed draws the resident base, not the overview [display]")
 	{
 		glob2test::HeadlessGlobals globals({.display = true, .width = 256, .height = 256,
