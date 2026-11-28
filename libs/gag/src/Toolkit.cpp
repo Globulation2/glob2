@@ -2,6 +2,7 @@
 // Copyright (C) 2001-2004 Stephane Magnenat & Luc-Olivier de Charrière
 
 #include <Toolkit.h>
+#include <PerformanceTelemetry.h>
 #include <StringTable.h>
 #include <FileManager.h>
 #include <assert.h>
@@ -37,6 +38,14 @@ namespace GAGCore
 	GraphicContext *Toolkit::gc = NULL;
 	FileManager *Toolkit::fileManager = NULL;
 	StringTable *Toolkit::strings = NULL;
+	namespace
+	{
+	// Translations are loaded once and read on the main thread.
+	void stringMemory(void *table, PerformanceTelemetry::MemoryTally &tally)
+	{
+		tally.add(PerformanceTelemetry::Id::MemoryUIText, static_cast<StringTable *>(table)->memoryBytes());
+	}
+	}
 	
 	void Toolkit::init(const char *gameName)
 	{
@@ -44,6 +53,7 @@ namespace GAGCore
 		{
 			fileManager = new FileManager(gameName);
 			strings = new StringTable();
+			PerformanceTelemetry::registerMemorySource(stringMemory, strings);
 		}
 		else
 			assert(false);
@@ -79,6 +89,7 @@ namespace GAGCore
         {
             delete fileManager;
             fileManager = NULL;
+            PerformanceTelemetry::unregisterMemorySource(stringMemory, strings);
             delete strings;
             strings = NULL;
         }

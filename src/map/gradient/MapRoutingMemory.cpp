@@ -30,7 +30,7 @@ MapRouting::MemoryUsage MapRouting::memoryUsage() const
 		usage.pools += idleGradientBufferCount * plane;
 	}
 	usage.material += vector(publishedPlanes);
-	usage.pathfind = vector(pointTargetCells) + vector(pointTargetResults) + (pointSearch ? sizeof(*pointSearch) : 0);
+	usage.pathfind = vector(pointTargetCells) + vector(pointTargetResults) + (pointSearch ? pointSearch->retainedBytes() : 0);
 	if (const auto *runtime = gradientRuntime.get())
 	{
 		{

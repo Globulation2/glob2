@@ -38,6 +38,8 @@ namespace GAGCore
 		//! `progress`, if given, receives the fraction (0 to 1) of the
 		//! translation files read so far.
 		bool load(const std::string filename, const std::function<void(float)> &progress = {});
+		//! Owned heap bytes of the loaded strings (performance telemetry; read-only).
+		std::size_t memoryBytes() const;
 		const std::string getString(const std::string stringname) const;
 		bool doesStringExist(const std::string stringname) const;
 		const std::string getStringInLang(const std::string stringname, int lang) const;

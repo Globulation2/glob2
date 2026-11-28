@@ -174,7 +174,29 @@ bool seedCachedMaterials(MaterialSeedCache& cache, const SimulationSnapshot::Han
 }
 } // namespace
 
+std::size_t MaterialSeedCache::retainedBytes() const
+{
+    using MemorySize::vector;
+    std::size_t bytes = vector(signatures) + vector(airSignatures) + vector(resourceTraits) +
+                        vector(forbiddenMasks) + vector(buildings) + vector(airBuildings);
+    for (const auto &plane : base) bytes += vector(plane);
+    for (const auto &bits : goals) bytes += vector(bits);
+    for (const auto &bits : airGoals) bytes += vector(bits);
+    for (const auto &bits : forbidden) bytes += vector(bits);
+    for (const auto &stamp : stamps) bytes += vector(stamp);
+    return bytes;
+}
+
 bool MaterialSeedCache::trySeed(const SimulationSnapshot::Handle& snapshot, int team, int material,
+    int swim, Uint16* output, const Uint16* suppliers, std::uint64_t* goalCount)
+{
+    const bool seeded = seed(snapshot, team, material, swim, output, suppliers, goalCount);
+    // Telemetry only: the owning thread publishes this cache's size.
+    trackedBytes.report(retainedBytes());
+    return seeded;
+}
+
+bool MaterialSeedCache::seed(const SimulationSnapshot::Handle& snapshot, int team, int material,
     int swim, Uint16* output, const Uint16* suppliers, std::uint64_t* goalCount)
 {
     if (swim==WATER_ONLY_CLASS) return false;
