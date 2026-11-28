@@ -562,7 +562,19 @@ within 2 ms of graphics-thread time spent describing (one launch always goes),
 keeps at most four visible pages per worker plus four in flight and 64 MiB of
 page buffers, and installs at most sixteen finished pages within 8 MiB. Missing
 pages that nothing stands in for (where the overview shows) go first, then
-those nearest the view centre, and work for pages the view left is cancelled. Missing pages take build
+those nearest the view centre, and work for pages the view left is cancelled.
+These bounds count what is alive, not what the cache still lists: a page
+charges its slot and pixel bytes (`SoftwareTerrainCache::InFlight`) when first
+queued and releases them in its destructor, after its last queued task is gone.
+A cancelled page's queued tasks never start, and the frame that cancels it
+purges them from the workers' queue (`BackgroundWork::purgeCancelled`), so its
+pixels, material snapshot and slot go together; one a worker is composing keeps
+its slot until that task ends. Without this a fast camera (a 40× replay
+jumping every 250 ms) left thousands of cancelled tasks queued, each holding its
+page and snapshot, while the freed slots launched more: 76 snapshot generations
+and 5.5 GB pinned. `GLOB2_TERRAIN_PAGE_CHECK=1` checks each page as it is
+published (its size for its density, and while the terrain is unchanged each
+discovered cell's current recipe) and logs `TERRAIN_PAGE_MISMATCH`. Missing pages take build
 slots first: refreshes use at most half of them, and none while a missing page
 waited for a slot the frame before, so animated water cannot starve the edges
 of the view. Pages record the discovery
@@ -823,7 +835,10 @@ band per keyframe of a three-slot ring, every slot bordered by a copy of its
 edge for linear sampling; the keyframes a frame installs upload as one rectangle
 per band. The cells the view shows and a margin of two cells want the keyframes
 `k` to `k + 2`, the current one first, at most 2048 cells a frame and 8192 in
-flight. Stand-ins (other densities and the resident base) animate the same way
+flight, counted like pages until each job is destroyed. A job whose key the view
+has passed is cancelled and purged with its snapshot rather than composed, and
+`dropKeyframes` cancels every job the same way; a job of an older generation of
+its key still runs, since its keyframe shows until the new one arrives. Stand-ins (other densities and the resident base) animate the same way
 at their own density. A cell with neither keyframe yet shows its page's still
 pixels; a page arriving over a fallback holds its fade, for at most 500 ms,
 until its visible animated cells have keyframes. Keyframe sets of pages the view
