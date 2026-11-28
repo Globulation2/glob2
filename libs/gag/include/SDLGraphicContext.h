@@ -329,6 +329,9 @@ namespace GAGCore
         //! sprite frames, atlases and recoloured clones once built.
         void freezePixels();
         bool pixelsFrozen() const { return frozenSurface != nullptr; }
+        //! Raw writes marked on frozen pixels since launch: each one a writer
+        //! that skipped thawPixels(); zero in a correct build.
+        static std::uint64_t frozenPixelWrites();
         //! Marks raw writes confined to `dirty` (surface pixel rectangles). The
         //! portable renderer then updates only those rectangles of a texture
         //! holding the previous revision; other backends upload as usual.

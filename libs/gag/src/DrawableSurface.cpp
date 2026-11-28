@@ -316,8 +316,12 @@ namespace GAGCore
 		sdlsurface = nullptr;
 	}
 
+	namespace { std::atomic<std::uint64_t> frozenWrites{0}; }
+	std::uint64_t DrawableSurface::frozenPixelWrites() { return frozenWrites.load(std::memory_order_relaxed); }
+
 	void DrawableSurface::pixelsWrittenWhileFrozen()
 	{
+		frozenWrites.fetch_add(1, std::memory_order_relaxed);
 		// Every writer thaws before writing; marking frozen pixels means one
 		// wrote into pixels a snapshot may share.
 		assert(!"pixels written while frozen: call thawPixels() before writing");

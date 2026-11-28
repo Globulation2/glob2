@@ -86,6 +86,7 @@ Report report()
 			result.deviceSnapshotBytes = resources->retainedBytes();
 			result.deviceSharedBytes = resources->sharedBytes();
 		}
+		result.frozenPixelWrites = DrawableSurface::frozenPixelWrites();
 		result.deviceRetainedBytes = _gc->retainedDeviceSnapshotBytes();
 	}
 	const auto decodes = AssetLoader::decodeTotals();
@@ -105,7 +106,8 @@ std::string fields(const Report &report)
 		" gpu_array_bytes=" + std::to_string(report.gpuArrayBytes) +
 		" device_snapshot_bytes=" + std::to_string(report.deviceSnapshotBytes) +
 		" device_retained_bytes=" + std::to_string(report.deviceRetainedBytes) +
-		" device_shared_bytes=" + std::to_string(report.deviceSharedBytes);
+		" device_shared_bytes=" + std::to_string(report.deviceSharedBytes) +
+		" frozen_pixel_writes=" + std::to_string(report.frozenPixelWrites);
 	for (unsigned i = 0; i < unsigned(Auxiliary::Count); ++i)
 		text += std::string(" ") + auxiliaryNames[i] + "=" + std::to_string(report.gpuAuxiliaryBytes[i]);
 	text += " device_resource_bytes=" + std::to_string(report.deviceResourceBytes);
