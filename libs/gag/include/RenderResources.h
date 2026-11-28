@@ -218,9 +218,8 @@ class RenderResources
     //! The part of retainedBytes() that retain() marked.
     std::size_t onlyCopyBytes() const;
     //! The part of retainedBytes() that shares frozen owners' pixels rather
-    //! than copying them. Like retained revisions, these are no copy beside
-    //! their owners, so they count against the device limits alone, not the
-    //! snapshot ones.
+    //! than copying them. Admitted and charged as copies are (snapshot limits
+    //! included), so residency is unchanged; only the memory is saved.
     std::size_t sharedBytes() const;
     std::size_t byteLimit() const;
     //! The most one budget class may retain, within byteLimit().

@@ -168,11 +168,9 @@ std::shared_ptr<SDL_Surface> frozenSurfaceOwner(SDL_Surface *surface)
     return owner && owner.get() == surface ? owner : nullptr;
 }
 struct RenderResources::Budget {
-    // `shared` revisions hold their owners' frozen pixels; `sharedMarked` is
-    // the part of them also marked, so neither is exempted twice.
-    std::size_t bytes = 0, limit, marked = 0, snapshotLimit, shared = 0, sharedMarked = 0;
-    std::array<std::size_t,4> classes{}, classLimits{}, markedClasses{}, snapshotClassLimits{},
-        sharedClasses{}, sharedMarkedClasses{};
+    // `shared`: revisions holding their owners' frozen pixels (no copy), for reports.
+    std::size_t bytes = 0, limit, marked = 0, snapshotLimit, shared = 0;
+    std::array<std::size_t,4> classes{}, classLimits{}, markedClasses{}, snapshotClassLimits{};
     Budget(std::size_t limit, const std::array<std::size_t,4> &limits) : Budget(limit, limits, limit, limits) {}
     Budget(std::size_t limit, const std::array<std::size_t,4> &limits, std::size_t snapshots, const std::array<std::size_t,4> &snapshotLimits)
         : limit(limit), snapshotLimit(std::min(snapshots, limit))
@@ -185,11 +183,8 @@ struct RenderResources::Budget {
     static std::size_t room(std::size_t limit, std::size_t used) { return limit - std::min(limit, used); }
     std::size_t admissible(std::size_t category) const
     {
-        // Copies beside their owners: neither retained nor shared.
-        const auto exempt = marked + shared - sharedMarked;
-        const auto exemptClass = markedClasses[category] + sharedClasses[category] - sharedMarkedClasses[category];
-        const auto unmarked = bytes - std::min(exempt, bytes);
-        const auto unmarkedClass = classes[category] - std::min(exemptClass, classes[category]);
+        const auto unmarked = bytes - std::min(marked, bytes);
+        const auto unmarkedClass = classes[category] - std::min(markedClasses[category], classes[category]);
         return std::min({room(limit, bytes), room(classLimits[category], classes[category]),
                          room(snapshotLimit, unmarked), room(snapshotClassLimits[category], unmarkedClass)});
     }
@@ -316,21 +311,22 @@ TextureSnapshot RenderResources::copy(TextureHandle handle, SDL_Surface *source,
     const std::size_t bytes = std::size_t(source->pitch) * source->h + mipBytes;
     // Frozen owner pixels are shared: the snapshot keeps them alive, and the
     // owner copies them before any write (DrawableSurface::thawPixels). They
-    // count against the device limits like any revision, not the snapshot ones.
+    // are admitted and charged exactly as a copy would be, snapshot limits
+    // included, so which textures stay resident does not change: exempting
+    // them kept more textures on the device and spent the memory saved.
     if (!authoredBase)
         if (auto shared = frozenSurfaceOwner(source)) {
-            if (bytes > Budget::room(budget->limit, budget->bytes) ||
-                bytes > Budget::room(budget->classLimits[category], budget->classes[category])) return {};
+            if (!budget->admits(category, bytes)) return {};
             descriptor.width = source->w;
             descriptor.height = source->h;
             descriptor.format = source->format;
             auto accounting = budget;
             budget->bytes += bytes; budget->classes[category] += bytes;
-            budget->shared += bytes; budget->sharedClasses[category] += bytes;
+            budget->shared += bytes;
             std::shared_ptr<SDL_Surface> held(source, [accounting, bytes, category, owner = std::move(shared)](SDL_Surface *) mutable {
                 owner.reset();
                 accounting->bytes -= bytes; accounting->classes[category] -= bytes;
-                accounting->shared -= bytes; accounting->sharedClasses[category] -= bytes;
+                accounting->shared -= bytes;
             });
             auto result = std::make_shared<TextureRevision>(TextureRevision{handle, descriptor, revision, std::move(held), bytes, std::move(mips)});
             result->sharesOwnerPixels = true;
@@ -384,18 +380,12 @@ void RenderResources::mark(Slot &slot)
     const auto category = std::size_t(slot.current->descriptor.budgetClass);
     slot.retained = slot.current->bytes;
     budget->marked += slot.retained; budget->markedClasses[category] += slot.retained;
-    if (slot.current->sharesOwnerPixels) {
-        budget->sharedMarked += slot.retained; budget->sharedMarkedClasses[category] += slot.retained;
-    }
 }
 void RenderResources::unmark(Slot &slot)
 {
     if (!slot.retained) return;
     const auto category = std::size_t(slot.current->descriptor.budgetClass);
     budget->marked -= slot.retained; budget->markedClasses[category] -= slot.retained;
-    if (slot.current->sharesOwnerPixels) {
-        budget->sharedMarked -= slot.retained; budget->sharedMarkedClasses[category] -= slot.retained;
-    }
     slot.retained = 0;
 }
 bool RenderResources::retain(TextureHandle handle)

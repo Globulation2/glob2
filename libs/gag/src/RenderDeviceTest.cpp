@@ -872,30 +872,25 @@ TEST_SUITE("FrozenPixels")
         CHECK(pixel(after->pixels.get(), 0).r == 200);
         CHECK(resources.sharedBytes() == std::size_t(before->pixels->pitch) * 4);
     }
-    TEST_CASE("shared snapshots count against the device limits but not the snapshot limits")
+    TEST_CASE("shared snapshots are admitted exactly as copies, snapshot limits included")
     {
-        // Room for two 16x16 textures on the device, one copy beside its owner.
+        // Room for two 16x16 textures on the device and one beside its owner.
         RenderBudget limits = RenderBudget::desktop();
         limits.total = 2 * 16 * 16 * 4;
         limits.classes.fill(limits.total);
         limits.snapshots.total = 16 * 16 * 4;
         limits.snapshots.classes.fill(limits.snapshots.total);
         RenderResources resources(limits);
-        DrawableSurface copied(16, 16), first(16, 16), second(16, 16);
-        const auto copy = resources.create(copied.getSDLSurface(), 1);
-        REQUIRE(copy);
-        // A second copy would pass the snapshot limit.
-        DrawableSurface another(16, 16);
-        CHECK_FALSE(resources.create(another.getSDLSurface(), 1));
-        // A frozen owner's snapshot is no copy: it fits.
+        DrawableSurface first(16, 16), second(16, 16);
         first.freezePixels();
+        second.freezePixels();
         const auto shared = resources.create(first.getSDLSurface(), 1);
         REQUIRE(shared);
         CHECK(resources.sharedBytes() == 16u * 16 * 4);
-        // The device limit still binds.
-        second.freezePixels();
+        // Residency matches copying: the second no more fits than a copy would.
         CHECK_FALSE(resources.create(second.getSDLSurface(), 1));
-        CHECK(resources.erase(copy));
+        CHECK(resources.erase(shared));
+        CHECK(resources.sharedBytes() == 0);
         CHECK(resources.create(second.getSDLSurface(), 1));
     }
     TEST_CASE("a thaw with no snapshot sharing the pixels takes them back without a copy")
