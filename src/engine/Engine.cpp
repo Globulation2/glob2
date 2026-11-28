@@ -21,6 +21,7 @@
 #include "sim/presentation/ScenePreparation.h"
 #include "EngineTiming.h"
 #include "GlobalContainer.h"
+#include "GameMemory.h"
 #include "render/RenderMemoryReport.h"
 #include "OnlineMatch.h"
 #include "online/SkinDownloads.h"
@@ -40,14 +41,25 @@ void Engine::renderMemory(void *engine, PerformanceTelemetry::MemoryTally &tally
 	RenderMemoryReport::addTerrainMemory(static_cast<Engine *>(engine)->gui.renderState(), tally);
 }
 
+void Engine::gameMemory(void *context, PerformanceTelemetry::MemoryTally &tally)
+{
+	auto &engine = *static_cast<Engine *>(context);
+	if (engine.runner)
+		engine.runner->latestGameMemory(tally);
+	else
+		GameMemory::measure(engine.gui.game, tally);
+}
+
 Engine::Engine()
 {
 	PerformanceTelemetry::collector().reset();
 	PerformanceTelemetry::registerMemorySource(renderMemory, this);
+	PerformanceTelemetry::registerMemorySource(gameMemory, this);
 }
 
 Engine::~Engine()
 {
+    PerformanceTelemetry::unregisterMemorySource(gameMemory, this);
     PerformanceTelemetry::unregisterMemorySource(renderMemory, this);
     cancelInputDispatches();
     stopSimulationThread();

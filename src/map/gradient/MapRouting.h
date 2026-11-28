@@ -198,6 +198,14 @@ public:
 		Sint32* targetX, Sint32* targetY, bool markets = false, const Building* consumer = nullptr) const;
 	void setMaterialRoutingCacheBudget(Uint64 bytes);
 	Uint64 materialRoutingCacheBytes() const;
+	//! Owned heap bytes of the routing state, for performance telemetry's memory
+	//! owners. Owner thread, between ticks; reads pointers and sizes, never fields.
+	struct MemoryUsage
+	{
+		std::size_t material = 0, market = 0, areas = 0, pools = 0, runtimeCache = 0, pipelines = 0,
+					other = 0, pathfind = 0;
+	};
+	MemoryUsage memoryUsage() const;
 	// Destination planes record, per cell, the material destination its
 	// gradient leads to. Claims need them; they are set up with claims.
 	void setMaterialDestinationsEnabled(bool enabled);

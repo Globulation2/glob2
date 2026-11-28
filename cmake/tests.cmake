@@ -47,6 +47,7 @@ set(GLOB2_ENGINE_TESTS_0_SOURCES
     src/building/BuildingCatalogFixtureHarness.cpp
     src/building/BuildingCatalogBenchmark.cpp
     src/building/AreaEffectsTest.cpp
+    src/game/GameMemoryTest.cpp
     src/building/AreaEffectsBenchmark.cpp
     src/map/gradient/BuildingSeedTemplatesBenchmark.cpp
     src/building/BuildingServicesTest.cpp
@@ -1341,6 +1342,7 @@ set(GLOB2_ANDROID_ENGINE_TESTS_0_SOURCES
     src/building/BuildingCatalogFixtureHarness.cpp
     src/building/BuildingCatalogBenchmark.cpp
     src/building/AreaEffectsTest.cpp
+    src/game/GameMemoryTest.cpp
     src/building/AreaEffectsBenchmark.cpp
     src/map/gradient/BuildingSeedTemplatesBenchmark.cpp
     src/building/BuildingServicesTest.cpp

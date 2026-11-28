@@ -907,8 +907,12 @@ void Collector::recordMemory()
 		else if (role == MemoryRole::Gpu)
 			gpu += tally.bytes[i];
 	}
-	const auto attributed = owners + (GAGCore::ProcessMemory::gpuInProcess() ? gpu : 0);
 	const auto totals = memoryReader ? memoryReader() : GAGCore::ProcessMemory::Totals{};
+	// File-backed pages (code, libraries, mapped files) are known non-heap memory.
+	const std::uint64_t fileBacked = totals.fileBacked.value_or(0);
+	if (totals.fileBacked)
+		record(Id::MemoryFileBacked, fileBacked);
+	const auto attributed = owners + fileBacked + (GAGCore::ProcessMemory::gpuInProcess() ? gpu : 0);
 	if (totals.peak)
 		record(Id::MemoryPeak, *totals.peak);
 	if (totals.gpuDriver)

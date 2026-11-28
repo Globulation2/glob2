@@ -355,6 +355,8 @@ class GradientPipeline
     struct DestinationMemory {
         std::size_t publishedBytes = 0, pendingReservedBytes = 0;
     };
+    //! Owned output buffers of queued and spare jobs (owner-side counts; telemetry).
+    std::size_t jobBytes() const { return (pending.size() + spare.size()) * cells * sizeof(std::uint16_t); }
     DestinationMemory destinationMemory() const
     {
         DestinationMemory result;

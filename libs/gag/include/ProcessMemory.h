@@ -11,8 +11,11 @@ namespace GAGCore::ProcessMemory
 struct Totals
 {
 	//! What the OS charges the process: macOS/iOS phys_footprint, Windows private
-	//! bytes, Linux resident set, Android proportional set, browser wasm memory.
+	//! bytes, Linux and Android resident set, browser wasm memory.
 	std::optional<std::uint64_t> footprint;
+	//! The part of the footprint that is file-backed or shared memory (Linux statm
+	//! "shared": the binary, libraries and mapped files), attributed as non-heap.
+	std::optional<std::uint64_t> fileBacked;
 	//! The peak resident set (getrusage).
 	std::optional<std::uint64_t> peak;
 	//! Per-process GPU memory the driver reports (Linux DRM fdinfo); absent elsewhere.

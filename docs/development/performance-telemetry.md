@@ -491,7 +491,7 @@ window by timestamp, including a compacted window.
 ### History budget
 
 The history's size follows the device tier (`DeviceProfile::perfHistoryMiB`): 8 MiB
-on Low, 16 MiB on Mid and 32 MiB on High, about 35, 70 and 140 windows with today's
+on Low, 16 MiB on Mid and 32 MiB on High, about 31, 62 and 124 windows with today's
 scopes. `DeviceProfile::initialize` selects it with
 `PerformanceTelemetry::selectHistoryBytes` before the first capture; headless tools
 that never call it use the 16 MiB default, and `GLOB2_PERF_HISTORY_MIB=<n>` overrides
@@ -539,6 +539,7 @@ memory sample on the main thread, timed as the ns scope `memory.sample`:
 | `memory.unattributed` | Footprint minus attributed, clamped at zero |
 | `memory.unattributed.heap` | Heap in use minus the (heap) owners, clamped at zero: where leaks and forgotten caches show up |
 | `memory.unattributed_negative` | Count of samples where attributed exceeded the footprint, which signals double counting |
+| `memory.process.file_backed` | The resident file-backed and shared part of the footprint (Linux `statm`): the binary, libraries and mapped files. Counted as attributed non-heap memory |
 | `memory.telemetry` | The collector and its history |
 
 A platform that does not expose a figure records no value for it; absence is not
@@ -581,6 +582,41 @@ their pixels out of `memory.render.surfaces_other` with `MemoryTally::move`; it 
 register after the graphic context's source, which it does. The surface and sprite
 walks visit each live drawable once per sample, a few thousand on a loaded map.
 `render.resource_bytes` keeps its name, meaning and per-frame recording.
+
+#### Simulation owners
+
+`GameMemory::measure` (`src/game/GameMemory.cpp`) walks the game's containers between
+ticks on the thread that owns the game. With the simulation thread it runs about once a
+second after a tick and publishes a copy that `SimulationRunner::latestGameMemory` hands
+to the client's sample; the serial loop measures directly. It is timed as
+`memory.game_walk`. Every figure comes from sizes and capacities, never contents, and
+worker-owned job outputs are counted from owner-side queue lengths. A test runs a game
+with and without a measurement every tick and requires identical checksums.
+
+| Scope | What it counts |
+| --- | --- |
+| `memory.map.cells` | Resource, occupancy, area, listed-address, rule, vertex and script cells (`Map::memoryUsage`) |
+| `memory.map.visibility` | Discovery, fog of war, per-team explored areas, displayed views |
+| `memory.map.claims` | Per-team clearing claims and the material claims ledger |
+| `memory.map.growth` | Growth coverage, counts and buildings, and the growth cache |
+| `memory.map.stocks_sectors` | Resource stocks, sectors and their bullets, farm flood scratch |
+| `memory.gradients.material`, `.market`, `.areas` | Allocated per-team material, market and forbidden/guard/clear planes (`MapRouting::memoryUsage`) |
+| `memory.gradients.pools` | Idle building gradient buffers and recycled planes |
+| `memory.gradients.runtime_cache` | The material routing cache |
+| `memory.gradients.pipelines` | Queued and spare gradient jobs, destination planes, staged requests |
+| `memory.gradients.building` | Building route planes, their searches and retired shared leases |
+| `memory.gradients.other` | Terrain safety fields, overlay supplier lists, field costs |
+| `memory.pathfind` | Point search targets and workspace |
+| `memory.units` | Unit objects and the cargo store |
+| `memory.buildings` | Building objects and their unit, production and failure lists, gradients excluded |
+| `memory.teams.objects` | Team objects (without statistics), entity tables and building lists |
+| `memory.teams.stats` | `sizeof(TeamStats)` per team |
+| `memory.teams.stats_history` | `TeamStats::displayCapacityBytes()`: sample, end-of-game, win-probability, prestige and measurement histories |
+| `memory.snapshots` | The snapshot store's buffer pools (`Store::memoryMetrics().capacityBytes`) |
+
+Known gaps, which land in `memory.unattributed.heap`: AI implementations' own state
+(including QuickJS runtimes), replay and turn-session buffers, the hiring, turret and
+statistics pipelines, snapshot-held adopted planes and building seed templates.
 
 Headless `game run` exports these records only with `--telemetry team-timeline`,
 because structured headless commands clear `GLOB2_TEAM_TIMELINE` from the environment.

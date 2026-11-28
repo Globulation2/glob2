@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/SimulationRunner.h"
+#include "GameMemory.h"
 #include "Map.h"
 
 #include "Engine.h"
@@ -94,8 +95,19 @@ void SimulationRunner::run()
 			if (delay == 0)
 				running = engine.simulationStep(now);
             else engine.refreshRetainedPresentation();
+            // Memory owners are read here, between ticks, on the thread that owns the
+            // game; the client copies the published tally into its memory sample.
+            std::unique_ptr<PerformanceTelemetry::MemoryTally> measured;
+            if (const auto t = PerformanceTelemetry::now(); t - gameMemoryMeasuredNs >= 1000000000ULL)
+            {
+                gameMemoryMeasuredNs = t;
+                measured = std::make_unique<PerformanceTelemetry::MemoryTally>();
+                GameMemory::measure(engine.gui.game, *measured);
+            }
             {
                 std::lock_guard telemetryLock(telemetryMutex);
+                if (measured)
+                    gameMemory = std::move(measured);
                 telemetryMailbox.absorb(telemetry);
                 completedTelemetryTick = engine.gui.game.stepCounter;
             }
@@ -236,6 +248,17 @@ Uint32 SimulationRunner::absorbTelemetry(PerformanceTelemetry::Collector &target
     std::lock_guard lock(telemetryMutex);
     target.absorb(telemetryMailbox);
 	return completedTelemetryTick;
+}
+
+bool SimulationRunner::latestGameMemory(PerformanceTelemetry::MemoryTally &out)
+{
+    std::lock_guard lock(telemetryMutex);
+    if (!gameMemory)
+        return false;
+    for (unsigned i = 0; i < PerformanceTelemetry::ScopeCount; ++i)
+        if (gameMemory->present[i])
+            out.add(PerformanceTelemetry::Id(i), gameMemory->bytes[i]);
+    return true;
 }
 
 void SimulationRunner::configureTelemetry(const PerformanceTelemetry::Collector &target)
