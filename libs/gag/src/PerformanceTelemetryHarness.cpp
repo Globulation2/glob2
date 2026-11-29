@@ -429,7 +429,7 @@ TEST_SUITE("PerformanceTelemetry")
 		auto history = std::make_unique<History>(mib * 1024 * 1024);
 		const auto capacity = history->capacity();
 		CHECK(history->bytes() <= mib * 1024 * 1024);
-		CHECK(capacity >= mib * 4); // about 4 windows per MiB with today's scope count
+		CHECK(capacity >= mib * 3); // about 31, 62 and 124 windows with today's scopes
 		const auto n = capacity * 4;
 		for (std::size_t i = 0; i < n; ++i)
 		{
@@ -645,6 +645,7 @@ TEST_SUITE("PerformanceTelemetry")
 		totals.footprint = std::uint64_t(1) << 30;
 		totals.heapInUse = std::uint64_t(1) << 29;
 		totals.peak = std::uint64_t(3) << 29;
+		totals.fileBacked = std::uint64_t(1) << 20;
 		glob2test::ScopedEnvironment gpu("GLOB2_PERF_MEMORY_GPU_IN_PROCESS", "0");
 		c->capture(1, true);
 		REQUIRE(c->history);
@@ -653,7 +654,8 @@ TEST_SUITE("PerformanceTelemetry")
 		const auto telemetry = value(Id::MemoryTelemetry);
 		CHECK(telemetry == 1000 + sizeof(Collector) + c->history->bytes());
 		CHECK(w[unsigned(Id::MemoryTelemetry)].calls == 1);
-		CHECK(value(Id::MemoryAttributed) == telemetry);
+		CHECK(value(Id::MemoryAttributed) == telemetry + (std::uint64_t(1) << 20));
+		CHECK(value(Id::MemoryFileBacked) == (std::uint64_t(1) << 20));
 		CHECK(value(Id::MemoryAttributed) + value(Id::MemoryUnattributed) == value(Id::MemoryFootprint));
 		CHECK(value(Id::MemoryNonHeap) == (std::uint64_t(1) << 29));
 		CHECK(value(Id::MemoryUnattributedHeap) == (std::uint64_t(1) << 29) - telemetry);

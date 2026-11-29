@@ -1257,6 +1257,22 @@ protected:
 	
 
 public:
+	//! Owned heap bytes of the map's own structures, for performance telemetry's
+	//! memory owners. Read-only: sizes and capacities, never contents.
+	struct MemoryUsage
+	{
+		//! Resource, occupancy, area, listed-address, rule, vertex and script cells.
+		std::size_t cells = 0;
+		//! Discovery, fog of war, per-team explored areas and the displayed views.
+		std::size_t visibility = 0;
+		//! Clearing claims per team and the material claims ledger.
+		std::size_t claims = 0;
+		//! Growth coverage, its counts and buildings, and the growth cache.
+		std::size_t growth = 0;
+		//! Resource stocks, sectors and their bullets, and farm flood scratch.
+		std::size_t stocksSectors = 0;
+	};
+	MemoryUsage memoryUsage() const;
 	Uint32 checkSum(bool heavy, bool includePending = true, ChecksumScheme scheme = ChecksumScheme::Current);
 	Sint32 warpDist1d(int p, int q, int l) const;///distance of coordinates p and q on a loop of length l
 	Sint32 warpDistSquare(int px, int py, int qx, int qy) const; //!< The distance^2 between (px, py) and (qx, qy), warp-safe.

@@ -65,12 +65,18 @@ public:
 	// Metrics and their logical watermark are one mailbox observation.
 	Uint32 absorbTelemetry(PerformanceTelemetry::Collector &target);
 	void configureTelemetry(const PerformanceTelemetry::Collector &target);
+	//! Copy the simulation's newest memory owners (GameMemory::measure, taken on the
+	//! simulation thread about once a second) into a memory sample; false before the first.
+	bool latestGameMemory(PerformanceTelemetry::MemoryTally &out);
 
   private:
 	void run();
     std::mutex telemetryMutex;
     PerformanceTelemetry::Collector telemetryMailbox;
     Uint32 completedTelemetryTick = 0;
+    // Guarded by telemetryMutex; refreshed by the simulation thread between ticks.
+    std::unique_ptr<PerformanceTelemetry::MemoryTally> gameMemory;
+    std::uint64_t gameMemoryMeasuredNs = 0;
 	void park(std::unique_lock<std::mutex> &lock);
 
 	Engine &engine;

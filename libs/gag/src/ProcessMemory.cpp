@@ -44,19 +44,21 @@ std::optional<std::uint64_t> peakResident()
 #endif
 
 #if defined(__linux__) || defined(__ANDROID__)
-std::optional<std::uint64_t> residentSet()
+void residentSet(Totals &totals)
 {
 	// statm is one small read without walking the mappings, unlike smaps_rollup.
 	FILE *file = std::fopen("/proc/self/statm", "r");
 	if (!file)
-		return std::nullopt;
-	unsigned long long size = 0, resident = 0;
-	const bool ok = std::fscanf(file, "%llu %llu", &size, &resident) == 2;
+		return;
+	unsigned long long size = 0, resident = 0, shared = 0;
+	const int fields = std::fscanf(file, "%llu %llu %llu", &size, &resident, &shared);
 	std::fclose(file);
 	const long page = sysconf(_SC_PAGESIZE);
-	if (!ok || page <= 0)
-		return std::nullopt;
-	return std::uint64_t(resident) * std::uint64_t(page);
+	if (fields < 2 || page <= 0)
+		return;
+	totals.footprint = std::uint64_t(resident) * std::uint64_t(page);
+	if (fields == 3)
+		totals.fileBacked = std::uint64_t(shared) * std::uint64_t(page);
 }
 
 // Sum the DRM fdinfo memory of this process's distinct GPU clients, as
@@ -162,7 +164,7 @@ Totals read()
 	malloc_zone_statistics(nullptr, &stats);
 	totals.heapInUse = std::uint64_t(stats.size_in_use);
 #elif defined(__linux__) || defined(__ANDROID__)
-	totals.footprint = residentSet();
+	residentSet(totals);
 	totals.peak = peakResident();
 	totals.gpuDriver = drmMemory();
 #if defined(__GLIBC__) && defined(__GLIBC_PREREQ)

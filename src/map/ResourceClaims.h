@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "MemorySize.h"
 #include "Material.h"
 #include <algorithm>
 #include <array>
@@ -120,6 +121,15 @@ class Ledger
         tile.exclusive += claim.exclusive;
     }
 public:
+    //! Owned heap bytes of the ledger's tables (telemetry; read-only).
+    std::size_t memoryBytes() const
+    {
+        std::size_t bytes = MemorySize::hash(owners_) + MemorySize::hash(tiles_) + MemorySize::hash(accesses_);
+        for (const auto &[cell, tile] : tiles_) bytes += MemorySize::vector(tile.owners);
+        for (const auto &[cell, owners] : accesses_) bytes += MemorySize::vector(owners);
+        return bytes;
+    }
+
     void reset(std::size_t cells)
     {
         if (cells > std::numeric_limits<std::uint32_t>::max())
