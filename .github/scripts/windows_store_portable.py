@@ -17,6 +17,11 @@ store = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(store)
 
 RELEASES = {
+    "v0.11.9.3": {
+        "commit": "9352c79d415d83a7ef008155a4c90ff9e1e1b47f",
+        "asset": "glob2-0.11.9.3-windows-x86_64.zip",
+        "sha256": "699b33964b20e0136d2d5e39d4214bb4ffa9930a1074ec6724faa7b19d1da03e",
+    },
     "v0.11.9.2": {
         "commit": "09ffdad97919f5ceb72d0c6e64f20d1414d2611e",
         "asset": "glob2-0.11.9.2-windows-x86_64.zip",

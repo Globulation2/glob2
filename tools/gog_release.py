@@ -52,6 +52,13 @@ SYSTEM_LIBRARY_PREFIXES = (
 
 # Reviewed public binaries, not a request to rebuild the current source tree.
 RELEASES = {
+    "v0.11.9.3": {
+        "source_commit": "9352c79d415d83a7ef008155a4c90ff9e1e1b47f",
+        "windows-x86_64": ("glob2-0.11.9.3-windows-x86_64.zip", "699b33964b20e0136d2d5e39d4214bb4ffa9930a1074ec6724faa7b19d1da03e"),
+        "linux-x86_64": ("glob2-0.11.9.3-linux-x86_64-ubuntu22.04.tar.gz", "96252efe1a203081c95f7e332600b5c5ac03cea988e56d1364fb205d5ba5e144"),
+        "macos-arm64": ("Glob2-0.11.9.3-macos-arm64.dmg", "a08ac10182de4c6e6ab26d08f94cd373b48a2cd7645de0dfcef2578d42f15113"),
+        "macos-x86_64": ("Glob2-0.11.9.3-macos-x86_64.dmg", "fe38fe194810e2a2d41d51558f1a4fc7b021b6d9c8cb3c3ee857e1c82d1adf3f"),
+    },
     "v0.11.9.2": {
         "source_commit": "09ffdad97919f5ceb72d0c6e64f20d1414d2611e",
         "windows-x86_64": ("glob2-0.11.9.2-windows-x86_64.zip", "b60729fc1d8cab4f9006515253583af4b55779f69fb2985eb72cc376485f5363"),
