@@ -642,9 +642,19 @@ class SDLGPUDevice final : public RenderDevice
     void upload(SDL_GPUCommandBuffer *commands, Work &entry, TexturePtr texture, SDL_Surface *source, bool opaque, bool premultiplied = false)
     {
         if (texture->compressed) { uploadBlocks(commands, entry, texture); return; }
-        std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> converted(
-            SDL_ConvertSurface(source, SDL_PIXELFORMAT_RGBA32), SDL_DestroySurface);
-        if (!converted) fail("convert texture pixels");
+        // Tightly formatted sRGB RGBA pixels are read where they are: converting
+        // them first copied every upload twice, which showed as the longest
+        // frames when a zoom admitted tens of megabytes at once.
+        std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> converted(nullptr, SDL_DestroySurface);
+        SDL_Surface *readable = source;
+        if (source->format != SDL_PIXELFORMAT_RGBA32 || SDL_SurfaceHasColorKey(source) ||
+            SDL_GetSurfaceColorspace(source) != SDL_COLORSPACE_SRGB) {
+            converted.reset(SDL_ConvertSurface(source, SDL_PIXELFORMAT_RGBA32));
+            if (!converted) fail("convert texture pixels");
+            readable = converted.get();
+        }
+        if (!SDL_LockSurface(readable)) fail("lock texture pixels");
+        struct Unlock { SDL_Surface *surface; ~Unlock() { SDL_UnlockSurface(surface); } } unlock{readable};
         const std::size_t bytes = texture->byteSize;
         // The destination texture is already charged by allocate().
         reserveMemory(bytes, &entry);
@@ -653,17 +663,23 @@ class SDLGPUDevice final : public RenderDevice
         if (!pixels) fail("map texture upload");
         struct Level {int width,height;std::size_t offset;};
         std::vector<Level> levels;
+        // One pass from the source into the transfer buffer, which is never
+        // read back: mapped upload memory may be slow to read.
         auto write=[&](int w,int h,const void *sourcePixels,std::size_t pitch,std::size_t offset) {
             for(int y=0;y<h;++y) {
                 auto *row=pixels+offset+std::size_t(y)*w*4;
-                std::memcpy(row,static_cast<const unsigned char *>(sourcePixels)+y*pitch,w*4);
-                if(opaque)for(int x=0;x<w;++x)row[x*4+3]=255;
-                if(premultiplied)for(int x=0;x<w;++x)for(int channel=0;channel<3;++channel)
-                    row[x*4+channel]=(unsigned(row[x*4+channel])*row[x*4+3]+127)/255;
+                const auto *from=static_cast<const unsigned char *>(sourcePixels)+y*pitch;
+                if(!opaque && !premultiplied) { std::memcpy(row,from,std::size_t(w)*4); continue; }
+                for(int x=0;x<w;++x) {
+                    const unsigned alpha=opaque?255u:from[x*4+3];
+                    for(int channel=0;channel<3;++channel)
+                        row[x*4+channel]=premultiplied?static_cast<unsigned char>((unsigned(from[x*4+channel])*alpha+127)/255):from[x*4+channel];
+                    row[x*4+3]=static_cast<unsigned char>(alpha);
+                }
             }
             levels.push_back({w,h,offset});
         };
-        write(texture->width,texture->height,converted->pixels,converted->pitch,0);
+        write(texture->width,texture->height,readable->pixels,readable->pitch,0);
         std::size_t offset=std::size_t(texture->width)*texture->height*4;
         if(texture->source)for(const auto &level:texture->source->mips) {
             write(level.width,level.height,level.rgba.data(),std::size_t(level.width)*4,offset);offset+=level.rgba.size();
