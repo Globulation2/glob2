@@ -58,6 +58,9 @@ GAUGES = (
     ('device_retained_bytes', '  of which retained for released pixels'),
     ('device_shared_bytes', '  of which shared with frozen owners (no copy)'),
     ('frozen_pixel_writes', 'Writes into frozen pixels (count, should be 0)'),
+    ('hd_sprite_draws', 'HD sprite draws (count)'),
+    ('hd_sprite_room_refusals', '  native for lack of device room (count)'),
+    ('hd_sprite_evictions', '  HD blocks evicted for room (count)'),
     ('device_resource_bytes', 'Render device resources'),
     ('cpu_compositor_bytes', 'Terrain compositor copies'),
     ('cpu_compositor_pinned_bytes', 'Terrain material snapshots alive'),
@@ -343,7 +346,7 @@ def table(results, baseline=None):
         if value is None:
             return 'n/a'
         # Counts, not bytes, print as they are.
-        return f'{value:,}' if key.endswith(('_generations', '_writes')) else f'{value / MIB:,.0f}'
+        return f'{value:,}' if key.endswith(('_generations', '_writes', '_draws', '_refusals', '_evictions')) else f'{value / MIB:,.0f}'
     lines = []
     for renderer, summary in results.items():
         before = (baseline or {}).get(renderer)
