@@ -1334,8 +1334,22 @@ with explicit depth passes and premultiplied atlas composition. Paint and materi
 revisions remain immutable for submitted draws. Source, geometry and atlas caches
 are rebuilt after switching or recovery.
 
-HD sprite frames are block-compressed on SDL GPU, programmable GL and legacy GL,
-in a quarter of the memory of RGBA. The 4x4 blocks of premultiplied colour step
+HD sprite frames keep CPU upload staging (a mip chain and its blocks) only where
+it is uploaded: legacy GL. Every other renderer, the presentation devices
+included, draws an HD frame as one level from its pixels (`singleLevelSampling`,
+devices through `blitLinear`), so there its inputs are decoded without a chain
+(`highResolutionInputMipmaps`; the half-resolution level still takes the chain's
+second level at decode) and a frame keeps none (`discardUploadPreparation`).
+Portable SDL and the devices draw the same frames, so switching among them
+reloads nothing; entering or leaving legacy GL reloads, as before. Surfaces the
+devices sample as mip chains (terrain pages, shadow masks, decor, the intro
+cover) prepare RGBA levels on the render thread; once the adapter's snapshot
+holds them the owner releases its copy (`releaseDeviceRgbaLevels`) and draws
+from the snapshot (`blitCached`), and a changed, evicted or trimmed surface
+prepares them again from its pixels within the frame's mip budget.
+
+Where chains are uploaded with blocks (legacy GL, and device surfaces given
+worker-prepared blocks), they take a quarter of the memory of RGBA. The 4x4 blocks of premultiplied colour step
 slightly along the edges where a frame's base and team layers meet (about 2% of the
 zoomed-in game screen differs from the portable renderer in the parity scenes).
 `GLOB2_HD_BLOCK_COMPRESSION=0` draws them uncompressed instead. SDL GPU and programmable GL sample
@@ -1737,8 +1751,8 @@ ordered capture and cache cleanup.
 Ordinary sprite frames share CPU atlas pages across device backends. Pages use
 one-pixel gutters, child lifetime/revision stamps, a conservative 2048-pixel
 maximum and a shared 64 MiB CPU ownership budget. Mutations publish a new page;
-queued draw packets retain their original uploaded pixels. HD frames retain
-standalone authored mip chains.
+queued draw packets retain their original uploaded pixels. HD frames stay
+standalone (single-level on devices).
 
 Authored HD texture mip chains retain CPU-generated RGBA levels, including padded
 level zero. The WebGPU adapter allocates the complete chain, uploads owned copies
