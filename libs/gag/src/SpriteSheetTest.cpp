@@ -1256,13 +1256,20 @@ void checkModernStandaloneHD(GAGCore::RendererBackend backend, bool switchDuring
         if (failUpgrade) std::filesystem::remove(hd / "frame.webp");
         context->drawFilledRect(0, 0, context->getW(), context->getH(), GAGCore::Color(0, 0, 0));
         context->nextFrame();
+        const auto decodesBeforeSwitch = GAGCore::Toolkit::assets().metrics().submitted;
         REQUIRE(context->requestBackendSwitch(backend));
         auto deadline = SDL_GetTicks() + 10000;
         do { context->nextFrame(); SDL_Delay(1); }
         while (context->backendSwitchStatus().active != backend && SDL_GetTicks() < deadline);
         REQUIRE(context->backendSwitchStatus().active == backend);
         CHECK(sprite.experimentImages[0] == published);
-        CHECK_FALSE(GAGCore::Sprite::pollHighResolution(0));
+        // A portable frame serves the device as it is: nothing reloads or
+        // decodes again. Leaving legacy GL reloads its banded frames.
+        if (initialLegacy) CHECK_FALSE(GAGCore::Sprite::pollHighResolution(0));
+        else {
+            CHECK(GAGCore::Sprite::pollHighResolution(0));
+            CHECK(GAGCore::Toolkit::assets().metrics().submitted == decodesBeforeSwitch);
+        }
         bool complete = false;
         while (!(complete = GAGCore::Sprite::pollHighResolution(1)) && SDL_GetTicks() < deadline) {
             CHECK(sprite.experimentImages[0] == published);
@@ -1270,8 +1277,13 @@ void checkModernStandaloneHD(GAGCore::RendererBackend backend, bool switchDuring
         }
         REQUIRE(complete);
         REQUIRE(sprite.experimentImages[0]);
-        if (failUpgrade) CHECK(sprite.experimentImages[0] == published);
-        else CHECK(sprite.experimentImages[0]->preparedMips.size() == 5);
+        // Devices draw HD frames from their pixels, as portable SDL does: a
+        // portable frame serves the device as it is, with no reload, while
+        // legacy GL's (banded, released after upload) reload. Neither keeps a
+        // CPU chain the device would never read.
+        if (failUpgrade || !initialLegacy) CHECK(sprite.experimentImages[0] == published);
+        CHECK(sprite.experimentImages[0]->singleLevelSampling);
+        CHECK(sprite.experimentImages[0]->preparedMips.empty());
         const auto submitted = GAGCore::Toolkit::assets().metrics().submitted;
         for (int repeat = 0; repeat < 3; ++repeat) GAGCore::Sprite::refreshHighResolutionForRenderer();
         CHECK(GAGCore::Toolkit::assets().metrics().submitted == submitted);
@@ -1337,8 +1349,9 @@ void checkModernStandaloneHD(GAGCore::RendererBackend backend, bool switchDuring
     GAGCore::Sprite prepared;
     sprite.appendHighResolutionFrame(0, prepared, inputs);
     REQUIRE(prepared.experimentImages[0]);
-    REQUIRE(prepared.experimentImages[0]->preparedMips.size() == 5);
-    CHECK(prepared.experimentImages[0]->preparedMips.back().width == 1);
+    // The frame draws as one level from its pixels: no worker chain is kept.
+    CHECK(prepared.experimentImages[0]->singleLevelSampling);
+    CHECK(prepared.experimentImages[0]->preparedMips.empty());
     if (switchDuringDecode) {
         context->drawSurface(0, 0, 4, 2, prepared.experimentImages[0]);
         context->nextFrame();
@@ -1361,7 +1374,7 @@ void checkModernStandaloneHD(GAGCore::RendererBackend backend, bool switchDuring
             REQUIRE(sprite.baseFrame(i));
             CHECK(sprite.baseFrame(i)->getW() == 16);
             CHECK(sprite.baseFrame(i)->getH() == 8);
-            CHECK(sprite.baseFrame(i)->preparedMips.size() == 5);
+            CHECK(sprite.baseFrame(i)->preparedMips.empty());
             CHECK(sprite.getW(i) == 4);
             CHECK(sprite.getH(i) == 2);
         }
@@ -1377,17 +1390,17 @@ TEST_CASE("portable HD prefetch upgrades across a live programmable GL switch [d
 TEST_CASE("published portable HD upgrades after a live GL switch and survives switching back [display][writes-preferences]") {
     checkModernStandaloneHD(GAGCore::RendererBackend::ProgrammableGL, false, true);
 }
-TEST_CASE("legacy HD without retained CPU levels restores authored mips on a live GL device switch [display][writes-preferences]") {
+TEST_CASE("legacy HD reloads as device frames without a CPU chain on a live GL device switch [display][writes-preferences]") {
     checkModernStandaloneHD(GAGCore::RendererBackend::ProgrammableGL, false, true, false, true);
 }
 TEST_CASE("failed published HD mip upgrade retains valid artwork without retry [display][writes-preferences]") {
     checkModernStandaloneHD(GAGCore::RendererBackend::ProgrammableGL, false, true, true);
 }
-TEST_CASE("programmable GL retains standalone HD authored mips [display]") {
+TEST_CASE("programmable GL draws standalone HD frames without a CPU chain [display]") {
     checkModernStandaloneHD(GAGCore::RendererBackend::ProgrammableGL);
 }
 #ifndef __EMSCRIPTEN__
-TEST_CASE("SDL GPU retains standalone HD authored mips [display]") {
+TEST_CASE("SDL GPU draws standalone HD frames without a CPU chain [display]") {
     checkModernStandaloneHD(GAGCore::RendererBackend::SDLGPU);
 }
 #endif
@@ -1599,4 +1612,77 @@ TEST_CASE("an index the sheets cannot satisfy falls back to the frames") {
 		CHECK(sprite.rotated[0] == nullptr);
 	}
 }
+}
+
+namespace {
+// A device keeps no CPU copy of an HD-sampled surface's RGBA mip chain once
+// its snapshot holds one: it draws the snapshot, and a changed or evicted
+// surface prepares its chain again from the pixels.
+void checkDeviceChainReleased(GAGCore::RendererBackend backend)
+{
+    const std::string name(GAGCore::rendererBackendName(backend));
+    glob2test::ScopedEnvironment selection("GLOB2_RENDERER", name.c_str());
+    glob2test::ToolkitScope toolkit;
+    auto *gfx = GAGCore::Toolkit::initGraphic(64, 64, 0, "device mip chain release");
+    if (gfx->backendSwitchStatus().active != backend || !gfx->renderDevice()) {
+        MESSAGE("Device chain coverage unavailable on ", name);
+        return;
+    }
+    GAGCore::DrawableSurface surface(64, 64);
+    surface.highResolutionSampling = true;
+    const auto paint = [&](Uint8 r, Uint8 g, Uint8 b) {
+        surface.drawFilledRect(0, 0, 64, 64, GAGCore::Color(r, g, b));
+    };
+    const auto drawn = [&] {
+        gfx->renderer->flush();
+        std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> shot(
+            gfx->renderDevice()->captureSynchronously({}), SDL_DestroySurface);
+        REQUIRE(shot);
+        Uint8 r, g, b, a;
+        REQUIRE(SDL_ReadSurfacePixel(shot.get(), 8, 8, &r, &g, &b, &a));
+        return std::array<Uint8, 3>{r, g, b};
+    };
+    const auto frame = [&] {
+        gfx->drawFilledRect(0, 0, 64, 64, GAGCore::Color(0, 0, 0));
+        gfx->drawSurface(0, 0, 32, 32, &surface);
+    };
+    paint(200, 0, 0);
+    frame();
+    // Uploaded: the chain went, and the adapter holds this revision.
+    CHECK(gfx->deviceMipBuildBytesThisFrame > 0);
+    CHECK(surface.preparedMips.empty());
+    CHECK(surface.deviceHoldsPixels());
+    CHECK(drawn()[0] > 150);
+    // Drawn again, it prepares nothing: the snapshot draws it.
+    const auto built = gfx->deviceMipBuildBytesThisFrame;
+    frame();
+    CHECK(gfx->deviceMipBuildBytesThisFrame == built);
+    CHECK(drawn()[0] > 150);
+    gfx->nextFrame();
+    // Changed pixels prepare and upload a new chain, then release it.
+    paint(0, 200, 0);
+    frame();
+    CHECK(gfx->deviceMipBuildBytesThisFrame > 0);
+    CHECK(surface.preparedMips.empty());
+    CHECK(drawn()[1] > 150);
+    gfx->nextFrame();
+    // An evicted snapshot is prepared again from the pixels.
+    gfx->renderer->forget(&surface);
+    CHECK_FALSE(surface.deviceHoldsPixels());
+    frame();
+    CHECK(gfx->deviceMipBuildBytesThisFrame > 0);
+    CHECK(surface.deviceHoldsPixels());
+    CHECK(drawn()[1] > 150);
+    gfx->nextFrame();
+}
+}
+TEST_SUITE("SpriteSheets") {
+TEST_CASE("programmable GL keeps no CPU copy of an uploaded RGBA mip chain [display]") {
+    checkDeviceChainReleased(GAGCore::RendererBackend::ProgrammableGL);
+}
+#ifndef __EMSCRIPTEN__
+TEST_CASE("SDL GPU keeps no CPU copy of an uploaded RGBA mip chain [display]") {
+    checkDeviceChainReleased(GAGCore::RendererBackend::SDLGPU);
+}
+#endif
 }

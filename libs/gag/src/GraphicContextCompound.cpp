@@ -413,10 +413,18 @@ SpriteDrawBatch::~SpriteDrawBatch() noexcept(false)
 
 	void GraphicContext::releaseDeviceRgbaLevels(DrawableSurface *surface, std::span<const RenderMipLevel> levels)
 	{
-		if (levels.empty() || levels.front().compression == TextureCompression::Uncompressed ||
-			surface->preparedMips.empty() || surface->preparedMips.front().pixels.empty())
+		if (levels.empty() || surface->preparedMips.empty() || surface->preparedMips.front().pixels.empty())
 			return;
-		for (auto &level : surface->preparedMips) std::vector<unsigned char>().swap(level.pixels);
+		if (levels.front().compression != TextureCompression::Uncompressed) {
+			// Blocks stay: a later draw, or another device, prepares from them.
+			for (auto &level : surface->preparedMips) std::vector<unsigned char>().swap(level.pixels);
+			return;
+		}
+		// An RGBA chain the adapter's snapshot now holds a copy of (shadow
+		// masks, terrain pages, decor): drawing goes on from that snapshot
+		// (drawSurface's blitCached), and a snapshot evicted or trimmed is
+		// prepared again from the pixels, within the frame's mip budget.
+		if (surface->deviceHoldsPixels()) surface->discardUploadPreparation();
 	}
 
 	bool GraphicContext::deviceHighResolutionRoom() const
@@ -509,6 +517,13 @@ SpriteDrawBatch::~SpriteDrawBatch() noexcept(false)
                                      SDL_FRect{x,y,w,h}, alpha);
                 ++drawCalls;
                 return;
+            }
+            if (renderer == deviceRenderer.get() && surface->highResolutionSampling && surface->preparedMips.empty() &&
+                surface->deviceHoldsPixels()) {
+                // Its chain went once uploaded (releaseDeviceRgbaLevels): the
+                // adapter's snapshot of this revision draws it, as it was recorded.
+                if (spriteBatch.owner == this) spriteBatch.flush();
+                if (renderer->blitCached(surface, SDL_Rect{sx,sy,sw,sh}, SDL_FRect{x,y,w,h}, alpha)) { ++drawCalls; return; }
             }
             if (renderer == deviceRenderer.get() && surface->highResolutionSampling) {
                 // A changed surface (a terrain page that animation rewrote)
