@@ -54,7 +54,7 @@ namespace GAGCore
     struct RenderOperations;
 	
 	class Sprite;
-	namespace RenderMemory { struct SpriteUsage; }
+	namespace RenderMemory { struct SpriteUsage; struct SpriteCpuBytes; }
 	
 	//! Font with a given foundry, shape and color
 	class Font
@@ -1339,6 +1339,8 @@ namespace GAGCore
 		static TeamColorStats teamColorStats();
 		//! Resident pixel and texture bytes of each loaded sprite, for RenderMemory::sprites().
 		static void memoryUsage(std::vector<RenderMemory::SpriteUsage> &usage);
+		//! CPU pixel totals for RenderMemory::spriteCpuBytes().
+		static void cpuMemory(RenderMemory::SpriteCpuBytes &bytes);
 		static void setHighResolution(bool enabled);
         static void requestHighResolution(bool enabled);
         static bool highResolutionRequested();

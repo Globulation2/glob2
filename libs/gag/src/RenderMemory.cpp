@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "GraphicContextPrivate.h"
 #include <RenderMemory.h>
+#include <PerformanceTelemetry.h>
 #include <AssetLoader.h>
 #include <RenderBatch.h>
 #include <RenderDevice.h>
@@ -117,6 +118,43 @@ std::string fields(const Report &report)
 		" footprint_bytes=" + std::to_string(report.footprintBytes) +
 		" peak_footprint_bytes=" + std::to_string(report.peakFootprintBytes);
 	return text;
+}
+
+SpriteCpuBytes spriteCpuBytes()
+{
+	SpriteCpuBytes bytes;
+	Sprite::cpuMemory(bytes);
+	return bytes;
+}
+
+void memorySource(void *graphicContext, PerformanceTelemetry::MemoryTally &tally)
+{
+	using PerformanceTelemetry::Id;
+	auto *gc = static_cast<GraphicContext *>(graphicContext);
+	if (!gc || gc != _gc)
+		return;
+	// Both walks visit each live surface or sprite frame once: a few thousand on a
+	// loaded map, well under a millisecond once a second.
+	const auto pixels = DrawableSurface::residentPixels();
+	const auto sprites = spriteCpuBytes();
+	const std::uint64_t spriteBytes = sprites.native + sprites.highResolution + sprites.teamColour;
+	tally.set(Id::MemorySpritesNative, sprites.native);
+	tally.set(Id::MemorySpritesHD, sprites.highResolution);
+	tally.set(Id::MemoryTeamColour, sprites.teamColour);
+	// Every other drawable's pixels: menus, text, overview and terrain pages until a
+	// terrain source claims its own.
+	tally.set(Id::MemorySurfacesOther,
+			  pixels.surfaceBytes > spriteBytes ? pixels.surfaceBytes - spriteBytes : 0);
+	tally.set(Id::MemoryUploadStaging, pixels.preparedBytes);
+	std::uint64_t snapshots = 0;
+	if (auto *resources = gc->renderResources())
+		snapshots = resources->retainedBytes();
+	tally.set(Id::MemoryDeviceSnapshots, snapshots);
+	// The same figure render.resource_bytes records each frame, read again here.
+	if (auto *device = gc->renderDevice())
+		tally.set(Id::MemoryRenderGPU, device->telemetry().resourceBytes);
+	else
+		tally.set(Id::MemoryRenderGPU, trackedGpuBytes());
 }
 
 std::vector<SpriteUsage> sprites()

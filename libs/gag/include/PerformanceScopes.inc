@@ -341,6 +341,14 @@ PERF_GAUGE(MemoryUnattributed, "memory.unattributed", bytes, Derived)
 PERF_GAUGE(MemoryUnattributedHeap, "memory.unattributed.heap", bytes, Derived)
 PERF_GAUGE(MemoryUnattributedNegative, "memory.unattributed_negative", count, Derived)
 PERF_GAUGE(MemoryTelemetry, "memory.telemetry", bytes, Owner)
+PERF_GAUGE(MemorySpritesNative, "memory.render.sprites.native", bytes, Owner)
+PERF_GAUGE(MemorySpritesHD, "memory.render.sprites.hd", bytes, Owner)
+PERF_GAUGE(MemoryTeamColour, "memory.render.team_colour", bytes, Owner)
+PERF_GAUGE(MemorySurfacesOther, "memory.render.surfaces_other", bytes, Owner)
+PERF_GAUGE(MemoryUploadStaging, "memory.render.upload_staging", bytes, Owner)
+PERF_GAUGE(MemoryDeviceSnapshots, "memory.render.device_snapshots", bytes, Owner)
+PERF_GAUGE(MemoryRenderTerrain, "memory.render.terrain", bytes, Owner)
+PERF_GAUGE(MemoryRenderGPU, "memory.render.gpu", bytes, Gpu)
 #ifdef PERF_GAUGE_DEFAULTED
 #undef PERF_GAUGE
 #undef PERF_GAUGE_DEFAULTED

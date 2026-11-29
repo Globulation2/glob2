@@ -10,6 +10,10 @@
 // (legacy OpenGL above all). Everything here is tracked bytes: what the
 // renderer asked for, not what the driver or allocator actually holds.
 // Call from the graphics thread.
+namespace PerformanceTelemetry
+{
+struct MemoryTally;
+}
 namespace GAGCore::RenderMemory
 {
 // GPU allocations that no DrawableSurface owns.
@@ -53,6 +57,20 @@ Report report();
 std::size_t trackedGpuBytes();
 //! The report as space-separated key=value fields, without a line prefix.
 std::string fields(const Report &report);
+
+//! CPU pixels of loaded sprites, split without overlap: team-coloured copies
+//! (rotation maps and the dynamic team-colour cache) apart from the native and HD
+//! frames and atlases they were made from.
+struct SpriteCpuBytes
+{
+	std::size_t native = 0, highResolution = 0, teamColour = 0;
+};
+SpriteCpuBytes spriteCpuBytes();
+//! The renderer's performance-telemetry memory source (PerformanceTelemetry::MemorySource):
+//! sprites, other surfaces, upload staging, device snapshots and GPU resources. The
+//! graphic context registers it; terrain owners registered later claim their
+//! surfaces from memory.render.surfaces_other with MemoryTally::move.
+void memorySource(void *graphicContext, PerformanceTelemetry::MemoryTally &tally);
 
 struct SpriteUsage
 {

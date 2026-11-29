@@ -21,6 +21,7 @@
 #include "sim/presentation/ScenePreparation.h"
 #include "EngineTiming.h"
 #include "GlobalContainer.h"
+#include "render/RenderMemoryReport.h"
 #include "OnlineMatch.h"
 #include "online/SkinDownloads.h"
 #include "online/ReplayAppearance.h"
@@ -33,13 +34,21 @@
 #include "Game.h"
 #include "Team.h"
 
+// The main view's terrain; the graphic context reports the rest of the renderer.
+void Engine::renderMemory(void *engine, PerformanceTelemetry::MemoryTally &tally)
+{
+	RenderMemoryReport::addTerrainMemory(static_cast<Engine *>(engine)->gui.renderState(), tally);
+}
+
 Engine::Engine()
 {
 	PerformanceTelemetry::collector().reset();
+	PerformanceTelemetry::registerMemorySource(renderMemory, this);
 }
 
 Engine::~Engine()
 {
+    PerformanceTelemetry::unregisterMemorySource(renderMemory, this);
     cancelInputDispatches();
     stopSimulationThread();
     CrashCapture::matchEnded();

@@ -479,6 +479,8 @@ private:
 	// CPU pixels pages hold: drawables that kept theirs plus parked pixels.
 	// bytes() is the budget's accounting, which also reserves texture storage.
 	std::size_t pixelBytes() const;
+	//! The part of pixelBytes() retired pages keep outside any drawable.
+	std::size_t parkedPixelBytes() const;
 	int samplingResolution() const { return resolution; }
 	int samplingReduction() const { return downsample; }
 	std::uint64_t cacheHits() const { return hits; }

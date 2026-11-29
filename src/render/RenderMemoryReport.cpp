@@ -6,6 +6,7 @@
 #include "terrain/DirectTerrain.h"
 #include "terrain/TerrainCompositor.h"
 #include <RenderMemory.h>
+#include <PerformanceTelemetry.h>
 #include <SDLGraphicContext.h>
 #include <algorithm>
 
@@ -49,6 +50,27 @@ std::string fields(const MapRenderState &render)
 		" cpu_terrain_base_pixel_bytes=" + std::to_string(pages ? pages->basePixelBytes() : 0) +
 		" gpu_backend_texture_bytes=" + std::to_string(backend.first) +
 		" gpu_backend_peak_texture_bytes=" + std::to_string(backend.second);
+}
+
+void addTerrainMemory(const MapRenderState &render, PerformanceTelemetry::MemoryTally &tally)
+{
+	using PerformanceTelemetry::Id;
+	const auto compositor = render.terrainCompositorDrawn.lock();
+	const auto *pages = render.existingTerrainCache();
+	const std::uint64_t parked = pages ? pages->parkedPixelBytes() : 0;
+	const std::uint64_t drawables =
+		pages ? pages->pixelBytes() - std::min<std::uint64_t>(pages->pixelBytes(), parked) + pages->basePixelBytes() : 0;
+	tally.add(Id::MemoryRenderTerrain,
+			  (compositor ? compositor->sourceBytes() : 0) + parked + (pages ? pages->maskBytes() : 0));
+	tally.move(Id::MemorySurfacesOther, Id::MemoryRenderTerrain, drawables);
+	const bool device = globalContainer && globalContainer->gfx && globalContainer->gfx->renderDevice();
+	if (!device)
+	{
+		const auto *direct = render.existingDirectTerrain();
+		const auto backend = globalContainer && globalContainer->gfx ? globalContainer->gfx->portableTextureMemory().first
+																	  : std::uint64_t(0);
+		tally.add(Id::MemoryRenderGPU, (direct ? direct->textureBytes() : 0) + backend);
+	}
 }
 
 std::string spriteLines(const char *prefix, std::size_t limit)

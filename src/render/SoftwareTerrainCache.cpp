@@ -4550,6 +4550,15 @@ std::size_t SoftwareTerrainCache::pixelBytes() const
 	return total;
 }
 
+std::size_t SoftwareTerrainCache::parkedPixelBytes() const
+{
+	std::size_t total = 0;
+	for (const auto &chunk : chunks)
+		if (const auto *pixels = chunk->parked.get())
+			total += std::size_t(pixels->pitch) * pixels->h;
+	return total;
+}
+
 void SoftwareTerrainCache::clearBase()
 {
 	basePages.clear();
