@@ -620,10 +620,25 @@ with and without a measurement every tick and requires identical checksums.
 | `memory.teams.stats` | `sizeof(TeamStats)` per team |
 | `memory.teams.stats_history` | `TeamStats::displayCapacityBytes()`: sample, end-of-game, win-probability, prestige and measurement histories |
 | `memory.snapshots` | The snapshot store's buffer pools (`Store::memoryMetrics().capacityBytes`) |
+| `memory.gradients.seed_caches` | Material seed caches that gradient workers own; each reports its size after seeding (`MemorySize::Tracked`), and the walk reads one atomic total |
+| `memory.ui.text` | Loaded translation tables (`StringTable::memoryBytes`), registered by the toolkit |
 
 Known gaps, which land in `memory.unattributed.heap`: AI implementations' own state
 (including QuickJS runtimes), replay and turn-session buffers, the hiring, turret and
-statistics pipelines, snapshot-held adopted planes and building seed templates.
+statistics pipelines, worker-owned A* and gradient workspaces, snapshot-held adopted
+planes and building seed templates. On a 256×256 four-AI headless game (castor and
+cortex, 20,000 ticks) coverage is about 81%, with about 19 MiB of unattributed heap.
+
+#### Coverage
+
+`tools/telemetry/memory_coverage.py RUN.txt [--skip-seconds 30] [--teams N] [--out DIR]`
+checks a run's memory samples against the coverage targets: attributed memory at
+least 90% of the footprint in 95% of samples and 80% in the worst, unattributed heap
+growing by less than 1% of the mean footprint (or 32 MiB) an hour, no
+`memory.unattributed_negative`, and no owner above 30% of attributed memory. It
+prints a Markdown table per session, with the top owners (and bytes per team with
+`--teams`), writes it and an owners-over-time PNG under `--out`, and exits 1 when a
+target is missed.
 
 #### Coverage
 

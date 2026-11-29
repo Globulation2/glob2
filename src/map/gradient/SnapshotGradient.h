@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "BuildingRoute.h"
+#include "MemorySize.h"
 #include "sim/snapshot/WorldSnapshot.h"
 #include "field/GradientWorkspace.h"
 #include "field/GradientDestinations.h"
@@ -64,6 +65,11 @@ struct MaterialSeedCache
     Bits buildings, airBuildings;
     std::array<std::vector<Uint64>, 4> stamps;
     bool disabled = false;
+    //! Retained bytes, reported after each seed for performance telemetry.
+    MemorySize::Tracked<MaterialSeedCache> trackedBytes;
+    std::size_t retainedBytes() const;
+    bool seed(const SimulationSnapshot::Handle&, int team, int material, int swim,
+        Uint16* output, const Uint16* suppliers, std::uint64_t* goalCount);
     bool trySeed(const SimulationSnapshot::Handle&, int team, int material, int swim,
         Uint16* output, const Uint16* suppliers, std::uint64_t* goalCount=nullptr);
 };

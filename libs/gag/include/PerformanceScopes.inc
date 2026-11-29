@@ -371,6 +371,8 @@ PERF_GAUGE(MemoryTeamsStatsHistory, "memory.teams.stats_history", bytes, Owner)
 PERF_GAUGE(MemorySnapshots, "memory.snapshots", bytes, Owner)
 PERF_SCOPE(MemoryGameWalk, "memory.game_walk", 1)
 PERF_GAUGE(MemoryFileBacked, "memory.process.file_backed", bytes, Total)
+PERF_GAUGE(MemoryUIText, "memory.ui.text", bytes, Owner)
+PERF_GAUGE(MemoryGradientsSeedCaches, "memory.gradients.seed_caches", bytes, Owner)
 #ifdef PERF_GAUGE_DEFAULTED
 #undef PERF_GAUGE
 #undef PERF_GAUGE_DEFAULTED

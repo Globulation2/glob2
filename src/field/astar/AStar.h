@@ -211,6 +211,18 @@ class BucketQueue
 	std::size_t count = 0;
 
   public:
+	//! Owned heap bytes (performance telemetry).
+	std::size_t retainedBytes() const
+	{
+		std::size_t bytes = 0;
+		for (const auto &bucket : buckets)
+			bytes += bucket.capacity() * sizeof(std::uint32_t);
+		return bytes;
+	}
+
+  private:
+
+  public:
 	void reset(std::uint32_t f)
 	{
 		for (unsigned w = 0; w < occupied.size(); ++w)
@@ -421,6 +433,15 @@ class Workspace
 	int windowSide() const { return finishedSide; }
 	// Tests record the world index of every expansion of the final attempt.
 	std::vector<std::uint32_t> *expansionLog = nullptr;
+	//! Owned heap bytes: cached planes, the queue and goal lists (performance telemetry).
+	std::size_t retainedBytes() const
+	{
+		std::size_t bytes = sizeof(*this) + queue.retainedBytes() + goalCells.capacity() * sizeof(std::uint32_t) +
+							goalPoints.capacity() * sizeof(std::array<int, 2>);
+		for (const auto &planes : cached)
+			bytes += planes.nodes.capacity() * sizeof(std::uint32_t) + planes.steps.capacity() * sizeof(std::uint16_t);
+		return bytes;
+	}
 
   private:
 	// Plane geometry. Strides are powers of two. A bounded window keeps an Edge

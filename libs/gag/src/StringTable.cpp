@@ -336,3 +336,24 @@ namespace GAGCore
 		}
 	}
 }
+
+namespace GAGCore
+{
+	std::size_t StringTable::memoryBytes() const
+	{
+		std::size_t bytes = strings.capacity() * sizeof(OneStringToken *) + incomplete.capacity() / 8;
+		for (const auto *token : strings)
+		{
+			if (!token)
+				continue;
+			bytes += sizeof(OneStringToken) + token->data.capacity() * sizeof(std::string);
+			for (const auto &text : token->data)
+				if (text.capacity() > 15) // beyond the short-string buffer
+					bytes += text.capacity() + 1;
+		}
+		for (const auto &[name, index] : stringAccess)
+			bytes += sizeof(std::pair<const std::string, size_t>) + 4 * sizeof(void *) +
+					 (name.capacity() > 15 ? name.capacity() + 1 : 0);
+		return bytes;
+	}
+}

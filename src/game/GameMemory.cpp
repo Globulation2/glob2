@@ -9,6 +9,7 @@
 #include "gradient/BuildingGradientSearch.h"
 #include "gradient/MapRouting.h"
 #include "gradient/SharedBuildingGradient.h"
+#include "gradient/SnapshotGradient.h"
 #include "sim/snapshot/SnapshotStore.h"
 #include <PerformanceTelemetry.h>
 
@@ -116,5 +117,8 @@ void measure(const Game &game, PerformanceTelemetry::MemoryTally &tally)
 	tally.add(Id::MemoryTeamsStats, stats);
 	tally.add(Id::MemoryTeamsStatsHistory, history);
 	tally.add(Id::MemorySnapshots, game.snapshots().memoryMetrics().capacityBytes);
+	// Owned by gradient workers; each cache publishes its size (MemorySize::Tracked).
+	tally.add(Id::MemoryGradientsSeedCaches,
+			  MemorySize::Tracked<gradient_preparation::MaterialSeedCache>::total().load(std::memory_order_relaxed));
 }
 } // namespace GameMemory
