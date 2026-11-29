@@ -231,8 +231,10 @@ jobs:
   # also produces each portal's upload from the same verified package (no rebuild).
   # Each leg packages one edition: the standard browser-release artifact, or the
   # download-size lite edition (browser-release-lite) for the portals that need a
-  # small download (CrazyGames, Poki) or limit the unpacked size (Yandex Games:
-  # 100 MB, which only lite meets). Game Jolt uploads with gjpush (the gamejolt
+  # small download (Poki) or limit the unpacked size (Yandex Games: 100 MB, which
+  # only lite meets). CrazyGames takes the standard edition: its 50 MB initial
+  # download limit counts compressed transfer, and the standard startup set is
+  # about 26 MB gzip (docs/releases/crazygames.md). Game Jolt uploads with gjpush (the gamejolt
   # job); for the others, download the <portal>-upload or <portal>-lite-upload
   # artifact and submit it on the portal's dashboard (docs/releases/<portal>.md).
   portals:
@@ -249,7 +251,7 @@ jobs:
           - {portal: newgrounds, edition: ''}
           - {portal: gamejolt, edition: ''}
           - {portal: gamedistribution, edition: ''}
-          - {portal: crazygames, edition: -lite}
+          - {portal: crazygames, edition: ''}
           - {portal: poki, edition: -lite}
           - {portal: yandex, edition: -lite}
     steps:

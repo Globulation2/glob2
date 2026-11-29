@@ -1,9 +1,9 @@
 # CrazyGames publication
 
 The `portals` job in `browser-release.yml` builds the CrazyGames upload from the
-download-size lite edition ([web portal packaging](web-portals.md)). Download the
-`crazygames-lite-upload` artifact (`glob2-VERSION-crazygames-lite.zip`) and submit
-it in the CrazyGames developer portal.
+standard edition ([web portal packaging](web-portals.md)). Download the
+`crazygames-upload` artifact (`glob2-VERSION-crazygames.zip`) and submit it in the
+CrazyGames developer portal.
 
 ## Package
 
@@ -19,10 +19,17 @@ initial download. The QA Tool measured the lite upload's initial download at
 `user-select: none` (all prefixes) on `body`, which the requirements ask for on
 mobile ([package](web-portals.md#package)).
 
-The standard 0.11.8 package would be 219.2 MB unpacked, within the total and file
-limits, but its menu needs 54.5 to 74.6 MB uncompressed before it is interactive,
-over the 50 MB initial download ([measured size](web-portals.md#measured-size)), so
-the release packages the lite edition instead.
+Until 0.11.9.3 the release packaged the lite edition, because the standard menu
+needs 54.5 to 74.6 MB *uncompressed* before it is interactive
+([measured size](web-portals.md#measured-size)). The QA Tool counts compressed
+transfer instead: for the 0.11.9.3 lite upload, the files fetched before the first
+lesson are 25.7 MB uncompressed and 10.9 MB gzip, against the QA Tool's 10.3 MB.
+Measured the same way (2026-11-29), the standard 0.11.9.3 upload (207.6 MB unpacked,
+540 files) fetches 52.0 MB uncompressed, 25.8 MB gzip, before the main menu; adding
+the CJK font, translations and music sets gives about 40 MB gzip. The HD art
+(52.7 MB gzip) streams in after the menu. That fits the 50 MB initial download, so
+CrazyGames now gets the standard edition, with the full art, maps, languages and
+music the lite edition leaves out. It does not meet the 20 MB mobile homepage limit.
 
 ## Runtime adapter
 
