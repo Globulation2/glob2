@@ -191,10 +191,11 @@ using RB = RendererBackend;
 // Simulator.
 constexpr RB PreferredRendererOrder[] = {RB::SDLGPU, RB::ProgrammableGL, RB::PortableSDL};
 #elif defined(__APPLE__)
-// macOS: the Retina memory scenario gave programmable GL the best tail (p99
-// 29.3 ms, max 108); SDL GPU (Metal) the smallest footprint; Legacy GL the
-// largest footprint and a 163 ms max.
-constexpr RB PreferredRendererOrder[] = {RB::ProgrammableGL, RB::SDLGPU, RB::LegacyGL, RB::PortableSDL};
+// macOS: on the Retina memory scenario SDL GPU (Metal) matches programmable
+// GL's frame times (p99 28 against 30 ms, max 66 against 77) with 300 MiB less
+// footprint: Apple's OpenGL driver keeps CPU copies of every texture, upload
+// buffer and render target. Legacy GL has the largest footprint.
+constexpr RB PreferredRendererOrder[] = {RB::SDLGPU, RB::ProgrammableGL, RB::LegacyGL, RB::PortableSDL};
 #else
 // Linux and Windows: programmable GL had the lowest median and memory with a
 // p99 close to Legacy GL's; SDL GPU had the worst tail.

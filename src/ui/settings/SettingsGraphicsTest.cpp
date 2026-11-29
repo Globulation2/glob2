@@ -537,8 +537,14 @@ TEST_SUITE("SettingsGraphics")
         // GL drops out of builds without OpenGL.
         auto withoutLegacy = order;
         std::erase(withoutLegacy, RendererBackend::LegacyGL);
+#ifdef __APPLE__
+        // Metal first on macOS; OpenGL follows.
+        CHECK(withoutLegacy == std::vector{RendererBackend::SDLGPU, RendererBackend::ProgrammableGL,
+            RendererBackend::PortableSDL, RendererBackend::Software});
+#else
         CHECK(withoutLegacy == std::vector{RendererBackend::ProgrammableGL, RendererBackend::SDLGPU,
             RendererBackend::PortableSDL, RendererBackend::Software});
+#endif
         if (withoutLegacy.size() != order.size())
 #ifdef __APPLE__
             CHECK(order[2] == RendererBackend::LegacyGL);

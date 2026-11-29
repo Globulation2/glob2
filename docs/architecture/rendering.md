@@ -1223,7 +1223,7 @@ not the renderer's architecture; the per-platform rows live in one table,
 | Platform | Auto order |
 | --- | --- |
 | Linux, Windows | programmable GL, Legacy GL (builds with OpenGL), SDL GPU, Portable SDL, Software |
-| macOS | programmable GL, SDL GPU, Legacy GL, Portable SDL, Software |
+| macOS | SDL GPU (Metal), programmable GL, Legacy GL, Portable SDL, Software |
 | Android, iOS | SDL GPU (Vulkan, Metal), programmable GL (OpenGL ES), Portable SDL, Software |
 | Browser | on a probed WebGL2 adapter: programmable GL, Legacy GL (builds with it), Software; otherwise Software. WebGPU stays opt-in |
 
@@ -1242,18 +1242,26 @@ Programmable GL has the lowest median and resident memory with a tail close to
 Legacy GL's, so it leads; SDL GPU's tail (p99, maximum and zoom frames over budget)
 is the worst, so it follows both GL renderers. Windows runs the same GL renderers
 and has no measurements of its own yet, so it shares the Linux row. The macOS row
-comes from the same memory scenario on a Retina Mac (master `5524479f28`, a
-3840x2160 drawable; footprint counts unified GPU memory):
+comes from the same memory scenario on a Retina Mac (master `9556ef8502`, a
+3840x2160 drawable, two runs each; footprint counts unified GPU memory):
 
 | Renderer | Frame p50 | p99 | Max | Peak RSS | Peak footprint |
 | --- | --- | --- | --- | --- | --- |
-| programmable GL | 11.2 ms | 29.3 ms | 108 ms | 1346 MiB | 1562 MiB |
-| SDL GPU (Metal) | 11.3 ms | 33.7 ms | 173 ms | 1163 MiB | 1419 MiB |
-| Legacy GL | 11.5 ms | 27.6 ms | 163 ms | 1218 MiB | 1651 MiB |
-| Portable SDL | 4.5 ms | 57.7 ms | 418 ms | 2347 MiB | 2730 MiB |
+| SDL GPU (Metal) | 7.7 ms | 27.8, 29.0 ms | 64, 68 ms | 1686, 1746 MiB | 2164, 2239 MiB |
+| programmable GL | 7.3 ms | 30.1, 30.7 ms | 70, 85 ms | 2077, 2172 MiB | 2469, 2548 MiB |
 
-Programmable GL has the best tail, SDL GPU the smallest footprint, and Legacy GL
-the largest footprint. Phones put SDL GPU first (user decision, 2026-11-17): it is the fully GPU
+SDL GPU matches programmable GL's frame times and holds about 300 MiB less, so
+it leads on macOS. The difference is Apple's OpenGL driver, which runs on Metal
+and keeps its own CPU copies of what the game uploads: in a heap capture of the
+[memory stress](../development/rendering-benchmarks.md#renderer-memory-stress)
+about 715 MiB of programmable GL's footprint was the driver's texture copies,
+upload buffer pool and render-target backing, memory no game counter sees and
+that SDL GPU never allocates. An earlier run (master `5524479f28`) had SDL GPU's
+longest frame at 173 ms against 108; its uploads copied every texture twice more
+than needed, which #2017 removed. That run also placed Legacy GL (largest
+footprint, 163 ms maximum) and Portable SDL (418 ms maximum) behind both.
+
+Phones put SDL GPU first (user decision, 2026-11-17): it is the fully GPU
 renderer on Vulkan and Metal, and the packages ship and verify its shaders
 (Android requires the Vulkan set, iOS device builds the Metal set). Programmable
 GL follows where the device or shaders are unavailable or the device is lost
