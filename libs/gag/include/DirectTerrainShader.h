@@ -51,16 +51,26 @@ uniform float hdBaseTile;
 const float artTilePixels = 32.0;
 #endif
 
+// Column and row of a whole-number index in a grid `columns` wide. Many GPUs
+// divide through an approximate reciprocal, so index / columns can land just
+// under a whole number for an exact multiple, and floor() and mod() then give
+// the previous row and a column one past the last. Dividing index + 0.5
+// leaves half a step of margin; the column follows exactly from the row.
+vec2 gridCell(float index, float columns) {
+    float row = floor((index + 0.5) / columns);
+    return vec2(index - row * columns, row);
+}
+
 vec2 atlasUV(float index, vec2 pixel, vec2 size) {
     float stride = artTilePixels + 2.0;
     float columns = floor(size.x / stride);
-    vec2 base = vec2(mod(index, columns), floor(index / columns)) * stride;
+    vec2 base = gridCell(index, columns) * stride;
     return (base + 1.0 + pixel * (artTilePixels / 32.0)) / size;
 }
 
 vec2 maskAtlasUV(float index, vec2 pixel) {
     float columns = coverageSize.x / 16.0;
-    vec2 base = vec2(mod(index, columns), floor(index / columns)) * 16.0;
+    vec2 base = gridCell(index, columns) * 16.0;
     vec2 samplePixel = clamp(pixel * 0.5 - 0.25, vec2(0.5), vec2(15.5));
     return (base + samplePixel) / coverageSize;
 }
@@ -88,7 +98,7 @@ float decodeScalar(vec4 packedBytes, int column) {
 // cannot be filtered by the sampler.
 vec3 edgeTexel(float index, vec2 texel) {
     float columns = coverageSize.x / 16.0;
-    vec2 base = vec2(mod(index, columns), floor(index / columns)) * 16.0;
+    vec2 base = gridCell(index, columns) * 16.0;
     float packedEdge = readScalar(edges, (base + texel + 0.5) / coverageSize, coverageSize);
     float selectors = floor(packedEdge / 4096.0);
     return vec3(mod(packedEdge, 4096.0), mod(selectors, 4.0), floor(selectors / 4.0));
@@ -131,7 +141,7 @@ vec3 edgeAt(float index, vec2 pixel) {
 // One mask atlas: its size in texels and its tile side.
 vec2 hdTileBase(float index, vec2 size, float tile) {
     float columns = size.x / tile;
-    return vec2(mod(index, columns), floor(index / columns)) * tile;
+    return gridCell(index, columns) * tile;
 }
 // Texel t of a tile holds the compositor sample centred at (t + 0.5) * 32 / T.
 vec2 hdMaskUV(float index, vec2 pixel, vec2 size, float tile) {
@@ -171,7 +181,7 @@ vec3 hdEdgeAt(int atlas, float index, vec2 pixel, vec2 size, float tile) {
 
 vec4 variantRecord(float index, float field) {
     float address = index * 8.0 + field;
-    vec2 slot = vec2(mod(address, variantSize.x), floor(address / variantSize.x));
+    vec2 slot = gridCell(address, variantSize.x);
     return readRecord(variants, slot, variantSize);
 }
 
@@ -184,7 +194,7 @@ const float LowArtTile = 16.0;
 vec4 lowArt(float index, vec2 uv) {
     float stride = LowArtTile + 2.0;
     float columns = floor(coverageSize.x / stride);
-    vec2 base = vec2(mod(index, columns), floor(index / columns)) * stride;
+    vec2 base = gridCell(index, columns) * stride;
     return DIRECT_TERRAIN_SAMPLE(coverageIndex, (base + 1.0 + uv * (LowArtTile / 32.0)) / coverageSize);
 }
 #endif
