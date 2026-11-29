@@ -579,7 +579,7 @@ before any map view exists. The engine then registers the main view's terrain
 | `memory.render.team_colour` | Owner | Team-coloured copies: rotation maps and the dynamic team-colour cache |
 | `memory.render.surfaces_other` | Owner | Every other live drawable's pixels (`DrawableSurface::residentPixels` minus the sprite owners): menus, text, overview, minimap |
 | `memory.render.upload_staging` | Owner | Prepared upload pixels, mips and compressed blocks not yet released |
-| `memory.render.device_snapshots` | Owner | CPU restoration snapshots a presentation device's registry holds |
+| `memory.render.device_snapshots` | Owner | CPU restoration snapshots a presentation device's registry holds, without those sharing a frozen surface's pixels (counted with the surface) |
 | `memory.render.terrain` | Owner | Compositor sources, terrain page and base pixels, parked page pixels and masks |
 | `memory.render.gpu` | Gpu | The device's `resourceBytes` (the figure `render.resource_bytes` records each frame), else the tracked GPU bytes, plus direct terrain and portable textures without a device |
 

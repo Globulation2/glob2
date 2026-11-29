@@ -146,9 +146,14 @@ void memorySource(void *graphicContext, PerformanceTelemetry::MemoryTally &tally
 	tally.set(Id::MemorySurfacesOther,
 			  pixels.surfaceBytes > spriteBytes ? pixels.surfaceBytes - spriteBytes : 0);
 	tally.set(Id::MemoryUploadStaging, pixels.preparedBytes);
+	// Snapshots sharing a frozen surface's pixels (sharedBytes) cost nothing more:
+	// those pixels are already counted with their surface above.
 	std::uint64_t snapshots = 0;
 	if (auto *resources = gc->renderResources())
-		snapshots = resources->retainedBytes();
+	{
+		const std::size_t retained = resources->retainedBytes(), shared = resources->sharedBytes();
+		snapshots = retained > shared ? retained - shared : 0;
+	}
 	tally.set(Id::MemoryDeviceSnapshots, snapshots);
 	// The same figure render.resource_bytes records each frame, read again here.
 	if (auto *device = gc->renderDevice())
