@@ -39,6 +39,7 @@ constexpr MemoryRole memoryRoles[] = {
 #undef PERF_GAUGE
 #undef PERF_SCOPE
 };
+constexpr const char *memoryRoleNames[]{"none", "total", "owner", "gpu", "subset", "derived"};
 static_assert(std::size(gaugeUnits) == ScopeCount && std::size(memoryRoles) == ScopeCount);
 struct MemorySources
 {
@@ -726,6 +727,7 @@ void Collector::describe(const std::string &metadata)
 	std::cout << "GLOB2_PERF_SESSION session=" << session << " clock=steady_elapsed unit=ns "
 			  << metadata << '\n';
 	for (unsigned i = 0; i < ScopeCount; ++i)
+	{
 		std::cout << "GLOB2_PERF_SCHEMA session=" << session << " scope=" << descriptors[i].name
 				  << " stride=" << descriptors[i].stride
 				  << " stddev=population schema_version=3 unit=" << unit(i)
@@ -733,7 +735,11 @@ void Collector::describe(const std::string &metadata)
 				  << " cpu_source=unavailable aggregation=inclusive "
 					 "histogram_layout=pow2_half_cap40 percentile=histogram_geometric_mid "
 					 "percentile_upper=histogram_upper_bound population="
-				  << measurementPopulation(i) << '\n';
+				  << measurementPopulation(i);
+		if (memoryRoles[i] != MemoryRole::NotMemory)
+			std::cout << " memory_role=" << memoryRoleNames[unsigned(memoryRoles[i])];
+		std::cout << '\n';
+	}
 }
 void Collector::write(std::ostream &out, const char *record, std::uint64_t tick, bool cumulative)
 {

@@ -31,7 +31,19 @@ const std::vector<std::string> overviewNames{"Tick computation: mean wall time (
 											 "Tick budget misses (%)",
 											 "Longest tick overrun streak",
 											 "Tick budget (ms)",
-											 "Presentation budget (ms)"};
+											 "Presentation budget (ms)",
+											 "Memory: map (MiB)",
+											 "Memory: gradients (MiB)",
+											 "Memory: teams and statistics (MiB)",
+											 "Memory: sprites (MiB)"};
+// Overview memory groups: every byte gauge whose name starts with one of the prefixes.
+constexpr unsigned MemoryGroupsStart = 16;
+const std::vector<std::vector<std::string_view>> memoryGroups{
+	{"memory.map."},
+	{"memory.gradients."},
+	{"memory.teams."},
+	{"memory.render.sprites.", "memory.render.team_colour"}};
+constexpr double MiB = 1024. * 1024.;
 std::string nameOf(unsigned scope)
 {
 	return scope < pt::ScopeCount ? pt::descriptor(scope).name
@@ -41,7 +53,8 @@ const char *unitOf(unsigned scope)
 {
 	static constexpr const char *overviewUnits[]{"ms", "ms/min", "ms",        "TPS", "TPS", "FPS",
 												 "ms", "ms",     "ticks/min", "%",   "%",   "%",
-												 "%",  "ticks",  "ms",        "ms"};
+												 "%",  "ticks",  "ms",        "ms",
+												 "MiB", "MiB", "MiB", "MiB"};
 	return scope < pt::ScopeCount ? pt::unit(scope) : overviewUnits[scope - pt::ScopeCount];
 }
 constexpr int PlotLeft = 52, PlotRight = 12;
@@ -59,6 +72,20 @@ std::string boundaryText(unsigned flags)
 			text += label;
 		}
 	return text.empty() ? "no transitions" : text;
+}
+// The memory overview chart; its series are footprint, attributed, unattributed (MiB).
+constexpr unsigned MemoryChart = 7;
+//! A MiB value as "512 MiB" or "1.53 GiB".
+std::string memoryText(double mib)
+{
+	if (!std::isfinite(mib))
+		return "Unavailable";
+	std::ostringstream out;
+	if (mib >= 1024)
+		out << std::fixed << std::setprecision(2) << mib / 1024 << " GiB";
+	else
+		out << std::fixed << std::setprecision(0) << mib << " MiB";
+	return out.str();
 }
 std::string number(double value)
 {
@@ -93,7 +120,8 @@ void EnginePerformancePanel::refresh()
 		const auto ticks = w.tickEnd - w.tickStart;
 		const double minutes =
 			realMinutes ? double(w.endNs - w.startNs) / 60e9 : double(ticks) / 1800.;
-		const double scale = std::string_view(unitOf(scope)) == "ns" ? 1e6 : 1.;
+		const std::string_view units(unitOf(scope));
+		const double scale = units == "ns" ? 1e6 : units == "bytes" ? MiB : 1.;
 		if (scope < pt::ScopeCount && view == View::Calls && m.calls && minutes > 0)
 			v = double(m.calls) / minutes;
 		if (scope < pt::ScopeCount && m.time.count)
@@ -236,6 +264,28 @@ void EnginePerformancePanel::refresh()
 			case 15:
 				v = w.presentationBudgetNs ? w.presentationBudgetNs / 1e6 : NAN;
 				break;
+			default:
+				if (const auto group = scope - pt::ScopeCount - MemoryGroupsStart; group < memoryGroups.size())
+				{
+					double total = 0;
+					bool any = false;
+					for (unsigned i = 0; i < pt::ScopeCount; ++i)
+					{
+						const auto &gauge = w.metrics[i].time;
+						if (!gauge.count || std::string_view(pt::unit(i)) != "bytes")
+							continue;
+						const std::string_view name(pt::descriptor(i).name);
+						for (const auto prefix : memoryGroups[group])
+							if (name.starts_with(prefix))
+							{
+								total += gauge.mean;
+								any = true;
+								break;
+							}
+					}
+					v = any ? total / MiB : NAN;
+				}
+				break;
 			}
 		}
 		points.push_back({double(w.tickEnd) / 1800., v, w.tickStart, w.tickEnd, w.windows,
@@ -249,9 +299,10 @@ fe::Element EnginePerformancePanel::explorer(const fe::Presentation &p,
 	static const std::vector<std::string> categories{
 		"Overview",  "Engine",       "Executor and waits",
 		"Rendering", "Frame pacing", "Gradients and paths",
-		"AI",        "Saves"};
+		"AI",        "Saves",        "Memory"};
 	static constexpr const char *categoryIds[]{"overview", "engine",    "executor", "rendering",
-											   "pacing",   "gradients", "ai",       "saves"};
+											   "pacing",   "gradients", "ai",       "saves",
+											   "memory"};
 	std::vector<std::string> metrics;
 	std::vector<unsigned> indices;
 	if (group == 0)
@@ -281,11 +332,11 @@ fe::Element EnginePerformancePanel::explorer(const fe::Presentation &p,
 								   scope = i;
 								   break;
 							   }
-					   view = View::Mean;
+					   view = std::string_view(categoryIds[group]) == "memory" ? View::Maximum : View::Mean;
 					   changed();
 				   });
 	const auto units = std::string_view(unitOf(scope));
-	const std::string valueUnit = units == "ns" ? "ms" : std::string(units);
+	const std::string valueUnit = units == "ns" ? "ms" : units == "bytes" ? "MiB" : std::string(units);
 	std::vector<std::string> views{"Mean wall time / value (" + valueUnit + ")",
 								   "Mean exclusive wall time (duration metrics only, ms)",
 								   "Wall time / value per minute (" + valueUnit + "/min)",
@@ -314,7 +365,8 @@ fe::Element EnginePerformancePanel::explorer(const fe::Presentation &p,
 					   }
 					   const std::string nameStorage = nameOf(scope);
 					   const std::string_view name(nameStorage);
-					   view = std::string_view(unitOf(scope)) == "count" ? View::Total
+					   view = std::string_view(unitOf(scope)) == "bytes" ? View::Maximum
+							  : std::string_view(unitOf(scope)) == "count" ? View::Total
 							  : (name.find("wait_tick") != name.npos ||
 								 name.find("incomplete_deadline") != name.npos)
 								  ? View::Calls
@@ -514,6 +566,28 @@ void EnginePerformancePanel::initCharts()
 		{{"CPU-side wall", id(pt::Id::Render), View::Mean},
 		 {"GPU frame", id(pt::Id::GPUTime), View::Mean},
 		 {"GPU passes / submit", id(pt::Id::GPURenderPass), View::Mean}});
+	add("How much memory is the game using?", "MiB",
+		"Process memory as the operating system counts it, the part the game can attribute to its "
+		"own systems, and the remainder.",
+		{{"Footprint", id(pt::Id::MemoryFootprint), View::Maximum},
+		 {"Attributed", id(pt::Id::MemoryAttributed), View::Mean},
+		 {"Unattributed", id(pt::Id::MemoryUnattributed), View::Mean}});
+	add("Where is the memory going?", "MiB",
+		"Memory each part of the game holds, from its own accounting. Parts with nothing in the "
+		"shown range are hidden.",
+		{{"Map", o + MemoryGroupsStart, View::Mean},
+		 {"Claims", id(pt::Id::MemoryMapClaims), View::Mean},
+		 {"Gradients", o + MemoryGroupsStart + 1, View::Mean},
+		 {"Pathfinding", id(pt::Id::MemoryPathfind), View::Mean},
+		 {"Units", id(pt::Id::MemoryUnits), View::Mean},
+		 {"Buildings", id(pt::Id::MemoryBuildings), View::Mean},
+		 {"Teams", o + MemoryGroupsStart + 2, View::Mean},
+		 {"Snapshots", id(pt::Id::MemorySnapshots), View::Mean},
+		 {"Sprites", o + MemoryGroupsStart + 3, View::Mean},
+		 {"GPU", id(pt::Id::MemoryRenderGPU), View::Mean},
+		 {"Terrain", id(pt::Id::MemoryRenderTerrain), View::Mean}});
+	charts.back().nonZeroOnly = true;
+	charts.back().emptyText = "No memory measurements in the shown range.";
 }
 
 fe::Element EnginePerformancePanel::compact(const fe::Presentation &p, std::function<void()> open)
@@ -532,25 +606,36 @@ fe::Element EnginePerformancePanel::compact(const fe::Presentation &p, std::func
 			(data.points.empty() ? "Collecting" : number(data.points.back().value)) + " " +
 			charts[index].unit;
 	}
+	for (auto [label, series] : {std::pair{"Memory", 0u}, std::pair{"Unattributed", 2u}})
+	{
+		auto &data = *charts[MemoryChart].series[series];
+		data.refresh();
+		options.accessibleText += std::string("; ") + label + ": " +
+								  (data.points.empty() ? "Collecting" : memoryText(data.points.back().value));
+	}
 	return fe::column(
 		{fe::label(fe::tr("[engine performance whole-engine performance]")),
 		 fe::canvas(
-			 "engine-performance/summary", {p.pt(160), p.pt(108)},
+			 "engine-performance/summary", {p.pt(160), p.pt(164)},
 			 [this, p](fe::Canvas &c, fe::Rect r, const fe::Frame &)
 			 {
 				 c.fillRect(r, GAGCore::Color(18, 25, 35));
-				 const std::pair<const char *, EnginePerformancePanel *> rows[]{
-					 {"TPS", charts[0].series[0].get()},
-					 {"Tick ms", charts[1].series[0].get()},
-					 {"Waiting %", charts[3].series[0].get()}};
+				 const std::tuple<const char *, EnginePerformancePanel *, bool> rows[]{
+					 {"TPS", charts[0].series[0].get(), false},
+					 {"Tick ms", charts[1].series[0].get(), false},
+					 {"Waiting %", charts[3].series[0].get(), false},
+					 {"Memory", charts[MemoryChart].series[0].get(), true},
+					 {"Unattributed", charts[MemoryChart].series[2].get(), true}};
 				 int y = r.y;
-				 for (auto [label, series] : rows)
+				 for (auto [label, series, memory] : rows)
 				 {
 					 series->refresh();
+					 const double value = series->points.empty() ? NAN : series->points.back().value;
 					 c.text({r.x, y}, fe::FontRole::Support,
 							std::string(label) + ": " +
-								(series->points.empty() ? "Collecting…"
-														: number(series->points.back().value)),
+								(series->points.empty() ? std::string("Collecting…")
+								 : memory               ? memoryText(value)
+														: number(value)),
 							GAGCore::Color(205, 215, 230));
 					 y += p.pt(28);
 				 }
@@ -607,7 +692,7 @@ fe::Element EnginePerformancePanel::build(const fe::Presentation &p, std::functi
 				(chart.series[n]->points.empty() ? "Collecting"
 												 : number(chart.series[n]->points.back().value));
 		if (chart.nonZeroOnly && shown.empty())
-			options.accessibleText += " No background waits in the shown range.";
+			options.accessibleText += " " + chart.emptyText;
 		// Each legend row holds two series; grow the plot to keep its height.
 		const int legendRows = int((std::max<std::size_t>(shown.size(), 4) + 1) / 2);
 		auto inspect = [this, i](fe::Point at)
@@ -642,7 +727,7 @@ fe::Element EnginePerformancePanel::build(const fe::Presentation &p, std::functi
 					chartPlots[i] = {};
 					c.fillRect(r, GAGCore::Color(18, 25, 35));
 					c.text({r.x + 10, r.y + 12}, fe::FontRole::Support,
-						   "No background waits in the shown range.", GAGCore::Color(220, 225, 235));
+						   chart.emptyText, GAGCore::Color(220, 225, 235));
 					return;
 				}
 				// The hover position is mapped through the first series' windows,
@@ -807,7 +892,8 @@ std::string EnginePerformancePanel::viewUnit() const
 		if (view == View::Calls)
 			return "captures/min";
 	}
-	const std::string base = std::string_view(unitOf(scope)) == "ns" ? "ms" : unitOf(scope);
+	const std::string_view units(unitOf(scope));
+	const std::string base = units == "ns" ? "ms" : units == "bytes" ? "MiB" : std::string(units);
 	switch (view)
 	{
 	case View::Calls:

@@ -354,12 +354,17 @@ CPU export fields remain unavailable (`cpu_samples=0`, CPU durations `na`), and
 descriptors identify `cpu_source=unavailable`; wall durations are never labelled CPU
 time. Existing explicitly requested diagnostic profilers retain their own contracts.
 
-The live sidebar provides session-wide TPS, tick duration and wait frequency, with
+The live sidebar provides session-wide TPS, tick duration and wait frequency, the
+latest process memory footprint and its unattributed part (in MiB or GiB), with
 **Open performance charts** opening a dedicated responsive dialog. That dialog and
 the results screen share a curated dashboard: achieved/requested TPS, mean/p95 tick
 duration and budget, exposed waits per advancing tick, affected ticks and overruns,
-frame intervals and budget, jitter, and CPU-side rendering wall time versus sampled
-GPU execution. Two columns collapse to one on small screens or larger text. The
+frame intervals and budget, jitter, CPU-side rendering wall time versus sampled
+GPU execution, process memory (footprint, attributed, unattributed) and where memory
+goes (map, claims, gradients, pathfinding, units, buildings, teams, snapshots,
+sprites, GPU and terrain; groups sum their `memory.*` owners, and owners without data
+in the shown range are hidden). Byte metrics are plotted in MiB, and the explorer's
+Memory category defaults to the maximum. Two columns collapse to one on small screens or larger text. The
 whole-session/last-five-game-minutes range applies to every chart and task-cost row;
 hover or tap selects one logical game time across charts; **Follow latest interval**
 clears that selection. Readouts explicitly identify latest versus selected intervals.
@@ -620,6 +625,17 @@ Known gaps, which land in `memory.unattributed.heap`: AI implementations' own st
 (including QuickJS runtimes), replay and turn-session buffers, the hiring, turret and
 statistics pipelines, snapshot-held adopted planes and building seed templates.
 
+#### Coverage
+
+`tools/telemetry/memory_coverage.py RUN.txt [--skip-seconds 30] [--teams N] [--out DIR]`
+checks a run's memory samples against the coverage targets: attributed memory at
+least 90% of the footprint in 95% of samples and 80% in the worst, unattributed heap
+growing by less than 1% of the mean footprint (or 32 MiB) an hour, no
+`memory.unattributed_negative`, and no owner above 30% of attributed memory. It
+prints a Markdown table per session, with the top owners (and bytes per team with
+`--teams`), writes it and an owners-over-time PNG under `--out`, and exits 1 when a
+target is missed.
+
 Headless `game run` exports these records only with `--telemetry team-timeline`,
 because structured headless commands clear `GLOB2_TEAM_TIMELINE` from the environment.
 
@@ -628,7 +644,8 @@ because structured headless commands clear `GLOB2_TEAM_TIMELINE` from the enviro
 Existing `GLOB2_PERF_*` records and fields retain their meaning, except that
 duration percentiles are now central estimates. Schema records (`schema_version=3`)
 add units, category, source and aggregation information, `histogram_layout` and
-`percentile=histogram_geometric_mid`. Duration samples add `p50_ns`/`p95_ns`/`p99_ns`,
+`percentile=histogram_geometric_mid`; memory gauges add `memory_role`
+(`total`, `owner`, `gpu`, `subset`, `derived`). Duration samples add `p50_ns`/`p95_ns`/`p99_ns`,
 their `p50_upper_ns`/`p95_upper_ns`/`p99_upper_ns` upper bounds and a quoted
 comma-separated 82-slot histogram. Counter/gauge scopes use `total_value`, `mean_value`
 and `max_value` with their declared units rather than pretending bytes are nanoseconds,
