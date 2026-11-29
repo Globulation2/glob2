@@ -1,0 +1,1 @@
+Lower memory use and fixes for terrain visual glitches on some devices, building on the sharper HD building art from 0.11.9.2.
