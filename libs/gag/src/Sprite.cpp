@@ -60,7 +60,6 @@ namespace GAGCore
 	static bool highResolutionEnabled = false;
     static size_t requestedHighResolutionGeneration = 0;
     static bool requestedHighResolutionMipmaps = false;
-    static bool requestedHighResolutionCPUChain = false;
     static std::string requestedHighResolutionDirectory;
     static size_t packGeneration = 0;
     struct PackEntry {
@@ -964,13 +963,21 @@ namespace GAGCore
             !pixelSampledHighResolutionNames.contains(name) &&
             currentHighResolutionPolicy().reduction() == HighResolutionPolicy::HalfHD;
     }
-    // Whether HD inputs are decoded with their CPU mip chain: for renderers
-    // that sample mip chains, and for a reduced level, which is the chain's
-    // second level.
+    // Whether HD sprite frames need the CPU mip chain (and its blocks) the
+    // asset workers build: only where they are uploaded from it, legacy GL.
+    // Every other renderer, presentation devices included, draws an HD frame
+    // as one level from its pixels (singleLevelSampling), so a chain there
+    // would be staging nothing reads.
+    static bool highResolutionChainUploaded()
+    {
+        return _gc && _gc->rendererCapabilities().textureMipmaps && !_gc->renderDevice();
+    }
+    // Whether HD inputs are decoded with their CPU mip chain: where it is
+    // uploaded, and for a reduced level, which is the chain's second level.
     static bool highResolutionInputMipmaps(const std::string &name)
     {
         if (Sprite::highResolutionDeferred(name)) return false;
-        return _gc->rendererCapabilities().textureMipmaps || reducedHighResolutionWanted(name);
+        return highResolutionChainUploaded() || reducedHighResolutionWanted(name);
     }
     Sprite::HighResolutionDrawCounts Sprite::highResolutionDrawCounts() { return drawCounts; }
     void Sprite::holdHighResolutionAdmission(bool held)
@@ -1290,8 +1297,10 @@ namespace GAGCore
     {
         const char *overrideDir = std::getenv("GLOB2_EXPERIMENT_TEXTURE_DIR");
         const std::string directory = overrideDir ? overrideDir : "data/highres/v1";
-        const bool mipmaps = _gc && _gc->rendererCapabilities().textureMipmaps;
-        requestedHighResolutionCPUChain = mipmaps && _gc && _gc->renderDevice();
+        // Frames decoded for one renderer serve another that wants the same
+        // preparation: portable SDL and the presentation devices all draw
+        // them from their pixels, so switching among those reloads nothing.
+        const bool mipmaps = highResolutionChainUploaded();
         const bool onDemand = highResolutionOnDemand();
         const bool sameSource = highResolutionEnabled == enabled &&
             requestedHighResolutionGeneration == Toolkit::assets().sourceGeneration() &&
@@ -1508,20 +1517,9 @@ namespace GAGCore
         if (!Toolkit::getFileManager()) return;
         // Backend changes preserve the artwork preference established by the
         // application or caller; only its preparation policy is refreshed.
-        const bool needsCPUChain = _gc && _gc->renderDevice() && _gc->rendererCapabilities().textureMipmaps;
-        if (needsCPUChain && !requestedHighResolutionCPUChain) {
-            for (const auto *sprite : loadedSprites) {
-                for (auto *image : sprite->experimentImages) {
-                    if (image && (image->getW() > 1 || image->getH() > 1) && image->preparedMips.empty()) {
-                        // Legacy GL may have retired its CPU chain after upload.
-                        // Force one reload when entering a device which restores
-                        // from owned levels; repeated failed refreshes stay terminal.
-                        requestedHighResolutionMipmaps = false;
-                        break;
-                    }
-                }
-            }
-        }
+        // Legacy GL's frames (banded, their pixels released after upload)
+        // never serve another renderer: leaving or entering it changes
+        // on-demand drawing, which reloads every sprite.
         requestHighResolution(highResolutionEnabled);
     }
     void Sprite::discardUnbackedHighResolution()
@@ -1970,6 +1968,10 @@ namespace GAGCore
             // Every renderer samples a drawn HD frame's one level linearly, so
             // all show the same pixels (devices draw it with blitLinear).
             if (!deferred && (banded || highResolutionOnDemand())) result->singleLevelSampling = true;
+            // Drawn on demand, the frame is its pixels alone: a chain it
+            // arrived with (a reduced backend's, or a decode shared with
+            // another request) is upload staging nothing will read.
+            if (result->singleLevelSampling && !banded) result->discardUploadPreparation();
             if (banded) result->uploadSkipLevels = std::uint8_t(policy.reduction());
             // Deferred terrain feeds CPU composition; only composed pages need
             // GPU textures. On-demand backends reach HD layers through baseFrame,

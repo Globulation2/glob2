@@ -322,6 +322,10 @@ namespace GAGCore
         std::uint64_t contentRevision() const { return pixelRevision; }
         virtual void prepareDraw() {}
         void markPixelsChanged() { notePixelWrite(); ++pixelRevision; }
+        //! Frees the upload staging (worker-prepared mip chain, blocks and
+        //! upload pixels) of a surface no renderer will upload from; a
+        //! renderer that does need it prepares it again from the pixels.
+        void discardUploadPreparation();
         //! Declares the pixels final: nothing writes them in place again (a
         //! change replaces them). Device restoration snapshots then share them
         //! rather than copying them (RenderResources::copy); any later write

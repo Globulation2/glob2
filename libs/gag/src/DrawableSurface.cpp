@@ -119,6 +119,13 @@ namespace GAGCore
         return result;
     }
 
+    void DrawableSurface::discardUploadPreparation()
+    {
+        std::vector<unsigned char>().swap(preparedUploadPixels);
+        std::vector<AssetImage::Mip>().swap(preparedMips);
+        preparedUploadRevision = 0;
+    }
+
     void DrawableSurface::adoptUploadPreparation(const AssetImage& image, bool exclusive)
     {
         if (exclusive) { preparedUploadPixels = std::move(image.uploadPixels); preparedMips = std::move(image.mips); }

@@ -640,6 +640,17 @@ prints a Markdown table per session, with the top owners (and bytes per team wit
 `--teams`), writes it and an owners-over-time PNG under `--out`, and exits 1 when a
 target is missed.
 
+#### Coverage
+
+`tools/telemetry/memory_coverage.py RUN.txt [--skip-seconds 30] [--teams N] [--out DIR]`
+checks a run's memory samples against the coverage targets: attributed memory at
+least 90% of the footprint in 95% of samples and 80% in the worst, unattributed heap
+growing by less than 1% of the mean footprint (or 32 MiB) an hour, no
+`memory.unattributed_negative`, and no owner above 30% of attributed memory. It
+prints a Markdown table per session, with the top owners (and bytes per team with
+`--teams`), writes it and an owners-over-time PNG under `--out`, and exits 1 when a
+target is missed.
+
 Headless `game run` exports these records only with `--telemetry team-timeline`,
 because structured headless commands clear `GLOB2_TEAM_TIMELINE` from the environment.
 
