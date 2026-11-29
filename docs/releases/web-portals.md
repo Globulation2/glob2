@@ -15,7 +15,7 @@ republishing the browser game, dispatch `browser-release.yml` with `publish` off
 | Portal | Page | SDK | External links, online sign-in | Ads | Release upload |
 | --- | --- | --- | --- | --- | --- |
 | GamePix | [gamepix.md](gamepix.md) | GamePix SDK v3 | no, no | yes | standard |
-| CrazyGames | [crazygames.md](crazygames.md) | CrazyGames SDK v3 | no, no | yes (none in Basic Launch) | lite: 50 MB initial download |
+| CrazyGames | [crazygames.md](crazygames.md) | CrazyGames SDK v3 | no, no | yes (none in Basic Launch) | standard: 50 MB initial download (compressed) |
 | Newgrounds | [newgrounds.md](newgrounds.md) | none | yes, no | no | standard |
 | Game Jolt | [gamejolt.md](gamejolt.md) | none | yes, no | no | standard |
 | GameDistribution | [gamedistribution.md](gamedistribution.md) | GameDistribution HTML5 SDK | no, no | yes | standard |

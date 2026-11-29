@@ -315,7 +315,7 @@ if __name__ == "__main__":
 class PortalReleaseMatrixTests(unittest.TestCase):
     """browser-release.yml packages each portal from the edition it needs."""
 
-    LITE = {"crazygames", "poki", "yandex"}
+    LITE = {"poki", "yandex"}
 
     def matrix(self):
         workflow = (ROOT / ".github/workflows/browser-release.yml").read_text()
