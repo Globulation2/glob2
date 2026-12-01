@@ -52,7 +52,7 @@ def render(scale):
     pen.ellipse([start - stroke / 2, y - stroke / 2, start + stroke / 2, y + stroke / 2], fill=INK)
     pen.polygon([(end, y), (end - head, y - head * 0.75), (end - head, y + head * 0.75)], fill=INK)
     font = ImageFont.truetype(str(ROOT / 'content/data/fonts/sans.ttf'), 17 * unit)
-    pen.text((width / 2, 58 * unit), HINT, font=font, fill=INK, anchor='mm')
+    pen.text((width / 2, 78 * unit), HINT, font=font, fill=INK, anchor='mm')
 
     # The same marks, blurred and dropped a point, lift them off the field.
     shadow = Image.new('RGBA', image.size, SHADE[:3] + (0,))

@@ -21,8 +21,8 @@ CONTENT_SIZE = (660, 400)
 TITLE_BAR = 28
 ICON_SIZE = 128
 LABEL_SIZE = 13
-APP_PLACE = (170, 205)
-APPLICATIONS_PLACE = (490, 205)
+APP_PLACE = (170, 230)
+APPLICATIONS_PLACE = (490, 230)
 
 # What Finder needs beside the application to draw that window and the volume's icon.
 LAYOUT_FILES = ('.DS_Store', '.background.tiff', '.VolumeIcon.icns')
