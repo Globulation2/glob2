@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 MACHO = {b'\xfe\xed\xfa\xce', b'\xce\xfa\xed\xfe', b'\xfe\xed\xfa\xcf', b'\xcf\xfa\xed\xfe', b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca', b'\xca\xfe\xba\xbf', b'\xbf\xba\xfe\xca'}
@@ -42,9 +43,18 @@ def validate(app, architecture):
     return found
 
 
+def disk_image():
+    """buildsys/dmg.py of this checkout, which lays out the image's Finder window."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'buildsys'))
+    import dmg
+    return dmg
+
+
 def sign(app, output, architecture, identity, keychain, key, key_id, issuer):
     if not identity.startswith('Developer ID Application:'):
         raise ValueError('Direct downloads require a Developer ID Application identity')
+    images = disk_image()
+    images.layout_tool()  # Fail before notarization rather than after it.
     for path in [*validate(app, architecture), *sorted(app.rglob("*.framework"), key=lambda p:len(p.parts), reverse=True), app]:
         subprocess.run(['codesign', '--force', '--sign', identity, '--keychain', str(keychain),
                         '--timestamp', '--options', 'runtime', str(path)], check=True)
@@ -59,10 +69,7 @@ def sign(app, output, architecture, identity, keychain, key, key_id, issuer):
             raise ValueError('App notarization was not accepted')
         subprocess.run(['xcrun', 'stapler', 'staple', str(app)], check=True)
         subprocess.run(['spctl', '--assess', '--type', 'execute', str(app)], check=True)
-        stage = Path(temp) / 'stage'; stage.mkdir()
-        subprocess.run(['ditto', str(app), str(stage/app.name)], check=True)
-        output.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(['hdiutil', 'create', '-srcfolder', str(stage), '-format', 'UDZO', str(output)], check=True)
+        images.create_dmg(output, app, require_layout=True)
         subprocess.run(['codesign', '--sign', identity, '--keychain', str(keychain), '--timestamp', str(output)], check=True)
         result = subprocess.check_output(['xcrun', 'notarytool', 'submit', str(output), '--wait',
                                           '--output-format', 'json', *auth], text=True)

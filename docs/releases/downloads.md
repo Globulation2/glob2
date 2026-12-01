@@ -56,7 +56,8 @@ release assets remain on `Globulation2/glob2`. Windows uses Azure Artifact
 Signing public trust with mirror/environment-bound GitHub OIDC, publisher
 identity verification, and timestamped signatures. Direct Mac DMGs use a
 Developer ID Application identity, hardened runtime, notarization and stapling,
-separate from Mac App Store credentials. Android sideload packages use a
+separate from Mac App Store credentials, and open in the laid-out window described in
+[disk image](../../platforms/macos/README.md#disk-image). Android sideload packages use a
 permanent backed-up key separate from development and Play upload keys. Keep
 signing material and private qualification records in protected mirror
 environments or external secret storage, never Git or public artifacts.

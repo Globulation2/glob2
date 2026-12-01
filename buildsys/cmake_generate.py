@@ -690,9 +690,9 @@ def bundle(args):
 
 
 def dmg(args):
-    """The release disk image of an application bundle (buildsys/dmg.py)."""
+    """The disk image of an application bundle (buildsys/dmg.py)."""
     import dmg as disk_image
-    disk_image.create_dmg([args.output], [args.app])
+    disk_image.create_dmg(args.output, args.app)
 
 
 # content/data files installed beside the game.

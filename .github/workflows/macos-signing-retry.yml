@@ -117,6 +117,18 @@ jobs:
         run: |
           python3 driver/tools/release/signing_retry.py download --artifact-id "$ARTIFACT_ID" \
             --digest "$ARTIFACT_DIGEST" --version "$VERSION" --output artifacts/unsigned
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.14.8'
+      - name: Install the pinned disk image tools before importing credentials
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/glob2-dmg-tools"
+          # Tags cut before the laid-out disk image carry no requirements and need none.
+          requirements=source/platforms/macos/dmg/requirements.txt
+          if [ -f "$requirements" ]; then
+            "$RUNNER_TEMP/glob2-dmg-tools/bin/pip" install --require-hashes --only-binary=:all: -r "$requirements"
+          fi
       - name: Import temporary Developer ID identity and notarization key
         env:
           P12: ${{ secrets.MACOS_DEVELOPER_ID_P12_BASE64 }}
@@ -136,7 +148,7 @@ jobs:
           hdiutil attach "artifacts/unsigned/Glob2-$VERSION.dmg" -mountpoint "$RUNNER_TEMP/glob2-mount" -readonly -nobrowse
           ditto "$RUNNER_TEMP/glob2-mount/Glob2.app" artifacts/stage/Glob2.app
           hdiutil detach "$RUNNER_TEMP/glob2-mount"
-          python3 source/tools/release/sign_macos.py --app artifacts/stage/Glob2.app \
+          "$RUNNER_TEMP/glob2-dmg-tools/bin/python" source/tools/release/sign_macos.py --app artifacts/stage/Glob2.app \
             --output "artifacts/release-output/Glob2-$VERSION-macos-$ARCH.dmg" --architecture "$ARCH" \
             --identity "$IDENTITY" --keychain "$RUNNER_TEMP/glob2-signing.keychain-db" \
             --key "$RUNNER_TEMP/glob2-notary.p8" --key-id "$KEY_ID" --issuer "$ISSUER"
