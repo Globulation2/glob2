@@ -263,7 +263,7 @@ programs. On macOS it builds `build/darwin/...` with Homebrew's (else MacPorts')
 libraries, Apple's frameworks and Objective-C++ sources; release builds keep `-g`
 and skip LTO and `-s`. Its `bundle` target makes `Glob2.app`
 (assets, libraries, MoltenVK and a dSYM, through `buildsys/bundle.py`) and
-`package` also `Glob2-<version>.dmg`; `tools/dev_build.py` sets
+`package` also `Glob2-<version>.dmg` ([disk image](../../platforms/macos/README.md#disk-image)); `tools/dev_build.py` sets
 `GLOB2_MAC_BUNDLE` for them, which links the pinned PNG/JPEG SDL_image.
 `target=web` (`cmake/web-toolchain.cmake`, `cmake/web.cmake`) and
 `target=android`/`target=ios` (`cmake/mobile-toolchain.cmake`, `cmake/mobile.cmake`)

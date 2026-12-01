@@ -14,6 +14,7 @@
 #
 # Kept out on purpose:
 # - platforms/mobile/play-api-requirements.txt: hash-pinned, isolated venv for Play uploads.
+# - platforms/macos/dmg/requirements.txt: hash-pinned disk image layout tools for the Mac signing jobs.
 # - tools/music/requirements-{synth,samples,separation,genai}.txt: large or
 #   hardware-specific extras (pedalboard, torch/Demucs, ACE-Step).
 # - bpy, bmesh, mathutils (Blender), gimpfu (GIMP) and gi (PyGObject) come from the

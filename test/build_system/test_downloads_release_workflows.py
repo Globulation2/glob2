@@ -352,6 +352,29 @@ class SigningTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Developer ID Application'):
             sign_macos.sign(Path('app'),Path('output'),'arm64','Apple Distribution: Other',Path('keychain'),Path('key'),'id','issuer')
 
+    def test_direct_mac_image_requires_the_laid_out_window(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app=Path(tmp)/'Glob2.app';app.mkdir();output=Path(tmp)/'out/Glob2.dmg';images=unittest.mock.Mock()
+            with patch.object(sign_macos,'validate',return_value=[]),patch.object(sign_macos,'disk_image',return_value=images), \
+                 patch.object(sign_macos.subprocess,'run'),patch.object(sign_macos.subprocess,'check_output',return_value='{"status":"Accepted"}'):
+                sign_macos.sign(app,output,'arm64','Developer ID Application: Test',Path('keychain'),Path('key'),'id','issuer')
+                images.create_dmg.assert_called_once_with(output,app,require_layout=True)
+                # Without the layout tool nothing is signed or submitted.
+                images.layout_tool.side_effect=ImportError
+                with patch.object(sign_macos.subprocess,'run') as run,self.assertRaises(ImportError):
+                    sign_macos.sign(app,output,'arm64','Developer ID Application: Test',Path('keychain'),Path('key'),'id','issuer')
+                run.assert_not_called()
+        self.assertTrue(hasattr(sign_macos.disk_image(),'create_dmg'))
+        for name,prefix in (('github-release.yml',''),('macos-signing-retry.yml','source/')):
+            workflow=(ROOT/'.github/workflows'/name).read_text()
+            install=workflow.index(f'install --require-hashes --only-binary=:all: -r "$requirements"')
+            self.assertIn(f'requirements={prefix}platforms/macos/dmg/requirements.txt',workflow)
+            self.assertLess(install,workflow.index('      - name: Import temporary Developer ID'))
+            self.assertIn(f'"$RUNNER_TEMP/glob2-dmg-tools/bin/python" {prefix}tools/release/sign_macos.py',workflow)
+        pins=[line for line in (ROOT/'platforms/macos/dmg/requirements.txt').read_text().splitlines() if line and not line.startswith('#')]
+        self.assertEqual([line.split('==')[0] for line in pins],['dmgbuild','ds_store','mac_alias'])
+        for line in pins: self.assertRegex(line,r'^[a-z_]+==[0-9.]+ --hash=sha256:[0-9a-f]{64}$')
+
     def test_mac_architecture_and_minimum_os_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             app=Path(tmp)/'App.app';app.mkdir();(app/'game').write_bytes(b'\xcf\xfa\xed\xfe')
