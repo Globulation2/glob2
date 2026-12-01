@@ -14,8 +14,8 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'buildsys'))
 import dmg  # noqa: E402
 
-# Finder draws labels black in light mode and white in dark mode whatever is behind
-# them, so the field stays a mid tone that carries both.
+# Finder draws icon labels black over a picture in light and dark mode alike, and the
+# hint and arrow are white, so the field stays a mid tone that carries both.
 TOP, BOTTOM = (86, 142, 74), (58, 116, 66)
 GLOW = (255, 255, 255, 34)
 INK = (255, 255, 255, 235)

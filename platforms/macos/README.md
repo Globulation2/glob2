@@ -45,5 +45,6 @@ Finder's default window, and says so.
 The window size and icon places are constants in `buildsys/dmg.py`.
 `dmg/render_background.py` draws `dmg/background.png` and `dmg/background@2x.png`
 from them; rerun it and commit both images after changing either. Finder draws
-icon labels black in light mode and white in dark mode whatever lies behind them,
-so keep the background a mid tone that carries both.
+icon labels black over a background picture in light and dark mode alike (macOS 15
+and 26), while the hint and arrow are white, so keep the background a mid tone that
+carries both.
