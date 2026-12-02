@@ -262,8 +262,10 @@ struct Runtime
 #ifdef _WIN32
 			library = SDL_LoadObject("vulkan-1.dll");
 #elif defined(__APPLE__)
-			// Packaged beside the application, with loader-relative rpaths.
-			library = SDL_LoadObject("@rpath/MoltenVK.framework/MoltenVK");
+			// Desktop bundles ship a plain dylib. Mobile bundles still use a framework.
+			library = SDL_LoadObject("@executable_path/../Frameworks/libMoltenVK.dylib");
+			if (!library)
+				library = SDL_LoadObject("@rpath/MoltenVK.framework/MoltenVK");
 			if (!library)
 				library =
 					SDL_LoadObject("@executable_path/../Frameworks/MoltenVK.framework/MoltenVK");

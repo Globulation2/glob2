@@ -86,6 +86,7 @@ TEST_SUITE("CommandLine")
 	TEST_CASE("Epic launcher metadata starts normal play without retaining credentials")
 	{
 		const auto request = Cli::parse({
+			"-eglv2", "-eglv2apipath=\"/tmp/Epic Games Launcher/api.json\"",
 			"-AUTH_LOGIN=unused", "-AUTH_PASSWORD=fake-exchange-code", "-AUTH_TYPE=exchangecode",
 			"-epicapp=fake-artifact", "-epicenv=Prod", "-EpicPortal",
 			"-epicusername=Fake Player", "-epicuserid=fake-user", "-epiclocale=en-US",
@@ -118,7 +119,8 @@ TEST_SUITE("CommandLine")
 	{
 		const std::string secret = "fake-value-not-for-diagnostics";
 		for (const auto &arguments : std::vector<std::vector<std::string>>{
-			{"-EpicPortal=" + secret}, {"-AUTH_PASSWORD", secret},
+			{"-EpicPortal=" + secret}, {"-eglv2=" + secret}, {"-eglv2apipath", secret},
+			{"-AUTH_PASSWORD", secret},
 			{"-AUTH_PASSWORD " + secret}, {"--AUTH_PASSWORD=" + secret},
 			{"-AUTH_PASSWORD_EXTRA=" + secret}, {"-epicfuture=" + secret},
 			{"map", "-AUTH_PASSWORD_EXTRA=" + secret},
