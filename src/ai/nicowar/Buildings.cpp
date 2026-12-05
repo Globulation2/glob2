@@ -742,8 +742,8 @@ NewNicowar::ProductionDemand NewNicowar::manage_swarm(Runtime& runtime, int id)
 	int total_explorers=stat->scouts;
 	if(stat->totalUnit == 0)
 		return {};
-	const long long total_starving_percent = (long long)stat->needFoodCritical * 100 / stat->totalUnit;
-	const long long total_hungry_percent = (long long)stat->needFood * 100 / stat->totalUnit;
+	const auto total_starving_percent = static_cast<Sint64>(stat->needFoodCritical) * 100 / stat->totalUnit;
+	const auto total_hungry_percent = static_cast<Sint64>(stat->needFood) * 100 / stat->totalUnit;
 
 	int assigned=runtime.get_building_register().get_assigned(id);
 	int to_assign=0;

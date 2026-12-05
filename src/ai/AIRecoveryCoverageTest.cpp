@@ -456,13 +456,17 @@ TEST_SUITE("AIRecoveryCoverage")
         stat->carriers=1;
         stat->idleCarriers=0;
         stat->totalNeeded=127970915;
-        stat->totalUnit=1;
+        stat->totalUnit=2;
+        stat->needFoodNoInns=50000000;
         AISharedRuntime::Runtime runtime(new NewNicowar,w.game.players[0]);
         MersenneTwister random(713);
         runtime.setRandomEngine(random);
         AISharedRuntime::Runtime::OwnerObservationScope observation(runtime);
         runtime.refreshOwnerObservation();
-        static_cast<NewNicowar*>(runtime.runtimeai.get())->tick(runtime);
+        auto& ai = *static_cast<NewNicowar*>(runtime.runtimeai.get());
+        ai.check_phases(runtime);
+        CHECK_FALSE(ai.no_workers_phase);
+        CHECK(ai.starving_recovery);
     }
 
 }
