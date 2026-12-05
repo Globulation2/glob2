@@ -507,6 +507,10 @@ int runCase(std::uint32_t seed, unsigned ticks, ResumePlan plan, unsigned mutati
 	}
 }
 
+// The first 64 campaign seeds, 0x5eed0000 through 0x5eed003f, already have a
+// full run. The next block starts here so a 64-game campaign is a new set.
+constexpr std::uint32_t CampaignSeedBase = 0x5eed0040u;
+
 void runCampaign(unsigned cases, unsigned ticks, ResumePlan plan, unsigned mutations, unsigned semantic, unsigned workers, bool generated)
 {
 	if (cases == 0) return;
@@ -540,12 +544,12 @@ void runCampaign(unsigned cases, unsigned ticks, ResumePlan plan, unsigned mutat
 	while (started < cases || !running.empty())
 	{
 		while (running.size() < workers && started < cases)
-			spawn(0x5eed0000u + started++);
+			spawn(CampaignSeedBase + started++);
 		if (!running.empty()) reap();
 	}
 #else
 	for (unsigned i = 0; i < cases; ++i)
-		REQUIRE(runCase(0x5eed0000u + i, ticks, plan, mutations, semantic, generated) == 0);
+		REQUIRE(runCase(CampaignSeedBase + i, ticks, plan, mutations, semantic, generated) == 0);
 #endif
 }
 
@@ -561,7 +565,8 @@ TEST_SUITE("SaveStateFuzz")
 	TEST_CASE("random maps and controllers survive a mutated reload at mid-game [save-fuzz][slow]" *
 		glob2test::needs({"generators"}))
 	{
-		const unsigned cap = std::max(1u, std::thread::hardware_concurrency() / 3u);
+		const unsigned cores = std::thread::hardware_concurrency();
+		const unsigned cap = std::max(1u, cores * 2u / 3u);
 		const unsigned workers = fromEnv("GLOB2_SAVE_FUZZ_WORKERS", cap);
 		const unsigned cases = fromEnv("GLOB2_SAVE_FUZZ_CASES", workers);
 		const unsigned ticks = std::getenv("GLOB2_SAVE_FUZZ_TICKS") ? fromEnv("GLOB2_SAVE_FUZZ_TICKS", 0) : 0;
