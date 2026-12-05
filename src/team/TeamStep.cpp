@@ -11,6 +11,7 @@
 #include "Map.h"
 #include "gradient/MapRouting.h"
 #include "Building.h"
+#include "Game.h"
 #include "Team.h"
 #include "Unit.h"
 
@@ -126,7 +127,14 @@ void Team::repositionBuildingNeedingWork(Building* b, Sint32 priority)
 {
 	auto& bucket = buildingsNeedingUnits[priority];
 	const auto current = std::find(bucket.begin(), bucket.end(), b);
-	assert(current != bucket.end());
+	// A saved call-list flag can name a priority whose bucket never held this
+	// building. Put it where the flag says it belongs instead of rotating
+	// from one past the end.
+	if (current == bucket.end())
+	{
+		addBuildingNeedingWork(b, priority);
+		return;
+	}
 	// Another building's staffing or wishes can change without reordering this
 	// bucket. Reproduce insertion before the first lower-ranked entry even if
 	// the bucket is unsorted; a neighbor check or binary search is not enough.
@@ -145,8 +153,12 @@ void Team::repositionBuildingNeedingWork(Building* b, Sint32 priority)
 
 void Team::removeBuildingNeedingWork(Building* b, Sint32 priority)
 {
-	auto& bucket = buildingsNeedingUnits[priority];
-	bucket.erase(std::find(bucket.begin(), bucket.end(), b));
+	const auto bucket = buildingsNeedingUnits.find(priority);
+	if (bucket == buildingsNeedingUnits.end())
+		return;
+	const auto found = std::find(bucket->second.begin(), bucket->second.end(), b);
+	if (found != bucket->second.end())
+		bucket->second.erase(found);
 }
 
 
@@ -390,7 +402,12 @@ void Team::syncStep(void)
 			if (u->isDead)
 			{
 				// Client selections hold a UnitRef and notice the death when
-				// it no longer resolves; nothing to notify here.
+				// it no longer resolves; nothing to notify here. A building
+				// list can still name this unit after its own link is cleared.
+				for (int teamIndex = 0; teamIndex < game->teamsCount(); ++teamIndex)
+					if (Team* team = game->teams[teamIndex])
+						for (Building* building : team->liveBuildings)
+							building->forgetUnit(u);
 				delete u->owner->detachUnit(Unit::GIDtoID(u->gid));
 			}
 		}

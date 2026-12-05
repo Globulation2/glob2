@@ -488,7 +488,7 @@ Condition* Condition::load(GAGCore::InputStream* stream)
 	const int kind=stream->readSint32("type");Condition* result=NULL;
 	if(kind==0){const int id=stream->readSint32("id");result=new ParticularBuilding(BuildingCondition::load(stream),id);}
 	else if(kind==1)result=new BuildingDestroyed(stream->readSint32("id"));
-	else if(kind==2)result=new EnemyBuildingDestroyed(stream->readSint32("gid"));
+	else if(kind==2){const int gid=stream->readSint32("gid"); if(gid<0 || !isSavedEntityGid(Uint32(gid))) throw std::runtime_error("Invalid saved enemy building"); result=new EnemyBuildingDestroyed(gid);}
     else if(kind==4) {const int id=stream->readSint32("id");const unsigned mask=stream->readUint8("unitMask");
         if(id<0 || !mask || (mask&~((1u<<NB_UNIT_TYPE)-1))) throw std::runtime_error("Invalid attraction retirement condition");
         result=new AttractionRetiredOrDestroyed(id,mask);}
@@ -499,7 +499,26 @@ BuildingCondition* BuildingCondition::load(GAGCore::InputStream* stream)
 {
 	stream->readEnterSection("BuildingCondition");
 	const int kind=stream->readSint32("type");BuildingCondition* result=NULL;
-	switch(kind){case 0:result=new NotUnderConstruction;break;case 1:result=new UnderConstruction;break;case 2:result=new BeingUpgraded;break;case 3:result=new BeingUpgradedTo(stream->readSint32("value"));break;case 4:result=new SpecificBuildingType(stream->readSint32("value"));break;case 5:result=new BuildingLevel(stream->readSint32("value"));break;case 6:result=new Upgradable;break;case 7:result=new StaffableConstructionSite;break;default:break;}
+	switch (kind)
+	{
+		case 0: result = new NotUnderConstruction; break;
+		case 1: result = new UnderConstruction; break;
+		case 2: result = new BeingUpgraded; break;
+		case 3:
+		case 5:
+		{
+			const int level = stream->readSint32("value");
+			if (level < 0 || level > 255)
+				throw std::runtime_error("Invalid saved building level");
+			if (kind == 3) result = new BeingUpgradedTo(level);
+			else result = new BuildingLevel(level);
+			break;
+		}
+		case 4: result = new SpecificBuildingType(stream->readSint32("value")); break;
+		case 6: result = new Upgradable; break;
+		case 7: result = new StaffableConstructionSite; break;
+	}
+
 	stream->readLeaveSection();if(!result)throw std::runtime_error("Unknown saved AI type");return result;
 }
 ParticularBuilding::ParticularBuilding(BuildingCondition* condition,int id)
@@ -895,12 +914,21 @@ bool BuildingRegister::load(GAGCore::InputStream* stream,Sint32 versionMinor)
 		if(versionMinor>=FILE_FORMAT_VERSION_BUILDING_CATALOG &&
 		   (record.second.type<0 || size_t(record.second.type)>=observation().catalog->size()))
 			throw std::runtime_error("Invalid saved Maxima building variant");
+		// Upgrades at a map seam can leave a signed footprint corner in the register.
+		const auto& r = record.second;
+		if (r.gid < 0 || Uint32(r.gid) >= SAVED_ENTITY_GID_LIMIT ||
+		    !Map::validSavedTileCoordinate(r.x) || !Map::validSavedTileCoordinate(r.y))
+			throw std::runtime_error("Invalid saved Maxima building");
 		const AIEngine::BuildingView* building=building_from_gid(observation(),record.second.gid);
 		if(building) {
             if(versionMinor<FILE_FORMAT_VERSION_AI_PIPELINE) record.second.runtimeIdentity=identity_of(building);
             if(record.second.runtimeIdentity==identity_of(building)) record.second.type=building->typeNum;
         }
 	}
+	for (const auto& [id, record] : pendingBuildings)
+		if (!isSavedEntityGid(static_cast<Uint32>(record.gid)) ||
+		    !Map::validSavedTileCoordinate(record.x) || !Map::validSavedTileCoordinate(record.y))
+			throw std::runtime_error("Invalid saved Maxima pending building");
 	if(versionMinor<FILE_FORMAT_VERSION_BUILDING_CATALOG)
 		for(auto& [id,r]:pendingBuildings) if(r.issued) {
 			if(r.type<0||r.type>12)throw std::runtime_error("Invalid legacy Maxima building role");
@@ -928,8 +956,8 @@ Constraint* Constraint::load(GAGCore::InputStream* stream,Sint32 versionMinor)
 		else if(kind==2)result=new MinimizedDistance(info,value);
 		else result=new MaximizedDistance(info,value);
 	}
-	else if(kind==4)result=new CenterOfBuilding(stream->readSint32("gid"));
-	else if(kind==5){const int x=stream->readSint32("x");const int y=stream->readSint32("y");result=new SinglePosition(x,y);}
+	else if(kind==4){const int gid=stream->readSint32("gid"); if(gid<0 || !isSavedEntityGid(Uint32(gid))) throw std::runtime_error("Invalid saved building constraint"); result=new CenterOfBuilding(gid);}
+	else if(kind==5){const int x=stream->readSint32("x");const int y=stream->readSint32("y"); if(!Map::plausibleCoordinate(x) || !Map::plausibleCoordinate(y)) throw std::runtime_error("Invalid saved position constraint"); result=new SinglePosition(x,y);}
 	stream->readLeaveSection();
 	return result;
 }

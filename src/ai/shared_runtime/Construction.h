@@ -287,6 +287,8 @@ namespace AISharedRuntime
 			friend class AISharedRuntime::Construction::BuildingRegister;
 			friend class AISharedRuntime::Runtime;
 			void set_flag(int x, int y, int gid);
+			/// Map index for a corner that may sit one lap off the torus, or -1.
+			int cell(int x, int y) const;
 			bool load(GAGCore::InputStream *stream, Player *player, Sint32 versionMinor);
 			void save(GAGCore::OutputStream *stream);
 			std::vector<int> flagmap;

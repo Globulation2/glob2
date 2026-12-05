@@ -443,6 +443,31 @@ TEST_CASE("failed live admission preserves route queries and a later successful 
     CHECK(b->callListState==0);
 }
 
+TEST_CASE("staffing ignores a call-list membership the bucket does not have")
+{
+    glob2test::HeadlessGlobals globals;
+    glob2test::HeadlessGame world({.loadDefaultRace=true});
+    auto* inn=world.addBuilding("inn",8,8);
+    REQUIRE(inn);
+    inn->maxUnitWorking=0;
+    inn->callListState=1;
+    inn->oldPriority=inn->priority;
+    world.team->buildingsNeedingUnits.clear();
+    inn->updateCallLists();
+    CHECK(inn->callListState==0);
+    CHECK(world.team->buildingsNeedingUnits.find(inn->priority)==world.team->buildingsNeedingUnits.end());
+    world.team->removeBuildingNeedingWork(inn, 99);
+    CHECK(world.team->buildingsNeedingUnits.find(99)==world.team->buildingsNeedingUnits.end());
+
+    inn->maxUnitWorking=4;
+    inn->setMaterial(WHEAT,0);
+    inn->callListState=1;
+    inn->oldPriority=inn->priority;
+    inn->updateCallLists();
+    const auto& bucket=world.team->buildingsNeedingUnits[inn->priority];
+    CHECK(std::count(bucket.begin(), bucket.end(), inn)==1);
+}
+
 TEST_CASE("update boundaries keep wishes staffing and recruitment bucket order observable")
 {
     glob2test::HeadlessGlobals globals;

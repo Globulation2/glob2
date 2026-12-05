@@ -239,6 +239,7 @@ bool Pipeline::load(Game& game,GAGCore::InputStream* s)
   if(boolean("hasAdmitted")) {
    Delivery delivery;delivery.request=loadId(s);delivery.dueTick=s->readUint32("dueTick");delivery.command.bytes=loadBytes(s);
    if(boolean("hasTarget"))delivery.command.target=BuildingRef{s->readUint16("gid"),s->readUint32("targetGeneration")};
+   if(delivery.command.target && !isSavedEntityGid(delivery.command.target->gid)) return false;
    const auto order=delivery.command.decode();
    const auto target=Command::targetGid(*order);
    if(target.has_value()!=delivery.command.target.has_value()

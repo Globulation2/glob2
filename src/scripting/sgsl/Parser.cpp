@@ -112,7 +112,8 @@ SGSLParseStatus MapScriptSGSL::parseFunctionCall(SGSLParseContext &ctx)
 	ctx.pushToken();
 
 	Functions::const_iterator fIt = functions.find(ctx.token().msg);
-	assert(fIt != functions.end());
+	if (fIt == functions.end())
+		return ctx.abort(ErrorReport::ET_UNKNOWN);
 	const FunctionArgumentDescription *argument = fIt->second.first;
 	int argumentIndex = 0;
 

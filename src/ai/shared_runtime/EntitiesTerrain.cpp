@@ -82,6 +82,7 @@ bool Entities::Position::load(GAGCore::InputStream *stream, Player *player, Sint
 	x=stream->readSint32("posX");
 	// Match the historical writer spelling; binary streams ignore field names.
 	y=stream->readSint32("posy");
+	if (!Map::validSavedTileCoordinate(x) || !Map::validSavedTileCoordinate(y)) return false;
 	stream->readLeaveSection();
 	return true;
 }

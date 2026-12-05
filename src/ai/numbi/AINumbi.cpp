@@ -113,6 +113,7 @@ bool AINumbi::load(GAGCore::InputStream *stream, Player *player, Sint32 versionM
   request.pollSequence=stream->readUint32("pollSequenceLow");request.pollSequence|=Uint64(stream->readUint32("pollSequenceHigh"))<<32;
 	  request.target.gid=stream->readUint16("gid");
 	  request.target.generation=stream->readUint32("generation");
+	  if (!isSavedEntityGid(request.target.gid)) {stream->readLeaveSection(3);return false;}
 	  const Uint32 size=stream->readUint32("size");
 	  if(!size || size>65536) {stream->readLeaveSection(3);return false;}
 	  std::vector<Uint8> bytes(size);stream->read(bytes.data(),size,"order");

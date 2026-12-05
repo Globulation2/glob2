@@ -674,7 +674,11 @@ bool AICastor::load(GAGCore::InputStream *stream, Player *player, Sint32 version
 			PendingRatios intent{stream->readUint32("generation"),{}};
    if(aiFileVersion>=6) {intent.tick=stream->readUint32("tick");intent.sequence=stream->readUint32("sequenceLow");intent.sequence|=Uint64(stream->readUint32("sequenceHigh"))<<32;}
 			for (unsigned unit=0;unit<NB_UNIT_TYPE;++unit)
+			{
 				intent.ratios[unit]=stream->readSint32(("ratio"+std::to_string(unit)).c_str());
+				if (intent.ratios[unit] < 0 || intent.ratios[unit] > 32767)
+				{ stream->readLeaveSection(aiFileVersion>=7 ? 4 : 3); return false; }
+			}
 			stream->readLeaveSection();
 			if (gid >= Building::MAX_COUNT * Team::MAX_COUNT || Building::GIDtoTeam(gid)!=team->teamNumber || !pendingRatios.emplace(gid,intent).second)
 			{ stream->readLeaveSection(aiFileVersion>=7 ? 3 : 2); return false; }

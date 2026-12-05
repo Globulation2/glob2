@@ -1095,6 +1095,25 @@ TEST_SUITE("UnitCustomization")
             CHECK(world.team->stats.measurements().trappedUnits[kind][swimmer->typeNum]==0);
     }
 
+    TEST_CASE("a dead unit leaves every building list before it is freed")
+    {
+        glob2test::HeadlessGlobals globals;
+        glob2test::HeadlessGame world({.clearImmobile=true,.header=true,.seed=4921});
+        auto* unit=world.addUnit(WORKER, 8, 8);
+        auto* swarm=world.addBuilding("swarm", 10, 10);
+        REQUIRE(unit); REQUIRE(swarm);
+        swarm->unitsWorking.push_back(unit);
+        swarm->unitsInside.push_back(unit);
+        swarm->unitsHarvesting.push_back(unit);
+        unit->attachedBuilding=nullptr;
+        unit->isDead=true;
+        world.team->syncStep();
+        CHECK(swarm->unitsWorking.empty());
+        CHECK(swarm->unitsInside.empty());
+        CHECK(swarm->unitsHarvesting.empty());
+        CHECK(world.team->liveUnits.size()==0);
+    }
+
     TEST_CASE("survival eligibility is independent of movement and work capabilities")
     {
         glob2test::HeadlessGlobals globals;

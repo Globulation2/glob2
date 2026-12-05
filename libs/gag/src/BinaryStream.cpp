@@ -5,6 +5,8 @@
 
 #include <array>
 #include <cstring>
+#include <cmath>
+#include <stdexcept>
 #include <string>
 #include <SDL3/SDL_endian.h>
 
@@ -94,10 +96,43 @@ namespace GAGCore
 		SHA1Final(sha1, &sha1Context);
 	}
 	
+	void BinaryInputStream::validateUntrusted()
+	{
+		untrusted = true;
+		checkedReads = true;
+	}
+
+	void BinaryInputStream::checkUint32(const std::string& name, Uint32 value) const
+	{
+		// The field name is supplied by the reader. Binary files do not store
+		// names; the check is on the value the engine is about to trust.
+		if (name == "implementitionID" && value > MaxSavedAIImplementation)
+			throw std::ios_base::failure("Saved AI implementation is not a known controller");
+		if ((name == "areasCount" || name == "flagsCount") && value > 65536u)
+			throw std::ios_base::failure("Oversized saved collection: " + name);
+	}
+
+	void BinaryInputStream::checkReal(const std::string& name, double value) const
+	{
+		if (!std::isfinite(value))
+			throw std::ios_base::failure("Non-finite saved number: " + name);
+	}
+
+	void BinaryInputStream::checkText(const std::string& name, const std::string& value) const
+	{
+		const bool script = name == "script" || name == "sourceCode";
+		const bool aiConfig = name == "values";
+		// SGSL compiles with c_str(), so a NUL hides the rest of the source from
+		// the parser while the saved program counter still addresses that parse.
+		// USL and JavaScript keep the bytes after the NUL. Reject the split.
+		if ((script || aiConfig) && value.find('\0') != std::string::npos)
+			throw std::ios_base::failure("Saved script contains an embedded NUL");
+	}
+
 	void BinaryInputStream::read(void *data, size_t size, const std::string name)
 	{
 		if (size == 0) return;
-		if (checkedReads)
+		if (checkedReads || untrusted)
 		{
 			if (!backend->readExact(data, size))
 				throw std::ios_base::failure("Incomplete binary field: " + name);
@@ -143,6 +178,8 @@ namespace GAGCore
 		// Length-prefixed fields can contain zero bytes (for example password hashes).
 		std::string value(len, '\0');
 		read(value.data(), value.size(), name);
+		if (untrusted)
+			checkText(name, value);
 		return value;
 	}
 }

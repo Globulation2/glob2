@@ -206,6 +206,17 @@ void Building::removeUnitFromInside(Unit* unit)
 	updateCallLists();
 }
 
+void Building::forgetUnit(Unit* unit)
+{
+	const bool working = unitsWorking.remove(unit) != 0;
+	const bool inside = unitsInside.remove(unit) != 0;
+	unitsHarvesting.remove(unit);
+	if (inside)
+		releaseService(unit);
+	if (working || inside)
+		updateCallLists();
+}
+
 
 
 void Building::updateMaterialsPointer()

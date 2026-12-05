@@ -139,7 +139,7 @@ void NewNicowar::check_phases(Runtime& runtime)
 	///2) At least one unit (because of division by 0)
 	if(!rules.isHungerDisabled() && stat->totalUnit > AI_NICOWAR_STARVATION_MIN_UNITS)
 	{
-		int total_starving_percent = stat->needFoodNoInns * 100 / stat->totalUnit;
+		const auto total_starving_percent = static_cast<Sint64>(stat->needFoodNoInns) * 100 / stat->totalUnit;
 		if(total_starving_percent >= strategy.starvation_recovery_phase_starving_no_inn_min_percent)
 		{
 			starving_recovery=true;
@@ -160,7 +160,7 @@ void NewNicowar::check_phases(Runtime& runtime)
 	///3) At least one worker (because of division by 0)
 	if(stat->carriers > 0)
 	{
-		const int workers_free = (stat->idleCarriers  -  stat->totalNeeded) * 100 / stat->carriers;
+		const auto workers_free = (static_cast<Sint64>(stat->idleCarriers) - stat->totalNeeded) * 100 / stat->carriers;
 		if(workers_free > strategy.no_workers_phase_free_worker_minimum_percent)
 		{
 			no_workers_phase=true;

@@ -51,6 +51,23 @@ std::string poisoned(const std::string& bytes, const Fields& out, const char* fi
 }
 }
 TEST_SUITE("UntrustedFiles") {
+TEST_CASE("binary save fields preserve legacy source lengths and reject invalid values") {
+    auto* backend = new GAGCore::MemoryStreamBackend;
+    GAGCore::BinaryOutputStream output(backend);
+    const std::string source(300 * 1024, ' ');
+    output.writeText(source, "script");
+    output.writeUint32(0xffffffffu, "implementitionID");
+    output.writeFloat(std::numeric_limits<float>::infinity(), "ratio");
+    output.writeText(std::string("x\0y", 3), "sourceCode");
+    auto stream = input(backend->takeContents());
+    stream->validateUntrusted();
+    CHECK(stream->readText("script") == source);
+    CHECK_THROWS_AS(stream->readUint32("implementitionID"), std::ios_base::failure);
+    CHECK_THROWS_AS(stream->readFloat("ratio"), std::ios_base::failure);
+    CHECK_THROWS_AS(stream->readText("sourceCode"), std::ios_base::failure);
+    CHECK_THROWS_AS(stream->readUint8("signature"), std::ios_base::failure);
+}
+
 TEST_CASE("voice payload bounds preserve recorder overshoot and reject excessive work") {
     std::vector<Uint8> bytes(OrderVoiceData::MAX_ENCODED_BYTES + 6, 0);
     bytes[4] = OrderVoiceData::MAX_FRAMES;

@@ -4,6 +4,7 @@
 #include "shared_runtime/Runtime.h"
 #include "ai/observation/ObservationAreaOrders.h"
 #include "FileFormatVersions.h"
+#include "Map.h"
 #include "Order.h"
 #include "Brush.h"
 #include <algorithm>
@@ -253,7 +254,9 @@ bool AdjustPriority::load(GAGCore::InputStream *stream, Player *player, Sint32 v
 	stream->readEnterSection("AdjustPriority");
 	ManagementOrder::load(stream, player, versionMinor);
 	building_id=stream->readUint32("building_id");
-	priority = int_to_priority(stream->readSint32("priority"));
+	const int savedPriority = stream->readSint32("priority");
+	if (savedPriority < -1 || savedPriority > 1) return false;
+	priority = int_to_priority(savedPriority);
 	stream->readLeaveSection();
 	return true;
 }
@@ -314,8 +317,9 @@ bool AddArea::load(GAGCore::InputStream *stream, Player *player, Sint32 versionM
 	{
 		stream->readEnterSection(location_index);
 		// Stream reads must be sequenced: argument evaluation order varies by compiler.
-		const Uint32 x = stream->readUint32("posx");
-		const Uint32 y = stream->readUint32("posy");
+		const Sint32 x = static_cast<Sint32>(stream->readUint32("posx"));
+		const Sint32 y = static_cast<Sint32>(stream->readUint32("posy"));
+		if (!Map::validSavedTileCoordinate(x) || !Map::validSavedTileCoordinate(y)) return false;
 		locations[location_index] = position(x, y);
 		stream->readLeaveSection();
 	}
@@ -388,8 +392,9 @@ bool RemoveArea::load(GAGCore::InputStream *stream, Player *player, Sint32 versi
 	{
 		stream->readEnterSection(location_index);
 		// Stream reads must be sequenced: argument evaluation order varies by compiler.
-		const Uint32 x = stream->readUint32("posx");
-		const Uint32 y = stream->readUint32("posy");
+		const Sint32 x = static_cast<Sint32>(stream->readUint32("posx"));
+		const Sint32 y = static_cast<Sint32>(stream->readUint32("posy"));
+		if (!Map::validSavedTileCoordinate(x) || !Map::validSavedTileCoordinate(y)) return false;
 		locations[location_index] = position(x, y);
 		stream->readLeaveSection();
 	}

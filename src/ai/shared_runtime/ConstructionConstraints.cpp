@@ -3,6 +3,7 @@
 
 #include "shared_runtime/Runtime.h"
 #include "Building.h"
+#include "Map.h"
 
 using namespace AISharedRuntime;
 using namespace AISharedRuntime::Construction;
@@ -304,6 +305,7 @@ bool SinglePosition::load(GAGCore::InputStream *stream, Player *player, Sint32 v
 	stream->readEnterSection("SinglePosition");
 	posx = stream->readSint32("posx");
 	posy = stream->readSint32("posy");
+	if (!Map::validSavedTileCoordinate(posx) || !Map::validSavedTileCoordinate(posy)) return false;
 	stream->readLeaveSection();
 	return true;
 }

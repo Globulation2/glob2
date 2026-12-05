@@ -1322,6 +1322,7 @@ bool SimpleBuildingDefense::load(GAGCore::InputStream *stream, Player *player, S
 		for (Uint32 i=0; i<count; ++i) {
 			stream->readEnterSection(i);
 			const auto gid = stream->readUint32("gid");
+			if (!isSavedEntityGid(gid)) return false;
 			building_health[gid] = stream->readUint32("hp");
 			stream->readLeaveSection();
 		}
@@ -3057,6 +3058,7 @@ bool RandomUpgradeRepairModule::load(GAGCore::InputStream *stream, Player *playe
 		stream->readEnterSection(constructionRecordIndex);
 		constructionRecord cr;
 		cr.building=stream->readUint32("gid");
+		if (!isSavedEntityGid(cr.building)) return false;
 		cr.assigned=stream->readUint32("assigned");
 		cr.original=stream->readUint32("original");
 		cr.is_repair=stream->readUint8("is_repair");
@@ -3077,6 +3079,7 @@ bool RandomUpgradeRepairModule::load(GAGCore::InputStream *stream, Player *playe
 		stream->readEnterSection(constructionRecordIndex);
 		constructionRecord cr;
 		cr.building=stream->readUint32("gid");
+		if (!isSavedEntityGid(cr.building)) return false;
 		cr.assigned=stream->readUint32("assigned");
 		cr.original=stream->readUint32("original");
 		cr.is_repair=stream->readUint8("is_repair");
@@ -3471,6 +3474,7 @@ bool DistributedUnitManager::load(GAGCore::InputStream *stream, Player *player, 
 		stream->readEnterSection(unitRecordIndex);
 		usageRecord ur;
 		unsigned int gid=stream->readUint32("gid");
+		if (!isSavedEntityGid(gid)) return false;
 		ur.owner= stream->readText("owner");
 		ur.x=stream->readUint32("x");
 		ur.y=stream->readUint32("y");
@@ -4068,6 +4072,7 @@ bool InnManager::load(GAGCore::InputStream *stream, Player *player, Sint32 versi
 		stream->readEnterSection(innRecordIndex);
 		innRecord ir;
 		unsigned int gid=stream->readUint32("gid");
+		if (!isSavedEntityGid(gid)) return false;
 		ir.pos=stream->readUint32("pos");
 		unsigned int size=stream->readCount("size");
 		// While the ring fills, pos is the next append index (equal to size).
@@ -4340,6 +4345,7 @@ bool BuildingClearer::load(GAGCore::InputStream *stream, Player *player, Sint32 
 		cr.width=stream->readUint32("width");
 		cr.height=stream->readUint32("height");
 		cr.level=stream->readUint32("level");
+		if (cr.level > 255) return false;
 		cleared_buildings[stream->readUint32("first")]=cr;
 		// FIXME : clear the container before load
 

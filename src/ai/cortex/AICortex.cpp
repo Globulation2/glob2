@@ -116,7 +116,9 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 	for (int i = 0; i < MAX_OFFENSE_FLAGS; i++)
 	{
 		stream->readEnterSection(i);
-		offenseWaves[i].gid = static_cast<Uint16>(stream->readUint32("gid"));
+		const Uint32 savedGid = stream->readUint32("gid");
+		if (!isSavedEntityGid(savedGid)) return false;
+		offenseWaves[i].gid = static_cast<Uint16>(savedGid);
 		offenseWaves[i].phase = stream->readSint32("phase");
 		offenseWaves[i].phaseDeadline = stream->readSint32("phaseDeadline");
 		offenseWaves[i].landingX = stream->readSint32("landingX");
@@ -130,7 +132,9 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 	for (int i = 0; i < Cortex::CORTEX_MAX_DEFENSE_FLAGS; i++)
 	{
 		stream->readEnterSection(i);
-		defenseFlags[i].gid = static_cast<Uint16>(stream->readUint32("gid"));
+		const Uint32 savedGid = stream->readUint32("gid");
+		if (!isSavedEntityGid(savedGid)) return false;
+		defenseFlags[i].gid = static_cast<Uint16>(savedGid);
 		defenseFlags[i].createCooldown = stream->readSint32("createCooldown");
 		stream->readLeaveSection();
 	}
@@ -159,6 +163,7 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 		{
 			stream->readEnterSection(i);
 			const Uint16 gid = stream->readUint16("gid");
+			if (!isSavedEntityGid(gid)) return false;
 			unownedFlagSeen[gid] = stream->readSint32("tick");
 			stream->readLeaveSection();
 		}
@@ -171,6 +176,7 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 		{
 			stream->readEnterSection(i);
 			const Uint16 gid = stream->readUint16("gid");
+			if (!isSavedEntityGid(gid)) return false;
 			innFinishedTick[gid] = stream->readSint32("tick");
 			stream->readLeaveSection();
 		}

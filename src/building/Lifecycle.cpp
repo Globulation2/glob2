@@ -310,6 +310,7 @@ void Building::load(GAGCore::InputStream *stream, BuildingsTypes *types, Team *o
 	if(versionMinor>=FILE_FORMAT_VERSION_BUILDING_PRIORITY_FIELD)
 	{
 		priority = stream->readSint32("priority");
+		if (priority < -1 || priority > 1) throw std::runtime_error("Invalid building priority");
 		// Legacy "priorityLocal" slot — was a per-viewer GUI shadow that now
 		// lives in BuildingGuiState. Read and discard to keep the on-disk
 		// format byte-equivalent for replay-baseline determinism.
@@ -323,6 +324,8 @@ void Building::load(GAGCore::InputStream *stream, BuildingsTypes *types, Team *o
 	}
 
 	// Flag specific
+	// Generators can set an initial range above the catalog limit for player orders.
+	// Validate the saved representation so those authored ranges survive a reload.
 	const Uint32 savedStayRange = stream->readUint32("unitStayRange");
 	if (savedStayRange > 32767) throw std::runtime_error("Invalid flag range");
 	unitStayRange = Uint16(savedStayRange);

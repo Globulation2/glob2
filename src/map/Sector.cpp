@@ -73,6 +73,8 @@ bool Sector::load(GAGCore::InputStream *stream, Game *game, Sint32 versionMinor)
 	{
 		stream->readEnterSection(i);
 		auto loaded = std::make_unique<Bullet>(stream, versionMinor);
+		if (game && (!game->map.nearX(loaded->targetX) || !game->map.nearY(loaded->targetY)))
+			throw std::runtime_error("Invalid bullet target");
 		if (game && versionMinor >= FILE_FORMAT_VERSION_UNIT_CATALOG && loaded->unitDamage.size() != game->unitTypeCount())
 			throw std::runtime_error("Saved bullet damage table does not match unit catalog");
 		if (versionMinor >= FILE_FORMAT_VERSION_BUILDING_CATALOG) restored.bullets.push_back(loaded.get());

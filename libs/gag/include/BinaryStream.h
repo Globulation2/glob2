@@ -63,11 +63,27 @@ namespace GAGCore
 	private:
 		StreamBackend *backend;
 		bool checkedReads = false;
-		
+		// Set at the file/network boundary, before any byte is interpreted.
+		// Game and map code keep their own checks; this one runs as each value
+		// leaves the save so a hostile file cannot skip them by using another loader.
+		bool untrusted = false;
+		void checkUint32(const std::string& name, Uint32 value) const;
+		void checkReal(const std::string& name, double value) const;
+		void checkText(const std::string& name, const std::string& value) const;
+
 	public:
+		// AI::JAVASCRIPT in src/common/AIImplementationId.h. Ids above this are
+		// not controllers. Keep the two numbers equal.
+		static constexpr Uint32 MaxSavedAIImplementation = 9;
+
 		BinaryInputStream(StreamBackend *backend) { this->backend = backend; }
 		virtual ~BinaryInputStream() { delete backend; }
-	
+
+		// Arm this for every map or save that did not come from this process's
+		// own writer in the same address space: multiplayer rooms, downloaded
+		// maps, and files the user opened.
+		void validateUntrusted();
+
 		class CheckedReads
 		{
 			BinaryInputStream *stream;
@@ -91,9 +107,27 @@ namespace GAGCore
 		virtual Sint16 readSint16(const std::string name) { Sint16 i; this->readEndianIndependent(&i, 2, name); return i; }
 		virtual Uint16 readUint16(const std::string name) { Uint16 i; this->readEndianIndependent(&i, 2, name); return i; }
 		virtual Sint32 readSint32(const std::string name) { Sint32 i; this->readEndianIndependent(&i, 4, name); return i; }
-		virtual Uint32 readUint32(const std::string name) { Uint32 i; this->readEndianIndependent(&i, 4, name); return i; }
-		virtual float readFloat(const std::string name) { float f; this->readEndianIndependent(&f, 4, name); return f; }
-		virtual double readDouble(const std::string name) { double d; this->readEndianIndependent(&d, 8, name); return d; }
+		virtual Uint32 readUint32(const std::string name)
+		{
+			Uint32 i;
+			this->readEndianIndependent(&i, 4, name);
+			if (untrusted) checkUint32(name, i);
+			return i;
+		}
+		virtual float readFloat(const std::string name)
+		{
+			float f;
+			this->readEndianIndependent(&f, 4, name);
+			if (untrusted) checkReal(name, f);
+			return f;
+		}
+		virtual double readDouble(const std::string name)
+		{
+			double d;
+			this->readEndianIndependent(&d, 8, name);
+			if (untrusted) checkReal(name, d);
+			return d;
+		}
 		virtual std::string readText(const std::string name);
 		
 		virtual void readEnterSection(const std::string name) { }

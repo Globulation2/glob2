@@ -176,7 +176,8 @@ GAGCore::CooperativeTask Game::loadTask(GAGCore::InputStream *stream,SaveLoadPro
 	assert(stream);
 	if (const auto* text = dynamic_cast<GAGCore::TextInputStream*>(stream); text && !stream->isValid())
 		throw std::ios_base::failure("Invalid text save");
-	GAGCore::BinaryInputStream::CheckedReads checkedInput(stream);
+	if (auto* binary = dynamic_cast<GAGCore::BinaryInputStream*>(stream))
+		binary->validateUntrusted();
     co_await GAGCore::CooperativeTask::checkpoint("[Loading headers]");
 
 	ReadSectionGuard gameSection(stream, "Game");

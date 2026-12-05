@@ -16,6 +16,7 @@
 #include "Building.h"
 #include "sim/EntityRefOf.h"
 #include "Game.h"
+#include "UnitConsts.h"
 #include "sim/ClientCommandSink.h"
 #include "GlobalContainer.h"
 #include "SGSL.h"
@@ -35,11 +36,24 @@ Story::~Story()
 
 }
 
+const SGSLToken& Story::at(int index) const
+{
+	static const SGSLToken missing(SGSLToken::NIL);
+	if (index < 0 || static_cast<size_t>(index) >= line.size())
+		return missing;
+	return line[static_cast<size_t>(index)];
+}
+
 void Story::setAlliance(Game *game)
 {
-	int team1 = line[++lineSelector].value;
-	int team2 = line[++lineSelector].value;
-	int level = line[++lineSelector].value;
+	int team1 = at(++lineSelector).value;
+	int team2 = at(++lineSelector).value;
+	int level = at(++lineSelector).value;
+	if (level < 0 || level > 3)
+		return;
+	const int teamCount = game->mapHeader.getNumberOfTeams();
+	if (team1 < 0 || team2 < 0 || team1 >= teamCount || team2 >= teamCount || !game->teams[team1])
+		return;
 
 	// Who do I thrust and don't fire on.
 	Uint32 allies[4] = { 0, 0, 0, 1};
@@ -80,11 +94,15 @@ void Story::setAlliance(Game *game)
 
 void Story::summonUnits(Game *game)
 {
-	const std::string& areaName = line[++lineSelector].msg;
-	int globulesAmount = line[++lineSelector].value;
-	int type = line[++lineSelector].type - SGSLToken::S_WORKER;
-	int level = line[++lineSelector].value;
-	int team = line[++lineSelector].value;
+	const std::string& areaName = at(++lineSelector).msg;
+	int globulesAmount = at(++lineSelector).value;
+	int type = at(++lineSelector).type - SGSLToken::S_WORKER;
+	int level = at(++lineSelector).value;
+	int team = at(++lineSelector).value;
+	if (type < 0 || type >= NB_UNIT_TYPE || level < 0 || level >= NB_UNIT_LEVELS)
+		return;
+	if (team < 0 || team >= game->mapHeader.getNumberOfTeams() || !game->teams[team])
+		return;
 
 	const std::optional<int> areaN = mapAreaNumber(game, areaName);
 	//There isn't a map script area with the same name, try the old map scripts
@@ -139,12 +157,14 @@ void Story::summonUnits(Game *game)
 
 void Story::summonFlag(Game *game)
 {
-	const std::string& flagName = line[++lineSelector].msg;
-	int x = line[++lineSelector].value;
-	int y = line[++lineSelector].value;
-	int r = line[++lineSelector].value;
-	int unitCount = line[++lineSelector].value;
-	int team = line[++lineSelector].value;
+	const std::string& flagName = at(++lineSelector).msg;
+	int x = at(++lineSelector).value;
+	int y = at(++lineSelector).value;
+	int r = at(++lineSelector).value;
+	int unitCount = at(++lineSelector).value;
+	int team = at(++lineSelector).value;
+	if (team < 0 || team >= game->mapHeader.getNumberOfTeams() || !game->teams[team])
+		return;
 
 	// summonFlag is an authored SGSL alias, resolved against this game's IDs.
 	const int typeNum = game->buildingsTypes.getTypeNum("warflag", 0, false);
@@ -177,7 +197,7 @@ void Story::summonFlag(Game *game)
 
 void Story::destroyFlag(Game *game)
 {
-	const std::string& flagName = line[++lineSelector].msg;
+	const std::string& flagName = at(++lineSelector).msg;
 	const auto binding = mapscript->flags.find(flagName);
 	if (binding != mapscript->flags.end())
 	{
@@ -198,7 +218,7 @@ bool Story::testCondition(StoryContext *gui)
 	Game *game = gui->game;
 
 	if (line.size())
-		switch (line[lineSelector].type)
+		switch (at(lineSelector).type)
 		{
 			case (SGSLToken::S_STORY):
 			{
@@ -207,8 +227,11 @@ bool Story::testCondition(StoryContext *gui)
 			
 			case (SGSLToken::FUNC_CALL):
 			{
-				Functions::const_iterator fIt = mapscript->functions.find(line[lineSelector].msg);
-				assert(fIt != mapscript->functions.end());
+				Functions::const_iterator fIt = mapscript->functions.find(at(lineSelector).msg);
+				// Release builds strip assert. Calling through end() is a wild
+				// member-function pointer, which a hostile script token can reach.
+				if (fIt == mapscript->functions.end())
+					return false;
 				(this->*(fIt->second.second))(gui);
 				return true;
 			}
@@ -216,9 +239,9 @@ bool Story::testCondition(StoryContext *gui)
 			case (SGSLToken::S_SHOW):
 			{
 				unsigned lsInc=0;
-				if (line[lineSelector+2].type == SGSLToken::LANG)
+				if (at(lineSelector+2).type == SGSLToken::LANG)
 				{
-					if (line[lineSelector+2].msg != globalContainer->settings.language)
+					if (at(lineSelector+2).msg != globalContainer->settings.language)
 					{
 						lineSelector += 2;
 						return true;
@@ -226,26 +249,32 @@ bool Story::testCondition(StoryContext *gui)
 					lsInc = 1;
 				}
 				mapscript->isTextShown = true;
-				mapscript->textShown = line[++lineSelector].msg;
+				mapscript->textShown = at(++lineSelector).msg;
 				lineSelector += lsInc;
 				return true;
 			}
 
 			case (SGSLToken::S_WIN):
 			{
-				mapscript->hasWon.at(line[++lineSelector].value)=true;
+				const int team = at(++lineSelector).value;
+				if (team < 0 || static_cast<size_t>(team) >= mapscript->hasWon.size())
+					return false;
+				mapscript->hasWon[static_cast<size_t>(team)] = true;
 				return true;
 			}
 
 			case (SGSLToken::S_LOSE):
 			{
-				mapscript->hasLost.at(line[++lineSelector].value)=true;
+				const int team = at(++lineSelector).value;
+				if (team < 0 || static_cast<size_t>(team) >= mapscript->hasLost.size())
+					return false;
+				mapscript->hasLost[static_cast<size_t>(team)] = true;
 				return true;
 			}
 
 			case (SGSLToken::S_TIMER):
 			{
-				mapscript->mainTimer=line[++lineSelector].value;
+				mapscript->mainTimer=at(++lineSelector).value;
 				return true;
 			}
 
@@ -263,7 +292,10 @@ bool Story::testCondition(StoryContext *gui)
 
 			case (SGSLToken::S_JUMP):
 			{
-				lineSelector = labels[line[lineSelector+1].msg];
+				const auto found = labels.find(at(lineSelector + 1).msg);
+				if (found == labels.end())
+					return false;
+				lineSelector = found->second;
 				return true;
 			}
 
@@ -278,14 +310,14 @@ bool Story::testCondition(StoryContext *gui)
 
 			case (SGSLToken::S_GUIENABLE):
 			{
-				SGSLToken::TokenType object = line[++lineSelector].type;
+				SGSLToken::TokenType object = at(++lineSelector).type;
 				setGUIChoice(gui, object, true);
 				return true;
 			}
 
 			case (SGSLToken::S_GUIDISABLE):
 			{
-				SGSLToken::TokenType object = line[++lineSelector].type;
+				SGSLToken::TokenType object = at(++lineSelector).type;
 				setGUIChoice(gui, object, false);
 				return true;
 			}
@@ -312,10 +344,10 @@ bool Story::testCondition(StoryContext *gui)
 			{
 				Area flag;
 
-				std::string name = line[++lineSelector].msg;
-				flag.x = line[++lineSelector].value;
-				flag.y = line[++lineSelector].value;
-				flag.r = line[++lineSelector].value;
+				std::string name = at(++lineSelector).msg;
+				flag.x = at(++lineSelector).value;
+				flag.y = at(++lineSelector).value;
+				flag.r = at(++lineSelector).value;
 
 				mapscript->areas[name] = flag;
 
@@ -357,13 +389,13 @@ void Story::syncStep(StoryContext *gui)
 	int cycleLeft = 256;
 
 	if (verbose)
-		std::cout << "Story::syncStep : SGSL thread " << this << " PC : " << lineSelector << " (" << SGSLToken::getNameByType(line[lineSelector].type) << ")" << std::endl;
+		std::cout << "Story::syncStep : SGSL thread " << this << " PC : " << lineSelector << " (" << SGSLToken::getNameByType(at(lineSelector).type) << ")" << std::endl;
 	while (testCondition(gui) && cycleLeft)
 	{
 		lineSelector++;
 		cycleLeft--;
 		if (verbose)
-			std::cout << "Story::syncStep : SGSL thread " << this << " PC : " << lineSelector << " (" << SGSLToken::getNameByType(line[lineSelector].type) << ")" << std::endl;
+			std::cout << "Story::syncStep : SGSL thread " << this << " PC : " << lineSelector << " (" << SGSLToken::getNameByType(at(lineSelector).type) << ")" << std::endl;
 		receivedSpace=false;
 	}
 

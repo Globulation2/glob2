@@ -39,7 +39,10 @@ bool Econo::load(GAGCore::InputStream *stream, Player *player, Sint32 versionMin
 	for(Uint32 flagsOnEnemyIndex=0; flagsOnEnemyIndex<flagsOnEnemySize; ++flagsOnEnemyIndex)
 	{
 		stream->readEnterSection(flagsOnEnemyIndex);
-		flags_on_enemy.insert(stream->readUint32("gid"));
+		// The historical field name is "gid", but this set tracks enemy teams.
+		const Uint32 team = stream->readUint32("gid");
+		if (team >= TEAM_MAX_COUNT) return false;
+		flags_on_enemy.insert(team);
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();

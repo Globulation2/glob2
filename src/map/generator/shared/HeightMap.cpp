@@ -39,6 +39,16 @@ faderCorner(int x, int y, int w,
 	return (faderCenter(dimensionRemainder(x + w / 2, w), dimensionRemainder(y + h / 2, h), w, h));
 }
 
+// Truncate toward zero, then fold onto [0, size). A meander can step off the map, and a negative
+// float is not a representable unsigned coordinate.
+inline unsigned int wrappedTile(float point, unsigned int size)
+{
+	const int span = static_cast<int>(size);
+	const int truncated = static_cast<int>(point);
+	return static_cast<unsigned int>(
+		dimensionRemainder(dimensionRemainder(truncated, span) + span, span));
+}
+
 HeightMap::HeightMap(unsigned int width, unsigned int height, std::mt19937 &rng)
 	: _pn(rng()), random(rng)
 {
@@ -302,7 +312,7 @@ void HeightMap::makeRiver(unsigned int maxDiameter, float smoothingFactor, bool 
 		}
 		float reachedPointX = targetDirectionX * t - targetDirectionY * offset / 4;
 		float reachedPointY = targetDirectionY * t + targetDirectionX * offset / 4;
-		lower((unsigned int)reachedPointX, (unsigned int)reachedPointY);
+		lower(wrappedTile(reachedPointX, _w), wrappedTile(reachedPointY, _h));
 	}
 	addNoise(.1, smoothingFactor);
 	normalize();

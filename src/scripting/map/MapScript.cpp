@@ -47,6 +47,12 @@ bool MapScript::decodeData(GAGCore::InputStream* stream, Uint32 versionMinor)
 	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("MapScript");
 	auto source = stream->readText("script");
+	if (source.find('\0') != std::string::npos)
+	{
+		std::cerr << "MapScript::decodeData(): script contains an embedded NUL." << std::endl;
+		stream->readLeaveSection();
+		return false;
+	}
 	const Uint8 rawMode = stream->readUint8("mode");
 	if (rawMode != static_cast<Uint8>(USL) &&
 		(versionMinor < FILE_FORMAT_VERSION_JAVASCRIPT || rawMode != static_cast<Uint8>(JavaScript)))

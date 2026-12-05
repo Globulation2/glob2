@@ -19,6 +19,7 @@ Tags are bracketed words at the end of a test-case name:
   [display]        needs a real window; xvfb on Linux, skipped on Windows and --no-display
   [display:WxH]    same, with a specific virtual screen size
   [slow]           only in --tier full
+  [save-fuzz]      the save-state fuzzer; runs only with --tag save-fuzz
   [network]        binds loopback sockets; never runs in parallel with another [network]
   [artifacts]      writes files for review under --artifacts
   [golden]         compares against checked-in text; --update-fixtures rewrites it
@@ -308,6 +309,8 @@ def select(cases, args):
         if tier == 'headless' and case.display:
             continue
         if case.has('benchmark') and 'benchmark' not in args.tag:
+            continue
+        if case.has('save-fuzz') and 'save-fuzz' not in args.tag:
             continue
         if case.display and not display_ok:
             skipped.append(case)

@@ -22,16 +22,31 @@ FlagMap::FlagMap(Runtime& runtime) : flagmap(runtime.player->map->getW()*runtime
 
 
 
+int FlagMap::cell(int x, int y) const
+{
+	if (width <= 0 || flagmap.empty())
+		return -1;
+	// Both map dimensions are powers of two. Keep worker-side lookups on the
+	// register's captured dimensions when an upgrade straddles the map seam.
+	const int height = static_cast<int>(flagmap.size()) / width;
+	return (y & (height - 1)) * width + (x & (width - 1));
+}
+
+
+
 int FlagMap::get_flag(int x, int y)
 {
-	return flagmap[y*width+x];
+	const int index = cell(x, y);
+	return index < 0 ? NOGBID : flagmap[index];
 }
 
 
 
 void FlagMap::set_flag(int x, int y, int gid)
 {
-	flagmap[y*width+x]=gid;
+	const int index = cell(x, y);
+	if (index >= 0)
+		flagmap[index] = gid;
 }
 
 
@@ -46,7 +61,9 @@ bool FlagMap::load(GAGCore::InputStream *stream, Player *player, Sint32 versionM
 	for (Uint32 flagmap_index = 0; flagmap_index < size; flagmap_index++)
 	{
 		stream->readEnterSection(flagmap_index);
-		flagmap[flagmap_index]=stream->readUint32("gid");
+		const Uint32 gid=stream->readUint32("gid");
+		if (!isSavedEntityGid(gid)) return false;
+		flagmap[flagmap_index]=gid;
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();
@@ -135,10 +152,12 @@ bool BuildingRegister::load(GAGCore::InputStream *stream, Player *player, Sint32
 	{
 		stream->readEnterSection(pending_index);
 		Uint32 id=stream->readSint32("echo_building_id");
-		Uint32 x=stream->readSint32("xpos");
-		Uint32 y=stream->readSint32("ypos");
+		const Sint32 x=stream->readSint32("xpos");
+		const Sint32 y=stream->readSint32("ypos");
 		Uint32 type=stream->readSint32("building_type");
 		Uint32 ticks=stream->readSint32("ticks_since_registered");
+		const bool unset = x == -1 && y == -1;
+		if (!player->map || (!unset && (!player->map->containsX(x) || !player->map->containsY(y)))) return false;
   if(versionMinor<FILE_FORMAT_VERSION_BUILDING_CATALOG && int(type)>=0) type=importLegacyBuildingId(*player->game,type,0,true);
 		pending_buildings[id]=std::make_tuple(x, y, type, ticks);
 		stream->readLeaveSection();
@@ -155,6 +174,9 @@ bool BuildingRegister::load(GAGCore::InputStream *stream, Player *player, Sint32
 		Uint32 ypos=stream->readUint32("ypos");
 		Uint32 building_type=stream->readUint32("building_type");
 		Uint32 gid=stream->readUint32("gid");
+		// Historical writers store signed footprint corners in unsigned fields.
+		if (!Map::validSavedTileCoordinate(static_cast<Sint32>(xpos)) ||
+		    !Map::validSavedTileCoordinate(static_cast<Sint32>(ypos))) return false;
 		if (gid >= ::Building::MAX_COUNT * Team::MAX_COUNT || ::Building::GIDtoTeam(gid) != player->team->teamNumber) return false;
 		if(versionMinor<FILE_FORMAT_VERSION_BUILDING_CATALOG) {
    auto* building=player->team->myBuildings[::Building::GIDtoID(gid)];

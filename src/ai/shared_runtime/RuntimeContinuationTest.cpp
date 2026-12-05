@@ -674,6 +674,37 @@ public:
         terrainTravelContinuation();
         std::cout<<"Runtime gradient continuation: independent managers, binary/text fields, stale ages, queued work and invalid indices PASS\n";
     }
+    static void flagCornerWrap()
+    {
+        glob2test::HeadlessGame world(glob2test::GameOptions{.wDec=7,.hDec=7,.header=true});
+        auto* swarm=world.addBuilding("swarm",10,0);
+        auto* flag=world.addBuilding("warflag",35,0);
+        REQUIRE(swarm); REQUIRE(flag);
+        // The same corner an upgrade writes when the footprint crosses the edge.
+        swarm->posY=-1;
+        flag->posY=-1;
+        AISharedRuntime::Runtime runtime(nullptr, world.game.players[0]);
+        auto& registry=runtime.get_building_register();
+        registry.initiate();
+        registry.tick();
+        auto& flags=runtime.get_flag_map();
+        const int wrapped=world.game.map.getH()-1;
+        CHECK(flags.get_flag(10,-1)==NOGBID);
+        CHECK(flags.get_flag(35,-1)==flag->gid);
+        CHECK(flags.get_flag(35,wrapped)==flag->gid);
+        auto* memory = new MemoryStreamBackend;
+        BinaryOutputStream output(memory);
+        registry.save(&output);
+        output.flush();
+        BinaryInputStream input(new MemoryStreamBackend(memory->getBuffer(), memory->getPosition()));
+        input.seekFromStart(0);
+        REQUIRE(registry.load(&input, world.game.players[0], VERSION_MINOR));
+        flag->posY=0;
+        registry.tick();
+        CHECK(flags.get_flag(35,-1)==NOGBID);
+        CHECK(flags.get_flag(35,wrapped)==NOGBID);
+        CHECK(flags.get_flag(35,0)==flag->gid);
+    }
 };
 TEST_SUITE("RuntimeContinuation")
 {
@@ -876,4 +907,11 @@ TEST_CASE("static material fields invalidate on source edits and preserve contin
 {
     glob2test::HeadlessGlobals globals;
     RuntimeContinuationTest::staticMaterialSourceContinuation();
+}
+
+TEST_CASE("flag lookup follows a building corner around the torus" *
+          doctest::test_suite("RuntimeContinuation"))
+{
+    glob2test::HeadlessGlobals globals;
+    RuntimeContinuationTest::flagCornerWrap();
 }

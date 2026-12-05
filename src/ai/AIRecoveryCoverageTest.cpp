@@ -448,4 +448,25 @@ TEST_SUITE("AIRecoveryCoverage")
         }
     }
 
+    TEST_CASE("Nicowar free-worker percentage tolerates a huge staffing deficit")
+    {
+        glob2test::HeadlessGlobals globals;
+        glob2test::HeadlessGame w(glob2test::GameOptions{.loadDefaultRace=true,.header=true});
+        auto* stat=w.team->stats.getLatestStat();
+        stat->carriers=1;
+        stat->idleCarriers=0;
+        stat->totalNeeded=127970915;
+        stat->totalUnit=2;
+        stat->needFoodNoInns=50000000;
+        AISharedRuntime::Runtime runtime(new NewNicowar,w.game.players[0]);
+        MersenneTwister random(713);
+        runtime.setRandomEngine(random);
+        AISharedRuntime::Runtime::OwnerObservationScope observation(runtime);
+        runtime.refreshOwnerObservation();
+        auto& ai = *static_cast<NewNicowar*>(runtime.runtimeai.get());
+        ai.check_phases(runtime);
+        CHECK_FALSE(ai.no_workers_phase);
+        CHECK(ai.starving_recovery);
+    }
+
 }

@@ -21,6 +21,12 @@
 //get values from the game
 int Story::valueOfVariable(const Game *game, SGSLToken::TokenType type, int teamNumber, int level)
 {
+	if (!game || teamNumber < 0 || teamNumber >= game->mapHeader.getNumberOfTeams() || !game->teams[teamNumber])
+		return 0;
+	// Unit conditions pass level -1; only the building tables are indexed by level.
+	const bool usesLevel = type != SGSLToken::S_WORKER && type != SGSLToken::S_EXPLORER && type != SGSLToken::S_WARRIOR;
+	if (usesLevel && (level < 0 || level >= NB_BUILDING_LONG_LEVELS))
+		return 0;
 	const TeamStat *latestStat=std::as_const(game->teams[teamNumber]->stats).getLatestStat();
 	switch(type)
 	{
@@ -73,19 +79,20 @@ bool Story::conditionTester(const Game *game, int pc, bool readLevel, bool only)
 	SGSLToken::TokenType type, operation;
 	int level, teamNumber, amount;
 
-	type = line[pc++].type;
-	teamNumber = line[pc++].value;
+	type = at(pc++).type;
+	teamNumber = at(pc++).value;
 	if (readLevel)
-		level = line[pc++].value;
+		level = at(pc++).value;
 	else
 		level = -1;
-	operation = line[pc++].type;
-	amount = line[pc].value;
+	operation = at(pc++).type;
+	amount = at(pc).value;
 	
 	// if we want all unit over one level, sum
 	int val = 0;
+	if (readLevel && (level < 0 || level >= NB_BUILDING_LONG_LEVELS)) return false;
 	if (!only)
-		for (int i = level; i < 6; i++)
+		for (int i = level; i < NB_BUILDING_LONG_LEVELS; i++)
 			val += valueOfVariable(game, type, teamNumber, i);
 	else
 		val = valueOfVariable(game, type, teamNumber, level);
@@ -129,29 +136,37 @@ bool Story::conditionTester(const Game *game, int pc, bool readLevel, bool only)
 //! of a team selected by "who" stands in the area.
 bool Story::areaContainsUnit(const Game *game, int &execLine) const
 {
-	std::string areaName=line[execLine].msg;
+	std::string areaName=at(execLine).msg;
 
 	execLine++;
 	Uint32 teamsToTestMask = 0;
 	//A team number is given
-	if (line[execLine].type==SGSLToken::INT)
+	if (at(execLine).type==SGSLToken::INT)
 	{
-		teamsToTestMask = Team::teamNumberToMask(line[execLine].value);
+		const int team = at(execLine).value;
+		if (team < 0 || team >= game->teamsCount()) return false;
+		teamsToTestMask = Team::teamNumberToMask(team);
 	}
 	//All of the enemies are given
-	else if (line[execLine].type==SGSLToken::S_ENEMY)
+	else if (at(execLine).type==SGSLToken::S_ENEMY)
 	{
 		execLine++;
-		teamsToTestMask = game->teams[line[execLine].value]->enemies;
+		const int id = at(execLine).value;
+		if (id < 0 || id >= game->mapHeader.getNumberOfTeams() || !game->teams[id])
+			return false;
+		teamsToTestMask = game->teams[id]->enemies;
 	}
 	//All of the allies are given
-	else if (line[execLine].type==SGSLToken::S_ALLY)
+	else if (at(execLine).type==SGSLToken::S_ALLY)
 	{
 		execLine++;
-		teamsToTestMask = game->teams[line[execLine].value]->allies;
+		const int id = at(execLine).value;
+		if (id < 0 || id >= game->mapHeader.getNumberOfTeams() || !game->teams[id])
+			return false;
+		teamsToTestMask = game->teams[id]->allies;
 	}
 	else
-		assert(false);
+		return false;
 
 	const std::optional<int> areaN = mapAreaNumber(game, areaName);
 	bool foundUnit=false;
@@ -215,24 +230,26 @@ bool Story::waitConditionMet(Game *game)
 	bool negate = false;
 	int execLine = lineSelector+1;
 
-	if (line[execLine].type == SGSLToken::S_NOT)
+	if (at(execLine).type == SGSLToken::S_NOT)
 	{
 		negate = true;
 		execLine++;
 	}
-	switch (line[execLine].type)
+	switch (at(execLine).type)
 	{
 		case (SGSLToken::INT):
 		{
 			// The idea is to put an int token on execution which stands for decrement and waiting
-			internTimer = line[execLine].value;
+			internTimer = at(execLine).value;
 			lineSelector = execLine;
 			return false;
 		}
 		case (SGSLToken::S_ISDEAD):
 		{
 			execLine++;
-			if (!game->teams[line[execLine].value]->isAlive)
+			const int team = at(execLine).value;
+			if (team < 0 || team >= game->teamsCount() || !game->teams[team]) return false;
+			if (!game->teams[team]->isAlive)
 			{
 				lineSelector = execLine;
 				return true;
@@ -273,7 +290,7 @@ bool Story::waitConditionMet(Game *game)
 		{
 			// Check if we have the "atmin" keyword
 			bool only = false;
-			if (line[execLine].type == SGSLToken::S_ONLY)
+			if (at(execLine).type == SGSLToken::S_ONLY)
 			{
 				only = true;
 				execLine++;
