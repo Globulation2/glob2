@@ -127,7 +127,14 @@ void Team::repositionBuildingNeedingWork(Building* b, Sint32 priority)
 {
 	auto& bucket = buildingsNeedingUnits[priority];
 	const auto current = std::find(bucket.begin(), bucket.end(), b);
-	assert(current != bucket.end());
+	// A saved call-list flag can name a priority whose bucket never held this
+	// building. Put it where the flag says it belongs instead of rotating
+	// from one past the end.
+	if (current == bucket.end())
+	{
+		addBuildingNeedingWork(b, priority);
+		return;
+	}
 	// Another building's staffing or wishes can change without reordering this
 	// bucket. Reproduce insertion before the first lower-ranked entry even if
 	// the bucket is unsorted; a neighbor check or binary search is not enough.
@@ -146,8 +153,12 @@ void Team::repositionBuildingNeedingWork(Building* b, Sint32 priority)
 
 void Team::removeBuildingNeedingWork(Building* b, Sint32 priority)
 {
-	auto& bucket = buildingsNeedingUnits[priority];
-	bucket.erase(std::find(bucket.begin(), bucket.end(), b));
+	const auto bucket = buildingsNeedingUnits.find(priority);
+	if (bucket == buildingsNeedingUnits.end())
+		return;
+	const auto found = std::find(bucket->second.begin(), bucket->second.end(), b);
+	if (found != bucket->second.end())
+		bucket->second.erase(found);
 }
 
 
