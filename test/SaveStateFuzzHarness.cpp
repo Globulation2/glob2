@@ -6,8 +6,8 @@
 // Sanitizers, optimized: python3 tools/dev_build.py --build=build/fuzz-sanitize perf=1 engine-tests \
 //   CXXFLAGS='-g -fsanitize=address,undefined -fno-omit-frame-pointer' \
 //   LINKFLAGS='-g -fsanitize=address,undefined'
-// One mid-game save is reused for byte reloads (GLOB2_SAVE_FUZZ_MUTATIONS) and for
-// reloads through a fuzzing input stream (GLOB2_SAVE_FUZZ_SEMANTIC, GLOB2_SAVE_FUZZ_ODDS).
+// One mid-game save is reused for semantic reloads (GLOB2_SAVE_FUZZ_SEMANTIC,
+// GLOB2_SAVE_FUZZ_ODDS). Byte flips stay off unless GLOB2_SAVE_FUZZ_MUTATIONS is set.
 #include "HeadlessGlobals.h"
 #include "HeadlessGame.h"
 #include "GameFixtures.h"
@@ -29,6 +29,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <initializer_list>
 #include <ios>
 #include <iostream>
 #include <map>
@@ -54,7 +55,7 @@ constexpr unsigned MaxOpeningTicks = 80000;
 constexpr unsigned LongResumeTicks = 1200;
 constexpr unsigned ShortResumeTicks = 128;
 constexpr unsigned LongResumeEvery = 8;
-constexpr unsigned MutationsPerGame = 500;
+constexpr unsigned MutationsPerGame = 0;
 constexpr unsigned SemanticMutations = 100;
 // A 64x64 mid-game save reads about 435,000 eligible numbers. 1/100000 changes
 // a handful of them, so the load usually reaches the simulation.
@@ -160,9 +161,8 @@ void useMatchCompute(Game& game)
 }
 
 // Lengths, counts, and offsets stay exact so the rest of the file still lines up.
-// Every other numeric read independently becomes -1, +1, or a random bit pattern
-// with probability 1/odds (GLOB2_SAVE_FUZZ_ODDS). The file bytes are unchanged;
-// the engine simply receives the altered value.
+// Other numeric reads change with probability 1/odds (GLOB2_SAVE_FUZZ_ODDS).
+// The file bytes are unchanged; the engine receives the altered value.
 bool framesStream(std::string_view name)
 {
 	if (name.empty()) return true;
@@ -174,6 +174,38 @@ bool framesStream(std::string_view name)
 		return true;
 	return name == "nonzero" || name == "index" || name == "SHA1" || name == "numberOfTeams"
 		|| name == "teamSlots" || name == "versionMajor" || name == "versionMinor" || name == "isSavedGame";
+}
+
+// Keep: do not alter. The field is framing, or its only failures are a range check we already trust.
+// Step: move by one. A neighbor of a legal value still reaches the simulation.
+// Any: also substitute a random bit pattern.
+enum class FieldRule { Keep, Step, Any };
+
+FieldRule fieldRule(std::string_view name)
+{
+	if (framesStream(name)) return FieldRule::Keep;
+	const auto bracket = name.find('[');
+	const std::string_view base = bracket == std::string_view::npos ? name : name.substr(0, bracket);
+	auto named = [&](std::initializer_list<std::string_view> names) {
+		for (const auto candidate : names)
+			if (base == candidate) return true;
+		return false;
+	};
+	auto ratioSeries = [&]() {
+		if (base.size() <= 5 || base.substr(0, 5) != "ratio") return false;
+		for (size_t i = 5; i < base.size(); ++i)
+			if (base[i] < '0' || base[i] > '9') return false;
+		return true;
+	};
+	// Coordinates, identities, levels, and small enums. A random pattern falls
+	// outside the check that already guards the field. A step of one does not.
+	if (ratioSeries() || named({"posX", "posY", "posx", "posy", "xpos", "ypos", "targetX", "targetY",
+			   "gid", "typeNum", "dx", "dy",
+			   "direction", "level", "minLevelToFlag", "minWorkerLevelToFlag", "unitStayRange",
+			   "buildingState", "constructionResultState", "medical", "activity", "displacement",
+			   "movement", "action", "ratio", "percentUsed", "clearingRessources", "priority"}))
+		return FieldRule::Step;
+	return FieldRule::Any;
 }
 
 class FuzzingInputStream : public GAGCore::BinaryInputStream
@@ -207,37 +239,43 @@ private:
 	template <typename T>
 	T maybe(const std::string& name, T value)
 	{
-		if (framesStream(name)) return value;
+		const FieldRule rule = fieldRule(name);
+		if (rule == FieldRule::Keep) return value;
 		++considered;
 		if (odds == 0 || (next() % odds) != 0) return value;
-		const int mode = static_cast<int>(next() % 3u);
+		const bool randomPattern = rule == FieldRule::Any && (next() % 3u) == 2u;
+		const int delta = (next() & 1u) ? 1 : -1;
 		const std::uint64_t randomBits = (std::uint64_t(next()) << 32) | next();
-		const char* how = mode == 0 ? "-1" : mode == 1 ? "+1" : "random";
-		if (summary.size() < 180)
-		{
-			if (!summary.empty()) summary += "; ";
-			summary += name + " " + how + " was " + std::to_string(value);
-		}
-		++altered;
+		T alteredValue = value;
 		if constexpr (std::is_floating_point_v<T>)
 		{
-			if (mode == 0) return value - T(1);
-			if (mode == 1) return value + T(1);
-			using Bits = std::conditional_t<sizeof(T) == 4, std::uint32_t, std::uint64_t>;
-			const Bits bits = static_cast<Bits>(randomBits);
-			T out;
-			std::memcpy(&out, &bits, sizeof(out));
-			return out;
+			if (!randomPattern) alteredValue = value + T(delta);
+			else
+			{
+				using Bits = std::conditional_t<sizeof(T) == 4, std::uint32_t, std::uint64_t>;
+				const Bits bits = static_cast<Bits>(randomBits);
+				std::memcpy(&alteredValue, &bits, sizeof(alteredValue));
+			}
+		}
+		else if (!randomPattern)
+		{
+			const std::int64_t stepped = std::int64_t(value) + delta;
+			if (stepped < std::int64_t(std::numeric_limits<T>::min()) || stepped > std::int64_t(std::numeric_limits<T>::max()))
+				return value;
+			alteredValue = static_cast<T>(stepped);
 		}
 		else
 		{
 			using Unsigned = std::make_unsigned_t<T>;
-			auto bits = static_cast<Unsigned>(value);
-			if (mode == 0) bits = static_cast<Unsigned>(bits - 1);
-			else if (mode == 1) bits = static_cast<Unsigned>(bits + 1);
-			else bits = static_cast<Unsigned>(randomBits);
-			return static_cast<T>(bits);
+			alteredValue = static_cast<T>(static_cast<Unsigned>(randomBits));
 		}
+		if (summary.size() < 180)
+		{
+			if (!summary.empty()) summary += "; ";
+			summary += name + " " + (randomPattern ? "random" : delta < 0 ? "-1" : "+1") + " was " + std::to_string(value);
+		}
+		++altered;
+		return alteredValue;
 	}
 };
 

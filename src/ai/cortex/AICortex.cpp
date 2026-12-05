@@ -115,7 +115,9 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 	for (int i = 0; i < MAX_OFFENSE_FLAGS; i++)
 	{
 		stream->readEnterSection(i);
-		offenseWaves[i].gid = static_cast<Uint16>(stream->readUint32("gid"));
+		const Uint32 savedGid = stream->readUint32("gid");
+		if (!isSavedEntityGid(savedGid)) return false;
+		offenseWaves[i].gid = static_cast<Uint16>(savedGid);
 		offenseWaves[i].phase = stream->readSint32("phase");
 		offenseWaves[i].phaseDeadline = stream->readSint32("phaseDeadline");
 		offenseWaves[i].landingX = stream->readSint32("landingX");
@@ -129,7 +131,9 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 	for (int i = 0; i < Cortex::CORTEX_MAX_DEFENSE_FLAGS; i++)
 	{
 		stream->readEnterSection(i);
-		defenseFlags[i].gid = static_cast<Uint16>(stream->readUint32("gid"));
+		const Uint32 savedGid = stream->readUint32("gid");
+		if (!isSavedEntityGid(savedGid)) return false;
+		defenseFlags[i].gid = static_cast<Uint16>(savedGid);
 		defenseFlags[i].createCooldown = stream->readSint32("createCooldown");
 		stream->readLeaveSection();
 	}
@@ -158,6 +162,7 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 		{
 			stream->readEnterSection(i);
 			const Uint16 gid = stream->readUint16("gid");
+			if (!isSavedEntityGid(gid)) return false;
 			unownedFlagSeen[gid] = stream->readSint32("tick");
 			stream->readLeaveSection();
 		}
@@ -170,6 +175,7 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 		{
 			stream->readEnterSection(i);
 			const Uint16 gid = stream->readUint16("gid");
+			if (!isSavedEntityGid(gid)) return false;
 			innFinishedTick[gid] = stream->readSint32("tick");
 			stream->readLeaveSection();
 		}
@@ -1189,7 +1195,7 @@ bool AICortex::loadCommands(GAGCore::InputStream* stream,std::vector<PendingComm
         command.bytes.resize(size);stream->read(command.bytes.data(),size,"bytes");
         if(!Order::getOrder(command.bytes.data(),command.bytes.size(),VERSION_MINOR))return false;
         command.target.gid=stream->readUint16("gid");command.target.generation=stream->readUint32("generation");
-        if(!command.target.empty() && Building::GIDtoTeam(command.target.gid)!=player->teamNumber)return false;
+        if(!command.target.empty() && (command.target.gid >= Building::MAX_COUNT * Team::MAX_COUNT || Building::GIDtoTeam(command.target.gid)!=player->teamNumber))return false;
         command.observedTick=stream->readUint32("observedTick");command.scheduledTick=stream->readUint32("scheduledTick");
         const auto low=stream->readUint32("sequenceLow"),high=stream->readUint32("sequenceHigh");
         command.sequence=Uint64(low)|(Uint64(high)<<32);

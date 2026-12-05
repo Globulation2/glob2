@@ -212,6 +212,7 @@ GAGCore::CooperativeTask Team::loadTask(GAGCore::InputStream *stream, BuildingsT
 		{
 			stream->readEnterSection(i);
 			const Sint32 priority = stream->readSint32("priority");
+			if (priority < -1 || priority > 1) throw std::runtime_error("Invalid hiring priority");
 			if (buildingsNeedingUnits.count(priority)) throw std::runtime_error("Duplicate hiring priority");
 			readBuildings(buildingsNeedingUnits[priority], "buildings");
 			stream->readLeaveSection();

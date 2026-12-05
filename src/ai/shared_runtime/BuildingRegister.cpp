@@ -46,7 +46,9 @@ bool FlagMap::load(GAGCore::InputStream *stream, Player *player, Sint32 versionM
 	for (Uint32 flagmap_index = 0; flagmap_index < size; flagmap_index++)
 	{
 		stream->readEnterSection(flagmap_index);
-		flagmap[flagmap_index]=stream->readUint32("gid");
+		const Uint32 gid=stream->readUint32("gid");
+		if (!isSavedEntityGid(gid)) return false;
+		flagmap[flagmap_index]=gid;
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();
@@ -135,10 +137,12 @@ bool BuildingRegister::load(GAGCore::InputStream *stream, Player *player, Sint32
 	{
 		stream->readEnterSection(pending_index);
 		Uint32 id=stream->readSint32("echo_building_id");
-		Uint32 x=stream->readSint32("xpos");
-		Uint32 y=stream->readSint32("ypos");
+		const Sint32 x=stream->readSint32("xpos");
+		const Sint32 y=stream->readSint32("ypos");
 		Uint32 type=stream->readSint32("building_type");
 		Uint32 ticks=stream->readSint32("ticks_since_registered");
+		const bool unset = x == -1 && y == -1;
+		if (!player->map || (!unset && (!player->map->containsX(x) || !player->map->containsY(y)))) return false;
   if(versionMinor<FILE_FORMAT_VERSION_BUILDING_CATALOG && int(type)>=0) type=importLegacyBuildingId(*player->game,type,0,true);
 		pending_buildings[id]=std::make_tuple(x, y, type, ticks);
 		stream->readLeaveSection();
@@ -155,6 +159,7 @@ bool BuildingRegister::load(GAGCore::InputStream *stream, Player *player, Sint32
 		Uint32 ypos=stream->readUint32("ypos");
 		Uint32 building_type=stream->readUint32("building_type");
 		Uint32 gid=stream->readUint32("gid");
+		if (!player->map || xpos >= Uint32(player->map->getW()) || ypos >= Uint32(player->map->getH())) return false;
 		if (gid >= ::Building::MAX_COUNT * Team::MAX_COUNT || ::Building::GIDtoTeam(gid) != player->team->teamNumber) return false;
 		if(versionMinor<FILE_FORMAT_VERSION_BUILDING_CATALOG) {
    auto* building=player->team->myBuildings[::Building::GIDtoID(gid)];

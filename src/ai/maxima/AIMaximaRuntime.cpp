@@ -488,7 +488,7 @@ Condition* Condition::load(GAGCore::InputStream* stream)
 	const int kind=stream->readSint32("type");Condition* result=NULL;
 	if(kind==0){const int id=stream->readSint32("id");result=new ParticularBuilding(BuildingCondition::load(stream),id);}
 	else if(kind==1)result=new BuildingDestroyed(stream->readSint32("id"));
-	else if(kind==2)result=new EnemyBuildingDestroyed(stream->readSint32("gid"));
+	else if(kind==2){const int gid=stream->readSint32("gid"); if(gid<0 || !isSavedEntityGid(Uint32(gid))) throw std::runtime_error("Invalid saved enemy building"); result=new EnemyBuildingDestroyed(gid);}
     else if(kind==4) {const int id=stream->readSint32("id");const unsigned mask=stream->readUint8("unitMask");
         if(id<0 || !mask || (mask&~((1u<<NB_UNIT_TYPE)-1))) throw std::runtime_error("Invalid attraction retirement condition");
         result=new AttractionRetiredOrDestroyed(id,mask);}
@@ -499,7 +499,7 @@ BuildingCondition* BuildingCondition::load(GAGCore::InputStream* stream)
 {
 	stream->readEnterSection("BuildingCondition");
 	const int kind=stream->readSint32("type");BuildingCondition* result=NULL;
-	switch(kind){case 0:result=new NotUnderConstruction;break;case 1:result=new UnderConstruction;break;case 2:result=new BeingUpgraded;break;case 3:result=new BeingUpgradedTo(stream->readSint32("value"));break;case 4:result=new SpecificBuildingType(stream->readSint32("value"));break;case 5:result=new BuildingLevel(stream->readSint32("value"));break;case 6:result=new Upgradable;break;case 7:result=new StaffableConstructionSite;break;default:break;}
+	switch(kind){case 0:result=new NotUnderConstruction;break;case 1:result=new UnderConstruction;break;case 2:result=new BeingUpgraded;break;case 3:{const int level=stream->readSint32("value"); if(level<0||level>255) throw std::runtime_error("Invalid saved building level"); result=new BeingUpgradedTo(level);break;}case 4:result=new SpecificBuildingType(stream->readSint32("value"));break;case 5:{const int level=stream->readSint32("value"); if(level<0||level>255) throw std::runtime_error("Invalid saved building level"); result=new BuildingLevel(level);break;}case 6:result=new Upgradable;break;case 7:result=new StaffableConstructionSite;break;default:break;}
 	stream->readLeaveSection();if(!result)throw std::runtime_error("Unknown saved AI type");return result;
 }
 ParticularBuilding::ParticularBuilding(BuildingCondition* condition,int id)
@@ -911,6 +911,15 @@ bool BuildingRegister::load(GAGCore::InputStream* stream,Sint32 versionMinor)
 		 || !observation().catalog->at(r.type).semantics.placeable
 		 || r.x<0 || r.y<0 || r.x>=observation().width || r.y>=observation().height))
 		throw std::runtime_error("Invalid saved Maxima pending building");
+	auto savedBuildingRecord=[&](const BuildingRecord& r, bool placed) {
+		if (r.gid < 0 || !isSavedEntityGid(Uint32(r.gid))) throw std::runtime_error("Invalid saved Maxima building");
+		const bool unset = r.x == -1 && r.y == -1;
+		if (placed || !unset)
+			if (r.x < 0 || r.y < 0 || r.x >= observation().width || r.y >= observation().height)
+				throw std::runtime_error("Invalid saved Maxima building position");
+	};
+	for (const auto& record : pendingBuildings) savedBuildingRecord(record.second, record.second.issued);
+	for (const auto& record : foundBuildings) savedBuildingRecord(record.second, true);
 	stream->readLeaveSection(); return true;
 }
 
@@ -928,8 +937,8 @@ Constraint* Constraint::load(GAGCore::InputStream* stream,Sint32 versionMinor)
 		else if(kind==2)result=new MinimizedDistance(info,value);
 		else result=new MaximizedDistance(info,value);
 	}
-	else if(kind==4)result=new CenterOfBuilding(stream->readSint32("gid"));
-	else if(kind==5){const int x=stream->readSint32("x");const int y=stream->readSint32("y");result=new SinglePosition(x,y);}
+	else if(kind==4){const int gid=stream->readSint32("gid"); if(gid<0 || !isSavedEntityGid(Uint32(gid))) throw std::runtime_error("Invalid saved building constraint"); result=new CenterOfBuilding(gid);}
+	else if(kind==5){const int x=stream->readSint32("x");const int y=stream->readSint32("y"); if(!Map::plausibleCoordinate(x) || !Map::plausibleCoordinate(y)) throw std::runtime_error("Invalid saved position constraint"); result=new SinglePosition(x,y);}
 	stream->readLeaveSection();
 	return result;
 }

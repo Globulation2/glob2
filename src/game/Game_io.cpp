@@ -575,6 +575,22 @@ bool Game::checkBuildingsDoNotOverlapAndHealMissing() {
 
 bool Game::integrity(void)
 {
+	// Teams are stored ahead of the map, so their coordinates can be checked
+	// only here, once the saved width and height exist.
+	for (int i=0; i<mapHeader.getNumberOfTeams(); i++)
+	{
+		for (const Unit* unit : teams[i]->liveUnits.entries())
+		{
+			if (unit->posX < 0 || unit->posY < 0 || unit->posX >= map.getW() || unit->posY >= map.getH())
+				throw std::runtime_error("Invalid unit position");
+			if (!map.nearX(unit->targetX) || !map.nearY(unit->targetY))
+				throw std::runtime_error("Invalid unit target");
+		}
+		for (const Building* building : teams[i]->liveBuildings.entries())
+			if (building->posX < 0 || building->posY < 0 || building->posX >= map.getW() || building->posY >= map.getH())
+				throw std::runtime_error("Invalid building position");
+	}
+
 	///Check teams integrity
 	for (int i=0; i<mapHeader.getNumberOfTeams(); i++)
 		checkInvariant(teams[i]->integrity());

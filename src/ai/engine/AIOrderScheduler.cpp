@@ -6,6 +6,7 @@
 #include "Version.h"
 #include "GameDiagnostics.h"
 #include "GameHeader.h"
+#include "TeamCapacity.h"
 #include <algorithm>
 #include <limits>
 #include <set>
@@ -393,6 +394,7 @@ bool OrderScheduler::load(GAGCore::InputStream* stream)
 		const auto hasTarget = stream->readUint8("hasTarget");
 		if (hasTarget > 1) return false;
 		if (hasTarget) command.target = BuildingRef{stream->readUint16("gid"), stream->readUint32("identity")};
+		if (command.target && !isSavedEntityGid(command.target->gid)) return false;
 		const auto hasTelemetry = stream->readUint8("hasTelemetry");
 		if (hasTelemetry > 1) return false;
 		if (hasTelemetry) {

@@ -292,6 +292,11 @@ void Building::load(GAGCore::InputStream *stream, BuildingsTypes *types, Team *o
 	// position
 	posX = stream->readSint32("posX");
 	posY = stream->readSint32("posY");
+	// A full save reads teams before the map body, while that map is still 0x0.
+	// Game::integrity repeats this once the saved dimensions exist.
+	if (owner->map->getW() > 0 &&
+		(posX < 0 || posY < 0 || posX >= owner->map->getW() || posY >= owner->map->getH()))
+		throw std::runtime_error("Invalid building position");
 
 	if(versionMinor>=FILE_FORMAT_VERSION_UNDER_ATTACK_TIMER)
 		underAttackTimer = stream->readUint8("underAttackTimer");
@@ -306,6 +311,7 @@ void Building::load(GAGCore::InputStream *stream, BuildingsTypes *types, Team *o
 	if(versionMinor>=FILE_FORMAT_VERSION_BUILDING_PRIORITY_FIELD)
 	{
 		priority = stream->readSint32("priority");
+		if (priority < -1 || priority > 1) throw std::runtime_error("Invalid building priority");
 		// Legacy "priorityLocal" slot — was a per-viewer GUI shadow that now
 		// lives in BuildingGuiState. Read and discard to keep the on-disk
 		// format byte-equivalent for replay-baseline determinism.
@@ -388,6 +394,7 @@ void Building::load(GAGCore::InputStream *stream, BuildingsTypes *types, Team *o
     if (versionMinor>=FILE_FORMAT_VERSION_TURRET_TARGETING && versionMinor<FILE_FORMAT_VERSION_LEAN_TURRET_TARGETING) stream->readUint32("targetingEpoch");
 	configureProductionState();
 	assert(type);
+	if (unitStayRange > type->maxUnitStayRange) throw std::runtime_error("Invalid flag range");
 	updateMaterialsPointer();
 
 	// reload data from type

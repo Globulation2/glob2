@@ -39,7 +39,9 @@ bool Econo::load(GAGCore::InputStream *stream, Player *player, Sint32 versionMin
 	for(Uint32 flagsOnEnemyIndex=0; flagsOnEnemyIndex<flagsOnEnemySize; ++flagsOnEnemyIndex)
 	{
 		stream->readEnterSection(flagsOnEnemyIndex);
-		flags_on_enemy.insert(stream->readUint32("gid"));
+		const Uint32 gid=stream->readUint32("gid");
+		if (!isSavedEntityGid(gid)) return false;
+		flags_on_enemy.insert(gid);
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();

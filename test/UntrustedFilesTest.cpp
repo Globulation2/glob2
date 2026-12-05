@@ -227,7 +227,7 @@ TEST_CASE("entity loaders reject malicious indices before using them [save-forma
     unit->save(&out);
     const std::string bytes = backend->takeContents();
     for (const auto& [field, value] : std::vector<std::pair<const char*, Uint32>>{
-            {"typeNum", 0xffffffff}, {"typeNum", NB_UNIT_TYPE}, {"level", 0xffffffff},
+            {"typeNum", 0xffffffff}, {"typeNum", NB_UNIT_TYPE}, {"posX", 0x7fffffff}, {"level", 0xffffffff},
             {"level", NB_UNIT_LEVELS}, {"carriedRessource", 0x7fffffff}, {"destinationPurpose", 0x7fffffff}, {"gid", 0xffff}, {"action", 0xffffffff}, {"medical", 0xffffffff}}) {
         INFO(field); INFO(value);
         auto stream = input(poisoned(bytes, out, field, value));
@@ -238,7 +238,7 @@ TEST_CASE("entity loaders reject malicious indices before using them [save-forma
     building->save(&buildingOut);
     const auto buildingBytes = buildingBackend->takeContents();
     for (const auto& [field, value] : std::vector<std::pair<const char*, Uint32>>{
-            {"typeNum", 0xffffffff}, {"typeNum", Uint32(globals->buildingsTypes.size())}, {"gid", 0xffff},
+            {"typeNum", 0xffffffff}, {"typeNum", Uint32(globals->buildingsTypes.size())}, {"posX", 0x7fffffff}, {"gid", 0xffff},
             {"unitStayRange", 0xffffffff}, {"minLevelToFlag", 0xffffffff}, {"ratio[0]", 0x7fffffff},
             {"buildingState", 0xffffffff}, {"constructionResultState", 0xffffffff}, {"clearingRessources[3]", 2}}) {
         auto stream = input(poisoned(buildingBytes, buildingOut, field, value));

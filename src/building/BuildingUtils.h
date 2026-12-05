@@ -44,3 +44,4 @@ class BuildingUtils
 
 // 0xffff is the map's empty-entity sentinel; valid GIDs must remain below it.
 static_assert(BuildingUtils::MAX_COUNT * TEAM_MAX_COUNT <= UINT16_MAX);
+static_assert(BuildingUtils::MAX_COUNT * TEAM_MAX_COUNT == SAVED_ENTITY_GID_LIMIT);

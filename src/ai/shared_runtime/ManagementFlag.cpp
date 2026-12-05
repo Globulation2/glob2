@@ -4,6 +4,7 @@
 #include "shared_runtime/Runtime.h"
 #include "ai/observation/ObservationAreaOrders.h"
 #include "FileFormatVersions.h"
+#include "Map.h"
 #include "Order.h"
 #include "Brush.h"
 #include <algorithm>
@@ -31,6 +32,11 @@ namespace
 		if(p == AI_SHARED_RUNTIME_PRIORITY_LOW)  return AdjustPriority::Low;
 		if(p == AI_SHARED_RUNTIME_PRIORITY_HIGH) return AdjustPriority::High;
 		return AdjustPriority::Medium;
+	}
+
+	bool savedBrushCoordinate(const Player* player, Uint32 value, int extent)
+	{
+		return player->map && extent > 0 && value < Uint32(extent) * 3u;
 	}
 
 	void apply_area_modification(Runtime& runtime, AreaType areatype,
@@ -253,7 +259,9 @@ bool AdjustPriority::load(GAGCore::InputStream *stream, Player *player, Sint32 v
 	stream->readEnterSection("AdjustPriority");
 	ManagementOrder::load(stream, player, versionMinor);
 	building_id=stream->readUint32("building_id");
-	priority = int_to_priority(stream->readSint32("priority"));
+	const int savedPriority = stream->readSint32("priority");
+	if (savedPriority < -1 || savedPriority > 1) return false;
+	priority = int_to_priority(savedPriority);
 	stream->readLeaveSection();
 	return true;
 }
@@ -316,6 +324,7 @@ bool AddArea::load(GAGCore::InputStream *stream, Player *player, Sint32 versionM
 		// Stream reads must be sequenced: argument evaluation order varies by compiler.
 		const Uint32 x = stream->readUint32("posx");
 		const Uint32 y = stream->readUint32("posy");
+		if (!player->map || !savedBrushCoordinate(player, x, player->map->getW()) || !savedBrushCoordinate(player, y, player->map->getH())) return false;
 		locations[location_index] = position(x, y);
 		stream->readLeaveSection();
 	}
@@ -390,6 +399,7 @@ bool RemoveArea::load(GAGCore::InputStream *stream, Player *player, Sint32 versi
 		// Stream reads must be sequenced: argument evaluation order varies by compiler.
 		const Uint32 x = stream->readUint32("posx");
 		const Uint32 y = stream->readUint32("posy");
+		if (!player->map || !savedBrushCoordinate(player, x, player->map->getW()) || !savedBrushCoordinate(player, y, player->map->getH())) return false;
 		locations[location_index] = position(x, y);
 		stream->readLeaveSection();
 	}

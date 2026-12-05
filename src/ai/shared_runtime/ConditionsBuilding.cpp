@@ -5,6 +5,7 @@
 #include "FileFormatVersions.h"
 #include "Building.h"
 #include "Game.h"
+#include "Map.h"
 #include "Team.h"
 
 using namespace AISharedRuntime;
@@ -166,9 +167,11 @@ bool EnemyBuildingDestroyed::load(GAGCore::InputStream *stream, Player *player, 
 	if (gbid >= Building::MAX_COUNT * Team::MAX_COUNT || !player->game->teams[Building::GIDtoTeam(gbid)]) return false;
 	type=stream->readUint32("type");
 	level=stream->readUint32("level");
+	if (level > 255) return false;
  if(versionMinor<FILE_FORMAT_VERSION_BUILDING_CATALOG) type=importLegacyBuildingId(*player->game,type,level,false);
-	int posx=stream->readUint32("posx");
-	int posy=stream->readUint32("posy");
+	const Uint32 posx=stream->readUint32("posx");
+	const Uint32 posy=stream->readUint32("posy");
+	if (!player->map || posx >= Uint32(player->map->getW()) || posy >= Uint32(player->map->getH())) return false;
 	location=position(posx, posy);
 	stream->readLeaveSection();
 	return true;
@@ -284,6 +287,7 @@ bool BeingUpgradedTo::load(GAGCore::InputStream *stream, Player *player, Sint32 
 {
 	stream->readEnterSection("BeingUpgradedTo");
 	level=stream->readUint32("level");
+	if (level > 255) return false;
 	stream->readLeaveSection();
 	return true;
 }

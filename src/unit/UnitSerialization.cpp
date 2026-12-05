@@ -71,6 +71,11 @@ void Unit::load(GAGCore::InputStream *stream, Team *owner, Sint32 versionMinor)
 	// position
 	posX = stream->readSint32("posX");
 	posY = stream->readSint32("posY");
+	// A full save reads teams before the map body, while that map is still 0x0.
+	// Game::integrity repeats this once the saved dimensions exist.
+	if (owner->map->getW() > 0 &&
+		(posX < 0 || posY < 0 || posX >= owner->map->getW() || posY >= owner->map->getH()))
+		throw std::runtime_error("Invalid unit position");
 	delta = stream->readSint32("delta");
 	const Sint32 savedDx = stream->readSint32("dx"), savedDy = stream->readSint32("dy");
 	if (savedDx < -1 || savedDx > 1 || savedDy < -1 || savedDy > 1)

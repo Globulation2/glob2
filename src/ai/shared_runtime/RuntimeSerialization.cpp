@@ -123,7 +123,9 @@ bool Runtime::load(GAGCore::InputStream *stream, Player *player, Sint32 versionM
 	for(Uint32 startingBuildingIndex=0; startingBuildingIndex<startingBuildingSize; ++startingBuildingIndex)
 	{
 		stream->readEnterSection(startingBuildingIndex);
-		starting_buildings.insert(stream->readUint32("gid"));
+		const Uint32 gid=stream->readUint32("gid");
+		if (!isSavedEntityGid(gid)) return false;
+		starting_buildings.insert(gid);
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();

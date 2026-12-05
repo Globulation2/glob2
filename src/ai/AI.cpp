@@ -434,6 +434,7 @@ void AI::loadWrapperFeedback(GAGCore::InputStream* stream)
         stream->readEnterSection(i);const auto low=stream->readUint32("sequenceLow"),high=stream->readUint32("sequenceHigh");
         WrapperRelease release{Uint64(low)|(Uint64(high)<<32),{stream->readUint16("gid"),stream->readUint32("targetGeneration")}};
         if(!release.target.generation || release.target.gid==NOGBID ||
+            release.target.gid >= Building::MAX_COUNT * Team::MAX_COUNT ||
             (!wrapperReleases.empty() && wrapperReleases.back().pollSequence>=release.pollSequence))
             throw std::runtime_error("Invalid saved AI wrapper release");
         wrapperReleases.push_back(release);stream->readLeaveSection();
