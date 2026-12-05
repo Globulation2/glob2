@@ -227,6 +227,27 @@ TEST_CASE("Native work and interpreter resource failures are sticky" *
 	INFO(error);
 	CHECK(!error.empty());
 }
+TEST_CASE("A native generator failure stops bytecode with interpreter fuel remaining" *
+		  doctest::test_suite("ScriptGenerator"))
+{
+	auto p = JSGen::Package::parse(package("export function generate(){}"));
+	GenerationRequest request;
+	GenerationContext context(request);
+	JSGen::Binding runtime(*p, request, nullptr, &context, false, false);
+	constexpr char source[] = "(function(){return 42;})";
+	Script::JSValueOwner function(runtime.ctx, JS_Eval(runtime.ctx, source, sizeof(source) - 1,
+													   "<test>", JS_EVAL_TYPE_GLOBAL));
+	REQUIRE(JS_IsFunction(runtime.ctx, function.get()));
+	CHECK_THROWS_AS(runtime.chargeNative(runtime.nativeFuel + 1), JSGen::ResourceError);
+	const auto remaining = runtime.fuel;
+	REQUIRE(remaining > 0);
+	Script::JSValueOwner result(runtime.ctx,
+								JS_Call(runtime.ctx, function.get(), JS_UNDEFINED, 0, nullptr));
+	CHECK(JS_IsException(result.get()));
+	CHECK(runtime.fuel == remaining);
+	CHECK_THROWS_WITH(runtime.fail(), "Generator native work budget exhausted");
+}
+
 TEST_CASE("Script terrain and colonies go through engine world validation" *
 		  doctest::test_suite("ScriptGenerator"))
 {

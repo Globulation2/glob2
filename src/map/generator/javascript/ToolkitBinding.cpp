@@ -73,6 +73,7 @@ void Binding::initializeRuntime()
 			return 0;
 		},
 		this);
+	JS_Glob2SetFuelCounter(runtime, &fuel);
 	ctx = JS_NewContextRaw(runtime);
 	if (!ctx)
 		throw ResourceError("Cannot create generation context");
@@ -217,6 +218,7 @@ void Binding::exhaust(Exhaustion cause)
 	if (exhaustion == Exhaustion::None)
 		exhaustion = cause;
 	exhausted = true;
+	JS_Glob2SetFuelCounter(runtime, nullptr);
 }
 const char *Binding::exhaustionMessage() const
 {

@@ -104,7 +104,8 @@ QuickJS also uses a fixed context hash seed, a deterministic 256-frame recursion
 limit, and lexical rejection of BigInt and async/await. Native operations charge
 linearly for receiver/argument container sizes before execution. The interrupt
 handler accepts a unit count so known costs take one budget debit. Ordinary
-interpreter polls debit one unit. Profile restrictions
+interpreter polls debit the same host counter directly. Generator exhaustion
+switches subsequent polls back to the handler to preserve the first failure. Profile restrictions
 are host/runtime policy. The map-generator host explicitly enables package-local
 static imports; dynamic imports, async/await and imports in existing AI/scenario
 hosts remain disabled. Never link quickjs-libc or expose the CLI's OS modules.
