@@ -383,6 +383,7 @@ struct JSRuntime {
 
     struct JSStackFrame *current_stack_frame;
 
+    uint64_t *glob2_fuel;
     JSInterruptHandler *interrupt_handler;
     void *interrupt_opaque;
 
@@ -555,10 +556,6 @@ enum {
     JS_BUILTIN_ITERATOR_ZIP_KEYED,
 };
 
-/* must be large enough to have a negligible runtime cost and small
-   enough to call the interrupt callback often. */
-#define JS_INTERRUPT_COUNTER_INIT 1
-
 struct JSContext {
     JSGCObjectHeader header; /* must come first */
     JSRuntime *rt;
@@ -607,9 +604,6 @@ struct JSContext {
 
     uint64_t random_state;
     uint32_t hash_seed;
-
-    /* when the counter reaches zero, JSRutime.interrupt_handler is called */
-    int interrupt_counter;
 
     struct list_head loaded_modules; /* list of JSModuleDef.link */
 
@@ -2472,6 +2466,11 @@ void JS_SetGCThreshold(JSRuntime *rt, size_t gc_threshold)
 #define malloc(s) malloc_is_forbidden(s)
 #define free(p) free_is_forbidden(p)
 #define realloc(p,s) realloc_is_forbidden(p,s)
+
+void JS_Glob2SetFuelCounter(JSRuntime *rt, uint64_t *remaining)
+{
+    rt->glob2_fuel = remaining;
+}
 
 void JS_SetInterruptHandler(JSRuntime *rt, JSInterruptHandler *cb, void *opaque)
 {
@@ -8666,12 +8665,11 @@ static void JS_ThrowInterrupted(JSContext *ctx)
     JS_SetUncatchableError(ctx, ctx->rt->current_exception);
 }
 
-static no_inline __exception int __js_poll_interrupts(JSContext *ctx)
+static no_inline __exception int __js_poll_interrupts(JSContext *ctx, uint64_t units)
 {
     JSRuntime *rt = ctx->rt;
-    ctx->interrupt_counter = JS_INTERRUPT_COUNTER_INIT;
     if (rt->interrupt_handler) {
-        if (rt->interrupt_handler(rt, rt->interrupt_opaque)) {
+        if (rt->interrupt_handler(rt, rt->interrupt_opaque, units)) {
             JS_ThrowInterrupted(ctx);
             return -1;
         }
@@ -8681,11 +8679,12 @@ static no_inline __exception int __js_poll_interrupts(JSContext *ctx)
 
 static inline __exception int js_poll_interrupts(JSContext *ctx)
 {
-    if (unlikely(--ctx->interrupt_counter <= 0)) {
-        return __js_poll_interrupts(ctx);
-    } else {
+    uint64_t *remaining = ctx->rt->glob2_fuel;
+    if (likely(remaining && *remaining)) {
+        --*remaining;
         return 0;
     }
+    return __js_poll_interrupts(ctx, 1);
 }
 
 /* Glob2: charge actual native work, including generated output and array-like lengths. */
@@ -8701,8 +8700,7 @@ static int js_glob2_enter(JSContext *ctx)
 
 static int js_glob2_charge(JSContext *ctx, uint64_t count)
 {
-    while (count--) if (js_poll_interrupts(ctx) < 0) return -1;
-    return 0;
+    return count ? __js_poll_interrupts(ctx, count) : 0;
 }
 
 /* return -1 (exception) or true/false */
@@ -17923,7 +17921,7 @@ static JSValue js_call_c_function(JSContext *ctx, JSValueConst func_obj,
            charged where performed. Linear container entry charges also bound
            native Map/Set probes without penalizing ordinary growing sets. */
         glob2_n = 1 + glob2_n;
-        while (glob2_n--) if (js_poll_interrupts(ctx)) return JS_EXCEPTION;
+        if (js_glob2_charge(ctx, glob2_n) < 0) return JS_EXCEPTION;
     }
 
     JSRuntime *rt = ctx->rt;
@@ -49919,7 +49917,7 @@ int lre_check_timeout(void *opaque)
     JSContext *ctx = opaque;
     JSRuntime *rt = ctx->rt;
     return (rt->interrupt_handler &&
-            rt->interrupt_handler(rt, rt->interrupt_opaque));
+            rt->interrupt_handler(rt, rt->interrupt_opaque, 1));
 }
 
 void *lre_realloc(void *opaque, void *ptr, size_t size)

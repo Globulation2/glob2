@@ -146,7 +146,7 @@ struct Reader
 	}
 };
 } // namespace
-Value &Value::set(const std::string &key, Value v)
+Value &Value::set(const std::string &key, Value v) &
 {
 	if (kind != Object)
 		throw std::runtime_error("Expected a record");

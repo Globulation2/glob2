@@ -1,0 +1,46 @@
+diff --git a/quickjs.c b/quickjs.c
+index e2e22cb09..f3fdcc7d7 100644
+--- a/quickjs.c
++++ b/quickjs.c
+@@ -385,0 +386 @@ struct JSRuntime {
++    uint64_t *glob2_fuel;
+@@ -558,4 +558,0 @@ enum {
+-/* must be large enough to have a negligible runtime cost and small
+-   enough to call the interrupt callback often. */
+-#define JS_INTERRUPT_COUNTER_INIT 1
+-
+@@ -611,3 +607,0 @@ struct JSContext {
+-    /* when the counter reaches zero, JSRutime.interrupt_handler is called */
+-    int interrupt_counter;
+-
+@@ -2475,0 +2470,5 @@ void JS_SetGCThreshold(JSRuntime *rt, size_t gc_threshold)
++void JS_Glob2SetFuelCounter(JSRuntime *rt, uint64_t *remaining)
++{
++    rt->glob2_fuel = remaining;
++}
++
+@@ -8672 +8670,0 @@ static no_inline __exception int __js_poll_interrupts(JSContext *ctx, uint64_t u
+-    ctx->interrupt_counter = JS_INTERRUPT_COUNTER_INIT;
+@@ -8684,3 +8682,3 @@ static inline __exception int js_poll_interrupts(JSContext *ctx)
+-    if (unlikely(--ctx->interrupt_counter <= 0)) {
+-        return __js_poll_interrupts(ctx, 1);
+-    } else {
++    uint64_t *remaining = ctx->rt->glob2_fuel;
++    if (likely(remaining && *remaining)) {
++        --*remaining;
+@@ -8688,0 +8687 @@ static inline __exception int js_poll_interrupts(JSContext *ctx)
++    return __js_poll_interrupts(ctx, 1);
+@@ -8704,2 +8702,0 @@ static int js_glob2_charge(JSContext *ctx, uint64_t count)
+-    /* Every poll charges one unit, including the first poll in a fresh context. */
+-    static_assert(JS_INTERRUPT_COUNTER_INIT == 1, "bulk charges require per-unit polling");
+diff --git a/quickjs.h b/quickjs.h
+index 57823bccf..78650f7fd 100644
+--- a/quickjs.h
++++ b/quickjs.h
+@@ -513,0 +514,3 @@ JS_EXTERN bool JS_Glob2HostFailure(JSRuntime *rt);
++/* Borrow the host counter for direct debits. Clear it when every poll must call
++   the interrupt handler (for example, after a sticky generator failure). */
++JS_EXTERN void JS_Glob2SetFuelCounter(JSRuntime *rt, uint64_t *remaining);
+@@ -1192 +1195 @@ JS_EXTERN void JS_SetHostPromiseRejectionTracker(JSRuntime *rt, JSHostPromiseRej
+-/* Glob2's private interpreter charges one unit per poll, or a known count in bulk. */
++/* Glob2's private interpreter passes the number of work units to charge. */

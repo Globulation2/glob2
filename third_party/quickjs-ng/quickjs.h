@@ -511,6 +511,9 @@ JS_EXTERN void JS_SetRuntimeInfo(JSRuntime *rt, const char *info);
 /* use 0 to disable memory limit */
 /* Glob2: sticky native resource failure, even when script catches the exception. */
 JS_EXTERN bool JS_Glob2HostFailure(JSRuntime *rt);
+/* Borrow the host counter for direct debits. Clear it when every poll must call
+   the interrupt handler (for example, after a sticky generator failure). */
+JS_EXTERN void JS_Glob2SetFuelCounter(JSRuntime *rt, uint64_t *remaining);
 /* Package-local static imports are enabled only by the generator host. */
 JS_EXTERN void JS_Glob2GeneratorImports(JSRuntime *rt, bool enabled);
 
@@ -1189,7 +1192,8 @@ typedef void JSHostPromiseRejectionTracker(JSContext *ctx, JSValueConst promise,
 JS_EXTERN void JS_SetHostPromiseRejectionTracker(JSRuntime *rt, JSHostPromiseRejectionTracker *cb, void *opaque);
 
 /* return != 0 if the JS code needs to be interrupted */
-typedef int JSInterruptHandler(JSRuntime *rt, void *opaque);
+/* Glob2's private interpreter passes the number of work units to charge. */
+typedef int JSInterruptHandler(JSRuntime *rt, void *opaque, uint64_t units);
 JS_EXTERN void JS_SetInterruptHandler(JSRuntime *rt, JSInterruptHandler *cb, void *opaque);
 /* if can_block is true, Atomics.wait() can be used */
 JS_EXTERN void JS_SetCanBlock(JSRuntime *rt, bool can_block);
