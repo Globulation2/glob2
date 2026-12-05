@@ -211,7 +211,6 @@ static int dumpResources(const std::string& mapName)
 {
 	using namespace GAGCore;
 	InputStream* stream = new BinaryInputStream(glob2OpenMapOrSaveInputStreamBackend(*Toolkit::getFileManager(), mapName));
-	static_cast<BinaryInputStream *>(stream)->validateUntrusted();
 	if (stream->isEndOfStream())
 	{
 		std::cerr << "dump-resources: cannot open " << mapName << std::endl;
@@ -314,7 +313,6 @@ static int dumpTiled(const std::string& mapName, int rx, int ry, int colonies, i
 {
 	using namespace GAGCore;
 	InputStream* stream = new BinaryInputStream(glob2OpenMapOrSaveInputStreamBackend(*Toolkit::getFileManager(), mapName));
-	static_cast<BinaryInputStream *>(stream)->validateUntrusted();
 	if (stream->isEndOfStream())
 	{
 		std::cerr << "dump-tiled: cannot open " << mapName << std::endl;

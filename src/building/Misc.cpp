@@ -208,19 +208,11 @@ void Building::removeUnitFromInside(Unit* unit)
 
 void Building::forgetUnit(Unit* unit)
 {
-	const bool working = std::find(unitsWorking.begin(), unitsWorking.end(), unit) != unitsWorking.end();
-	const bool inside = std::find(unitsInside.begin(), unitsInside.end(), unit) != unitsInside.end();
-	const bool harvesting = std::find(unitsHarvesting.begin(), unitsHarvesting.end(), unit) != unitsHarvesting.end();
-	if (!working && !inside && !harvesting)
-		return;
+	const bool working = unitsWorking.remove(unit) != 0;
+	const bool inside = unitsInside.remove(unit) != 0;
+	unitsHarvesting.remove(unit);
 	if (inside)
 		releaseService(unit);
-	if (working)
-		unitsWorking.remove(unit);
-	if (inside)
-		unitsInside.remove(unit);
-	if (harvesting)
-		unitsHarvesting.remove(unit);
 	if (working || inside)
 		updateCallLists();
 }

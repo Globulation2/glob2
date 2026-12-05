@@ -2,6 +2,7 @@
 #include "Glob2Test.h"
 #include <PackedArray.h>
 #include <PackedRecords.h>
+#include <cstring>
 #include <random>
 
 template <class U> static std::string pack(const std::vector<U> &values)
@@ -20,6 +21,26 @@ template <class U> static std::vector<U> unpack(const std::string &bytes, size_t
 	REQUIRE(s.getPosition() == bytes.size());
 	return result;
 }
+TEST_SUITE("BinaryScalar")
+{
+	TEST_CASE("wire conversion preserves caller storage and supports unaligned buffers")
+	{
+		const Uint32 original = 0x12345678;
+		auto* memory = new GAGCore::MemoryStreamBackend;
+		GAGCore::BinaryOutputStream output(memory);
+		output.writeEndianIndependent(&original, sizeof(original), "word");
+		CHECK(original == 0x12345678);
+		auto bytes = memory->takeContents();
+		CHECK(bytes == std::string("\x12\x34\x56\x78", 4));
+		GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(std::move(bytes)));
+		alignas(Uint32) std::array<Uint8, 5> buffer{};
+		input.readEndianIndependent(buffer.data() + 1, sizeof(Uint32), "word");
+		Uint32 decoded;
+		std::memcpy(&decoded, buffer.data() + 1, sizeof(decoded));
+		CHECK(decoded == original);
+	}
+}
+
 TEST_SUITE("PackedArray")
 {
 	TEST_CASE_TEMPLATE("all widths, wraparound, random values and block boundaries [save-format]",
@@ -93,6 +114,18 @@ TEST_SUITE("PackedArray")
 				CHECK(actual == expected);
 			}
 	}
+	TEST_CASE("an invalid delta block publishes no values [save-format]")
+	{
+		const std::vector<Uint32> values = {10, 11, 12, 13};
+		auto bytes = pack(values);
+		REQUIRE(bytes[0] == GAGCore::PackedArray::Delta);
+		bytes.back() = char(128); // Incomplete last token, after valid earlier values.
+		GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(std::move(bytes)));
+		size_t calls = 0;
+		CHECK_THROWS(GAGCore::PackedArray::read<Uint32>(&input, values.size(),
+			[&](size_t, Uint32) { ++calls; }));
+		CHECK(calls == 0);
+	}
 	TEST_CASE("reject truncated, overflowing and invalid blocks before out of bounds writes "
 			  "[save-format]")
 	{
@@ -123,6 +156,22 @@ TEST_SUITE("PackedArray")
 
 TEST_SUITE("PackedRecords")
 {
+	TEST_CASE("a short row decoder stops before the next record [save-format]")
+	{
+		auto* memory = new GAGCore::MemoryStreamBackend;
+		GAGCore::BinaryOutputStream output(memory);
+		GAGCore::PackedRecords::write(&output, 2, 8, [](auto* row, size_t) {
+			row->writeUint32(1, "first");
+			row->writeUint32(2, "second");
+		});
+		GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(memory->takeContents()));
+		size_t calls = 0;
+		CHECK_THROWS(GAGCore::PackedRecords::read(&input, 2, 8, [&](auto* row, size_t) {
+			++calls;
+			row->readUint32("first");
+		}));
+		CHECK(calls == 1);
+	}
     TEST_CASE("large unit history rows retain bounded batches and exact continuation [save-format]")
     {
         for(const size_t rowBytes:{size_t(8+16*4096),size_t(256*1024),GAGCore::PackedRecords::maxRowBytes}) {

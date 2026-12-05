@@ -46,6 +46,18 @@ void rejects(const std::string &source)
 	GLOB2_REQUIRE(rejected, "JavaScript contract");
 }
 } // namespace
+TEST_CASE("Bulk array work retains its exact fuel boundary" * doctest::test_suite("JavaScriptRuntime"))
+{
+	// Measured on the original one-unit-at-a-time interpreter.
+	const std::string source = "function step(){return Array(128).fill(2).indexOf(1);}";
+	Host host;
+	host.workBudget = 571;
+	CHECK_THROWS_WITH(makeRuntime()->invoke(source, Value::object(), true, host),
+					  "JavaScript work budget exhausted");
+	host.workBudget = 572;
+	CHECK(makeRuntime()->invoke(source, Value::object(), true, host).effects.number == -1);
+}
+
 TEST_CASE("JavaScript persistent value encoding and Unicode" *
 		  doctest::test_suite("JavaScriptRuntime"))
 {

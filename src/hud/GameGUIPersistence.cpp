@@ -40,8 +40,6 @@ bool GameGUI::loadFromHeaders(MapHeader& mapHeader, GameHeader& gameHeader, bool
 }
 bool GameGUI::load(GAGCore::InputStream *stream, bool ignoreGUIData,SaveLoadProfile profile,MapLoadInitialization initialization)
 {
-    if (auto *binary = dynamic_cast<GAGCore::BinaryInputStream *>(stream))
-        binary->validateUntrusted();
     return loadTask(stream, ignoreGUIData,profile,initialization).run();
 }
 
@@ -71,8 +69,6 @@ GAGCore::CooperativeTask GameGUI::loadFromHeadersTask(MapHeader mapHeader, GameH
 
 GAGCore::CooperativeTask GameGUI::loadFromStreamTask(MapHeader mapHeader, GameHeader gameHeader, bool setGameHeader, bool ignoreGUIData, bool saveAI, GAGCore::InputStream *stream)
 {
-	if (auto *binary = dynamic_cast<GAGCore::BinaryInputStream *>(stream))
-		binary->validateUntrusted();
 	bool res = co_await loadTask(stream, ignoreGUIData);
 	if (!res)
 		co_return false;
@@ -140,8 +136,9 @@ GAGCore::CooperativeTask GameGUI::loadTask(GAGCore::InputStream *stream, bool ig
 				co_return false;
 			}
 
-			viewportX = stream->readSint32("viewportX");
-			viewportY = stream->readSint32("viewportY");
+			// The camera lives on the map torus. Normalize before pixel arithmetic.
+			viewportX = stream->readSint32("viewportX") & game.map.getMaskW();
+			viewportY = stream->readSint32("viewportY") & game.map.getMaskH();
 
 			hiddenGUIElements = stream->readUint32("hiddenGUIElements");
 			if (game.mapHeader.getVersionMinor()<FILE_FORMAT_VERSION_BUILDING_CATALOG)

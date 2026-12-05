@@ -10,7 +10,7 @@
 #include <algorithm>
 #include "FileFormatVersions.h"
 #include "GlobalContainer.h"
-#include "Stream.h"
+#include <BinaryStream.h>
 #include <stdexcept>
 
 GameGUIDefaultAssignManager::GameGUIDefaultAssignManager(Game& game) : game(game) {}
@@ -80,25 +80,28 @@ void GameGUIDefaultAssignManager::save(GAGCore::OutputStream* stream) const
 
 void GameGUIDefaultAssignManager::load(GAGCore::InputStream* stream, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("GameGUIDefaultAssignManager");
 	stream->readEnterSection("unitCount");
-	Uint32 size = stream->readUint32("size");
-	if (size > game.buildingsTypes.size()) throw std::runtime_error("Invalid default assignment count");
-	unitCount.clear();
-	for(int i=0; i<(int)size; ++i)
+	const Uint32 size = stream->readUint32("size");
+	if (size > game.buildingsTypes.size())
+		throw std::runtime_error("Invalid default assignment count");
+	decltype(unitCount) restored;
+	for (Uint32 i = 0; i < size; ++i)
 	{
 		stream->readEnterSection(i);
-		        const std::string key = versionMinor>=FILE_FORMAT_VERSION_BUILDING_CATALOG
-            ? stream->readText("building_key") : std::string();
-        const int f = versionMinor>=FILE_FORMAT_VERSION_BUILDING_CATALOG
-            ? game.buildingsTypes.findByKey(key) : stream->readSint32("building_type");
-		int s = stream->readSint32("default_assigned");
-		if (f < 0 || static_cast<std::size_t>(f) >= game.buildingsTypes.size() || s < 0 || s > Unit::MAX_COUNT)
+		const int type = versionMinor >= FILE_FORMAT_VERSION_BUILDING_CATALOG
+			? game.buildingsTypes.findByKey(stream->readText("building_key"))
+			: stream->readSint32("building_type");
+		const int count = stream->readSint32("default_assigned");
+		if (type < 0 || static_cast<std::size_t>(type) >= game.buildingsTypes.size() ||
+			count < 0 || count > Unit::MAX_COUNT)
 			throw std::runtime_error("Invalid saved building assignment");
-		if (!unitCount.emplace(game.buildingsTypes.get(f)->key,s).second)
-            throw std::runtime_error("Duplicate saved building assignment");
+		if (!restored.emplace(game.buildingsTypes.get(type)->key, count).second)
+			throw std::runtime_error("Duplicate saved building assignment");
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();
 	stream->readLeaveSection();
+	unitCount.swap(restored);
 }

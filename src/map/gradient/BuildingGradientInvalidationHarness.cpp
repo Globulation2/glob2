@@ -1556,6 +1556,24 @@ void scheduledSameTickSwimClassesKeepRequestOrder()
 
 TEST_SUITE("BuildingGradientInvalidation")
 {
+    TEST_CASE("saved clearing claims must belong to their team plane [save-format]")
+    {
+        glob2test::HeadlessGlobals globals;
+        glob2test::HeadlessGame world({.clearImmobile=true,.header=true});
+        auto& map = world.game.map;
+        // A former unit slot may remain claimed in historical state.
+        const auto local = Unit::GIDfrom(5, 0);
+        map.setClearingAreaClaimed(4, 4, 0, local);
+        for (const bool text : {false, true})
+        {
+            REQUIRE_NOTHROW(loadRuntime(map, saveRuntime(map, text), text));
+            CHECK(map.isClearingAreaClaimed(4, 4, 0) == local);
+        }
+        map.setClearingAreaClaimed(4, 4, 0, Unit::GIDfrom(5, 1));
+        for (const bool text : {false, true})
+            CHECK_THROWS_AS(loadRuntime(map, saveRuntime(map, text), text), std::runtime_error);
+    }
+
     TEST_CASE("pre194 material gradients load with destination metadata disabled [save-format]")
     {
         glob2test::HeadlessGlobals globals;

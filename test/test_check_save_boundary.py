@@ -3,7 +3,10 @@
 import unittest
 from pathlib import Path
 
-import check_save_boundary as boundary
+if __package__:
+    from . import check_save_boundary as boundary
+else:
+    import check_save_boundary as boundary
 
 
 class MatcherTest(unittest.TestCase):

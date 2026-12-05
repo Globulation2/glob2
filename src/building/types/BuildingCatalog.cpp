@@ -448,6 +448,32 @@ Json propertiesJson(const BuildingType& b)
 #undef WRITE
     return j;
 }
+// A save embeds resolved sprite names, bypassing the package composer.
+bool validSavedSpritePath(std::string_view path)
+{
+    constexpr std::string_view community = "community/buildings/";
+    constexpr std::string_view suffix = "/sprite";
+    if (path.starts_with(community))
+        return path.size() == community.size() + 64 + suffix.size() && path.ends_with(suffix) &&
+            GAGCore::TextShape::lowerHex(path.substr(community.size(), 64), 64);
+
+    if (!path.starts_with("data/") || path.find_first_of("\\:<>\"|?*") != path.npos ||
+        std::any_of(path.begin(), path.end(), [](unsigned char c) { return c < 32 || c == 127; }))
+        return false;
+    path.remove_prefix(5);
+    for (;;)
+    {
+        const auto separator = path.find('/');
+        const auto component = path.substr(0, separator);
+        if (component.empty() || component.ends_with('.') || component.ends_with(' ') ||
+            GAGCore::TextShape::windowsDeviceComponent(component))
+            return false;
+        if (separator == path.npos)
+            return true;
+        path.remove_prefix(separator + 1);
+    }
+}
+
 void properties(const Json& j, BuildingType& b)
 {
 #define NAME(n) #n,
@@ -465,6 +491,10 @@ void properties(const Json& j, BuildingType& b)
     if (j.contains("multiplierResource")) array(j.at("multiplierResource"), b.materialMultiplier, "multiplierResource");
     if (!j.contains("shortTypeNum")) b.shortTypeNum = -1;
     if (!j.contains("type")) b.type.clear();
+    if (b.gameSprite != "ERROR_NO_GAME_SPRITE_DEFINED" && !validSavedSpritePath(b.gameSprite))
+        fail("gameSprite", "expected a data-relative or verified community sprite");
+    if (b.miniSprite != "ERROR_NO_MINI_SPRITE_DEFINED" && !validSavedSpritePath(b.miniSprite))
+        fail("miniSprite", "expected a data-relative or verified community sprite");
 }
 std::string readFile(const std::string& path)
 {

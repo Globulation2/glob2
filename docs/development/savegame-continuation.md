@@ -13,6 +13,18 @@ Map files do not contain this runtime section. Older saves remain readable and u
 
 `savegame-safety-test` compares 300 subsequent simulation steps against uninterrupted play, for human and AI players, after advancing the random sequence and loading a mid-game checkpoint. It also checks 2,000 future RNG outputs, text round trips of the routing section, and rejection/reuse after truncated or invalid runtime sections. The normal save loader and production simulation execute these checks.
 
+## Reading external saves and maps
+
+The binary game loader enables exact reads and validates saved scalar values before
+loading the headers. The same loader serves local files, multiplayer setups and
+headless tools. Script source and AI configuration reject embedded NUL bytes.
+USL file loading requires explicit opt-in. When adding a saved field, validate
+its domain in the owning loader so binary and text saves share the same rules.
+
+Building footprint origins can be negative after an upgrade beside a map edge.
+Preserve these signed coordinates across save and reload, including in AI building
+registers. Wrap them when looking up tiles.
+
 ## Compact saves
 
 Format 128 changes storage without changing simulation state. The save floor remains

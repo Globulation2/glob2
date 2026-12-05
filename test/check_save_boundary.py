@@ -25,12 +25,7 @@ STORY_FILES = (
     "src/scripting/sgsl/StoryActions.cpp",
     "src/scripting/sgsl/StoryConditions.cpp",
 )
-ENTRY_POINTS = (
-    "src/hud/GameGUIPersistence.cpp",
-    "src/engine/EngineLoaders.cpp",
-    "src/app/Glob2.cpp",
-    "src/app/cli/MapCommand.cpp",
-)
+ENTRY_POINTS = ("src/game/Game_io.cpp", "src/engine/EngineLoaders.cpp")
 
 
 def javascript_id(text: str) -> int | None:

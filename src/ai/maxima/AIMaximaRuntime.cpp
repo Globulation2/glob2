@@ -499,7 +499,26 @@ BuildingCondition* BuildingCondition::load(GAGCore::InputStream* stream)
 {
 	stream->readEnterSection("BuildingCondition");
 	const int kind=stream->readSint32("type");BuildingCondition* result=NULL;
-	switch(kind){case 0:result=new NotUnderConstruction;break;case 1:result=new UnderConstruction;break;case 2:result=new BeingUpgraded;break;case 3:{const int level=stream->readSint32("value"); if(level<0||level>255) throw std::runtime_error("Invalid saved building level"); result=new BeingUpgradedTo(level);break;}case 4:result=new SpecificBuildingType(stream->readSint32("value"));break;case 5:{const int level=stream->readSint32("value"); if(level<0||level>255) throw std::runtime_error("Invalid saved building level"); result=new BuildingLevel(level);break;}case 6:result=new Upgradable;break;case 7:result=new StaffableConstructionSite;break;default:break;}
+	switch (kind)
+	{
+		case 0: result = new NotUnderConstruction; break;
+		case 1: result = new UnderConstruction; break;
+		case 2: result = new BeingUpgraded; break;
+		case 3:
+		case 5:
+		{
+			const int level = stream->readSint32("value");
+			if (level < 0 || level > 255)
+				throw std::runtime_error("Invalid saved building level");
+			if (kind == 3) result = new BeingUpgradedTo(level);
+			else result = new BuildingLevel(level);
+			break;
+		}
+		case 4: result = new SpecificBuildingType(stream->readSint32("value")); break;
+		case 6: result = new Upgradable; break;
+		case 7: result = new StaffableConstructionSite; break;
+	}
+
 	stream->readLeaveSection();if(!result)throw std::runtime_error("Unknown saved AI type");return result;
 }
 ParticularBuilding::ParticularBuilding(BuildingCondition* condition,int id)
@@ -895,12 +914,21 @@ bool BuildingRegister::load(GAGCore::InputStream* stream,Sint32 versionMinor)
 		if(versionMinor>=FILE_FORMAT_VERSION_BUILDING_CATALOG &&
 		   (record.second.type<0 || size_t(record.second.type)>=observation().catalog->size()))
 			throw std::runtime_error("Invalid saved Maxima building variant");
+		// Upgrades at a map seam can leave a signed footprint corner in the register.
+		const auto& r = record.second;
+		if (r.gid < 0 || Uint32(r.gid) >= SAVED_ENTITY_GID_LIMIT ||
+		    !Map::validSavedTileCoordinate(r.x) || !Map::validSavedTileCoordinate(r.y))
+			throw std::runtime_error("Invalid saved Maxima building");
 		const AIEngine::BuildingView* building=building_from_gid(observation(),record.second.gid);
 		if(building) {
             if(versionMinor<FILE_FORMAT_VERSION_AI_PIPELINE) record.second.runtimeIdentity=identity_of(building);
             if(record.second.runtimeIdentity==identity_of(building)) record.second.type=building->typeNum;
         }
 	}
+	for (const auto& [id, record] : pendingBuildings)
+		if (!isSavedEntityGid(static_cast<Uint32>(record.gid)) ||
+		    !Map::validSavedTileCoordinate(record.x) || !Map::validSavedTileCoordinate(record.y))
+			throw std::runtime_error("Invalid saved Maxima pending building");
 	if(versionMinor<FILE_FORMAT_VERSION_BUILDING_CATALOG)
 		for(auto& [id,r]:pendingBuildings) if(r.issued) {
 			if(r.type<0||r.type>12)throw std::runtime_error("Invalid legacy Maxima building role");
@@ -911,15 +939,6 @@ bool BuildingRegister::load(GAGCore::InputStream* stream,Sint32 versionMinor)
 		 || !observation().catalog->at(r.type).semantics.placeable
 		 || r.x<0 || r.y<0 || r.x>=observation().width || r.y>=observation().height))
 		throw std::runtime_error("Invalid saved Maxima pending building");
-	auto savedBuildingRecord=[&](const BuildingRecord& r, bool placed) {
-		if (r.gid < 0 || !isSavedEntityGid(Uint32(r.gid))) throw std::runtime_error("Invalid saved Maxima building");
-		const bool unset = r.x == -1 && r.y == -1;
-		if (placed || !unset)
-			if (r.x < 0 || r.y < 0 || r.x >= observation().width || r.y >= observation().height)
-				throw std::runtime_error("Invalid saved Maxima building position");
-	};
-	for (const auto& record : pendingBuildings) savedBuildingRecord(record.second, record.second.issued);
-	for (const auto& record : foundBuildings) savedBuildingRecord(record.second, true);
 	stream->readLeaveSection(); return true;
 }
 

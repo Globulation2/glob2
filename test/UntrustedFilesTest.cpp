@@ -13,8 +13,12 @@
 #include <GzipUtil.h>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <BinaryStream.h>
 #include <map>
+#include "Bullet.h"
+#include "Sector.h"
+#include "Player.h"
 #include "SGSL.h"
 #include "MapScript.h"
 
@@ -47,6 +51,23 @@ std::string poisoned(const std::string& bytes, const Fields& out, const char* fi
 }
 }
 TEST_SUITE("UntrustedFiles") {
+TEST_CASE("binary save fields preserve legacy source lengths and reject invalid values") {
+    auto* backend = new GAGCore::MemoryStreamBackend;
+    GAGCore::BinaryOutputStream output(backend);
+    const std::string source(300 * 1024, ' ');
+    output.writeText(source, "script");
+    output.writeUint32(0xffffffffu, "implementitionID");
+    output.writeFloat(std::numeric_limits<float>::infinity(), "ratio");
+    output.writeText(std::string("x\0y", 3), "sourceCode");
+    auto stream = input(backend->takeContents());
+    stream->validateUntrusted();
+    CHECK(stream->readText("script") == source);
+    CHECK_THROWS_AS(stream->readUint32("implementitionID"), std::ios_base::failure);
+    CHECK_THROWS_AS(stream->readFloat("ratio"), std::ios_base::failure);
+    CHECK_THROWS_AS(stream->readText("sourceCode"), std::ios_base::failure);
+    CHECK_THROWS_AS(stream->readUint8("signature"), std::ios_base::failure);
+}
+
 TEST_CASE("voice payload bounds preserve recorder overshoot and reject excessive work") {
     std::vector<Uint8> bytes(OrderVoiceData::MAX_ENCODED_BYTES + 6, 0);
     bytes[4] = OrderVoiceData::MAX_FRAMES;
@@ -216,6 +237,54 @@ TEST_CASE("complete saved game rejects poisoned unit state and retains a reprodu
     auto again = input(bytes);
     CHECK(restored.load(again.get()));
 }
+TEST_CASE("saved team lists enforce capabilities and deletion ownership [save-format]") {
+    glob2test::HeadlessGlobals globals;
+    glob2test::GameOptions options;
+    options.header = true;
+    glob2test::HeadlessGame world(options);
+    auto* swarm = world.addBuilding("swarm", 4, 4);
+    REQUIRE(swarm);
+    auto restore = [&] {
+        auto* memory = new GAGCore::MemoryStreamBackend;
+        GAGCore::BinaryOutputStream output(memory);
+        world.game.save(&output, false, "team list validation");
+        GAGCore::BinaryInputStream stream(new GAGCore::MemoryStreamBackend(memory->takeContents()));
+        Game restored(nullptr);
+        return restored.load(&stream);
+    };
+
+    REQUIRE_FALSE(swarm->type->shootingRange);
+    world.team->turrets.push_back(swarm);
+    CHECK_THROWS_AS(restore(), std::runtime_error);
+    world.team->turrets.pop_back();
+
+    world.team->buildingsToBeDestroyed.push_back(swarm);
+    CHECK_THROWS_AS(restore(), std::runtime_error);
+    world.team->buildingsToBeDestroyed.pop_back();
+
+    swarm->kill();
+    REQUIRE(restore());
+    world.team->buildingsToBeDestroyed.push_back(swarm);
+    CHECK_THROWS_AS(restore(), std::runtime_error);
+}
+TEST_CASE("sector reload keeps its original projectiles after a short record [save-format]") {
+    Sector sector(nullptr);
+    sector.bullets.push_back(new Bullet(1, 2, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0));
+    sector.bullets.push_back(new Bullet(3, 4, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0));
+    auto* memory = new GAGCore::MemoryStreamBackend;
+    GAGCore::BinaryOutputStream output(memory);
+    sector.save(&output);
+    const auto bytes = memory->takeContents();
+    const auto original = sector.bullets;
+    auto truncated = input(bytes.substr(0, bytes.size() - 1));
+    CHECK_THROWS_AS(sector.load(truncated.get(), nullptr, VERSION_MINOR), std::ios_base::failure);
+    CHECK(sector.bullets == original);
+    auto complete = input(bytes);
+    REQUIRE(sector.load(complete.get(), nullptr, VERSION_MINOR));
+    REQUIRE(sector.bullets.size() == 2);
+    CHECK(sector.bullets.front()->px == 1);
+    CHECK(sector.bullets.back()->px == 3);
+}
 TEST_CASE("entity loaders reject malicious indices before using them [save-format]") {
     glob2test::HeadlessGlobals globals;
     glob2test::HeadlessGame world;
@@ -227,23 +296,84 @@ TEST_CASE("entity loaders reject malicious indices before using them [save-forma
     unit->save(&out);
     const std::string bytes = backend->takeContents();
     for (const auto& [field, value] : std::vector<std::pair<const char*, Uint32>>{
-            {"typeNum", 0xffffffff}, {"typeNum", NB_UNIT_TYPE}, {"posX", 0x7fffffff}, {"level", 0xffffffff},
+            {"posX", 0x7fffffff}, {"targetY", 0x80000000}, {"typeNum", 0xffffffff}, {"typeNum", NB_UNIT_TYPE}, {"level", 0xffffffff},
             {"level", NB_UNIT_LEVELS}, {"carriedRessource", 0x7fffffff}, {"destinationPurpose", 0x7fffffff}, {"gid", 0xffff}, {"action", 0xffffffff}, {"medical", 0xffffffff}}) {
         INFO(field); INFO(value);
         auto stream = input(poisoned(bytes, out, field, value));
         CHECK_THROWS_AS(Unit(stream.get(), world.team, VERSION_MINOR), std::runtime_error);
     }
+    auto truncatedUnit = input(bytes.substr(0, bytes.size() - 1));
+    CHECK_THROWS_AS(Unit(truncatedUnit.get(), world.team, VERSION_MINOR), std::ios_base::failure);
     auto* buildingBackend = new GAGCore::MemoryStreamBackend;
     Fields buildingOut(buildingBackend);
     building->save(&buildingOut);
     const auto buildingBytes = buildingBackend->takeContents();
     for (const auto& [field, value] : std::vector<std::pair<const char*, Uint32>>{
-            {"typeNum", 0xffffffff}, {"typeNum", Uint32(globals->buildingsTypes.size())}, {"posX", 0x7fffffff}, {"gid", 0xffff},
+            {"posY", 0x80000000}, {"typeNum", 0xffffffff}, {"typeNum", Uint32(globals->buildingsTypes.size())}, {"gid", 0xffff},
             {"unitStayRange", 0xffffffff}, {"minLevelToFlag", 0xffffffff}, {"ratio[0]", 0x7fffffff},
             {"buildingState", 0xffffffff}, {"constructionResultState", 0xffffffff}, {"clearingRessources[3]", 2}}) {
         auto stream = input(poisoned(buildingBytes, buildingOut, field, value));
         CHECK_THROWS_AS(Building(stream.get(), &globals->buildingsTypes, world.team, VERSION_MINOR), std::runtime_error);
     }
+    auto truncatedBuilding = input(buildingBytes.substr(0, buildingBytes.size() - 1));
+    CHECK_THROWS_AS(Building(truncatedBuilding.get(), &globals->buildingsTypes, world.team, VERSION_MINOR),
+        std::ios_base::failure);
+}
+TEST_CASE("saved staffing and material demand are bounded before hiring [save-format]") {
+    glob2test::HeadlessGlobals globals;
+    glob2test::HeadlessGame world;
+    auto* building = world.addBuilding("swarm", 4, 4);
+    const auto saveReferences = [&] {
+        auto* memory = new GAGCore::MemoryStreamBackend;
+        GAGCore::BinaryOutputStream output(memory);
+        building->saveCrossRef(&output);
+        return input(memory->takeContents());
+    };
+
+    building->maxUnitWorking = Unit::MAX_COUNT + 1;
+    auto staffing = saveReferences();
+    CHECK_THROWS_AS(building->loadCrossRef(staffing.get(), &globals->buildingsTypes, world.team, VERSION_MINOR),
+        std::runtime_error);
+    building->maxUnitWorking = 0;
+    building->wishedMaterials[0] = 0x7fffffff;
+    building->wishedMaterials[1] = 1;
+    auto demand = saveReferences();
+    CHECK_THROWS_AS(building->loadCrossRef(demand.get(), &globals->buildingsTypes, world.team, VERSION_MINOR),
+        std::runtime_error);
+}
+TEST_CASE("save rejects an unrepresentable seek position before writing headers [save-format]") {
+    glob2test::HeadlessGlobals globals;
+    glob2test::HeadlessGame world(glob2test::GameOptions{.header = true});
+    struct OversizedOutput : GAGCore::BinaryOutputStream {
+        using BinaryOutputStream::BinaryOutputStream;
+        size_t getPosition() override { return size_t(std::numeric_limits<int>::max()) + 1; }
+    };
+    auto* memory = new GAGCore::MemoryStreamBackend;
+    OversizedOutput output(memory);
+    CHECK_THROWS_AS(world.game.save(&output, false, "oversized save"), std::ios_base::failure);
+    CHECK(memory->getPosition() == 0);
+}
+TEST_CASE("player records must match their saved slot [save-format]") {
+    glob2test::HeadlessGlobals globals;
+    glob2test::HeadlessGame world(glob2test::GameOptions{.header = true});
+    auto* memory = new GAGCore::MemoryStreamBackend;
+    Fields output(memory);
+    world.game.save(&output, false, "player slots");
+    const auto bytes = memory->takeContents();
+
+    auto* playerMemory = new GAGCore::MemoryStreamBackend;
+    Fields playerOutput(playerMemory);
+    world.game.players[0]->save(&playerOutput);
+    const auto playerBytes = playerMemory->takeContents();
+    const auto offset = bytes.find(playerBytes);
+    REQUIRE(offset != std::string::npos);
+    auto inconsistent = bytes;
+    inconsistent.replace(offset, playerBytes.size(), poisoned(playerBytes, playerOutput, "number", 1));
+    Game restored(nullptr);
+    auto invalid = input(inconsistent);
+    CHECK_FALSE(restored.load(invalid.get()));
+    auto valid = input(bytes);
+    CHECK(restored.load(valid.get()));
 }
 TEST_CASE("legacy saved instruction pointers must identify statement boundaries [save-format]") {
     glob2test::HeadlessGlobals globals;

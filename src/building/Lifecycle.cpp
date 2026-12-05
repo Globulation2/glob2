@@ -13,6 +13,7 @@
 #include "FileFormatVersions.h"
 #include "Version.h"
 #include <BinaryStream.h>
+#include <limits>
 #include <stdexcept>
 #include <algorithm>
 #include "GameHeader.h"
@@ -267,6 +268,7 @@ void Building::freeGradients()
 
 void Building::load(GAGCore::InputStream *stream, BuildingsTypes *types, Team *owner, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("Building");
 
 	// Validate raw file values before enum casts or table indexing: simulation
@@ -292,11 +294,8 @@ void Building::load(GAGCore::InputStream *stream, BuildingsTypes *types, Team *o
 	// position
 	posX = stream->readSint32("posX");
 	posY = stream->readSint32("posY");
-	// A full save reads teams before the map body, while that map is still 0x0.
-	// Game::integrity repeats this once the saved dimensions exist.
-	if (owner->map->getW() > 0 &&
-		(posX < 0 || posY < 0 || posX >= owner->map->getW() || posY >= owner->map->getH()))
-		throw std::runtime_error("Invalid building position");
+	if (!Map::validSavedTileCoordinate(posX) || !Map::validSavedTileCoordinate(posY))
+		throw std::runtime_error("Invalid saved entity position");
 
 	if(versionMinor>=FILE_FORMAT_VERSION_UNDER_ATTACK_TIMER)
 		underAttackTimer = stream->readUint8("underAttackTimer");
@@ -645,6 +644,7 @@ void Building::save(GAGCore::OutputStream *stream)
 
 void Building::loadCrossRef(GAGCore::InputStream *stream, BuildingsTypes *types, Team *owner, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("Building");
 
 	// units
@@ -669,14 +669,22 @@ void Building::loadCrossRef(GAGCore::InputStream *stream, BuildingsTypes *types,
 	}
 
 	subscriptionWorkingTimer = stream->readSint32("subscriptionWorkingTimer");
-	maxUnitWorking = stream->readSint32("maxUnitWorking");
-	maxUnitWorkingPreferred = stream->readSint32("maxUnitWorkingPreferred");
+	if (subscriptionWorkingTimer < 0 || subscriptionWorkingTimer == std::numeric_limits<Sint32>::max())
+		throw std::runtime_error("Invalid saved recruitment timer");
+	const auto readStaffing = [&](const char* field) {
+		const auto value = stream->readSint32(field);
+		if (value < 0 || value > Unit::MAX_COUNT)
+			throw std::runtime_error("Invalid saved staffing count");
+		return value;
+	};
+	maxUnitWorking = readStaffing("maxUnitWorking");
+	maxUnitWorkingPreferred = readStaffing("maxUnitWorkingPreferred");
 	if(versionMinor>=FILE_FORMAT_VERSION_MAX_UNIT_WORKING_PREVIOUS)
-		maxUnitWorkingPrevious = stream->readSint32("maxUnitWorkingPrevious");
+		maxUnitWorkingPrevious = readStaffing("maxUnitWorkingPrevious");
 	else
 		maxUnitWorkingPrevious = maxUnitWorkingPreferred;
 	if(versionMinor>=FILE_FORMAT_VERSION_MAX_UNIT_WORKING_FUTURE)
-		maxUnitWorkingFuture = stream->readSint32("maxUnitWorkingFuture");
+		maxUnitWorkingFuture = readStaffing("maxUnitWorkingFuture");
 	desiredMaxUnitWorking = maxUnitWorking;
 
 	if(versionMinor>=FILE_FORMAT_VERSION_UNITS_FAILING_REQUIREMENTS_INT && versionMinor<FILE_FORMAT_VERSION_UNITS_FAILING_REQUIREMENTS_ARRAY)
@@ -730,8 +738,7 @@ void Building::loadCrossRef(GAGCore::InputStream *stream, BuildingsTypes *types,
 
 	if (versionMinor >= FILE_FORMAT_VERSION_SIMULATION_CONTINUATION)
 	{
-		GAGCore::BinaryInputStream::CheckedReads checked(stream);
-		desiredMaxUnitWorking = stream->readSint32("desiredMaxUnitWorking");
+		desiredMaxUnitWorking = readStaffing("desiredMaxUnitWorking");
 		oldPriority = stream->readSint32("oldPriority");
 		callListState = stream->readUint8("callListState");
 		if (callListState > 1) throw std::runtime_error("Invalid building call list state");
@@ -748,10 +755,14 @@ void Building::loadCrossRef(GAGCore::InputStream *stream, BuildingsTypes *types,
 			inUpgrade[i] = readListState("inUpgrade");
 			stream->readLeaveSection();
 		}
+		Sint64 totalWished = 0;
 		for (int i=0; i<MaterialSlotCount; ++i)
 		{
 			stream->readEnterSection(i);
 			wishedMaterials[i] = stream->readSint32("wishedResource");
+			totalWished += wishedMaterials[i];
+			if (totalWished < std::numeric_limits<Sint32>::min() || totalWished > std::numeric_limits<Sint32>::max())
+				throw std::runtime_error("Invalid saved material demand total");
 			stream->readLeaveSection();
 		}
 	}

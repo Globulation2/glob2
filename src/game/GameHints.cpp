@@ -3,7 +3,7 @@
 
 #include "GameHints.h"
 #include "ScriptNumber.h"
-#include "Stream.h"
+#include "BinaryStream.h"
 #include <stdexcept>
 #include <cassert>
 
@@ -128,22 +128,21 @@ void GameHints::encodeData(GAGCore::OutputStream* stream) const
 
 void GameHints::decodeData(GAGCore::InputStream* stream, Uint32 versionMinor)
 {
-	frozenValue.reset();
-	texts.clear();
-	hidden.clear();
-	scriptNumbers.clear();
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
+	GameHints restored;
 	stream->readEnterSection("GameHints");
 	Uint32 size = stream->readUint32("size");
 	if (size > 65536) throw std::runtime_error("Too many scenario entries");
 	for(unsigned int i=0; i<size; ++i)
 	{
 		stream->readEnterSection(i);
-		texts.push_back(stream->readText("text"));
-		hidden.push_back(stream->readUint8("hidden"));
-		scriptNumbers.push_back(stream->readUint8("scriptNumber"));
+		restored.texts.push_back(stream->readText("text"));
+		restored.hidden.push_back(stream->readUint8("hidden"));
+		restored.scriptNumbers.push_back(stream->readUint8("scriptNumber"));
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();
+	*this = std::move(restored);
 }
 
 

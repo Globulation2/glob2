@@ -98,6 +98,7 @@ void AICortex::init(Player* player)
 
 bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	this->player = player;
 	stream->readEnterSection("AICortex");
 	timer = stream->readUint32("timer");
@@ -204,7 +205,6 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 		policy.mlSwarmCaps_ = mode == 1;
 		policy.mlDecide_ = mode == 2;
 		if (mode) {
-			GAGCore::BinaryInputStream::CheckedReads checked(stream);
 			const auto size=stream->readUint32("policyBlobSize");
 			if (size == 0 || size > 1024*1024) return false;
 			std::vector<Uint8> blob(size);

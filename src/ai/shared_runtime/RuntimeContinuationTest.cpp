@@ -344,6 +344,33 @@ class RuntimeContinuationTest
     }
 
 public:
+    static void invalidBuildingOrder()
+    {
+        Game source(nullptr),target(nullptr);
+        setup(source);
+        setup(target);
+        auto& controller=runtime(source,0);
+        controller.getOrder();
+        AISharedRuntime::Runtime::OwnerObservationScope scope(controller);
+        controller.add_building_order(new AISharedRuntime::Construction::BuildingOrder(
+            AISharedRuntime::BuildingDemand::Feed, 1));
+        class InvalidDemandOutput : public BinaryOutputStream
+        {
+        public:
+            using BinaryOutputStream::BinaryOutputStream;
+            void writeUint32(Uint32 value, std::string_view name) override
+            {
+                BinaryOutputStream::writeUint32(
+                    name=="building_type" ? AISharedRuntime::BuildingDemand::Count : value, name);
+            }
+        };
+        auto* memory=new MemoryStreamBackend;
+        InvalidDemandOutput output(memory);
+        controller.save(&output);
+        BinaryInputStream input(new MemoryStreamBackend(memory->takeContents()));
+        CHECK_FALSE(runtime(target,0).load(&input,target.players[0],VERSION_MINOR));
+    }
+
     static void queuedTargetContinuation()
     {
         Game game(nullptr);setup(game);
@@ -665,6 +692,13 @@ public:
         CHECK(flags.get_flag(10,-1)==NOGBID);
         CHECK(flags.get_flag(35,-1)==flag->gid);
         CHECK(flags.get_flag(35,wrapped)==flag->gid);
+        auto* memory = new MemoryStreamBackend;
+        BinaryOutputStream output(memory);
+        registry.save(&output);
+        output.flush();
+        BinaryInputStream input(new MemoryStreamBackend(memory->getBuffer(), memory->getPosition()));
+        input.seekFromStart(0);
+        REQUIRE(registry.load(&input, world.game.players[0], VERSION_MINOR));
         flag->posY=0;
         registry.tick();
         CHECK(flags.get_flag(35,-1)==NOGBID);
@@ -674,6 +708,11 @@ public:
 };
 TEST_SUITE("RuntimeContinuation")
 {
+	TEST_CASE("runtime load respects a rejected building order")
+	{
+		glob2test::HeadlessGlobals globals;
+		RuntimeContinuationTest::invalidBuildingOrder();
+	}
 	TEST_CASE("gradient manager state survives binary and text round trips [save-format]")
 	{
 		glob2test::HeadlessGlobals globals;

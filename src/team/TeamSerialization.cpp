@@ -5,6 +5,7 @@
 #include "FileFormatVersions.h"
 #include "GameHeader.h"
 #include "MapHeader.h"
+#include "Map.h"
 #include "Building.h"
 #include "Team.h"
 #include "Unit.h"
@@ -12,6 +13,7 @@
 #include <BinaryStream.h>
 #include <stdexcept>
 #include <algorithm>
+#include <bitset>
 #include <memory>
 
 bool Team::load(GAGCore::InputStream *stream, BuildingsTypes *buildingstypes, Sint32 versionMinor)
@@ -22,6 +24,7 @@ bool Team::load(GAGCore::InputStream *stream, BuildingsTypes *buildingstypes, Si
 GAGCore::CooperativeTask Team::loadTask(GAGCore::InputStream *stream, BuildingsTypes *buildingstypes, Sint32 versionMinor)
 {
 	assert(stream);
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	assert(buildingsToBeDestroyed.size()==0);
 	buildingsTryToBuildingSiteRoom.clear();
 
@@ -130,6 +133,8 @@ GAGCore::CooperativeTask Team::loadTask(GAGCore::InputStream *stream, BuildingsT
 	me = stream->readUint32("me");
 	startPosX = stream->readSint32("startPosX");
 	startPosY = stream->readSint32("startPosY");
+	if (!Map::validSavedTileCoordinate(startPosX) || !Map::validSavedTileCoordinate(startPosY))
+		throw std::runtime_error("Invalid saved team start position");
 	startPosSet = stream->readSint32("startPosSet");
 	unitConversionLost = stream->readSint32("unitConversionLost");
 	unitConversionGained = stream->readSint32("unitConversionGained");
@@ -170,8 +175,7 @@ GAGCore::CooperativeTask Team::loadTask(GAGCore::InputStream *stream, BuildingsT
 
 	if (versionMinor >= FILE_FORMAT_VERSION_SIMULATION_CONTINUATION)
 	{
-		GAGCore::BinaryInputStream::CheckedReads checked(stream);
-		auto readBuildings = [&](auto& list, const char* name) {
+		auto readBuildings = [&](auto& list, const char* name, auto accepts) {
 			stream->readEnterSection(name);
 			const Uint32 count = stream->readUint32("count");
 			if (count > Building::MAX_COUNT) throw std::runtime_error("Invalid team building list size");
@@ -184,25 +188,38 @@ GAGCore::CooperativeTask Team::loadTask(GAGCore::InputStream *stream, BuildingsT
 				const Uint16 gid = stream->readUint16("gid");
 				if (gid >= Building::MAX_COUNT * Team::MAX_COUNT || Building::GIDtoTeam(gid) != teamNumber || !myBuildings[Building::GIDtoID(gid)])
 					throw std::runtime_error(std::string("Invalid team building list reference: ")+name+" team="+std::to_string(teamNumber)+" gid="+std::to_string(gid));
-				list.push_back(myBuildings[Building::GIDtoID(gid)]);
+				Building* building = myBuildings[Building::GIDtoID(gid)];
+				if (!accepts(*building))
+					throw std::runtime_error(std::string("Invalid building membership in ") + name);
+				list.push_back(building);
 				stream->readLeaveSection();
 			}
 			stream->readLeaveSection();
 		};
-		readBuildings(canFeedUnit, "canFeedUnit");
-		readBuildings(canHealUnit, "canHealUnit");
-		readBuildings(canExchange, "canExchange");
-		readBuildings(swarms, "swarms");
-		readBuildings(turrets, "turrets");
-		readBuildings(clearingFlags, "clearingFlags");
-		readBuildings(virtualBuildings, "virtualBuildings");
-		readBuildings(buildingsWaitingForDestruction, "buildingsWaitingForDestruction");
-		readBuildings(buildingsToBeDestroyed, "buildingsToBeDestroyed");
-		readBuildings(buildingsTryToBuildingSiteRoom, "buildingsTryToBuildingSiteRoom");
+		const auto anyBuilding = [](const Building&) { return true; };
+		readBuildings(canFeedUnit, "canFeedUnit", [](const Building& b) { return b.type->canFeedUnit; });
+		readBuildings(canHealUnit, "canHealUnit", [](const Building& b) { return b.type->canHealUnit; });
+		readBuildings(canExchange, "canExchange", [](const Building& b) { return b.type->canExchange; });
+		readBuildings(swarms, "swarms", [](const Building& b) { return !b.type->semantics.production.enabledUnits.empty(); });
+		readBuildings(turrets, "turrets", [](const Building& b) { return b.type->shootingRange != 0; });
+		readBuildings(clearingFlags, "clearingFlags", [](const Building& b) { return b.runtime->attractsRole(0); });
+		readBuildings(virtualBuildings, "virtualBuildings", [](const Building& b) { return b.type->isVirtual; });
+		readBuildings(buildingsWaitingForDestruction, "buildingsWaitingForDestruction", anyBuilding);
+
+		std::bitset<Building::MAX_COUNT> pendingDeletion;
+		readBuildings(buildingsToBeDestroyed, "buildingsToBeDestroyed", [&](const Building& b) {
+			const auto slot = Building::GIDtoID(b.gid);
+			if (pendingDeletion.test(slot) || b.buildingState != Building::DEAD ||
+				!b.unitsInside.empty() || !b.unitsWorking.empty())
+				return false;
+			pendingDeletion.set(slot);
+			return true;
+		});
+		readBuildings(buildingsTryToBuildingSiteRoom, "buildingsTryToBuildingSiteRoom", anyBuilding);
 		for (int i=0; i<NB_ABILITY; ++i)
 		{
 			stream->readEnterSection(i);
-			readBuildings(canUpgrade[i], "canUpgrade");
+			readBuildings(canUpgrade[i], "canUpgrade", [i](const Building& b) { return b.type->upgrade[i]; });
 			stream->readLeaveSection();
 		}
 		buildingsNeedingUnits.clear();
@@ -214,7 +231,7 @@ GAGCore::CooperativeTask Team::loadTask(GAGCore::InputStream *stream, BuildingsT
 			const Sint32 priority = stream->readSint32("priority");
 			if (priority < -1 || priority > 1) throw std::runtime_error("Invalid hiring priority");
 			if (buildingsNeedingUnits.count(priority)) throw std::runtime_error("Duplicate hiring priority");
-			readBuildings(buildingsNeedingUnits[priority], "buildings");
+			readBuildings(buildingsNeedingUnits[priority], "buildings", anyBuilding);
 			stream->readLeaveSection();
 		}
 	}

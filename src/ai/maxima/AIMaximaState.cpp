@@ -667,12 +667,13 @@ bool Maxima::loadDirector(GAGCore::InputStream* stream,
 
 bool Maxima::load(GAGCore::InputStream *stream, Player *player, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
     auto ownerObservation=context.scopeOwnerObservation();
 	if(versionMinor<115)
 		throw std::runtime_error("This Maxima save uses a retired strategy format");
 	ensure_strategy();
 	stream->readEnterSection("AIMaxima");
-	context.load(stream, versionMinor);
+	if (!context.load(stream, versionMinor)) return false;
 	const bool loaded=loadState(stream, player, versionMinor);
 	stream->readLeaveSection();
 	return loaded;

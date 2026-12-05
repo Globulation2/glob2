@@ -90,8 +90,9 @@ bool Story::conditionTester(const Game *game, int pc, bool readLevel, bool only)
 	
 	// if we want all unit over one level, sum
 	int val = 0;
+	if (readLevel && (level < 0 || level >= NB_BUILDING_LONG_LEVELS)) return false;
 	if (!only)
-		for (int i = level; i < 6; i++)
+		for (int i = level; i < NB_BUILDING_LONG_LEVELS; i++)
 			val += valueOfVariable(game, type, teamNumber, i);
 	else
 		val = valueOfVariable(game, type, teamNumber, level);
@@ -142,7 +143,9 @@ bool Story::areaContainsUnit(const Game *game, int &execLine) const
 	//A team number is given
 	if (at(execLine).type==SGSLToken::INT)
 	{
-		teamsToTestMask = Team::teamNumberToMask(at(execLine).value);
+		const int team = at(execLine).value;
+		if (team < 0 || team >= game->teamsCount()) return false;
+		teamsToTestMask = Team::teamNumberToMask(team);
 	}
 	//All of the enemies are given
 	else if (at(execLine).type==SGSLToken::S_ENEMY)
@@ -244,7 +247,9 @@ bool Story::waitConditionMet(Game *game)
 		case (SGSLToken::S_ISDEAD):
 		{
 			execLine++;
-			if (!game->teams[at(execLine).value]->isAlive)
+			const int team = at(execLine).value;
+			if (team < 0 || team >= game->teamsCount() || !game->teams[team]) return false;
+			if (!game->teams[team]->isAlive)
 			{
 				lineSelector = execLine;
 				return true;

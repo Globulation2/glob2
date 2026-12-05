@@ -655,6 +655,11 @@ TEST_SUITE("TurretTargeting")
                 game.configureTurretTargeting(delay,refresh,3,1);
                 GAGCore::BinaryInputStream in(new GAGCore::MemoryStreamBackend(bytes.data(),bytes.size()));
                 in.seekFromStart(0);
+                // A failed read must leave the fresh pipeline eligible for a retry.
+                GAGCore::BinaryInputStream shortInput(
+                    new GAGCore::MemoryStreamBackend(bytes.substr(0,bytes.size()-1)));
+                CHECK_FALSE(game.turretTargeting()->load(game,&shortInput,VERSION_MINOR));
+                CHECK(game.turretTargeting()->admissionPending(game,false));
                 REQUIRE(game.turretTargeting()->load(game,&in,VERSION_MINOR));
                 CHECK(game.turretTargeting()->entries(*turret)==entries);
                 CHECK_FALSE(game.turretTargeting()->admissionPending(game,false));

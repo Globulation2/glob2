@@ -34,11 +34,6 @@ namespace
 		return AdjustPriority::Medium;
 	}
 
-	bool savedBrushCoordinate(const Player* player, Uint32 value, int extent)
-	{
-		return player->map && extent > 0 && value < Uint32(extent) * 3u;
-	}
-
 	void apply_area_modification(Runtime& runtime, AreaType areatype,
 	                             const std::vector<position>& locations,
 	                             Uint8 mode)
@@ -322,9 +317,9 @@ bool AddArea::load(GAGCore::InputStream *stream, Player *player, Sint32 versionM
 	{
 		stream->readEnterSection(location_index);
 		// Stream reads must be sequenced: argument evaluation order varies by compiler.
-		const Uint32 x = stream->readUint32("posx");
-		const Uint32 y = stream->readUint32("posy");
-		if (!player->map || !savedBrushCoordinate(player, x, player->map->getW()) || !savedBrushCoordinate(player, y, player->map->getH())) return false;
+		const Sint32 x = static_cast<Sint32>(stream->readUint32("posx"));
+		const Sint32 y = static_cast<Sint32>(stream->readUint32("posy"));
+		if (!Map::validSavedTileCoordinate(x) || !Map::validSavedTileCoordinate(y)) return false;
 		locations[location_index] = position(x, y);
 		stream->readLeaveSection();
 	}
@@ -397,9 +392,9 @@ bool RemoveArea::load(GAGCore::InputStream *stream, Player *player, Sint32 versi
 	{
 		stream->readEnterSection(location_index);
 		// Stream reads must be sequenced: argument evaluation order varies by compiler.
-		const Uint32 x = stream->readUint32("posx");
-		const Uint32 y = stream->readUint32("posy");
-		if (!player->map || !savedBrushCoordinate(player, x, player->map->getW()) || !savedBrushCoordinate(player, y, player->map->getH())) return false;
+		const Sint32 x = static_cast<Sint32>(stream->readUint32("posx"));
+		const Sint32 y = static_cast<Sint32>(stream->readUint32("posy"));
+		if (!Map::validSavedTileCoordinate(x) || !Map::validSavedTileCoordinate(y)) return false;
 		locations[location_index] = position(x, y);
 		stream->readLeaveSection();
 	}

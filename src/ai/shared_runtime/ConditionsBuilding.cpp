@@ -171,7 +171,8 @@ bool EnemyBuildingDestroyed::load(GAGCore::InputStream *stream, Player *player, 
  if(versionMinor<FILE_FORMAT_VERSION_BUILDING_CATALOG) type=importLegacyBuildingId(*player->game,type,level,false);
 	const Uint32 posx=stream->readUint32("posx");
 	const Uint32 posy=stream->readUint32("posy");
-	if (!player->map || posx >= Uint32(player->map->getW()) || posy >= Uint32(player->map->getH())) return false;
+	if (!Map::validSavedTileCoordinate(static_cast<Sint32>(posx)) ||
+	    !Map::validSavedTileCoordinate(static_cast<Sint32>(posy))) return false;
 	location=position(posx, posy);
 	stream->readLeaveSection();
 	return true;

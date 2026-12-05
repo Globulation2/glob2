@@ -236,7 +236,8 @@ template <class U, class Set> void read(InputStream *s, size_t count, Set set)
 	static_assert(std::is_unsigned_v<U> && !std::is_same_v<U, bool>);
 	BinaryInputStream::CheckedReads checked(s);
 	std::vector<Uint8> payload;
-	for (size_t off = 0; off < count; off += blockSize)
+	std::vector<U> decoded;
+	for (size_t off = 0; off < count;)
 	{
 		const size_t n = std::min(blockSize, count - off);
 		const auto mode = s->readUint8("encoding");
@@ -248,37 +249,42 @@ template <class U, class Set> void read(InputStream *s, size_t count, Set set)
 		s->read(payload.data(), bytes, "payload");
 		size_t p = 0;
 		U previous = readWord<U>(payload, p);
-		set(off, previous);
-		for (size_t i = 1; i < n;)
+		if (mode == Raw || mode == Constant)
 		{
-			if (mode == Raw)
-			{
-				previous = readWord<U>(payload, p);
-				set(off + i++, previous);
-			}
-			else if (mode == Constant)
-				set(off + i++, previous);
-			else
+			// The exact payload size above accounts for every value in these modes.
+			set(off, previous);
+			for (size_t i = 1; i < n; ++i)
+				set(off + i, mode == Raw ? readWord<U>(payload, p) : previous);
+		}
+		else
+		{
+			// A delta block is only valid once its final token and byte count agree.
+			decoded.clear();
+			decoded.reserve(n);
+			decoded.push_back(previous);
+			while (decoded.size() < n)
 			{
 				const U z = readVarint<U>(payload, p);
 				if (!z)
 				{
 					const auto run = readVarint<Uint32>(payload, p);
-					if (!run || run > n - i)
+					if (!run || run > n - decoded.size())
 						fail();
-					for (size_t end = i + run; i < end; ++i)
-						set(off + i, previous);
+					decoded.insert(decoded.end(), run, previous);
 				}
 				else
 				{
 					const U difference = U(U(z >> 1) ^ U(U(0) - U(z & 1)));
 					previous = U(previous + difference);
-					set(off + i++, previous);
+					decoded.push_back(previous);
 				}
 			}
+			if (p != payload.size())
+				fail();
+			for (size_t i = 0; i < n; ++i)
+				set(off + i, decoded[i]);
 		}
-		if (p != payload.size())
-			fail();
+		off += n;
 	}
 }
 } // namespace GAGCore::PackedArray

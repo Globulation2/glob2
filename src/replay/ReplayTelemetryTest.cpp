@@ -79,7 +79,6 @@ void read(TelemetryStream &stream, const std::string &bytes)
 {
 	BinaryInputStream in(new MemoryStreamBackend(bytes.data(), bytes.size()));
 	in.seekFromStart(0);
-	BinaryInputStream::CheckedReads checked(&in);
 	stream.read(&in);
 	CHECK(in.getPosition() == bytes.size());
 }
@@ -132,6 +131,15 @@ TEST_SUITE("ReplayTelemetry")
 		moved = {};
 		CHECK(encoded(assigned) == bytes);
 	}
+	TEST_CASE("reader rejects invalid footer flag values")
+	{
+		auto bytes = legacyBytes(unusualFrames(), 128);
+		bytes[12] = 2;
+		TelemetryStream stream;
+		CHECK_THROWS(read(stream, bytes));
+		CHECK_FALSE(stream.available());
+	}
+
 	TEST_CASE("playback expands exact values stamps unavailability and reloaded history")
 	{
 		glob2test::HeadlessGlobals globals;

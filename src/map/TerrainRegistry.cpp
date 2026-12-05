@@ -390,6 +390,22 @@ std::optional<unsigned> TerrainRegistry::currentTerrainId(unsigned savedBuiltins
 		return saved - (TERRAIN_COUNT_BEFORE_CATALOGUE - BOULDERS);
 	return saved - savedBuiltins + TERRAIN_COUNT;
 }
+std::optional<unsigned> TerrainRegistry::firstSavedCustomId(std::string_view source)
+{
+	const auto catalog = parse(source);
+	const auto& terrains = catalog.at("terrains");
+	if (terrains.empty())
+		return std::nullopt;
+	const auto& id = terrains.front().at("id");
+	if (!id.is_number_integer() ||
+		(id.is_number_unsigned() && id.get<std::uint64_t>() >= Capacity))
+		throw std::invalid_argument("Invalid saved terrain ID");
+	const auto value = id.get<std::int64_t>();
+	if (value < 0 || value >= Capacity)
+		throw std::invalid_argument("Invalid saved terrain ID");
+	return static_cast<unsigned>(value);
+}
+
 std::shared_ptr<const TerrainRegistry> TerrainRegistry::deserialize(std::string_view source,
 																			  unsigned savedBuiltinCount)
 {

@@ -80,6 +80,25 @@ TEST_CASE("snapshot roundtrip owns independent descriptors and ignores runtime g
     CHECK(original.snapshotJson() == snapshot);
 }
 
+TEST_CASE("embedded sprite paths stay within the asset roots")
+{
+    BuildingsTypes registry;
+    registry.initLegacy();
+    const auto before = registry.snapshotJson();
+    const auto snapshot = nlohmann::json::parse(before);
+    for (const char* field : {"gameSprite", "miniSprite"})
+    {
+        for (const char* path : {"/tmp/unavailable-sprite", "data/NuL.png/sprite",
+                                "data/lpt\xc2\xb2/sprite"})
+        {
+            auto invalid = snapshot;
+            invalid["variants"][0]["properties"][field] = path;
+            CHECK_THROWS(registry.loadSnapshotJson(invalid.dump()));
+            CHECK(registry.snapshotJson() == before);
+        }
+    }
+}
+
 TEST_CASE("invalid catalog reports the rejected field and preserves the active catalog")
 {
     using Json = nlohmann::json;

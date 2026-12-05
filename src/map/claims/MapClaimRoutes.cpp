@@ -29,13 +29,18 @@ void saveIdentity(GAGCore::OutputStream* out, const RouteIdentity& identity)
     out->writeEnterSection("task"); write64(out, identity.task); out->writeLeaveSection();
     out->writeEnterSection("request"); write64(out, identity.request); out->writeLeaveSection();
 }
+bool validSavedOwner(Owner owner)
+{
+    const auto generation = owner >> 16;
+    return generation != 0 && generation <= UINT32_MAX && Uint16(owner) < MaximumStates;
+}
 RouteIdentity loadIdentity(GAGCore::InputStream* in)
 {
     RouteIdentity value;
     in->readEnterSection("owner"); value.unit = read64(in); in->readLeaveSection();
     in->readEnterSection("task"); value.task = read64(in); in->readLeaveSection();
     in->readEnterSection("request"); value.request = read64(in); in->readLeaveSection();
-    if (!value.request) throw std::runtime_error("Invalid active route request");
+    if (!value.request || !validSavedOwner(value.unit)) throw std::runtime_error("Invalid active route identity");
     return value;
 }
 void saveRoute(GAGCore::OutputStream* out, const Route& route)
@@ -490,6 +495,7 @@ void Map::loadActiveClaimRoutes(GAGCore::InputStream* stream, Sint32 versionMino
     if (recoveryCount > MaximumStates || (recoveryCount && !enabled)) throw std::runtime_error("Invalid recovery record count");
     for (unsigned i = 0; i < recoveryCount; ++i) {
         stream->readEnterSection(i); const auto owner = read64(stream); ClaimRecovery value;
+        if (!validSavedOwner(owner)) throw std::runtime_error("Invalid recovery owner");
         recoveryFields(value,[&](auto& field,const char* name){
             const auto next=stream->readUint32(name);using T=std::remove_reference_t<decltype(field)>;
             if(next>std::numeric_limits<T>::max())throw std::runtime_error("Invalid recovery field width");

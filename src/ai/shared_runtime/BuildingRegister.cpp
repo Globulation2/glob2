@@ -24,17 +24,12 @@ FlagMap::FlagMap(Runtime& runtime) : flagmap(runtime.player->map->getW()*runtime
 
 int FlagMap::cell(int x, int y) const
 {
-	const Map* map = runtime.player ? runtime.player->map : nullptr;
-	if (!map || width <= 0 || flagmap.empty())
+	if (width <= 0 || flagmap.empty())
 		return -1;
-	// An upgrade beside the edge stores a negative corner. The map folds that
-	// onto the opposite edge; this table has to use the same cell.
-	x = map->normalizeX(x);
-	y = map->normalizeY(y);
-	if (x >= width)
-		return -1;
-	const int index = y * width + x;
-	return size_t(index) < flagmap.size() ? index : -1;
+	// Both map dimensions are powers of two. Keep worker-side lookups on the
+	// register's captured dimensions when an upgrade straddles the map seam.
+	const int height = static_cast<int>(flagmap.size()) / width;
+	return (y & (height - 1)) * width + (x & (width - 1));
 }
 
 
@@ -179,7 +174,9 @@ bool BuildingRegister::load(GAGCore::InputStream *stream, Player *player, Sint32
 		Uint32 ypos=stream->readUint32("ypos");
 		Uint32 building_type=stream->readUint32("building_type");
 		Uint32 gid=stream->readUint32("gid");
-		if (!player->map || xpos >= Uint32(player->map->getW()) || ypos >= Uint32(player->map->getH())) return false;
+		// Historical writers store signed footprint corners in unsigned fields.
+		if (!Map::validSavedTileCoordinate(static_cast<Sint32>(xpos)) ||
+		    !Map::validSavedTileCoordinate(static_cast<Sint32>(ypos))) return false;
 		if (gid >= ::Building::MAX_COUNT * Team::MAX_COUNT || ::Building::GIDtoTeam(gid) != player->team->teamNumber) return false;
 		if(versionMinor<FILE_FORMAT_VERSION_BUILDING_CATALOG) {
    auto* building=player->team->myBuildings[::Building::GIDtoID(gid)];

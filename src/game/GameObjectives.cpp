@@ -4,7 +4,7 @@
 #include "GameObjectives.h"
 #include "FileFormatVersions.h"
 #include "ScriptNumber.h"
-#include "Stream.h"
+#include "BinaryStream.h"
 #include <stdexcept>
 #include <cassert>
 
@@ -245,31 +245,31 @@ void GameObjectives::encodeData(GAGCore::OutputStream* stream) const
 
 void GameObjectives::decodeData(GAGCore::InputStream* stream, Uint32 versionMinor)
 {
-	frozenValue.reset();
-	texts.clear();
-	hidden.clear();
-	completed.clear();
-	failed.clear();
-	types.clear();
-	scriptNumbers.clear();
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
+	GameObjectives restored;
+	restored.removeObjective(0);
 	stream->readEnterSection("GameObjectives");
 	Uint32 size = stream->readUint32("size");
 	if (size > 65536) throw std::runtime_error("Too many scenario entries");
 	for(unsigned int i=0; i<size; ++i)
 	{
 		stream->readEnterSection(i);
-		texts.push_back(stream->readText("text"));
-		hidden.push_back(stream->readUint8("hidden"));
-		completed.push_back(stream->readUint8("completed"));
+		restored.texts.push_back(stream->readText("text"));
+		restored.hidden.push_back(stream->readUint8("hidden"));
+		restored.completed.push_back(stream->readUint8("completed"));
 		if(versionMinor>=FILE_FORMAT_VERSION_BRIEFING_HINTS_OBJ_FAILED)
-			failed.push_back(stream->readUint8("failed"));
+			restored.failed.push_back(stream->readUint8("failed"));
 		else
-			failed.push_back(false);
-		types.push_back(static_cast<GameObjectiveType>(stream->readUint8("type")));
-		scriptNumbers.push_back(stream->readUint8("scriptNumber"));
+			restored.failed.push_back(false);
+		const auto type = stream->readUint8("type");
+		if (type > Invalid)
+			throw std::runtime_error("Invalid saved objective type");
+		restored.types.push_back(static_cast<GameObjectiveType>(type));
+		restored.scriptNumbers.push_back(stream->readUint8("scriptNumber"));
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();
+	*this = std::move(restored);
 }
 
 

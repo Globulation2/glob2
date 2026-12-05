@@ -13,7 +13,7 @@
 #include "Unit.h"
 #include "UnitConsts.h"
 #include "BuildingType.h"
-#include <Stream.h>
+#include <BinaryStream.h>
 
 #include "render/GameAnimations.h"
 #include "Team.h"
@@ -63,8 +63,8 @@ void Sector::save(GAGCore::OutputStream *stream)
 
 bool Sector::load(GAGCore::InputStream *stream, Game *game, Sint32 versionMinor)
 {
-	// destroy all actual bullets
-	free();
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
+	Sector restored(game);
 	// read the number of bullets
 	Uint32 bulletCount = stream->readCount("bulletCount");
 	// read all the bullets
@@ -77,12 +77,13 @@ bool Sector::load(GAGCore::InputStream *stream, Game *game, Sint32 versionMinor)
 			throw std::runtime_error("Invalid bullet target");
 		if (game && versionMinor >= FILE_FORMAT_VERSION_UNIT_CATALOG && loaded->unitDamage.size() != game->unitTypeCount())
 			throw std::runtime_error("Saved bullet damage table does not match unit catalog");
-		Bullet* bullet = loaded.release();
-		if (versionMinor >= FILE_FORMAT_VERSION_BUILDING_CATALOG) bullets.push_back(bullet);
-		else bullets.push_front(bullet);
+		if (versionMinor >= FILE_FORMAT_VERSION_BUILDING_CATALOG) restored.bullets.push_back(loaded.get());
+		else restored.bullets.push_front(loaded.get());
+		loaded.release();
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();
+	bullets.swap(restored.bullets);
 	this->game=game;
 	this->map=game ? &(game->map) : nullptr;
 	return true;

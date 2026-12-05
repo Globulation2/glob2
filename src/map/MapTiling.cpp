@@ -66,10 +66,10 @@ namespace MapTiling
 	{
 		MapInfo info;
 		std::unique_ptr<GAGCore::InputStream> in(new GAGCore::BinaryInputStream(glob2OpenMapOrSaveInputStreamBackend(*GAGCore::Toolkit::getFileManager(), fileName)));
-		if (in->isEndOfStream() || !info.header.load(in.get()) || !in->canSeek())
+		GAGCore::BinaryInputStream::CheckedReads checked(in.get());
+		if (!in->isValid() || in->isEndOfStream() || !info.header.load(in.get()) || !info.header.seekToMap(in.get()))
 			return info;
 		// the map section starts with its signature and the size shifts, see Map::load
-		in->seekFromStart(info.header.getMapOffset());
 		in->readEnterSection("Map");
 		char signature[4];
 		in->read(signature, 4, "signatureStart");

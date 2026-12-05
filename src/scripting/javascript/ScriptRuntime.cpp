@@ -108,15 +108,19 @@ struct Environment
 		JS_SetMaxStackSize(runtime, 256 * 1024);
 		JS_SetInterruptHandler(
 			runtime,
-			[](JSRuntime *, void *opaque) -> int
+			[](JSRuntime *, void *opaque, uint64_t units) -> int
 			{
 				auto &environment = *static_cast<Environment *>(opaque);
-				if (!environment.fuel)
+				if (units > environment.fuel)
+				{
+					environment.fuel = 0;
 					return 1;
-				--environment.fuel;
+				}
+				environment.fuel -= units;
 				return 0;
 			},
 			this);
+		JS_Glob2SetFuelCounter(runtime, &fuel);
 		ctx = JS_NewContextRaw(runtime);
 		if (!ctx)
 			throw HostFailure("Cannot create JavaScript context");
@@ -850,9 +854,10 @@ class GlobalsCodec
 			e.property(property, value, enumeration.keys[i].atom);
 			e.chargeNative(NativeFieldCost + 3 * NativeValueCost);
 			Value entry = Value::array();
-			entry.items = {Value(e.key(enumeration.keys[i].atom)),
-						   token(property.descriptor.value, depth + 1),
-						   Value(property.descriptor.flags & JS_PROP_C_W_E)};
+			entry.items.reserve(3);
+			entry.items.emplace_back(e.key(enumeration.keys[i].atom));
+			entry.items.push_back(token(property.descriptor.value, depth + 1));
+			entry.items.emplace_back(property.descriptor.flags & JS_PROP_C_W_E);
 			properties.items.push_back(std::move(entry));
 		}
 		node.set("properties", std::move(properties));
@@ -885,7 +890,10 @@ class GlobalsCodec
 	Value capture(JSValueConst root)
 	{
 		auto reference = token(root, 0);
-		return Value::object().set("root", std::move(reference)).set("nodes", std::move(nodes));
+		Value snapshot = Value::object();
+		snapshot.set("root", std::move(reference));
+		snapshot.set("nodes", std::move(nodes));
+		return snapshot;
 	}
 	JSValue restore(const Value &snapshot)
 	{

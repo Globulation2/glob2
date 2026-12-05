@@ -102,6 +102,10 @@ bool ReplayReader::loadReplay(GAGCore::InputStream *inputStream, bool skipToOrde
 		}
 		if (versionMinor >= FILE_FORMAT_VERSION_CUSTOM_AI)
 			telemetry.read(stream);
+		const auto footerEnd = stream->getPosition();
+		stream->seekFromEnd(0);
+		if (footerEnd != stream->getPosition())
+			throw std::ios_base::failure("Trailing bytes after replay footer");
 		stream->seekFromStart(pos);
 		stepsUntilNextOrder = stream->readUint32("replayStepCounter");
 		return true;

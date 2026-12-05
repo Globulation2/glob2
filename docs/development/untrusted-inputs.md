@@ -7,11 +7,34 @@ Defensive decoding and bounded resource use for maps, saves, replays and script 
 Treat serialized fields as untrusted before using them as indices, allocation
 sizes or runtime state. Map/save game and GUI decoding use checked binary reads;
 a short field raises an error instead of supplying partial or zero-filled state.
-Keep these scopes around the entire load, including legacy fields. Callers must
+Full, player-only and player-less game headers enable exact binary reads at
+their own entry points so standalone preflight gets the same checks. Keep
+these scopes around the entire load, including legacy fields. Callers must
 handle both a false result and a decoding exception, and must not run a partially
 loaded game. Map headers validate their team records, and entity loaders validate
 types, identities, levels and cross-references before using them. Map sector
-dimensions must match the dimensions derived from the terrain grid.
+dimensions must match the dimensions derived from the terrain grid. Packed delta
+blocks validate every token before delivering the block to the map or history
+loader. Fixed-width history readers check the consumed width after each row.
+Binary scalar conversion copies bytes through aligned values and preserves the
+existing wire order, including the two-word representation of eight-byte
+values. Sector loads stage projectiles until the entire sector has decoded.
+
+Player records must match their enclosing slot before the AI state is read.
+Entity coordinates retain signed legacy torus offsets with room for footprint
+and pixel arithmetic. Building loaders validate staffing and material-demand
+totals before hiring uses them. Team service and ability lists check each
+building against the capability that controls its membership. Final deletion entries must refer to distinct dead
+buildings with no workers or occupants. Other lists can retain repeated entries
+where the simulation preserves multiplicity.
+
+Saved camera coordinates are wrapped to the loaded map before rendering.
+Legacy text parsing rejects incomplete documents, skips comments iteratively,
+and only inherits fields from the named section. Campaign definitions bound mission and prerequisite counts
+to 65,536 per list and publish the replacement only after decoding succeeds.
+Objective, hint and JavaScript state readers also stage replacement state until
+validation is complete. Hiring observations and resource claim routes validate
+saved entity identifiers before converting them to team and slot indices.
 
 Names from headers are converted to a single portable filename component before
 download/save paths are built: separators, controls (including NUL), Windows

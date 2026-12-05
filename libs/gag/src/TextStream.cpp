@@ -83,9 +83,15 @@ namespace GAGCore
 	
 	void TextOutputStream::writeLeaveSection(size_t count)
 	{
-		level -= count;
-		printLevel();
-		printString("}\n");
+		if (count > level)
+			throw std::logic_error("Cannot close more text sections than are open");
+		while (count)
+		{
+			--count;
+			--level;
+			printLevel();
+			printString("}\n");
+		}
 	}
 	
 	// Parser for TextInputStream
@@ -116,7 +122,7 @@ namespace GAGCore
 			}
 		};
 		
-		int next;
+		int next = EOF;
 		bool pendingColon = false;
 		StreamBackend *stream;
 		Token token;
@@ -137,7 +143,7 @@ namespace GAGCore
 		
 		int nextChar(void)
 		{
-			next = stream->getChar();
+			next = stream->isEndOfStream() ? EOF : stream->getChar();
 			if 	(next == '\n')
 			{
 				column = 0;
@@ -155,35 +161,43 @@ namespace GAGCore
 				pendingColon = false;
 				return token = Token(Token::COLON);
 			}
-			if (!stream->isEndOfStream())
+			for (;;)
+			{
+				while (next == ' ' || next == '\t' || next == '\n' || next == '\r')
+					nextChar();
+				if (next != '/')
+					break;
+				if (nextChar() == '/')
+				{
+					while (next != EOF && next != '\n' && next != '\r')
+						nextChar();
+				}
+				else if (next == '*')
+				{
+					nextChar();
+					for (;;)
+					{
+						if (next == EOF)
+							return token = Token(Token::NONE);
+						if (next == '*')
+						{
+							if (nextChar() == '/')
+							{
+								nextChar();
+								break;
+							}
+						}
+						else
+							nextChar();
+					}
+				}
+				else
+					return token = Token(Token::NONE);
+			}
+			if (next != EOF)
 			{
 				switch (next)
 				{
-					case '/':
-					nextChar();
-					if (next == '/')
-					{
-						// single line comment
-						while ((next != '\n') && (next != '\r') && !stream->isEndOfStream())
-							nextChar();
-						while (((next == '\n') || (next == '\r')) && !stream->isEndOfStream())
-							nextChar();
-					}
-					else if (next == '*')
-					{
-						// multi line comment
-						nextChar();
-						while ((next != '*' || (nextChar(), next != '/')) && !stream->isEndOfStream())
-							nextChar();
-						nextChar();
-					}
-					else
-					{
-						std::cerr << "TextStream::lexer : error @ " << line << ':' << column << " : / or * expected" << std::endl;
-					}
-					token = nextToken();
-					break;
-					
 					case '{':
 					nextChar();
 					token = Token(Token::OPEN_BRACKET);
@@ -212,22 +226,15 @@ namespace GAGCore
 					case '"':
 					{
 						std::string tempValue;
-						while ((nextChar() != '"') && !stream->isEndOfStream())
+						while ((nextChar() != '"') && next != EOF)
 						{
 							tempValue += static_cast<std::string::value_type>(next);
 						}
+						if (next == EOF)
+							return token = Token(Token::NONE);
 						nextChar();
 						token = Token(Token::VAL, tempValue);
 					}
-					break;
-					
-					case ' ':
-					case '\t':
-					case '\n':
-					case '\r':
-					while (next==' ' || next=='\t' || next=='\r' || next=='\n') //std::isspace(next))
-						nextChar();
-					token = nextToken();
 					break;
 					
 					default:
@@ -254,7 +261,7 @@ namespace GAGCore
 						else
 						{
 							std::cerr << "TextStream::lexer : error @ " << line << ':' << column << " : character or number or . expected" << std::endl;
-							token = nextToken();
+							token = Token(Token::NONE);
 						}
 					}
 					break;
@@ -301,7 +308,7 @@ namespace GAGCore
 		
 		bool parse(std::map<std::string, std::string> *table)
 		{
-			if (stream->isEndOfStream())
+			if (next == EOF)
 				return false;
 				
 			std::vector<std::string> levels;
@@ -346,6 +353,7 @@ namespace GAGCore
 					else
 					{
 						std::cerr << "TextStream::parser : error @ " << line << ':' << column << " : bracket closed but none was opened" << std::endl;
+						return false;
 					}
 					nextToken();
 				}
@@ -354,6 +362,8 @@ namespace GAGCore
 					if (token.type == Token::OPEN_BRACKET)
 					{
 						// autovector entry
+						if (autovectors.empty())
+							return false;
 						std::ostringstream oss;
 						oss << autovectors.top()++;
 						id = oss.str();
@@ -416,17 +426,16 @@ namespace GAGCore
 						levels.push_back(id);
 						autovectors.push(0);
 						
-						// copy subkeys to actual
-						size_t len = copyPathSource.length();
-						for (std::map<std::string, std::string>::iterator i = table->begin(); i != table->end(); i++)
-						{
-							if (i->first.find(copyPathSource) == 0)
-							{
-								std::string copyPathSub = i->first.substr(len, i->first.length() - len);
-								(*table)[fullId + copyPathSub] = i->second;
-							}
-						}
-						
+						// Read the source range before inserting any inherited fields.
+						const std::string prefix = copyPathSource + ".";
+						auto first = table->lower_bound(prefix);
+						auto last = first;
+						while (last != table->end() && last->first.starts_with(prefix))
+							++last;
+						const std::vector<std::pair<std::string, std::string>> inherited(first, last);
+						for (const auto& [source, value] : inherited)
+							(*table)[fullId + source.substr(copyPathSource.size())] = value;
+
 						nextToken();
 						CHECK_NOT_EOF
 					}
@@ -452,7 +461,9 @@ namespace GAGCore
 	{
 		assert(backend);
 		Parser p(backend);
-		p.parse(&table);
+		valid = backend->isValid() && p.parse(&table);
+		if (!valid)
+			table.clear();
 	}
 	
 	void TextInputStream::readEnterSection(const std::string name)

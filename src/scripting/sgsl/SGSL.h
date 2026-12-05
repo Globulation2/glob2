@@ -9,6 +9,7 @@
 
 #pragma once
 #include "OwnerRandom.h"
+#include "EntityReferences.h"
 
 #include <set>
 
@@ -303,7 +304,7 @@ private:
 	void setAlliance(Game *game);
 	void summonUnits(Game *game);
 	void summonFlag(Game *game);
-	void destroyFlag();
+	void destroyFlag(Game *game);
 	bool waitConditionMet(Game *game);
 	bool areaContainsUnit(const Game *game, int &execLine) const;
 	int valueOfVariable(const Game *game, SGSLToken::TokenType type, int teamNumber, int level);
@@ -324,7 +325,7 @@ class Building;
 std::optional<int> mapAreaNumber(const Game *game, const std::string &name);
 
 typedef std::map<std::string, Area> AreaMap;
-typedef std::map<std::string, Building *> BuildingMap;
+using BuildingMap = std::map<std::string, BuildingRef>;
 
 class MapScriptSGSL
 {
@@ -395,6 +396,8 @@ private:
 	std::vector<Story> stories;
 
 	AreaMap areas;
+
+	bool decodeState(GAGCore::InputStream *stream, Game *game);
 
 	BuildingMap flags;
 };

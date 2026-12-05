@@ -669,7 +669,6 @@ int runMapCommand(const Cli::Request &cli)
 			if (!endsWithGz(inputPath) && std::filesystem::exists(inputPath + ".gz", exists))
 				inputPath += ".gz";
 			GAGCore::BinaryInputStream stream(GAGCore::openInflatingFileStreamBackend(inputPath));
-			stream.validateUntrusted();
 			if (stream.isEndOfStream() || !game.load(&stream))
 				throw std::runtime_error("Cannot load map/save: " + inputPath);
 		}

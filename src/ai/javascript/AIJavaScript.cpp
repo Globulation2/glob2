@@ -6,7 +6,7 @@
 #include "FileFormatVersions.h"
 #include "Order.h"
 #include "scripting/javascript/ScriptOrders.h"
-#include "Stream.h"
+#include "BinaryStream.h"
 #include <iostream>
 #include <algorithm>
 #include <cstring>
@@ -32,6 +32,7 @@ AIJavaScript::AIJavaScript(Player *p)
 }
 bool AIJavaScript::load(GAGCore::InputStream *s, Player *, Sint32 version)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(s);
 	observationTick = player->game->stepCounter;
 	if (version < FILE_FORMAT_VERSION_JAVASCRIPT ||
 		(profile == 2 && version < FILE_FORMAT_VERSION_CUSTOM_AI))
@@ -39,17 +40,23 @@ bool AIJavaScript::load(GAGCore::InputStream *s, Player *, Sint32 version)
 	s->readEnterSection("JavaScriptAI");
 	if (s->readUint32("profile") != profile)
 		throw std::runtime_error("Unsupported JavaScript AI profile");
-	runtime->discard();
-	state = Script::Value::decode(s->readText("state"));
-	initialized = s->readUint8("initialized");
-	disabled = s->readUint8("disabled");
-	error = s->readText("error");
-	if (error.size() > 16384)
+	auto restoredState = Script::Value::decode(s->readText("state"));
+	const auto restoredInitialized = s->readUint8("initialized");
+	const auto restoredDisabled = s->readUint8("disabled");
+	if (restoredInitialized > 1 || restoredDisabled > 1)
+		throw std::runtime_error("Invalid JavaScript AI state flags");
+	auto restoredError = s->readText("error");
+	if (restoredError.size() > 16384)
 		throw std::runtime_error("Oversized script diagnostic");
 	observations.load(s, version);
 	if (profile == 2)
 		services->load(Script::Value::decode(s->readText("services")));
 	s->readLeaveSection();
+	runtime->discard();
+	state = std::move(restoredState);
+	initialized = restoredInitialized != 0;
+	disabled = restoredDisabled != 0;
+	error = std::move(restoredError);
 	return true;
 }
 void AIJavaScript::save(GAGCore::OutputStream *s)

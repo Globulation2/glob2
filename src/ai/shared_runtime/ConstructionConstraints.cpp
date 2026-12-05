@@ -305,7 +305,7 @@ bool SinglePosition::load(GAGCore::InputStream *stream, Player *player, Sint32 v
 	stream->readEnterSection("SinglePosition");
 	posx = stream->readSint32("posx");
 	posy = stream->readSint32("posy");
-	if (!player->map || !player->map->nearX(posx) || !player->map->nearY(posy)) return false;
+	if (!Map::validSavedTileCoordinate(posx) || !Map::validSavedTileCoordinate(posy)) return false;
 	stream->readLeaveSection();
 	return true;
 }

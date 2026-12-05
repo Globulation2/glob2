@@ -23,7 +23,7 @@
 #include <locale>
 #include <sstream>
 #include <stdexcept>
-#include <Stream.h>
+#include <BinaryStream.h>
 #include "FileFormatVersions.h"
 #include "Team.h"
 
@@ -241,6 +241,7 @@ void AI::initializeRandom()
 
 bool AI::load(GAGCore::InputStream *stream, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	randomInitialized = false;
 	decisionTelemetry.reset();
 	resumeTelemetry = true;

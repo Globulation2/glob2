@@ -158,6 +158,19 @@ void testTruncatedStream()
 
 TEST_SUITE("WinningConditionDecode")
 {
+	TEST_CASE("TruncatedConditionPayload")
+	{
+		auto* memory = new MemoryStreamBackend;
+		BinaryOutputStream output(memory);
+		WinningConditionSuddenDeath original;
+		original.endStepTick = 12345;
+		original.encodeData(&output);
+		auto bytes = memory->takeContents();
+		bytes.pop_back();
+		BinaryInputStream input(new MemoryStreamBackend(std::move(bytes)));
+		CHECK_THROWS_AS(WinningCondition::getWinningCondition(&input, 100), std::ios_base::failure);
+	}
+
 	TEST_CASE("RoundTrip") { testRoundTrip(); }
 	TEST_CASE("SuddenDeathRoundTrip") { testSuddenDeathRoundTrip(); }
 	TEST_CASE("UnknownTypeTag") { testUnknownTypeTag(); }

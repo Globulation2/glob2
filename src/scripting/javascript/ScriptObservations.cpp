@@ -518,7 +518,7 @@ Value ObservationReader::query(const std::string &name, const std::vector<Value>
                     .set("relocatable", b.semantics.relocatable).set("occupiesGround", b.semantics.occupiesGround)
                     .set("repairable", b.semantics.repairable).set("regeneration", b.semantics.regenerationPerTick)
                     .set("feeding", service(b.semantics.feeding)).set("healing", service(b.semantics.healing))
-                    .set("training", training).set("production", production)
+                    .set("training", std::move(training)).set("production", std::move(production))
                     .set("capabilities", buildingCapabilities(world(), i))
                     .set("projectileDamage", numbers(b.semantics.projectileDamage.data(), NB_UNIT_TYPE))
                     .set("projectileRange", b.shootingRange).set("projectileSpeed", b.shootSpeed).set("projectileRhythm", b.shootRhythm)

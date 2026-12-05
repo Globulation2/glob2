@@ -126,9 +126,8 @@ void MapThumbnail::loadFromMap(const std::string &filename)
 		if (!stream.isValid() || stream.isEndOfStream() || !stream.canSeek())
 			return;
 		MapHeader header;
-		if (!header.load(&stream))
+		if (!header.load(&stream) || !header.seekToMap(&stream))
 			return;
-		stream.seekFromStart(header.getMapOffset());
 		Map map;
 		if (!map.load(&stream, header))
 			return;

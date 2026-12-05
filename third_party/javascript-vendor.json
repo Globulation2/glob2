@@ -36,7 +36,9 @@
         "patches/quickjs-ng-0001-profile.patch",
         "patches/quickjs-ng-0002-second-pass.patch",
         "patches/quickjs-ng-0003-persistent-globals.patch",
-        "patches/quickjs-ng-0004-generator-imports.patch"
+        "patches/quickjs-ng-0004-generator-imports.patch",
+        "patches/quickjs-ng-0005-bulk-fuel.patch",
+        "patches/quickjs-ng-0006-inline-fuel.patch"
       ]
     },
     {

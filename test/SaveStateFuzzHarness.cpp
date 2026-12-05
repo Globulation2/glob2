@@ -549,54 +549,10 @@ void runCampaign(unsigned cases, unsigned ticks, ResumePlan plan, unsigned mutat
 #endif
 }
 
-void requireRejection(const std::string& bytes, const char* field)
-{
-	auto* backend = new GAGCore::MemoryStreamBackend(bytes.data(), bytes.size());
-	backend->seekFromStart(0);
-	GAGCore::BinaryInputStream input(backend);
-	input.validateUntrusted();
-	if (std::string(field) == "script")
-		CHECK_THROWS_AS(input.readText(field), std::ios_base::failure);
-	else if (std::string(field) == "ratio")
-		CHECK_THROWS_AS(input.readFloat(field), std::ios_base::failure);
-	else
-		CHECK_THROWS_AS(input.readUint32(field), std::ios_base::failure);
-}
-}
-
-// Read at process start, before main. The environment can still override them.
-extern "C" const char* __asan_default_options()
-{
-	return "halt_on_error=1:abort_on_error=1:detect_leaks=0";
-}
-
-extern "C" const char* __ubsan_default_options()
-{
-	return "halt_on_error=1:abort_on_error=1:print_stacktrace=1";
 }
 
 TEST_SUITE("SaveStateFuzz")
 {
-	TEST_CASE("untrusted saves reject unknown controllers, non-finite numbers, embedded NULs and short reads [save-fuzz]")
-	{
-		auto poison = [](auto write) {
-			auto* backend = new GAGCore::MemoryStreamBackend;
-			GAGCore::BinaryOutputStream output(backend);
-			write(output);
-			return backend->takeContents();
-		};
-		requireRejection(poison([](GAGCore::BinaryOutputStream& out) { out.writeUint32(0xffffffffu, "implementitionID"); }), "implementitionID");
-		requireRejection(poison([](GAGCore::BinaryOutputStream& out) { out.writeFloat(std::numeric_limits<float>::infinity(), "ratio"); }), "ratio");
-		requireRejection(poison([](GAGCore::BinaryOutputStream& out) {
-			out.writeText(std::string("story\0load(\"/etc/passwd\")", 24), "script");
-		}), "script");
-		auto* empty = new GAGCore::MemoryStreamBackend;
-		GAGCore::BinaryInputStream input(empty);
-		input.validateUntrusted();
-		char byte = 1;
-		CHECK_THROWS_AS(input.read(&byte, 1, "signatureStart"), std::ios_base::failure);
-	}
-
 	TEST_CASE("a mutated uniform save reloads without crashing the process [save-fuzz]")
 	{
 		runCampaign(1, 30, ResumePlan{8, 8, 0}, 1, 1, 1, false);

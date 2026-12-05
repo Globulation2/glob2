@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2001-2004 Stephane Magnenat & Luc-Olivier de Charrière
 
-#include <Stream.h>
+#include <BinaryStream.h>
 #include "Building.h"
 #include "Map.h"
 #include <algorithm>
@@ -600,6 +600,7 @@ template<class Archive> void projectSnapshot(Archive& archive, AICastor::Project
 
 bool AICastor::load(GAGCore::InputStream *stream, Player *player, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	init(player);
 	assert(game);
 	
@@ -620,6 +621,11 @@ bool AICastor::load(GAGCore::InputStream *stream, Player *player, Sint32 version
 	{
 		SnapshotReader archive{stream};
 		snapshot(archive,*this,aiFileVersion<4);
+		if (strategy.warLevelTrigger < 0 || strategy.warLevelTrigger > NB_UNIT_LEVELS)
+		{
+			stream->readLeaveSection();
+			return false;
+		}
 		const Uint32 count=stream->readUint32("projects");
 		if (count>4096) { stream->readLeaveSection(); return false; }
 		for (Uint32 i=0; i<count; ++i)

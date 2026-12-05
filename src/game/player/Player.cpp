@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2001-2004 Stephane Magnenat & Luc-Olivier de Charrière
 
-#include <Stream.h>
+#include <BinaryStream.h>
+#include <stdexcept>
 
 #include "FileFormatVersions.h"
 #include "Player.h"
@@ -21,8 +22,8 @@ Player::Player()
 Player::Player(GAGCore::InputStream *stream, Team *teams[Team::MAX_COUNT], Sint32 versionMinor)
 :Player()
 {
-	bool success=load(stream, teams, versionMinor);
-	assert(success);
+	if (!load(stream, teams, versionMinor))
+		throw std::runtime_error("Invalid saved player");
 }
 
 Player::Player(Sint32 number, const std::string& name, Team *team, PlayerType type)
@@ -97,8 +98,9 @@ void Player::setBasePlayer(const BasePlayer *initial, Team *teams[Team::MAX_COUN
 	}
 };
 
-bool Player::load(GAGCore::InputStream *stream, Team *teams[Team::MAX_COUNT], Sint32 versionMinor)
+bool Player::load(GAGCore::InputStream *stream, Team *teams[Team::MAX_COUNT], Sint32 versionMinor, int expectedSlot)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	if (game) game->cancelAI(number);
 	stream->readEnterSection("Player");
 	char signature[FILE_SIG_LEN];
@@ -123,6 +125,13 @@ bool Player::load(GAGCore::InputStream *stream, Team *teams[Team::MAX_COUNT], Si
 	if (!success)
 	{
 		fprintf(stderr, "Player::load: Error during BasePlayer load\n");
+		stream->readLeaveSection();
+		return false;
+	}
+
+	// The AI loader uses the player number as a live scheduler slot.
+	if (expectedSlot >= 0 && number != expectedSlot)
+	{
 		stream->readLeaveSection();
 		return false;
 	}

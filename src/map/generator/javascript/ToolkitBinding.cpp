@@ -58,18 +58,22 @@ void Binding::initializeRuntime()
 	JS_SetMaxStackSize(runtime, 512 * 1024);
 	JS_SetInterruptHandler(
 		runtime,
-		[](JSRuntime *, void *opaque) -> int
+		[](JSRuntime *, void *opaque, uint64_t units) -> int
 		{
 			auto &e = *static_cast<Binding *>(opaque);
-			if (!e.fuel || e.exhausted)
+			if (e.exhausted)
+				return 1;
+			if (units > e.fuel)
 			{
+				e.fuel = 0;
 				e.exhaust(Exhaustion::InterpreterWork);
 				return 1;
 			}
-			--e.fuel;
+			e.fuel -= units;
 			return 0;
 		},
 		this);
+	JS_Glob2SetFuelCounter(runtime, &fuel);
 	ctx = JS_NewContextRaw(runtime);
 	if (!ctx)
 		throw ResourceError("Cannot create generation context");
@@ -214,6 +218,7 @@ void Binding::exhaust(Exhaustion cause)
 	if (exhaustion == Exhaustion::None)
 		exhaustion = cause;
 	exhausted = true;
+	JS_Glob2SetFuelCounter(runtime, nullptr);
 }
 const char *Binding::exhaustionMessage() const
 {

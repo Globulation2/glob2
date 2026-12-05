@@ -13,11 +13,12 @@
 #include <map>
 #include <cassert>
 #include <cstring>
+#include <limits>
 #include "FileManager.h"
 #include <BinaryStream.h>
 #include <TextStream.h>
+#include <TextShape.h>
 #include <PackedArray.h>
-#include <nlohmann/json.hpp>
 
 MapHeader::MapHeader()
 {
@@ -216,6 +217,20 @@ Uint32 MapHeader::getMapOffset() const
 	return mapOffset;
 }
 
+bool MapHeader::seekToMap(GAGCore::InputStream *stream) const
+{
+	if (!stream->canSeek() || !mapOffset || mapOffset > std::numeric_limits<int>::max())
+		return false;
+	const auto position = stream->getPosition();
+	if (mapOffset < position)
+		return false;
+	stream->seekFromStart(static_cast<int>(mapOffset));
+	if (stream->getPosition() == mapOffset)
+		return true;
+	stream->seekFromStart(static_cast<int>(position));
+	return false;
+}
+
 
 
 void MapHeader::setMapOffset(Uint32 newMapOffset)
@@ -378,10 +393,7 @@ std::string glob2NameToFilename(const std::string& dir, const std::string& name,
 		if (static_cast<unsigned char>(c) <= 32 || c == '/' || c == '\\' ||
 			c == ':' || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|') c = '_';
 	if (fileName.empty()) fileName = "unnamed";
-	std::string stem = fileName.substr(0, fileName.find('.'));
-	for (char& c : stem) if (c >= 'a' && c <= 'z') c -= 'a' - 'A';
-	if (stem == "CON" || stem == "PRN" || stem == "AUX" || stem == "NUL" ||
-		(stem.size() == 4 && (stem.compare(0,3,"COM") == 0 || stem.compare(0,3,"LPT") == 0) && stem[3] >= '1' && stem[3] <= '9'))
+	if (GAGCore::TextShape::windowsDeviceComponent(fileName))
 		fileName.insert(fileName.begin(), '_');
 	std::string fullFileName = dir;
 	fullFileName += DIR_SEPARATOR + fileName;
@@ -466,16 +478,15 @@ void MapHeader::resolveGrowthLayout(GAGCore::InputStream *stream)
 		historicalGrowthLayout = text->hasField("Map.undermap");
 		return;
 	}
-	if (!stream->canSeek() || !mapOffset)
-		throw std::runtime_error("Missing map offset for historical layout resolution");
 	const auto saved = stream->getPosition();
+	if (!seekToMap(stream))
+		throw std::runtime_error("Invalid map offset for historical layout resolution");
 	struct Restore
 	{
 		GAGCore::InputStream *stream;
-		size_t position;
+		int position;
 		~Restore() { stream->seekFromStart(position); }
-	} restore{stream, saved};
-	stream->seekFromStart(mapOffset);
+	} restore{stream, static_cast<int>(saved)};
 	char magic[4];
 	stream->read(magic, 4, "signatureStart");
 	if (std::memcmp(magic, "MapB", 4))
@@ -499,17 +510,16 @@ void MapHeader::resolveGrowthLayout(GAGCore::InputStream *stream)
 		}
 		return data;
 	};
-	const auto terrains = nlohmann::json::parse(chunks(TerrainRegistry::MaximumDefinitionBytes)).at("terrains");
+	const auto first = TerrainRegistry::firstSavedCustomId(chunks(TerrainRegistry::MaximumDefinitionBytes));
 	stream->readUint32("terrainSeed");
 	chunks(ResourceRegistry::MaximumDefinitionBytes);
-	if (!terrains.empty())
+	if (first)
 	{
 		// Vertex terrain removed two built-in shore types. Custom IDs therefore
 		// start at 29 in released saves and at 31 in the historical growth branch.
-		const auto first = terrains.at(0).at("id").get<unsigned>();
-		if (first != 29 && first != 31)
+		if (*first != 29 && *first != 31)
 			throw std::runtime_error("Unknown historical terrain catalog");
-		historicalGrowthLayout = first == 31;
+		historicalGrowthLayout = *first == 31;
 		return;
 	}
 	const auto artwork = stream->readUint32("length");
