@@ -25,6 +25,36 @@ namespace GAGCore::TextShape
 		return true;
 	}
 
+	// Win32 recognizes DOS devices by their case-insensitive basename even
+	// when a path supplies an extension.
+	constexpr bool windowsDeviceComponent(std::string_view component)
+	{
+		auto stem = component.substr(0, component.find('.'));
+		while (!stem.empty() && stem.back() == ' ')
+			stem.remove_suffix(1);
+		const auto equals = [](std::string_view text, std::string_view upper)
+		{
+			if (text.size() != upper.size())
+				return false;
+			for (std::size_t i = 0; i < text.size(); ++i)
+			{
+				const char ch = asciiLower(text[i]) ? char(text[i] - ('a' - 'A')) : text[i];
+				if (ch != upper[i])
+					return false;
+			}
+			return true;
+		};
+		if (equals(stem, "CON") || equals(stem, "PRN") || equals(stem, "AUX") ||
+			equals(stem, "NUL") || equals(stem, "CONIN$") || equals(stem, "CONOUT$"))
+			return true;
+		const auto prefix = stem.substr(0, 3);
+		if (!equals(prefix, "COM") && !equals(prefix, "LPT"))
+			return false;
+		const auto digit = stem.substr(3);
+		return (digit.size() == 1 && digit.front() >= '1' && digit.front() <= '9') ||
+			digit == "\xc2\xb9" || digit == "\xc2\xb2" || digit == "\xc2\xb3";
+	}
+
 	// Exactly `length` characters of [0-9a-f].
 	constexpr bool lowerHex(std::string_view text, std::size_t length)
 	{

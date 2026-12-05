@@ -11,7 +11,7 @@
 #include <type_traits>
 #include <utility>
 
-#include "Stream.h"
+#include "BinaryStream.h"
 
 MapScript::MapScript(Game* game, ClientCommandSink* client):
 	usl(game, client), game(game), client(client)
@@ -44,8 +44,9 @@ void MapScript::encodeData(GAGCore::OutputStream* stream) const
 
 bool MapScript::decodeData(GAGCore::InputStream* stream, Uint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("MapScript");
-	script = stream->readText("script");
+	auto source = stream->readText("script");
 	const Uint8 rawMode = stream->readUint8("mode");
 	if (rawMode != static_cast<Uint8>(USL) &&
 		(versionMinor < FILE_FORMAT_VERSION_JAVASCRIPT || rawMode != static_cast<Uint8>(JavaScript)))
@@ -54,21 +55,25 @@ bool MapScript::decodeData(GAGCore::InputStream* stream, Uint32 versionMinor)
 		stream->readLeaveSection();
 		return false;
 	}
-	mode = static_cast<MapScriptMode>(rawMode);
-	if(mode==JavaScript)
+	MapScript restored(game, client);
+	restored.script = std::move(source);
+	restored.mode = static_cast<MapScriptMode>(rawMode);
+	if (restored.mode == JavaScript)
 	{
-		javascript.validate(script);javascript.load(stream);
+		restored.javascript.validate(restored.script);
+		restored.javascript.load(stream);
 	}
 	else
 	{
-		if (!usl.compileCode(script))
+		if (!restored.usl.compileCode(restored.script))
 		{
 			stream->readLeaveSection();
 			return false;
 		}
-		usl.decodeData(stream, versionMinor);
+		restored.usl.decodeData(stream, versionMinor);
 	}
 	stream->readLeaveSection();
+	swapState(restored);
 	return true;
 }
 
@@ -146,6 +151,12 @@ std::unique_ptr<MapScript> MapScript::prepareSource(MapScriptMode newMode,
 
 void MapScript::commitPrepared(MapScript& candidate) noexcept
 {
+	swapState(candidate);
+	setMapScriptMode(mode);
+}
+
+void MapScript::swapState(MapScript& candidate) noexcept
+{
 	assert(game == candidate.game && client == candidate.client);
 	static_assert(std::is_nothrow_swappable_v<Script::JavaScriptMap>);
 	static_assert(std::is_nothrow_swappable_v<MapScriptError>);
@@ -154,7 +165,6 @@ void MapScript::commitPrepared(MapScript& candidate) noexcept
 	std::swap(javascript, candidate.javascript);
 	std::swap(jsError, candidate.jsError);
 	std::swap(mode, candidate.mode);
-	setMapScriptMode(mode);
 }
 
 const MapScriptError& MapScript::getError() const

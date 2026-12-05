@@ -136,8 +136,9 @@ GAGCore::CooperativeTask GameGUI::loadTask(GAGCore::InputStream *stream, bool ig
 				co_return false;
 			}
 
-			viewportX = stream->readSint32("viewportX");
-			viewportY = stream->readSint32("viewportY");
+			// The camera lives on the map torus. Normalize before pixel arithmetic.
+			viewportX = stream->readSint32("viewportX") & game.map.getMaskW();
+			viewportY = stream->readSint32("viewportY") & game.map.getMaskH();
 
 			hiddenGUIElements = stream->readUint32("hiddenGUIElements");
 			if (game.mapHeader.getVersionMinor()<FILE_FORMAT_VERSION_BUILDING_CATALOG)

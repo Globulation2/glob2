@@ -4,6 +4,7 @@
 #include <PerformanceTelemetry.h>
 #include "Map.h"
 #include <iostream>
+#include <limits>
 #include <sstream>
 #include <locale>
 #include <stdexcept>
@@ -313,7 +314,7 @@ GAGCore::CooperativeTask Game::loadTask(GAGCore::InputStream *stream,SaveLoadPro
 		stream->readEnterSection(i);
         co_await GAGCore::CooperativeTask::checkpoint("[Loading players]");
 		players[i]=new Player();
-		if (!players[i]->load(stream, teams, versionMinor)) co_return false;
+		if (!players[i]->load(stream, teams, versionMinor, i)) co_return false;
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();
@@ -738,7 +739,13 @@ void Game::save(GAGCore::OutputStream *stream, bool fileIsAMap, const std::strin
 		}
 	} mapHeaderRestore(mapHeader,dynamic_cast<GAGCore::DeferredStream*>(stream)!=nullptr);
 
-	Uint32 mapHeaderOffset = stream->getPosition();
+	const auto saveOffset = [stream]() {
+		const auto position = stream->getPosition();
+		if (position > std::numeric_limits<int>::max())
+			throw std::ios_base::failure("Save position exceeds the supported seek range");
+		return static_cast<int>(position);
+	};
+	const auto mapHeaderOffset = saveOffset();
 	mapHeader.setMapName(name);
 	mapHeader.setIsSavedGame(!fileIsAMap);
 	mapHeader.requiredResourceExperiments = map.requiredResourceExperiments();
@@ -796,7 +803,7 @@ void Game::save(GAGCore::OutputStream *stream, bool fileIsAMap, const std::strin
 
 	///Save the map offset to the header, before we save the map
 	///Then, save the map
-	mapHeader.setMapOffset(stream->getPosition());
+	mapHeader.setMapOffset(saveOffset());
 	map.save(stream);
 	stream->write(FILE_SIG_GAME_MAP, FILE_SIG_LEN, "signatureAfterMap");
 
@@ -890,7 +897,7 @@ void Game::save(GAGCore::OutputStream *stream, bool fileIsAMap, const std::strin
 	///offset has been set.
 	if (stream->canSeek())
 	{
-		Uint32 position = stream->getPosition();
+		const auto position = saveOffset();
 		stream->seekFromStart(mapHeaderOffset);
 		mapHeader.save(stream);
 		stream->seekFromStart(position);

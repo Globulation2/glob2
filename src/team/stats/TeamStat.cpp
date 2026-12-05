@@ -978,6 +978,7 @@ int TeamStats::getStarvingUnits() const
 
 bool TeamStats::load(GAGCore::InputStream *stream, Sint32 versionMinor,bool privateAdaptive174)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
     winProbabilityHistory.clear();
     winProbabilityModel.clear();
     prestigeNeededHistory.clear();
@@ -986,10 +987,8 @@ bool TeamStats::load(GAGCore::InputStream *stream, Sint32 versionMinor,bool priv
     displaySnapshot.reset();
     historySnapshot.reset();
 	stream->readEnterSection("TeamStats");
-	Uint32 size=0;
-	size=stream->readCount("size");
-
-	bool stop=false;
+	const auto size=stream->readCount("size");
+	std::vector<EndOfGameStat> restoredEndStats;
 	
     const auto readEnd=[&](GAGCore::InputStream* stream,size_t i)
     {
@@ -1003,8 +1002,7 @@ bool TeamStats::load(GAGCore::InputStream *stream, Sint32 versionMinor,bool priv
 		hp = stream->readSint32("EndOfGameStat::TYPE_HP");
 		attack = stream->readSint32("EndOfGameStat::TYPE_ATTACK");
 		defense = stream->readSint32("EndOfGameStat::TYPE_DEFENSE");
-		if(!stop)
-			endOfGameStats.push_back(EndOfGameStat(units, buildings, prestige, hp, attack, defense));
+		restoredEndStats.emplace_back(units, buildings, prestige, hp, attack, defense);
 		stream->readLeaveSection();
     };
     if(versionMinor>=FILE_FORMAT_VERSION_COMPACT_STATE && GAGCore::PackedArray::binary(stream))
@@ -1012,7 +1010,6 @@ bool TeamStats::load(GAGCore::InputStream *stream, Sint32 versionMinor,bool priv
     else for(unsigned i=0;i<size;++i) readEnd(stream,i);
     if (versionMinor >= FILE_FORMAT_VERSION_LIVE_TEAM_STATS)
     {
-        GAGCore::BinaryInputStream::CheckedReads checkedReads(stream);
         statsIndex = stream->readSint32("statsIndex");
         smoothedIndex = stream->readSint32("smoothedIndex");
         if (statsIndex < 0 || statsIndex >= STATS_SIZE ||
@@ -1065,7 +1062,6 @@ bool TeamStats::load(GAGCore::InputStream *stream, Sint32 versionMinor,bool priv
 
 	if (versionMinor >= FILE_FORMAT_VERSION_GAMEPLAY_STATS)
 	{
-		GAGCore::BinaryInputStream::CheckedReads checked(stream);
 		coverageStartTick = stream->readUint32("coverageStartTick");
 		measurementFields(stream, editMeasurements(), versionMinor,privateAdaptive174);
 		const Uint32 count = stream->readUint32("measurementCount");
@@ -1145,7 +1141,6 @@ bool TeamStats::load(GAGCore::InputStream *stream, Sint32 versionMinor,bool priv
     } else {collectionEnabled=false;sourceTick=publishedTick=editMeasurements().tick;}
     if (versionMinor >= FILE_FORMAT_VERSION_WIN_PROBABILITY_HISTORY)
     {
-        GAGCore::BinaryInputStream::CheckedReads checked(stream);
         stream->readEnterSection("winProbability");
         winProbabilityModel = stream->readText("model");
         const auto count = stream->readCount("size");
@@ -1166,7 +1161,6 @@ bool TeamStats::load(GAGCore::InputStream *stream, Sint32 versionMinor,bool priv
     }
     if (versionMinor >= FILE_FORMAT_VERSION_PRESTIGE_NEEDED)
     {
-        GAGCore::BinaryInputStream::CheckedReads checked(stream);
         stream->readEnterSection("prestigeNeeded");
         const auto count = stream->readCount("size");
         for (unsigned i = 0; i < count; ++i)
@@ -1183,7 +1177,6 @@ bool TeamStats::load(GAGCore::InputStream *stream, Sint32 versionMinor,bool priv
     }
     if (versionMinor >= FILE_FORMAT_VERSION_PRESTIGE_LEAD)
     {
-        GAGCore::BinaryInputStream::CheckedReads checked(stream);
         stream->readEnterSection("prestigeLead");
         const auto count = stream->readCount("size");
         for (unsigned i = 0; i < count; ++i)
@@ -1242,6 +1235,7 @@ bool TeamStats::load(GAGCore::InputStream *stream, Sint32 versionMinor,bool priv
         importMeasurement(editMeasurements());
         for (auto& sample : measurementHistory) importMeasurement(sample);
     }
+	endOfGameStats.swap(restoredEndStats);
 	rebuildMeasurementCountReset();
 	return true;
 }

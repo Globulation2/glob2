@@ -14,12 +14,13 @@
 #include <utility>
 #include <vector>
 
-#include <Stream.h>
+#include <BinaryStream.h>
 
 #include "Building.h"
 #include "Game.h"
 #include "sim/ClientCommandSink.h"
 #include "sim/ClientRequests.h"
+#include "sim/EntityRefOf.h"
 #include "SGSL.h"
 #include "EntityRandomIO.h"
 #include "FileFormatVersions.h"
@@ -62,6 +63,18 @@ void MapScriptSGSL::swap(MapScriptSGSL& other) noexcept
 }
 
 bool MapScriptSGSL::load(GAGCore::InputStream *stream, Game *game)
+{
+	if (!stream->isValid())
+		return false;
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
+	MapScriptSGSL restored;
+	if (!restored.decodeState(stream, game))
+		return false;
+	swap(restored);
+	return true;
+}
+
+bool MapScriptSGSL::decodeState(GAGCore::InputStream *stream, Game *game)
 {
 	stream->readEnterSection("SGSL");
 	
@@ -116,14 +129,18 @@ bool MapScriptSGSL::load(GAGCore::InputStream *stream, Game *game)
 	stream->readEnterSection("areas");
 	unsigned areasCount = stream->readUint32("areasCount");
 	if (areasCount > 65536) return false;
+	std::set<std::string> decodedAreas;
 	for (unsigned i = 0; i < areasCount; i++)
 	{
 		stream->readEnterSection(i);
-		std::string name = stream->readText("name");
-		areas[name].x = stream->readSint32("x");
-		areas[name].y = stream->readSint32("y");
-		areas[name].r = stream->readSint32("r");
-		if (areas[name].r <= 0 || areas[name].r > 32767 || areas[name].x < -32767 || areas[name].x > 32767 || areas[name].y < -32767 || areas[name].y > 32767) return false;
+		auto name = stream->readText("name");
+		const auto x = stream->readSint32("x");
+		const auto y = stream->readSint32("y");
+		const auto radius = stream->readSint32("r");
+		if (radius <= 0 || radius > 32767 || x < -32767 || x > 32767 ||
+			y < -32767 || y > 32767 || !decodedAreas.insert(name).second)
+			return false;
+		areas.insert_or_assign(std::move(name), Area{x, y, radius});
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();
@@ -136,12 +153,14 @@ bool MapScriptSGSL::load(GAGCore::InputStream *stream, Game *game)
 	{
 		stream->readEnterSection(i);
 		std::string name = stream->readText("name");
-		Uint16 gbid = stream->readUint16("gbid");
-		if (gbid >= Building::MAX_COUNT * game->mapHeader.getNumberOfTeams() ||
-			!game->teams[Building::GIDtoTeam(gbid)]) return false;
-		Building *b = game->teams[Building::GIDtoTeam(gbid)]->myBuildings[Building::GIDtoID(gbid)];
-		if (!b) return false;
-		flags[name] = b;
+		// Text saves have always used "x" for this field. Binary is positional.
+		const Uint16 gid = stream->readUint16("x");
+		if (gid >= Building::MAX_COUNT * game->mapHeader.getNumberOfTeams())
+			return false;
+		const auto* team = game->teams[Building::GIDtoTeam(gid)];
+		const auto* building = team ? team->myBuildings[Building::GIDtoID(gid)] : nullptr;
+		if (!building || !flags.emplace(std::move(name), refOf(building)).second)
+			return false;
 		stream->readLeaveSection();
 	}
 	stream->readLeaveSection();
@@ -201,15 +220,18 @@ void MapScriptSGSL::save(GAGCore::OutputStream *stream, const Game *game)
 	
 	// save flags
 	stream->writeEnterSection("flags");
-	stream->writeUint32(flags.size(), "flagsCount");
+	std::vector<BuildingMap::const_iterator> liveFlags;
+	for (auto it = flags.cbegin(); it != flags.cend(); ++it)
+		if (game->resolveBuilding(it->second))
+			liveFlags.push_back(it);
+	stream->writeUint32(liveFlags.size(), "flagsCount");
 	i = 0;
-	for (BuildingMap::iterator it = flags.begin(); it != flags.end(); ++it)
+	for (auto it : liveFlags)
 	{
-		stream->writeEnterSection(i);
+		stream->writeEnterSection(i++);
 		stream->writeText(it->first, "name");
-		stream->writeUint16(it->second->gid, "x");
+		stream->writeUint16(it->second.gid, "x");
 		stream->writeLeaveSection();
-		i++;
 	}
 	stream->writeLeaveSection();
 	

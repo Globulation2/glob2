@@ -3,7 +3,7 @@
 #include "AITelemetry.h"
 #include "Game.h"
 #include "Team.h"
-#include <Stream.h>
+#include <BinaryStream.h>
 #include <stdexcept>
 #include <sstream>
 #include <iomanip>
@@ -199,10 +199,14 @@ void Stream::write(GAGCore::OutputStream *s) const
 }
 void Stream::read(GAGCore::InputStream *s)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(s);
 	if (s->readUint32("telemetryMagic") != 0x41495431 || s->readUint32("telemetryVersion") != 1)
 		throw std::runtime_error("Unsupported replay telemetry");
 	until = s->readUint32("telemetryUntil");
-	truncated = s->readUint8("telemetryTruncated") != 0;
+	const auto wasTruncated = s->readUint8("telemetryTruncated");
+	if (wasTruncated > 1)
+		throw std::runtime_error("Invalid replay telemetry truncation flag");
+	truncated = wasTruncated != 0;
 	auto count = s->readUint32("telemetryFrames");
 	if (count > 65536)
 		throw std::runtime_error("Oversized replay telemetry");
@@ -232,7 +236,10 @@ void Stream::read(GAGCore::InputStream *s)
 			if (row.team < 0 || row.team >= Team::MAX_COUNT || row.player < 0 ||
 				row.player >= Team::MAX_COUNT)
 				throw std::runtime_error("Invalid telemetry controller");
-			row.available = s->readUint8("available") != 0;
+			const auto available = s->readUint8("available");
+			if (available > 1)
+				throw std::runtime_error("Invalid replay telemetry availability flag");
+			row.available = available != 0;
 			auto fields = s->readUint32("fields");
 			if (fields > AITelemetry::MaximumPresentationValues || size_t(fields) * 24 > budget)
 				throw std::runtime_error("Oversized telemetry fields");

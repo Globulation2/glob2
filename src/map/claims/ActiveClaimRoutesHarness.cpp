@@ -322,6 +322,18 @@ TEST_SUITE("ActiveClaimRoutes")
             CHECK_THROWS_AS(restoreRoutes(map,corrupt,true),std::runtime_error);
             restoreRoutes(map,saved,true);CHECK(map.activeClaimRouteChecksum(true)==hash);
         }
+
+        auto invalidOwner = saved;
+        const auto ownerSection = invalidOwner.find("owner");
+        REQUIRE(ownerSection != std::string::npos);
+        const auto low = invalidOwner.find("low = ", ownerSection);
+        REQUIRE(low != std::string::npos);
+        const auto end = invalidOwner.find(';', low);
+        REQUIRE(end != std::string::npos);
+        invalidOwner.replace(low, end - low, "low = 65535");
+        CHECK_THROWS_AS(restoreRoutes(map, invalidOwner, true), std::runtime_error);
+        restoreRoutes(map, saved, true);
+        CHECK(map.activeClaimRouteChecksum(true) == hash);
     }
 
     TEST_CASE("terrain component prefilter selects reachable stock across the water divide")

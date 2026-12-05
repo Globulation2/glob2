@@ -64,6 +64,16 @@ std::vector<std::uint16_t> oracle(std::vector<std::uint16_t> values, int w, int 
 } // namespace
 TEST_SUITE("TerrainRegistry")
 {
+	TEST_CASE("historical layout probes use validated terrain definitions [save-format]")
+	{
+		CHECK_FALSE(TerrainRegistry::firstSavedCustomId(source(Json::array())));
+		CHECK(TerrainRegistry::firstSavedCustomId(source(Json::array({{{"id", 29}}}))) == 29);
+		CHECK_THROWS_AS(TerrainRegistry::firstSavedCustomId(
+			source(Json::array({{{"id", std::uint64_t{1} << 32}}}))), std::invalid_argument);
+		CHECK_THROWS_AS(TerrainRegistry::firstSavedCustomId(
+			R"({"schemaVersion":1,"terrains":[{"id":29,"id":31}]})"), std::invalid_argument);
+	}
+
 	TEST_CASE("imports preserve builtins and IDs and round trip resolved definitions")
 	{
 		auto builtin = TerrainRegistry::builtins();

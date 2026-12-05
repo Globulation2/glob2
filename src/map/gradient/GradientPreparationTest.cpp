@@ -30,6 +30,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <functional>
+#include <limits>
 #include <vector>
 
 namespace
@@ -1819,6 +1820,45 @@ TEST_CASE("unreleased routing draft formats are rejected before reading runtime 
         MapHeader header;
         CHECK_FALSE(header.load(&input));
     }
+}
+
+TEST_CASE("map body seeks validate the position and signed stream range [save-format]" * doctest::test_suite("GradientPreparation"))
+{
+    GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(std::string(16, '\0')));
+    input.seekFromStart(4);
+    MapHeader header;
+    for (const Uint32 offset : {0u, 3u, 17u, std::numeric_limits<Uint32>::max()})
+    {
+        header.setMapOffset(offset);
+        CHECK_FALSE(header.seekToMap(&input));
+        CHECK(input.getPosition() == 4);
+    }
+    header.setMapOffset(12);
+    REQUIRE(header.seekToMap(&input));
+    CHECK(input.getPosition() == 12);
+}
+
+TEST_CASE("saved gradient metadata is validated before replacing costs [save-format]" * doctest::test_suite("GradientPreparation"))
+{
+    glob2test::HeadlessGlobals globals;
+    glob2test::HeadlessGame world;
+    auto& routing = world.game.map.routing();
+    routing.gradientRuntime->loadingGradientVersion = VERSION_MINOR;
+    const Uint16 costs[] = {1, 2};
+    auto* backend = new GAGCore::MemoryStreamBackend;
+    GAGCore::BinaryOutputStream output(backend);
+    routing.saveGradient(&output, costs, 2, std::numeric_limits<Uint8>::max());
+    GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(backend->takeContents()));
+
+    Uint16* existing = new Uint16[2]{3, 4};
+    const auto* original = existing;
+    routing.recordFieldCost(existing, Map::SWIM_CLASS_EVEN);
+    CHECK_THROWS_AS(routing.loadGradient(&input, existing, 2, true, Map::SWIM_CLASS_EVEN), std::runtime_error);
+    const std::unique_ptr<Uint16[]> cleanup(existing);
+    CHECK(existing == original);
+    CHECK(existing[0] == 3);
+    CHECK(routing.publishedCostClass(existing, -1) == Map::SWIM_CLASS_EVEN);
+    routing.recordFieldCost(existing, -1);
 }
 
 TEST_CASE("forbidden paint permits air traversal and services but denies natural harvesting" * doctest::test_suite("GradientPreparation"))

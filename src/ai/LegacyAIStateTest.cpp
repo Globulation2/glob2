@@ -54,6 +54,25 @@ std::string wire(const std::shared_ptr<Order>& order)
 }
 
 TEST_SUITE("LegacyAIState") {
+TEST_CASE("saved controller command targets must identify valid team slots")
+{
+    World world;
+    auto* player=world.player();
+    const auto check=[&]<class Controller>(Controller& source)
+    {
+        auto order=std::make_shared<OrderModifyBuilding>(0,1);
+        source.pendingRequests.push_back({0,0,{NOGBID-1,1},order});
+        const auto saved=write(false,[&](auto* output){source.save(output);});
+        read(saved,false,[&](auto* input){
+            Controller restored(player);
+            CHECK_FALSE(restored.load(input,player,VERSION_MINOR));
+        });
+    };
+    AINumbi numbi(player);
+    AIWarrush warrush(player);
+    check(numbi);
+    check(warrush);
+}
 TEST_CASE("Warrush timers and constructors round-trip at boundaries")
 {
     World w;

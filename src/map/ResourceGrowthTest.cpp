@@ -591,6 +591,7 @@ TEST_CASE("text save layout probes are relative and preserve section state" * do
     output.flush();
     GAGCore::MemoryStreamBackend saved(bytes->takeContents());
     GAGCore::TextInputStream input(&saved);
+    REQUIRE(input.isValid());
     CHECK_FALSE(input.hasField("customAssets.length"));
     input.readEnterSection("outer");
     input.readEnterSection("Map");
@@ -775,7 +776,8 @@ TEST_CASE("typed proposal loading validates fields and preserves old queued unit
     auto &map = world.game.map;
     const auto id = crop(map, true);
     const auto at = map.coordToIndex(4, 4);
-    auto load = [&](ResourceGrowth::Pipeline &pipeline, int version, const ResourceGrowth::Proposal &p)
+    auto load = [&](ResourceGrowth::Pipeline &pipeline, int version, const ResourceGrowth::Proposal &p,
+                    bool truncate = false)
     {
         auto *bytes = new GAGCore::MemoryStreamBackend;
         GAGCore::BinaryOutputStream out(bytes);
@@ -790,10 +792,19 @@ TEST_CASE("typed proposal loading validates fields and preserves old queued unit
             out.writeUint16(p.incrementMask, "incrementMask");
         }
         out.writeLeaveSection(3); out.flush();
-        auto *copy = new GAGCore::MemoryStreamBackend(*bytes); copy->seekFromStart(0);
-        GAGCore::BinaryInputStream in(copy); pipeline.load(&in, map, 0, version);
+        auto data = bytes->takeContents();
+        if (truncate)
+            data.pop_back();
+        GAGCore::BinaryInputStream in(new GAGCore::MemoryStreamBackend(std::move(data)));
+        pipeline.load(&in, map, 0, version);
     };
     const auto paper = increment(map, at, id, MaterialId::Paper);
+    ResourceGrowth::Pipeline existing;
+    load(existing, VERSION_MINOR, paper);
+    const auto checksum = existing.checksum(true);
+    CHECK_THROWS_AS(load(existing, VERSION_MINOR, paper, true), std::ios_base::failure);
+    CHECK(existing.count() == 1);
+    CHECK(existing.checksum(true) == checksum);
     for (int version : {145, 146, 147}) {
         ResourceGrowth::Pipeline old;
         load(old, version, paper);

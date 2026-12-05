@@ -7,6 +7,7 @@
 #include "SGSL.h"
 #include <BinaryStream.h>
 #include <StreamBackend.h>
+#include <TextStream.h>
 #include <StringTable.h>
 #include <Toolkit.h>
 #include "Version.h"
@@ -988,7 +989,8 @@ TEST_SUITE("LegacyScriptCoverage")
         World w;
         REQUIRE(w.compile("summonFlag(\"attack\",4,4,5,7,0) wait(1) destroyFlag(\"attack\") win(0)").type==ErrorReport::ET_OK);
         w.step(); REQUIRE(w.script.flags.size()==1);
-        auto* flag=w.script.flags.at("attack");
+        auto* flag=w.world.game.resolveBuilding(w.script.flags.at("attack"));
+        REQUIRE(flag);
         CHECK(flag->posX==4); CHECK(flag->posY==4); CHECK(flag->unitStayRange==5);
         CHECK(flag->maxUnitWorking==7); CHECK(flag->maxUnitWorkingPreferred==7);
         w.step(2); CHECK(w.script.flags.empty()); CHECK(w.script.hasTeamWon(0));
@@ -1004,6 +1006,47 @@ TEST_SUITE("LegacyScriptCoverage")
         }
         REQUIRE(w.compile("label(\"again\") wait(1) jump(\"again\") win(0)").type==ErrorReport::ET_OK);
         w.step(12); CHECK_FALSE(w.script.hasTeamWon(0));
+    }
+
+    TEST_CASE("named flags restore from text and do not follow a reused building slot")
+    {
+        glob2test::HeadlessGlobals globals;
+        World w;
+        auto& game = w.world.game;
+        REQUIRE(w.compile("summonFlag(\"attack\",4,4,5,7,0) wait(1) destroyFlag(\"attack\")").type == ErrorReport::ET_OK);
+        w.step();
+        const auto original = w.script.flags.at("attack");
+        REQUIRE(game.resolveBuilding(original));
+
+        auto* memory = new GAGCore::MemoryStreamBackend;
+        GAGCore::TextOutputStream output(memory);
+        MapScriptSGSL textSource;
+        textSource.sourceCode = "wait(1)";
+        REQUIRE(textSource.compileScript(&game).type == ErrorReport::ET_OK);
+        textSource.flags.emplace("attack", original);
+        textSource.save(&output, &game);
+        memory->seekFromStart(0);
+        GAGCore::TextInputStream input(memory);
+        REQUIRE(input.isValid());
+        MapScriptSGSL restored;
+        REQUIRE(restored.load(&input, &game));
+        REQUIRE(restored.flags.count("attack") == 1);
+        CHECK(restored.flags.at("attack") == original);
+
+        REQUIRE(game.removeUnitAndBuildingAndFlags(4, 4, Game::DEL_FLAG));
+        auto* replacement = w.world.addBuilding("warflag", 4, 4);
+        REQUIRE(replacement);
+        CHECK(replacement->gid == original.gid);
+        CHECK(game.resolveBuilding(original) == nullptr);
+
+        GAGCore::BinaryInputStream withoutRemovedFlag(
+            new GAGCore::MemoryStreamBackend(save(w.script, game)));
+        MapScriptSGSL reloaded;
+        REQUIRE(reloaded.load(&withoutRemovedFlag, &game));
+        CHECK(reloaded.flags.empty());
+        w.step(2);
+        CHECK(w.script.flags.empty());
+        CHECK(replacement->buildingState == Building::ALIVE);
     }
 
     TEST_CASE("authored flag aliases resolve game catalog IDs and respect missing definitions")
@@ -1029,7 +1072,8 @@ TEST_SUITE("LegacyScriptCoverage")
             else
             {
                 REQUIRE(w.script.flags.size()==1);
-                auto* placed=w.script.flags.at("attack");
+                auto* placed=w.world.game.resolveBuilding(w.script.flags.at("attack"));
+                REQUIRE(placed);
                 CHECK(placed->typeNum==0);
                 CHECK(placed->unitStayRange==6);
                 CHECK(placed->maxUnitWorking==3);

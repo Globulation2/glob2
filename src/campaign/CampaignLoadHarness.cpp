@@ -129,6 +129,12 @@ TEST_SUITE("CampaignLoad")
 		CHECK_EQ(valid.getName(), "TestCampaign");
 		CHECK_EQ(valid.getMapCount(), 2u);
 
+		const auto oversized = (fixtures.dir.path / "oversized.txt").string();
+		glob2test::writeFile(oversized, "versionMinor = 84; campaignName = Oversized; maps { mapNum = 65537; }");
+		CHECK_FALSE(valid.load(oversized));
+		CHECK_EQ(valid.getName(), "TestCampaign");
+		CHECK_EQ(valid.getMapCount(), 2u);
+
 		expectRejected("missing", fixtures.missing);
 		expectRejected("empty", fixtures.empty);
 		expectRejected("garbage", fixtures.garbage);

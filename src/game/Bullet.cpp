@@ -36,6 +36,7 @@ Bullet::Bullet(Sint32 px, Sint32 py, Sint32 speedX, Sint32 speedY, Sint32 ticksL
 
 bool Bullet::load(GAGCore::InputStream *stream, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	px = stream->readSint32("px");
 	py = stream->readSint32("py");
 	speedX = stream->readSint32("speedX");
@@ -65,7 +66,6 @@ bool Bullet::load(GAGCore::InputStream *stream, Sint32 versionMinor)
 	sourceTeam = -1;
 	if (versionMinor >= FILE_FORMAT_VERSION_GAMEPLAY_STATS)
 	{
-		GAGCore::BinaryInputStream::CheckedReads checked(stream);
 		sourceTeam = stream->readSint32("sourceTeam");
 		if (sourceTeam < -1 || sourceTeam >= Team::MAX_COUNT)
 			throw std::runtime_error("Invalid bullet source team");
@@ -74,7 +74,6 @@ bool Bullet::load(GAGCore::InputStream *stream, Sint32 versionMinor)
 	unitDamage.fill(shootDamage);
 	if (versionMinor >= FILE_FORMAT_VERSION_BUILDING_CATALOG)
 	{
-		GAGCore::BinaryInputStream::CheckedReads checked(stream);
 		for (int u = 0; u < NB_UNIT_TYPE; ++u)
 		{
 			unitDamage[u] = stream->readSint32("unitDamage" + std::to_string(u));

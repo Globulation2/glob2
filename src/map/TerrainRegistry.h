@@ -58,6 +58,8 @@ class TerrainRegistry
 	// nullopt for the retired shore profiles (5 and 6 before format 146). The
 	// result still needs validating against the loaded registry.
 	static std::optional<unsigned> currentTerrainId(unsigned savedBuiltinCount, unsigned saved);
+	// Historical map layouts distinguish the saved built-in count by this ID.
+	static std::optional<unsigned> firstSavedCustomId(std::string_view source);
 	static std::shared_ptr<const TerrainRegistry> deserialize(std::string_view source,
 																	  unsigned savedBuiltinCount);
 	// A file written with the current built-ins (savedBuiltinCount TERRAIN_COUNT).

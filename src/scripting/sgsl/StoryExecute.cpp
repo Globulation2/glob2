@@ -14,6 +14,7 @@
 #include <string>
 
 #include "Building.h"
+#include "sim/EntityRefOf.h"
 #include "Game.h"
 #include "sim/ClientCommandSink.h"
 #include "GlobalContainer.h"
@@ -166,7 +167,7 @@ void Story::summonFlag(Game *game)
 		b->owner->addToStaticAbilitiesLists(b);
 		b->update();
 
-		mapscript->flags[flagName] = b;
+		mapscript->flags[flagName] = refOf(b);
 	}
 	else
 	{
@@ -174,19 +175,21 @@ void Story::summonFlag(Game *game)
 	}
 }
 
-void Story::destroyFlag()
+void Story::destroyFlag(Game *game)
 {
 	const std::string& flagName = line[++lineSelector].msg;
-	BuildingMap::iterator i;
-	if ((i = mapscript->flags.find(flagName)) != mapscript->flags.end())
+	const auto binding = mapscript->flags.find(flagName);
+	if (binding != mapscript->flags.end())
 	{
-		i->second->launchDelete();
-		mapscript->flags.erase(i);
+		auto* building = game->resolveBuilding(binding->second);
+		mapscript->flags.erase(binding);
+		if (building)
+		{
+			building->launchDelete();
+			return;
+		}
 	}
-	else
-	{
-		std::cerr << "SGSL : Unexistant flag " << flagName << " destroyed !" << std::endl;
-	}
+	std::cerr << "SGSL : Unexistant flag " << flagName << " destroyed !" << std::endl;
 }
 
 //main step-by-step machine
@@ -301,7 +304,7 @@ bool Story::testCondition(StoryContext *gui)
 
 			case SGSLToken::S_DESTROYFLAG:
 			{
-				destroyFlag();
+				destroyFlag(game);
 				return true;
 			}
 

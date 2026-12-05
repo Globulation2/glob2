@@ -135,7 +135,12 @@ bool CampaignMapEntry::load(InputStream* stream, Uint32 versionMinor)
 	mapFileName = stream->readText("mapFileName");
 	isLocked = stream->readUint8("isLocked");
 	stream->readEnterSection("unlockedBy");
-	Uint32 size=stream->readCount("size");
+	const Uint32 size = stream->readUint32("size");
+	if (size > 65536)
+	{
+		stream->readLeaveSection(2);
+		return false;
+	}
 	unlockedBy.resize(size);
 	for(unsigned n=0; n<size; ++n)
 	{
@@ -190,51 +195,38 @@ Campaign::Campaign()
 
 bool Campaign::load(const std::string& fileName)
 {
-	StreamBackend* backend = Toolkit::getFileManager()->openInputStreamBackend(fileName);
-	// openInputStreamBackend never returns nullptr; missing files surface as
-	// a backend wrapping a NULL FILE*, which fails isValid().
+	std::unique_ptr<StreamBackend> backend(Toolkit::getFileManager()->openInputStreamBackend(fileName));
 	if (!backend->isValid())
-	{
-		std::cerr << "Campaign::load(\"" << fileName << "\") : error, can't open file." << std::endl;
-		delete backend;
 		return false;
-	}
 
-	TextInputStream* stream = new TextInputStream(backend);
-	Uint32 versionMinor = stream->readUint32("versionMinor");
-	// Parser failure on empty/corrupt files leaves versionMinor at the
-	// uninitialized-istream-extract default (0). Reject anything outside the
-	// supported range so corrupt files don't silently produce blank campaigns.
+	TextInputStream stream(backend.get());
+	if (!stream.isValid())
+		return false;
+	const Uint32 versionMinor = stream.readUint32("versionMinor");
 	if (versionMinor < MINIMUM_VERSION_MINOR || versionMinor > VERSION_MINOR)
-	{
-		std::cerr << "Campaign::load(\"" << fileName << "\") : unsupported or corrupt versionMinor "
-		          << versionMinor << std::endl;
-		delete stream;
-		delete backend;
 		return false;
-	}
 
-	// Default the version-gated field so pre-83 campaigns (which lack the
-	// campaign-level description) produce fully-defined state rather than
-	// retaining a stale value from a previously loaded campaign.
-	description = "";
-	name = stream->readText("campaignName");
-	playerName = stream->readText("playerName");
-	stream->readEnterSection("maps");
-	Uint32 size = stream->readUint32("mapNum");
-	maps.resize(size);
+	auto loadedName = stream.readText("campaignName");
+	auto loadedPlayer = stream.readText("playerName");
+	stream.readEnterSection("maps");
+	const Uint32 size = stream.readUint32("mapNum");
+	if (size > 65536)
+		return false;
+	std::vector<CampaignMapEntry> loadedMaps(size);
 	for (Uint32 n = 0; n < size; ++n)
 	{
-		stream->readEnterSection(n);
-		maps[n].load(stream, versionMinor);
-		stream->readLeaveSection();
+		stream.readEnterSection(n);
+		if (!loadedMaps[n].load(&stream, versionMinor))
+			return false;
+		stream.readLeaveSection();
 	}
-	stream->readLeaveSection();
-	if (versionMinor >= 83)
-		description = stream->readText("description");
+	stream.readLeaveSection();
+	auto loadedDescription = versionMinor >= 83 ? stream.readText("description") : std::string{};
 
-	delete stream;
-	delete backend;
+	name.swap(loadedName);
+	playerName.swap(loadedPlayer);
+	maps.swap(loadedMaps);
+	description.swap(loadedDescription);
 	return true;
 }
 

@@ -295,6 +295,20 @@ TEST_SUITE("CastorContinuation")
         }
         CHECK(types.size()>1);
     }
+    TEST_CASE("saved strategy bounds the first training level")
+    {
+        glob2test::HeadlessGlobals globals;
+        World world(AI::CASTOR,false,713);
+        auto* player=world.world.game.players[0];
+        AICastor original(player);
+        original.strategy.warLevelTrigger=-1;
+        auto* memory=new GAGCore::MemoryStreamBackend;
+        GAGCore::BinaryOutputStream output(memory);
+        original.save(&output);
+        GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(memory->takeContents()));
+        AICastor restored(player);
+        CHECK_FALSE(restored.load(&input,player,VERSION_MINOR));
+    }
     TEST_CASE("binary and text snapshots preserve project fields and cache history")
     {
         glob2test::HeadlessGlobals globals;

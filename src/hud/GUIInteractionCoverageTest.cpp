@@ -1,3 +1,5 @@
+#include <BinaryStream.h>
+#include <limits>
 #include <PerformanceTelemetry.h>
 #include "ScopedAgeBand.h"
 #include "AgeGate.h"
@@ -672,6 +674,24 @@ TEST_SUITE("GUIInteractionCoverage")
         gui.handleKey(space,false,false); CHECK_FALSE(gui.isSpaceSet());
         gui.handleKey(space,true,false); CHECK(gui.isSpaceSet());
         CHECK(gui.orderQueue.empty());
+    }
+
+    TEST_CASE("loaded camera coordinates wrap before use [display][save-format]")
+    {
+        glob2test::HeadlessGlobals globals(glob2test::GlobalsOptions{.display=true,.width=640,.height=480});
+        glob2test::HeadlessGame world(glob2test::GameOptions{.header=true});
+        world.gui.localPlayer = 0;
+        world.gui.localTeamNo = 0;
+        world.gui.viewportX = std::numeric_limits<Sint32>::max();
+        world.gui.viewportY = std::numeric_limits<Sint32>::min();
+        auto* memory = new GAGCore::MemoryStreamBackend;
+        GAGCore::BinaryOutputStream output(memory);
+        world.gui.save(&output, "saved camera");
+        GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(memory->takeContents()));
+        GameGUI restored;
+        REQUIRE(restored.load(&input));
+        CHECK(restored.viewportX == restored.game.map.getW() - 1);
+        CHECK(restored.viewportY == 0);
     }
 
     TEST_CASE("initial camera survives waiting for the first presentation [display]")

@@ -94,7 +94,7 @@ void write(OutputStream *stream, size_t count, size_t rowBytes, WriteOne writeOn
 template <class ReadOne>
 void read(InputStream *stream, size_t count, size_t rowBytes, ReadOne readOne)
 {
-	if (!rowBytes || rowBytes % 4 || rowBytes > maxRowBytes)
+	if (!rowBytes || rowBytes % 4 || rowBytes > maxRowBytes || count > SIZE_MAX / rowBytes)
 		PackedArray::fail();
 	const size_t batch = rowsPerBatch(rowBytes);
 	for (size_t off = 0; off < count; off += batch)
@@ -112,9 +112,11 @@ void read(InputStream *stream, size_t count, size_t rowBytes, ReadOne readOne)
 		rows.seekFromStart(0);
 		BinaryInputStream::CheckedReads checked(&rows);
 		for (size_t i = 0; i < n; ++i)
+		{
 			readOne(&rows, off + i);
-		if (rows.getPosition() != n * rowBytes)
-			PackedArray::fail();
+			if (rows.getPosition() != (i + 1) * rowBytes)
+				PackedArray::fail();
+		}
 	}
 }
 } // namespace GAGCore::PackedRecords

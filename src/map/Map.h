@@ -324,6 +324,13 @@ public:
 			heightExponent <= MAX_SUPPORTED_SIZE_EXPONENT;
 	}
 
+	// Legacy coordinates can sit outside the canonical torus. Leave room
+	// for those offsets and for signed footprint and pixel arithmetic.
+	static constexpr bool validSavedTileCoordinate(Sint32 coordinate)
+	{
+		return coordinate >= -32768 && coordinate <= 32767;
+	}
+
 	//! Map constructor
 	Map();
 	//! Map destructor

@@ -42,6 +42,35 @@ Building *innWithWorker(glob2test::HeadlessGame &w, int level = 0)
 } // namespace
 TEST_SUITE("HiringPipeline")
 {
+	TEST_CASE("restored hiring initialization validates the ID before team decoding [save-format]")
+	{
+		glob2test::HeadlessGlobals globals;
+		glob2test::HeadlessGame world({.discovered = true, .loadDefaultRace = true});
+		auto* building = innWithWorker(world);
+		HiringPipeline original(world.game.map.computeExecutor());
+		original.requestInitialization(*building);
+		struct LocateGid : GAGCore::BinaryOutputStream
+		{
+			using BinaryOutputStream::BinaryOutputStream;
+			std::optional<size_t> offset;
+			void writeEndianIndependent(const void* value, size_t size, std::string_view name) override
+			{
+				if (name == "gid")
+					offset = getPosition();
+				BinaryOutputStream::writeEndianIndependent(value, size, name);
+			}
+		};
+		auto* memory = new GAGCore::MemoryStreamBackend;
+		LocateGid output(memory);
+		original.save(&output);
+		auto bytes = memory->takeContents();
+		REQUIRE(output.offset.has_value());
+		bytes.replace(*output.offset, 2, 2, char(255));
+		GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(std::move(bytes)));
+		HiringPipeline restored(world.game.map.computeExecutor());
+		CHECK_THROWS_AS(restored.load(world.game, &input), std::runtime_error);
+	}
+
 	TEST_CASE("paused and waiting replicas retain the same pre-order hiring observation")
 	{
 		glob2test::HeadlessGlobals globals;

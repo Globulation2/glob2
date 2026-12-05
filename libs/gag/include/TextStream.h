@@ -74,6 +74,7 @@ namespace GAGCore
 		std::vector<std::string> levels;
 		//! actual complete key
 		std::string key;
+		bool valid = false;
 		
 		//! Read from table using keys key and name and put result to result
 		void readFromTableToString(const std::string name, std::string *result);
@@ -85,7 +86,7 @@ namespace GAGCore
 			std::string s;
 			readFromTableToString(name, &s);
 			std::istringstream iss(s);
-			T v;
+			T v{};
 			iss >> v;
 			return v;
 		}
@@ -122,6 +123,6 @@ namespace GAGCore
 		virtual void seekRelative(int displacement) { }
 		virtual size_t getPosition(void) { return 0; }
 		virtual bool isEndOfStream(void) { return false; }
-		virtual bool isValid(void) { return true; }
+		virtual bool isValid(void) { return valid; }
 	};
 }

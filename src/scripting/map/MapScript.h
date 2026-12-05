@@ -41,10 +41,8 @@ public:
 	///Encodes this MapScript into a bit stream
 	void encodeData(GAGCore::OutputStream* stream) const;
 
-	///Decodes this MapScript from a bit stream. Returns false if the stored
-	///mode byte is not a known MapScriptMode (corrupt or future-version file);
-	///the caller must treat that as a load failure — `mode` is left at USL and
-	///no compile is attempted.
+	///Decode and compile a saved map script before replacing the active runtime.
+	///A rejected or incomplete record leaves the previous runtime intact.
 	bool decodeData(GAGCore::InputStream* stream, Uint32 versionMinor);
 
 	///This returns the string representing the mapscript
@@ -84,6 +82,7 @@ public:
 	bool buildingAllowed(const std::string& name,bool flag) const;
 
 private:
+	void swapState(MapScript& candidate) noexcept;
 	std::string script;
 	MapScriptMode mode;
 	MapScriptUSL usl;

@@ -7,7 +7,7 @@
 #include "Building.h"
 #include "Unit.h"
 #include "ComputeExecutor.h"
-#include "Stream.h"
+#include "BinaryStream.h"
 #include <algorithm>
 #include <array>
 #include <span>
@@ -263,6 +263,7 @@ bool Pipeline::load(const Game& game,GAGCore::InputStream* in,int versionMinor)
     // Older formats also carried source signatures, digests and two fixed flags.
     const bool legacy=versionMinor<FILE_FORMAT_VERSION_LEAN_TURRET_TARGETING;
     try {
+        GAGCore::BinaryInputStream::CheckedReads checked(in);
         auto& s=*state;
         if (!s.pending.empty() || !s.published.empty()) return false;
         in->readEnterSection("turretTargeting");
@@ -271,8 +272,15 @@ bool Pipeline::load(const Game& game,GAGCore::InputStream* in,int versionMinor)
         rules.capacity=in->readUint32("capacity"); rules.margin=in->readUint32("margin");
         if (legacy && (in->readUint8("forecast")!=1 || in->readUint8("reusePreparation")!=1)) return false;
         if (!validRules(rules)) return false;
-        s.rules=rules;
-        if (in->readUint8("admitted")) { s.admitted=in->readUint32("admittedTick"); if (*s.admitted>game.stepCounter) return false; }
+        const auto hasAdmitted=in->readUint8("admitted");
+        if (hasAdmitted>1) return false;
+        std::optional<Uint32> admitted;
+        if (hasAdmitted) {
+            admitted=in->readUint32("admittedTick");
+            if (*admitted>game.stepCounter) return false;
+        }
+        std::vector<State::Record> published;
+        std::deque<std::unique_ptr<State::Generation>> generations;
         const auto record=[&]() {
             in->readEnterSection("record"); State::Record r;
             r.identity.gid=in->readUint16("gid"); r.identity.generation=in->readUint32("generation");
@@ -297,11 +305,11 @@ bool Pipeline::load(const Game& game,GAGCore::InputStream* in,int versionMinor)
             in->readLeaveSection(); return r;
         };
         const auto count=in->readUint32("publishedCount"); if (count>Building::MAX_COUNT*Team::MAX_COUNT) return false;
-        s.published.reserve(count);
+        published.reserve(count);
         for (unsigned i=0;i<count;++i) {
             in->readEnterSection(i); auto r=record(); in->readLeaveSection();
-            if (!s.published.empty() && s.published.back().identity.gid>=r.identity.gid) return false;
-            s.published.push_back(std::move(r));
+            if (!published.empty() && published.back().identity.gid>=r.identity.gid) return false;
+            published.push_back(std::move(r));
         }
         const auto pending=in->readUint32("pendingCount"); if (pending>rules.delay+1) return false;
         for (unsigned i=0;i<pending;++i) {
@@ -309,7 +317,7 @@ bool Pipeline::load(const Game& game,GAGCore::InputStream* in,int versionMinor)
             const auto remaining=load64(in); if (remaining>rules.delay) return false;
             g->deadline=Uint64(game.stepCounter)+remaining;
             if (legacy) load64(in);
-            if (!s.pending.empty() && s.pending.back()->deadline>=g->deadline) return false;
+            if (!generations.empty() && generations.back()->deadline>=g->deadline) return false;
             const auto records=in->readUint32("recordCount"); if (records>Building::MAX_COUNT*Team::MAX_COUNT) return false;
             auto job=std::make_unique<State::Job>(); job->output.reserve(records);
             for (unsigned n=0;n<records;++n) {
@@ -317,9 +325,13 @@ bool Pipeline::load(const Game& game,GAGCore::InputStream* in,int versionMinor)
                 if (!job->output.empty() && !IdentityLess{}(job->output.back().identity,r.identity)) return false;
                 job->output.push_back(std::move(r));
             }
-            g->jobs.push_back(std::move(job)); s.pending.push_back(std::move(g)); in->readLeaveSection();
+            g->jobs.push_back(std::move(job)); generations.push_back(std::move(g)); in->readLeaveSection();
         }
         in->readLeaveSection();
+        s.rules=rules;
+        s.admitted=admitted;
+        s.published.swap(published);
+        s.pending.swap(generations);
         return true;
     } catch (const std::exception&) { return false; }
 }
