@@ -11,6 +11,7 @@
 #include "Map.h"
 #include "gradient/MapRouting.h"
 #include "Building.h"
+#include "Game.h"
 #include "Team.h"
 #include "Unit.h"
 
@@ -390,7 +391,12 @@ void Team::syncStep(void)
 			if (u->isDead)
 			{
 				// Client selections hold a UnitRef and notice the death when
-				// it no longer resolves; nothing to notify here.
+				// it no longer resolves; nothing to notify here. A building
+				// list can still name this unit after its own link is cleared.
+				for (int teamIndex = 0; teamIndex < game->teamsCount(); ++teamIndex)
+					if (Team* team = game->teams[teamIndex])
+						for (Building* building : team->liveBuildings)
+							building->forgetUnit(u);
 				delete u->owner->detachUnit(Unit::GIDtoID(u->gid));
 			}
 		}

@@ -313,6 +313,9 @@ class Building : public BuildingUtils, public BuildingStateRecord
 	/// it does not update the units state.
 	void removeUnitFromInside(Unit* unit);
 
+	/// Drop this unit from every occupancy list before the unit object is freed.
+	void forgetUnit(Unit* unit);
+
 	/// This function is called when a Unit delivers a material into the building.
 	void addMaterialIntoBuilding(int resourceType);
 	MaterialDeliveryResult deliverMaterialPacket(int resourceType, MaterialPacket packet);

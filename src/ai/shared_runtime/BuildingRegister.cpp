@@ -22,16 +22,36 @@ FlagMap::FlagMap(Runtime& runtime) : flagmap(runtime.player->map->getW()*runtime
 
 
 
+int FlagMap::cell(int x, int y) const
+{
+	const Map* map = runtime.player ? runtime.player->map : nullptr;
+	if (!map || width <= 0 || flagmap.empty())
+		return -1;
+	// An upgrade beside the edge stores a negative corner. The map folds that
+	// onto the opposite edge; this table has to use the same cell.
+	x = map->normalizeX(x);
+	y = map->normalizeY(y);
+	if (x >= width)
+		return -1;
+	const int index = y * width + x;
+	return size_t(index) < flagmap.size() ? index : -1;
+}
+
+
+
 int FlagMap::get_flag(int x, int y)
 {
-	return flagmap[y*width+x];
+	const int index = cell(x, y);
+	return index < 0 ? NOGBID : flagmap[index];
 }
 
 
 
 void FlagMap::set_flag(int x, int y, int gid)
 {
-	flagmap[y*width+x]=gid;
+	const int index = cell(x, y);
+	if (index >= 0)
+		flagmap[index] = gid;
 }
 
 
