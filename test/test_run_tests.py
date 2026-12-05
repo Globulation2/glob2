@@ -144,6 +144,13 @@ class SelectionTest(unittest.TestCase):
         kept, _ = run_tests.select(self.cases, args(exclude_tag=['display', 'slow', 'network']))
         self.assertEqual([case.suite for case in kept], ['HungryDefeat'])
 
+    def test_save_fuzz_runs_only_when_tagged(self):
+        case = run_tests.Case('engine', 'SaveStateFuzz', 'mutated reload [save-fuzz]', tags=['save-fuzz'])
+        kept, _ = run_tests.select([case], args())
+        self.assertEqual(kept, [])
+        kept, _ = run_tests.select([case], args(tag=['save-fuzz'], tier='full'))
+        self.assertEqual(kept, [case])
+
     def test_quick_and_no_display(self):
         kept, skipped = run_tests.select(self.cases, args(quick=True, no_display=True))
         self.assertEqual(sorted(case.suite for case in kept), ['HungryDefeat', 'NetConnection'])

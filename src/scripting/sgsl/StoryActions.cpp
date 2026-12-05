@@ -23,13 +23,13 @@
 void Story::toto(StoryContext* gui)
 {
 	std::cout << "toto func : ";
-	std::cout << SGSLToken::getNameByType(line[++lineSelector].type) << " ";
-	std::cout << line[++lineSelector].value << "\n";
+	std::cout << SGSLToken::getNameByType(at(++lineSelector).type) << " ";
+	std::cout << at(++lineSelector).value << "\n";
 }
 
 void Story::objectiveHidden(StoryContext* gui)
 {
-	int n = line[++lineSelector].value;
+	int n = at(++lineSelector).value;
 	for(int i=0; i<gui->game->objectives.getNumberOfObjectives(); ++i)
 	{
 		if(gui->game->objectives.getScriptNumber(i) == n)
@@ -42,7 +42,7 @@ void Story::objectiveHidden(StoryContext* gui)
 
 void Story::objectiveVisible(StoryContext* gui)
 {
-	int n = line[++lineSelector].value;
+	int n = at(++lineSelector).value;
 	for(int i=0; i<gui->game->objectives.getNumberOfObjectives(); ++i)
 	{
 		if(gui->game->objectives.getScriptNumber(i) == n)
@@ -55,7 +55,7 @@ void Story::objectiveVisible(StoryContext* gui)
 
 void Story::objectiveComplete(StoryContext* gui)
 {
-	int n = line[++lineSelector].value;
+	int n = at(++lineSelector).value;
 	for(int i=0; i<gui->game->objectives.getNumberOfObjectives(); ++i)
 	{
 		if(gui->game->objectives.getScriptNumber(i) == n)
@@ -68,7 +68,7 @@ void Story::objectiveComplete(StoryContext* gui)
 
 void Story::objectiveFailed(StoryContext* gui)
 {
-	int n = line[++lineSelector].value;
+	int n = at(++lineSelector).value;
 	for(int i=0; i<gui->game->objectives.getNumberOfObjectives(); ++i)
 	{
 		if(gui->game->objectives.getScriptNumber(i) == n)
@@ -81,7 +81,7 @@ void Story::objectiveFailed(StoryContext* gui)
 
 void Story::hintHidden(StoryContext* gui)
 {
-	int n = line[++lineSelector].value;
+	int n = at(++lineSelector).value;
 	for(int i=0; i<gui->game->gameHints.getNumberOfHints(); ++i)
 	{
 		if(gui->game->gameHints.getScriptNumber(i) == n)
@@ -94,7 +94,7 @@ void Story::hintHidden(StoryContext* gui)
 
 void Story::hintVisible(StoryContext* gui)
 {
-	int n = line[++lineSelector].value;
+	int n = at(++lineSelector).value;
 	for(int i=0; i<gui->game->gameHints.getNumberOfHints(); ++i)
 	{
 		if(gui->game->gameHints.getScriptNumber(i) == n)
@@ -168,7 +168,7 @@ namespace
 
 void Story::setHighlightItem(StoryContext* gui, bool doSet)
 {
-	const std::string n = line[++lineSelector].msg;
+	const std::string n = at(++lineSelector).msg;
 	const std::optional<GameGUI::HighlightObject> object = highlightObjectFromName(n);
 	if(!object)
 		return;
@@ -195,44 +195,44 @@ void Story::unhighlightItem(StoryContext* gui)
 
 void Story::highlightUnits(StoryContext* gui)
 {
-	int n = line[++lineSelector].type - SGSLToken::S_WORKER;
+	int n = at(++lineSelector).type - SGSLToken::S_WORKER;
 	gui->client->setHighlight(GameGUI::HighlightWorkers+n, true);
 }
 
 void Story::unhighlightUnits(StoryContext* gui)
 {
-	int n = line[++lineSelector].type - SGSLToken::S_WORKER;
+	int n = at(++lineSelector).type - SGSLToken::S_WORKER;
 	gui->client->setHighlight(GameGUI::HighlightWorkers+n, false);
 }
 
 void Story::highlightBuildings(StoryContext* gui)
 {
-	int n = line[++lineSelector].type - SGSLToken::S_SWARM_B;
+	int n = at(++lineSelector).type - SGSLToken::S_SWARM_B;
 	gui->client->setHighlight(GameGUI::HighlightBuildingOnMap+n, true);
 }
 
 void Story::unhighlightBuildings(StoryContext* gui)
 {
-	int n = line[++lineSelector].type - SGSLToken::S_SWARM_B;
+	int n = at(++lineSelector).type - SGSLToken::S_SWARM_B;
 	gui->client->setHighlight(GameGUI::HighlightBuildingOnMap+n, false);
 }
 
 void Story::highlightBuildingOnPanel(StoryContext* gui)
 {
-	int n = line[++lineSelector].type - SGSLToken::S_SWARM_B;
+	int n = at(++lineSelector).type - SGSLToken::S_SWARM_B;
 	gui->client->setHighlight(GameGUI::HighlightBuildingOnPanel+n, true);
 }
 
 void Story::unhighlightBuildingOnPanel(StoryContext* gui)
 {
-	int n = line[++lineSelector].type - SGSLToken::S_SWARM_B;
+	int n = at(++lineSelector).type - SGSLToken::S_SWARM_B;
 	gui->client->setHighlight(GameGUI::HighlightBuildingOnPanel+n, false);
 }
 
 void Story::resetAI(StoryContext* gui)
 {
-	int player = line[++lineSelector].value;
-	int aitype = line[++lineSelector].value;
+	int player = at(++lineSelector).value;
+	int aitype = at(++lineSelector).value;
 	// Older saved scripts can contain arguments accepted before semantic validation.
     if (player >= 0 && player < gui->game->gameHeader.getNumberOfPlayers()
         && aitype >= 0 && aitype < AI::SIZE && gui->game->players[player])

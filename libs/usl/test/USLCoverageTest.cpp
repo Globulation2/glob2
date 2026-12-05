@@ -39,6 +39,11 @@ TEST_SUITE("USLCoverage")
         CHECK_THROWS_AS(evaluate(usl, "1 + \"text\""), Exception);
     }
 
+    TEST_CASE("the default interpreter cannot load a file named by the script") {
+        Usl usl;
+        CHECK_THROWS_AS(evaluate(usl, "load(\"x\")"), Exception);
+    }
+
     TEST_CASE("released expression and recursion fixtures yield exact values")
     {
         struct Fixture { const char* name; int expected; };

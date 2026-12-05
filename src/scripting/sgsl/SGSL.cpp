@@ -67,6 +67,10 @@ bool MapScriptSGSL::load(GAGCore::InputStream *stream, Game *game)
 	
 	// load source code
 	sourceCode = stream->readText("sourceCode");
+	// c_str() would hide every byte after an embedded NUL from the compiler
+	// while the saved program counter still selects a statement.
+	if (sourceCode.find('\0') != std::string::npos)
+		return false;
 	
 	// compile source code
 	ErrorReport er = compileScript(game);
@@ -103,6 +107,7 @@ bool MapScriptSGSL::load(GAGCore::InputStream *stream, Game *game)
 		// Saved PCs are untrusted. Only parser-reconstructed statement starts
 		// and the explicit wait(N) suspension operand may resume execution.
 		stories[i].lineSelector = stream->readSint32("ProgramCounter");
+		if (stories[i].lineSelector < 0 || size_t(stories[i].lineSelector) >= stories[i].line.size()) return false;
 		if (!stories[i].instructionStarts.count(stories[i].lineSelector)) return false;
 		stories[i].internTimer = stream->readSint32("internTimer");
 		if (game->mapHeader.loadingVersion() >= FILE_FORMAT_VERSION_PRIVATE_RANDOM)

@@ -180,6 +180,7 @@ ENGINE_TESTS = [
     '#src/unit/TrappedUnitLifecycleTest.cpp',
     '#src/unit/UnitContinuationHarness.cpp',
     'SavegameSafetyHarness.cpp',
+    'SaveStateFuzzHarness.cpp',
     ('UntrustedFilesTest.cpp', dict(require={'ai:cabino'}, cxxflags=['-fno-access-control'])),
     ('TournamentCompatibilityTest.cpp', dict(require={'ai:cortex'}, cxxflags=['-fno-access-control'])),
     ('#src/map/generator/CombGeneratorTest.cpp', dict(require={'generators'})),

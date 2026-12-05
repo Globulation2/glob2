@@ -206,6 +206,7 @@ Tags go at the end of the name, or through `GLOB2_TEST_CASE(name, "[display][slo
 | `[sim-trace]` | records a trace with `recordSimTrace` and no checked-in text: `GLOB2_TEST_SIM_TRACE_DIR=<dir>` writes it for `tools/sim_fingerprint.py`, which compares it between the merge base and the pull request; the case asserts its behaviour with direct checks |
 | `[writes-preferences]` | legitimately saves settings |
 | `[benchmark]` | timing evidence, not pass/fail; runs only with `--tag benchmark` |
+| `[save-fuzz]` | save-state fuzzer; runs only with `--tag save-fuzz` (`python3 test/run_tests.py --tag save-fuzz --filter 'SaveStateFuzz/*'`) |
 | `[map-generators]` | the full generator contract; CI runs it in the map-generators job with `--tier full` (the cases are also `[slow]`), the shards use `--exclude-tag map-generators` |
 | `[maxima]`, `[save-format]` | selection only |
 

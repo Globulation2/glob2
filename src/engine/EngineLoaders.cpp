@@ -30,6 +30,7 @@ std::unique_ptr<BinaryInputStream> openOwnedGameStream(const std::string& filena
     std::unique_ptr<StreamBackend> backend(glob2OpenMapOrSaveInputStreamBackend(*Toolkit::getFileManager(), filename));
     auto stream = std::make_unique<BinaryInputStream>(backend.get());
     backend.release();
+    stream->validateUntrusted();
     return stream;
 }
 }

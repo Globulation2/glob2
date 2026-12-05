@@ -11,8 +11,10 @@ struct Scope;
 
 struct Usl
 {
-	// Standalone interpreters may load files; embedded map scripts must opt out.
-	explicit Usl(bool allowFileLoading = true);
+	// load(filename) compiles and runs a file the script names. That is code
+	// execution on whoever loads the map, so it stays off unless a standalone
+	// tool passes true. Map scripts must not turn it on.
+	explicit Usl(bool allowFileLoading = false);
 	virtual ~Usl();
 	
 	void markGarbage() const;

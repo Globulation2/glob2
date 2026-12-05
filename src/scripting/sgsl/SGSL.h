@@ -271,6 +271,9 @@ public:
 	Sint32 checkSum() { return Uint32(lineSelector) ^ random.checksum(); }
 
 	void sendSpace() { receivedSpace=true; }
+	// Token reads from a save. An index past the statement vector is a missing
+	// token, not a wild read into the next heap object.
+	const SGSLToken& at(int index) const;
 	
 	
 private:

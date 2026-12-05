@@ -40,6 +40,8 @@ bool GameGUI::loadFromHeaders(MapHeader& mapHeader, GameHeader& gameHeader, bool
 }
 bool GameGUI::load(GAGCore::InputStream *stream, bool ignoreGUIData,SaveLoadProfile profile,MapLoadInitialization initialization)
 {
+    if (auto *binary = dynamic_cast<GAGCore::BinaryInputStream *>(stream))
+        binary->validateUntrusted();
     return loadTask(stream, ignoreGUIData,profile,initialization).run();
 }
 
@@ -69,6 +71,8 @@ GAGCore::CooperativeTask GameGUI::loadFromHeadersTask(MapHeader mapHeader, GameH
 
 GAGCore::CooperativeTask GameGUI::loadFromStreamTask(MapHeader mapHeader, GameHeader gameHeader, bool setGameHeader, bool ignoreGUIData, bool saveAI, GAGCore::InputStream *stream)
 {
+	if (auto *binary = dynamic_cast<GAGCore::BinaryInputStream *>(stream))
+		binary->validateUntrusted();
 	bool res = co_await loadTask(stream, ignoreGUIData);
 	if (!res)
 		co_return false;
