@@ -393,7 +393,9 @@ void Building::load(GAGCore::InputStream *stream, BuildingsTypes *types, Team *o
     if (versionMinor>=FILE_FORMAT_VERSION_TURRET_TARGETING && versionMinor<FILE_FORMAT_VERSION_LEAN_TURRET_TARGETING) stream->readUint32("targetingEpoch");
 	configureProductionState();
 	assert(type);
-	if (unitStayRange > type->maxUnitStayRange) throw std::runtime_error("Invalid flag range");
+	// Types without an adjustable range still carry the historical 15-bit field.
+	if (type->maxUnitStayRange > 0 && unitStayRange > type->maxUnitStayRange)
+		throw std::runtime_error("Invalid flag range");
 	updateMaterialsPointer();
 
 	// reload data from type
