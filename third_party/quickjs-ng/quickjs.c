@@ -8666,12 +8666,12 @@ static void JS_ThrowInterrupted(JSContext *ctx)
     JS_SetUncatchableError(ctx, ctx->rt->current_exception);
 }
 
-static no_inline __exception int __js_poll_interrupts(JSContext *ctx)
+static no_inline __exception int __js_poll_interrupts(JSContext *ctx, uint64_t units)
 {
     JSRuntime *rt = ctx->rt;
     ctx->interrupt_counter = JS_INTERRUPT_COUNTER_INIT;
     if (rt->interrupt_handler) {
-        if (rt->interrupt_handler(rt, rt->interrupt_opaque)) {
+        if (rt->interrupt_handler(rt, rt->interrupt_opaque, units)) {
             JS_ThrowInterrupted(ctx);
             return -1;
         }
@@ -8682,7 +8682,7 @@ static no_inline __exception int __js_poll_interrupts(JSContext *ctx)
 static inline __exception int js_poll_interrupts(JSContext *ctx)
 {
     if (unlikely(--ctx->interrupt_counter <= 0)) {
-        return __js_poll_interrupts(ctx);
+        return __js_poll_interrupts(ctx, 1);
     } else {
         return 0;
     }
@@ -8701,8 +8701,9 @@ static int js_glob2_enter(JSContext *ctx)
 
 static int js_glob2_charge(JSContext *ctx, uint64_t count)
 {
-    while (count--) if (js_poll_interrupts(ctx) < 0) return -1;
-    return 0;
+    /* Every poll charges one unit, including the first poll in a fresh context. */
+    static_assert(JS_INTERRUPT_COUNTER_INIT == 1, "bulk charges require per-unit polling");
+    return count ? __js_poll_interrupts(ctx, count) : 0;
 }
 
 /* return -1 (exception) or true/false */
@@ -17923,7 +17924,7 @@ static JSValue js_call_c_function(JSContext *ctx, JSValueConst func_obj,
            charged where performed. Linear container entry charges also bound
            native Map/Set probes without penalizing ordinary growing sets. */
         glob2_n = 1 + glob2_n;
-        while (glob2_n--) if (js_poll_interrupts(ctx)) return JS_EXCEPTION;
+        if (js_glob2_charge(ctx, glob2_n) < 0) return JS_EXCEPTION;
     }
 
     JSRuntime *rt = ctx->rt;
@@ -49919,7 +49920,7 @@ int lre_check_timeout(void *opaque)
     JSContext *ctx = opaque;
     JSRuntime *rt = ctx->rt;
     return (rt->interrupt_handler &&
-            rt->interrupt_handler(rt, rt->interrupt_opaque));
+            rt->interrupt_handler(rt, rt->interrupt_opaque, 1));
 }
 
 void *lre_realloc(void *opaque, void *ptr, size_t size)

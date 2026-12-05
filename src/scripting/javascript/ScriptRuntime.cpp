@@ -108,12 +108,15 @@ struct Environment
 		JS_SetMaxStackSize(runtime, 256 * 1024);
 		JS_SetInterruptHandler(
 			runtime,
-			[](JSRuntime *, void *opaque) -> int
+			[](JSRuntime *, void *opaque, uint64_t units) -> int
 			{
 				auto &environment = *static_cast<Environment *>(opaque);
-				if (!environment.fuel)
+				if (units > environment.fuel)
+				{
+					environment.fuel = 0;
 					return 1;
-				--environment.fuel;
+				}
+				environment.fuel -= units;
 				return 0;
 			},
 			this);

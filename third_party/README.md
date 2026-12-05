@@ -102,7 +102,9 @@ capability/resource, numeric, continuation and cross-platform suites.
 OpenLibm compatibility aliases are removed so no system math symbol is exported.
 QuickJS also uses a fixed context hash seed, a deterministic 256-frame recursion
 limit, and lexical rejection of BigInt and async/await. Native operations charge
-linearly for receiver/argument container sizes before execution. Profile restrictions
+linearly for receiver/argument container sizes before execution. The interrupt
+handler accepts a unit count so known costs take one budget debit. Ordinary
+interpreter polls debit one unit. Profile restrictions
 are host/runtime policy. The map-generator host explicitly enables package-local
 static imports; dynamic imports, async/await and imports in existing AI/scenario
 hosts remain disabled. Never link quickjs-libc or expose the CLI's OS modules.
