@@ -7,7 +7,8 @@
 #include "gradient/MapRouting.h"
 #include "Game.h"
 #include "Team.h"
-#include <Stream.h>
+#include <BinaryStream.h>
+#include <algorithm>
 #include <bit>
 #include <limits>
 #include "FileFormatVersions.h"
@@ -465,11 +466,12 @@ void Pipeline::save(GAGCore::OutputStream *s, Uint32 tick)
 }
 void Pipeline::load(GAGCore::InputStream *s, Map &map, Uint32 tick, int versionMinor)
 {
-	reset();
+	GAGCore::BinaryInputStream::CheckedReads checked(s);
+	std::deque<std::unique_ptr<Job>> restored;
 	s->readEnterSection("resourceGrowth");
-	delay = s->readUint8("delay");
+	const auto savedDelay = s->readUint8("delay");
 	const auto count = s->readUint8("count");
-	if (delay < 1 || delay > 16 || count > delay + 1)
+	if (savedDelay < 1 || savedDelay > 16 || count > savedDelay + 1)
 		throw std::runtime_error("Invalid growth queue");
 	unsigned previous = 0;
 	for (unsigned n = 0; n < count; ++n)
@@ -483,8 +485,8 @@ void Pipeline::load(GAGCore::InputStream *s, Map &map, Uint32 tick, int versionM
 		if (j->catalog != map.resourceRegistry().checksum())
 			throw std::runtime_error("Growth catalog mismatch");
 		const auto remaining = s->readUint8("remaining");
-		if (remaining > delay || (n && remaining <= previous) ||
-			b.sourceTick + delay != tick + remaining)
+		if (remaining > savedDelay || (n && remaining <= previous) ||
+			b.sourceTick + savedDelay != tick + remaining)
 			throw std::runtime_error("Invalid growth deadline");
 		previous = remaining;
 		b.dueTick = tick + remaining;
@@ -493,7 +495,9 @@ void Pipeline::load(GAGCore::InputStream *s, Map &map, Uint32 tick, int versionM
 		const auto proposals = s->readUint32("proposals");
 		if (proposals > Uint64(map.getW()) * map.getH() * 64)
 			throw std::runtime_error("Excessive growth proposals");
-		b.proposals.reserve(proposals);
+		// Use the normal capture estimate for initial storage. Large batches
+		// must produce proportionate input before allocating more.
+		b.proposals.reserve(std::min<size_t>(proposals, std::max<size_t>(128, map.cellCount() / 16)));
 		for (unsigned k = 0; k < proposals; ++k)
 		{
 			s->readEnterSection(k);
@@ -545,9 +549,12 @@ void Pipeline::load(GAGCore::InputStream *s, Map &map, Uint32 tick, int versionM
 		}
 		s->readLeaveSection();
 		j->reservedCapacity = b.proposals.capacity();
-		pending.push_back(std::move(j));
+		restored.push_back(std::move(j));
 	}
 	s->readLeaveSection();
+	reset();
+	delay = savedDelay;
+	pending.swap(restored);
 }
 Uint32 Pipeline::checksum(bool heavy)
 {

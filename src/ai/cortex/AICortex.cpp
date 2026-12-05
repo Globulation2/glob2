@@ -98,6 +98,7 @@ void AICortex::init(Player* player)
 
 bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	this->player = player;
 	stream->readEnterSection("AICortex");
 	timer = stream->readUint32("timer");
@@ -198,7 +199,6 @@ bool AICortex::load(GAGCore::InputStream* stream, Player* player, Sint32 version
 		policy.mlSwarmCaps_ = mode == 1;
 		policy.mlDecide_ = mode == 2;
 		if (mode) {
-			GAGCore::BinaryInputStream::CheckedReads checked(stream);
 			const auto size=stream->readUint32("policyBlobSize");
 			if (size == 0 || size > 1024*1024) return false;
 			std::vector<Uint8> blob(size);
@@ -1189,7 +1189,7 @@ bool AICortex::loadCommands(GAGCore::InputStream* stream,std::vector<PendingComm
         command.bytes.resize(size);stream->read(command.bytes.data(),size,"bytes");
         if(!Order::getOrder(command.bytes.data(),command.bytes.size(),VERSION_MINOR))return false;
         command.target.gid=stream->readUint16("gid");command.target.generation=stream->readUint32("generation");
-        if(!command.target.empty() && Building::GIDtoTeam(command.target.gid)!=player->teamNumber)return false;
+        if(!command.target.empty() && (command.target.gid >= Building::MAX_COUNT * Team::MAX_COUNT || Building::GIDtoTeam(command.target.gid)!=player->teamNumber))return false;
         command.observedTick=stream->readUint32("observedTick");command.scheduledTick=stream->readUint32("scheduledTick");
         const auto low=stream->readUint32("sequenceLow"),high=stream->readUint32("sequenceHigh");
         command.sequence=Uint64(low)|(Uint64(high)<<32);

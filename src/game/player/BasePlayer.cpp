@@ -6,7 +6,7 @@
 #include "AI.h"
 #include "BasePlayer.h"
 
-#include "Stream.h"
+#include "BinaryStream.h"
 
 BasePlayer::BasePlayer()
 {
@@ -75,12 +75,8 @@ void BasePlayer::setTeamNumber(Sint32 teamNumber)
 // outer GameHeader/Player load propagates the failure.
 bool BasePlayer::load(GAGCore::InputStream *stream, Sint32 versionMinor)
 {
-	// An invalid or already-exhausted stream (truncated save, short packet)
-	// would make every read below return garbage or zero-fill. Checking EOS
-	// *after* the reads would be unsound: MemoryStreamBackend reports EOS
-	// when a valid record ends exactly at the buffer end, and does not
-	// advance past a failed overread. So guard at entry and rely on the
-	// per-field range checks below to catch mid-record corruption.
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
+	// Retain the false result for an empty input; reject partial records during decoding.
 	if (!stream->isValid() || stream->isEndOfStream())
 	{
 		fprintf(stderr, "BasePlayer::load: stream invalid or exhausted before BasePlayer record\n");

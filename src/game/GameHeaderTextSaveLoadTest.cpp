@@ -187,6 +187,18 @@ void testBinaryHeaderFormsAndLegacy()
 		else if (form==1) original.savePlayerInfo(&out);
 		else original.saveWithoutPlayerInfo(&out);
 		out.flush();
+		// Standalone preflight must reject short reads throughout the header.
+		for (const size_t length : {size_t{2}, memory->getPosition() - 1})
+		{
+			BinaryInputStream shortInput(new MemoryStreamBackend(std::string(memory->getBuffer(), length)));
+			GameHeader partial;
+			if (form == 0)
+				CHECK_THROWS_AS((void)partial.load(&shortInput, VERSION_MINOR), std::ios_base::failure);
+			else if (form == 1)
+				CHECK_THROWS_AS((void)partial.loadPlayerInfo(&shortInput, VERSION_MINOR), std::ios_base::failure);
+			else
+				CHECK_THROWS_AS((void)partial.loadWithoutPlayerInfo(&shortInput, VERSION_MINOR), std::ios_base::failure);
+		}
 		memory->seekFromStart(0);
 		BinaryInputStream in(new MemoryStreamBackend(*memory));
 		GameHeader loaded;
@@ -387,8 +399,8 @@ TEST_CASE("AI order delay round trips at both boundaries and rejects invalid sav
         output.flush();auto bytes=memory->takeContents();bytes[5]=char(invalid);
         BinaryInputStream input(new MemoryStreamBackend(bytes.data(),bytes.size()));input.seekFromStart(0);
         GameHeader restored;
-        if(players) CHECK_THROWS_AS(restored.load(&input,VERSION_MINOR),std::runtime_error);
-        else CHECK_THROWS_AS(restored.loadWithoutPlayerInfo(&input,VERSION_MINOR),std::runtime_error);
+        if(players) CHECK_THROWS_AS((void)restored.load(&input,VERSION_MINOR),std::runtime_error);
+        else CHECK_THROWS_AS((void)restored.loadWithoutPlayerInfo(&input,VERSION_MINOR),std::runtime_error);
     }
 }
 
@@ -437,8 +449,8 @@ TEST_CASE("Building gradient delay round trips at both boundaries and rejects in
         output.flush();auto bytes=memory->takeContents();bytes[7]=char(invalid);
         BinaryInputStream input(new MemoryStreamBackend(bytes.data(),bytes.size()));input.seekFromStart(0);
         GameHeader restored;
-        if(players) CHECK_THROWS_AS(restored.load(&input,VERSION_MINOR),std::runtime_error);
-        else CHECK_THROWS_AS(restored.loadWithoutPlayerInfo(&input,VERSION_MINOR),std::runtime_error);
+        if(players) CHECK_THROWS_AS((void)restored.load(&input,VERSION_MINOR),std::runtime_error);
+        else CHECK_THROWS_AS((void)restored.loadWithoutPlayerInfo(&input,VERSION_MINOR),std::runtime_error);
     }
 }
 
@@ -556,7 +568,7 @@ TEST_CASE("statistics delay round trips rejects invalid bytes and older headers 
         if (players) header.save(&output); else header.saveWithoutPlayerInfo(&output);
         output.flush(); auto bytes = memory->takeContents(); bytes[6] = char(invalid);
         BinaryInputStream input(new MemoryStreamBackend(bytes.data(), bytes.size())); input.seekFromStart(0);
-        if (players) CHECK_THROWS_AS(header.load(&input, VERSION_MINOR), std::runtime_error);
-        else CHECK_THROWS_AS(header.loadWithoutPlayerInfo(&input, VERSION_MINOR), std::runtime_error);
+        if (players) CHECK_THROWS_AS((void)header.load(&input, VERSION_MINOR), std::runtime_error);
+        else CHECK_THROWS_AS((void)header.loadWithoutPlayerInfo(&input, VERSION_MINOR), std::runtime_error);
     }
 }

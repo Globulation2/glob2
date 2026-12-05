@@ -9,7 +9,7 @@
 #include "Player.h"
 #include "sim/ClientCommandSink.h"
 #include "Game.h"
-#include "Stream.h"
+#include "BinaryStream.h"
 #include "GlobalContainer.h"
 #include <locale>
 #include <array>
@@ -373,20 +373,32 @@ void JavaScriptMap::save(GAGCore::OutputStream *s) const
 }
 void JavaScriptMap::load(GAGCore::InputStream *s)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(s);
 	s->readEnterSection("JavaScriptMap");
 	if (s->readUint32("profile") != ProfileVersion)
 		throw std::runtime_error("Unsupported map JavaScript profile");
-	runtime->discard();
-	state = Value::decode(s->readText("state"));
-	presentation = Value::decode(s->readText("presentation"));
-    tutorial=Tutorial::parse(presentation.get("tutorial"));
-	initialized = s->readUint8("initialized");
-	seeded = s->readUint8("seeded");
+	auto restoredState = Value::decode(s->readText("state"));
+	auto restoredPresentation = Value::decode(s->readText("presentation"));
+	auto restoredTutorial = Tutorial::parse(restoredPresentation.get("tutorial"));
+	const auto restoredInitialized = s->readUint8("initialized");
+	const auto restoredSeeded = s->readUint8("seeded");
+	if (restoredInitialized > 1 || restoredSeeded > 1)
+		throw std::runtime_error("Invalid map script flags");
+
+	MersenneTwister restoredRandom;
 	std::istringstream input(s->readText("random") + " ");
 	input.imbue(std::locale::classic());
-	if (!(input >> random))
+	if (!(input >> restoredRandom) || !(input >> std::ws).eof())
 		throw std::runtime_error("Invalid map script RNG");
 	s->readLeaveSection();
+
+	runtime->discard();
+	state = std::move(restoredState);
+	presentation = std::move(restoredPresentation);
+	tutorial = std::move(restoredTutorial);
+	initialized = restoredInitialized != 0;
+	seeded = restoredSeeded != 0;
+	random = restoredRandom;
 }
 unsigned JavaScriptMap::checksum(Game *game) const
 {

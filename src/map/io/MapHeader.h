@@ -40,7 +40,7 @@ public:
 	void reset();	
 
 	/// Loads map header information from the stream
-	bool load(GAGCore::InputStream *stream);
+	[[nodiscard]] bool load(GAGCore::InputStream *stream);
 	
 	/// Saves map header information to the stream. sha1Position, when given,
 	/// receives the stream position the game SHA1 is written at.
@@ -90,6 +90,9 @@ public:
 	/// This is used to quickly gain access to Map data, for
 	/// the generation of map previews
 	Uint32 getMapOffset() const;
+
+	/// Locate the map body after reading its header.
+	[[nodiscard]] bool seekToMap(GAGCore::InputStream *stream) const;
 
 	/// Sets the map offset. Should only be done during saving
 	/// the game or map.

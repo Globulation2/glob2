@@ -8,7 +8,7 @@
 #include "WinProbability.h"
 #include <vector>
 #include <algorithm>
-#include "Stream.h"
+#include "BinaryStream.h"
 #include "FileFormatVersions.h"
 #include "Team.h"
 #include "GameScripting.h"
@@ -49,6 +49,7 @@ namespace
 
 std::shared_ptr<WinningCondition> WinningCondition::getWinningCondition(GAGCore::InputStream* stream, Uint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	if (stream->isEndOfStream())
 		return std::shared_ptr<WinningCondition>();
 
@@ -82,6 +83,7 @@ std::shared_ptr<WinningCondition> WinningCondition::getWinningCondition(GAGCore:
 
 bool WinningCondition::loadWinningConditions(GAGCore::InputStream* stream, Uint32 versionMinor, std::list<std::shared_ptr<WinningCondition> >& conditions)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("winningConditions");
 	conditions.clear();
 	Uint32 size = stream->readCount("size");

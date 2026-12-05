@@ -1449,6 +1449,21 @@ static void proactiveClearingRespectsWoodQuota() {
 
 TEST_SUITE("Maxima.Director")
 {
+    TEST_CASE("Maxima load respects a rejected runtime context")
+    {
+        glob2test::HeadlessGlobals globals;
+        glob2test::HeadlessGame world({.header=true});
+        auto* player=world.game.players[0];
+        AIMaxima::Maxima source(player);
+        source.context.retiredAttractions.emplace(0,0);
+        auto* memory=new GAGCore::MemoryStreamBackend;
+        GAGCore::BinaryOutputStream output(memory);
+        source.save(&output);
+        GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(memory->takeContents()));
+        AIMaxima::Maxima loaded(player);
+        CHECK_FALSE(loaded.load(&input,player,VERSION_MINOR));
+    }
+
     TEST_CASE("prestige adaptive capacity uses qualified spare crews") { glob2test::HeadlessGlobals globals; director_regressions::prestigeAdaptiveCapacity(); }
     TEST_CASE("prestige adaptive capacity credits builders and ordinary commitments once") { glob2test::HeadlessGlobals globals; director_regressions::prestigeAdaptiveBacklogAndBuilders(); }
     TEST_CASE("prestige adaptive capacity respects materials and final steps") { glob2test::HeadlessGlobals globals; director_regressions::prestigeAdaptiveMaterialsAndFinish(); }

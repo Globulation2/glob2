@@ -119,7 +119,7 @@ bool AINumbi::load(GAGCore::InputStream *stream, Player *player, Sint32 versionM
 	  request.order=Order::getOrder(bytes.data(),bytes.size(),versionMinor);
 	  stream->readLeaveSection();
 	  if(!request.order || request.order->getOrderType()==ORDER_NULL) {stream->readLeaveSection(2);return false;}
-	  if(!request.target.empty() && Building::GIDtoTeam(request.target.gid)!=teamNumber) {stream->readLeaveSection(2);return false;}
+	  if(!request.target.empty() && (request.target.gid >= Building::MAX_COUNT * Team::MAX_COUNT || Building::GIDtoTeam(request.target.gid)!=teamNumber)) {stream->readLeaveSection(2);return false;}
 	  if(const auto* create=dynamic_cast<const OrderCreate*>(request.order.get()))
     if(create->teamNumber!=teamNumber || create->typeNum<0 || size_t(create->typeNum)>=game->buildingsTypes.size()) {stream->readLeaveSection(2);return false;}
    pendingRequests.push_back(std::move(request));

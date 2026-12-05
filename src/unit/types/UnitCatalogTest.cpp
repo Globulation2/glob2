@@ -654,8 +654,8 @@ TEST_SUITE("UnitCatalog")
             GAGCore::MemoryStreamBackend copy(malformed.data(), malformed.size());
             GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(copy));
             GameHeader restored;
-            if (players) CHECK_THROWS(restored.load(&input, FILE_FORMAT_VERSION_UNIT_CATALOG));
-            else CHECK_THROWS(restored.loadWithoutPlayerInfo(&input, FILE_FORMAT_VERSION_UNIT_CATALOG));
+            if (players) CHECK_THROWS((void)restored.load(&input, FILE_FORMAT_VERSION_UNIT_CATALOG));
+            else CHECK_THROWS((void)restored.loadWithoutPlayerInfo(&input, FILE_FORMAT_VERSION_UNIT_CATALOG));
         }
     }
     TEST_CASE("malformed definitions fail before publication")

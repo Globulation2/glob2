@@ -5,6 +5,7 @@
 #include "BinaryStream.h"
 #include "StreamBackend.h"
 #include "WinningConditions.h"
+#include "Version.h"
 #include <FileManager.h>
 #include <Toolkit.h>
 #include <fstream>
@@ -47,6 +48,47 @@ TEST_CASE("JavaScript presentation publishes only changed localized messages" *
 	CHECK(ScriptPresentationFixture::pending(world.gui));
 	world.gui.init();
 	CHECK(ScriptPresentationFixture::text(world.gui).empty());
+}
+
+TEST_CASE("JavaScript state survives a failed reload" * doctest::test_suite("JavaScriptPresentation"))
+{
+	glob2test::HeadlessGlobals globals;
+	glob2test::HeadlessGame world;
+	Script::JavaScriptMap live;
+	live.step("export function step(c,s){return [{type:'message',text:'retained'}];}", world.game, world.gui);
+	const auto checksum = live.checksum(nullptr);
+	Script::JavaScriptMap empty;
+	auto* memory = new GAGCore::MemoryStreamBackend;
+	GAGCore::BinaryOutputStream output(memory);
+	empty.save(&output);
+	auto bytes = memory->takeContents();
+	auto shortBytes = bytes.substr(0, bytes.size() - 1);
+	GAGCore::BinaryInputStream truncated(new GAGCore::MemoryStreamBackend(std::move(shortBytes)));
+	CHECK_THROWS_AS(live.load(&truncated), std::ios_base::failure);
+	CHECK(live.checksum(nullptr) == checksum);
+	GAGCore::BinaryInputStream complete(new GAGCore::MemoryStreamBackend(std::move(bytes)));
+	REQUIRE_NOTHROW(live.load(&complete));
+	CHECK(live.checksum(nullptr) == empty.checksum(nullptr));
+}
+
+TEST_CASE("map script envelope preserves the previous script on a failed load" *
+          doctest::test_suite("JavaScriptPresentation"))
+{
+    glob2test::HeadlessGlobals globals;
+    glob2test::HeadlessGame world;
+    auto& live = world.game.mapscript;
+    live.setMapScriptMode(MapScript::JavaScript);
+    live.setMapScript("function step(ctx) { return []; }");
+    REQUIRE(live.compileCode());
+    const auto checksum = live.checkSum();
+    auto* memory = new GAGCore::MemoryStreamBackend;
+    GAGCore::BinaryOutputStream output(memory);
+    output.writeText("", "script");
+    output.writeUint8(0, "mode");
+    GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(memory->takeContents()));
+    CHECK_FALSE(live.decodeData(&input, VERSION_MINOR));
+    CHECK(live.getMapScriptMode() == MapScript::JavaScript);
+    CHECK(live.checkSum() == checksum);
 }
 
 TEST_CASE("JavaScript load restores presentation without a callback or history entry" *

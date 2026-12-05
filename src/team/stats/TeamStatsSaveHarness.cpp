@@ -1319,6 +1319,21 @@ TEST_CASE("clearing telemetry counts operations once by configured primary mater
 
 TEST_SUITE("TeamStatsSave")
 {
+    TEST_CASE("reloading team statistics replaces end-of-game history [save-format]")
+    {
+        TeamStats source, restored;
+        source.endOfGameStats.emplace_back(1,2,3,4,5,6);
+        auto* memory=new GAGCore::MemoryStreamBackend;
+        GAGCore::BinaryOutputStream output(memory);
+        source.save(&output);
+        const auto bytes=memory->takeContents();
+        for (unsigned attempt=0; attempt<2; ++attempt) {
+            GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(std::string(bytes)));
+            REQUIRE(restored.load(&input,VERSION_MINOR));
+            REQUIRE(restored.getEndOfGameStats().size()==1);
+            CHECK(restored.getEndOfGameStats().front().value[EndOfGameStat::TYPE_UNITS]==1);
+        }
+    }
     TEST_CASE("probability save section preserves Maxima-era statistics layouts [save-format]")
     {
         glob2test::HeadlessGlobals globals;

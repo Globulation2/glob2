@@ -45,8 +45,8 @@ bool hasBuildingArtwork145(GAGCore::InputStream* stream)
     };
     const auto skipText = [&](Uint32 limit) {
         const auto count = word();
-        if (count > limit) throw std::runtime_error("Invalid layout probe length");
         std::array<char, 4096> bytes{};
+        if (count > limit || count > bytes.size()) throw std::runtime_error("Invalid layout probe length");
         const auto before = stream->getPosition();
         stream->read(bytes.data(), count, "layoutProbe");
         if (stream->getPosition() != before + count) throw std::runtime_error("Truncated layout probe text");
@@ -246,6 +246,7 @@ void GameHeader::setDefaultAlliances(std::optional<int> humanColor, const std::v
 
 bool GameHeader::load(GAGCore::InputStream *stream, Sint32 versionMinor, Sint32 historicalGrowthVersion)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("GameHeader");
 	gameLatency = stream->readSint32("gameLatency");
 	orderRate = stream->readUint8("orderRate");
@@ -431,6 +432,7 @@ void GameHeader::save(GAGCore::OutputStream *stream) const
 
 bool GameHeader::loadWithoutPlayerInfo(GAGCore::InputStream *stream, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("GameHeader");
 	gameLatency = stream->readSint32("gameLatency");
 	orderRate = stream->readUint8("orderRate");
@@ -570,6 +572,7 @@ void GameHeader::saveWithoutPlayerInfo(GAGCore::OutputStream *stream) const
 
 bool GameHeader::loadPlayerInfo(GAGCore::InputStream *stream, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("GameHeader");
 	numberOfPlayers = stream->readSint32("numberOfPlayers");
 	if (numberOfPlayers < 0 || numberOfPlayers > Team::MAX_COUNT) return false;

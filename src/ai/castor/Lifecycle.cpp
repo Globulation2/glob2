@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2001-2004 Stephane Magnenat & Luc-Olivier de Charrière
 
-#include <Stream.h>
+#include <BinaryStream.h>
 #include "Building.h"
 #include "Map.h"
 #include <algorithm>
@@ -600,6 +600,7 @@ template<class Archive> void projectSnapshot(Archive& archive, AICastor::Project
 
 bool AICastor::load(GAGCore::InputStream *stream, Player *player, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	init(player);
 	assert(game);
 	
@@ -620,6 +621,11 @@ bool AICastor::load(GAGCore::InputStream *stream, Player *player, Sint32 version
 	{
 		SnapshotReader archive{stream};
 		snapshot(archive,*this,aiFileVersion<4);
+		if (strategy.warLevelTrigger < 0 || strategy.warLevelTrigger > NB_UNIT_LEVELS)
+		{
+			stream->readLeaveSection();
+			return false;
+		}
 		const Uint32 count=stream->readUint32("projects");
 		if (count>4096) { stream->readLeaveSection(); return false; }
 		for (Uint32 i=0; i<count; ++i)
@@ -654,7 +660,7 @@ bool AICastor::load(GAGCore::InputStream *stream, Player *player, Sint32 version
    if(aiFileVersion>=6) {intent.tick=stream->readUint32("tick");intent.sequence=stream->readUint32("sequenceLow");intent.sequence|=Uint64(stream->readUint32("sequenceHigh"))<<32;}
 			intent.workers=stream->readSint32("workers");
 			stream->readLeaveSection();
-			if (Building::GIDtoTeam(gid)!=team->teamNumber || intent.workers<0 || !pendingWorkers.emplace(gid,intent).second)
+			if (gid >= Building::MAX_COUNT * Team::MAX_COUNT || Building::GIDtoTeam(gid)!=team->teamNumber || intent.workers<0 || !pendingWorkers.emplace(gid,intent).second)
 			{ stream->readLeaveSection(aiFileVersion>=7 ? 3 : 2); return false; }
 		}
 		if (aiFileVersion>=7) stream->readLeaveSection();
@@ -670,7 +676,7 @@ bool AICastor::load(GAGCore::InputStream *stream, Player *player, Sint32 version
 			for (unsigned unit=0;unit<NB_UNIT_TYPE;++unit)
 				intent.ratios[unit]=stream->readSint32(("ratio"+std::to_string(unit)).c_str());
 			stream->readLeaveSection();
-			if (Building::GIDtoTeam(gid)!=team->teamNumber || !pendingRatios.emplace(gid,intent).second)
+			if (gid >= Building::MAX_COUNT * Team::MAX_COUNT || Building::GIDtoTeam(gid)!=team->teamNumber || !pendingRatios.emplace(gid,intent).second)
 			{ stream->readLeaveSection(aiFileVersion>=7 ? 3 : 2); return false; }
 		}
 		if (aiFileVersion>=7) stream->readLeaveSection();

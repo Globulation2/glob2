@@ -745,7 +745,7 @@ void saveGradientCells(GAGCore::OutputStream *stream, const Uint16 *field, size_
         else stream->writeUint16Sections(field,size,"value");
     }
 }
-void loadGradientCells(GAGCore::InputStream *stream, Uint16 *&field, size_t size, bool packed)
+std::unique_ptr<Uint16[]> loadGradientCells(GAGCore::InputStream *stream, size_t size, bool packed)
 {
 	const bool present=loadFlag(stream,"present");
 	std::unique_ptr<Uint16[]> restored;
@@ -760,8 +760,7 @@ void loadGradientCells(GAGCore::InputStream *stream, Uint16 *&field, size_t size
 			stream->readLeaveSection();
 		}
 	}
-	delete[] field;
-	field=restored.release();
+	return restored;
 }
 
 void saveDestinations(GAGCore::OutputStream* stream, const gradient_kernel::OwnedDestinations* planes, size_t cells)
@@ -782,10 +781,8 @@ std::shared_ptr<gradient_kernel::OwnedDestinations> loadDestinations(GAGCore::In
     if (loadFlag(stream,"present")) {
         if (!costs) throw std::runtime_error("Saved destinations without costs");
         planes=std::make_shared<gradient_kernel::OwnedDestinations>(cells);
-        Uint16* raw=nullptr;
-        stream->readEnterSection("x"); loadGradientCells(stream,raw,cells,packed); planes->x.reset(raw); stream->readLeaveSection();
-        raw=nullptr;
-        stream->readEnterSection("y"); loadGradientCells(stream,raw,cells,packed); planes->y.reset(raw); stream->readLeaveSection();
+        stream->readEnterSection("x"); planes->x.reset(loadGradientCells(stream,cells,packed).release()); stream->readLeaveSection();
+        stream->readEnterSection("y"); planes->y.reset(loadGradientCells(stream,cells,packed).release()); stream->readLeaveSection();
         if (!planes->x || !planes->y) throw std::runtime_error("Missing saved destination plane");
         for (size_t i=0;i<cells;++i) {
             const unsigned x=planes->x[i],y=planes->y[i];
@@ -823,13 +820,15 @@ void MapRouting::loadGradient(GAGCore::InputStream* stream,Uint16*& field,size_t
         const auto key=gradientFieldKey(&field);
         legacyCost=key?int(key->swim):Map::SWIM_CLASS_EVEN;
     }
-    gradientRuntime->fieldCosts.erase(field);
-    loadGradientCells(stream,field,cells,packed);
-    if(field) {
+    auto restored=loadGradientCells(stream,cells,packed);
+    if(restored) {
         const int cost=gradientRuntime->loadingGradientVersion>=FILE_FORMAT_VERSION_ROUTING_RATIO_POLICY ? stream->readUint8("preparationCost") : legacyCost;
         if(cost<0 || cost>=MOVEMENT_CLASS_COUNT || movementAccessFromLegacy(cost)!=movementAccessFromLegacy(legacyCost))throw std::runtime_error("Invalid field preparation cost");
-        recordFieldCost(field,cost);
+        recordFieldCost(restored.get(),cost);
     }
+    recordFieldCost(field,-1);
+    delete[] field;
+    field=restored.release();
 }
 
 void MapRouting::saveBuildingGradientPipeline(GAGCore::OutputStream *stream) const
@@ -1196,6 +1195,7 @@ void Map::saveRuntimeState(GAGCore::OutputStream *stream) const
 
 void Map::loadRuntimeState(GAGCore::InputStream *stream, Sint32 versionMinor)
 {
+    GAGCore::BinaryInputStream::CheckedReads checked(stream);
     routing().gradientRuntime->loadingGradientVersion=versionMinor;
 	const unsigned savedSwimClasses=hasUnifiedMovement(versionMinor)?MOVEMENT_CLASS_COUNT:versionMinor>=FILE_FORMAT_VERSION_UNIT_CATALOG?SWIM_CLASS_COUNT:LEGACY_SWIM_CLASS_COUNT;
 	const unsigned savedAccessVariants=hasUnifiedMovement(versionMinor)?SWIM_VARIANT_COUNT:versionMinor>=FILE_FORMAT_VERSION_UNIT_CATALOG?3:2;
@@ -1240,11 +1240,18 @@ void Map::loadRuntimeState(GAGCore::InputStream *stream, Sint32 versionMinor)
 	{
 		stream->readEnterSection(t);
 		stream->readEnterSection("claims");
-        if(packed) GAGCore::PackedArray::read<Uint16>(stream,size,[&](size_t i,Uint16 v){clearingAreaClaims[t][i]=v;});
+		const auto storeClaim = [&](size_t i, Uint16 gid) {
+			// A legacy claim may refer to a formerly occupied slot, but its
+			// encoded team must match the plane that indexes local units.
+			if (gid != NOGUID && gid / Unit::MAX_COUNT != t)
+				throw std::runtime_error("Invalid saved clearing claim owner");
+			clearingAreaClaims[t][i] = gid;
+		};
+        if(packed) GAGCore::PackedArray::read<Uint16>(stream,size,storeClaim);
         else for (size_t i=0; i<size; ++i)
 		{
 			stream->readEnterSection(i);
-			clearingAreaClaims[t][i]=stream->readUint16("claim");
+			storeClaim(i, stream->readUint16("claim"));
 			stream->readLeaveSection();
 		}
 		stream->readLeaveSection();

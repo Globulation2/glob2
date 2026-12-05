@@ -31,19 +31,19 @@ public:
 	void reset();	
 
 	///Loads game header information from the stream
-	bool load(GAGCore::InputStream *stream, Sint32 versionMinor, Sint32 historicalGrowthVersion = 0);
+	[[nodiscard]] bool load(GAGCore::InputStream *stream, Sint32 versionMinor, Sint32 historicalGrowthVersion = 0);
 	
 	///Saves game header information to the stream
 	void save(GAGCore::OutputStream *stream) const;
 
 	///This loads the game header information from the stream, excluding BasePlayer information
-	bool loadWithoutPlayerInfo(GAGCore::InputStream *stream, Sint32 versionMinor);
+	[[nodiscard]] bool loadWithoutPlayerInfo(GAGCore::InputStream *stream, Sint32 versionMinor);
 
 	///This saves all game header information to the stream, but excluding the BasePlayer information
 	void saveWithoutPlayerInfo(GAGCore::OutputStream *stream) const;
 
 	///This loads only the player information from the game header from the stream
-	bool loadPlayerInfo(GAGCore::InputStream *stream, Sint32 versionMinor);
+	[[nodiscard]] bool loadPlayerInfo(GAGCore::InputStream *stream, Sint32 versionMinor);
 
 	///This saves only the player information from the game header from the stream
 	void savePlayerInfo(GAGCore::OutputStream *stream) const;

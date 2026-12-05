@@ -114,7 +114,8 @@ std::shared_ptr<const Output> loadOutput(GAGCore::InputStream *s, const Game &ga
 		b.building.gid = s->readUint16("gid");
 		b.building.generation = s->readUint32("generation");
 		b.type = s->readSint32("type");
-		if (Building::GIDtoTeam(b.building.gid) != int(o->team) || b.type < 0 ||
+		if (b.building.gid >= Building::MAX_COUNT * Team::MAX_COUNT ||
+			Building::GIDtoTeam(b.building.gid) != int(o->team) || b.type < 0 ||
 			b.type >= int(game.buildingsTypes.size()) || int(b.building.gid) <= previousBuilding ||
 			!b.building.generation)
 			throw std::runtime_error("Invalid hiring building");
@@ -157,7 +158,8 @@ std::shared_ptr<const Output> loadOutput(GAGCore::InputStream *s, const Game &ga
 				c.level = std::bit_cast<Sint64>(read64(s, "level"));
 				c.value = std::bit_cast<Sint64>(read64(s, "value"));
 
-				if (Unit::GIDtoTeam(c.unit.gid) != int(o->team) || !c.unit.generation ||
+				if (c.unit.gid >= Unit::MAX_COUNT * Team::MAX_COUNT ||
+					Unit::GIDtoTeam(c.unit.gid) != int(o->team) || !c.unit.generation ||
 					!units.insert(c.unit.gid).second)
 					throw std::runtime_error("Invalid hiring unit");
 				j.candidates.push_back(c);
@@ -257,7 +259,8 @@ struct HiringPlanner::PreparedRoute
 		job.resourceState = s->readUint8("resourceState");
 		if (versionMinor >= FILE_FORMAT_VERSION_PROACTIVE_BUILDINGS)
 			result->proactive = readFlag(s, "proactive");
-		if (Building::GIDtoTeam(result->building.gid) != int(team) ||
+		if (result->building.gid >= Building::MAX_COUNT * Team::MAX_COUNT ||
+			Building::GIDtoTeam(result->building.gid) != int(team) ||
 			job.slot >= BUILDING_GRADIENT_COUNT || job.captureTick != captured ||
 			!result->building.generation || job.resourceState > 2)
 			throw std::runtime_error("Invalid prepared hiring gradient");
@@ -748,6 +751,7 @@ void HiringPipeline::load(Game &game, GAGCore::InputStream *s, int versionMinor)
 			ref.gid = s->readUint16("gid");
 			ref.generation = s->readUint32("identity");
 			if (int(ref.gid) <= previous || !ref.generation ||
+				ref.gid >= Building::MAX_COUNT * Team::MAX_COUNT ||
 				Building::GIDtoTeam(ref.gid) >= game.teamsCount())
 				throw std::runtime_error("Invalid building initialization");
 			previous = ref.gid;

@@ -25,6 +25,7 @@
 
 void Unit::load(GAGCore::InputStream *stream, Team *owner, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("Unit");
 
 	// unit specification
@@ -62,7 +63,6 @@ void Unit::load(GAGCore::InputStream *stream, Team *owner, Sint32 versionMinor)
 	diagnosticDeathCause = GameplayMeasurements::UNKNOWN;
 	if (versionMinor >= FILE_FORMAT_VERSION_GAMEPLAY_STATS)
 	{
-		GAGCore::BinaryInputStream::CheckedReads checked(stream);
 		diagnosticDeathCause = stream->readSint32("diagnosticDeathCause");
 		if (diagnosticDeathCause < 0 || diagnosticDeathCause >= GameplayMeasurements::DEATH_CAUSES)
 			throw std::runtime_error("Invalid diagnostic death cause");
@@ -71,6 +71,8 @@ void Unit::load(GAGCore::InputStream *stream, Team *owner, Sint32 versionMinor)
 	// position
 	posX = stream->readSint32("posX");
 	posY = stream->readSint32("posY");
+	if (!Map::validSavedTileCoordinate(posX) || !Map::validSavedTileCoordinate(posY))
+		throw std::runtime_error("Invalid saved entity position");
 	delta = stream->readSint32("delta");
 	const Sint32 savedDx = stream->readSint32("dx"), savedDy = stream->readSint32("dy");
 	if (savedDx < -1 || savedDx > 1 || savedDy < -1 || savedDy > 1)
@@ -116,6 +118,8 @@ void Unit::load(GAGCore::InputStream *stream, Team *owner, Sint32 versionMinor)
 		throw std::runtime_error("Invalid unit action state");
 	targetX = (Sint32)stream->readSint32("targetX");
 	targetY = (Sint32)stream->readSint32("targetY");
+	if (!Map::validSavedTileCoordinate(targetX) || !Map::validSavedTileCoordinate(targetY))
+		throw std::runtime_error("Invalid saved unit target position");
 	setValidTarget((bool)stream->readSint32("validTarget"));
 	magicActionTimeout = stream->readSint32("magicActionTimeout");
 
@@ -196,7 +200,6 @@ void Unit::load(GAGCore::InputStream *stream, Team *owner, Sint32 versionMinor)
 	previousClearingAreaDistance=0;
 	if (versionMinor >= FILE_FORMAT_VERSION_SIMULATION_CONTINUATION)
 	{
-		GAGCore::BinaryInputStream::CheckedReads checked(stream);
 		const Uint8 claimed = stream->readUint8("hasClearingClaim");
 		if (claimed > 1) throw std::runtime_error("Invalid unit clearing claim");
 		if (claimed)
@@ -210,7 +213,6 @@ void Unit::load(GAGCore::InputStream *stream, Team *owner, Sint32 versionMinor)
 
 	owner->ctx.unitCargo->erase(gid);
 	if (versionMinor>=FILE_FORMAT_VERSION_UNIT_CATALOG) {
-		GAGCore::BinaryInputStream::CheckedReads checked(stream);
 		const unsigned purpose=stream->readUint8("jobPurpose");
 		if (purpose>unsigned(UnitJobPurpose::Defend)) throw std::runtime_error("Invalid unit job purpose");
 		jobPurpose=UnitJobPurpose(purpose);
@@ -411,6 +413,7 @@ void Unit::save(GAGCore::OutputStream *stream)
 
 void Unit::loadCrossRef(GAGCore::InputStream *stream, Team *owner, Sint32 versionMinor)
 {
+	GAGCore::BinaryInputStream::CheckedReads checked(stream);
 	stream->readEnterSection("Unit");
 	auto readBuilding = [&](const char* name) -> Building* {
 		const Uint16 gid = stream->readUint16(name);

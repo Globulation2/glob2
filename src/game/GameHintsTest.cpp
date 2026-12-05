@@ -96,6 +96,12 @@ void testEncodeDecodeRoundTripMatchesMemory()
 	}
 	check(allMatch,
 	      "round-trip preserves every field, including clamped script numbers");
+
+	auto truncated = backend->takeContents();
+	truncated.pop_back();
+	BinaryInputStream shortInput(new MemoryStreamBackend(std::move(truncated)));
+	CHECK_THROWS_AS(loaded.decodeData(&shortInput, VERSION_MINOR), std::ios_base::failure);
+	CHECK(loaded.getGameHintText(0) == original.getGameHintText(0));
 }
 
 } // namespace

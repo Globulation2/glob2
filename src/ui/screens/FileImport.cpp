@@ -12,6 +12,7 @@
 #include <FileManager.h>
 #include <GzipUtil.h>
 #include <Toolkit.h>
+#include <TextShape.h>
 #include <algorithm>
 #include <cctype>
 #include <limits>
@@ -37,13 +38,7 @@ bool validName(const std::string &name, const std::string &extension)
 	const auto suffix = "." + extension;
 	if (name.size() <= suffix.size() || lower(name.substr(name.size() - suffix.size())) != suffix)
 		return false;
-	const auto stem = lower(name.substr(0, name.find('.')));
-	if (stem == "con" || stem == "prn" || stem == "aux" || stem == "nul")
-		return false;
-	if (stem.size() == 4 && (stem.substr(0, 3) == "com" || stem.substr(0, 3) == "lpt") &&
-		stem[3] >= '1' && stem[3] <= '9')
-		return false;
-	return true;
+	return !TextShape::windowsDeviceComponent(name);
 }
 } // namespace
 FileImport::FileImport(ApplicationHost::SelectedFile file, std::string extension, Persist persist,
@@ -76,15 +71,17 @@ CooperativeTask FileImport::validate()
 	}
 	else decoded.assign(file.bytes.begin(), file.bytes.end());
 	if (decoded.size() < 4) co_return false;
-	BinaryInputStream input(new MemoryStreamBackend(decoded.data(), decoded.size()));
+	const auto fileSize = decoded.size();
+	auto* bytes = new MemoryStreamBackend(std::move(decoded));
+	BinaryInputStream input(bytes);
 	input.seekFromStart(0);
 	BinaryInputStream::CheckedReads checked(&input);
 	MapHeader header;
 	if (!header.load(&input) || header.getMapOffset() < input.getPosition() ||
-		header.getMapOffset() > decoded.size() - 4 ||
+		header.getMapOffset() > fileSize - 4 ||
 		header.getIsSavedGame() != (extension != "map"))
 		co_return false;
-	const auto mapStart = decoded.begin() + header.getMapOffset();
+	const auto* mapStart = bytes->getBuffer() + header.getMapOffset();
 	if (!std::equal(mapStart, mapStart + 4, "MapB"))
 		co_return false;
 	input.seekFromStart(0);
@@ -127,7 +124,7 @@ CooperativeTask FileImport::validate()
 	}
 	// The complete supported format must be consumed, including the replay
 	// terminator. Unlike playback recovery, importing never truncates corruption.
-	co_return input.getPosition() == decoded.size();
+	co_return input.getPosition() == fileSize;
 }
 void FileImport::advance()
 {

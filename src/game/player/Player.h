@@ -37,7 +37,7 @@ public:
 	void setTeam(Team *team);
 	void setBasePlayer(const BasePlayer *initial, Team *teams[TEAM_MAX_COUNT]);
 
-	bool load(GAGCore::InputStream *stream, Team *teams[TEAM_MAX_COUNT], Sint32 versionMinor);
+	bool load(GAGCore::InputStream *stream, Team *teams[TEAM_MAX_COUNT], Sint32 versionMinor, int expectedSlot = -1);
 	void save(GAGCore::OutputStream  *stream);
 
 	void makeItAI(AI::ImplementationID aiType);

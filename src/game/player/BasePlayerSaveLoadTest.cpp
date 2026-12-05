@@ -159,6 +159,19 @@ void testExhaustedStreamFails()
 	check(!loaded.load(&istream, VERSION_MINOR), "exhausted: empty stream rejected");
 }
 
+void testShortFinalFieldFails()
+{
+	auto* memory = new MemoryStreamBackend;
+	BinaryOutputStream output(memory);
+	BasePlayer original(0, "player", 0, BasePlayer::P_LOCAL);
+	original.save(&output);
+	auto bytes = memory->takeContents();
+	bytes.pop_back();
+	BinaryInputStream input(new MemoryStreamBackend(std::move(bytes)));
+	BasePlayer restored;
+	CHECK_THROWS_AS((void)restored.load(&input, VERSION_MINOR), std::ios_base::failure);
+}
+
 }  // namespace
 
 TEST_SUITE("BasePlayerSaveLoad")
@@ -167,5 +180,6 @@ TEST_SUITE("BasePlayerSaveLoad")
 	TEST_CASE("Pre86StreamReadsUint16PlayerID") { testPre86StreamReadsUint16PlayerID(); }
 	TEST_CASE("TypeValidation") { testTypeValidation(); }
 	TEST_CASE("NumberAndTeamNumberValidation") { testNumberAndTeamNumberValidation(); }
+	TEST_CASE("ShortFinalFieldFails") { testShortFinalFieldFails(); }
 	TEST_CASE("ExhaustedStreamFails") { testExhaustedStreamFails(); }
 }

@@ -264,6 +264,20 @@ TEST_SUITE("ReplayStepCounter")
         }
     }
 
+    TEST_CASE("replay playback rejects trailing data after the footer") {
+        std::unique_ptr<BinaryInputStream> original(writeReplayBody(VERSION_MINOR, 7));
+        original->seekFromEnd(0);
+        const size_t length = original->getPosition();
+        original->seekFromStart(0);
+        std::string bytes(length, '\0');
+        original->read(bytes.data(), length, "body");
+        bytes.push_back(' ');
+        ReplayReader reader;
+        CHECK_FALSE(reader.loadReplay(
+            new BinaryInputStream(new MemoryStreamBackend(std::move(bytes))), false));
+        CHECK_FALSE(reader.isValid());
+    }
+
 	TEST_CASE("step totals cannot wrap") {
         ReplayReader reader;
         CHECK_FALSE(reader.loadReplay(writeReplayBody(VERSION_MINOR, 0xffffffffu, 1), false));

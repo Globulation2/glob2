@@ -20,6 +20,30 @@ TEST_CASE("TextStream/qualified save field names coexist with section inheritanc
     in.readLeaveSection();
 }
 
+TEST_CASE("TextStream/malformed documents do not expose a partial table")
+{
+    for (const auto* text : {"unused = 7; }", "unused = 7; { field = 1; }", "unused = 7; missing {", "unused = 7; /* missing end"})
+    {
+        GAGCore::MemoryStreamBackend backend{std::string(text)};
+        GAGCore::TextInputStream input(&backend);
+        CHECK_FALSE(input.isValid());
+        CHECK_FALSE(input.hasField("unused"));
+    }
+}
+
+TEST_CASE("TextStream/skips consecutive comments and accepts a final token at EOF")
+{
+    std::string text;
+    for (unsigned i = 0; i < 10000; ++i)
+        text += "/* comment */\n";
+    text += "record { value = 7; }";
+    GAGCore::MemoryStreamBackend backend{std::move(text)};
+    GAGCore::TextInputStream input(&backend);
+    REQUIRE(input.isValid());
+    input.readEnterSection("record");
+    CHECK(input.readUint32("value") == 7);
+}
+
 TEST_CASE("TextStream/raw binary fields roundtrip and malformed hex is rejected")
 {
     auto* bytes=new GAGCore::MemoryStreamBackend;
