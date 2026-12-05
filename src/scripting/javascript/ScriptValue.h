@@ -41,7 +41,12 @@ struct Value
 		v.kind = Object;
 		return v;
 	}
-	Value &set(const std::string &key, Value value);
+	Value &set(const std::string &key, Value value) &;
+	Value &&set(const std::string &key, Value value) &&
+	{
+		set(key, std::move(value));
+		return std::move(*this);
+	}
 	const Value &get(const std::string &key) const;
 	int integer(const std::string &key, int minimum, int maximum) const;
 	std::string string(const std::string &key) const;
