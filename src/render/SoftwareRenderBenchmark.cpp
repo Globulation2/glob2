@@ -71,10 +71,10 @@ static void profileBoundary(const char *phase)
 #endif
 }
 // Linux memory gauges (bytes). Other platforms report only peak_rss_bytes.
-struct ProcessMemory { long long rss = -1, hwm = -1, anon = -1, file = -1, drm = -1; };
-static ProcessMemory processMemory()
+struct BenchmarkMemorySample { long long rss = -1, hwm = -1, anon = -1, file = -1, drm = -1; };
+static BenchmarkMemorySample processMemory()
 {
-    ProcessMemory result;
+    BenchmarkMemorySample result;
 #ifdef __linux__
     std::ifstream status("/proc/self/status");
     std::string entry;
@@ -115,7 +115,7 @@ static ProcessMemory processMemory()
 #endif
     return result;
 }
-static void printMemory(const char *label, const ProcessMemory &m)
+static void printMemory(const char *label, const BenchmarkMemorySample &m)
 {
     printf("%s rss_bytes=%lld hwm_bytes=%lld rss_anon_bytes=%lld rss_file_bytes=%lld drm_fdinfo_bytes=%lld\n",
            label, m.rss, m.hwm, m.anon, m.file, m.drm);
