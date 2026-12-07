@@ -623,7 +623,7 @@ list(TRANSFORM GLOB2_JAVASCRIPT_INCLUDE_DIRECTORIES PREPEND "${GLOB2_ROOT}/")
 # The strict numeric flags of the simulation and the interpreter, per source.
 include("${GLOB2_ROOT}/cmake/numeric-contract.cmake")
 
-add_library(glob2_mldsa STATIC third_party/mldsa-native/mldsa_native.c)
+add_library(glob2_mldsa STATIC ${GLOB2_MLDSA_SOURCES})
 target_include_directories(glob2_mldsa PRIVATE third_party/mldsa-native)
 
 # ---- The relay: glob2-relay and glob2-relay-tests ----
@@ -644,7 +644,7 @@ if(relay)
     target_include_directories(${target} PRIVATE "${GLOB2_ROOT}/src/relay")
     add_dependencies(${target} glob2_generated glob2_build_stamp)
   endforeach()
-  add_library(glob2_mldsa_test STATIC EXCLUDE_FROM_ALL third_party/mldsa-native/mldsa_native.c)
+  add_library(glob2_mldsa_test STATIC EXCLUDE_FROM_ALL ${GLOB2_MLDSA_SOURCES})
   target_include_directories(glob2_mldsa_test PRIVATE third_party/mldsa-native)
   target_compile_definitions(glob2_mldsa_test PRIVATE GLOB2_MLDSA_TEST_SIGNER)
   target_compile_definitions(glob2-relay-tests PRIVATE GLOB2_MLDSA_TEST_SIGNER)
