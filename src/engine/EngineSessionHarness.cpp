@@ -142,7 +142,7 @@ TEST_SUITE("EngineSession")
 	{
 		glob2test::HeadlessGlobals globals;
 		Engine engine;
-		SimulationRunner runner(engine);
+		auto runner = std::make_unique<SimulationRunner>(engine);
 		auto captured = std::make_unique<PerformanceTelemetry::Collector>();
 		std::atomic<bool> done{false};
 		auto publisher = std::async(std::launch::async,
@@ -150,20 +150,20 @@ TEST_SUITE("EngineSession")
 									{
 										for (Uint32 tick = 1; tick <= 200; ++tick)
 										{
-											std::lock_guard lock(runner.telemetryMutex);
-											runner.telemetryMailbox.record(
+											std::lock_guard lock(runner->telemetryMutex);
+											runner->telemetryMailbox.record(
 												PerformanceTelemetry::Id::OwnerAdvance, 1);
-											runner.completedTelemetryTick = tick;
+											runner->completedTelemetryTick = tick;
 										}
 										done = true;
 									});
 		do
 		{
-			const auto tick = runner.absorbTelemetry(*captured);
+			const auto tick = runner->absorbTelemetry(*captured);
 			CHECK(captured->window[unsigned(PerformanceTelemetry::Id::OwnerAdvance)].calls == tick);
 		} while (!done.load());
 		publisher.get();
-		CHECK(runner.absorbTelemetry(*captured) == 200);
+		CHECK(runner->absorbTelemetry(*captured) == 200);
 		CHECK(captured->window[unsigned(PerformanceTelemetry::Id::OwnerAdvance)].calls == 200);
 	}
 	TEST_CASE("results finalize non-AI telemetry with optional diagnostics off [display]")
@@ -207,7 +207,7 @@ TEST_SUITE("EngineSession")
 		auto ticket = deferred.ready.get_future().get();
 		auto &perf = PerformanceTelemetry::collector();
 		executor.absorbPerformance(perf);
-		const auto prior = perf.total[unsigned(PerformanceTelemetry::Id::QueueHiring)].calls +
+		const auto prior = perf.cumulativeMetric(PerformanceTelemetry::Id::QueueHiring).calls +
 						   perf.window[unsigned(PerformanceTelemetry::Id::QueueHiring)].calls;
 		const auto checksum = running->gui.game.checkSum();
 		auto complete = std::async(std::launch::async,
@@ -220,28 +220,28 @@ TEST_SUITE("EngineSession")
 		stack.frame(SDL_GetTicks() + 40, {});
 		CHECK(complete.get());
 		CHECK(executor.liveBatches() == 0);
-		CHECK(perf.total[unsigned(PerformanceTelemetry::Id::QueueHiring)].calls >= prior + 1);
+		CHECK(perf.cumulativeMetric(PerformanceTelemetry::Id::QueueHiring).calls >= prior + 1);
 		CHECK(running->gui.game.checkSum() == checksum);
 	}
 	TEST_CASE("runner telemetry marks only suspension state transitions")
 	{
 		glob2test::HeadlessGlobals globals;
 		Engine engine;
-		SimulationRunner runner(engine);
+		auto runner = std::make_unique<SimulationRunner>(engine);
 		auto &flags = PerformanceTelemetry::collector().windowFlags;
 		const auto saved = flags;
 		flags = 0;
-		runner.resume();
+		runner->resume();
 		CHECK(flags == 0);
-		runner.suspend();
+		runner->suspend();
 		CHECK((flags & PerformanceTelemetry::Suspended) != 0);
 		flags = 0;
-		runner.suspend();
+		runner->suspend();
 		CHECK(flags == 0);
-		runner.resume();
+		runner->resume();
 		CHECK((flags & PerformanceTelemetry::Resumed) != 0);
 		flags = 0;
-		runner.resume();
+		runner->resume();
 		CHECK(flags == 0);
 		flags = saved;
 	}
@@ -578,27 +578,27 @@ TEST_SUITE("EngineSession")
         game.teams[0]->race.loadDefault();
         auto& executor=game.map.computeExecutor();
         executor.configure(1);
-        SimulationRunner runner(engine);
+        auto runner = std::make_unique<SimulationRunner>(engine);
         SceneRequest request;
         request.view.displayW=128; request.view.displayH=128;
-        runner.requestScene(request);
+        runner->requestScene(request);
         const auto world=game.captureReadBoundary(SceneExtractor::captureOptions(request));
         const auto captures=game.snapshots().metrics.captures;
-        REQUIRE(runner.admitPresentation());
-        runner.publishPresentation(world,request);
+        REQUIRE(runner->admitPresentation());
+        runner->publishPresentation(world,request);
         while(executor.pumpPresentation()) {}
-        CHECK_FALSE(runner.admitPresentation()); // One preparation per client request.
+        CHECK_FALSE(runner->admitPresentation()); // One preparation per client request.
         request.view.displayW=256;
-        runner.requestScene(request);
-        REQUIRE(runner.admitPresentation()); // The first completed frame is still pending.
-        runner.publishPresentation(world,request);
+        runner->requestScene(request);
+        REQUIRE(runner->admitPresentation()); // The first completed frame is still pending.
+        runner->publishPresentation(world,request);
         while(executor.pumpPresentation()) {}
-        const auto* latest=runner.acquireScene();
+        const auto* latest=runner->acquireScene();
         REQUIRE(latest);
         CHECK(latest->map.viewportWidth()==256);
         CHECK(latest->world.entities==world.entities);
         CHECK(game.snapshots().metrics.captures==captures);
-        CHECK_FALSE(runner.admitPresentation());
+        CHECK_FALSE(runner->admitPresentation());
     }
 
     TEST_CASE("camera refreshes cannot starve advancing presentation worlds")
@@ -793,12 +793,12 @@ TEST_SUITE("EngineSession")
 		CHECK(decorative ==
 			  foreground->performanceStorageBytes());
 		constexpr std::size_t presentationReserve = 384 * 1024;
-		const auto nonHistory = 4 * sizeof(PerformanceTelemetry::Collector) + mainMaximum +
+		// Only the owner retains cumulative scope and actor histograms. History
+		// accounts for its heap separately against the selected device tier.
+		const auto nonHistory = 4 * sizeof(PerformanceTelemetry::Collector) +
+								sizeof(PerformanceTelemetry::Collector::Totals) + mainMaximum +
 								decorative + presentationReserve;
-		// Twelve compute producers since Claims got its own (#1667): 4.24 MiB
-		// non-history, 16.2 MiB with history. Each producer adds about 240 KiB.
 		CHECK(nonHistory <= 4608 * 1024);
-		CHECK(sizeof(PerformanceTelemetry::History) + nonHistory <= 17 * 1024 * 1024);
 		colony.draw(800, 600);
         CHECK(colony.game->snapshots().metrics.captures == afterStep);
     }
@@ -809,16 +809,16 @@ TEST_SUITE("EngineSession")
         Engine engine;
         auto& executor = engine.gui.game.map.computeExecutor();
         executor.configure(1);
-        SimulationRunner runner(engine);
+        auto runner = std::make_unique<SimulationRunner>(engine);
         unsigned completed = 0;
         auto work = executor.submitPresentation(100, [&](size_t) {
             std::this_thread::sleep_for(std::chrono::milliseconds(3));
             ++completed;
         });
-        CHECK(runner.acquireScene() == nullptr);
+        CHECK(runner->acquireScene() == nullptr);
         CHECK(completed == 1);
         CHECK_FALSE(work->finished());
-        runner.stop();
+        runner->stop();
         CHECK(work->status() == ComputeExecutor::Presentation::Status::Canceled);
     }
 

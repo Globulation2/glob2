@@ -400,8 +400,10 @@ modes. Window `boundaries` is a bit mask: 1 renderer/device generation change,
 elapsed time, not proof that the application was backgrounded. The 64 slowest owner ticks retain wall cost, required-join costs and phase
 deltas (orders, units, buildings, map, statistics, AI, world capture, checksums).
 The owner collector, simulation mailbox, simulation collector, shared worker sink,
-executor summaries and causal sidecars fit a further 4 MiB allowance, including
+executor summaries and causal sidecars fit a further 4.5 MiB allowance, including
 the retained decorative menu executor and bounded chart/GPU presentation storage.
+Only the owner allocates cumulative scope and actor histograms, on its first
+capture. Mailbox transfers merge the current window.
 Timing banks are allocated before workers start: the serial menu needs only one,
 while the foreground executor reserves banks for its configured participants.
 The executor's fixed-capacity batch-slot arena is also allocated once on the heap;
