@@ -50,7 +50,7 @@ SkinAuthorization::SkinAuthorization(const std::string &token,const std::string 
 {
     try
     {
-        if(token.size()>16384||jwks.size()>131072||team<0||team>=32||now<0||now>INT64_MAX-30||!uuid(matchId))return;
+        if(token.size()>MaxAssertionBytes||jwks.size()>MaxJwksBytes||team<0||team>=32||now<0||now>INT64_MAX-30||!uuid(matchId))return;
         const auto a=token.find('.'),b=a==std::string::npos?a:token.find('.',a+1);
         if(a==std::string::npos||b==std::string::npos||token.find('.',b+1)!=std::string::npos)return;
         const auto headerBytes=decode(token.substr(0,a)),claimBytes=decode(token.substr(a+1,b-a-1));
@@ -140,9 +140,12 @@ SkinAuthorization::SkinAuthorization(const std::string &token,const std::string 
     catch(const std::exception &){impl->status=State::Rejected;}
 }
 SkinAuthorization::~SkinAuthorization() = default;
-SkinAuthorization::State SkinAuthorization::state()
+SkinAuthorization::State SkinAuthorization::state() const
 {
     return impl->status;
 }
-const AuthorizedSkin *SkinAuthorization::skin(){return state()==State::Verified?&impl->appearance:nullptr;}
+const AuthorizedSkin *SkinAuthorization::skin() const
+{
+    return state() == State::Verified ? &impl->appearance : nullptr;
+}
 }

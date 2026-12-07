@@ -225,7 +225,7 @@ manifest/checksums; the workflow regenerates them). It verifies the immutable
 source tag, exact bytes and profiles before accessing the publication token.
 The public manifest declares `qualification.scope: staged` and its selected
 `testedTargets`; download consumers must accept schema 2 and display only its
-listed packages and stores. Coordinate any external download-site deployment.
+listed packages and stores. The current website importer supports release schema 1. A newer stable schema-2 cohort stops the import and leaves the reviewed snapshot in place. Coordinate website support before publishing a cohort intended for the downloads page.
 
 A published cohort is immutable. Later cohorts need a new version and matching
 new tag; never add bytes to a published tag. Retries may resume only an identical
