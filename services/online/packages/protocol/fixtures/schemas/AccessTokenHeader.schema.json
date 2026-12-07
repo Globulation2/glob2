@@ -10,8 +10,16 @@
   ],
   "properties": {
     "alg": {
-      "type": "string",
-      "const": "EdDSA"
+      "anyOf": [
+        {
+          "type": "string",
+          "const": "EdDSA"
+        },
+        {
+          "type": "string",
+          "const": "ML-DSA-65"
+        }
+      ]
     },
     "typ": {
       "type": "string",

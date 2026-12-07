@@ -4,8 +4,16 @@ import { createHash, createPublicKey, verify } from 'node:crypto';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { checkDocument } from '@glob2/protocol';
+import { generateSigningKeyPem, signingKeyFromPem, SigningKeys } from '../src/auth/keys.ts';
 import { runCli } from '../src/cli.ts';
-import { createHarness, json, postJson, type Harness, type Instance } from './support.ts';
+import {
+  createHarness,
+  json,
+  postJson,
+  RealtimeClient,
+  type Harness,
+  type Instance,
+} from './support.ts';
 
 let harness: Harness;
 let api: Instance;
@@ -143,6 +151,37 @@ describe('tokens', () => {
     const [h, c, s] = session.tokens.accessToken.split('.');
     expect(verify(null, Buffer.from(`${h}.${c}`), key, Buffer.from(s!, 'base64url'))).toBe(true);
   });
+
+  it.skipIf(Number(process.versions.node.split('.')[0]) < 24)(
+    'accepts an ML-DSA access token over HTTP and realtime',
+    async () => {
+      const keys = new SigningKeys(
+        [harness.keys.active, signingKeyFromPem('pq', generateSigningKeyPem('ML-DSA-65'))],
+        harness.keys.active.kid,
+        'pq',
+      );
+      const replica = await harness.start({ keys });
+      const session = await newGuest(replica);
+      const token = session.tokens.accessToken;
+      expect(decode(token).header.alg).toBe('ML-DSA-65');
+      expect(
+        checkDocument(
+          'PlatformJwks',
+          await json(await fetch(replica.url + '/.well-known/jwks.json')),
+        ).stage,
+      ).toBe('ok');
+      expect(
+        (await fetch(replica.url + '/api/v1/accounts/me', { headers: bearer(token) })).status,
+      ).toBe(200);
+      const client = await RealtimeClient.connect(replica.url);
+      try {
+        expect(await client.hello(token)).toMatchObject({ account: { id: session.account.id } });
+        await client.ok('session.authenticate', { accessToken: token });
+      } finally {
+        client.close();
+      }
+    },
+  );
 
   it('rejects tampered, foreign and wrong-type tokens', async () => {
     const session = await newGuest();

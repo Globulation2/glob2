@@ -16,6 +16,7 @@ import subprocess
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 DRIVER = ROOT / 'deploy/online-deploy.sh'
@@ -315,7 +316,12 @@ class InstanceKeyTests(unittest.TestCase):
     def test_ssh_goes_through_iap(self):
         class Args:
             instance, project, zone, user = 'vm', 'p', 'z', 'bradley'
-        command = remote.ssh_command(Args, '/k', 'sh -s -- current /e')
+        with patch.object(subprocess, 'check_output', return_value='curve25519-sha256\nsntrup761x25519-sha512@openssh.com\n'):
+            command = remote.ssh_command(Args, '/k', 'sh -s -- current /e')
+        self.assertIn('KexAlgorithms=sntrup761x25519-sha512@openssh.com', command)
+        with patch.object(subprocess, 'check_output', return_value='curve25519-sha256\n'):
+            with self.assertRaisesRegex(SystemExit, 'post-quantum'):
+                remote.ssh_command(Args, '/k', 'sh -s')
         self.assertIn('ProxyCommand=gcloud compute start-iap-tunnel vm 22 --listen-on-stdin '
                       '--project=p --zone=z --verbosity=error', command)
         self.assertEqual(command[-2:], ['bradley@vm', 'sh -s -- current /e'])

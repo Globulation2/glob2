@@ -10,42 +10,79 @@
     "keys": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": [
-          "kty",
-          "crv",
-          "x",
-          "kid",
-          "alg",
-          "use"
-        ],
-        "properties": {
-          "kty": {
-            "type": "string",
-            "const": "OKP"
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "kty",
+              "crv",
+              "x",
+              "kid",
+              "alg",
+              "use"
+            ],
+            "properties": {
+              "kty": {
+                "type": "string",
+                "const": "OKP"
+              },
+              "crv": {
+                "type": "string",
+                "const": "Ed25519"
+              },
+              "x": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{43}$"
+              },
+              "kid": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "alg": {
+                "type": "string",
+                "const": "EdDSA"
+              },
+              "use": {
+                "type": "string",
+                "const": "sig"
+              }
+            }
           },
-          "crv": {
-            "type": "string",
-            "const": "Ed25519"
-          },
-          "x": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9_-]{43}$"
-          },
-          "kid": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 128
-          },
-          "alg": {
-            "type": "string",
-            "const": "EdDSA"
-          },
-          "use": {
-            "type": "string",
-            "const": "sig"
+          {
+            "type": "object",
+            "required": [
+              "kty",
+              "alg",
+              "pub",
+              "kid",
+              "use"
+            ],
+            "properties": {
+              "kty": {
+                "type": "string",
+                "const": "AKP"
+              },
+              "alg": {
+                "type": "string",
+                "const": "ML-DSA-65"
+              },
+              "pub": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{2603}$"
+              },
+              "kid": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "use": {
+                "type": "string",
+                "const": "sig"
+              }
+            }
           }
-        }
+        ]
       }
     }
   },

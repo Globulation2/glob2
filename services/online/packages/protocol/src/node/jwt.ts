@@ -1,4 +1,4 @@
-// Minimal EdDSA (Ed25519) JWT signing and verification on node:crypto. The
+// Ed25519 and ML-DSA JWT signing and verification on node:crypto. The
 // platform signs access tokens and match tickets with it; tests and fixture
 // generation use it to produce tickets the C++ relay must accept or reject.
 // Node-only: import from '@glob2/protocol/node'.
@@ -6,7 +6,7 @@ import { createPublicKey, sign, verify, type KeyObject } from 'node:crypto';
 import type { JsonWebKey } from 'node:crypto';
 
 export interface JwtHeader {
-  alg: 'EdDSA';
+  alg: 'EdDSA' | 'ML-DSA-65';
   typ: string;
   kid: string;
 }
@@ -15,7 +15,16 @@ export function base64url(data: Uint8Array | string): string {
   return Buffer.from(data).toString('base64url');
 }
 
+function matchesAlgorithm(alg: JwtHeader['alg'], key: KeyObject): boolean {
+  return (
+    (alg === 'EdDSA' && key.asymmetricKeyType === 'ed25519') ||
+    (alg === 'ML-DSA-65' && key.asymmetricKeyType === 'ml-dsa-65')
+  );
+}
+
 export function signJwt(header: JwtHeader, claims: object, privateKey: KeyObject): string {
+  if (!matchesAlgorithm(header.alg, privateKey))
+    throw new JwtError('algorithm', 'algorithm and key disagree');
   const signingInput = `${base64url(JSON.stringify(header))}.${base64url(JSON.stringify(claims))}`;
   const signature = sign(null, Buffer.from(signingInput), privateKey);
   return `${signingInput}.${base64url(signature)}`;
@@ -71,11 +80,14 @@ export function verifyJwt(
   if (parts.length !== 3) throw new JwtError('malformed', 'token must have three segments');
   const [headerPart, claimsPart, signaturePart] = parts as [string, string, string];
   const header = decodeJson(headerPart) as Partial<JwtHeader>;
-  if (header.alg !== 'EdDSA') throw new JwtError('algorithm', 'alg must be EdDSA');
+  if (header?.alg !== 'EdDSA' && header?.alg !== 'ML-DSA-65')
+    throw new JwtError('algorithm', 'unsupported signing algorithm');
   if (header.typ !== options.type) throw new JwtError('type', `typ must be ${options.type}`);
   if (typeof header.kid !== 'string') throw new JwtError('key', 'kid missing');
   const key = options.key(header.kid);
   if (!key) throw new JwtError('key', `unknown kid ${header.kid}`);
+  if (!matchesAlgorithm(header.alg, key))
+    throw new JwtError('algorithm', 'algorithm and key disagree');
   const valid = verify(
     null,
     Buffer.from(`${headerPart}.${claimsPart}`),

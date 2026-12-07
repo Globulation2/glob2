@@ -11,7 +11,7 @@ export const MATCH_TICKET_TYPE = 'glob2-match+jwt';
 export const MATCH_TICKET_AUDIENCE = 'glob2-relay';
 /** JOSE header `typ` of an access token (RFC 9068); never accepted as a ticket. */
 export const ACCESS_TOKEN_TYPE = 'at+jwt';
-/** Signing algorithm of every platform-issued JWT. */
+/** Signing algorithm of native match tickets and skin assertions. */
 export const PLATFORM_JWT_ALGORITHM = 'EdDSA';
 
 export const MatchTicketHeader = Open(
@@ -70,7 +70,7 @@ export const ACCESS_TOKEN_AUDIENCE = 'glob2-platform';
 
 export const AccessTokenHeader = Open(
   {
-    alg: Type.Literal(PLATFORM_JWT_ALGORITHM),
+    alg: Type.Union([Type.Literal(PLATFORM_JWT_ALGORITHM), Type.Literal('ML-DSA-65')]),
     typ: Type.Literal(ACCESS_TOKEN_TYPE),
     kid: Type.String({ minLength: 1, maxLength: 128 }),
   },
@@ -99,7 +99,7 @@ export const AccessTokenClaims = Open(
 export type AccessTokenClaims = Static<typeof AccessTokenClaims>;
 
 /** One public Ed25519 key of the platform (RFC 8037 OKP JWK). */
-export const PlatformJwk = Open({
+const Ed25519Jwk = Open({
   kty: Type.Literal('OKP'),
   crv: Type.Literal('Ed25519'),
   x: Type.String({ pattern: '^[A-Za-z0-9_-]{43}$' }),
@@ -107,6 +107,17 @@ export const PlatformJwk = Open({
   alg: Type.Literal(PLATFORM_JWT_ALGORITHM),
   use: Type.Literal('sig'),
 });
+
+export const PlatformJwk = Type.Union([
+  Ed25519Jwk,
+  Open({
+    kty: Type.Literal('AKP'),
+    alg: Type.Literal('ML-DSA-65'),
+    pub: Type.String({ pattern: '^[A-Za-z0-9_-]{2603}$' }),
+    kid: Type.String({ minLength: 1, maxLength: 128 }),
+    use: Type.Literal('sig'),
+  }),
+]);
 
 export const PlatformJwks = Open(
   { keys: Type.Array(PlatformJwk) },

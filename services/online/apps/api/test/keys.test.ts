@@ -1,9 +1,10 @@
 // Signing keys: loading from files and the environment, rotation by kid.
-import { createPublicKey } from 'node:crypto';
+import { createPublicKey, verify } from 'node:crypto';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ACCESS_TOKEN_TYPE, MATCH_TICKET_TYPE } from '@glob2/protocol';
 import { loadConfig } from '@glob2/core';
 import { generateSigningKeyPem, SigningKeys } from '../src/auth/keys.ts';
 import { logger } from './support.ts';
@@ -56,6 +57,53 @@ describe('signing keys', () => {
     const oldToken = previous.sign('at+jwt', { aud: 'a', exp: Math.floor(Date.now() / 1000) + 60 });
     expect(keys.verify(oldToken, { type: 'at+jwt', audience: 'a' }).header.kid).toBe('k2026a');
   });
+
+  it.skipIf(Number(process.versions.node.split('.')[0]) < 24)(
+    'uses ML-DSA only for access and rejects classical access after cutover',
+    () => {
+      const dir = mkdtempSync(join(tmpdir(), 'glob2-pq-'));
+      writeFileSync(join(dir, 'native.pem'), generateSigningKeyPem());
+      const pq = generateSigningKeyPem('ML-DSA-65');
+      writeFileSync(join(dir, 'access.pem'), pq);
+      const config = { directory: dir, activeKid: undefined, inline: undefined };
+      const before = SigningKeys.load(config, 'https://x.org', logger);
+      const after = SigningKeys.load({ ...config, accessKid: 'access' }, 'https://x.org', logger);
+      const options = { type: ACCESS_TOKEN_TYPE, audience: 'a' };
+      const claims = { aud: 'a', exp: Math.floor(Date.now() / 1000) + 60 };
+      const token = after.sign(options.type, claims);
+      const jwk = after.jwks().keys.find((k) => k.kid === 'access')!;
+      expect(jwk.kty).toBe('AKP');
+      expect(Object.keys(jwk).sort()).toEqual(['alg', 'kid', 'kty', 'pub', 'use']);
+      const [h, c, s] = token.split('.') as [string, string, string];
+      expect(
+        verify(
+          null,
+          Buffer.from(h + '.' + c),
+          createPublicKey({ key: jwk, format: 'jwk' }),
+          Buffer.from(s, 'base64url'),
+        ),
+      ).toBe(true);
+      expect(after.verify(token, options).header.alg).toBe('ML-DSA-65');
+      expect(before.verify(token, options).header.kid).toBe('access');
+      expect(() => after.verify(before.sign(options.type, claims), options)).toThrow();
+      expect(() =>
+        after.verify(h + '.' + Buffer.from('{}').toString('base64url') + '.' + s, options),
+      ).toThrow();
+      expect(
+        after.verify(after.sign(MATCH_TICKET_TYPE, claims), { ...options, type: MATCH_TICKET_TYPE })
+          .header.alg,
+      ).toBe('EdDSA');
+      expect(() =>
+        SigningKeys.load({ ...config, accessKid: 'native' }, 'https://x.org', logger),
+      ).toThrow(/ML-DSA/);
+      expect(() =>
+        SigningKeys.load({ ...config, accessKid: 'missing' }, 'https://x.org', logger),
+      ).toThrow(/ML-DSA/);
+      writeFileSync(join(dir, 'next.pem'), generateSigningKeyPem('ML-DSA-65'));
+      const rotated = SigningKeys.load({ ...config, accessKid: 'next' }, 'https://x.org', logger);
+      expect(rotated.verify(token, options).header.kid).toBe('access');
+    },
+  );
 
   it('reads an inline key from the environment and refuses to start without keys', () => {
     const pem = generateSigningKeyPem();

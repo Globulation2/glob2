@@ -22,7 +22,7 @@ export interface BlobStoreConfig {
 }
 
 /**
- * Where the platform's Ed25519 signing keys come from. A directory holds
+ * Where the platform's signing keys come from. A directory holds
  * `<kid>.pem` files (PKCS#8 private keys; a `<kid>.pub.pem` public key keeps a
  * retired key verifiable). JWT_PRIVATE_KEY (PEM) with JWT_KEY_ID adds one key
  * from the environment. JWT_ACTIVE_KID picks the signing key when several exist.
@@ -31,6 +31,7 @@ export interface SigningKeysConfig {
   directory: string | undefined;
   inline: { kid: string; pem: string } | undefined;
   activeKid: string | undefined;
+  accessKid?: string | undefined;
 }
 
 /**
@@ -263,6 +264,7 @@ export function loadConfig(options: LoadConfigOptions = {}): PlatformConfig {
         ? { kid: required(env, 'JWT_KEY_ID'), pem: env['JWT_PRIVATE_KEY'].replace(/\\n/g, '\n') }
         : undefined,
       activeKid: env['JWT_ACTIVE_KID'] || undefined,
+      accessKid: env['JWT_ACCESS_KID'] || undefined,
     },
     relayKeys,
     engineAgentKeys,

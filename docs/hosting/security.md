@@ -112,11 +112,32 @@ through the `egress` network.
 
 ## Signing keys and rotation
 
-Access tokens and match tickets are EdDSA (Ed25519) JWTs. `platform-api` signs with
-one key and publishes every key in `/.well-known/jwks.json`; relays verify tickets
+Match tickets and colony-skin assertions use Ed25519. Access tokens use Ed25519 by
+default and can use ML-DSA-65. The API publishes its public keys at
+`/.well-known/jwks.json`. Relays verify tickets
 with that JWKS and refetch it when they meet an unknown key id. The keys are
 `<kid>.pem` files in the `signing-keys` volume; `init` creates the first one
 (`k<yyyymmdd>`) when the volume holds none, and never replaces a key.
+
+For post-quantum access tokens, use a platform image running Node 24.23.0 or
+later in the 24.x line (tested), or a compatible newer runtime. The Dockerfile
+accepts a `NODE_IMAGE` build argument. Use the same image for init and all API
+replicas. Create a dedicated key on the signing volume:
+
+```sh
+docker compose run --rm --no-deps init platform keys generate --alg ML-DSA-65 --kid access-pq-1 --dir /var/lib/glob2/keys
+docker compose up -d --force-recreate platform-api
+```
+
+Confirm the JWKS contains the new `kid` with `kty: AKP` and `alg: ML-DSA-65`
+on every replica. Allow the five-minute JWKS cache to expire. Set
+`JWT_ACCESS_KID=access-pq-1` in the deployment environment and recreate all API
+replicas together. From activation, the API requires ML-DSA-65 for access tokens.
+Clients holding Ed25519 access tokens must refresh. Existing refresh secrets and
+match tickets continue working. Allow at least 8 KiB per Authorization header
+through upstream proxies. For later rotations repeat these steps with a fresh id
+and retain the old ML-DSA public key through the access-token lifetime plus clock skew.
+Clearing `JWT_ACCESS_KID` restores classical access-token issuance and acceptance.
 
 Run the rotation procedures below from `deploy/`, where the deployment `.env`
 and Compose file live. To rotate (for example yearly, or at once if a key may have leaked):
@@ -156,3 +177,19 @@ sed -i '/^RELAY_KEYS=/d' .env && docker compose up -d platform-api
 ```
 
 [Hosting index](README.md) · [Documentation index](../README.md).
+
+
+## Transport and external signing
+
+The online deployment runner requires hybrid SSH key exchange over IAP. It offers
+ML-KEM-768/X25519 first when supported locally, then the Streamlined NTRU Prime
+hybrid supported by older OpenSSH releases. The deployment host must enable a
+common hybrid. The short-lived SSH login key still uses Ed25519.
+
+On the public platform origin, `GLOB2_TLS_MODE=auto-pq` requires TLS 1.3 with
+X25519MLKEM768. Use `internal-pq` for Caddy's internal CA. Older clients cannot
+connect in these modes. Public certificate signatures, OAuth provider signatures,
+GitHub/cloud identity tokens and store code-signing credentials follow their
+respective issuers' policies. Match-ticket and skin verifiers still require
+Ed25519. Refresh tokens and internal relay and engine credentials use 32 random
+bytes and have no signing key to migrate.

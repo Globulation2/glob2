@@ -46,6 +46,7 @@ export interface Harness {
   blobs: FsBlobStore;
   /** Starts an API replica listening on a free port. `origin` defaults to the replica's own URL. */
   start(options?: {
+    keys?: SigningKeys;
     instance?: Partial<InstanceConfig>;
     origin?: string;
     secrets?: Record<string, string>;
@@ -118,7 +119,7 @@ export async function createHarness(): Promise<Harness> {
           jobs,
           blobs,
           access: options.access ?? allowAllPolicy,
-          keys,
+          keys: options.keys ?? keys,
         },
         { roomSweepMs: 0, ...options.build },
       );

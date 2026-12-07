@@ -102,6 +102,29 @@ python3 tools/release/downloads_manifest.py \
   --checksums artifacts/release-final/SHA256SUMS
 ```
 
+Both download promotion workflows support a detached ML-DSA-65 signature over
+the exact bytes of `downloads-manifest.json`, including the version, commit and
+package hashes. Generate a dedicated release key with OpenSSL 3.5 or later in
+a private directory:
+
+```sh
+umask 077
+openssl genpkey -algorithm ML-DSA-65 -out release-private.pem
+openssl pkey -in release-private.pem -pubout -out release-public.pem
+```
+
+In the protected `github-release` environment set secret `RELEASE_MLDSA_PRIVATE_KEY`
+to the private PEM and variable `RELEASE_MLDSA_PUBLIC_KEY` to the public PEM.
+The public variable enables mandatory signing and verification before promotion.
+Distribute the public key or its fingerprint to downloaders over an independently
+trusted channel. To verify a download, verify the manifest with the trusted
+key, check its release tag, then compare the package SHA-256 with its entry:
+
+```sh
+openssl pkeyutl -verify -pubin -inkey release-public.pem -rawin \
+  -in downloads-manifest.json -sigfile downloads-manifest.json.sig
+```
+
 The inventory is a JSON object with `schemaVersion: 1`, `sourceCommit`,
 `packages` and `sources`. Each package explicitly declares `platform`,
 `architecture`, `format`, `minimumOs` and `filename`; Linux packages may include

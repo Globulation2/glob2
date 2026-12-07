@@ -117,7 +117,7 @@ export type SelfAccount = Static<typeof SelfAccount>;
 export const AuthTokens = Open(
   {
     tokenType: Type.Literal('Bearer'),
-    accessToken: Type.String({ description: 'EdDSA JWT, short-lived.' }),
+    accessToken: Type.String({ description: 'Short-lived platform access JWT.' }),
     accessTokenExpiresAt: Timestamp,
     refreshToken: Type.String({ description: 'Opaque; rotated on every use.' }),
     refreshTokenExpiresAt: Timestamp,

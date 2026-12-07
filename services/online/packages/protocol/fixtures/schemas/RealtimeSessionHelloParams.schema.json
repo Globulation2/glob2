@@ -82,7 +82,7 @@
     },
     "accessToken": {
       "type": "string",
-      "maxLength": 4096
+      "maxLength": 8192
     }
   },
   "additionalProperties": false

@@ -208,7 +208,7 @@
         },
         "accessToken": {
           "type": "string",
-          "description": "EdDSA JWT, short-lived."
+          "description": "Short-lived platform access JWT."
         },
         "accessTokenExpiresAt": {
           "type": "string",

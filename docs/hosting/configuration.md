@@ -16,7 +16,7 @@ its default.
 | `GLOB2_WEBSITE_URL`, `GLOB2_DOWNLOAD_URL` | unset | Web app links to a separately hosted public website and its download page (build-time) |
 | `GLOB2_PUBLIC_ORIGIN` | `https://localhost:8443` | Origin clients use; also the relays' URL base |
 | `GLOB2_BIND`, `GLOB2_HTTP_PORT`, `GLOB2_HTTPS_PORT` | `127.0.0.1`, `8080`, `8443` | Published address and ports |
-| `GLOB2_TLS_MODE` | `auto` | `auto` or `internal` |
+| `GLOB2_TLS_MODE` | `auto` | `auto` or `internal`. Append `-pq` to require TLS 1.3 with X25519MLKEM768 on the platform origin. |
 | `GLOB2_EDGE_TRUSTED_PROXIES` | `127.0.0.1/32` | Load balancer ranges Caddy trusts for client addresses |
 | `POSTGRES_PASSWORD` | required | Password of the Postgres superuser (letters and digits); only `postgres` and `init` use it, the services have their own [roles](stack.md#database-roles) |
 | `GLOB2_HSTS_MAX_AGE` | `31536000` | `Strict-Transport-Security` max-age Caddy sends (`0`: off) |
@@ -33,6 +33,7 @@ its default.
 | `GLOB2_RELAY_DRAIN_SECONDS`, `GLOB2_RELAY_STOP_GRACE` | `1800`, `31m` | Longest relay drain, and Compose's stop timeout (keep it longer) |
 | `UPLOAD_MAX_BYTES`, `RECORD_MAX_BYTES` | 64 MiB, 64 MiB | Largest map/save upload, and largest match record |
 | `RELAY_KEYS` | unset | Extra relay keys, `<relayId>:<key>` comma-separated (relays on other hosts, rotation) |
+| `JWT_ACCESS_KID` | unset | ML-DSA-65 signing key for API access JWTs ([activation and rotation](security.md#signing-keys-and-rotation)) |
 | `JWT_ACTIVE_KID` | unset | Signing key id, needed while several keys exist ([rotation](security.md#signing-keys-and-rotation)) |
 | `LOG_LEVEL` | `info` | Platform log level |
 | `GLOB2_WEB_CLIENT_DIR` | `./web-client` | Built WebAssembly client for `/play/` |
