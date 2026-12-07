@@ -1,4 +1,4 @@
-// Detached pure ML-DSA-65 over the final downloads-manifest.json bytes.
+// Detached pure ML-DSA-87 over the final downloads-manifest.json bytes.
 import { createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -7,12 +7,12 @@ if (!['sign', 'verify'].includes(mode) || !manifestPath || !signaturePath) {
   throw new Error('usage: manifest_signature.mjs sign|verify MANIFEST SIGNATURE');
 }
 const publicKey = createPublicKey(process.env.RELEASE_MLDSA_PUBLIC_KEY);
-if (publicKey.asymmetricKeyType !== 'ml-dsa-65') throw new Error('expected ML-DSA-65 public key');
+if (publicKey.asymmetricKeyType !== 'ml-dsa-87') throw new Error('expected ML-DSA-87 public key');
 const manifest = readFileSync(manifestPath);
 let signature;
 if (mode === 'sign') {
   const privateKey = createPrivateKey(process.env.RELEASE_MLDSA_PRIVATE_KEY);
-  if (privateKey.asymmetricKeyType !== 'ml-dsa-65') throw new Error('expected ML-DSA-65 private key');
+  if (privateKey.asymmetricKeyType !== 'ml-dsa-87') throw new Error('expected ML-DSA-87 private key');
   signature = sign(null, manifest, privateKey);
 } else {
   signature = readFileSync(signaturePath);

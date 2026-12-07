@@ -278,7 +278,7 @@ inline std::string token(std::int64_t iat, std::int64_t exp, const std::string &
 			out.push_back(table[(buffer << (6 - bits)) & 63]);
 		return out;
 	};
-	return base64url(R"({"alg":"EdDSA","typ":"at+jwt"})") + "." +
+	return base64url(R"({"alg":"ML-DSA-87","typ":"at+jwt"})") + "." +
 		   base64url(Json{{"iat", iat}, {"exp", exp}, {"sub", tag}}.dump()) + ".sig";
 }
 

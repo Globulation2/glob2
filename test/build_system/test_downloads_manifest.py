@@ -59,6 +59,7 @@ class ManifestTests(unittest.TestCase):
             payload = (self.directory / item["filename"]).read_bytes()
             self.assertEqual(item["sizeBytes"], len(payload))
             self.assertEqual(item["sha256"], hashlib.sha256(payload).hexdigest())
+            self.assertEqual(item["sha384"], hashlib.sha384(payload).hexdigest())
             self.assertEqual(item["url"], f"https://github.com/Globulation2/glob2/releases/download/{self.tag}/{item['filename']}")
         self.assertNotIn("reviewedBy", json.dumps(result))
         self.assertNotIn("example.org", json.dumps(result))

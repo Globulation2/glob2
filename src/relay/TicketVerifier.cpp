@@ -4,7 +4,7 @@
 #include "TicketVerifier.h"
 
 #include <nlohmann/json.hpp>
-#include <openssl/evp.h>
+#include "../../third_party/mldsa-native/mldsa_native.h"
 
 #include <set>
 #include <stdexcept>
@@ -270,8 +270,7 @@ std::string base64UrlEncode(const std::uint8_t* data, std::size_t size)
 
 struct KeySet::Key
 {
-	EVP_PKEY* pkey = nullptr;
-	~Key() { EVP_PKEY_free(pkey); }
+	std::vector<std::uint8_t> raw;
 };
 
 KeySet::KeySet() = default;
@@ -287,23 +286,16 @@ std::shared_ptr<const KeySet> KeySet::parse(const std::string& text)
 	{
 		if (!k.is_object())
 			throw std::runtime_error("JWKS key must be an object");
-		if (k.value("kty", "") != "OKP" || k.value("crv", "") != "Ed25519")
-			continue;
-		if (k.contains("use") && k["use"] != "sig")
-			continue;
-		if (k.contains("alg") && k["alg"] != "EdDSA")
+		if (k.value("kty", "") != "AKP" || k.value("alg", "") != "ML-DSA-87" || k.value("use", "sig") != "sig")
 			continue;
 		if (!k.contains("kid") || !k["kid"].is_string() || k["kid"].get<std::string>().empty() ||
-		    !k.contains("x") || !k["x"].is_string())
-			throw std::runtime_error("Ed25519 JWK needs kid and x");
-		std::vector<std::uint8_t> raw;
-		if (!base64UrlDecode(k["x"].get<std::string>(), raw) || raw.size() != 32)
-			throw std::runtime_error("Ed25519 JWK x must be 32 bytes of base64url");
+		    !k.contains("pub") || !k["pub"].is_string())
+			throw std::runtime_error("ML-DSA-87 JWK needs kid and pub");
 		auto key = std::make_unique<Key>();
-		key->pkey = EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, nullptr, raw.data(), raw.size());
-		if (!key->pkey)
-			throw std::runtime_error("OpenSSL rejected an Ed25519 public key");
-		set->keys[k["kid"].get<std::string>()] = std::move(key);
+		if (!base64UrlDecode(k["pub"].get<std::string>(), key->raw) || key->raw.size() != MLDSA87_PUBLICKEYBYTES)
+			throw std::runtime_error("invalid ML-DSA-87 public key");
+		if (!set->keys.emplace(k["kid"].get<std::string>(), std::move(key)).second)
+			throw std::runtime_error("duplicate signing key id");
 	}
 	return set;
 }
@@ -319,16 +311,10 @@ std::vector<std::string> KeySet::kids() const
 bool KeySet::verify(const std::string& kid, const std::string& message, const std::vector<std::uint8_t>& signature) const
 {
 	auto it = keys.find(kid);
-	if (it == keys.end() || signature.size() != 64)
+	if (it == keys.end() || signature.size() != MLDSA87_BYTES)
 		return false;
-	EVP_MD_CTX* ctx = EVP_MD_CTX_new();
-	if (!ctx)
-		return false;
-	bool ok = EVP_DigestVerifyInit(ctx, nullptr, nullptr, nullptr, it->second->pkey) == 1 &&
-	          EVP_DigestVerify(ctx, signature.data(), signature.size(),
-	                           reinterpret_cast<const unsigned char*>(message.data()), message.size()) == 1;
-	EVP_MD_CTX_free(ctx);
-	return ok;
+	return glob2_mldsa_verify(signature.data(), reinterpret_cast<const uint8_t*>(message.data()), message.size(),
+	                          nullptr, 0, it->second->raw.data()) == 0;
 }
 
 std::string ticketKeyId(const std::string& token)
@@ -362,8 +348,8 @@ TicketResult verifyTicket(const std::string& token, const KeySet& keys, const Ve
 		return fail(TicketError::Malformed, "segment is not base64url JSON");
 	if (!header.is_object())
 		return fail(TicketError::Malformed, "header must be an object");
-	if (!header.contains("alg") || header["alg"] != "EdDSA")
-		return fail(TicketError::Algorithm, "alg must be EdDSA");
+	if (!header.contains("alg") || header["alg"] != "ML-DSA-87")
+		return fail(TicketError::Algorithm, "alg must be ML-DSA-87");
 	if (!header.contains("typ") || header["typ"] != MATCH_TICKET_TYPE)
 		return fail(TicketError::Type, std::string("typ must be ") + MATCH_TICKET_TYPE);
 	if (!header.contains("kid") || !header["kid"].is_string())

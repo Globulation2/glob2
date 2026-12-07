@@ -33,7 +33,7 @@ passes both.
   implementation must accept or reject; `manifest.json` lists each with its
   schema, expected validity, and for invalid cases whether the schema or the
   semantic stage rejects it;
-- `tickets/`: a fixture-only Ed25519 JWKS and signed tickets (valid, tampered,
+- `tickets/`: a fixture-only ML-DSA-87 JWKS and signed tickets (valid, tampered,
   wrong algorithm, wrong type, unknown key, expired, wrong audience) with the
   verification time in the manifest.
 

@@ -1,4 +1,4 @@
-// Test-only Ed25519 key; never use these credentials outside fixtures.
+// Test-only ML-DSA-87 key; never use these credentials outside fixtures.
 // Run from the repository root: node tools/skins/auth_fixtures.cjs
 const {createPrivateKey,createPublicKey,sign,createHash}=require('node:crypto');
 const {writeFileSync}=require('node:fs');
@@ -24,8 +24,8 @@ const sharp=require('../../services/online/node_modules/sharp');
 const texture=await sharp(sourceTexture).webp({lossless:true,effort:4}).toBuffer();
 const material=await sharp(sourceMaterial).webp({lossless:true,effort:4}).toBuffer();
 
-const key=createPrivateKey({key:Buffer.from('302e020100300506032b657004220420'+'01'.repeat(32),'hex'),format:'der',type:'pkcs8'});
-const jwk={...createPublicKey(key).export({format:'jwk'}),kid:'skin-fixture',alg:'EdDSA',use:'sig'};
+const key=createPrivateKey({key:Buffer.alloc(32,1),format:'raw-seed',asymmetricKeyType:'ml-dsa-87'});
+const jwk={...createPublicKey(key).export({format:'jwk'}),kid:'skin-fixture',alg:'ML-DSA-87',use:'sig'};
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 // Mirrors skinManifestSha256 (services/online/apps/api/src/skins/manifest.ts): exactly
 // these keys in this order (JSON.stringify), and classic omits swarmMesh.
@@ -36,7 +36,7 @@ const crown={...version,swarmMesh:'crown',manifestSha256:manifest(version,'crown
 const claims={iss:'https://example.test',aud:'glob2-colony-renderer',sub:'33333333-3333-4333-8333-333333333333',accountId:'33333333-3333-4333-8333-333333333333',matchId:'44444444-4444-4444-8444-444444444444',team:2,iat:1700000000,exp:1700086400,version,buildingColor:0x112233};
 if(process.env.SKIN_FIXTURE_ORIGIN)claims.iss=process.env.SKIN_FIXTURE_ORIGIN;
 if(process.env.SKIN_FIXTURE_NOW){claims.iat=Number(process.env.SKIN_FIXTURE_NOW);claims.exp=claims.iat+86400;}
-const header={alg:'EdDSA',typ:'glob2-colony-skin+jwt',kid:jwk.kid};
+const header={alg:'ML-DSA-87',typ:'glob2-colony-skin+jwt',kid:jwk.kid};
 function token(c=claims,h=header){const message=[h,c].map(v=>Buffer.from(JSON.stringify(v)).toString('base64url')).join('.');return message+'.'+sign(null,Buffer.from(message),key).toString('base64url');}
 // Self-consistent manifests that still violate the v2 contract.
 const retired={...version,layout:'colony-v1'};retired.manifestSha256=manifest(retired);

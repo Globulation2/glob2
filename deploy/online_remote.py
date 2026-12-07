@@ -125,6 +125,8 @@ def ssh_command(args, key, remote):
     if not hybrid:
         raise SystemExit('online_remote: OpenSSH with hybrid post-quantum key exchange is required')
     return ['ssh', '-i', key, '-o', 'KexAlgorithms=' + ','.join(hybrid), '-o', f'ProxyCommand={proxy}', '-o', 'IdentitiesOnly=yes',
+            '-o', 'PubkeyAcceptedAlgorithms=rsa-sha2-512,rsa-sha2-256',
+            '-o', 'HostKeyAlgorithms=rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521',
             # IAP authenticates the tunnel's endpoint as this instance; the host
             # key is not pinned because the runner is new for every run.
             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'LogLevel=ERROR',

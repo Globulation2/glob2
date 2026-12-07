@@ -7,8 +7,8 @@ import {
   type KeyObject,
 } from 'node:crypto';
 import { ConfigError, type Logger, type SigningKeysConfig } from '@glob2/core';
-import { signJwt, verifyJwt } from '@glob2/protocol/node';
-import { ACCESS_TOKEN_TYPE, type PlatformJwks } from '@glob2/protocol';
+import { publicJwk, signJwt, verifyJwt } from '@glob2/protocol/node';
+import type { PlatformJwks } from '@glob2/protocol';
 
 const KID_PATTERN = /^[A-Za-z0-9._-]{1,128}$/;
 
@@ -19,9 +19,9 @@ export interface SigningKey {
   privateKey?: KeyObject;
 }
 
-function signingKey(key: KeyObject, where: string): KeyObject {
-  if (key.asymmetricKeyType !== 'ed25519' && key.asymmetricKeyType !== 'ml-dsa-65') {
-    throw new ConfigError(`${where}: signing keys must be Ed25519 or ML-DSA-65`);
+function mlDsa(key: KeyObject, where: string): KeyObject {
+  if (key.asymmetricKeyType !== 'ml-dsa-87') {
+    throw new ConfigError(`${where}: signing keys must be ML-DSA-87`);
   }
   return key;
 }
@@ -29,15 +29,15 @@ function signingKey(key: KeyObject, where: string): KeyObject {
 export function signingKeyFromPem(kid: string, pem: string, where = kid): SigningKey {
   if (!KID_PATTERN.test(kid)) throw new ConfigError(`${where}: invalid key id ${kid}`);
   if (pem.includes('PRIVATE KEY')) {
-    const privateKey = signingKey(createPrivateKey(pem), where);
+    const privateKey = mlDsa(createPrivateKey(pem), where);
     return { kid, privateKey, publicKey: createPublicKey(privateKey) };
   }
-  return { kid, publicKey: signingKey(createPublicKey(pem), where) };
+  return { kid, publicKey: mlDsa(createPublicKey(pem), where) };
 }
 
-export function generateSigningKeyPem(algorithm: 'EdDSA' | 'ML-DSA-65' = 'EdDSA'): string {
-  const { privateKey } =
-    algorithm === 'EdDSA' ? generateKeyPairSync('ed25519') : generateKeyPairSync('ml-dsa-65');
+/** A new ML-DSA-87 private key as PKCS#8 PEM. */
+export function generateSigningKeyPem(): string {
+  const { privateKey } = generateKeyPairSync('ml-dsa-87');
   return privateKey.export({ format: 'pem', type: 'pkcs8' }).toString();
 }
 
@@ -45,21 +45,17 @@ export class SigningKeys {
   private readonly keys: Map<string, SigningKey>;
   readonly active: SigningKey & { privateKey: KeyObject };
 
-  private readonly access: SigningKey & { privateKey: KeyObject };
-
-  constructor(keys: SigningKey[], activeKid?: string, accessKid?: string) {
+  constructor(keys: SigningKey[], activeKid?: string) {
     this.keys = new Map();
     for (const key of keys) {
       if (this.keys.has(key.kid)) throw new ConfigError(`duplicate signing key id ${key.kid}`);
       this.keys.set(key.kid, key);
     }
-    const signers = keys.filter(
-      (key) => key.privateKey && key.publicKey.asymmetricKeyType === 'ed25519',
-    );
+    const signers = keys.filter((key) => key.privateKey);
     let active: SigningKey | undefined;
     if (activeKid) {
       active = this.keys.get(activeKid);
-      if (!active?.privateKey || active.publicKey.asymmetricKeyType !== 'ed25519') {
+      if (!active?.privateKey) {
         throw new ConfigError(`JWT_ACTIVE_KID ${activeKid} is not a configured private key`);
       }
     } else if (signers.length === 1) {
@@ -72,14 +68,6 @@ export class SigningKeys {
       );
     }
     this.active = active as SigningKey & { privateKey: KeyObject };
-    this.access = this.active;
-    if (accessKid) {
-      const access = this.keys.get(accessKid);
-      if (!access?.privateKey || access.publicKey.asymmetricKeyType !== 'ml-dsa-65') {
-        throw new ConfigError('JWT_ACCESS_KID requires an ML-DSA-65 private key');
-      }
-      this.access = { ...access, privateKey: access.privateKey };
-    }
   }
 
   /** Generates a throwaway key (tests and local development). */
@@ -106,25 +94,20 @@ export class SigningKeys {
       keys.push(signingKeyFromPem(config.inline.kid, config.inline.pem, 'JWT_PRIVATE_KEY'));
     }
     if (keys.length === 0) {
-      if (!config?.accessKid && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(publicOrigin)) {
+      if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(publicOrigin)) {
         logger.warn('no signing keys configured; using an ephemeral development key');
         return SigningKeys.ephemeral();
       }
       throw new ConfigError('no signing keys configured: set JWT_KEYS_DIR or JWT_PRIVATE_KEY');
     }
-    return new SigningKeys(keys, config?.activeKid, config?.accessKid);
+    return new SigningKeys(keys, config?.activeKid);
   }
 
   sign(type: string, claims: object): string {
-    const key = type === ACCESS_TOKEN_TYPE ? this.access : this.active;
     return signJwt(
-      {
-        alg: key.publicKey.asymmetricKeyType === 'ml-dsa-65' ? 'ML-DSA-65' : 'EdDSA',
-        typ: type,
-        kid: key.kid,
-      },
+      { alg: 'ML-DSA-87', typ: type, kid: this.active.kid },
       claims,
-      key.privateKey,
+      this.active.privateKey,
     );
   }
 
@@ -132,14 +115,7 @@ export class SigningKeys {
     return verifyJwt(token, {
       ...options,
       leewaySeconds: 30,
-      key: (kid) => {
-        const key = this.keys.get(kid)?.publicKey;
-        if (options.type !== ACCESS_TOKEN_TYPE || this.access !== this.active) {
-          const expected = options.type === ACCESS_TOKEN_TYPE ? 'ml-dsa-65' : 'ed25519';
-          if (key?.asymmetricKeyType !== expected) return undefined;
-        }
-        return key;
-      },
+      key: (kid) => this.keys.get(kid)?.publicKey,
     });
   }
 
@@ -147,16 +123,7 @@ export class SigningKeys {
   jwks(): PlatformJwks {
     const ordered = [this.active, ...[...this.keys.values()].filter((k) => k !== this.active)];
     return {
-      keys: ordered.map((key) => {
-        const jwk = key.publicKey.export({ format: 'jwk' });
-        if (key.publicKey.asymmetricKeyType === 'ml-dsa-65') {
-          if (typeof jwk.pub !== 'string')
-            throw new ConfigError('ML-DSA public JWK export unavailable');
-          return { kty: 'AKP', alg: 'ML-DSA-65', pub: jwk.pub, kid: key.kid, use: 'sig' };
-        }
-        const x = String(jwk.x);
-        return { kty: 'OKP', crv: 'Ed25519', x, kid: key.kid, alg: 'EdDSA', use: 'sig' };
-      }),
+      keys: ordered.map((key) => publicJwk(key.publicKey, key.kid)),
     };
   }
 }

@@ -279,8 +279,7 @@ required before enabling a store.
 
 Match assignments carry signed `glob2-colony-skin+jwt` assertions, bound to the
 instance, match, team, account, immutable version (colour atlas and material
-map hashes and manifest) and chosen building color. `SkinAuthorization` verifies Ed25519 with OpenSSL natively and asynchronous
-WebCrypto in the browser. Assertions have a maximum 24-hour lifetime, with
+map hashes and manifest) and chosen building color. `SkinAuthorization` verifies ML-DSA-87 with the portable mldsa-native verifier on all clients. Assertions have a maximum 24-hour lifetime, with
 30 seconds of clock tolerance. The client derives download URLs from its trusted
 instance origin and verified version ID; an assignment cannot supply a texture
 or key-server URL.

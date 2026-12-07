@@ -21,8 +21,7 @@ struct AuthorizedSkin
     unsigned swarmViewAngle = 0;
     int swarmMesh = 0; // index into SWARM_MESHES
 };
-// Native OpenSSL and browser WebCrypto verify the same Ed25519 message. Polling
-// never blocks on a browser promise; no appearance is exposed before success.
+// All clients verify the signed claims before exposing the appearance.
 class SkinAuthorization
 {
 public:

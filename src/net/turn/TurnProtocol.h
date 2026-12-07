@@ -92,7 +92,7 @@ namespace Turn
 	// Size limits. Decoders reject anything outside these.
 	constexpr std::size_t MAX_FRAME_BYTES = 65535; // NetConnection's u16 length prefix
 	constexpr std::size_t MAX_ORDER_BYTES = 4096;
-	constexpr std::size_t MAX_TICKET_BYTES = 8192;
+	constexpr std::size_t MAX_TICKET_BYTES = 16384;
 	constexpr std::size_t MAX_REJECT_DETAIL_BYTES = 1024;
 	constexpr std::size_t MAX_TICK_ORDER_BYTES = 30000;
 	constexpr std::size_t MAX_BUNDLE_BYTES = 60000;

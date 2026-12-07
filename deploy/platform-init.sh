@@ -1,6 +1,6 @@
 #!/bin/sh
 # One-shot set-up run by the `init` service before the platform starts:
-# 1. a first Ed25519 signing key in JWT_KEYS_DIR, unless one exists;
+# 1. a first ML-DSA-87 signing key in JWT_KEYS_DIR, unless one exists;
 # 2. the shared relay key (relays' bearer token for /internal), unless it exists;
 # 3. the engine agents' key (their bearer token for /internal/v1/engine), unless it exists;
 # 4. a password per database role (migrator, api, worker), unless it exists;

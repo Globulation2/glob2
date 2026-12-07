@@ -4,7 +4,7 @@ Set up the TypeScript workspace, run checks and maintain translated interfaces.
 
 ## Working on the platform
 
-The workspace needs Node 22.18 or newer (TypeScript runs directly through Node's
+The workspace needs Node 24.23 or newer (TypeScript runs directly through Node's
 type stripping, so there is no build step except for the web app).
 `npm run typecheck` checks server code, the web app, and browser end-to-end tests
 in separate TypeScript projects; the latter includes DOM types for code evaluated

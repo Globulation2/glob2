@@ -31,7 +31,6 @@ export interface SigningKeysConfig {
   directory: string | undefined;
   inline: { kid: string; pem: string } | undefined;
   activeKid: string | undefined;
-  accessKid?: string | undefined;
 }
 
 /**
@@ -264,7 +263,6 @@ export function loadConfig(options: LoadConfigOptions = {}): PlatformConfig {
         ? { kid: required(env, 'JWT_KEY_ID'), pem: env['JWT_PRIVATE_KEY'].replace(/\\n/g, '\n') }
         : undefined,
       activeKid: env['JWT_ACTIVE_KID'] || undefined,
-      accessKid: env['JWT_ACCESS_KID'] || undefined,
     },
     relayKeys,
     engineAgentKeys,

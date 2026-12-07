@@ -33,7 +33,6 @@ its default.
 | `GLOB2_RELAY_DRAIN_SECONDS`, `GLOB2_RELAY_STOP_GRACE` | `1800`, `31m` | Longest relay drain, and Compose's stop timeout (keep it longer) |
 | `UPLOAD_MAX_BYTES`, `RECORD_MAX_BYTES` | 64 MiB, 64 MiB | Largest map/save upload, and largest match record |
 | `RELAY_KEYS` | unset | Extra relay keys, `<relayId>:<key>` comma-separated (relays on other hosts, rotation) |
-| `JWT_ACCESS_KID` | unset | ML-DSA-65 signing key for API access JWTs ([activation and rotation](security.md#signing-keys-and-rotation)) |
 | `JWT_ACTIVE_KID` | unset | Signing key id, needed while several keys exist ([rotation](security.md#signing-keys-and-rotation)) |
 | `LOG_LEVEL` | `info` | Platform log level |
 | `GLOB2_WEB_CLIENT_DIR` | `./web-client` | Built WebAssembly client for `/play/` |

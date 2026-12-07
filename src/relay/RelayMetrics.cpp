@@ -37,7 +37,7 @@ std::string RelayMetrics::render() const
 	metric("glob2_relay_draining", "gauge", "1 while the relay drains before exit.", draining.load() ? 1 : 0);
 	metric("glob2_relay_registered", "gauge", "1 once the platform accepted the registration.", registered.load() ? 1 : 0);
 	metric("glob2_relay_pending_uploads", "gauge", "Match records waiting for upload.", pendingUploads.load());
-	metric("glob2_relay_jwks_keys", "gauge", "Ed25519 ticket keys currently trusted.", jwksKeys.load());
+	metric("glob2_relay_jwks_keys", "gauge", "ML-DSA-87 ticket keys currently trusted.", jwksKeys.load());
 	metric("glob2_relay_connections_accepted_total", "counter", "WebSocket connections accepted.", connectionsAccepted.load());
 	metric("glob2_relay_connections_refused_total", "counter",
 	       "Upgrades refused by limits, origin, route or drain.", connectionsRefused.load());

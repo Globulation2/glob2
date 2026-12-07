@@ -102,23 +102,23 @@ python3 tools/release/downloads_manifest.py \
   --checksums artifacts/release-final/SHA256SUMS
 ```
 
-Both download promotion workflows support a detached ML-DSA-65 signature over
+Both download promotion workflows require a detached ML-DSA-87 signature over
 the exact bytes of `downloads-manifest.json`, including the version, commit and
 package hashes. Generate a dedicated release key with OpenSSL 3.5 or later in
 a private directory:
 
 ```sh
 umask 077
-openssl genpkey -algorithm ML-DSA-65 -out release-private.pem
+openssl genpkey -algorithm ML-DSA-87 -out release-private.pem
 openssl pkey -in release-private.pem -pubout -out release-public.pem
 ```
 
 In the protected `github-release` environment set secret `RELEASE_MLDSA_PRIVATE_KEY`
 to the private PEM and variable `RELEASE_MLDSA_PUBLIC_KEY` to the public PEM.
-The public variable enables mandatory signing and verification before promotion.
+The same public key must be pinned in the website import and itch-release environments. Staging signs the tag, source commit and package hashes in `package-inventory.json`; qualified promotion also signs `downloads-manifest.json`. Missing keys or invalid signatures block publication.
 Distribute the public key or its fingerprint to downloaders over an independently
 trusted channel. To verify a download, verify the manifest with the trusted
-key, check its release tag, then compare the package SHA-256 with its entry:
+key, check its release tag, then compare the package SHA-384 with its signed entry:
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey release-public.pem -rawin \
@@ -166,7 +166,7 @@ logs, screenshots and qualification records outside source control.
 
 The public manifest contains `schemaVersion`, `version`, `tag`, `sourceCommit`,
 `releaseNotesUrl`, `qualification`, `packages` and `sources`. Package descriptors
-receive final `sizeBytes`, `sha256` and immutable release `url`. Source entries
+receive final `sizeBytes`, `sha256`, `sha384` and immutable release `url`. Source entries
 receive the same file metadata separately. Public qualification contains only
 `qualified: true`, the matching `sourceCommit`, and production store URLs; it
 omits private reviewer/evidence metadata. Validation failures preserve the

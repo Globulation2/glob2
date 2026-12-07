@@ -576,10 +576,8 @@ class Smoke:
         if sorted(f.removesuffix('.pem').removesuffix('.pub') for f in files if f.endswith('.pem')) != sorted(kids):
             raise Failure(f'JWKS {kids} differs from key files {files}')
         for key in jwks['keys']:
-            if key.get('kty') == 'AKP' and key.get('alg') == 'ML-DSA-65':
+            if key.get('kty') == 'AKP' and key.get('alg') == 'ML-DSA-87':
                 fields = {'kty', 'alg', 'kid', 'use', 'pub'}
-            elif key.get('kty') == 'OKP' and key.get('crv') == 'Ed25519' and key.get('alg') == 'EdDSA':
-                fields = {'kty', 'alg', 'kid', 'use', 'crv', 'x'}
             else:
                 raise Failure('unexpected JWKS key algorithm')
             if set(key) != fields or key['use'] != 'sig':

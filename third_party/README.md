@@ -148,3 +148,7 @@ Half-number conversion and clamped integer rounding also avoid system math.
 The build checks interpreter, math and host conversion objects for unexpected
 platform numeric symbols. The operation inventory and trusted-code assumptions
 are maintained in [the scripting guide](../docs/scripting/javascript.md).
+
+## mldsa-native
+
+Portable C backend of [mldsa-native v2.1.0](https://github.com/pq-code-package/mldsa-native/tree/c9999d77599a9f0f0281ad745ad59a83f177b22c/mldsa). The import excludes optimized assembly. Glob2 selects the MIT license. Production builds enable only ML-DSA-87 verification; the relay test executable also builds the deterministic signing API in a separate namespace.

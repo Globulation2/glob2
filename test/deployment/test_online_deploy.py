@@ -285,11 +285,11 @@ class InstanceKeyTests(unittest.TestCase):
     now = datetime.datetime(2026, 10, 3, 12, tzinfo=datetime.timezone.utc)
 
     def line(self, hours, user='bradley'):
-        return remote.key_line(user, 'ssh-ed25519 AAAAkey glob2-online-deploy\n',
+        return remote.key_line(user, 'ssh-rsa AAAAkey glob2-online-deploy\n',
                                self.now + datetime.timedelta(hours=hours))
 
     def test_key_line_is_a_guest_agent_expiring_key(self):
-        self.assertEqual(self.line(3), 'bradley:ssh-ed25519 AAAAkey google-ssh '
+        self.assertEqual(self.line(3), 'bradley:ssh-rsa AAAAkey google-ssh '
                          '{"userName":"glob2-online-deploy","expireOn":"2026-10-03T15:00:00+0000"}')
 
     def test_adds_and_removes_only_its_own_keys(self):

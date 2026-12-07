@@ -13,7 +13,7 @@
 # Build stages: source → cpp-base → relay-build; engine-source
 # → engine-build; node-deps → web-build / platform-runtime-deps; crash-tools.
 
-ARG NODE_IMAGE=node:22-bookworm-slim
+ARG NODE_IMAGE=node:24.23.0-bookworm-slim
 ARG UBUNTU_IMAGE=ubuntu:24.04
 ARG CADDY_IMAGE=caddy:2.11.4-alpine
 ARG RUST_IMAGE=rust:1.99.1-slim-bookworm
@@ -264,6 +264,7 @@ EXPOSE 8080
 CMD ["node", "apps/api/src/main.ts"]
 
 FROM ${UBUNTU_IMAGE} AS relay
+COPY content/data/mldsa-native-license.txt /usr/local/share/licenses/mldsa-native.txt
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3t64 wget \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 glob2 && useradd --uid 10001 --gid 10001 --no-create-home --home-dir /nonexistent glob2 \

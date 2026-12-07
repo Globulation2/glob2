@@ -5,7 +5,7 @@
   "description": "Globulation 2 online platform: accounts, rooms, matches, ratings and maps.",
   "license": "GPL-3.0-or-later",
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=24.23.0"
   },
   "workspaces": [
     "packages/*",
