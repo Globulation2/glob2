@@ -17,7 +17,15 @@ test('WebAssembly decodes exact WebP and normalized PNG pixels', async ({page}) 
       async onRuntimeInitialized(){
         try {
           const code=await Module.start(['--test-suite=ImageAssets','--reporters=junit','--out=/tmp/image-tests.xml']);
-          window.imageResult={code:code??0,report:FS.readFile('/tmp/image-tests.xml',{encoding:'utf8'})};
+          const report = FS.readFile('/tmp/image-tests.xml', {encoding:'utf8'});
+          const xml = new DOMParser().parseFromString(report, 'application/xml');
+          const cases = [...xml.querySelectorAll('testcase')];
+          window.imageResult = {
+            code: code ?? 0,
+            failed: cases.filter(c => c.querySelector('failure, error')).map(c => c.getAttribute('name')),
+            passed: cases.filter(c => !c.querySelector('failure, error, skipped'))
+                         .map(c => c.getAttribute('name')),
+          };
         } catch(error){window.imageResult={error:String(error)};}
       }};
     </script><script src="/script-tests.js"></script>`);
@@ -25,14 +33,19 @@ test('WebAssembly decodes exact WebP and normalized PNG pixels', async ({page}) 
   const result=await page.evaluate(() => window.imageResult);
   expect(result.error).toBeUndefined();
   expect(result.code).toBe(0);
-  // Block-compression format selection, the SSE4.1/portable encoder comparison
-  // (portable only here) and the renderer memory report (#1694), prepared image
-  // adoption, padded mip filtering, both WebP modes, normalized PNG and strict
-  // artwork lookup. Worker-prepared BC3 levels (not built for WebGL2) and native
-  // PNG/JPEG saving are native-only cases.
-  expect((result.report.match(/<testcase\s/g) || []).length).toBe(9);
-  expect(result.report).toContain('name="mip preparation preserves padded alpha weighted integer filtering"');
-  expect(result.report).toContain('name="Q90 lossy WebP preserves dimensions and exact alpha"');
-  expect(result.report).toContain('name="16-bit RGBA rounds normalized channels to the exporter reference"');
-  expect(result.report).toContain('failures="0"');
+  expect(result.failed).toEqual([]);
+  // Check the cross-platform contract by name so additional native tests can
+  // join the WebAssembly suite without changing the browser wrapper.
+  expect(result.passed).toEqual(expect.arrayContaining([
+    'block compression follows the requested format and skips what it cannot encode',
+    'the SSE4.1 encoders match the portable ones where the CPU runs them',
+    'prepared image adoption separates shared pixels and transfers exclusive pixels',
+    'the renderer memory report counts the decoded pixels surfaces hold',
+    'the renderer memory report carries the process footprint where the platform measures it',
+    'mip preparation preserves padded alpha weighted integer filtering',
+    'WebP decoder preserves exact RGBA including transparent RGB',
+    'Q90 lossy WebP preserves dimensions and exact alpha',
+    '16-bit RGBA rounds normalized channels to the exporter reference',
+    'WebP artwork lookup preserves directories without PNG alternatives',
+  ]));
 });
