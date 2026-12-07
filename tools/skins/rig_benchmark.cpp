@@ -266,7 +266,7 @@ int main(int argc, char **argv)
 					 {std::pair{PerformanceTelemetry::Id::SkinGeometry, "geometry"},
 					  {PerformanceTelemetry::Id::SkinRaster, "raster"}})
 				{
-					auto metric = profile.total[static_cast<unsigned>(id)];
+					auto metric = profile.cumulativeMetric(id);
 					metric.merge(profile.window[static_cast<unsigned>(id)]);
 					scopes[name] = {{"calls", metric.calls}, {"ms", metric.time.total / 1e6}};
 				}

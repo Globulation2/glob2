@@ -513,6 +513,17 @@ void Budget::merge(const Budget &other)
 	longest = std::max(longest, other.longest);
 	streak = other.streak;
 }
+Collector::Totals &Collector::ensureTotals()
+{
+	if (!totals)
+		totals = std::make_unique<Totals>();
+	return *totals;
+}
+const Metric &Collector::cumulativeMetric(Id id) const
+{
+	static const Metric empty{};
+	return totals ? totals->scopes[index(id)] : empty;
+}
 void Collector::slowTick(const SlowTick &tick)
 {
 	// A min-heap rejects ordinary ticks in constant time. The zero-initialized
@@ -653,8 +664,8 @@ void Collector::gpuResult(std::uint64_t frame, std::uint64_t start, std::uint64_
 				m.calls = 1;
 				m.time.add(duration);
 				m.self = duration;
+				ensureTotals().scopes[index(id)].merge(m);
 				w.metrics[index(id)].merge(m);
-				total[index(id)].merge(m);
 				++history->revision;
 				break;
 			}
@@ -759,7 +770,7 @@ void Collector::write(std::ostream &out, const char *record, std::uint64_t tick,
 	};
 	for (unsigned i = 0; i < ScopeCount; ++i)
 	{
-		const auto &m = cumulative ? total[i] : window[i];
+		const auto &m = cumulative ? cumulativeMetric(Id(i)) : window[i];
 		if (!m.calls)
 			continue;
 		prefix();
@@ -778,7 +789,9 @@ void Collector::write(std::ostream &out, const char *record, std::uint64_t tick,
 	for (unsigned i = 0; i < actorCount; ++i)
 	{
 		const auto &a = actors[i];
-		const auto &m = cumulative ? a.total : a.window;
+		if (cumulative && !totals)
+			break;
+		const auto &m = cumulative ? totals->actors[i] : a.window;
 		if (!m.calls)
 			continue;
 		prefix();
@@ -806,6 +819,7 @@ void Collector::capture(std::uint64_t tick, bool force, bool final)
 	if (!force && tick / 512 == lastTick / 512 && t - windowStart < 1000000000ULL)
 		return;
 	const auto outputStart = clock();
+	auto &cumulative = ensureTotals();
 	if (!history)
 		history = std::make_unique<History>(historyBytes());
 	if (sampleMemory)
@@ -833,12 +847,12 @@ void Collector::capture(std::uint64_t tick, bool force, bool final)
 	{
 		if (!window[i].calls)
 			continue;
-		total[i].merge(window[i]);
+		cumulative.scopes[i].merge(window[i]);
 		window[i] = {};
 	}
 	for (unsigned i = 0; i < actorCount; ++i)
 	{
-		actors[i].total.merge(actors[i].window);
+		cumulative.actors[i].merge(actors[i].window);
 		actors[i].window = {};
 	}
 	const auto tickStreak = tickBudget.streak;
@@ -858,7 +872,7 @@ void Collector::capture(std::uint64_t tick, bool force, bool final)
 	{
 		// Attribute the interval export to the following interval; no recursive export.
 		const auto duration = clock() - outputStart;
-		auto &outputMetric = (final ? total : window)[index(Id::Output)];
+		auto &outputMetric = (final ? cumulative.scopes : window)[index(Id::Output)];
 		++outputMetric.calls;
 		outputMetric.time.add(duration);
 		outputMetric.self += duration;
@@ -895,7 +909,7 @@ void Collector::recordMemory()
 			if (source)
 				source(context, tally);
 	}
-	tally.add(Id::MemoryTelemetry, sizeof(Collector) + (history ? history->bytes() : 0));
+	tally.add(Id::MemoryTelemetry, sizeof(Collector) + (totals ? sizeof(Totals) : 0) + (history ? history->bytes() : 0));
 	std::uint64_t owners = 0, gpu = 0;
 	bool anyOwner = false;
 	for (unsigned i = 0; i < ScopeCount; ++i)

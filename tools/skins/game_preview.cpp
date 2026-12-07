@@ -224,7 +224,7 @@ int main(int argc, char **argv)
                     using PerformanceTelemetry::Id;
                     for (auto [id,name] : {std::pair{Id::Render,"render"}, {Id::SkinPrepare,"prepare"}, {Id::SkinGeometry,"geometry"}, {Id::SkinRaster,"raster"}, {Id::SkinComposite,"composite"}, {Id::Present,"present"}})
                     {
-                        auto metric=profile.total[static_cast<unsigned>(id)];
+                        auto metric=profile.cumulativeMetric(id);
                         metric.merge(profile.window[static_cast<unsigned>(id)]);
                         scopes[name]={{"calls",metric.calls},
                             {"totalMs",metric.time.total/1e6},{"selfMs",metric.self/1e6}};

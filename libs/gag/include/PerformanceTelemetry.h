@@ -73,7 +73,7 @@ struct Actor
 {
 	int player = -1, team = -1, implementation = -1;
 	std::uint32_t generation = 0;
-	Metric window, total;
+	Metric window;
 };
 using Clock = std::uint64_t (*)();
 std::uint64_t now();
@@ -136,7 +136,18 @@ struct History;
 struct Collector
 {
 	static constexpr unsigned MaxActors = 128;
-	std::array<Metric, ScopeCount> window{}, total{};
+	struct Totals
+	{
+		std::array<Metric, ScopeCount> scopes{};
+		std::array<Metric, MaxActors> actors{};
+	};
+	// Only the collector that captures windows retains cumulative histograms.
+	std::unique_ptr<Totals> totals;
+	const Metric &cumulativeMetric(Id id) const;
+  private:
+	Totals &ensureTotals();
+  public:
+	std::array<Metric, ScopeCount> window{};
 	std::array<std::uint64_t, ScopeCount> calls{};
 	std::array<Actor, MaxActors> actors{};
 	std::array<unsigned, 32> actorCache{};

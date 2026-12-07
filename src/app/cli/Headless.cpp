@@ -200,7 +200,7 @@ struct TickProfile
         executor.absorbPerformance(PerformanceTelemetry::collector());
         const auto& perf = PerformanceTelemetry::collector();
         for (unsigned i = 0; i < previousPhases.size(); ++i) {
-            const auto cumulative = perf.total[i].time.total + perf.window[i].time.total;
+            const auto cumulative = perf.cumulativeMetric(PerformanceTelemetry::Id(i)).time.total + perf.window[i].time.total;
             sample.phases[i] = cumulative - previousPhases[i];
             previousPhases[i] = cumulative;
         }

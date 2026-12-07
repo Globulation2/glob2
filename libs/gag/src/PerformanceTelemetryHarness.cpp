@@ -93,9 +93,13 @@ TEST_SUITE("PerformanceTelemetry")
 		}
 		REQUIRE(c.actors[actor].window.time.total == 5);
 		c.capture(511);
+		CHECK_FALSE(c.totals);
+		CHECK(c.cumulativeMetric(Id::Loop).calls == 0);
 		REQUIRE(metric(Id::Loop).calls == 1);
 		c.capture(512);
-		REQUIRE((metric(Id::Loop).calls == 0 && c.total[unsigned(Id::Loop)].calls == 1));
+		REQUIRE((metric(Id::Loop).calls == 0 && c.cumulativeMetric(Id::Loop).calls == 1));
+		REQUIRE(c.totals);
+		CHECK(c.totals->actors[actor].time.total == 5);
 		REQUIRE(c.phase == 1);
 		for (int i = 0; i < 64; ++i)
 		{
@@ -591,7 +595,7 @@ TEST_SUITE("PerformanceTelemetry")
 		c->gpuResult(9, start, 300);
 		CHECK(c->history->window(1).metrics[unsigned(Id::GPUTime)].time.total == before + 300);
 		CHECK(c->history->window(c->history->size - 1).metrics[unsigned(Id::GPUTime)].calls == 0);
-		CHECK(c->total[unsigned(Id::GPUTime)].time.total == capacity * 10 + 300);
+		CHECK(c->cumulativeMetric(Id::GPUTime).time.total == capacity * 10 + 300);
 	}
 	TEST_CASE("one-second windows retain history without exports and late GPU samples update "
 			  "original windows")
@@ -608,11 +612,13 @@ TEST_SUITE("PerformanceTelemetry")
 		c.capture(30);
 		REQUIRE(c.history);
 		REQUIRE(c.history->size == 1);
+		// A restored history can receive a late result before its first local capture.
+		c.totals.reset();
 		c.gpuResult(7, 101, 300);
 		CHECK(c.history->window(0).metrics[unsigned(Id::GPUTime)].time.total == 300);
-		CHECK(c.total[unsigned(Id::GPUTime)].time.total == 300);
+		CHECK(c.cumulativeMetric(Id::GPUTime).time.total == 300);
 		c.capture(30, true, true);
-		CHECK(c.total[unsigned(Id::GPUTime)].time.total == 300);
+		CHECK(c.cumulativeMetric(Id::GPUTime).time.total == 300);
 		c.reset();
 		CHECK_FALSE(c.history);
 		c.clock = clock;
@@ -652,7 +658,7 @@ TEST_SUITE("PerformanceTelemetry")
 		const auto &w = c->history->window(0).metrics;
 		const auto value = [&](Id id) { return w[unsigned(id)].time.maximum; };
 		const auto telemetry = value(Id::MemoryTelemetry);
-		CHECK(telemetry == 1000 + sizeof(Collector) + c->history->bytes());
+		CHECK(telemetry == 1000 + sizeof(Collector) + sizeof(Collector::Totals) + c->history->bytes());
 		CHECK(w[unsigned(Id::MemoryTelemetry)].calls == 1);
 		CHECK(value(Id::MemoryAttributed) == telemetry + (std::uint64_t(1) << 20));
 		CHECK(value(Id::MemoryFileBacked) == (std::uint64_t(1) << 20));
@@ -684,7 +690,7 @@ TEST_SUITE("PerformanceTelemetry")
 		c->capture(3, true);
 		CHECK(owners.calls == 2);
 		CHECK(c->history->window(2).metrics[unsigned(Id::MemoryTelemetry)].time.maximum ==
-			  sizeof(Collector) + c->history->bytes());
+			  sizeof(Collector) + sizeof(Collector::Totals) + c->history->bytes());
 		// Without an OS footprint, only what the sources report is recorded.
 		totals = {};
 		timeNs += 1000;

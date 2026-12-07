@@ -1948,6 +1948,6 @@ TEST_SUITE("ComputeExecutor")
 		CHECK(executor.requiredJoinCosts().owner == 0);
 		// Session-local permanent storage plus three owner collectors and the shared
 		// worker sink fit the non-history allowance. Event traces are optional extras.
-		CHECK(4 * sizeof(Collector) + executor.performanceStorageBytes() < 4 * 1024 * 1024);
+		CHECK(4 * sizeof(Collector) + sizeof(Collector::Totals) + executor.performanceStorageBytes() < 4 * 1024 * 1024);
 	}
 }
