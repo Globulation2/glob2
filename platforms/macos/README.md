@@ -21,6 +21,11 @@ stripped after its matching dSYM is retained under the build's `symbols/` direct
 Keep that directory with release evidence; it is not included in the app or DMG.
 See [release asset and bundle sizes](../../docs/development/package-size.md#release-asset-and-bundle-sizes).
 
+Desktop bundles ship the pinned MoltenVK runtime as
+`Contents/Frameworks/libMoltenVK.dylib`. This avoids framework symlinks, which
+Epic Games Launcher Preview can install as empty files and thereby invalidate
+the bundle signature. iOS bundles still use the MoltenVK framework.
+
 ## Disk image
 
 `buildsys/dmg.py` makes the direct-download image for both the `package` target and

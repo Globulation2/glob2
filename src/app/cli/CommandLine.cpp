@@ -33,7 +33,7 @@ std::vector<std::string> withoutEpicLauncherMetadata(const std::vector<std::stri
 	static const std::vector<std::string> values = {
 		"-auth_login", "-auth_password", "-auth_type", "-epicapp", "-epicenv",
 		"-epicusername", "-epicuserid", "-epiclocale", "-epicovt",
-		"-epicsandboxid", "-epicdeploymentid"};
+		"-epicsandboxid", "-epicdeploymentid", "-eglv2apipath"};
 	std::vector<std::string> result;
 	bool literal = false;
 	for (const auto &argument : arguments)
@@ -44,10 +44,10 @@ std::vector<std::string> withoutEpicLauncherMetadata(const std::vector<std::stri
 		{
 			const auto equals = argument.find('=');
 			const auto name = lowercase(argument.substr(0, equals));
-			if (name == "-epicportal")
+			if (name == "-epicportal" || name == "-eglv2")
 			{
 				if (equals != std::string::npos)
-					throw std::invalid_argument("-EpicPortal is a switch and takes no value");
+					throw std::invalid_argument(name + " is a switch and takes no value");
 				continue;
 			}
 			if (std::find(values.begin(), values.end(), name) != values.end())
