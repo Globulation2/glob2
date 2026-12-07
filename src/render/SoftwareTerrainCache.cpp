@@ -3126,14 +3126,16 @@ bool SoftwareTerrainCache::prepareAtResolution(const SceneMap &map, GAGCore::Spr
 			materialsUsed = frame;
 			return snapshot;
 		};
-		// A keyframed page holds still pixels and records no revision for
-		// animated materials (pageRevision): while the still artwork is
-		// unchanged, its launch reuses the workers' snapshot rather than one
-		// taken at this frame's animation phase, so pages in flight share a
-		// generation instead of each pinning its own animated textures.
-		const auto pageMaterials = [&]
+		// Sharing one animation phase across keyframed pages avoids pinning
+		// a separate set of animated textures for every in-flight page.
+		const auto pageMaterials = [&](const std::array<Tile, ChunkTiles * ChunkTiles> &tiles)
 		{
-			if (keyframing && !snapshot && workerMaterials && workerStillEpoch == stillEpoch(compositor))
+			// A camera jump can bring new variants into the working set without
+			// changing any artwork revision. Reuse the old phase only when it
+			// contains all textures this page will sample.
+			if (keyframing && !snapshot && workerMaterials && workerStillEpoch == stillEpoch(compositor) &&
+				std::all_of(tiles.begin(), tiles.end(), [&](const Tile &tile)
+				{ return !tile.discovered || snapshotCovers(*workerMaterials, tile.recipe); }))
 			{
 				materialsUsed = frame;
 				return workerMaterials;
@@ -3292,7 +3294,7 @@ bool SoftwareTerrainCache::prepareAtResolution(const SceneMap &map, GAGCore::Spr
 									 [&](const auto &revision) { return revision.first == palette[k]; }))
 						page->materialRevisions.emplace_back(palette[k], pageRevision(compositor, palette[k]));
 			}
-			page->materials = pageMaterials();
+			page->materials = pageMaterials(page->tiles);
 			page->discoveryRevision = map.discoveryRevision();
 			page->discoveryTeams = visibleTeams;
 			page->discoveryWhole = wholeMap;
@@ -4171,7 +4173,7 @@ bool SoftwareTerrainCache::prepareAtResolution(const SceneMap &map, GAGCore::Spr
 					page->mixedAtDensity = mixedCellsAtDensity();
 					page->seed = map.terrainSeed();
 					page->terrainRevision = terrainRevision;
-					page->materials = pageMaterials();
+					page->materials = pageMaterials(page->tiles);
 					page->discoveryRevision = map.discoveryRevision();
 					page->discoveryTeams = visibleTeams;
 					page->discoveryWhole = wholeMap;
