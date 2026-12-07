@@ -529,7 +529,9 @@ adapter in `RecordingPlatform.cpp`; it does not include browser API calls.
 
 `recording-video.js` probes actual dimensions and tests initialization before
 committing a stream. `recording-storage.js` owns streaming OPFS I/O and filename
-locks. Recording files remain outside IDBFS; export uses OPFS-backed File objects.
+locks. Recovery takes the same filename lock as recording and briefly retries
+exclusive OPFS access while handles from an interrupted worker close.
+Recording files remain outside IDBFS; export uses OPFS-backed File objects.
 The Recordings screen also lists interrupted staging files for recovery. Encoding
 uses no Asyncify, shared-memory requirement or main-thread codec proxy.
 

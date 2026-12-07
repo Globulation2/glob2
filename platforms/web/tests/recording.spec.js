@@ -93,6 +93,27 @@ test(`${variant} OPFS unavailable reports a recording error`,async({page})=>{
 }
 for(const variant of ['serial','threaded']) {
  test(`${variant} interrupted recording recovers committed fragments`,async({page},info)=>{
+  // Reproduce the first exclusive open racing the previous WebKit worker.
+  await page.route('**/recording-storage.js', async route => {
+   const response = await route.fetch();
+   await route.fulfill({response, body: await response.text() + `
+    const prepareRecovery = recordingStorage.prepareRecovery;
+    recordingStorage.prepareRecovery = async function(path) {
+      let release;
+      const held = new Promise(resolve => { release = resolve; });
+      await new Promise(resolve => navigator.locks.request('glob2-recording:' + path, async () => {
+        resolve();
+        await held;
+      }));
+      setTimeout(release, 100);
+      const open = FileSystemFileHandle.prototype.createSyncAccessHandle;
+      FileSystemFileHandle.prototype.createSyncAccessHandle = async function() {
+        FileSystemFileHandle.prototype.createSyncAccessHandle = open;
+        throw new DOMException('Previous worker is closing', 'InvalidStateError');
+      };
+      return prepareRecovery.call(this, path);
+    };`});
+  });
   const url=new URL(gameURL(),'http://localhost');url.searchParams.set('threads',variant);
   await page.goto(url.pathname+url.search);await screen(page,'MainMenuScreen');
   const manifests=()=>page.evaluate(async()=>{
