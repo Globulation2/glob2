@@ -515,7 +515,10 @@ Interactive views on accelerated page renderers without device composition (the
 portable SDL renderer, and browser legacy OpenGL composing HD pages) never
 compose a page inside the frame. A cold page is described from the scene on the
 graphics thread and composed by the shared presentation workers
-(`render/BackgroundWork.h`) from an immutable material snapshot; a page at a
+(`render/BackgroundWork.h`) from an immutable material snapshot. A new keyframed page can share an older
+snapshot when the still artwork is unchanged and the snapshot contains every
+variant its discovered tiles sample. Otherwise it uses the current prepared
+snapshot. A page at a
 reduced density whose native page is retained is reduced on the workers from a
 copy of that page instead, except its mixed cells, which off the render devices
 compose at the reduced density (`Compositor::compose` with a reduction) so their
