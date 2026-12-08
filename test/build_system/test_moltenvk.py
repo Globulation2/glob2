@@ -144,6 +144,41 @@ class MoltenVKTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'no ios/device slice'):
                 runtime.select_slice(extracted, 'ios', 'device')
 
+    def test_macos_bundle_gets_a_plain_dylib_without_symbolic_links(self):
+        # Epic's BuildPatchTool uploads symbolic links as empty files, so the
+        # macOS bundle must not depend on a versioned framework's links.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            framework = root / 'cache/MoltenVK.framework'
+            (framework / 'Versions/A').mkdir(parents=True)
+            (framework / 'Versions/A/MoltenVK').write_bytes(b'universal binary')
+            (framework / 'Versions/Current').symlink_to('A')
+            (framework / 'MoltenVK').symlink_to('Versions/Current/MoltenVK')
+            license_path = root / 'cache/LICENSE'
+            license_path.write_text('license')
+            bundle = root / 'Glob2.app'
+            (bundle / 'Contents/MacOS').mkdir(parents=True)
+            commands = []
+
+            def run(command, check):
+                commands.append(command)
+                if command[0] == 'lipo':
+                    output = Path(command[command.index('-output') + 1])
+                    output.write_bytes(Path(command[1]).read_bytes())
+
+            with patch.object(runtime, 'prepare', return_value=(framework, license_path)), \
+                    patch.object(runtime.subprocess, 'check_output', return_value='arm64\n'), \
+                    patch.object(runtime.subprocess, 'run', side_effect=run):
+                runtime.install_macos(bundle, root / 'build')
+            dylib = bundle / 'Contents/Frameworks/libMoltenVK.dylib'
+            self.assertEqual(dylib.read_bytes(), b'universal binary')
+            self.assertEqual([path for path in bundle.rglob('*') if path.is_symlink()], [])
+            self.assertFalse((bundle / 'Contents/Frameworks/MoltenVK.framework').exists())
+            self.assertEqual((bundle / 'Contents/Resources/licenses/MoltenVK/LICENSE').read_text(), 'license')
+            self.assertIn(['install_name_tool', '-id', '@executable_path/../Frameworks/libMoltenVK.dylib',
+                           str(dylib)], commands)
+            self.assertEqual(commands[-1], ['codesign', '--force', '--sign', '-', str(dylib)])
+
 
 if __name__ == '__main__':
     unittest.main()

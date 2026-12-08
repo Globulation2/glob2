@@ -98,6 +98,20 @@ TEST_SUITE("CommandLine")
 		CHECK_FALSE(request.help);
 		CHECK_EQ(Cli::parse({"-aUtH_pAsSwOrD=", "-EPICPORTAL"}).command, "play");
 	}
+	TEST_CASE("Epic Games Launcher v2 metadata on macOS starts normal play")
+	{
+		// The v2 launcher appends -eglv2 and an API-file path that can contain spaces.
+		const auto request = Cli::parse({
+			"-AUTH_LOGIN=unused", "-AUTH_PASSWORD=fake-exchange-code", "-AUTH_TYPE=exchangecode",
+			"-epicapp=fake-artifact", "-epicenv=Prod", "-EpicPortal",
+			"-epicusername=Fake Player", "-epicuserid=fake-user", "-epiclocale=en",
+			"-epicsandboxid=fake-sandbox", "-epicdeploymentid=fake-deployment", "-eglv2",
+			"-eglv2apipath=/Users/fake/Library/Application Support/com.epicgames.eglv2/api.json"});
+		CHECK_EQ(request.command, "play");
+		CHECK(request.options.empty());
+		CHECK(request.positionals.empty());
+		CHECK_EQ(Cli::parse({"-EGLV2", "-EGLV2APIPATH=x"}).command, "play");
+	}
 	TEST_CASE("Epic metadata preserves real commands help URLs and literal filenames")
 	{
 		const auto request = Cli::parse({"-EpicPortal", "play", "--username=Player",
@@ -121,6 +135,7 @@ TEST_SUITE("CommandLine")
 			{"-EpicPortal=" + secret}, {"-AUTH_PASSWORD", secret},
 			{"-AUTH_PASSWORD " + secret}, {"--AUTH_PASSWORD=" + secret},
 			{"-AUTH_PASSWORD_EXTRA=" + secret}, {"-epicfuture=" + secret},
+			{"-eglv2=" + secret}, {"-eglv2apipath"}, {"-eglv2future=" + secret},
 			{"map", "-AUTH_PASSWORD_EXTRA=" + secret},
 			{"play", "-epicfuture=" + secret},
 			{"-AUTH_PASSWORD=" + secret, "--unknown"}})
