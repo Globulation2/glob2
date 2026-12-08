@@ -1,0 +1,1 @@
+Update to keep playing online after the server upgrade. Match tickets and skin assertions now use post-quantum signatures. Also fixes launching the Mac version from the Epic Games Launcher and missing terrain after camera jumps.

@@ -1257,6 +1257,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.11.9.5" date="2026-12-08">
+      <description>
+        <p>Online matches now use post-quantum signatures for match tickets and skin assertions. Update your client before joining matches after the server upgrade. This release also fixes launching the Mac version from the Epic Games Launcher and missing terrain after camera jumps.</p>
+      </description>
+    </release>
     <release version="0.11.9.4" date="2026-12-07">
       <description>
         <p>Online matches now use post-quantum signatures for match tickets and skin assertions. Update your client before joining matches after the server upgrade. This release also fixes missing terrain after camera jumps.</p>
