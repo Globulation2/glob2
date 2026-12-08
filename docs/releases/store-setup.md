@@ -207,8 +207,8 @@ command when qualifying the candidate.
 BuildPatchTool does not keep symbolic links: it uploads each one as an empty
 file. The macOS bundle therefore ships MoltenVK as the plain
 `Contents/Frameworks/libMoltenVK.dylib` rather than a versioned framework, so
-an Epic install keeps its code signature intact. The Epic macOS upload refuses a
-bundle that contains any symbolic link.
+an Epic install keeps its code signature intact. Before an Epic macOS upload,
+check that `find Glob2.app -type l` prints nothing.
 
 In the release repository, set `EPIC_ORGANIZATION_ID`, `EPIC_PRODUCT_ID`,
 `EPIC_WINDOWS_ARTIFACT_ID`, `EPIC_BPT_CLIENT_ID`, and `EPIC_BPT_SHA256` as
