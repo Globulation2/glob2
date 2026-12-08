@@ -98,7 +98,7 @@ TEST_SUITE("RelayTicket")
 	{
 		SigningKey key(SigningKey::fixtureSeed());
 		const json jwks = json::parse(RelayTest::readFixture("jwks.json"));
-		CHECK(key.publicX() == jwks["keys"][0]["x"].get<std::string>());
+		CHECK(key.publicBytes() == jwks["keys"][0]["pub"].get<std::string>());
 		// And a ticket signed here verifies like the fixture.
 		const auto token = key.sign(RelayTest::ticketHeader(), RelayTest::fixtureClaims());
 		CHECK(verifyTicket(token, *fixtureKeys(), at(VERIFY_AT)).ok());
@@ -227,18 +227,15 @@ TEST_SUITE("RelayTicket")
 		CHECK(unknown.kid == "key-2");
 	}
 
-	TEST_CASE("JWKS parsing skips foreign keys and rejects broken Ed25519 keys")
+	TEST_CASE("JWKS parsing skips classical keys and rejects malformed ML-DSA keys")
 	{
-		const auto keys = KeySet::parse(
-			R"({"keys":[{"kty":"RSA","kid":"rsa","n":"AQAB","e":"AQAB"},)"
-			R"({"kty":"OKP","crv":"X25519","kid":"x","x":"SV8bVfvhVyPmCYGxl3fL48HQ_laoUTAD56ovXFL-jNI"},)"
-			R"({"kty":"OKP","crv":"Ed25519","kid":"enc","use":"enc","x":"SV8bVfvhVyPmCYGxl3fL48HQ_laoUTAD56ovXFL-jNI"},)"
-			R"({"kty":"OKP","crv":"Ed25519","kid":"ok","x":"SV8bVfvhVyPmCYGxl3fL48HQ_laoUTAD56ovXFL-jNI"}]})");
-		CHECK(keys->kids() == std::vector<std::string>{"ok"});
+		json doc = json::parse(RelayTest::readFixture("jwks.json"));
+		doc["keys"].push_back({{"kty","OKP"},{"crv","Ed25519"},{"kid","legacy"}});
+		CHECK(KeySet::parse(doc.dump())->kids() == std::vector<std::string>{"fixture-key-1"});
+		doc["keys"][0]["pub"] = "AAAA";
+		CHECK_THROWS(KeySet::parse(doc.dump()));
 		CHECK_THROWS(KeySet::parse("{}"));
 		CHECK_THROWS(KeySet::parse("not json"));
-		CHECK_THROWS(KeySet::parse(R"({"keys":[{"kty":"OKP","crv":"Ed25519","kid":"k","x":"AAAA"}]})"));
-		CHECK_THROWS(KeySet::parse(R"({"keys":[{"kty":"OKP","crv":"Ed25519","x":"SV8bVfvhVyPmCYGxl3fL48HQ_laoUTAD56ovXFL-jNI"}]})"));
 	}
 
 	TEST_CASE("base64url is strict and round-trips")

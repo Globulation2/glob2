@@ -119,7 +119,14 @@ def set_keys(args, add=None):
 def ssh_command(args, key, remote):
     proxy = (f'gcloud compute start-iap-tunnel {args.instance} 22 --listen-on-stdin '
              f'--project={args.project} --zone={args.zone} --verbosity=error')
-    return ['ssh', '-i', key, '-o', f'ProxyCommand={proxy}', '-o', 'IdentitiesOnly=yes',
+    supported = subprocess.check_output(['ssh', '-Q', 'kex'], text=True).splitlines()
+    hybrid = [name for name in ('mlkem768x25519-sha256', 'sntrup761x25519-sha512',
+                                'sntrup761x25519-sha512@openssh.com') if name in supported]
+    if not hybrid:
+        raise SystemExit('online_remote: OpenSSH with hybrid post-quantum key exchange is required')
+    return ['ssh', '-i', key, '-o', 'KexAlgorithms=' + ','.join(hybrid), '-o', f'ProxyCommand={proxy}', '-o', 'IdentitiesOnly=yes',
+            '-o', 'PubkeyAcceptedAlgorithms=rsa-sha2-512,rsa-sha2-256',
+            '-o', 'HostKeyAlgorithms=rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521',
             # IAP authenticates the tunnel's endpoint as this instance; the host
             # key is not pinned because the runner is new for every run.
             '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'LogLevel=ERROR',

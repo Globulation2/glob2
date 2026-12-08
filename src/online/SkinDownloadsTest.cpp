@@ -15,7 +15,7 @@ struct DownloadFixture {
     std::unique_ptr<SkinDownloads> loader(std::string token={}){
         return std::make_unique<SkinDownloads>(storage,"https://example.test",f["claims"]["matchId"],std::vector<SkinDownloads::Ticket>{{2,token.empty()?f["valid"].get<std::string>():token}},[this](auto r){return http.start(std::move(r));});
     }
-    void keys(){auto request=http.pending("jwks.json");REQUIRE(request);CHECK(request->request.responseLimit==65536);request->reply(200,f["jwks"]);}
+    void keys(){auto request=http.pending("jwks.json");REQUIRE(request);CHECK(request->request.responseLimit==131072);request->reply(200,f["jwks"]);}
     std::string path(){return "online/skins/"+f["claims"]["version"]["textureSha256"].get<std::string>()+".webp";}
     std::string materialPath(){return "online/skins/"+f["claims"]["version"]["materialSha256"].get<std::string>()+".webp";}
     void cache(){storage.files[path()]=texture;storage.files[materialPath()]=material;}

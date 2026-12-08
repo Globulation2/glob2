@@ -573,10 +573,17 @@ class Smoke:
         header = json.loads(base64.urlsafe_b64decode(self.access_token.split('.')[0] + '=='))
         if not kids or header.get('kid') not in kids:
             raise Failure(f'access token kid {header.get("kid")} not in JWKS {kids}')
-        if sorted(f[:-4] for f in files if f.endswith('.pem')) != sorted(kids):
+        if sorted(f.removesuffix('.pem').removesuffix('.pub') for f in files if f.endswith('.pem')) != sorted(kids):
             raise Failure(f'JWKS {kids} differs from key files {files}')
-        if any(key.get('kty') != 'OKP' or key.get('crv') != 'Ed25519' or 'd' in key for key in jwks['keys']):
-            raise Failure(f'unexpected JWKS key shape {jwks}')
+        for key in jwks['keys']:
+            if key.get('kty') == 'AKP' and key.get('alg') == 'ML-DSA-87':
+                fields = {'kty', 'alg', 'kid', 'use', 'pub'}
+            else:
+                raise Failure('unexpected JWKS key algorithm')
+            if set(key) != fields or key['use'] != 'sig':
+                raise Failure('unexpected JWKS public key fields')
+            if key['kid'] == header['kid'] and key['alg'] != header.get('alg'):
+                raise Failure('access token algorithm differs from its public key')
         return {'kids': kids, 'alg': header.get('alg'), 'typ': header.get('typ')}
 
     def relays(self):

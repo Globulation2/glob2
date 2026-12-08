@@ -522,8 +522,22 @@ jobs:
           pattern: signed-*
           merge-multiple: true
           path: artifacts/packages
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.23.0'
+      - name: Bind the package inventory to the tag and final bytes
+        env:
+          TAG: ${{ inputs.tag }}
+          SOURCE_COMMIT: ${{ needs.context.outputs.revision }}
+        run: python3 tools/release/stage_downloads.py --artifacts artifacts/packages --tag "$TAG" --source-commit "$SOURCE_COMMIT"
+      - name: Sign the package inventory
+        env:
+          RELEASE_MLDSA_PUBLIC_KEY: ${{ vars.RELEASE_MLDSA_PUBLIC_KEY }}
+          RELEASE_MLDSA_PRIVATE_KEY: ${{ secrets.RELEASE_MLDSA_PRIVATE_KEY }}
+        run: node tools/release/manifest_signature.mjs sign artifacts/packages/package-inventory.json artifacts/packages/package-inventory.json.sig
       - name: Stage immutable packages in a public-source draft release
         env:
+          RELEASE_MLDSA_PUBLIC_KEY: ${{ vars.RELEASE_MLDSA_PUBLIC_KEY }}
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_GH_TOKEN }}
           TAG: ${{ inputs.tag }}
           SOURCE_COMMIT: ${{ needs.context.outputs.revision }}

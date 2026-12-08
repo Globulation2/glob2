@@ -78,7 +78,7 @@ struct SkinDownloads::Impl {
                         if(!teamValue.is_number_integer() || teamValue<0 || teamValue>31)throw std::runtime_error("invalid team");
                         const int team=teamValue.get<int>();
                         const auto assertion=entry.at("assertion").get<std::string>();
-                        if(present[team] || assertion.empty() || assertion.size()>8192)throw std::runtime_error("invalid ticket");
+                        if(present[team] || assertion.empty() || assertion.size()>SkinAuthorization::MaxAssertionBytes)throw std::runtime_error("invalid ticket");
                         present[team]=true;
                         tickets.push_back({team,assertion});
                     }
@@ -127,12 +127,12 @@ SkinDownloads::SkinDownloads(OnlineStorage &storage,std::string origin,std::stri
         while(!impl->origin.empty()&&impl->origin.back()=='/')impl->origin.pop_back();
         std::array<bool,32> used{};
         for(auto &ticket:tickets){
-            if(ticket.team<0||ticket.team>=32||used[ticket.team]||ticket.assertion.size()>8192){impl->failed=true;return;}
+            if(ticket.team<0||ticket.team>=32||used[ticket.team]||ticket.assertion.size()>SkinAuthorization::MaxAssertionBytes){impl->failed=true;return;}
             used[ticket.team]=true;
             impl->entries.push_back({std::move(ticket),nullptr,{},{},false,false});
         }
         if(!tickets.empty()) {
-            HttpFetch::Request request;request.url=impl->origin+"/.well-known/jwks.json";request.responseLimit=65536;
+            HttpFetch::Request request;request.url=impl->origin+"/.well-known/jwks.json";request.responseLimit=SkinAuthorization::MaxJwksBytes;
             request.timeoutMilliseconds=10000;
             impl->keyRequest=impl->fetch(std::move(request));
             if(!impl->keyRequest)impl->failed=true;
@@ -164,7 +164,7 @@ void SkinDownloads::poll(std::int64_t now)
     if(p.keyRequest){
         const auto state=p.keyRequest->state();
         if(state==HttpFetch::State::Pending)return;
-        if(state!=HttpFetch::State::Done||p.keyRequest->response().status!=200||p.keyRequest->response().body.size()>65536){for(auto &entry:p.entries)entry.finished=true;p.keyRequest.reset();return;}
+        if(state!=HttpFetch::State::Done||p.keyRequest->response().status!=200||p.keyRequest->response().body.size()>SkinAuthorization::MaxJwksBytes){for(auto &entry:p.entries)entry.finished=true;p.keyRequest.reset();return;}
         p.keys=p.keyRequest->response().body;p.keyRequest.reset();
         for(auto &entry:p.entries)entry.authorization=std::make_unique<SkinAuthorization>(entry.ticket.assertion,p.keys,p.origin,p.match,entry.ticket.team,now);
     }
@@ -176,7 +176,6 @@ void SkinDownloads::poll(std::int64_t now)
     };
     for(auto &entry:p.entries){
         if(entry.finished||!entry.authorization)continue;
-        if(entry.authorization->state()==SkinAuthorization::State::Pending)continue;
         const auto *skin=entry.authorization->skin();
         if(!skin || now>=skin->expiresAt){cancel(entry);continue;}
         if(p.software) { p.ready.push_back({*skin,{},{}});entry.finished=true;continue; }

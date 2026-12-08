@@ -214,14 +214,13 @@ the next start clears it.
 
 ## Match tickets
 
-Tickets are EdDSA JWTs signed with the same key as access tokens and published in
-the same JWKS (`/.well-known/jwks.json`). To rotate keys, publish the new key first.
+Tickets are ML-DSA-87 JWTs. Their verification keys share the platform JWKS with access-token keys (`/.well-known/jwks.json`). To rotate keys, publish the new key first.
 Keep the old one published until every ticket it signed has expired, at least
 `TICKET_SECONDS`.
 
 | Field | Value |
 | --- | --- |
-| header | `alg: EdDSA`, `typ: glob2-match+jwt`, `kid` of the signing key |
+| header | `alg: ML-DSA-87`, `typ: glob2-match+jwt`, `kid` of the signing key |
 | `iss` | `PUBLIC_ORIGIN` |
 | `aud` | `glob2-relay` |
 | `sub`, `accountId` | The player's account id |

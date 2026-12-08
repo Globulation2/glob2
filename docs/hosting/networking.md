@@ -23,7 +23,9 @@ For a public instance at, say, `play.example.org`:
 
 `GLOB2_TLS_MODE` chooses the issuer: `auto` (default) uses ACME for public names and
 Caddy's local CA for `localhost`; `internal` always uses the local CA, for LAN host
-names or a staging instance. Clients must trust that CA.
+names or a staging instance. Clients must trust that CA. Append `-pq` to either
+mode to require X25519MLKEM768 on the platform origin. If a load balancer terminates
+client TLS, configure and verify hybrid exchange there as well.
 
 `GLOB2_PUBLIC_ORIGIN` is what every link, redirect URI, cookie and relay URL is
 built from. It must be exactly the origin browsers show: scheme, host, and the port

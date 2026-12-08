@@ -11,6 +11,7 @@ remain authoritative; this page does not replace them.
 - [Vendored dependency inventory](../../third_party/README.md) records retained
   libraries, versions, licenses, and local patches.
 - [Shipped JavaScript notices](../../content/data/javascript-licenses.txt),
+  [ML-DSA verifier notice](../../content/data/mldsa-native-license.txt),
   [JSON notice](../../content/data/json-license.txt),
   texture-compression notices ([etcpak](../../content/data/etcpak-license.txt),
   [astcenc](../../content/data/astcenc-license.txt)), and

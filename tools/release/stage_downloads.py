@@ -5,6 +5,7 @@ This mapping belongs to the release producer, never to website filename guessing
 Only the final signed packages are selected. Publication refuses existing tags.
 """
 import argparse
+from downloads_manifest import artifact_digests
 import json
 from pathlib import Path
 import re
@@ -58,7 +59,9 @@ def inventory(directory, tag, commit, selected=None, client_builds=None):
         add('android',arch,'apk','Android 7.0 (API 24)',f'glob2-{version}-android-{abi}.apk')
     source=f'glob2-{version}.tar.gz'
     if not (directory/source).is_file(): raise ValueError('Missing tagged source archive')
-    result=dict(schemaVersion=2 if selected is not None else 1,sourceCommit=commit,packages=packages,sources=[dict(filename=source)])
+    result=dict(schemaVersion=2 if selected is not None else 1,sourceCommit=commit,tag=tag,packages=packages,sources=[dict(filename=source)])
+    for item in result['packages'] + result['sources']:
+        item.update(artifact_digests(directory / item['filename']))
     (directory/'package-inventory.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 
@@ -78,6 +81,11 @@ def main():
     files.append(str(args.artifacts/'package-inventory.json'))
     if args.list_files: print('\n'.join(files))
     if args.publish_draft:
+        manifest = args.artifacts / 'package-inventory.json'
+        signature = args.artifacts / 'package-inventory.json.sig'
+        subprocess.run(['node', str(Path(__file__).with_name('manifest_signature.mjs')), 'verify',
+                        str(manifest), str(signature)], check=True)
+        files.append(str(signature))
         subprocess.run(['gh','release','create',args.tag,'--repo','Globulation2/glob2','--verify-tag',
                         '--draft','--generate-notes',*files],check=True)
 

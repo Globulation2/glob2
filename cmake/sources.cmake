@@ -1001,6 +1001,11 @@ set(GLOB2_GAG_SOURCES
     third_party/astcenc/astcenc/astcenc_weight_quant_xfer_tables.cpp
 )
 
+# buildsys/sources.py MLDSA_SOURCES.
+set(GLOB2_MLDSA_SOURCES
+    third_party/mldsa-native/mldsa_native.c
+)
+
 # buildsys/sources.py SSE41_SOURCES: libgag sources native x86 builds compile with -msse4.1.
 set(GLOB2_SSE41_SOURCES
     libs/gag/src/EtcpakSse41.cpp
@@ -1799,6 +1804,7 @@ set(GLOB2_ANDROID_SOURCES
     libs/gag/src/ui/Containers.cpp
     libs/gag/src/ui/Controls.cpp
     libs/gag/src/ui/Screen.cpp
+    third_party/mldsa-native/mldsa_native.c
     third_party/etcpak/etcpak/ProcessDxtc.cpp
     third_party/etcpak/etcpak/ProcessRGB.cpp
     third_party/etcpak/etcpak/Tables.cpp
@@ -2644,6 +2650,7 @@ set(GLOB2_IOS_SOURCES
     libs/gag/src/ui/Containers.cpp
     libs/gag/src/ui/Controls.cpp
     libs/gag/src/ui/Screen.cpp
+    third_party/mldsa-native/mldsa_native.c
     third_party/etcpak/etcpak/ProcessDxtc.cpp
     third_party/etcpak/etcpak/ProcessRGB.cpp
     third_party/etcpak/etcpak/Tables.cpp
@@ -3639,6 +3646,7 @@ set(GLOB2_WEB_SOURCES
     libs/gag/src/ui/Containers.cpp
     libs/gag/src/ui/Controls.cpp
     libs/gag/src/ui/Screen.cpp
+    third_party/mldsa-native/mldsa_native.c
     third_party/etcpak/etcpak/ProcessDxtc.cpp
     third_party/etcpak/etcpak/ProcessRGB.cpp
     third_party/etcpak/etcpak/Tables.cpp

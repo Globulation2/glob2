@@ -8,6 +8,8 @@ Before every upgrade, take a [backup](backup-restore.md#backups-and-restore) and
 notes for migrations and sim-version changes. `deploy/update-host.sh`
 takes the database dump and a copy of the served web client itself.
 
+For the first upgrade from Ed25519 to ML-DSA-87, drain active matches and follow the [signing-key migration](security.md#signing-keys-and-rotation) before starting the new API and relay. Keep the old keys with the rollback backup.
+
 Run the manual Compose upgrade from `deploy/`:
 
 ```sh

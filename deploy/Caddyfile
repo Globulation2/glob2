@@ -14,6 +14,18 @@
 # `?` only fills a header the response does not already have.
 (tls-auto) {
 }
+(tls-auto-pq) {
+	tls {
+		protocols tls1.3
+		curves x25519mlkem768
+	}
+}
+(tls-internal-pq) {
+	tls internal {
+		protocols tls1.3
+		curves x25519mlkem768
+	}
+}
 (tls-internal) {
 	tls internal
 }

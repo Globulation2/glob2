@@ -623,6 +623,9 @@ list(TRANSFORM GLOB2_JAVASCRIPT_INCLUDE_DIRECTORIES PREPEND "${GLOB2_ROOT}/")
 # The strict numeric flags of the simulation and the interpreter, per source.
 include("${GLOB2_ROOT}/cmake/numeric-contract.cmake")
 
+add_library(glob2_mldsa STATIC ${GLOB2_MLDSA_SOURCES})
+target_include_directories(glob2_mldsa PRIVATE third_party/mldsa-native)
+
 # ---- The relay: glob2-relay and glob2-relay-tests ----
 if(relay)
   # The link flags, and the libraries the relay needs, in their order.
@@ -641,10 +644,15 @@ if(relay)
     target_include_directories(${target} PRIVATE "${GLOB2_ROOT}/src/relay")
     add_dependencies(${target} glob2_generated glob2_build_stamp)
   endforeach()
+  add_library(glob2_mldsa_test STATIC EXCLUDE_FROM_ALL ${GLOB2_MLDSA_SOURCES})
+  target_include_directories(glob2_mldsa_test PRIVATE third_party/mldsa-native)
+  target_compile_definitions(glob2_mldsa_test PRIVATE GLOB2_MLDSA_TEST_SIGNER)
+  target_compile_definitions(glob2-relay-tests PRIVATE GLOB2_MLDSA_TEST_SIGNER)
+  target_link_libraries(glob2-relay-tests PRIVATE glob2_mldsa_test)
   target_include_directories(glob2-relay-tests PRIVATE "${GLOB2_ROOT}/test/third_party")
   target_compile_definitions(glob2-relay-tests PRIVATE "RELAY_FIXTURE_DIR=\"${GLOB2_ROOT}/test/fixtures/relay-tickets\"")
   foreach(target glob2-relay glob2-relay-tests)
-    target_link_libraries(${target} PRIVATE glob2_relay_objects pthread ssl crypto ${platform_libraries})
+    target_link_libraries(${target} PRIVATE glob2_relay_objects glob2_mldsa pthread ssl crypto ${platform_libraries})
     target_link_options(${target} PRIVATE ${relay_link_options})
     set_target_properties(${target} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${GLOB2_OUT}/src")
   endforeach()
@@ -771,7 +779,7 @@ endif()
 # Every program links `ARGN` (object libraries and archives) before the
 # libraries, with its library directories and LINKFLAGS (the test flags for tests).
 function(glob2_link target)
-  target_link_libraries(${target} PRIVATE ${ARGN} ${libraries})
+  target_link_libraries(${target} PRIVATE ${ARGN} glob2_mldsa ${libraries})
   target_link_directories(${target} PRIVATE ${sdl_directories} ${sdl3_directories} ${webp_directories})
   get_target_property(is_test ${target} GLOB2_TEST)
   if(is_test)

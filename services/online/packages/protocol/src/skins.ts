@@ -123,7 +123,7 @@ export const MatchColonySkin = Open({
   accountId: Uuid,
   version: ColonySkinVersion,
   buildingColor: Type.Integer({ minimum: 0, maximum: 16777215 }),
-  assertion: Type.String({ minLength: 1, maxLength: 8192 }),
+  assertion: Type.String({ minLength: 1, maxLength: 16384 }),
 });
 export type MatchColonySkin = Static<typeof MatchColonySkin>;
 export const ColonySkinClaims = Open({

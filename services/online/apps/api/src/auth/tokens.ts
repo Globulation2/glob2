@@ -1,6 +1,6 @@
 // Access and refresh tokens.
 //
-// Access tokens are short-lived EdDSA JWTs (`typ: at+jwt`, audience
+// Access tokens are short-lived signed JWTs (`typ: at+jwt`, audience
 // glob2-platform). Refresh tokens are opaque 256-bit secrets stored as SHA-256
 // hashes. Each sign-in starts a family (the access token's `sid`); refreshing
 // rotates the token within its family, and presenting an already-rotated token

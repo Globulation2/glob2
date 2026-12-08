@@ -21,15 +21,10 @@ function json(value: unknown): string {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
-/** Deterministic Ed25519 key for fixtures only. Never use it outside tests. */
+/** Deterministic ML-DSA-87 key for fixtures only. Never use it outside tests. */
 export function fixtureSigningKey(): KeyObject {
   const seed = createHash('sha256').update('glob2 protocol fixture key, TEST ONLY').digest();
-  const pkcs8Prefix = Buffer.from('302e020100300506032b657004220420', 'hex');
-  return createPrivateKey({
-    key: Buffer.concat([pkcs8Prefix, seed]),
-    format: 'der',
-    type: 'pkcs8',
-  });
+  return createPrivateKey({ key: seed, format: 'raw-seed', asymmetricKeyType: 'ml-dsa-87' });
 }
 
 export const FIXTURE_KID = 'fixture-key-1';

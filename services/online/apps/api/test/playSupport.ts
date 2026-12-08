@@ -13,6 +13,7 @@ import {
   simVersionKey,
   type EngineJobKind,
   type MapSetCredits,
+  type PlatformJwks,
   type GeneratorDescriptor,
   type ResourceExperimentDefinitions,
   type UnitCatalog,
@@ -369,17 +370,14 @@ export async function registerRelay(
 
 /** Verifies a match ticket against the instance's published JWKS, as a relay does. */
 export async function verifyTicket(instance: Instance, ticket: string) {
-  const jwks = (await json(await fetch(`${instance.url}/.well-known/jwks.json`))) as {
-    keys: { kid: string; kty: string; crv: string; x: string }[];
-  };
+  const jwks = (await json(await fetch(`${instance.url}/.well-known/jwks.json`))) as PlatformJwks;
+  expect(checkDocument('PlatformJwks', jwks).stage).toBe('ok');
   const result = verifyJwt(ticket, {
     type: MATCH_TICKET_TYPE,
     audience: MATCH_TICKET_AUDIENCE,
     key: (kid) => {
       const jwk = jwks.keys.find((k) => k.kid === kid);
-      return jwk
-        ? createPublicKey({ key: { kty: jwk.kty, crv: jwk.crv, x: jwk.x }, format: 'jwk' })
-        : undefined;
+      return jwk ? createPublicKey({ key: jwk, format: 'jwk' }) : undefined;
     },
   });
   expect(checkDocument('MatchTicketHeader', result.header).stage).toBe('ok');

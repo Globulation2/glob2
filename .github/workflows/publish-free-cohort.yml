@@ -76,12 +76,24 @@ jobs:
           echo "$BUNDLE_SHA256  artifacts/cohort.tar.gz" | sha256sum --check
           echo "$QUALIFICATION_SHA256  artifacts/qualification.json" | sha256sum --check
           python3 tools/release/staged_bundle.py artifacts/cohort.tar.gz artifacts/cohort
-          python3 tools/release/downloads_manifest.py --staged --artifacts artifacts/cohort \
+          python3 tools/release/downloads_manifest.py --require-signed-inventory --staged --artifacts artifacts/cohort \
             --inventory artifacts/cohort/package-inventory.json --qualification artifacts/qualification.json \
             --tag "$TAG" --source-commit "$(git rev-parse HEAD)" \
             --output artifacts/cohort/downloads-manifest.json --checksums artifacts/cohort/SHA256SUMS
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.23.0'
+      - name: Sign the qualified downloads manifest
+        env:
+          RELEASE_MLDSA_PUBLIC_KEY: ${{ vars.RELEASE_MLDSA_PUBLIC_KEY }}
+          RELEASE_MLDSA_PRIVATE_KEY: ${{ secrets.RELEASE_MLDSA_PRIVATE_KEY }}
+        run: |
+          for name in downloads-manifest.json package-inventory.json; do
+            node tools/release/manifest_signature.mjs sign "artifacts/cohort/$name" "artifacts/cohort/$name.sig"
+          done
       - name: Publish the immutable selected cohort
         env:
+          RELEASE_MLDSA_PUBLIC_KEY: ${{ vars.RELEASE_MLDSA_PUBLIC_KEY }}
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_GH_TOKEN }}
           TAG: ${{ inputs.tag }}
         run: |
@@ -106,7 +118,9 @@ jobs:
               existing=Path('artifacts/existing'); existing.mkdir()
               if release['assets']: subprocess.run(['gh','release','download',os.environ['TAG'],'--repo','Globulation2/glob2','--dir',str(existing)],check=True)
               for path in existing.iterdir():
-                  if path.name not in expected or digest(path)!=expected[path.name]:
+                  if path.name in ('downloads-manifest.json.sig','package-inventory.json.sig'):
+                      subprocess.run(['node','tools/release/manifest_signature.mjs','verify',str(root/path.stem),str(path)],check=True)
+                  elif path.name not in expected or digest(path)!=expected[path.name]:
                       raise SystemExit('Existing draft differs from this qualified cohort')
               missing=[str(root/name) for name in expected if not (existing/name).exists()]
               if missing: subprocess.run(['gh','release','upload',os.environ['TAG'],'--repo','Globulation2/glob2',*missing],check=True)

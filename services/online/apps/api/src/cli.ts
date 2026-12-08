@@ -5,7 +5,7 @@
 //   platform admin revoke <account>
 //   platform admin ban <account> [--reason <text>]
 //   platform admin delete <account> [--reason <text>]
-//   platform keys generate [--kid <id>] [--dir <directory>]
+//   platform keys generate [--alg ML-DSA-87] [--kid <id>] [--dir <directory>]
 //   platform matches failed [--limit <n>]
 //   platform matches reverify <match id> [--force]
 //
@@ -28,7 +28,7 @@ const USAGE = `usage:
   platform admin revoke <account>
   platform admin ban <account> [--reason <text>]
   platform admin delete <account> [--reason <text>]
-  platform keys generate [--kid <id>] [--dir <directory>]
+  platform keys generate [--alg ML-DSA-87] [--kid <id>] [--dir <directory>]
   platform matches failed [--limit <n>]
   platform matches reverify <match id> [--force]`;
 
@@ -49,6 +49,7 @@ export async function runCli(
     options: {
       role: { type: 'string', default: 'admin' },
       reason: { type: 'string' },
+      alg: { type: 'string', default: 'ML-DSA-87' },
       kid: { type: 'string' },
       dir: { type: 'string' },
       force: { type: 'boolean' },
@@ -64,6 +65,10 @@ export async function runCli(
 
   if (group === 'keys' && command === 'generate') {
     const kid = values.kid ?? `k${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+    if (!/^[A-Za-z0-9._-]{1,128}$/.test(kid) || values.alg !== 'ML-DSA-87') {
+      io.err('invalid key id or signing algorithm');
+      return 2;
+    }
     const pem = generateSigningKeyPem();
     if (!values.dir) {
       io.out(pem.trimEnd());
@@ -75,7 +80,7 @@ export async function runCli(
       io.err(`${path} already exists`);
       return 1;
     }
-    writeFileSync(path, pem, { mode: 0o600 });
+    writeFileSync(path, pem, { mode: 0o600, flag: 'wx' });
     io.out(`wrote ${path}`);
     return 0;
   }

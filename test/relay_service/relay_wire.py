@@ -1,6 +1,6 @@
-"""Test-side helpers for glob2-relay: a pure-Python Ed25519 signer for match tickets,
+"""Test-side helpers for glob2-relay: a Node 24 ML-DSA-87 signer for match tickets,
 the binary turn protocol (docs/multiplayer/turn-protocol.md), a WebSocket turn client,
-a match-record parser and a fake platform. Standard library only."""
+a match-record parser and a fake platform. """
 import base64
 import hashlib
 import http.server
@@ -8,6 +8,7 @@ import json
 import os
 import socket
 import struct
+import subprocess
 import sys
 import threading
 import time
@@ -18,85 +19,26 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'test' / 'transport'))
 from websocket_wire import receive, send_frame, read_frame  # noqa: E402
 
-# --- Ed25519 (RFC 8032 section 6 reference arithmetic; slow but fine for tests) -------
-
-_P = 2 ** 255 - 19
-_Q = 2 ** 252 + 27742317777372353535851937790883648493
-_D = -121665 * pow(121666, _P - 2, _P) % _P
-_SQRT_M1 = pow(2, (_P - 1) // 4, _P)
-
-
-def _inv(x):
-    return pow(x, _P - 2, _P)
-
-
-def _add(a, b):
-    A = (a[1] - a[0]) * (b[1] - b[0]) % _P
-    B = (a[1] + a[0]) * (b[1] + b[0]) % _P
-    C = 2 * a[3] * b[3] * _D % _P
-    D = 2 * a[2] * b[2] % _P
-    E, F, G, H = B - A, D - C, D + C, B + A
-    return (E * F, G * H, F * G, E * H)
-
-
-def _mul(s, point):
-    result = (0, 1, 1, 0)
-    while s > 0:
-        if s & 1:
-            result = _add(result, point)
-        point = _add(point, point)
-        s >>= 1
-    return result
-
-
-def _recover_x(y, sign):
-    x2 = (y * y - 1) * _inv(_D * y * y + 1)
-    x = pow(x2, (_P + 3) // 8, _P)
-    if (x * x - x2) % _P:
-        x = x * _SQRT_M1 % _P
-    if (x & 1) != sign:
-        x = _P - x
-    return x
-
-
-_GY = 4 * _inv(5) % _P
-_GX = _recover_x(_GY, 0)
-_G = (_GX, _GY, 1, _GX * _GY % _P)
-
-
-def _compress(point):
-    zi = _inv(point[2])
-    x, y = point[0] * zi % _P, point[1] * zi % _P
-    return int.to_bytes(y | ((x & 1) << 255), 32, 'little')
-
-
-def _expand(seed):
-    h = hashlib.sha512(seed).digest()
-    a = int.from_bytes(h[:32], 'little')
-    a &= (1 << 254) - 8
-    a |= 1 << 254
-    return a, h[32:]
-
-
 class SigningKey:
+    """Fixture seeds are public and used only in relay integration tests."""
     def __init__(self, seed):
         self.seed = seed
-        self.a, self.prefix = _expand(seed)
-        self.public = _compress(_mul(self.a, _G))
 
     @classmethod
     def fixture(cls):
-        """The protocol package's TEST-ONLY key (fixtureFiles.ts)."""
         return cls(hashlib.sha256(b'glob2 protocol fixture key, TEST ONLY').digest())
 
+    def crypto(self, operation, data=b''):
+        script = """const c=require('node:crypto'),fs=require('node:fs');
+        const key=c.createPrivateKey({key:Buffer.from(process.argv[1],'hex'),format:'raw-seed',asymmetricKeyType:'ml-dsa-87'});
+        process.stdout.write(process.argv[2]==='sign'?c.sign(null,fs.readFileSync(0),key):c.createPublicKey(key).export({format:'raw-public'}));"""
+        return subprocess.check_output(['node', '-e', script, self.seed.hex(), operation], input=data)
+
     def sign(self, message):
-        r = int.from_bytes(hashlib.sha512(self.prefix + message).digest(), 'little') % _Q
-        R = _compress(_mul(r, _G))
-        h = int.from_bytes(hashlib.sha512(R + self.public + message).digest(), 'little') % _Q
-        return R + int.to_bytes((r + h * self.a) % _Q, 32, 'little')
+        return self.crypto('sign', message)
 
     def jwk(self, kid):
-        return {'kty': 'OKP', 'crv': 'Ed25519', 'x': b64url(self.public), 'kid': kid, 'alg': 'EdDSA', 'use': 'sig'}
+        return {'kty': 'AKP', 'pub': b64url(self.crypto('public')), 'kid': kid, 'alg': 'ML-DSA-87', 'use': 'sig'}
 
 
 def b64url(data):
@@ -104,7 +46,7 @@ def b64url(data):
 
 
 def sign_jwt(key, kid, claims, typ='glob2-match+jwt'):
-    header = {'alg': 'EdDSA', 'typ': typ, 'kid': kid}
+    header = {'alg': 'ML-DSA-87', 'typ': typ, 'kid': kid}
     signing_input = b64url(json.dumps(header).encode()) + '.' + b64url(json.dumps(claims).encode())
     return signing_input + '.' + b64url(key.sign(signing_input.encode()))
 

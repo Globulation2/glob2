@@ -5,7 +5,7 @@
   "description": "Globulation 2 online platform: accounts, rooms, matches, ratings and maps.",
   "license": "GPL-3.0-or-later",
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=24.23.0"
   },
   "workspaces": [
     "packages/*",
@@ -26,7 +26,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^22.20.5",
+    "@types/node": "24.19.4",
     "esbuild": "0.28.2",
     "eslint": "^10.11.0",
     "eslint-plugin-react-hooks": "^7.1.1",

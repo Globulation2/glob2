@@ -13,7 +13,7 @@ The code lives in `src/relay/`. The turn core it hosts lives in `src/net/turn/`.
 | `RelayMain.cpp` | Entry point, signals, start-up and shutdown order |
 | `RelayConfig.*` | `GLOB2_RELAY_*` environment variables |
 | `RelayServer.*` | Listener, HTTP endpoints, WebSocket connections, matches, drain |
-| `TicketVerifier.*` | Ed25519 JWT verification with OpenSSL EVP, claim checks |
+| `TicketVerifier.*` | ML-DSA-87 JWT verification with mldsa-native, claim checks |
 | `JwksStore.*` | Trusted keys: static file or platform JWKS, refresh on unknown `kid` |
 | `MatchDirectory.*` | Admission bookkeeping: live matches, agreement, tombstones |
 | `PlatformLink.*` | Registration, heartbeat, setup lookup, record upload, spool |
@@ -180,12 +180,12 @@ Compare the same workload/build inputs and retain profiler traces under
 
 ## Tickets
 
-Tickets are EdDSA (Ed25519) JWTs defined in `services/online/packages/protocol/src/ticket.ts`.
+Tickets are ML-DSA-87 JWTs defined in `services/online/packages/protocol/src/ticket.ts`.
 `TicketVerifier` makes the same checks, in the same order, with the same reason
 names as the platform's `verifyJwt`:
 
 1. `malformed`: not three base64url segments of JSON;
-2. `algorithm`: `alg` is not `EdDSA`;
+2. `algorithm`: `alg` is not `ML-DSA-87`;
 3. `type`: `typ` is not `glob2-match+jwt`, so access tokens (`at+jwt`) are refused;
 4. `key`: missing or unknown `kid`;
 5. `signature`: the signature does not verify;
@@ -221,7 +221,7 @@ platform allocated the match to. The platform must therefore put the registered
 `entitlements` is ignored.
 
 Base64url decoding is strict: padding, invalid characters and non-zero trailing
-bits are all refused. Only `OKP`/`Ed25519` keys with `use` `sig` (or no `use`) are
+bits are all refused. Only `AKP`/`ML-DSA-87` keys with `use` `sig` (or no `use`) are
 taken from a JWKS. Other keys are skipped.
 
 **Key rotation.** A ticket whose `kid` is unknown triggers a JWKS refresh before it

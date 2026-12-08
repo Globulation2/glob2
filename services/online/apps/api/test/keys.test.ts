@@ -1,5 +1,5 @@
 // Signing keys: loading from files and the environment, rotation by kid.
-import { createPublicKey } from 'node:crypto';
+import { createPublicKey, generateKeyPairSync } from 'node:crypto';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -55,6 +55,18 @@ describe('signing keys', () => {
     );
     const oldToken = previous.sign('at+jwt', { aud: 'a', exp: Math.floor(Date.now() / 1000) + 60 });
     expect(keys.verify(oldToken, { type: 'at+jwt', audience: 'a' }).header.kid).toBe('k2026a');
+  });
+
+  it('rejects classical signing keys at startup', () => {
+    const { privateKey } = generateKeyPairSync('ed25519');
+    const pem = privateKey.export({ format: 'pem', type: 'pkcs8' }).toString();
+    expect(() =>
+      SigningKeys.load(
+        { directory: undefined, activeKid: undefined, inline: { kid: 'legacy', pem } },
+        'https://x.org',
+        logger,
+      ),
+    ).toThrow(/ML-DSA-87/);
   });
 
   it('reads an inline key from the environment and refuses to start without keys', () => {

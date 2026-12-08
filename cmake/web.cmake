@@ -204,6 +204,7 @@ foreach(variant IN LISTS GLOB2_WEB_VARIANTS)
 
   # The game's objects and the interpreter's.
   add_library(glob2_web_${variant} OBJECT EXCLUDE_FROM_ALL ${web_sources})
+  target_include_directories(glob2_web_${variant} PRIVATE "${GLOB2_ROOT}/third_party/mldsa-native")
   target_compile_options(glob2_web_${variant} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${cxxflags}>" ${ccflags})
   target_include_directories(glob2_web_${variant} PRIVATE ${includes})
   glob2_web_javascript(glob2_web_${variant}_javascript "${ccflags}" ${javascript_optimization} "${includes}")

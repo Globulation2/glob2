@@ -45,7 +45,7 @@ Volumes (Compose project `glob2-platform`, so named `glob2-platform_<volume>`):
 | --- | --- | --- |
 | `postgres-data` | The database | Yes, with `pg_dump` ([backup guide](backup-restore.md)) |
 | `blobs` | Maps, saves, previews, match records, replays and community music (content-addressed) | Yes |
-| `signing-keys` | Ed25519 private keys (`<kid>.pem`) for access tokens and match tickets | Yes, encrypted |
+| `signing-keys` | ML-DSA-87 signing keys (`<kid>.pem`) | Yes, encrypted |
 | `relay-secret` | `relay.key`, the bearer key relays use on `/internal` | Yes, encrypted (or regenerate) |
 | `engine-agent-secret` | `agent.key`, the bearer key engine agents use on `/internal/v1/engine` | Optional (regenerate: delete it and `up`) |
 | `db-migrator-secret`, `db-api-secret`, `db-worker-secret` | `password` of `glob2_migrator`, `glob2_api` and `glob2_worker`, each mounted only by the service that uses it | Optional (regenerate: delete it and `up`) |

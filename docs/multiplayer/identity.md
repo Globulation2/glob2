@@ -264,8 +264,7 @@ needs no account, so they are limited per address
 
 ## Tokens
 
-- **Access tokens** are EdDSA (Ed25519) JWTs with header
-  `{alg: EdDSA, typ: at+jwt, kid}` and claims `AccessTokenClaims`: `iss` (the
+- **Access tokens** carry a key id, `typ: at+jwt`, and the signing algorithm (ML-DSA-87). Their `AccessTokenClaims` include `iss` (the
   instance origin), `aud: glob2-platform`, `sub` (account id), `jti`, `iat`,
   `exp` (`auth.accessTokenMinutes`, default 10), `client_id` (client platform),
   `sid` (the sign-in, i.e. refresh-token family), `kind` and `role`. Clients send
@@ -291,28 +290,28 @@ needs no account, so they are limited per address
   HttpOnly `SameSite=Lax` cookie (`__Host-glob2_session` over HTTPS), stored
   hashed in `web_sessions` (`auth.webSessionDays`, default 30). Cookie-
   authenticated requests that change state must come from an allowed origin.
-- **Match tickets** are EdDSA JWTs with `typ: glob2-match+jwt` and audience
+- **Match tickets** are ML-DSA-87 JWTs with `typ: glob2-match+jwt` and audience
   `glob2-relay`, carrying the match id, seat, account, sim version, the match's
   human seats, relay URL, entitlements and a short expiry (`MatchTicketClaims`),
-  signed with the same keys.
+  signed with the active ML-DSA-87 key.
 
 ### Keys and JWKS
 
-The API loads Ed25519 private keys from `JWT_KEYS_DIR` (files `<kid>.pem`,
+The API loads ML-DSA-87 private keys from `JWT_KEYS_DIR` (files `<kid>.pem`,
 PKCS#8; `<kid>.pub.pem` holds the public half of a retired key) and/or one key
 from `JWT_PRIVATE_KEY` with `JWT_KEY_ID`. With several private keys,
 `JWT_ACTIVE_KID` names the signing key. `npm run platform -- keys generate
 --kid <id> --dir keys` writes a new key. Only an instance whose `PUBLIC_ORIGIN`
 is `http://localhost` starts without keys (with a throwaway one).
 
-`GET /.well-known/jwks.json` (cacheable for 5 minutes) lists every key as an
-OKP JWK (`kty: OKP, crv: Ed25519, x, kid, alg: EdDSA, use: sig`), the signing
+`GET /.well-known/jwks.json` (cacheable for 5 minutes) lists ML-DSA-87 keys as AKP JWKs (`alg, pub, kid, use`), the signing
 key first. Relays and other verifiers fetch and cache it, refetching when they
 meet an unknown `kid`. To rotate: add the new key while the old one signs (wait
 for caches to pick it up), set `JWT_ACTIVE_KID` to it, and after the longest
 token lifetime replace the old private key by its `.pub.pem` or remove it.
 
-Verifiers reject tokens that are not `EdDSA`, have another `typ`, name an
+See [hosting security](../hosting/security.md#signing-keys-and-rotation) for access-token activation.
+Ticket verifiers reject tokens that are not `ML-DSA-87`, have another `typ`, name an
 unknown `kid`, are expired (30 s leeway) or have the wrong audience.
 `services/online/packages/protocol/fixtures/tickets/` contains a test JWKS and one
 ticket for each of these cases.

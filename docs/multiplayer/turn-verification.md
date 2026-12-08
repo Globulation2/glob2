@@ -56,7 +56,7 @@ one relay would. Its contract is in
   `matchId`, with `humanSeatMask` taken from that ticket's `humanSeats`. Every
   later ticket must carry the same `simVersion` and `humanSeats`. A match that has
   ended cannot be started again by a late ticket.
-- **Admission.** The admission function is the Ed25519 ticket check. The relay
+- **Admission.** The admission function is the ML-DSA-87 ticket check. The relay
   verifies the ticket before it passes the `Hello` to the sequencer, and refuses a
   bad ticket with `Reject(2)`.
 - **New matches refused.** A draining or full relay refuses a new match with

@@ -45,7 +45,13 @@ describe('protocol fixtures', () => {
     const actual = listFiles(fixturesRoot).sort();
     expect(actual).toEqual([...expected.keys()].sort());
     for (const [path, content] of expected) {
-      expect(read(path), path).toBe(content);
+      // ML-DSA uses fresh signing randomness. Check signed inputs here and the
+      // committed signatures and their expected verdicts in the ticket test below.
+      if (path.endsWith('.jwt')) {
+        expect(read(path).split('.').slice(0, 2), path).toEqual(content.split('.').slice(0, 2));
+      } else {
+        expect(read(path), path).toBe(content);
+      }
     }
   });
 

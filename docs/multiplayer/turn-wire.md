@@ -27,7 +27,7 @@ disconnected. The limits come from `TurnProtocol.h`:
 | --- | --- | --- |
 | Frame payload | 65,535 bytes | `NetConnection` length prefix |
 | Order bytes | 1–4,096 | The largest real order is `OrderVoiceData` (≤ 2,054 bytes) |
-| Ticket | ≤ 8,192 bytes | A signed ticket token |
+| Ticket | ≤ 16,384 bytes | A signed ticket token |
 | Order bytes per tick | 30,000 | A bundle of two ticks always fits one frame |
 | Seats | 0–31 | The engine's waiting mask is 32 bits |
 
@@ -62,7 +62,7 @@ C→R is client to relay, R→C is relay to client.
 
 | Id | Name | Dir | Body |
 | --- | --- | --- | --- |
-| `0xA0` | `Hello` | C→R | `u16 protocolVersion`, `text32 ticket` (≤ 8 KiB), `u32 haveHorizon` |
+| `0xA0` | `Hello` | C→R | `u16 protocolVersion`, `text32 ticket` (≤ 16 KiB), `u32 haveHorizon` |
 | `0xA1` | `Welcome` | R→C | `u16 protocolVersion`, `u8 seat`, `u32 humanSeatMask`, `u32 tickRateMilliHz`, `u8 bundleInterval`, `u16 checksumInterval`, `u32 relayTick`, `u32 resumeFromTick`, `u32 graceTicks`, `u32 lastClientSequence` |
 | `0xA2` | `Reject` | R→C | `u8 reason`, `text32 detail` (≤ 1 KiB) |
 | `0xA3` | `OrderSubmit` | C→R | `u32 clientSequence`, `bytes16 order` |

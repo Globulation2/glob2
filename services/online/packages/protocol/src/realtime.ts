@@ -143,7 +143,7 @@ export const realtimeMethods = {
         version: Type.String({ maxLength: 64 }),
         simVersion: SimVersion,
       }),
-      accessToken: Type.Optional(Type.String({ maxLength: 4096 })),
+      accessToken: Type.Optional(Type.String({ maxLength: 8192 })),
     }),
     result: Open({
       sessionId: Uuid,
@@ -163,7 +163,7 @@ export const realtimeMethods = {
   },
   'session.authenticate': {
     description: 'Attach (or replace) the access token of the socket, e.g. after a refresh.',
-    params: Strict({ accessToken: Type.String({ minLength: 1, maxLength: 4096 }) }),
+    params: Strict({ accessToken: Type.String({ minLength: 1, maxLength: 8192 }) }),
     result: Open({ account: SelfAccount }),
   },
   'session.ping': {

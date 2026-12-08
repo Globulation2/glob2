@@ -11,7 +11,7 @@
   "properties": {
     "alg": {
       "type": "string",
-      "const": "EdDSA"
+      "const": "ML-DSA-87"
     },
     "typ": {
       "type": "string",

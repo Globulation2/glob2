@@ -77,19 +77,41 @@ jobs:
           gh release download "$TAG" --repo Globulation2/glob2 --dir artifacts/qualified
           curl --fail --silent --show-error --proto '=https' "$QUALIFICATION_URL" --output artifacts/qualification.json
           echo "$QUALIFICATION_SHA256  artifacts/qualification.json" | sha256sum --check
-          python3 tools/release/downloads_manifest.py --artifacts artifacts/qualified \
+          python3 tools/release/downloads_manifest.py --require-signed-inventory --artifacts artifacts/qualified \
             --inventory artifacts/qualified/package-inventory.json --qualification artifacts/qualification.json \
             --tag "$TAG" --source-commit "$(git rev-parse HEAD)" --repository Globulation2/glob2 \
             --output artifacts/downloads-manifest.json --checksums artifacts/SHA256SUMS
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.23.0'
+      - name: Verify the signed package inventory
+        env:
+          RELEASE_MLDSA_PUBLIC_KEY: ${{ vars.RELEASE_MLDSA_PUBLIC_KEY }}
+        run: node tools/release/manifest_signature.mjs verify artifacts/qualified/package-inventory.json artifacts/qualified/package-inventory.json.sig
+      - name: Sign the qualified downloads manifest
+        env:
+          RELEASE_MLDSA_PUBLIC_KEY: ${{ vars.RELEASE_MLDSA_PUBLIC_KEY }}
+          RELEASE_MLDSA_PRIVATE_KEY: ${{ secrets.RELEASE_MLDSA_PRIVATE_KEY }}
+        run: node tools/release/manifest_signature.mjs sign artifacts/downloads-manifest.json artifacts/downloads-manifest.json.sig
+      - name: Publish qualified release metadata
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_GH_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          RELEASE_MLDSA_PUBLIC_KEY: ${{ vars.RELEASE_MLDSA_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
           python3 - <<'PY'
           import os, subprocess
           from pathlib import Path
           # Retry safely after metadata upload succeeds but visibility promotion fails.
-          for name in ('downloads-manifest.json', 'SHA256SUMS'):
+          signature='downloads-manifest.json.sig'
+          for name in ('downloads-manifest.json','SHA256SUMS',signature):
               expected=Path('artifacts')/name
               staged=Path('artifacts/qualified')/name
               if staged.exists():
-                  if staged.read_bytes()!=expected.read_bytes():
+                  if name == signature:
+                      subprocess.run(['node','tools/release/manifest_signature.mjs','verify','artifacts/downloads-manifest.json',str(staged)],check=True)
+                  elif staged.read_bytes()!=expected.read_bytes():
                       raise SystemExit('Existing draft metadata differs from the qualified bytes: '+name)
               else:
                   subprocess.run(['gh','release','upload',os.environ['TAG'],'--repo','Globulation2/glob2',str(expected)],check=True)

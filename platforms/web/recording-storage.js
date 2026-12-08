@@ -13,15 +13,31 @@ const recordingStorage = {
     try { await this.root.getFileHandle(this.name(path)); return true; }
     catch (e) { if (e.name === 'NotFoundError') return false; throw e; }
   },
-  async prepare(path,sessionIndex=false) {
+  async lockOutput(path, deadline = 0) {
     if (!navigator.locks) throw new Error('Recording storage locks are unavailable');
-    if (!this.locks) this.locks = new Map();
-    if (!this.locks.has(path)) await new Promise((resolve,reject)=>{
-      navigator.locks.request('glob2-recording:'+path,{ifAvailable:true},async lock=>{
-        if (!lock) { reject(new Error('Recording output is in use')); return; }
-        await new Promise(release=>{ this.locks.set(path,release); resolve(); });
-      }).catch(reject);
-    });
+    this.locks ||= new Map();
+    if (this.locks.has(path)) return;
+    // A recording starts immediately or reports a collision. Recovery may
+    // briefly wait for the interrupted recorder to release its filename.
+    const controller = new AbortController();
+    const timer = deadline && setTimeout(() => controller.abort(), Math.max(0, deadline - performance.now()));
+    const options = deadline ? {signal: controller.signal} : {ifAvailable: true};
+    try {
+      await new Promise((resolve, reject) => {
+        navigator.locks.request('glob2-recording:' + path, options, async lock => {
+          if (!lock) { reject(new Error('Recording output is in use')); return; }
+          await new Promise(release => { this.locks.set(path, release); resolve(); });
+        }).catch(reject);
+      });
+    } catch (error) {
+      if (controller.signal.aborted) throw new Error('Recording output is in use');
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  },
+  async prepare(path,sessionIndex=false) {
+    await this.lockOutput(path);
     if (this.reservations.has(path)) return;
     const outputs = [path, path+'.json', path+'.events.jsonl', path+'.complete'];
     if (sessionIndex) outputs.push(path+'.session.json');
@@ -40,13 +56,27 @@ const recordingStorage = {
     this.reservations.set(path,true); return 0;
   },
   async prepareRecovery(path) {
+    // WebKit can retain a file handle briefly after the old worker unloads.
+    // The filename lock excludes live recorders while those handles drain.
+    const deadline = performance.now() + 5000;
+    await this.lockOutput(path, deadline);
     const names=[path,path+'.json',path+'.events.jsonl',path+'.complete',
       ...['capture.mp4','final.mp4','manifest.json','manifest.1.json','manifest.2.json','events.jsonl'].map(name=>path+'.recording/'+name)];
     for (const name of names) {
       let handle;
       try { handle=await this.root.getFileHandle(this.name(name)); }
       catch (e) { if (/manifest\.[12]\.json$/.test(name) && e.name==='NotFoundError') continue; throw e; }
-      this.files.set(name,{handle,sync:await handle.createSyncAccessHandle()});
+      for (;;) {
+        try {
+          const sync = await handle.createSyncAccessHandle();
+          this.files.set(name, {handle, sync});
+          break;
+        } catch (error) {
+          if (!['InvalidStateError', 'NoModificationAllowedError'].includes(error.name) ||
+              performance.now() >= deadline) throw error;
+          await new Promise(resolve => setTimeout(resolve, 100));
+        }
+      }
     }
     if (this.files.get(path+'.complete').sync.getSize()) throw new Error('Recording is already complete');
   },
@@ -104,7 +134,10 @@ const recordingStorage = {
   },
   async closeAll() {
     const names=[...this.files.keys()];
-    for (const file of this.files.values()) { try { file.sync.flush(); file.sync.close(); } catch (_) {} }
+    for (const file of this.files.values()) {
+      try { file.sync.flush(); } catch (_) {}
+      try { file.sync.close(); } catch (_) {}
+    }
     this.files.clear();
     const removals=this.cleanups || [];
     for (const [path,claimed] of this.reservations) if (!claimed) {

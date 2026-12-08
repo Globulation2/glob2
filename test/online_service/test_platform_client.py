@@ -12,7 +12,7 @@ certificate for `localhost` exercises the real TLS path), and drives the
 
     GLOB2_PLATFORM_DIR=/path/to/platform \\
     GLOB2_PLATFORM_DATABASE_URL=postgres://glob2:glob2@127.0.0.1:55432/postgres \\
-    PATH=~/.nvm/versions/node/v22.22.1/bin:$PATH \\
+    PATH=~/.nvm/versions/node/v24.23.0/bin:$PATH \\
     python3 -m unittest test/online_service/test_platform_client.py -v
 
 Skipped when the variables are unset.

@@ -1,7 +1,7 @@
 import type { BlobStore } from '@glob2/core';
 import { matchColonySkins } from '../skins/matches.ts';
 // Match tickets and match.start payloads. Tickets are signed by the replica
-// that delivers them, with the same Ed25519 key (and JWKS) as access tokens,
+// that delivers them, with the active ML-DSA-87 ticket key,
 // at the moment of delivery, so each player gets a full lifetime.
 import { randomUUID } from 'node:crypto';
 import type { Kysely } from 'kysely';

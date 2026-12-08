@@ -16,6 +16,7 @@ import subprocess
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 DRIVER = ROOT / 'deploy/online-deploy.sh'
@@ -284,11 +285,11 @@ class InstanceKeyTests(unittest.TestCase):
     now = datetime.datetime(2026, 10, 3, 12, tzinfo=datetime.timezone.utc)
 
     def line(self, hours, user='bradley'):
-        return remote.key_line(user, 'ssh-ed25519 AAAAkey glob2-online-deploy\n',
+        return remote.key_line(user, 'ssh-rsa AAAAkey glob2-online-deploy\n',
                                self.now + datetime.timedelta(hours=hours))
 
     def test_key_line_is_a_guest_agent_expiring_key(self):
-        self.assertEqual(self.line(3), 'bradley:ssh-ed25519 AAAAkey google-ssh '
+        self.assertEqual(self.line(3), 'bradley:ssh-rsa AAAAkey google-ssh '
                          '{"userName":"glob2-online-deploy","expireOn":"2026-10-03T15:00:00+0000"}')
 
     def test_adds_and_removes_only_its_own_keys(self):
@@ -315,7 +316,12 @@ class InstanceKeyTests(unittest.TestCase):
     def test_ssh_goes_through_iap(self):
         class Args:
             instance, project, zone, user = 'vm', 'p', 'z', 'bradley'
-        command = remote.ssh_command(Args, '/k', 'sh -s -- current /e')
+        with patch.object(subprocess, 'check_output', return_value='curve25519-sha256\nsntrup761x25519-sha512@openssh.com\n'):
+            command = remote.ssh_command(Args, '/k', 'sh -s -- current /e')
+        self.assertIn('KexAlgorithms=sntrup761x25519-sha512@openssh.com', command)
+        with patch.object(subprocess, 'check_output', return_value='curve25519-sha256\n'):
+            with self.assertRaisesRegex(SystemExit, 'post-quantum'):
+                remote.ssh_command(Args, '/k', 'sh -s')
         self.assertIn('ProxyCommand=gcloud compute start-iap-tunnel vm 22 --listen-on-stdin '
                       '--project=p --zone=z --verbosity=error', command)
         self.assertEqual(command[-2:], ['bradley@vm', 'sh -s -- current /e'])

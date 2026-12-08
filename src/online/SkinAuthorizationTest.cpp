@@ -98,8 +98,8 @@ TEST_SUITE("SkinAuthorization")
 		check(f["valid"], "{}");
 		check(f["valid"], "not json");
 		check("..", f["jwks"].dump());
-		check(std::string(8193, 'a'), f["jwks"].dump());
-		check(f["valid"], std::string(65537, ' '));
+		check(std::string(16385, 'a'), f["jwks"].dump());
+		check(f["valid"], std::string(131073, ' '));
 		check(f["valid"], f["jwks"].dump(), std::numeric_limits<std::int64_t>::max());
 		check(f["valid"], f["jwks"].dump(), -1);
 		f["jwks"]["keys"].push_back(f["jwks"]["keys"][0]);

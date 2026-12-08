@@ -13,33 +13,28 @@
         "type": "object",
         "required": [
           "kty",
-          "crv",
-          "x",
-          "kid",
           "alg",
+          "pub",
+          "kid",
           "use"
         ],
         "properties": {
           "kty": {
             "type": "string",
-            "const": "OKP"
+            "const": "AKP"
           },
-          "crv": {
+          "alg": {
             "type": "string",
-            "const": "Ed25519"
+            "const": "ML-DSA-87"
           },
-          "x": {
+          "pub": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9_-]{43}$"
+            "pattern": "^[A-Za-z0-9_-]{3456}$"
           },
           "kid": {
             "type": "string",
             "minLength": 1,
             "maxLength": 128
-          },
-          "alg": {
-            "type": "string",
-            "const": "EdDSA"
           },
           "use": {
             "type": "string",

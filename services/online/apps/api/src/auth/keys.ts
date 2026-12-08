@@ -1,11 +1,3 @@
-// The platform's Ed25519 signing keys. Every platform JWT (access tokens now,
-// match tickets in M4) is signed with the active key; every key that may still
-// have signed a live token is published at /.well-known/jwks.json.
-//
-// Rotation: add the new key (as `<kid>.pem`) while the old one stays active, so
-// relays fetch it with the JWKS; switch JWT_ACTIVE_KID to the new key; after
-// the longest token lifetime, replace the old private key with its public half
-// (`<old>.pub.pem`) or remove it.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -15,7 +7,7 @@ import {
   type KeyObject,
 } from 'node:crypto';
 import { ConfigError, type Logger, type SigningKeysConfig } from '@glob2/core';
-import { signJwt, verifyJwt } from '@glob2/protocol/node';
+import { publicJwk, signJwt, verifyJwt } from '@glob2/protocol/node';
 import type { PlatformJwks } from '@glob2/protocol';
 
 const KID_PATTERN = /^[A-Za-z0-9._-]{1,128}$/;
@@ -27,9 +19,9 @@ export interface SigningKey {
   privateKey?: KeyObject;
 }
 
-function ed25519(key: KeyObject, where: string): KeyObject {
-  if (key.asymmetricKeyType !== 'ed25519') {
-    throw new ConfigError(`${where}: signing keys must be Ed25519`);
+function mlDsa(key: KeyObject, where: string): KeyObject {
+  if (key.asymmetricKeyType !== 'ml-dsa-87') {
+    throw new ConfigError(`${where}: signing keys must be ML-DSA-87`);
   }
   return key;
 }
@@ -37,15 +29,15 @@ function ed25519(key: KeyObject, where: string): KeyObject {
 export function signingKeyFromPem(kid: string, pem: string, where = kid): SigningKey {
   if (!KID_PATTERN.test(kid)) throw new ConfigError(`${where}: invalid key id ${kid}`);
   if (pem.includes('PRIVATE KEY')) {
-    const privateKey = ed25519(createPrivateKey(pem), where);
+    const privateKey = mlDsa(createPrivateKey(pem), where);
     return { kid, privateKey, publicKey: createPublicKey(privateKey) };
   }
-  return { kid, publicKey: ed25519(createPublicKey(pem), where) };
+  return { kid, publicKey: mlDsa(createPublicKey(pem), where) };
 }
 
-/** A new Ed25519 private key as PKCS#8 PEM. */
+/** A new ML-DSA-87 private key as PKCS#8 PEM. */
 export function generateSigningKeyPem(): string {
-  const { privateKey } = generateKeyPairSync('ed25519');
+  const { privateKey } = generateKeyPairSync('ml-dsa-87');
   return privateKey.export({ format: 'pem', type: 'pkcs8' }).toString();
 }
 
@@ -113,7 +105,7 @@ export class SigningKeys {
 
   sign(type: string, claims: object): string {
     return signJwt(
-      { alg: 'EdDSA', typ: type, kid: this.active.kid },
+      { alg: 'ML-DSA-87', typ: type, kid: this.active.kid },
       claims,
       this.active.privateKey,
     );
@@ -131,10 +123,7 @@ export class SigningKeys {
   jwks(): PlatformJwks {
     const ordered = [this.active, ...[...this.keys.values()].filter((k) => k !== this.active)];
     return {
-      keys: ordered.map((key) => {
-        const x = String(key.publicKey.export({ format: 'jwk' }).x);
-        return { kty: 'OKP', crv: 'Ed25519', x, kid: key.kid, alg: 'EdDSA', use: 'sig' };
-      }),
+      keys: ordered.map((key) => publicJwk(key.publicKey, key.kid)),
     };
   }
 }

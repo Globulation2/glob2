@@ -4,7 +4,7 @@
 #pragma once
 
 // Match ticket verification for the relay (docs/multiplayer/relay.md). Tickets are
-// EdDSA (Ed25519) JWTs the platform signs; the contract lives in
+// ML-DSA-87 JWTs the platform signs; the contract lives in
 // services/online/packages/protocol/src/ticket.ts and src/node/jwt.ts. The checks run in the
 // same order as the platform's own verifier, so both report the same reason for the
 // shared fixtures in test/fixtures/relay-tickets/.
@@ -82,7 +82,7 @@ namespace Relay
 		bool ok() const { return error == TicketError::None; }
 	};
 
-	/// An immutable set of Ed25519 verification keys, by kid.
+	/// An immutable set of ML-DSA-87 verification keys, by kid.
 	class KeySet
 	{
 	public:
@@ -91,15 +91,15 @@ namespace Relay
 		KeySet(const KeySet&) = delete;
 		KeySet& operator=(const KeySet&) = delete;
 
-		/// Parses a JWKS document ({"keys": [...]}). Keys that are not OKP/Ed25519
+		/// Parses a JWKS document ({"keys": [...]}). Keys that are not AKP/ML-DSA-87
 		/// signing keys are skipped. Throws std::runtime_error if the document is not a
-		/// JWKS or an Ed25519 key is malformed.
+		/// JWKS or an ML-DSA-87 key is malformed.
 		static std::shared_ptr<const KeySet> parse(const std::string& json);
 
 		bool has(const std::string& kid) const { return keys.count(kid) != 0; }
 		std::size_t size() const { return keys.size(); }
 		std::vector<std::string> kids() const;
-		/// Verifies an Ed25519 signature with the named key.
+		/// Verifies an ML-DSA-87 signature with the named key.
 		bool verify(const std::string& kid, const std::string& message, const std::vector<std::uint8_t>& signature) const;
 
 	private:

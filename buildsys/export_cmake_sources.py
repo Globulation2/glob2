@@ -62,6 +62,7 @@ def content():
         _list('GLOB2_GAG_SOURCES', ['libs/gag/src/' + name for name in sources.GAG_SOURCES] +
               list(sources.ETCPAK_SOURCES) + list(sources.ASTCENC_SOURCES),
               'buildsys/sources.py GAG_SOURCES, ETCPAK_SOURCES and ASTCENC_SOURCES.'),
+        _list('GLOB2_MLDSA_SOURCES', sources.MLDSA_SOURCES, 'buildsys/sources.py MLDSA_SOURCES.'),
         _list('GLOB2_SSE41_SOURCES', list(sources.SSE41_SOURCES),
               'buildsys/sources.py SSE41_SOURCES: libgag sources native x86 builds compile with -msse4.1.'),
         _list('GLOB2_ANDROID_SOURCES', sources.mobile_sources('android'),

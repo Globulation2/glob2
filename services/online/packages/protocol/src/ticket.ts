@@ -1,4 +1,4 @@
-// Match tickets: EdDSA (Ed25519) JWTs the platform issues to each player when a
+// Match tickets: ML-DSA-87 JWTs the platform issues to each player when a
 // match starts or a player reconnects. The relay verifies them against the
 // platform's JWKS (/.well-known/jwks.json) and trusts nothing else.
 import { Type, type Static } from 'typebox';
@@ -11,8 +11,8 @@ export const MATCH_TICKET_TYPE = 'glob2-match+jwt';
 export const MATCH_TICKET_AUDIENCE = 'glob2-relay';
 /** JOSE header `typ` of an access token (RFC 9068); never accepted as a ticket. */
 export const ACCESS_TOKEN_TYPE = 'at+jwt';
-/** Signing algorithm of every platform-issued JWT. */
-export const PLATFORM_JWT_ALGORITHM = 'EdDSA';
+/** Signing algorithm of native match tickets and skin assertions. */
+export const PLATFORM_JWT_ALGORITHM = 'ML-DSA-87';
 
 export const MatchTicketHeader = Open(
   {
@@ -98,13 +98,12 @@ export const AccessTokenClaims = Open(
 );
 export type AccessTokenClaims = Static<typeof AccessTokenClaims>;
 
-/** One public Ed25519 key of the platform (RFC 8037 OKP JWK). */
+/** Public ML-DSA-87 verification key (RFC 9964). */
 export const PlatformJwk = Open({
-  kty: Type.Literal('OKP'),
-  crv: Type.Literal('Ed25519'),
-  x: Type.String({ pattern: '^[A-Za-z0-9_-]{43}$' }),
-  kid: Type.String({ minLength: 1, maxLength: 128 }),
+  kty: Type.Literal('AKP'),
   alg: Type.Literal(PLATFORM_JWT_ALGORITHM),
+  pub: Type.String({ pattern: '^[A-Za-z0-9_-]{3456}$' }),
+  kid: Type.String({ minLength: 1, maxLength: 128 }),
   use: Type.Literal('sig'),
 });
 

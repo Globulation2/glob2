@@ -112,7 +112,7 @@ class RelayMatchTest(unittest.TestCase):
             raise unittest.SkipTest(f'{relay_binary()} is not built (python3 tools/dev_build.py role=relay release=1 relay)')
         cls.key = SigningKey.fixture()
         jwks = json.loads((FIXTURES / 'jwks.json').read_text())
-        assert cls.key.jwk('fixture-key-1')['x'] == jwks['keys'][0]['x'], 'fixture key derivation'
+        assert cls.key.jwk('fixture-key-1')['pub'] == jwks['keys'][0]['pub'], 'fixture key derivation'
 
     def ticket(self, match_id, seat, seats, **kwargs):
         return sign_jwt(self.key, 'fixture-key-1', ticket_claims(match_id, seat, seats, **kwargs))

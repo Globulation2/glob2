@@ -39,18 +39,24 @@ def validate_client_build(build):
         raise ValueError('clientBuild requires a recognized distribution')
 
 
+def artifact_digests(path):
+    sha256 = hashlib.sha256()
+    sha384 = hashlib.sha384()
+    with path.open("rb") as artifact:
+        for block in iter(lambda: artifact.read(1024 * 1024), b""):
+            sha256.update(block)
+            sha384.update(block)
+    return {"sha256": sha256.hexdigest(), "sha384": sha384.hexdigest()}
+
+
 def file_metadata(directory, filename, base_url):
     if not isinstance(filename, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", filename):
         raise ValueError("artifact filename must be a plain safe basename")
     path = directory / filename
     if path.is_symlink() or not path.is_file() or path.stat().st_size == 0:
         raise ValueError(f"artifact must be a nonempty regular file: {filename}")
-    digest = hashlib.sha256()
-    with path.open("rb") as artifact:
-        for block in iter(lambda: artifact.read(1024 * 1024), b""):
-            digest.update(block)
     return {"filename": filename, "sizeBytes": path.stat().st_size,
-            "sha256": digest.hexdigest(), "url": base_url + quote(filename, safe="")}
+            **artifact_digests(path), "url": base_url + quote(filename, safe="")}
 
 
 def generate(directory, inventory, evidence, tag, source_commit, repository="Globulation2/glob2", staged=False):
@@ -153,12 +159,19 @@ def main():
     parser.add_argument("--repository", default="Globulation2/glob2")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--checksums", type=Path)
+    parser.add_argument("--require-signed-inventory", action="store_true", help="Require final-byte digests and tag in the inventory used for signing")
     args = parser.parse_args()
     try:
         validate_checkout(args.tag, args.source_commit)
-        manifest = generate(args.artifacts, json.loads(args.inventory.read_text()),
+        inventory = json.loads(args.inventory.read_text())
+        manifest = generate(args.artifacts, inventory,
                             json.loads(args.qualification.read_text()), args.tag,
                             args.source_commit, args.repository, staged=args.staged)
+        if args.require_signed_inventory:
+            expected = {item['filename']: (item['sha256'], item['sha384']) for item in manifest['packages'] + manifest['sources']}
+            if inventory.get('tag') != args.tag or any((item.get('sha256'), item.get('sha384')) != expected[item['filename']]
+                    for item in inventory['packages'] + inventory['sources']):
+                raise ValueError('inventory tag or digest differs from qualified packages')
         atomic_write(args.output, json.dumps(manifest, indent=2) + "\n")
         if args.checksums:
             files = manifest["packages"] + manifest["sources"]

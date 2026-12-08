@@ -932,7 +932,7 @@
           "assertion": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 8192
+            "maxLength": 16384
           }
         }
       },

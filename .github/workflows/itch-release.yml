@@ -45,11 +45,18 @@ jobs:
     timeout-minutes: 45
     runs-on: macos-15
     steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.23.0'
       - name: Verify and stage the public release packages
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
           RELEASE_DIR: ${{ runner.temp }}/itch-release
+          RELEASE_MLDSA_PUBLIC_KEY: ${{ vars.RELEASE_MLDSA_PUBLIC_KEY }}
           MACOS_TEAM: ${{ vars.MACOS_DOWNLOAD_TEAM_ID }}
         run: |
           set -euo pipefail
@@ -76,12 +83,17 @@ jobs:
             echo "${digest#sha256:}  $file" | shasum -a 256 -c
           }
           download_and_verify package-inventory.json
+          download_and_verify package-inventory.json.sig
+          node "$GITHUB_WORKSPACE/tools/release/manifest_signature.mjs" verify package-inventory.json package-inventory.json.sig
+          jq -e --arg tag "$TAG" '.tag == $tag' package-inventory.json >/dev/null
           for package in "${packages[@]}"; do
             IFS='|' read -r channel file <<< "$package"
             jq -e --arg file "$file" '
               .schemaVersion == 1 and ([.packages[] | select(.filename == $file)] | length == 1)
             ' package-inventory.json >/dev/null
             download_and_verify "$file"
+            digest=$(jq -er --arg file "$file" '.packages[] | select(.filename == $file) | .sha384 | select(test("^[0-9a-f]{96}$"))' package-inventory.json)
+            echo "$digest  $file" | shasum -a 384 -c
             case "$channel" in
               windows-x86-64)
                 unzip -q "$file" -d "$channel"
