@@ -15,18 +15,28 @@ def norun(command) :
     print(("\033[31mXX ", command, "\033[0m"))
 
 # Where a Homebrew-built dylib lives when its own load commands name it by a bare
-# @rpath/ or @loader_path/ entry instead of an absolute path (boost and libwebp's
-# transitive deps do this): every Cellar package's lib/ dir, plus the linked-keg-only
-# /opt/homebrew/lib itself.
-def homebrewLibDirs() :
-    dirs = ["/opt/homebrew/lib"]
-    cellar = "/opt/homebrew/Cellar"
-    for pkg in (os.listdir(cellar) if os.path.isdir(cellar) else []) :
-        pkgDir = os.path.join(cellar, pkg)
-        for ver in (os.listdir(pkgDir) if os.path.isdir(pkgDir) else []) :
-            libDir = os.path.join(pkgDir, ver, "lib")
-            if os.path.isdir(libDir) :
-                dirs.append(libDir)
+# @rpath/ or @loader_path/ entry instead of an absolute path (boost, libwebp's and
+# brotli's transitive deps do this): every Cellar package's lib/ dir, plus the
+# prefix's lib/ itself. Homebrew lives in /opt/homebrew on Apple silicon and in
+# /usr/local on Intel; HOMEBREW_PREFIX names a non-default one.
+def homebrewPrefixes() :
+    prefixes = []
+    for prefix in (os.environ.get("HOMEBREW_PREFIX"), "/opt/homebrew", "/usr/local") :
+        if prefix and prefix not in prefixes and os.path.isdir(os.path.join(prefix, "Cellar")) :
+            prefixes.append(prefix)
+    return prefixes
+
+def homebrewLibDirs(prefixes=None) :
+    dirs = []
+    for prefix in (homebrewPrefixes() if prefixes is None else prefixes) :
+        dirs.append(os.path.join(prefix, "lib"))
+        cellar = os.path.join(prefix, "Cellar")
+        for pkg in sorted(os.listdir(cellar)) :
+            pkgDir = os.path.join(cellar, pkg)
+            for ver in (sorted(os.listdir(pkgDir)) if os.path.isdir(pkgDir) else []) :
+                libDir = os.path.join(pkgDir, ver, "lib")
+                if os.path.isdir(libDir) :
+                    dirs.append(libDir)
     return dirs
 
 def resolveByBasename(entry, searchDirs) :
