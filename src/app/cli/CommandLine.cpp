@@ -33,7 +33,10 @@ std::vector<std::string> withoutEpicLauncherMetadata(const std::vector<std::stri
 	static const std::vector<std::string> values = {
 		"-auth_login", "-auth_password", "-auth_type", "-epicapp", "-epicenv",
 		"-epicusername", "-epicuserid", "-epiclocale", "-epicovt",
-		"-epicsandboxid", "-epicdeploymentid"};
+		"-epicsandboxid", "-epicdeploymentid",
+		// Epic Games Launcher v2 (macOS) adds its own switch and API-file path.
+		"-eglv2apipath"};
+	static const std::vector<std::string> switches = {"-epicportal", "-eglv2"};
 	std::vector<std::string> result;
 	bool literal = false;
 	for (const auto &argument : arguments)
@@ -44,10 +47,11 @@ std::vector<std::string> withoutEpicLauncherMetadata(const std::vector<std::stri
 		{
 			const auto equals = argument.find('=');
 			const auto name = lowercase(argument.substr(0, equals));
-			if (name == "-epicportal")
+			if (std::find(switches.begin(), switches.end(), name) != switches.end())
 			{
 				if (equals != std::string::npos)
-					throw std::invalid_argument("-EpicPortal is a switch and takes no value");
+					throw std::invalid_argument("Epic launcher switch " + argument.substr(0, equals) +
+												" takes no value");
 				continue;
 			}
 			if (std::find(values.begin(), values.end(), name) != values.end())
@@ -58,7 +62,8 @@ std::vector<std::string> withoutEpicLauncherMetadata(const std::vector<std::stri
 				continue;
 			}
 			if (name.rfind("-auth_", 0) == 0 || name.rfind("-epic", 0) == 0 ||
-				name.rfind("--auth_", 0) == 0 || name.rfind("--epic", 0) == 0)
+				name.rfind("-eglv2", 0) == 0 || name.rfind("--auth_", 0) == 0 ||
+				name.rfind("--epic", 0) == 0 || name.rfind("--eglv2", 0) == 0)
 				throw std::invalid_argument("Unsupported Epic launcher argument; use documented "
 											"-KEY=VALUE fields or -EpicPortal");
 		}

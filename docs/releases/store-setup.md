@@ -195,11 +195,20 @@ first. An offer whose available date is unknown goes Live as a "Coming soon"
 page without a download, so that needs no binary or date.
 
 The native CLI accepts the documented Epic Launcher `-KEY=VALUE` fields and
-`-EpicPortal` switch without treating them as game commands. Their values are
+`-EpicPortal` switch, plus the `-eglv2` switch and `-eglv2apipath=PATH` field
+that the v2 launcher on macOS adds, without treating them as game commands.
+Rejecting `-eglv2` made the 0.11.9.3 Mac build exit at once, which Epic's review
+reported as launcher error LS-0013. Their values are
 discarded instead of copied into the parsed game request; this does not add EOS
 authentication or change the game's account flow. Unsupported arguments still
 fail validation. Test Launcher-style arguments as well as the headless smoke
 command when qualifying the candidate.
+
+BuildPatchTool does not keep symbolic links: it uploads each one as an empty
+file. The macOS bundle therefore ships MoltenVK as the plain
+`Contents/Frameworks/libMoltenVK.dylib` rather than a versioned framework, so
+an Epic install keeps its code signature intact. Before an Epic macOS upload,
+check that `find Glob2.app -type l` prints nothing.
 
 In the release repository, set `EPIC_ORGANIZATION_ID`, `EPIC_PRODUCT_ID`,
 `EPIC_WINDOWS_ARTIFACT_ID`, `EPIC_BPT_CLIENT_ID`, and `EPIC_BPT_SHA256` as

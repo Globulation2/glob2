@@ -95,19 +95,19 @@ def prepare(platform, output, environment='device'):
 def install_macos(bundle, output):
     framework, license = prepare('macos', output)
     bundle = Path(bundle)
-    destination_framework = bundle / 'Contents/Frameworks/MoltenVK.framework'
-    shutil.copytree(framework, destination_framework, symlinks=True, dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns('Headers', 'Modules'))
-    binary = destination_framework / 'Versions/A/MoltenVK'
+    # Ship a plain dylib, not the versioned framework: a bundle without
+    # symbolic links survives Epic's BuildPatchTool, which uploads each link
+    # as an empty file and so breaks the framework and the app signature.
+    binary = bundle / 'Contents/Frameworks/libMoltenVK.dylib'
+    binary.parent.mkdir(parents=True, exist_ok=True)
     executable = bundle / 'Contents/MacOS/glob2'
     architectures = subprocess.check_output(['lipo', '-archs', str(executable)], text=True).split()
-    temporary = binary.with_suffix('.thin')
-    command = ['lipo', str(binary)]
+    command = ['lipo', str(framework / 'MoltenVK')]
     for architecture in architectures:
         command.extend(['-extract', architecture])
-    subprocess.run([*command, '-output', str(temporary)], check=True)
-    temporary.replace(binary)
-    subprocess.run(['codesign', '--force', '--sign', '-', str(destination_framework)], check=True)
+    subprocess.run([*command, '-output', str(binary)], check=True)
+    subprocess.run(['install_name_tool', '-id', '@executable_path/../Frameworks/libMoltenVK.dylib', str(binary)], check=True)
+    subprocess.run(['codesign', '--force', '--sign', '-', str(binary)], check=True)
     destination = bundle / 'Contents/Resources/licenses/MoltenVK'
     destination.mkdir(parents=True, exist_ok=True)
     shutil.copy2(license, destination / 'LICENSE')
