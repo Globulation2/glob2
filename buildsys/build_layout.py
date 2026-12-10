@@ -6,7 +6,7 @@ import platform
 import tempfile
 
 
-PACKAGE_VERSION = "0.11.9.5"
+PACKAGE_VERSION = "0.11.9.6"
 
 def enabled(value):
     return str(value).lower() in ('1', 'true', 'yes', 'on')
