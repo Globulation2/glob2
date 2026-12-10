@@ -74,10 +74,11 @@ class FakeAPI:
             return {'versionCode': release.version_code()}, None
         if path.endswith('/listings') and method == 'GET':
             return {'listings': {'de-DE': {}, 'en-US': {'language': 'en-US'}}}, None
-        if path.endswith('/listings/en-US') and method == 'GET':
-            if self.fail_listing: raise ValueError('listing unavailable')
-            return {'language': 'en-US', 'title': 'Globulation 2'}, 'listing-etag'
-        if path.endswith('/listings/en-US') and method == 'PUT': return {'recentChanges': 'New maps'}, None
+        if '/listings/' in path:
+            language = path.rsplit('/', 1)[-1]
+            if language == 'en-US' and self.fail_listing: raise ValueError('listing unavailable')
+            if method == 'GET': return {'language': language, 'title': 'Globulation 2'}, language + '-etag'
+            if method == 'PUT': return json.loads(data), None
         if path.endswith('/validate'): return {'id': 'edit-42'}, None
         if path == '/edits/edit-42' and method == 'GET': return {'id': 'edit-42'}, 'edit-etag'
         if path == '/edits/edit-42' and method == 'DELETE':
@@ -125,7 +126,14 @@ class PublisherTests(ArtifactTests):
         self.assertEqual([call[1].split('/')[-1] for call in api.calls[-4:]],
                          ['en-US', 'validate', 'edit-42', 'commit'])
         self.assertEqual(api.calls[-1][3], {'If-Match': 'edit-etag'})
-        self.assertEqual(json.loads(api.calls[-4][2])['recentChanges'], 'New maps')
+        updates = {call[1].split('/')[-1]: call for call in api.calls if call[0] == 'PUT' and '/listings/' in call[1]}
+        # Amazon refuses to validate while any listing language lacks notes.
+        self.assertEqual(sorted(updates), ['de-DE', 'en-US'])
+        for language, call in updates.items():
+            with self.subTest(language=language):
+                self.assertEqual(json.loads(call[2])['recentChanges'], 'New maps')
+                self.assertEqual(json.loads(call[2])['language'], language)
+                self.assertEqual(call[3]['If-Match'], language + '-etag')
 
     def test_failed_upload_leaves_edit_and_retry_stops_before_upload(self):
         api = FakeAPI(fail_replace=True)
@@ -150,12 +158,30 @@ class PublisherTests(ArtifactTests):
         self.assertNotIn('DELETE', [call[0] for call in api.calls[previous:]])
         self.assertEqual(api.calls[-1][1], '/edits/edit-42/commit')
 
-    def test_listing_language_falls_back_to_en_us(self):
+    def test_listing_languages_fall_back_to_en_us(self):
         class NoIndex(FakeAPI):
             def request(self, method, path, data=None, headers=None):
                 if path.endswith('/listings') and method == 'GET': raise ValueError('HTTP 404')
                 return super().request(method, path, data, headers)
-        self.assertEqual(release.english_listing_language(NoIndex(), '/edits/edit-42'), 'en-US')
+        self.assertEqual(release.listing_languages(NoIndex(), '/edits/edit-42'), ['en-US'])
+        self.assertEqual(release.listing_languages(FakeAPI(), '/edits/edit-42'), ['de-DE', 'en-US'])
+
+
+class ErrorDetailTests(unittest.TestCase):
+    def error(self, body):
+        import io, urllib.error
+        return urllib.error.HTTPError('https://example.invalid', 403, 'Forbidden', {}, io.BytesIO(body))
+
+    def test_reports_amazon_reason_without_urls_or_tokens(self):
+        detail = release.error_detail(self.error(
+            b'{"message": "Release notes missing for de-DE", "see": "https://s3.example/x?X-Amz-Signature=abc",\n'
+            b' "auth": "Bearer abc.def"}'))
+        self.assertIn('Release notes missing for de-DE', detail)
+        self.assertNotIn('https://', detail)
+        self.assertNotIn('abc', detail)
+
+    def test_empty_body_adds_nothing(self):
+        self.assertEqual(release.error_detail(self.error(b'')), '')
 
 
 if __name__ == '__main__':

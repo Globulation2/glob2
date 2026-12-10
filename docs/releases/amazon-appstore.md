@@ -146,6 +146,10 @@ open edit untouched if a submission fails. A later `publish` of the same tag
 resumes only its own edit, one whose single APK already carries this release's
 version code (the upload finished and a later step failed); any other open
 edit, including one interrupted mid-upload, must be reconciled in the console.
-The English listing is addressed by the language key Amazon reports (`en-US`).
+Amazon refuses to validate an edit while any listing language lacks release
+notes, so `publish` writes the `release_notes` input to every language the edit's
+listings report (en-US and the storefront-v2 translations), English everywhere
+as the storefront fallback. A refused API call reports Amazon's reason, with
+URLs and token-like values removed.
 
 [Release index](README.md) · [Documentation index](../README.md).

@@ -150,21 +150,34 @@ class AmazonAPI:
                 return (json.loads(body) if body else None), response.headers.get('ETag')
         except urllib.error.HTTPError as error:
             # Never include bearer tokens or presigned URLs in workflow logs.
-            raise ValueError(f'Amazon API {method} {urllib.parse.urlsplit(url).path} returned HTTP {error.code}') from None
+            raise ValueError(f'Amazon API {method} {urllib.parse.urlsplit(url).path} returned HTTP {error.code}'
+                             + error_detail(error)) from None
 
 
-def english_listing_language(api, base):
-    """The edit's US English listing key; Amazon names languages like en-US."""
+def error_detail(error):
+    """Amazon's own explanation of a refusal, with any URL removed: a presigned
+    URL or token must never reach workflow logs."""
+    try:
+        body = error.read().decode('utf-8', 'replace')
+    except Exception:
+        return ''
+    body = re.sub(r'https?://\S+', '<url>', ' '.join(body.split()))
+    body = re.sub(r'(?i)(bearer|token|signature|authorization)[\s"\':=]*[^\s",}]*', '<redacted>', body)
+    return f': {body[:500]}' if body else ''
+
+
+def listing_languages(api, base):
+    """Every listing language of the edit, as Amazon names them (en-US, de-DE ...).
+
+    Amazon refuses to validate an edit while any listing language lacks release
+    notes, so each one gets them; without a readable index only US English is known."""
     try:
         index, _ = api.request('GET', base + '/listings')
     except Exception:
         index = None
-    if isinstance(index, dict):
-        listings = index.get('listings', index)
-        for language in (listings if isinstance(listings, dict) else {}):
-            if str(language).lower().replace('_', '-') == 'en-us':
-                return str(language)
-    return 'en-US'
+    listings = index.get('listings', index) if isinstance(index, dict) else None
+    languages = [str(language) for language in listings] if isinstance(listings, dict) else []
+    return languages or ['en-US']
 
 
 def publish(api, apk, manifest, sdk, notes):
@@ -227,13 +240,16 @@ def publish(api, apk, manifest, sdk, notes):
             {'Content-Type': 'application/octet-stream', 'If-Match': etag, 'fileName': apk.name})
         if not uploaded or int(uploaded.get('versionCode', -1)) != metadata['version_code']:
             raise ValueError('Amazon returned a different APK version')
-        language = urllib.parse.quote(english_listing_language(api, base), safe='')
-        listing, etag = api.request('GET', base + '/listings/' + language)
-        if not isinstance(listing, dict) or not etag:
-            raise ValueError('Amazon English listing or ETag is missing')
-        listing['recentChanges'] = notes.strip()
-        api.request('PUT', base + '/listings/' + language, json.dumps(listing).encode(),
-                    {'Content-Type': 'application/json', 'If-Match': etag})
+        # Only English notes exist, so every language gets them: the storefront
+        # policy keeps English wherever a translation is missing.
+        for name in listing_languages(api, base):
+            language = urllib.parse.quote(name, safe='')
+            listing, etag = api.request('GET', base + '/listings/' + language)
+            if not isinstance(listing, dict) or not etag:
+                raise ValueError(f'Amazon {name} listing or ETag is missing')
+            listing['recentChanges'] = notes.strip()
+            api.request('PUT', base + '/listings/' + language, json.dumps(listing).encode(),
+                        {'Content-Type': 'application/json', 'If-Match': etag})
         api.request('POST', base + '/validate', b'')
         _, etag = api.request('GET', base)
         if not etag:
