@@ -97,6 +97,29 @@ class MacImageTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             bundle.libDependencies("@rpath/absent.dylib", {}, [], [], [])
 
+    def test_rpath_dependency_resolves_in_an_intel_homebrew_prefix(self):
+        # Intel Homebrew lives in /usr/local; brotli 1.2.1 names its sibling
+        # libraries by @rpath, so the Cellar there must be searched too.
+        with tempfile.TemporaryDirectory() as temp:
+            prefix = Path(temp)
+            lib = prefix / "Cellar" / "brotli" / "1.2.1" / "lib"
+            lib.mkdir(parents=True)
+            (prefix / "lib").mkdir()
+            common = lib / "libbrotlicommon.1.dylib"
+            common.write_bytes(b"library")
+            dirs = bundle.homebrewLibDirs([str(prefix)])
+            self.assertEqual(dirs, [str(prefix / "lib"), str(lib)])
+            resolved = {}
+            with patch.object(bundle.subprocess, "check_output", return_value="header\n"):
+                bundle.libDependencies(
+                    "@rpath/libbrotlicommon.1.dylib", resolved, [], [], dirs
+                )
+            self.assertEqual(
+                resolved, {"@rpath/libbrotlicommon.1.dylib": str(common.resolve())}
+            )
+            with patch.dict(os.environ, {"HOMEBREW_PREFIX": str(prefix)}):
+                self.assertIn(str(prefix), bundle.homebrewPrefixes())
+
     def test_plain_disk_image_keeps_library_aliases_and_links_applications(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
