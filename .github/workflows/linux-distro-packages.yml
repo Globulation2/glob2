@@ -77,11 +77,22 @@ jobs:
           archive="glob2-$VERSION-linux-x86_64-ubuntu22.04.tar.gz"
           curl -fSL --retry 3 "https://github.com/Globulation2/glob2/releases/download/v$VERSION/$archive" -o "$archive"
           echo "$ARCHIVE_SHA256  $archive" | sha256sum -c
-          mkdir reference && tar -xzf "$archive" -C reference
-          export GLOB2_USER_DATA_DIR="$RUNNER_TEMP/profile" SDL_AUDIODRIVER=dummy SDL_VIDEODRIVER=dummy
-          mkdir -p "$GLOB2_USER_DATA_DIR"
-          reference/usr/bin/glob2 info version --format json
-          reference/usr/bin/glob2 game repeat "$FIXTURE" --ticks 128 --runs 1 | tee match.log
+          # Install the archive as its INSTALL.txt describes, on the system it targets.
+          docker run --rm -v "$PWD/$archive:/archive.tar.gz:ro" -v "$PWD/$FIXTURE:/fixture.game.gz:ro" \
+            ubuntu:22.04 bash -euc '
+              apt-get update -qq
+              DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+                libbrotli1 libssl3 libdrm2 libepoxy0 libfreetype6 libfribidi0 libjpeg8 libogg0 \
+                libopus0 libopusfile0 libpng16-16 libspeex1 libva2 libva-drm2 zlib1g >/dev/null
+              mkdir /reference && tar -xzf /archive.tar.gz -C /reference
+              cp -a /reference/usr/bin/glob2 /usr/bin/glob2
+              cp -a /reference/usr/share/glob2 /usr/share/glob2
+              mkdir -p /usr/lib/glob2 && cp -a /reference/usr/lib/glob2/. /usr/lib/glob2/
+              export GLOB2_USER_DATA_DIR=/tmp/profile SDL_AUDIODRIVER=dummy SDL_VIDEODRIVER=dummy
+              mkdir -p "$GLOB2_USER_DATA_DIR"
+              glob2 info version --format json
+              glob2 game repeat /fixture.game.gz --ticks 128 --runs 1
+            ' | tee match.log
           checksum="$(sed -n 's/.*nox::gui.game.checkSum() = \([0-9a-f]\{8\}\).*/\1/p' match.log | tail -1)"
           [[ "$checksum" =~ ^[0-9a-f]{8}$ ]] || { echo "No checksum in the reference run" >&2; exit 1; }
           echo "checksum=$checksum" >> "$GITHUB_OUTPUT"
