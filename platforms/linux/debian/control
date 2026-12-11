@@ -1,0 +1,74 @@
+Source: glob2
+Section: games
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Uploaders:
+ Alexandre Detiste <tchet@debian.org>,
+Build-Depends:
+ cmake,
+ debhelper-compat (= 13),
+ libavcodec-dev,
+ libavformat-dev,
+ libavutil-dev,
+ libboost-dev,
+ libepoxy-dev,
+ libfribidi-dev,
+ libgl-dev,
+ libglu1-mesa-dev,
+ libjpeg-dev,
+ libogg-dev,
+ libopus-dev,
+ libopusfile-dev,
+ libsdl3-dev,
+ libsdl3-image-dev,
+ libsdl3-net-dev,
+ libsdl3-ttf-dev,
+ libspeex-dev,
+ libssl-dev,
+ libswresample-dev,
+ libswscale-dev,
+ libwebp-dev,
+ ninja-build,
+ pkgconf,
+ portaudio19-dev,
+ python3-dev,
+ python3-venv,
+ python3-wheel,
+ zlib1g-dev,
+Standards-Version: 4.7.3
+Homepage: https://globulation2.org
+Vcs-Browser: https://salsa.debian.org/games-team/glob2
+Vcs-Git: https://salsa.debian.org/games-team/glob2.git
+X-Style: black
+
+Package: glob2
+Architecture: any
+Depends:
+ glob2-data (= ${source:Version}),
+ ${misc:Depends},
+ ${shlibs:Depends},
+Description: innovative Real Time Strategy game
+ Globulation 2 is an ongoing, multi-platform project to create innovative
+ high-quality RTS gameplay, minimizing micro-management and assigning tasks
+ to the units automatically. You just have to order the number of units you
+ want for a selected task and the units will do their best to satisfy your
+ requirements.
+ .
+ Glob2 can be played by a single player, through your Local Area Network,
+ or over the Internet, thanks to the Ysagoon Online Gaming meta-server. It
+ also features a scripting language for versatile gameplay and an integrated
+ map editor.
+
+Package: glob2-data
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends},
+Description: innovative Real Time Strategy game - data files
+ Globulation 2 is an ongoing, multi-platform project to create innovative
+ high-quality RTS gameplay, minimizing micro-management and assigning tasks
+ to the units automatically. You just have to order the number of units you
+ want for a selected task and the units will do their best to satisfy your
+ requirements.
+ .
+ This package provides the images, maps, and other architecture-independent
+ data files for Globulation 2.

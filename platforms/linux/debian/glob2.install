@@ -1,0 +1,8 @@
+usr/games/glob2
+usr/share/games/applications/* usr/share/applications/
+usr/share/games/metainfo/* usr/share/metainfo/
+usr/share/games/icons usr/share/
+usr/share/games/man/man6/* usr/share/man/man6/
+usr/share/games/bash-completion usr/share/
+usr/share/games/fish usr/share/
+usr/share/games/zsh usr/share/
