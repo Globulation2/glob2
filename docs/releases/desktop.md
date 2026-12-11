@@ -153,8 +153,10 @@ The [Linux distro packages workflow](../../.github/workflows/linux-distro-packag
 builds the native packages offered on the Linux downloads page for a released
 tag: Arch from the [PKGBUILD](../../platforms/linux/arch/PKGBUILD) on x86-64,
 and Debian sid and Ubuntu 26.10 from [`platforms/linux/debian`](../../platforms/linux/debian)
-on amd64 and ARM64 runners. Dispatch it with `tag` (and `publish` to create the
-`linux-packages-vVERSION` release) after the release is public. It reads the
+on amd64 and ARM64 runners. To publish, dispatch
+[`linux-packages-release.yml`](../../.github/workflows/linux-packages-release.yml)
+in the release mirror with `tag` after the release is public: it runs the
+build workflow and creates the `linux-packages-vVERSION` release. It reads the
 release's source and Linux archive digests from GitHub. It then builds every package
 offline against the distro's system libraries, upgrades from the distro's own
 glob2, verifies the installed files, and requires the 128-tick checksum of

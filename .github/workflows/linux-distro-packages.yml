@@ -18,10 +18,17 @@ on:
         description: Released vVERSION tag to package (pull requests use the PKGBUILD version)
         required: true
         type: string
-      publish:
-        description: Publish the packages as the linux-packages-vVERSION GitHub release
-        type: boolean
-        default: false
+  # linux-packages-release.yml calls this from the release mirror to publish.
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    outputs:
+      version:
+        value: ${{ jobs.reference.outputs.version }}
+      checksum:
+        value: ${{ jobs.reference.outputs.checksum }}
 
 concurrency:
   group: linux-distro-packages-${{ github.ref }}-${{ inputs.tag || 'pr' }}
@@ -303,39 +310,3 @@ jobs:
           retention-days: 14
           compression-level: 0
 
-  publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish
-    needs: [reference, arch, deb]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:
-      contents: write
-    env:
-      VERSION: ${{ needs.reference.outputs.version }}
-      CHECKSUM: ${{ needs.reference.outputs.checksum }}
-      GH_TOKEN: ${{ github.token }}
-      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          path: artifacts
-          merge-multiple: true
-      - name: Publish the linux-packages release
-        run: |
-          set -euo pipefail
-          cd artifacts
-          cat SHA256SUMS.* | sed 's#  \./#  #' | sort -k2 > SHA256SUMS
-          rm SHA256SUMS.*
-          sha256sum -c SHA256SUMS
-          tag="linux-packages-v$VERSION"
-          cat > notes.md <<NOTES
-          Unsigned upstream Globulation 2 $VERSION packages for Arch Linux (x86-64), Debian sid and Ubuntu 26.10 (amd64 and ARM64). The [Linux downloads page](https://glob2.online/downloads/#linux) has the install commands. Verify every download with \`SHA256SUMS\`.
-
-          [This run]($RUN_URL) built each package offline from the [release source](https://github.com/Globulation2/glob2/releases/tag/v$VERSION). Each one upgraded from its distro's own glob2 package and verified its installed files. Each reproduced the official Linux archive's 128-tick gameplay checksum \`$CHECKSUM\` and kept the player profile when removed.
-
-          The Debian source package (\`.dsc\`, \`.debian.tar.xz\`) builds with the release tarball as \`glob2_$VERSION.orig.tar.gz\` and the [encoder source component]($ENCODER_SOURCES_URL) as \`glob2_$VERSION.orig-encoder-sources.tar.gz\`. \`glob2-arch-packaging.tar.gz\` holds the PKGBUILD.
-          NOTES
-          sed -i 's/^          //' notes.md
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "Linux packages $VERSION" \
-            --notes-file notes.md --latest=false --target "$GITHUB_SHA" \
-            $(ls | grep -v '^notes.md$')
