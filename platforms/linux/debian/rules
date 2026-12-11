@@ -29,3 +29,7 @@ override_dh_auto_test:
 override_dh_auto_clean:
 	dh_auto_clean
 	rm -rf debian/asset-encoder
+
+# dwz exceeds its DIE limit on the full client (Ubuntu ARM64) and aborts the
+# build; debug sections stay uncompressed instead.
+override_dh_dwz:
