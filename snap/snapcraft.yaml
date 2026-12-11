@@ -34,10 +34,6 @@ description: |
   Play together.
   Go online for ranked or casual 1v1 quick matches, or host a room and invite friends with a code. If no player is waiting, you play a computer opponent instead. Play online as a guest; sign in to play ranked. Desktop, browser and mobile players share the same online games, on the same game version. Play over your local network with no account and no internet connection.
 
-  Play alongside your own AI agent.
-  Globulation 2 has a built-in MCP server. Turn it on in Settings, and an AI agent on your computer can see the game and play the same colony with you. Your mouse and keyboard keep working the whole time, so you can divide the work as you like: let the agent manage the food supply while you plan the attack, or just watch what it does. This works in local games against computer opponents. It is optional: the server is off unless you turn it on, and it runs only on your own computer. You bring your own AI agent; the game does not include one and is complete without one.
-  Setup guide: https://glob2.online/learn/mcp-server/
-
   Open source, built by volunteers.
   Globulation 2 started in 2001 and was released to the public in 2004. Volunteers have built it over two decades. It is free and open source under the GPL, version 3: the code is public, and anyone can read it, change it and help improve the game.
 license: GPL-3.0-or-later
