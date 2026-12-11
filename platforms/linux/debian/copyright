@@ -1,0 +1,81 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: http://globulation2.org/
+
+Files: *
+Copyright: 2001-2006 Stephane Magnenat & Luc-Olivier de Charrière
+           2006-2008 Bradley Arsenault
+License: GPL-3+
+
+Files: libs/gag/include/win32_dirent.h
+       libs/gag/src/win32_dirent.cpp
+Copyright: 1997 Kevlin Henney
+License: GPL-3+
+
+Files: third_party/natsort/strnatcmp.*
+Copyright: 2000, 2004 by Martin Pool <mbp@sourcefrog.net>
+License: Zlib
+ This software is provided 'as-is', without any express or implied
+ warranty.  In no event will the authors be held liable for any damages
+ arising from the use of this software.
+ .
+ Permission is granted to anyone to use this software for any purpose,
+ including commercial applications, and to alter it and redistribute it
+ freely, subject to the following restrictions:
+ .
+ 1. The origin of this software must not be misrepresented; you must not
+    claim that you wrote the original software. If you use this software
+    in a product, an acknowledgment in the product documentation would be
+    appreciated but is not required.
+ 2. Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+ 3. This notice may not be removed or altered from any source distribution.
+
+Files: src/ai/warrush/AIWarrush.cpp
+       src/ai/warrush/AIWarrush.h
+Copyright: 2005 Eli Dupree
+License: GPL-3+
+
+Files: src/render/clouds/DynamicClouds.cpp
+       src/render/clouds/DynamicClouds.h
+       src/map/generator/shared/HeightMap.cpp
+       src/map/generator/shared/HeightMap.h
+Copyright: 2006-2007 Leo Wandersleb
+License: GPL-3+
+
+Files: src/map/generator/shared/Noise.cpp
+Copyright: 2001, Matt Zucker
+License: permissive
+ You may use this source code as you wish, but it is provided
+ with no warranty. Please email me at mazucker@vassar.edu if
+ you find it useful.
+
+Files: content/data/org.globulation2.Globulation2.metainfo.xml
+Copyright: Globulation 2 contributors
+License: CC0-1.0
+ On Debian systems, the full CC0 1.0 Universal text is available in
+ /usr/share/common-licenses/CC0-1.0.
+
+License: GPL-3+
+ This package is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This package is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License v3 can be found in `/usr/share/common-licenses/GPL-3`.
+
+Files: debian/*
+Copyright: 2005-2010 David Martínez Moreno <ender@debian.org>
+           2025 Alexandre Detiste <tchet@debian.org>
+License: GPL-2
+ This package is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; version 2 of the License.
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License v2 can be found in `/usr/share/common-licenses/GPL-2`.

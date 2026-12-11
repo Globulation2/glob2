@@ -147,12 +147,24 @@ ZIP entries. Both smoke and upload jobs extract it and validate every manifest
 entry, accepting the standard sha256sum text and binary markers. The upload creates an
 unpublished build; it does not promote a live Steam branch.
 
-### Arch package candidate
+### Linux distro packages
 
-The [Arch candidate workflow](../../.github/workflows/arch-package.yml) builds
-the [PKGBUILD](../../platforms/linux/arch/PKGBUILD) on a native x86-64 runner.
-It verifies the pinned release inputs before building offline with Arch's
-system libraries, then tests an upgrade from the package in Extra and checks
-the match checksum and profile after removal. The workflow retains the test
-package as a CI artifact for seven days. When updating the target version,
-refresh the source hashes, downstream patch and expected checksum together.
+The [Linux distro packages workflow](../../.github/workflows/linux-distro-packages.yml)
+builds the native packages offered on the Linux downloads page for a released
+tag: Arch from the [PKGBUILD](../../platforms/linux/arch/PKGBUILD) on x86-64,
+and Debian sid and Ubuntu 26.10 from [`platforms/linux/debian`](../../platforms/linux/debian)
+on amd64 and ARM64 runners. To publish, dispatch
+[`linux-packages-release.yml`](../../.github/workflows/linux-packages-release.yml)
+in the release mirror with `tag` after the release is public: it runs the
+build workflow and creates the `linux-packages-vVERSION` release. It reads the
+release's source and Linux archive digests from GitHub. It then builds every package
+offline against the distro's system libraries, upgrades from the distro's own
+glob2, verifies the installed files, and requires the 128-tick checksum of
+`content/games/gd-small-2ai.game.gz` to match the official Linux archive's.
+Finally it checks that removal keeps the player profile. The Debian source package is generated
+from the in-repository `debian/` directory, the release tarball and the pinned
+encoder source component. A changelog entry is added for a new version. Pull
+requests that touch the recipes build the PKGBUILD's version without
+publishing. After publishing, point the website's Linux download data at the
+new release; openSUSE Tumbleweed is built and signed separately in the
+project's OBS home project.

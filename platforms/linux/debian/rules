@@ -1,0 +1,35 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export GLOB2_ASSET_ENCODER_PYTHON = $(CURDIR)/debian/asset-encoder/venv/bin/python
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		-DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE= \
+		-DGLOB2_BINDIR=/usr/games \
+		-DGLOB2_INSTALLDIR=/usr/share/games \
+		-DGLOB2_DATADIR=/usr/share/games/glob2 \
+		-DGLOB2_BUILD_ARGS="release=1 retain_symbols=1 optimized_assets=0 sprite_packing=legacy recording_codec=vp9" \
+		-DGLOB2_CXXFLAGS="$(shell dpkg-buildflags --get CPPFLAGS) $(shell dpkg-buildflags --get CXXFLAGS)" \
+		-DGLOB2_LINKFLAGS="$(shell dpkg-buildflags --get LDFLAGS)" \
+		-DGLOB2_SHIPPING=ON -DGLOB2_SYSTEM_FFMPEG=ON
+
+override_dh_auto_build:
+	python3 tools/build_asset_encoder.py build --sources encoder-sources --output debian/asset-encoder
+	dh_auto_build -- glob2
+
+# CMake has no standard test target. Check the compiled client here.
+# The installed-package harness runs the integration checksum separately.
+override_dh_auto_test:
+	obj-$(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)/src/glob2 info version --format json
+
+override_dh_auto_clean:
+	dh_auto_clean
+	rm -rf debian/asset-encoder
+
+# dwz exceeds its DIE limit on the full client (Ubuntu ARM64) and aborts the
+# build; debug sections stay uncompressed instead.
+override_dh_dwz:

@@ -1,0 +1,77 @@
+name: Publish Linux distro packages
+
+# Builds and verifies the Arch, Debian sid and Ubuntu 26.10 packages for a
+# public release (linux-distro-packages.yml), then publishes them on
+# Globulation2/glob2 as the linux-packages-vVERSION release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Public vVERSION tag whose release assets are already published
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-packages-release-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  context:
+    if: >-
+      github.repository == 'genixpro/glob2-release' &&
+      github.repository_id == 1397722696 &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/master'
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Reject malformed tags before building
+        env:
+          TAG: ${{ inputs.tag }}
+        run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+
+  packages:
+    needs: context
+    uses: ./.github/workflows/linux-distro-packages.yml
+    with:
+      tag: ${{ inputs.tag }}
+
+  publish:
+    needs: packages
+    environment: github-release
+    timeout-minutes: 30
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.packages.outputs.version }}
+      CHECKSUM: ${{ needs.packages.outputs.checksum }}
+      GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_GH_TOKEN }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      ENCODER_SOURCES_URL: https://github.com/Globulation2/glob2/releases/download/linux-debs-v0.11.7.0/glob2_0.11.7.0.orig-encoder-sources.tar.gz
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Publish the linux-packages release
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN"
+          cd artifacts
+          cat SHA256SUMS.* | sed 's#  \./#  #' | sort -k2 > SHA256SUMS
+          rm SHA256SUMS.*
+          sha256sum -c SHA256SUMS
+          tag="linux-packages-v$VERSION"
+          cat > ../notes.md <<NOTES
+          Unsigned upstream Globulation 2 $VERSION packages for Arch Linux (x86-64), Debian sid and Ubuntu 26.10 (amd64 and ARM64). The [Linux downloads page](https://glob2.online/downloads/#linux) has the install commands. Verify every download with \`SHA256SUMS\`.
+
+          [This run]($RUN_URL) built each package offline from the [release source](https://github.com/Globulation2/glob2/releases/tag/v$VERSION). Each one upgraded from its distro's own glob2 package and verified its installed files. Each reproduced the official Linux archive's 128-tick gameplay checksum \`$CHECKSUM\` and kept the player profile when removed.
+
+          The Debian source package (\`.dsc\`, \`.debian.tar.xz\`) builds with the release tarball as \`glob2_$VERSION.orig.tar.gz\` and the [encoder source component]($ENCODER_SOURCES_URL) as \`glob2_$VERSION.orig-encoder-sources.tar.gz\`. \`glob2-arch-packaging.tar.gz\` holds the PKGBUILD.
+          NOTES
+          sed -i 's/^          //' ../notes.md
+          gh release create "$tag" --repo Globulation2/glob2 --title "Linux packages $VERSION" \
+            --notes-file ../notes.md --latest=false --target master ./*
