@@ -106,11 +106,22 @@ jobs:
             mingw-w64-x86_64-cmake
             mingw-w64-x86_64-freetype
             mingw-w64-x86_64-libpng mingw-w64-x86_64-libjpeg-turbo
-            mingw-w64-x86_64-opusfile mingw-w64-x86_64-opus mingw-w64-x86_64-libogg
+            mingw-w64-x86_64-opus mingw-w64-x86_64-libogg
             mingw-w64-x86_64-speex mingw-w64-x86_64-zlib
-            mingw-w64-x86_64-fribidi mingw-w64-x86_64-pcre
-            mingw-w64-x86_64-openssl mingw-w64-x86_64-boost
+            mingw-w64-x86_64-fribidi
+            mingw-w64-x86_64-openssl
             mingw-w64-x86_64-libepoxy mingw-w64-x86_64-libsystre mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja
+      # MSYS2 is retiring MINGW64 and no longer lists these packages. Install the
+      # last signed builds from its archive until the Windows build moves to UCRT64.
+      - name: Install packages retired from MINGW64
+        shell: msys2 {0}
+        run: |
+          archive=https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64
+          pacman --noconfirm -U --needed \
+            "$archive-opusfile-0.12-5-any.pkg.tar.zst" \
+            "$archive-pcre-8.45-2-any.pkg.tar.zst" \
+            "$archive-boost-libs-1.92.0-4-any.pkg.tar.zst" \
+            "$archive-boost-1.92.0-4-any.pkg.tar.zst"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: Globulation2/glob2
