@@ -28,6 +28,13 @@
 #include <functional>
 #include <regex>
 
+#ifdef HAVE_CONFIG_H
+#include <glob2/BuildConfig.h>
+#endif
+#ifndef PACKAGE_VERSION
+#define PACKAGE_VERSION "Globulation 2"
+#endif
+
 using namespace GAGCore;
 using namespace GAGGUI;
 namespace
@@ -405,19 +412,26 @@ TEST_SUITE("Settings")
         auto& host=screen.host();
         host.layoutIfNeeded();
         const std::string status=Toolkit::getStringTable()->getString("[settings Changes saved automatically]");
-        std::function<GAGGUI::ui::Node*(GAGGUI::ui::Node*)> findStatus = [&](GAGGUI::ui::Node* node) -> GAGGUI::ui::Node* {
+        std::function<GAGGUI::ui::Node*(GAGGUI::ui::Node*,const std::string&)> findText = [&](GAGGUI::ui::Node* node,const std::string& wanted) -> GAGGUI::ui::Node* {
             if(!node) return nullptr;
-            if(node->accessibleText()==status) return node;
-            for(auto& child:node->children) if(auto* found=findStatus(child.get())) return found;
+            if(node->accessibleText()==wanted) return node;
+            for(auto& child:node->children) if(auto* found=findText(child.get(),wanted)) return found;
             return nullptr;
         };
-        auto* note=findStatus(host.root());
+        auto* note=findText(host.root(),status);
         REQUIRE(note);
+        // The game version shares the note's line: whole, beside it, above the buttons.
+        auto* version=findText(host.root(),PACKAGE_VERSION);
+        REQUIRE(version);
         const auto& p=host.presentation();
         REQUIRE(p.touch);
         GAGGUI::ui::ToolkitTextMeasurer text(host.theme(),p.touch,p.textUnit);
         CHECK(note->bounds.w>=text.width(GAGGUI::ui::FontRole::Support,"Awtomatikong"));
         CHECK(note->bounds.bottom()<=host.bounds("done").y);
+        CHECK(version->bounds.w>=text.width(GAGGUI::ui::FontRole::Support,PACKAGE_VERSION));
+        CHECK(version->bounds.x>=note->bounds.x+note->bounds.w);
+        CHECK(version->bounds.y==note->bounds.y);
+        CHECK(version->bounds.bottom()<=host.bounds("done").y);
         screen.capture((glob2test::artifactDir()/"filipino-large-settings-footer.bmp").string());
 
         const std::string cancel=Toolkit::getStringTable()->getString("[Cancel]");
