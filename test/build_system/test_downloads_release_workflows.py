@@ -112,6 +112,19 @@ class ReleaseWorkflowTests(unittest.TestCase):
         self.assertIn('    needs: [preflight, smoke-test, crash-symbols]',upload)
         self.assertIn('    environment: epic-dev',upload)
 
+    def test_epic_ships_only_the_signed_candidate(self):
+        text=(ROOT/'.github/workflows/epic-windows-release.yml').read_text()
+        sign=text.split('\n  sign:',1)[1].split('\n  smoke-test:',1)[0]
+        self.assertIn('    environment: windows-signing',sign)
+        self.assertIn('files: ${{ github.workspace }}/artifacts/epic/windows/glob2.exe',sign)
+        self.assertIn('files-folder-filter: dll\n',sign)
+        self.assertIn("Where-Object Extension -in '.exe', '.dll'",sign)
+        self.assertIn('name: epic-windows-signed-',sign)
+        later=text.split('\n  smoke-test:',1)[1]
+        self.assertIn('    needs: [preflight, sign]',later)
+        self.assertEqual(later.count('ARTIFACT: epic-windows-signed-${{ needs.preflight.outputs.source_sha }}'),2)
+        self.assertNotIn('ARTIFACT: epic-windows-${{',later)
+
     def test_epic_smoke_uses_tag_cli_and_rejects_unknown_versions(self):
         text=(ROOT/'.github/workflows/epic-windows-release.yml').read_text()
         selector='if test -f src/app/cli/CommandLine.h; then'+text.split('if test -f src/app/cli/CommandLine.h; then',1)[1].split('fi',1)[0]+'fi'
@@ -256,6 +269,9 @@ class ReleaseWorkflowTests(unittest.TestCase):
         text=(ROOT/'.github/workflows/github-release.yml').read_text()
         self.assertIn('files: ${{ github.workspace }}/artifacts/stage/Globulation2/glob2.exe',text)
         self.assertNotIn('files-folder-filter: glob2.exe',text)
+        self.assertIn('files-folder: ${{ github.workspace }}/artifacts/stage/Globulation2\n          files-folder-filter: dll\n',text)
+        self.assertIn("Where-Object Extension -in '.exe', '.dll'",text)
+        self.assertLess(text.index('Timestamp and sign the game executable and its DLLs'),text.index('package_nsis.py'))
         self.assertIn('Install, upgrade and uninstall the final signed installer',text)
         self.assertLess(text.index('Timestamp and sign the final installer'),text.index('Install, upgrade and uninstall the final signed installer'))
 

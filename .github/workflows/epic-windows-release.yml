@@ -158,8 +158,76 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-  smoke-test:
+  # Code-integrity policies such as Smart App Control check every module a game
+  # loads, so sign the bundled DLLs as well as glob2.exe.
+  sign:
     needs: [preflight, package]
+    timeout-minutes: 60
+    runs-on: windows-2022
+    environment: windows-signing
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      # download-artifact v4.3 fails on this many files; see smoke-test.
+      - name: Download the unsigned candidate
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: epic-windows-${{ needs.preflight.outputs.source_sha }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir artifacts/epic
+      - uses: Azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Timestamp and sign the game executable and its DLLs
+        uses: azure/trusted-signing-action@29de24bf030cfee71b1ad0207ab4d69e74514a42
+        with:
+          endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.AZURE_CERTIFICATE_PROFILE }}
+          files: ${{ github.workspace }}/artifacts/epic/windows/glob2.exe
+          files-folder: ${{ github.workspace }}/artifacts/epic/windows
+          files-folder-filter: dll
+          files-folder-recurse: true
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Verify signatures and update only the signed files' hashes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Resolve-Path artifacts/epic/windows).Path
+          $modules = @(Get-ChildItem $root -Recurse -File | Where-Object Extension -in '.exe', '.dll')
+          if (-not ($modules | Where-Object Name -eq 'glob2.exe') -or -not ($modules | Where-Object Extension -eq '.dll')) { throw 'Staged game or DLLs are missing' }
+          $unsigned = @($modules | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne 'Valid' })
+          if ($unsigned) { throw "Invalid game or DLL signature: $($unsigned.Name -join ', ')" }
+          $signed = @{}
+          foreach ($module in $modules) {
+            $relative = $module.FullName.Substring($root.Length + 1).Replace('\', '/')
+            $signed[$relative] = (Get-FileHash -LiteralPath $module.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          # Every other line keeps its build-time hash, so later checks still catch
+          # any change to the rest of the candidate.
+          $manifest = (Resolve-Path artifacts/epic/SHA256SUMS.txt).Path
+          $updated = 0
+          $lines = foreach ($line in [IO.File]::ReadAllLines($manifest)) {
+            $relative = $line.Substring(66)
+            if ($signed.ContainsKey($relative)) { $updated++; "$($signed[$relative])  $relative" } else { $line }
+          }
+          if ($updated -ne $modules.Count) { throw 'Manifest does not list every signed module once' }
+          [IO.File]::WriteAllText($manifest, ($lines -join "`n") + "`n")
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: epic-windows-signed-${{ needs.preflight.outputs.source_sha }}
+          path: artifacts/epic/
+          if-no-files-found: error
+          retention-days: 30
+
+  smoke-test:
+    needs: [preflight, sign]
     timeout-minutes: 180
     runs-on: windows-2022
     permissions:
@@ -183,7 +251,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT: epic-windows-${{ needs.preflight.outputs.source_sha }}
+          ARTIFACT: epic-windows-signed-${{ needs.preflight.outputs.source_sha }}
         run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$RUNNER_TEMP/epic-candidate"
       - name: Run staged game without build tools
         shell: pwsh
@@ -232,7 +300,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT: epic-windows-${{ needs.preflight.outputs.source_sha }}
+          ARTIFACT: epic-windows-signed-${{ needs.preflight.outputs.source_sha }}
         run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$RUNNER_TEMP/epic-candidate"
       - name: Verify complete staged manifest
         shell: pwsh
