@@ -1331,6 +1331,9 @@ compiled `light` and `dark` themes (`ThemeCatalog::builtinLight()` and
 - `buttons.kind` `sprite` paints bordered buttons with a three-slice sprite set
   (`<sprite>0..5.webp`, left, middle and right with their highlights, as
   `content/data/gfx/guitheme`); their labels use `ink`. Flat buttons keep the palette.
+  Each button is composed once as a single image at the pixels it covers on
+  screen, resampled smoothly, so the art is not enlarged in blocks and no
+  renderer has to join separately drawn slices at a fractional display scale.
 - Asset paths must stay under `content/data/`. Unknown tokens and invalid values are
   reported on standard error and leave the inherited value.
 

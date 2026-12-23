@@ -4,10 +4,22 @@
 #include "InGameTouchTheme.h"
 #include "ui/FrontendUI.h"
 #include "ui/ThemeCatalog.h"
+#include "ui/ThemePainters.h"
+#include <GraphicContext.h>
+#include <ui/Canvas.h>
 #include <FileManager.h>
 #include <Toolkit.h>
+#include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+#include <array>
+#include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <memory>
+#include <string>
+#include <tuple>
+#include <utility>
 
 using GAGGUI::ui::Theme;
 using Glob2UI::ThemeCatalog;
@@ -38,6 +50,31 @@ void checkSameTokens(const Theme &file, const Theme &builtin)
 	CHECK(file.radius == builtin.radius);
 	CHECK(file.fonts == builtin.fonts);
 	CHECK(file.touchTextScale == builtin.touchTextScale);
+}
+
+struct DestroySurface
+{
+	void operator()(SDL_Surface *surface) const { SDL_DestroySurface(surface); }
+};
+using Pixels = std::unique_ptr<SDL_Surface, DestroySurface>;
+
+const Uint8 *texel(const Pixels &image, int x, int y)
+{
+	return static_cast<const Uint8 *>(image->pixels) + y * image->pitch + x * 4;
+}
+
+// An opaque slice: red and green name it, blue rises by `step` a row.
+Pixels rampSlice(int w, int h, Uint8 red, Uint8 green, int step)
+{
+	Pixels slice(SDL_CreateSurface(w, h, SDL_PIXELFORMAT_RGBA32));
+	REQUIRE(slice);
+	for (int y = 0; y < h; ++y)
+		for (int x = 0; x < w; ++x)
+		{
+			Uint8 *p = static_cast<Uint8 *>(slice->pixels) + y * slice->pitch + x * 4;
+			p[0] = red, p[1] = green, p[2] = Uint8(y * step), p[3] = 255;
+		}
+	return slice;
 }
 
 GAGCore::Color over(const GAGCore::Color &top, const GAGCore::Color &under)
@@ -187,5 +224,127 @@ TEST_CASE("colours parse and print as #rrggbb[aa]")
 		CHECK(reloaded.menuTheme == "classic");
 		CHECK(reloaded.gameTheme == "ocean");
 		std::filesystem::remove(std::filesystem::path(GAGCore::Toolkit::getFileManager()->getDir(0)) / file);
+	}
+
+	TEST_CASE("sprite buttons compose as one smooth image at every size and display scale")
+	{
+		// The classic art's proportions: 20, 40 and 20 pixels wide, 40 high.
+		const Pixels left = rampSlice(20, 40, 255, 0, 6), middle = rampSlice(40, 40, 0, 255, 6),
+					 right = rampSlice(20, 40, 255, 255, 6);
+		for (int width : {41, 97, 217, 300})
+			for (int height : {24, 40, 47, 64})
+				for (double density : {1.0, 1.25, 1.475, 2.0})
+				{
+					CAPTURE(width);
+					CAPTURE(height);
+					CAPTURE(density);
+					const int w = int(std::lround(width * density)), h = int(std::lround(height * density));
+					const Pixels button(
+						Glob2UI::composeSpriteButton(left.get(), middle.get(), right.get(), width, height, w, h));
+					REQUIRE(button);
+					REQUIRE(button->w == w);
+					REQUIRE(button->h == h);
+					// Each row is the left cap, the middle up to the right cap and
+					// the right cap, with no pixel between them left unpainted. A
+					// reduced button may blend the two parts a boundary pixel spans.
+					bool whole = true;
+					std::array<int, 3> columns{};
+					for (int y = 0; y < h; ++y)
+					{
+						int part = 0;
+						for (int x = 0; x < w; ++x)
+						{
+							const Uint8 *p = texel(button, x, y);
+							const int found = p[0] == 255 && p[1] == 0 ? 0 : p[0] == 0 && p[1] == 255 ? 1
+											: p[0] == 255 && p[1] == 255 ? 2 : 3;
+							whole = whole && p[3] == 255 && (p[0] || p[1]) && (found == 3 || found >= part);
+							if (found < 3)
+								part = found;
+							if (y == 0 && found < 3)
+								++columns[found];
+						}
+					}
+					CHECK(whole);
+					CHECK(columns[0] > 0);
+					CHECK(std::abs(columns[0] - columns[2]) <= 1);
+					CHECK(columns[0] + columns[1] + columns[2] >= w - 2);
+					// Enlarged art is interpolated: a ramp keeps rising row by row
+					// where nearest sampling would repeat rows in blocks.
+					if (h > 44)
+					{
+						bool rising = true;
+						for (int y = 2; y < h - 2; ++y)
+							rising = rising && texel(button, w / 2, y)[2] > texel(button, w / 2, y - 1)[2];
+						CHECK(rising);
+					}
+				}
+		CHECK_FALSE(Glob2UI::composeSpriteButton(left.get(), nullptr, right.get(), 100, 40, 100, 40));
+		CHECK_FALSE(Glob2UI::composeSpriteButton(left.get(), middle.get(), right.get(), 100, 40, 0, 40));
+	}
+
+	TEST_CASE("the classic button art fills a button from edge to edge")
+	{
+		std::array<Pixels, 3> art;
+		for (int i = 0; i < 3; ++i)
+		{
+			const auto file = glob2test::contentRoot() / "data/gfx" / ("guitheme" + std::to_string(i * 2) + ".png");
+			Pixels loaded(IMG_Load(file.string().c_str()));
+			REQUIRE(loaded);
+			art[i].reset(SDL_ConvertSurface(loaded.get(), SDL_PIXELFORMAT_RGBA32));
+			REQUIRE(art[i]);
+		}
+		// Sizes and scales as browsers and scaled desktops produce them.
+		for (const auto &[width, height, density] : {std::tuple{217, 40, 1.475}, std::tuple{180, 44, 1.25},
+													 std::tuple{96, 32, 1.5}, std::tuple{333, 59, 1.0}})
+		{
+			CAPTURE(width);
+			CAPTURE(height);
+			const int w = int(std::lround(width * density)), h = int(std::lround(height * density));
+			const Pixels button(
+				Glob2UI::composeSpriteButton(art[0].get(), art[1].get(), art[2].get(), width, height, w, h));
+			REQUIRE(button);
+			// The art's own outer edge is a few steps short of opaque.
+			bool solid = true;
+			for (int x = 0; x < w; ++x)
+				solid = solid && texel(button, x, h / 2)[3] >= 250;
+			CHECK(solid);
+		}
+	}
+
+	TEST_CASE("the classic theme paints whole buttons through a canvas [display]")
+	{
+		// Software keeps the drawn pixels in the context's own surface.
+		GAGCore::GraphicContext::setInitialRendererBackend(GAGCore::RendererBackend::Software);
+		glob2test::HeadlessGlobals globals(glob2test::GlobalsOptions{.display = true, .width = 640, .height = 480});
+		auto *gfx = globalContainer->gfx;
+		REQUIRE(gfx);
+		const Theme &classic = *ThemeCatalog::shared().find("classic");
+		REQUIRE(classic.buttonPainter);
+		GAGGUI::ui::SurfaceCanvas canvas(*gfx, classic, GAGGUI::ui::Presentation::forSurface(640, 480));
+		const GAGCore::Color backdrop(255, 0, 255);
+		int y = 8;
+		for (const auto &[width, height] : {std::pair{217, 40}, std::pair{150, 59}, std::pair{333, 47}, std::pair{96, 28}})
+		{
+			CAPTURE(width);
+			CAPTURE(height);
+			const GAGGUI::ui::Rect bounds{13, y, width, height};
+			gfx->drawFilledRect(0, y, 640, height, backdrop);
+			REQUIRE(classic.buttonPainter(canvas, bounds, {false, false, true, false, false, false}));
+			// Hovered, the highlight is a second image over the same pixels.
+			REQUIRE(classic.buttonPainter(canvas, bounds, {false, false, true, true, false, false}));
+			SDL_Surface *pixels = gfx->getSDLSurface();
+			REQUIRE(pixels);
+			const auto *format = SDL_GetPixelFormatDetails(pixels->format);
+			bool whole = true;
+			for (int x = bounds.x + 1; x < bounds.x + width - 1; ++x)
+			{
+				Uint8 r, g, b;
+				SDL_GetRGB(static_cast<const Uint32 *>(pixels->pixels)[(y + height / 2) * (pixels->pitch >> 2) + x],
+						   format, SDL_GetSurfacePalette(pixels), &r, &g, &b);
+				whole = whole && !(r > 200 && g < 60 && b > 200);
+			}
+			CHECK(whole);
+			y += height + 8;
+		}
 	}
 }
