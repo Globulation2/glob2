@@ -30,7 +30,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates ccache git g++ make nasm python3 python3-venv ninja-build scons pkg-config cmake libfreetype-dev libopusfile-dev libopus-dev libogg-dev libspeex-dev \
     libboost-dev libssl-dev zlib1g-dev \
     libx11-dev libxext-dev libxcursor-dev libxi-dev libxrandr-dev libxfixes-dev libxss-dev libxtst-dev \
-    libfribidi-dev libpcre3-dev libgl1-mesa-dev libglu1-mesa-dev libepoxy-dev \
+    libfribidi-dev libgl1-mesa-dev libglu1-mesa-dev libepoxy-dev \
     && rm -rf /var/lib/apt/lists/*
 COPY deploy/source-identity.sh /usr/local/bin/source-identity
 # The C++ builds compile through ccache (CMakeLists.txt uses it when installed)
@@ -285,7 +285,7 @@ FROM ${NODE_IMAGE} AS node-binary
 FROM ${UBUNTU_IMAGE} AS engine-agent
 ARG GLOB2_SIM_VERSION=
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates bubblewrap \
-    libfreetype6 libopusfile0 libopus0 libogg0 libspeex1 libfribidi0 libpcre3 libepoxy0 \
+    libfreetype6 libopusfile0 libopus0 libogg0 libspeex1 libfribidi0 libepoxy0 \
     libgl1 libglu1-mesa libssl3t64 zlib1g \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 glob2 && useradd --uid 10001 --gid 10001 --no-create-home --home-dir /nonexistent glob2 \

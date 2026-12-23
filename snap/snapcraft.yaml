@@ -102,7 +102,6 @@ parts:
       - libssl-dev
       - zlib1g-dev
       - libfribidi-dev
-      - libpcre3-dev
       - libgl1-mesa-dev
       - libglu1-mesa-dev
       - libepoxy-dev
@@ -128,7 +127,6 @@ parts:
       - libogg0
       - libspeex1
       - libfribidi0
-      - libpcre3
       - libpulse0
       - libgl1
       - libglu1-mesa

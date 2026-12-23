@@ -68,7 +68,7 @@ class UploadError(Exception):
 
 def host_key():
     system = platform.system()
-    if system.startswith(('MSYS', 'MINGW', 'CYGWIN')):
+    if system.startswith(('MSYS', 'MINGW', 'UCRT', 'CYGWIN')):
         system = 'Windows'
     machine = platform.machine()
     machine = {'amd64': 'AMD64', 'x86_64': 'AMD64' if system == 'Windows' else 'x86_64',

@@ -54,7 +54,6 @@ BuildRequires:  openssl-devel
 BuildRequires:  zlib-devel
 BuildRequires:  zlib-ng-compat-static
 BuildRequires:  fribidi-devel
-BuildRequires:  pcre-devel
 BuildRequires:  mesa-libGL-devel
 BuildRequires:  mesa-libGLU-devel
 BuildRequires:  libepoxy-devel

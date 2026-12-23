@@ -32,7 +32,7 @@ and refresh that platform's generator rows.
 
 `python3 tools/dev_build.py` builds every tier and platform with
 [CMake + Ninja](#cmake--ninja-build): native Linux and macOS, Windows in the MSYS2
-MINGW64 shell (where it adds `mingw=1`), `target=web`, `target=android` and
+UCRT64 shell (where it adds `mingw=1`), `target=web`, `target=android` and
 `target=ios` (on macOS). Its arguments are `key=value` build options (`perf=1`,
 `opt=3`, `release=1`, `role=relay`, `compile_profile=core`, `lean_images=1`,
 ...), targets, `.` (glob2 and the four test binaries), `-jN` (default `-j8`), `-k`

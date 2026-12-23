@@ -45,10 +45,11 @@ class WindowsPackageTests(unittest.TestCase):
                 os.chdir(root)
                 def output(command, **kwargs):
                     if command[0] == "cygpath":
+                        self.assertEqual(command, ["cygpath", "-w", "/ucrt64/bin"])
                         return str(runtime)
                     return "DLL Name: SDL3.dll\n" if Path(command[-1]).suffix == ".exe" else "DLL Name: KERNEL32.dll\n"
                 with patch.object(MODULE.subprocess, "check_output", side_effect=output), \
-                        patch.dict(os.environ, {"GLOB2_SDL3_PREFIX": "", "GLOB2_RECORDING_PREFIX": ""}):
+                        patch.dict(os.environ, {"GLOB2_SDL3_PREFIX": "", "GLOB2_RECORDING_PREFIX": "", "MINGW_PREFIX": "/ucrt64"}):
                     MODULE.stage(binary, stage)
                     MODULE.package(binary, archive)
             finally:

@@ -179,9 +179,10 @@ class UploadSymbolsTests(unittest.TestCase):
         for key in ('Linux-x86_64', 'Linux-aarch64', 'Darwin-x86_64', 'Darwin-arm64', 'Windows-AMD64'):
             self.assertRegex(lock[key]['sha256'], r'^[0-9a-f]{64}$')
             self.assertIn(f'/v{lock["version"]}/', lock[key]['url'])
-        with mock.patch('platform.system', return_value='MINGW64_NT-10.0'), \
-                mock.patch('platform.machine', return_value='x86_64'):
-            self.assertEqual(upload_symbols.host_key(), 'Windows-AMD64')
+        for system in ('MINGW64_NT-10.0', 'UCRT64_NT-10.0'):
+            with mock.patch('platform.system', return_value=system), \
+                    mock.patch('platform.machine', return_value='x86_64'):
+                self.assertEqual(upload_symbols.host_key(), 'Windows-AMD64')
         with mock.patch('platform.system', return_value='Darwin'), \
                 mock.patch('platform.machine', return_value='arm64'):
             self.assertEqual(upload_symbols.host_key(), 'Darwin-arm64')

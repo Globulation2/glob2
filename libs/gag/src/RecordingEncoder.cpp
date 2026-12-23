@@ -71,7 +71,6 @@ class NativeFile final : public RecordingFile
 	NativeFile(const std::string &path, bool write)
 	{
 #ifdef _WIN32
-		// The legacy MSVCRT used by MinGW does not accept fopen's C11 x mode.
 		// Reserve the index atomically before converting its descriptor to a stream.
 		if (write && path.ends_with(".session.json"))
 		{

@@ -224,7 +224,7 @@ jobs:
             apt-get install -y --no-install-recommends glob2 build-essential ca-certificates cmake ninja-build python3 git pkgconf debhelper dpkg-dev \
               libsdl3-dev libsdl3-image-dev libsdl3-ttf-dev libsdl3-net-dev libavcodec-dev libavformat-dev \
               libavutil-dev libswresample-dev libswscale-dev libopusfile-dev libopus-dev libogg-dev libspeex-dev \
-              libboost-dev libssl-dev zlib1g-dev libfribidi-dev libpcre2-dev libgl-dev libglu1-mesa-dev \
+              libboost-dev libssl-dev zlib1g-dev libfribidi-dev libgl-dev libglu1-mesa-dev \
               libepoxy-dev libwebp-dev portaudio19-dev libjpeg-dev python3-dev python3-venv python3-wheel
             dpkg-query -W glob2 glob2-data
             rm -rf /var/lib/apt/lists/*
