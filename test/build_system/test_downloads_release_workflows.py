@@ -112,6 +112,17 @@ class ReleaseWorkflowTests(unittest.TestCase):
         self.assertIn('    needs: [preflight, smoke-test, crash-symbols]',upload)
         self.assertIn('    environment: epic-dev',upload)
 
+    def test_windows_builds_install_packages_retired_from_mingw64(self):
+        workflows=[p for p in (ROOT/'.github/workflows').glob('*.yml') if 'msys2/setup-msys2@' in p.read_text()]
+        self.assertEqual(len(workflows),7)
+        for path in workflows:
+            with self.subTest(path.name):
+                text=path.read_text()
+                for name in ('opusfile','pcre','boost'):
+                    self.assertNotRegex(text,rf'mingw-w64-x86_64-{name}(\s|$)')
+                    self.assertRegex(text,rf'"\$archive-{name}-[0-9]')
+                self.assertLess(text.index('msys2/setup-msys2@'),text.index('Install packages retired from MINGW64'))
+
     def test_epic_ships_only_the_signed_candidate(self):
         text=(ROOT/'.github/workflows/epic-windows-release.yml').read_text()
         sign=text.split('\n  sign:',1)[1].split('\n  smoke-test:',1)[0]
