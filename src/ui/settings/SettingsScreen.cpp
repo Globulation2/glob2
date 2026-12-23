@@ -19,6 +19,13 @@
 #include <cstdio>
 #include <iterator>
 
+#ifdef HAVE_CONFIG_H
+#include <glob2/BuildConfig.h>
+#endif
+#ifndef PACKAGE_VERSION
+#define PACKAGE_VERSION "Globulation 2"
+#endif
+
 using namespace GAGCore;
 using namespace Glob2UI;
 
@@ -784,7 +791,11 @@ Element SettingsScreen::build(const Presentation &p)
 	}
 	auto footerRow = adaptive([status, buttons = std::move(buttons)](const LayoutContext &ctx, Size available)
 	{
-		auto note = paragraph(status, {FontRole::Support, true});
+		// The game version shares the note's line, so a problem can be reported from
+		// the menu, a game or the editor without adding a footer row on a phone.
+		auto note = label(PACKAGE_VERSION, {FontRole::Support, true});
+		if (!status.empty())
+			note = row({expanded(paragraph(status, {FontRole::Support, true})), note}, {-1, CrossAlign::Start});
 		auto controls = actions(buttons, ctx.presentation);
 		if (available.w < 2 * ctx.presentation.textPt(150) + ctx.metrics.gap)
 			return column({note, align(Alignment::Right, controls)});
