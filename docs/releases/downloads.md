@@ -54,7 +54,9 @@ acceptance blocks that channel's launch; never fabricate an approval to unblock 
 Signing, submission and publication run only from the release mirror; public
 release assets remain on `Globulation2/glob2`. Windows uses Azure Artifact
 Signing public trust with mirror/environment-bound GitHub OIDC, publisher
-identity verification, and timestamped signatures. Direct Mac DMGs use a
+identity verification, and timestamped signatures on the game, every bundled DLL
+and the installer; Smart App Control can block a signed game that loads an
+unsigned DLL. Direct Mac DMGs use a
 Developer ID Application identity, hardened runtime, notarization and stapling,
 separate from Mac App Store credentials, and open in the laid-out window described in
 [disk image](../../platforms/macos/README.md#disk-image). Android sideload packages use a

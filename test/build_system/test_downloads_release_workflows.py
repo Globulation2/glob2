@@ -256,6 +256,9 @@ class ReleaseWorkflowTests(unittest.TestCase):
         text=(ROOT/'.github/workflows/github-release.yml').read_text()
         self.assertIn('files: ${{ github.workspace }}/artifacts/stage/Globulation2/glob2.exe',text)
         self.assertNotIn('files-folder-filter: glob2.exe',text)
+        self.assertIn('files-folder: ${{ github.workspace }}/artifacts/stage/Globulation2\n          files-folder-filter: dll\n',text)
+        self.assertIn("Where-Object Extension -in '.exe', '.dll'",text)
+        self.assertLess(text.index('Timestamp and sign the game executable and its DLLs'),text.index('package_nsis.py'))
         self.assertIn('Install, upgrade and uninstall the final signed installer',text)
         self.assertLess(text.index('Timestamp and sign the final installer'),text.index('Install, upgrade and uninstall the final signed installer'))
 

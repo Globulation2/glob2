@@ -269,20 +269,29 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - name: Timestamp and sign the game executable
+      # Smart App Control and similar code-integrity policies check every module
+      # a process loads, so an unsigned DLL can stop a signed game from starting
+      # (0xc0e90002, "Bad Image").
+      - name: Timestamp and sign the game executable and its DLLs
         uses: azure/trusted-signing-action@29de24bf030cfee71b1ad0207ab4d69e74514a42
         with:
           endpoint: ${{ vars.AZURE_SIGNING_ENDPOINT }}
           signing-account-name: ${{ vars.AZURE_SIGNING_ACCOUNT }}
           certificate-profile-name: ${{ vars.AZURE_CERTIFICATE_PROFILE }}
           files: ${{ github.workspace }}/artifacts/stage/Globulation2/glob2.exe
+          files-folder: ${{ github.workspace }}/artifacts/stage/Globulation2
+          files-folder-filter: dll
+          files-folder-recurse: true
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
       - name: Verify signature and package the signed bytes
         shell: pwsh
         run: |
-          if ((Get-AuthenticodeSignature artifacts/stage/Globulation2/glob2.exe).Status -ne 'Valid') { throw 'Invalid game signature' }
+          $modules = @(Get-ChildItem artifacts/stage/Globulation2 -Recurse -File | Where-Object Extension -in '.exe', '.dll')
+          if (-not ($modules | Where-Object Name -eq 'glob2.exe') -or -not ($modules | Where-Object Extension -eq '.dll')) { throw 'Staged game or DLLs are missing' }
+          $unsigned = @($modules | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne 'Valid' })
+          if ($unsigned) { throw "Invalid game or DLL signature: $($unsigned.Name -join ', ')" }
           choco install nsis --version=3.11 -y --no-progress
           $env:PATH = "${env:ProgramFiles(x86)}/NSIS;$env:PATH"
           python tools/release/package_nsis.py --stage artifacts/stage/Globulation2 --version $env:VERSION --output "artifacts/release-output/glob2-$env:VERSION-windows-x86_64-setup.exe"
