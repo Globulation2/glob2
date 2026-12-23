@@ -8,13 +8,24 @@ using namespace Glob2UI;
 
 CampaignMainMenu::CampaignMainMenu(GAGGUI::ScreenStack &screens) : screens(screens) {}
 
+bool CampaignMainMenu::hasCampaigns()
+{
+	return !CampaignSelectorScreen::available(false).empty() || !CampaignSelectorScreen::available(true).empty();
+}
+
 Element CampaignMainMenu::build(const Presentation &p)
 {
-	return menu("",
-				{{"new", tr("[start new campaign]"), [this] { runCampaignSelection(true); }, true},
-				 {"load", tr("[load campaign]"), [this] { runCampaignSelection(false); }, false, SDLK_RETURN},
-				 {"back", tr("[goto main menu]"), [this] { endExecute(CANCELLED); }, false, SDLK_ESCAPE}},
-				p);
+	// Offer only lists that hold something: an empty one reads as a broken feature.
+	const bool installed = !CampaignSelectorScreen::available(false).empty();
+	const bool started = !CampaignSelectorScreen::available(true).empty();
+	std::vector<MenuAction> choices;
+	if (installed)
+		choices.push_back({"new", tr("[start new campaign]"), [this] { runCampaignSelection(true); }, true,
+						   started ? SDLK_UNKNOWN : SDLK_RETURN});
+	if (started)
+		choices.push_back({"load", tr("[load campaign]"), [this] { runCampaignSelection(false); }, !installed, SDLK_RETURN});
+	choices.push_back({"back", tr("[goto main menu]"), [this] { endExecute(CANCELLED); }, false, SDLK_ESCAPE});
+	return menu("", std::move(choices), p);
 }
 
 void CampaignMainMenu::runCampaignSelection(bool newCampaign)
@@ -28,6 +39,7 @@ void CampaignMainMenu::runCampaignSelection(bool newCampaign)
 						 static_cast<CampaignSelectorScreen &>(selected).getCampaignName(), screens);
 					 if (newCampaign)
 						 menu->setNewCampaign();
-					 screens.push(std::move(menu));
+					 // Starting a campaign saves it, so Load campaign may now apply.
+					 screens.push(std::move(menu), [this](GAGGUI::Screen &, int) { invalidate(); });
 				 });
 }

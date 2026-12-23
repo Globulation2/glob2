@@ -1,6 +1,6 @@
 const {waitForMainMenu}=require('./main-menu');
 const {test,expect}=require('@playwright/test');
-const {clickMainMenu,gameURL,clickControl,clickListRow}=require('./main-menu');
+const {clickMainMenu,clickSettingsDone,gameURL,clickControl,clickListRow}=require('./main-menu');
 const fs=require('node:fs/promises');
 const state=page=>page.evaluate(()=>glob2Diagnostics.snapshot());
 const screen=async(page,name)=>{
@@ -25,6 +25,9 @@ const fixture=require('node:fs').readFileSync(require('node:path').resolve(__dir
 async function campaign(page) {
   // A fixture definition is file input only; all progress and UI changes use real controls.
   await page.evaluate(text=>FS.writeFile('/campaigns/Browser_Test_Campaign.txt',text),fixture);
+  // The main menu offers Campaign when it opens with one installed.
+  await clickMainMenu(page,'settings');await screen(page,'SettingsScreen');
+  await clickSettingsDone(page);await screen(page,'MainMenuScreen');
   await clickMainMenu(page,'campaign');await screen(page,'CampaignMainMenu');
   await clickControl(page,(await stored(page)) ? 'load' : 'new');await screen(page,'CampaignSelectorScreen');
   await clickListRow(page,'campaigns',0);await clickControl(page,'ok');

@@ -801,8 +801,9 @@ int main(int argc, char **argv)
 		if (mode == "isolation") return 0;
 		{
 			FrontendScope scope;
+			// Campaign is absent: the shipped content has none to start.
 			const int actions[] = {
-				MainMenuScreen::CUSTOM,           MainMenuScreen::CAMPAIGN,
+				MainMenuScreen::CUSTOM,
 				MainMenuScreen::LOAD_GAME,        MainMenuScreen::TUTORIAL,
 				MainMenuScreen::PLAY_ONLINE, MainMenuScreen::MULTIPLAYERS_LAN,
 				MainMenuScreen::GAME_SETUP,       MainMenuScreen::EDITOR,

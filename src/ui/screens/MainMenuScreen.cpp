@@ -2,6 +2,7 @@
 // Copyright (C) 2001-2004 Stephane Magnenat & Luc-Olivier de Charrière
 #include "ui/LibraryText.h"
 #include "MainMenuScreen.h"
+#include "CampaignMainMenu.h"
 #include "GlobalContainer.h"
 #include "PortalPolicy.h"
 #include "ProblemReport.h"
@@ -21,7 +22,7 @@
 
 using namespace Glob2UI;
 
-MainMenuScreen::MainMenuScreen() = default;
+MainMenuScreen::MainMenuScreen() : campaigns(CampaignMainMenu::hasCampaigns()) {}
 MainMenuScreen::~MainMenuScreen() = default;
 
 bool MainMenuScreen::offersQuit()
@@ -167,17 +168,19 @@ Element MainMenuScreen::build(const Presentation &p)
 				WrapOptions grid;
 				grid.maxColumns = 2;
 				grid.minChildWidth = 1;
-				content.push_back(wrap(
-					{action("[campaign]", CAMPAIGN, small), action("[load game]", LOAD_GAME, small),
-					 action("[tutorial]", TUTORIAL, small),
-					 button(
-						 "menu/more", tr("[More]"), [this] { showMore(true); }, moreStyle)},
-					grid));
+				std::vector<Element> choices;
+				if (campaigns)
+					choices.push_back(action("[campaign]", CAMPAIGN, small));
+				choices.push_back(action("[load game]", LOAD_GAME, small));
+				choices.push_back(action("[tutorial]", TUTORIAL, small));
+				choices.push_back(button("menu/more", tr("[More]"), [this] { showMore(true); }, moreStyle));
+				content.push_back(wrap(std::move(choices), grid));
 			}
 			else
 			{
 				content.push_back(spacer(p.pt(4)));
-				content.push_back(action("[campaign]", CAMPAIGN, rowStyle));
+				if (campaigns)
+					content.push_back(action("[campaign]", CAMPAIGN, rowStyle));
 				content.push_back(action("[load game]", LOAD_GAME, rowStyle));
 				content.push_back(action("[tutorial]", TUTORIAL, rowStyle));
 				content.push_back(spacer(p.pt(4)));
@@ -252,7 +255,8 @@ Element MainMenuScreen::build(const Presentation &p)
 	if (BuildFeatures::Online && PortalPolicy::onlineSignIn())
 		content.push_back(action("[play online]", PLAY_ONLINE, launch));
 #endif
-	content.push_back(action("[campaign]", CAMPAIGN, launch));
+	if (campaigns)
+		content.push_back(action("[campaign]", CAMPAIGN, launch));
 	content.push_back(action("[load game]", LOAD_GAME, launch));
 	content.push_back(action("[tutorial]", TUTORIAL, launch));
 	content.push_back(spacer(p.pt(compact ? 6 : 12)));

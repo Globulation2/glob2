@@ -4,6 +4,7 @@
 // without a portal.
 #include "HeadlessGlobals.h"
 #include "PortalPolicy.h"
+#include "CampaignMainMenu.h"
 #include "MainMenuScreen.h"
 #include "SettingsScreen.h"
 #include "ui/DiscordCommunity.h"
@@ -15,10 +16,14 @@
 #include "IntroductionOfferScreen.h"
 #include "ScopedEnvironment.h"
 #include <ApplicationHost.h>
+#include <FileManager.h>
+#include <GraphicContext.h>
 #include <ui/Host.h>
 #include <ui/TextLayout.h>
 
 #include <algorithm>
+#include <filesystem>
+#include <fstream>
 #include <string>
 
 namespace
@@ -70,6 +75,24 @@ MenuKeys menuKeys()
 		}
 	return keys;
 }
+
+// Adds a data root holding one campaign (or one started campaign) for one case.
+struct CampaignFixture
+{
+	std::filesystem::path root;
+	explicit CampaignFixture(const char *directory)
+		: root(std::filesystem::temp_directory_path() / (std::string("glob2-campaign-menu-") + directory))
+	{
+		std::filesystem::create_directories(root / directory);
+		std::ofstream(root / directory / "Menu_Test.txt") << "listed by name only";
+		globalContainer->fileManager->addDir(root.string());
+	}
+	~CampaignFixture()
+	{
+		std::error_code ignored;
+		std::filesystem::remove_all(root, ignored);
+	}
+};
 
 // The five ad portals: no links out of the game, no online sign-in.
 constexpr const char *AdPortals[] = {
@@ -160,8 +183,40 @@ TEST_SUITE("PortalMode")
 		CHECK_FALSE(keys.online);
 		CHECK_FALSE(keys.discord);
 		CHECK(keys.custom);
-		CHECK(keys.campaign);
 		CHECK(keys.tutorial);
+	}
+
+	TEST_CASE("the menus offer campaigns only when there is one to start or continue")
+	{
+		glob2test::HeadlessGlobals globals({.loadStrings = true, .profileName = "glob2-campaign-menu"});
+		ScopedPortal portal("");
+		GAGCore::DrawableSurface surface(1, 1);
+		GAGGUI::ScreenStack screens(surface);
+		auto offers = [&](const char *key)
+		{
+			CampaignMainMenu menu(screens);
+			return menu.build(presentation(false))->find(key) != nullptr;
+		};
+		// The shipped content has training lessons but no campaign.
+		CHECK_FALSE(menuKeys().campaign);
+		CHECK(menuKeys().tutorial);
+		CHECK_FALSE(offers("new"));
+		CHECK_FALSE(offers("load"));
+		CHECK(offers("back"));
+		// An installed campaign can be started.
+		{
+			CampaignFixture installed("campaigns");
+			CHECK(menuKeys().campaign);
+			CHECK(offers("new"));
+			CHECK_FALSE(offers("load"));
+		}
+		// A started campaign can be continued, even when it is no longer installed.
+		{
+			CampaignFixture started("games");
+			CHECK(menuKeys().campaign);
+			CHECK_FALSE(offers("new"));
+			CHECK(offers("load"));
+		}
 	}
 
 	TEST_CASE("a portal never offers Quit, whatever it allows")
