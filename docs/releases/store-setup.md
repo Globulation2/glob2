@@ -181,7 +181,10 @@ Epic workflow to the release repository's protected `master` branch. Dispatch
 for packaging and runtime smoke verification only; set `upload=true` to request
 the credential-bearing Dev upload after those checks pass. Its preflight checks the public
 tag and version, then records the exact public source commit. The packaging
-and smoke-test jobs check out that commit and have no Epic credentials. The
+and smoke-test jobs check out that commit and have no Epic credentials. Between
+them, the `sign` job signs `glob2.exe` and every bundled DLL through the
+`windows-signing` environment, so each run needs that approval even with
+`upload=false`. The smoke test and upload use only the signed candidate. The
 upload job verifies every staged file against a
 SHA-256 manifest before it receives the BPT secret through the `epic-dev`
 environment. The workflow uploads to Epic **Dev** only. In the portal's
