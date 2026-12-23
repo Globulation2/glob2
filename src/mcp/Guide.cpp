@@ -99,7 +99,7 @@ introduction_offer: shown on a new profile's first launch; intro/start begins th
   introduction lesson, intro/menu goes to the main menu.
 main_menu: buttons Custom game (menu/3), Play online (menu/4), Campaign (menu/0),
   Load game (menu/2), Tutorial (menu/1), LAN Game (menu/5), Settings (menu/6),
-  Editor (menu/7), Credits (menu/8).
+  Editor (menu/7), Credits (menu/8). Campaign appears only when one is installed or started.
 Online: with the MCP server enabled, quick match searches only the server's MCP
   queues, so you meet other players who have MCP enabled, never players without it.
   Online matches refuse game_* and hive_* tools; drive them with ui_* tools.

@@ -13,6 +13,8 @@ class CampaignSelectorScreen : public Glob2UI::Screen
 	explicit CampaignSelectorScreen(bool isSelectingSave = false);
 	Glob2UI::Element build(const Glob2UI::Presentation &presentation) override;
 	std::string getCampaignName() const;
+	//! Campaigns the player can choose: installed ones, or started ones when saved is true.
+	static std::vector<std::string> available(bool saved);
 
 	enum
 	{

@@ -42,8 +42,8 @@ test('menu presentation survives a match and nested menus',async({page},info)=>{
   await page.screenshot({path:info.outputPath('custom-return.png')});
   await expect.poll(()=>colonyVisible(page)).toBe(true);
   await page.locator('#canvas').press('Escape',{delay:80});await screen(page,'MainMenuScreen');
-  await clickMainMenu(page,'campaign');await screen(page,'CampaignMainMenu');
-  await page.screenshot({path:info.outputPath('campaign-after-game.png')});
+  await clickMainMenu(page,'tutorial');await screen(page,'LessonCatalogScreen');
+  await page.screenshot({path:info.outputPath('tutorial-after-game.png')});
   await expect.poll(()=>colonyVisible(page)).toBe(true);
 });
 

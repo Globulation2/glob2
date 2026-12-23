@@ -60,12 +60,12 @@ On iPhone and iPad, play in portrait or landscape, with separate touch layouts f
 **Version notes for the first public iOS version**
 
 Globulation 2 comes to iPhone and iPad with touch controls, single-player
-strategy gameplay, maps, campaigns, and a map editor.
+strategy gameplay, maps, tutorial lessons, and a map editor.
 
 **App Review notes**
 
-No account is needed to start a single-player game. From the main menu, choose a
-single-player game or campaign, select a map, and play with touch controls.
+No account is needed to start a single-player game. From the main menu, choose
+Custom game or Tutorial, select a map or lesson, and play with touch controls.
 Network play is optional; local network permission is requested only when using
 local multiplayer. Please test landscape and portrait layouts, save/load, and
 background/restore.

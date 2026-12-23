@@ -56,6 +56,8 @@ class MainMenuScreen : public Glob2UI::Screen
 	void loadWordmark(int width);
 	void showMore(bool value);
 	bool more = false;
+	// Read once: the main menu is rebuilt on every return to it.
+	const bool campaigns;
 	int wordmarkWidth = 0;
 	unsigned wordmarkTheme = 0;
 };

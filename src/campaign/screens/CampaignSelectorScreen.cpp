@@ -10,10 +10,16 @@ using namespace Glob2UI;
 CampaignSelectorScreen::CampaignSelectorScreen(bool isSelectingSave)
 	: directory(isSelectingSave ? "games" : "campaigns")
 {
-	names = listFiles(directory, "txt");
-    // Keep retired campaign progress on disk without offering broken launch links,
-    // including installations upgraded in place with stale packaged files.
-    std::erase(names, "Tutorial_Campaign");
+	names = available(isSelectingSave);
+}
+
+std::vector<std::string> CampaignSelectorScreen::available(bool saved)
+{
+	auto names = listFiles(saved ? "games" : "campaigns", "txt");
+	// Keep retired campaign progress on disk without offering broken launch links,
+	// including installations upgraded in place with stale packaged files.
+	std::erase(names, "Tutorial_Campaign");
+	return names;
 }
 
 void CampaignSelectorScreen::select(int index)

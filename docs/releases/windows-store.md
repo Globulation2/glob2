@@ -154,8 +154,8 @@ product's `Main` branch before submitting for certification:
    the Windows client offers digital purchases or links to checkout; a free base
    game alone does not settle those answers. Do not equate a developer audience
    policy with an IARC rating.
-5. **Additional Testing Information:** explain offline single-player, campaigns,
-   editor, save/load, guest online play and LAN testing. Guest online play does not
+5. **Additional Testing Information:** explain offline single-player, tutorial
+   lessons, editor, save/load, guest online play and LAN testing. Guest online play does not
    require an email/password; do not supply administrator or publishing credentials
    to reviewers. Verify these instructions against the candidate build.
 6. **Review and submit:** check the exact package/version, listing, rating, pricing,
