@@ -1,0 +1,1 @@
+Maintenance release that keeps the version number in step with the Windows version, which gets a startup fix. No gameplay changes on Android.
