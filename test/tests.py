@@ -64,6 +64,7 @@ ENGINE_TESTS = [
     # SDL driver/device fixtures run in their own engine-test process.
     '#src/audio/SoundMixerTrackSelectionHarness.cpp',
     ('#src/ui/screens/MusicScreensTest.cpp', dict(cxxflags=['-fno-access-control'])),
+    '#src/ui/screens/CreditScreenTest.cpp',
     '#src/ai/numbi/NumbiObservationTest.cpp',
     ('#src/ai/warrush/WarrushObservationTest.cpp', dict(cxxflags=['-fno-access-control'])),
     '#src/ai/engine/AIPipelineTest.cpp',

@@ -35,6 +35,7 @@ set(GLOB2_ENGINE_TESTS_0_SOURCES
     src/audio/MusicSetTest.cpp
     src/audio/MusicStreamTest.cpp
     src/audio/SoundMixerTrackSelectionHarness.cpp
+    src/ui/screens/CreditScreenTest.cpp
     src/ai/numbi/NumbiObservationTest.cpp
     src/ai/engine/AIPipelineTest.cpp
     src/engine/sim/snapshot/SnapshotChecksumTest.cpp
@@ -1331,6 +1332,7 @@ set(GLOB2_ANDROID_ENGINE_TESTS_0_SOURCES
     src/audio/MusicSetTest.cpp
     src/audio/MusicStreamTest.cpp
     src/audio/SoundMixerTrackSelectionHarness.cpp
+    src/ui/screens/CreditScreenTest.cpp
     src/ai/numbi/NumbiObservationTest.cpp
     src/ai/engine/AIPipelineTest.cpp
     src/engine/sim/snapshot/SnapshotChecksumTest.cpp
