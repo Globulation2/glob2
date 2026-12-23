@@ -644,15 +644,19 @@ void Recorder::Impl::run(Options options)
 		{
 			std::deque<Frame> incoming;
 			std::deque<Event> pending;
+			// A failure also records a stop time. Read it with the failure check, or an
+			// abort between the two would finalize and publish the failed recording.
+			std::int64_t stopTime = 0;
 			{
 				std::lock_guard lock(mutex);
 				if (state == State::Failed) throw std::runtime_error(error);
 				incoming.swap(frames); pending.swap(events);
+				stopTime = stoppedAt;
 			}
 			const auto before = session.queuedFrames()+incoming.size();
 			bool haveFrame = !incoming.empty();
 			for (auto &frame : incoming) session.frame(std::move(frame));
-			if (stoppedAt) session.stop(stoppedAt);
+			if (stopTime) session.stop(stopTime);
 			if (!primed && haveFrame) { session.step(now()); primed = true; }
 			for (const auto &e : pending) session.event(e.time,e.kind,e.value);
 			// Audio may arrive faster than this worker can encode under pressure.
