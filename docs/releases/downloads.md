@@ -243,6 +243,9 @@ releases and GitHub's latest stable release. Only numeric game version tags are
 included; drafts and evidence releases are excluded. Previews are labelled
 separately. Release notes and available downloads link to the exact public
 release; these links do not attest to package qualification or store availability.
+**Download and Install** also names the latest stable release's source archive,
+`glob2-VERSION.tar.gz`, when the release has that asset: distribution version
+checkers read the file name from that page (Arch's looks for `glob2-VERSION.tar`).
 Surrounding translations, editorial text and historical material are preserved.
 
 Preview without credentials:

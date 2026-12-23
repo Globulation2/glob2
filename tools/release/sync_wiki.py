@@ -96,17 +96,35 @@ def entry(release):
     return f"* [{REPO}/releases/tag/{tag} {tag}] — {release['published_at'][:10]} ({status}; release notes and available downloads)"
 
 
+def source_archive(inventory, tag):
+    """The wiki link to a release's source archive, or '' when it has none.
+
+    Distribution version checkers read the file name from this page (Arch's looks
+    for glob2-VERSION.tar), so it must be spelled out, not only linked through the
+    release. Name and address are built from the validated tag, never from GitHub's text.
+    """
+    name = f"glob2-{tag.removeprefix('v')}.tar.gz"
+    for release in inventory:
+        if release['tag_name'] == tag:
+            assets = release.get('assets')
+            if isinstance(assets, list) and any(isinstance(a, dict) and a.get('name') == name for a in assets):
+                return f'[{REPO}/releases/download/{tag}/{name} {name}]'
+    return ''
+
+
 def render(title, inventory, latest):
     stable = [r for r in inventory if not r.get('prerelease')]
     previews = [r for r in inventory if r.get('prerelease')]
     if title == 'Download and Install':
+        archive = source_archive(inventory, latest)
         lines = ['== Current downloads ==',
                  f"Latest stable release: '''[{REPO}/releases/tag/{latest} {latest}]'''.",
                  '[https://glob2.online/ Current website and downloads] · '
                  '[https://app.glob2.online/ Play in your browser]',
                  'See the linked release for its available packages and notes. Platform availability varies by release.',
                  'Source code: [[Git|current repository and build instructions]] · '
-                 f'[{REPO}/tree/{latest} source for {latest}].',
+                 f'[{REPO}/tree/{latest} source for {latest}]'
+                 + (f' · source archive {archive}.' if archive else '.'),
                  '=== Public previews ===']
         lines += [entry(r) for r in previews] or ['No public versioned previews are currently listed.']
         lines += ['See [[Changes]] and [[Older Releases]] for release history.']

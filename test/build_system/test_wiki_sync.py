@@ -42,6 +42,29 @@ class WikiSyncTest(unittest.TestCase):
         self.assertIn('(preview;', text)
         self.assertFalse(sync.TAG.fullmatch('v0.11.4.0\n{{bad}}'))
 
+    def test_download_page_names_the_source_archive_for_version_checkers(self):
+        # Arch's nvchecker reads this page for glob2-([\d.]+).tar and takes the newest.
+        import re
+        binary = 'glob2-0.11.4.0-linux-x86_64-ubuntu22.04.tar.gz'
+        stable = release(assets=[{'name': binary}, {'name': 'glob2-0.11.4.0.tar.gz'}])
+        preview = release('v0.11.9.0', assets=[{'name': 'glob2-0.11.9.0.tar.gz'}]); preview['prerelease'] = True
+        text = sync.render('Download and Install', [preview, stable], stable['tag_name'])
+        self.assertIn('[https://github.com/Globulation2/glob2/releases/download/v0.11.4.0/glob2-0.11.4.0.tar.gz '
+                      'glob2-0.11.4.0.tar.gz]', text)
+        self.assertEqual(set(re.findall(r'glob2-([\d.]+).tar', text)), {'0.11.4.0'})
+        self.assertNotIn(binary, text)
+        for other in ('Changes', 'Older Releases'):
+            self.assertNotIn('.tar', sync.render(other, [preview, stable], stable['tag_name']))
+
+    def test_no_source_archive_link_without_that_exact_asset(self):
+        for assets in (None, 'glob2-0.11.4.0.tar.gz', [], [{'name': 'glob2-0.11.4.0.tar.gz.sig'}],
+                       [{'name': '[[File:bad]] glob2-0.11.4.0.tar.gz'}], ['glob2-0.11.4.0.tar.gz']):
+            stable = release(assets=assets)
+            text = sync.render('Download and Install', [stable], stable['tag_name'])
+            self.assertNotIn('.tar', text)
+            self.assertNotIn('bad', text)
+            self.assertIn('source for v0.11.4.0].', text)
+
     def test_preserve_editorial_content_and_repeat_noop(self):
         text = 'translations\n' + sync.BEGIN + '\nold\n' + sync.END + '\nhistory'
         generated = sync.BEGIN + '\nnew\n' + sync.END
