@@ -793,11 +793,13 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		for (int s = 0; s < 6; ++s)
 			deck.insert(deck.end(), cards[s], suits[s]);
 		c.shuffle(deck.begin(), deck.end(), "hedgerow-deck");
-		// No wheat field is dealt beside a home: every home's food beside it is its slot's alone.
+		// A wheat card dealt beside a home moves on to a later field that is not, while there is
+		// one: every home's food beside it should be its slot's alone. A small country, where
+		// every field lies beside some home, keeps its wheat fields where they fell.
 		for (int k = 0; k < total; ++k)
 		{
 			if (deck[k] == Field::Wheat && besideHome[remaining[k]])
-				for (int j = 0; j < total; ++j)
+				for (int j = k + 1; j < total; ++j)
 					if (deck[j] != Field::Wheat && !besideHome[remaining[j]])
 					{
 						std::swap(deck[k], deck[j]);
@@ -916,7 +918,7 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 			for (int i : tilesOf[cell])
 			{
 				const int x = t.remainderX(i), y = i / t.w;
-				if (openGround[i] && room[i] > 3 && fromHedge[i] > 4 && x % 7 == 3 && y % 6 == 2)
+				if (openGround[i] && room[i] > 3 && fromHedge[i] > 4 && x % 6 == 3 && y % 5 == 2)
 					L.fruit.push_back({x, y, fruitKind});
 			}
 			break;
@@ -1210,7 +1212,7 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 	c.telemetry.measure("hedgerow.stone.home", homeStone);
 	c.telemetry.measure("hedgerow.stone.crofts", croftStone);
 	int fruit = 0;
-	const int perTree = int(scaledCount(2, o.fruit));
+	const int perTree = int(scaledCount(4, o.fruit));
 	if (perTree > 0)
 		for (const FruitSeed &f : L.fruit)
 		{
