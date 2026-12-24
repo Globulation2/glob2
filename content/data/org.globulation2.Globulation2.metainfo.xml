@@ -1257,6 +1257,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.11.9.8" date="2026-12-23">
+      <description>
+        <p>The colony behind the menus now moves as smoothly as a match, and the building icons are redrawn from the HD art. Classic theme buttons are sharp again, the credits globules run across the screen, and Settings shows the game version. The Campaign button is hidden until there is a campaign to play; the training lessons are under Tutorial.</p>
+      </description>
+    </release>
     <release version="0.11.9.7" date="2026-12-23">
       <description>
         <p>Every program file in the Windows version is now digitally signed. This should fix the game failing to start on Windows computers that block unsigned files. Other platforms are unchanged.</p>
