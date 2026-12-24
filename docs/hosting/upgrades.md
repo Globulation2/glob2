@@ -42,6 +42,10 @@ one command, in an order that never leaves a half-upgraded instance:
    are installed with their available precompressed copies. Localized launchers
    install `i18n.js` and every supported translation catalog before the HTML;
    incomplete localization inputs are rejected before changing the served client.
+5. **Image cleanup:** the deployment's images that no container uses are removed,
+   except the `:previous` rollback copies, so releases do not fill the disk.
+   This covers the repositories Compose uses and `GLOB2_IMAGE_REGISTRY`; other
+   images on the host are left alone, and a failed cleanup does not fail the upgrade.
 
 If the new stack does not become healthy, the script starts the `:previous`
 images of the previous revision again, recreating containers to restore network
