@@ -667,8 +667,6 @@ add_library(usl STATIC ${GLOB2_USL_SOURCES})
 if(darwin)
   list(TRANSFORM GLOB2_GAG_DARWIN_SOURCES PREPEND "${GLOB2_ROOT}/")
   list(APPEND GLOB2_GAG_SOURCES ${GLOB2_GAG_DARWIN_SOURCES})
-  set_source_files_properties("${GLOB2_ROOT}/libs/gag/src/AppleSignInPage.mm" PROPERTIES
-    COMPILE_OPTIONS -fobjc-arc SKIP_PRECOMPILE_HEADERS ON)
 endif()
 add_library(gag STATIC ${GLOB2_GAG_SOURCES})
 if(GLOB2_SYSTEM_FFMPEG)
