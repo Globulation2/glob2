@@ -70,6 +70,12 @@ constexpr int kWheatWeights[] = {12, 26, 42};
 constexpr int kCopseWeight = 20, kPastureWeight = 18, kOrchardWeight = 14, kQuarryWeight = 14,
 			  kPondWeight = 16;
 // Home crops kept at 0% abundance, and what the amounts scale on top of them.
+// What a field is worth as food to the homes round it, per tile, when the deal is balanced: loam
+// under wheat, a brook's wheat band, a pond meadow's shore, a copse pond's glades.
+constexpr int kWheatFood = 8, kMeadowFood = 3, kPondFood = 3, kCopseFood = 1;
+// The walk at which a field is worth half as much to a home (the worth falls with its cube, so
+// the fields beside a home decide its share), and the most swaps a deal is given.
+constexpr int kFoodReach = 40, kDealSwaps = 16;
 constexpr int kHomeWheat = 48, kHomeWood = 24, kHomeWheatExtra = 32, kHomeWoodExtra = 16;
 constexpr int kHomeStone = 3, kCroftStone = 4;
 
@@ -700,6 +706,53 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 			}
 	}
 
+	// How far each home walks to each field: to its nearest open gate. The deal below is balanced
+	// on it.
+	std::vector<std::vector<int>> fieldWalk(teams, std::vector<int>(cells, -1));
+	{
+		const std::vector<unsigned char> walkable = walkableTiles(L.terrain, t);
+		for (int k = 0; k < teams; ++k)
+		{
+			const std::vector<int> steps =
+				stepsFrom(t, tileMask(t, {centreTile(L.starts[k])}), walkable);
+			for (int e = 0; e < int(g.edges.size()); ++e)
+			{
+				const int d = steps[t.at(int(gateAt[e].x), int(gateAt[e].y))];
+				if (!open[e] || d < 0)
+					continue;
+				for (int cell : g.edges[e].cells)
+					if (fieldWalk[k][cell] < 0 || d < fieldWalk[k][cell])
+						fieldWalk[k][cell] = d;
+			}
+		}
+	}
+	// A home's share of the country's food: every food field's worth, falling off with the walk to
+	// it. The deal is judged by the poorest home's share against the richest's.
+	const auto foodBalance = [&](const std::vector<Field> &kind)
+	{
+		double least = 1e300, most = 0;
+		for (int k = 0; k < teams; ++k)
+		{
+			double food = 0;
+			for (int cell = 0; cell < cells; ++cell)
+			{
+				const int worth = kind[cell] == Field::Wheat	? kWheatFood
+								  : kind[cell] == Field::Meadow ? kMeadowFood
+								  : kind[cell] == Field::Pond	? kPondFood
+								  : kind[cell] == Field::Copse	? kCopseFood
+																: 0;
+				const int d = fieldWalk[k][cell];
+				if (worth == 0 || d < 0)
+					continue;
+				const double far = d / double(kFoodReach);
+				food += worth * double(cellTiles[cell]) / (1.0 + far * far * far);
+			}
+			least = std::min(least, food);
+			most = std::max(most, food);
+		}
+		return most > 0 ? least / most : 1.0;
+	};
+
 	// The kinds. Fields the brook runs through are water meadows. Every home then takes the same
 	// kinds beside it, slot by slot, from its free neighbours (those through a gate first); a meadow
 	// already beside a home is its wheat. The rest are dealt from a shuffled deck.
@@ -722,8 +775,6 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 				for (int edge : g.cells[home].edges)
 				{
 					const int next = g.other(edge, home);
-					if (slot == Field::Wheat && L.kind[next] == Field::Meadow)
-						has = true;
 					if (L.kind[next] != Field::Count)
 						continue;
 					const int rank = (laned[edge] ? 0 : open[edge] ? 1 : 2) * cells + next;
@@ -793,20 +844,40 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		for (int s = 0; s < 6; ++s)
 			deck.insert(deck.end(), cards[s], suits[s]);
 		c.shuffle(deck.begin(), deck.end(), "hedgerow-deck");
-		// A wheat card dealt beside a home moves on to a later field that is not, while there is
-		// one: every home's food beside it should be its slot's alone. A small country, where
-		// every field lies beside some home, keeps its wheat fields where they fell.
 		for (int k = 0; k < total; ++k)
-		{
-			if (deck[k] == Field::Wheat && besideHome[remaining[k]])
-				for (int j = k + 1; j < total; ++j)
-					if (deck[j] != Field::Wheat && !besideHome[remaining[j]])
-					{
-						std::swap(deck[k], deck[j]);
-						break;
-					}
 			L.kind[remaining[k]] = deck[k];
+		// Balance the deal: swap the pair of dealt fields that most evens the homes' food, until
+		// no swap helps. The shuffle still decides the country; the swaps only move its food
+		// fields so that no home is left with all of them or none.
+		double balance = foodBalance(L.kind);
+		L.telemetry.measure("hedgerow.deal.food-balance.shuffled", balance);
+		int swaps = 0;
+		for (; swaps < kDealSwaps; ++swaps)
+		{
+			int bestA = -1, bestB = -1;
+			double best = balance + 1e-9;
+			for (int a = 0; a < total; ++a)
+				for (int b = a + 1; b < total; ++b)
+				{
+					if (L.kind[remaining[a]] == L.kind[remaining[b]])
+						continue;
+					std::swap(L.kind[remaining[a]], L.kind[remaining[b]]);
+					const double tried = foodBalance(L.kind);
+					std::swap(L.kind[remaining[a]], L.kind[remaining[b]]);
+					if (tried > best)
+					{
+						best = tried;
+						bestA = a;
+						bestB = b;
+					}
+				}
+			if (bestA < 0)
+				break;
+			std::swap(L.kind[remaining[bestA]], L.kind[remaining[bestB]]);
+			balance = best;
 		}
+		L.telemetry.measure("hedgerow.deal.swaps", swaps);
+		L.telemetry.measure("hedgerow.deal.food-balance", balance);
 	}
 	std::vector<int> kinds(int(Field::Count), 0);
 	for (int cell = 0; cell < cells; ++cell)
@@ -1072,6 +1143,31 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 						  p.tiles.end());
 	}
 	L.fertility = cropGrowthField(L.terrain, t);
+	// What the deal came to: the crop growth each home can walk to, in full-fertility tiles, on the
+	// finished ground. The deal is balanced on a guess made before the fields were drawn; this is
+	// the measure of it.
+	{
+		const std::vector<unsigned char> walkable = walkableTiles(L.terrain, t);
+		for (const int reach : {48, 96})
+		{
+			double least = 1e300, most = 0;
+			for (int k = 0; k < teams; ++k)
+			{
+				const std::vector<int> steps =
+					stepsFrom(t, tileMask(t, {centreTile(L.starts[k])}), walkable);
+				double yield = 0;
+				for (int i = 0; i < n; ++i)
+					if (steps[i] >= 0 && steps[i] <= reach &&
+						(L.terrain[i] == GRASS || L.terrain[i] == LOAM))
+						yield += L.fertility.at(t.remainderX(i), i / t.w) / 65536.0;
+				least = std::min(least, yield);
+				most = std::max(most, yield);
+			}
+			const std::string key = "hedgerow.homes.yield-" + std::to_string(reach);
+			L.telemetry.measure(key + ".least", least);
+			L.telemetry.measure(key + ".most", most);
+		}
+	}
 
 	// The looks: one per rule. Grass is lush in the tended fields and plain in pasture and crofts.
 	L.paint = L.terrain;
