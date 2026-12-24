@@ -101,7 +101,9 @@ Declared Age Range with an age gate of 13 (`platforms/apple/AgeSignal.swift`), a
 the Google Play build asks Play Age Signals (`PlayAgeSignals.java`: sharing access
 first, then the range; Play shares ranges only in some regions and with the
 player's or a parent's consent); otherwise, or
-when that is declined or unavailable, the game shows its own question (under 13,
+when that is declined, unavailable or unanswered after 8 seconds (time with the
+system's own sheet in front does not count, and a later answer is dropped), the
+game shows its own question (under 13,
 13 or over, Not now). "Not now" keeps the band unknown and asks again next time.
 Without social features the game hides LAN and online room chat and in-match
 chat (sending and showing), records and plays no voice chat, and the MCP

@@ -62,7 +62,7 @@ struct Local
 // What a platform age request reported.
 enum class Signal
 {
-	Unavailable, // no such API here, too old an OS, or an error: ask the question
+	Unavailable, // no such API here, too old an OS, an error, or no answer: ask the question
 	Declined,    // the player or a parent chose not to share: ask the question
 	Under13,
 	ThirteenPlus,
@@ -134,10 +134,25 @@ bool chatAllowedNow();
 
 // The platform age request of this build. Calls done(signal) once, possibly
 // later from the game thread's poll (pollPlatformSignal). Builds without a
-// platform signal report Unavailable at once.
+// platform signal report Unavailable at once. So does a request that goes
+// unanswered for PLATFORM_SIGNAL_LIMIT with the game in front of the player: the
+// limit starts over while the system's own age sheet (or anything else) covers the
+// game. An answer after that is dropped, and until it comes further requests
+// report Unavailable at once.
 void requestPlatformSignal(std::function<void(Signal)> done);
-// Delivers a pending platform answer on the calling (game) thread.
+inline constexpr std::uint64_t PLATFORM_SIGNAL_LIMIT = 8000; // milliseconds
+// Delivers a pending platform answer, or the end of the wait for one, on the
+// calling (game) thread; called every frame.
 void pollPlatformSignal();
+// Replaces the platform's request, "is its sheet showing" and clock (tests), and
+// forgets any request in progress. An empty one restores the build's own.
+struct PlatformRequest
+{
+	std::function<void(void (*done)(int))> request;
+	std::function<bool()> showing;
+	std::function<std::uint64_t()> now; // milliseconds, never going back
+};
+void setPlatformRequest(PlatformRequest value);
 // The Source a platform signal of this build reports as (Apple, GooglePlay or None).
 Source platformSource();
 }

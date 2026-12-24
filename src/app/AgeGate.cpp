@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "AgeGate.h"
 
+#include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <mutex>
 #include <utility>
 #include <vector>
@@ -9,20 +11,33 @@
 // The platform age request. The App Store builds for iOS/iPadOS and macOS link
 // platforms/apple/AgeSignal.swift, and Android links platforms/mobile/android/AgeSignal.cpp
 // (Play Age Signals in the Google Play build), which define this symbol; it asks Declared Age
-// Range with an age gate of 13 and calls back exactly once with 0 unavailable,
-// 1 declined, 2 under 13, 3 aged 13 or over, on any thread. Everywhere else the
-// weak default below reports "unavailable".
+// Range with an age gate of 13 and calls back at most once with 0 unavailable,
+// 1 declined, 2 under 13, 3 aged 13 or over, on any thread. The system may never
+// answer, so pollPlatformSignal limits the wait. Everywhere else the weak default
+// below reports "unavailable".
 extern "C" void glob2_request_age_range(void (*done)(int));
+// Whether something the player has to deal with first, such as the system's own age
+// sheet, is in front of the game. Defined beside glob2_request_age_range and called
+// on the game thread while a request is unanswered.
+extern "C" bool glob2_age_range_showing();
 
 #if defined(__APPLE__) || defined(__ANDROID__)
 extern "C" __attribute__((weak)) void glob2_request_age_range(void (*done)(int))
 {
 	done(0);
 }
+extern "C" __attribute__((weak)) bool glob2_age_range_showing()
+{
+	return false;
+}
 #else
 extern "C" void glob2_request_age_range(void (*done)(int))
 {
 	done(0);
+}
+extern "C" bool glob2_age_range_showing()
+{
+	return false;
 }
 #endif
 
@@ -159,7 +174,36 @@ std::uint64_t matchToken = 0;
 std::mutex signalMutex;
 std::vector<std::function<void(Signal)>> waiting;
 std::optional<Signal> arrived;
-bool requesting = false;
+enum class Request
+{
+	None,
+	Waiting,
+	Abandoned, // past the limit and still unanswered: its answer will be dropped
+};
+Request request = Request::None;
+std::uint64_t waited = 0; // milliseconds with the game in front of the player
+std::uint64_t lastPoll = 0;
+
+// The most one poll adds to the wait: time in which the game did not run (it was
+// suspended, or behind the system's sheet) is not time the player spent waiting.
+constexpr std::uint64_t LONGEST_STEP = 250;
+
+PlatformRequest defaultPlatform()
+{
+	return {[](void (*done)(int)) { glob2_request_age_range(done); }, [] { return glob2_age_range_showing(); },
+			[] {
+				return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(
+													  std::chrono::steady_clock::now().time_since_epoch())
+													  .count());
+			}};
+}
+
+// Used on the game thread only.
+PlatformRequest &platform()
+{
+	static PlatformRequest value = defaultPlatform();
+	return value;
+}
 
 Signal signalOf(int code)
 {
@@ -179,7 +223,10 @@ Signal signalOf(int code)
 void platformAnswered(int code)
 {
 	std::lock_guard<std::mutex> lock(signalMutex);
-	arrived = signalOf(code);
+	if (request == Request::Waiting && !arrived)
+		arrived = signalOf(code);
+	else if (request == Request::Abandoned)
+		request = Request::None; // too late to use; the next request may ask again
 }
 }
 
@@ -259,15 +306,30 @@ Source platformSource()
 
 void requestPlatformSignal(std::function<void(Signal)> done)
 {
-	bool start = false;
+	bool start = false, abandoned = false;
 	{
 		std::lock_guard<std::mutex> lock(signalMutex);
-		waiting.push_back(std::move(done));
-		if (!requesting)
-			start = requesting = true;
+		abandoned = request == Request::Abandoned;
+		if (!abandoned)
+			waiting.push_back(std::move(done));
+		if (request == Request::None)
+		{
+			start = true;
+			request = Request::Waiting;
+			waited = 0;
+			lastPoll = platform().now();
+		}
+	}
+	// The system still owes an answer: do not stack a second request on it, or make
+	// the player wait for it again.
+	if (abandoned)
+	{
+		if (done)
+			done(Signal::Unavailable);
+		return;
 	}
 	if (start)
-		glob2_request_age_range(&platformAnswered);
+		platform().request(&platformAnswered);
 	pollPlatformSignal();
 }
 
@@ -277,15 +339,38 @@ void pollPlatformSignal()
 	Signal signal = Signal::Unavailable;
 	{
 		std::lock_guard<std::mutex> lock(signalMutex);
-		if (!arrived)
+		if (request != Request::Waiting)
 			return;
-		signal = *arrived;
-		arrived.reset();
-		requesting = false;
+		if (arrived)
+		{
+			signal = *arrived;
+			arrived.reset();
+			request = Request::None;
+		}
+		else
+		{
+			const auto now = platform().now();
+			waited += std::min(now - lastPoll, LONGEST_STEP);
+			lastPoll = now;
+			if (platform().showing())
+				waited = 0;
+			if (waited < PLATFORM_SIGNAL_LIMIT)
+				return;
+			request = Request::Abandoned;
+		}
 		ready.swap(waiting);
 	}
 	for (auto &callback : ready)
 		if (callback)
 			callback(signal);
+}
+
+void setPlatformRequest(PlatformRequest value)
+{
+	std::lock_guard<std::mutex> lock(signalMutex);
+	platform() = value.request ? std::move(value) : defaultPlatform();
+	waiting.clear();
+	arrived.reset();
+	request = Request::None;
 }
 }
