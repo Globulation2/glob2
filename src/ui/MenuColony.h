@@ -30,6 +30,7 @@ private:
 	Uint64 worldTickTime = 0;
 	Uint64 lastTime = 0, pending = 0; // pending is accumulated nanoseconds
 	bool clockStarted = false;
+	bool stepping = false; // a step has run since the clock started: units move between ticks
 	bool terrainCompleted = false; // the first frame finishes its terrain before showing
 	int centerX = 0, centerY = 0;
 };

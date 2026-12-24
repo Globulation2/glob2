@@ -151,6 +151,17 @@ void Screen::beforePaint()
 		GAGGUI::Style::style->onFrame();
 }
 
+Uint32 Screen::executionDelay(Uint32 now, Uint32 fallback)
+{
+	const Uint32 delay = UIScreen::executionDelay(now, fallback);
+#ifndef __EMSCRIPTEN__
+	// Browser hosts keep their timer cadence: their painting has its own chain.
+	if (FrontendTheme::current && FrontendTheme::current->colonyLive() && globalContainer->gfx)
+		return std::min(delay, GAGCore::pacedScreenWait(globalContainer->gfx->renderFrameWait()));
+#endif
+	return delay;
+}
+
 Dialog::Dialog() : UIDialog(themeFor(Surface::Frontend)) {}
 
 InGameDialog::InGameDialog(Surface surface) : UIDialog(themeFor(surface)) {}

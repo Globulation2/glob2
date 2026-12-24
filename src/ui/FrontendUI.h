@@ -139,6 +139,10 @@ class Screen : public UIScreen
   protected:
 	void paintBackground(Canvas &canvas) override;
 	void beforePaint() override;
+	// The live colony backdrop moves every frame, so while it shows, native hosts
+	// draw these screens at the render pacer's rate, like a running game. Screens
+	// with their own delay (the loading screens) keep it.
+	Uint32 executionDelay(Uint32 now, Uint32 fallback) override;
 	// Whether the content sits on a paper panel; menus and forms do, full-window views do not.
 	virtual bool panel() const { return true; }
 	// Menus read larger on big desktop windows while the interface scale follows the

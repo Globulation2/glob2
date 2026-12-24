@@ -51,6 +51,11 @@ void FrontendTheme::releaseColony()
 	colony->unload();
 	attempted = false;
 }
+bool FrontendTheme::colonyLive() const
+{
+	return Glob2UI::frontendTheme().backdrop.kind == GAGGUI::ui::Backdrop::Kind::Colony &&
+		colony->ready();
+}
 void FrontendTheme::syncPalette()
 {
 	const auto &palette = Glob2UI::frontendTheme().palette;
