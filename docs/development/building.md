@@ -37,7 +37,7 @@ sudo apt-get install -y git g++-13 python3 python3-venv ninja-build pkg-config c
   libfreetype-dev libpng-dev libjpeg-dev libx11-dev libxext-dev libxcursor-dev libxi-dev \
   libxrandr-dev libxss-dev libxtst-dev libasound2-dev libpulse-dev libwayland-dev libxkbcommon-dev \
   libopusfile-dev libopus-dev libogg-dev libspeex-dev libboost-dev libssl-dev zlib1g-dev \
-  libfribidi-dev libpcre3-dev libgl1-mesa-dev libglu1-mesa-dev libepoxy-dev \
+  libfribidi-dev libgl1-mesa-dev libglu1-mesa-dev libepoxy-dev \
   libgl1-mesa-dri xvfb xauth openbox x11-utils
 python3 buildsys/sdl3_dependencies.py --prefix build/sdl3/prefix --work build/sdl3/sources --jobs 2
 export GLOB2_SDL3_PREFIX="$PWD/build/sdl3/prefix"
@@ -48,21 +48,16 @@ python3 tools/dev_build.py CXX=g++-13 --build=build/local-dev
 
 ### Windows
 
-Use the MSYS2 **MINGW64** shell, matching the native Windows workflow. Keep the repository in a path without spaces for upstream dependency tools. MSYS2 is [retiring MINGW64](https://www.msys2.org/news/) and has dropped some packages from it, so the second `pacman` command installs those from its signed archive.
+Use the MSYS2 **UCRT64** shell, matching the native Windows workflow. MSYS2 is [retiring MINGW64](https://www.msys2.org/news/), and the two environments use different C runtimes, so delete `build/` when moving a checkout from a MINGW64 shell: libraries built there must not be linked into a UCRT64 build. The Universal C Runtime is part of Windows 10 and later. Keep the repository in a path without spaces for upstream dependency tools.
 
 ```sh
-pacman -S --needed git make mingw-w64-x86_64-toolchain mingw-w64-x86_64-pkgconf \
-  mingw-w64-x86_64-python mingw-w64-x86_64-ninja mingw-w64-x86_64-cmake \
-  mingw-w64-x86_64-freetype mingw-w64-x86_64-opus \
-  mingw-w64-x86_64-libogg mingw-w64-x86_64-speex mingw-w64-x86_64-zlib \
-  mingw-w64-x86_64-fribidi mingw-w64-x86_64-openssl \
-  mingw-w64-x86_64-libepoxy mingw-w64-x86_64-libsystre \
-  mingw-w64-x86_64-nasm mingw-w64-x86_64-ccache
-archive=https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64
-pacman -U --needed "$archive-opusfile-0.12-5-any.pkg.tar.zst" \
-  "$archive-pcre-8.45-2-any.pkg.tar.zst" \
-  "$archive-boost-libs-1.92.0-4-any.pkg.tar.zst" \
-  "$archive-boost-1.92.0-4-any.pkg.tar.zst"
+pacman -S --needed git make mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-pkgconf \
+  mingw-w64-ucrt-x86_64-python mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-cmake \
+  mingw-w64-ucrt-x86_64-freetype mingw-w64-ucrt-x86_64-opusfile mingw-w64-ucrt-x86_64-opus \
+  mingw-w64-ucrt-x86_64-libogg mingw-w64-ucrt-x86_64-speex mingw-w64-ucrt-x86_64-zlib \
+  mingw-w64-ucrt-x86_64-boost mingw-w64-ucrt-x86_64-fribidi mingw-w64-ucrt-x86_64-openssl \
+  mingw-w64-ucrt-x86_64-libepoxy mingw-w64-ucrt-x86_64-libsystre \
+  mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-ccache
 python3 buildsys/sdl3_dependencies.py --prefix build/sdl3/prefix --work build/sdl3/sources --jobs 2
 export GLOB2_SDL3_PREFIX="$PWD/build/sdl3/prefix"
 export PATH="$GLOB2_SDL3_PREFIX/bin:$PATH"

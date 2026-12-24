@@ -203,7 +203,7 @@ jobs:
             clang-18 llvm-18 python3 ninja-build pkg-config nasm libva-dev git cmake \
             libfreetype-dev libx11-dev libxext-dev libxcursor-dev libxi-dev libxrandr-dev libxss-dev libxtst-dev libasound2-dev libpulse-dev libwayland-dev libxkbcommon-dev \
             libopusfile-dev libopus-dev libogg-dev libspeex-dev libboost-dev libssl-dev \
-            zlib1g-dev libfribidi-dev libpcre3-dev libgl1-mesa-dev \
+            zlib1g-dev libfribidi-dev libgl1-mesa-dev \
             libglu1-mesa-dev libepoxy-dev libgl1-mesa-dri mesa-vulkan-drivers xvfb xauth openbox x11-utils gdb
       - uses: ./.github/actions/sdl3
         with:
@@ -412,7 +412,7 @@ jobs:
             cmake libfreetype-dev libx11-dev libxext-dev libxcursor-dev libxi-dev libxrandr-dev libxss-dev libxtst-dev libasound2-dev libpulse-dev libwayland-dev libxkbcommon-dev \
             libopusfile-dev libopus-dev libogg-dev libspeex-dev \
             libboost-dev libssl-dev \
-            zlib1g-dev libfribidi-dev libpcre3-dev \
+            zlib1g-dev libfribidi-dev \
             libgl1-mesa-dev libglu1-mesa-dev libepoxy-dev libgl1-mesa-dri mesa-vulkan-drivers xvfb xauth openbox x11-utils gdb
 
       - uses: actions/checkout@v4
@@ -588,37 +588,27 @@ jobs:
       - uses: msys2/setup-msys2@v2
         id: msys2_setup_msys2_v2_1
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
             git
-            make mingw-w64-x86_64-toolchain
-            mingw-w64-x86_64-pkgconf
-            mingw-w64-x86_64-python
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-freetype
-            mingw-w64-x86_64-opus
-            mingw-w64-x86_64-libogg
-            mingw-w64-x86_64-speex
-            mingw-w64-x86_64-zlib
-            mingw-w64-x86_64-fribidi
-            mingw-w64-x86_64-openssl
-            mingw-w64-x86_64-libepoxy
-            mingw-w64-x86_64-libsystre
-            mingw-w64-x86_64-nasm
-            mingw-w64-x86_64-ccache
-      # MSYS2 is retiring MINGW64 and no longer lists these packages. Install the
-      # last signed builds from its archive until the Windows build moves to UCRT64.
-      - name: Install packages retired from MINGW64
-        shell: msys2 {0}
-        run: |
-          archive=https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64
-          pacman --noconfirm -U --needed \
-            "$archive-opusfile-0.12-5-any.pkg.tar.zst" \
-            "$archive-pcre-8.45-2-any.pkg.tar.zst" \
-            "$archive-boost-libs-1.92.0-4-any.pkg.tar.zst" \
-            "$archive-boost-1.92.0-4-any.pkg.tar.zst"
+            make mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-opusfile mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-freetype
+            mingw-w64-ucrt-x86_64-opus
+            mingw-w64-ucrt-x86_64-libogg
+            mingw-w64-ucrt-x86_64-speex
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-fribidi
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-libepoxy
+            mingw-w64-ucrt-x86_64-libsystre
+            mingw-w64-ucrt-x86_64-nasm
+            mingw-w64-ucrt-x86_64-ccache
 
       - uses: actions/checkout@v4
         id: actions_checkout_v4_1
@@ -703,6 +693,30 @@ jobs:
           name: localization-windows
           path: artifacts/localization-windows/
           if-no-files-found: error
+      # Release workflows package from this same prefix, but only run for a tag.
+      - name: Stage the runtime DLLs and start the client without MSYS2
+        id: stage_the_runtime_dlls
+        if: ${{ !cancelled() && steps.build_glob2_and_the_regression_harnesses.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          stage=artifacts/windows-runtime
+          mkdir -p "$stage"
+          cp build/mingw/client/release/src/glob2.exe "$stage/"
+          python3 - "$stage" "$(cygpath -m "$MINGW_PREFIX/bin")" <<'PYTHON'
+          import sys
+          from pathlib import Path
+          from tools.release.windows_runtime import imports, stage_dlls
+          stage, runtime = map(Path, sys.argv[1:])
+          stage_dlls(stage / 'glob2.exe', [Path('build/sdl3-ci/prefix/bin'), runtime], stage)
+          binaries = {path.name: imports(path) for path in sorted(stage.iterdir()) if path.suffix in ('.exe', '.dll')}
+          print('Staged:', *binaries)
+          legacy = [name for name, needed in binaries.items() if 'msvcrt.dll' in needed]
+          assert not legacy, f'linked to the legacy C runtime: {legacy}'
+          assert any(name.startswith('api-ms-win-crt-') or name == 'ucrtbase.dll' for name in binaries['glob2.exe'])
+          PYTHON
+          PATH="$(cygpath -u "$SYSTEMROOT")/System32" SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+            "$stage/glob2.exe" info version
+
       - name: Exercise production CLI and retain continuation traces
         if: ${{ !cancelled() && steps.build_glob2_and_the_regression_harnesses.outcome == 'success' }}
         run: python3 test/test_cli_smoke.py --binary build/mingw/client/release/src/glob2.exe --artifacts artifacts/cli-smoke --junit artifacts/cli-smoke.xml

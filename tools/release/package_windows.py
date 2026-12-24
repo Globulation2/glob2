@@ -26,11 +26,12 @@ def stage(binary, root, original_assets=False, runtime=None, *, sprite_packing="
     root.mkdir(parents=True)
     shutil.copy2(binary, root / "glob2.exe")
     if runtime is None:
-        # MinGW Python's prefix is native; cygpath handles other interpreters.
-        runtime = Path(sys.prefix) / "bin"
-        if not (runtime / "SDL3.dll").is_file():
-            runtime = Path(subprocess.check_output(
-                ["cygpath", "-w", "/mingw64/bin"], text=True).strip())
+        # The MSYS2 environment that built the client (/ucrt64) names its own prefix.
+        prefix = os.environ.get("MINGW_PREFIX")
+        if not prefix:
+            raise SystemExit("MINGW_PREFIX is unset; run this from the MSYS2 UCRT64 shell")
+        runtime = Path(subprocess.check_output(
+            ["cygpath", "-w", prefix + "/bin"], text=True).strip())
     runtimes = [binary.resolve().parent, runtime]
     if prefix := os.environ.get("GLOB2_SDL3_PREFIX"):
         runtimes.insert(0, Path(prefix) / "bin")

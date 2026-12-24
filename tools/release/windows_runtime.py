@@ -37,6 +37,7 @@ SYSTEM_DLLS = {
     "setupapi.dll",
     "shell32.dll",
     "shlwapi.dll",
+    "ucrtbase.dll",
     "user32.dll",
     "userenv.dll",
     "uxtheme.dll",

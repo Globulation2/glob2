@@ -12,7 +12,7 @@ Arguments are key=value build options, targets and a few flags:
     python3 tools/dev_build.py compile_profile=core engine-tests
 
 Every build uses CMake + Ninja: native Linux, macOS and Windows (in MSYS2's
-MINGW64 shell, where mingw=1 is added), target=android, target=ios (on macOS)
+UCRT64 shell, where mingw=1 is added), target=android, target=ios (on macOS)
 and target=web. The options resolve, through buildsys/build_layout.py, to a
 build identity and its directory (build/linux/client/debug/dev-...,
 build/linux/client/perf[/o3], build/emscripten/client/release, ...), which

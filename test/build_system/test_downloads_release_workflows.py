@@ -112,16 +112,26 @@ class ReleaseWorkflowTests(unittest.TestCase):
         self.assertIn('    needs: [preflight, smoke-test, crash-symbols]',upload)
         self.assertIn('    environment: epic-dev',upload)
 
-    def test_windows_builds_install_packages_retired_from_mingw64(self):
+    def test_windows_builds_use_only_ucrt64(self):
         workflows=[p for p in (ROOT/'.github/workflows').glob('*.yml') if 'msys2/setup-msys2@' in p.read_text()]
         self.assertEqual(len(workflows),7)
         for path in workflows:
             with self.subTest(path.name):
                 text=path.read_text()
-                for name in ('opusfile','pcre','boost'):
-                    self.assertNotRegex(text,rf'mingw-w64-x86_64-{name}(\s|$)')
-                    self.assertRegex(text,rf'"\$archive-{name}-[0-9]')
-                self.assertLess(text.index('msys2/setup-msys2@'),text.index('Install packages retired from MINGW64'))
+                self.assertEqual(text.count('msystem: UCRT64'),1)
+                # MSYS2 is retiring MINGW64, and mixing the two C runtimes is unsafe.
+                self.assertNotIn('mingw64',text.lower())
+                self.assertNotIn('mingw-w64-x86_64-',text)
+                for name in ('toolchain','opusfile','boost','libsystre'):
+                    self.assertRegex(text,rf'mingw-w64-ucrt-x86_64-{name}(\s|$)')
+
+    def test_no_platform_installs_pcre(self):
+        # USL tokenizes with the POSIX <regex.h> on every platform (libsystre on Windows).
+        paths=[*(ROOT/'.github/workflows').glob('*.yml'),ROOT/'vcpkg.json',ROOT/'deploy/Dockerfile',
+               ROOT/'snap/snapcraft.yaml',ROOT/'platforms/linux/fedora/glob2.spec',ROOT/'docs/development/building.md']
+        for path in paths:
+            with self.subTest(path.name):
+                self.assertNotRegex(path.read_text(),r'(?i)\b(lib)?pcre')
 
     def test_epic_ships_only_the_signed_candidate(self):
         text=(ROOT/'.github/workflows/epic-windows-release.yml').read_text()

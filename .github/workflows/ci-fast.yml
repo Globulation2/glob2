@@ -120,7 +120,7 @@ jobs:
             cmake ninja-build libfreetype-dev libx11-dev libxext-dev libxcursor-dev libxi-dev libxrandr-dev libxss-dev libxtst-dev libasound2-dev libpulse-dev libwayland-dev libxkbcommon-dev \
             libopusfile-dev libopus-dev libogg-dev libspeex-dev \
             libboost-dev libssl-dev \
-            zlib1g-dev libfribidi-dev libpcre3-dev \
+            zlib1g-dev libfribidi-dev \
             libgl1-mesa-dev libglu1-mesa-dev libepoxy-dev
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: ./.github/actions/sdl3
