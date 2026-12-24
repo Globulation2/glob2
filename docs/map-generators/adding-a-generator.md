@@ -189,7 +189,7 @@ a pond), give it several designs that meet the same contract, and turns and mirr
 concept allows. Choose one per map from its own named stream and give every colony the same
 design, so the opening stays fair; neutral copies may draw their own. The same stamp on every
 map is too boring, however well it plays. Canals' block kinds, City states' home kinds,
-Hedgerow Country's and Breachable Highlands' centrepieces, and the home designs of
+Breachable Highlands' centrepieces, Hedgerow Country's farmsteads, and the home designs of
 [Forts](forts.md), [Lava shield](lava-shield.md) and the [fractal maps](fractal-maps.md)
 are working examples. Record the choice with `telemetry.choice`, and verify each design
 pinned on its own against the previous release across sizes and colony counts. The
@@ -219,8 +219,8 @@ output equivalence, trace repeatability and generation cost. Keep useful bounded
 metrics; remove temporary per-candidate/per-tile debug traces before finalizing. Bulk seed
 analysis of internal telemetry and final-map outcomes is part of tuning a generator.
 
-For a commented example of connected field lanes, dry clearable boundaries and
-contained starter farms, see [Hedgerow Country](hedgerow-country.md).
+For a commented example of gated permanent hedges, routed lanes and stamped
+farmsteads, see [Hedgerow Country](hedgerow-country.md).
 
 ## Recursive layouts
 

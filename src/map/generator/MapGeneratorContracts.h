@@ -462,150 +462,112 @@ inline void breachableHighlandsContracts()
 		 "extremes and crowding");
 }
 
-// Hedgerow's zero-gateway setting must still connect every field, and thicker hedges
-// must remain dry at both resource extremes. The production validator checks those
-// finished-world invariants; this matrix retains them as regression coverage.
+// Hedgerow Country's hedges are permanent, so the gates carry every guarantee: with no extra
+// gateways and the narrowest gate every field must still be walkable (the production validator
+// checks it), at both resource extremes, and every colony must receive the same farmstead.
 inline void hedgerowContracts()
 {
+	const auto &definition =
+		GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("hedgerow-country"));
+	REQUIRE((definition.legacyId == 38 && definition.revision == 10));
 	GenerationService service;
 	D request;
-	request.setMethodDefaults(GeneratorRegistry::builtins().idOf("hedgerow-country"));
-	request.wDec = 7;
+	request.setMethodDefaults(definition.legacyId);
+	REQUIRE((request.option("field-size") == 48 && request.option("existing-gateways") == 25 &&
+		   request.option("gate-width") == 4 && request.option("fords") == 1 &&
+		   request.option("wheat-fields") == 1));
+	request.wDec = 8;
 	request.hDec = 8;
-	request.nbWorkers = 8;
+	request.nbTeams = 4;
 	request.options["existing-gateways"] = 0;
-	for (int thickness : {2, 4})
+	std::set<std::string> designs;
+	for (int gate : {3, 7})
 		for (int amount : {0, 300})
-		{
-			request.seed = 20001;
-			request.options["hedge-thickness"] = thickness;
-			for (const char *key :
-				 {"wheat-amount", "wood-amount", "stone-amount", "fruit-amount"})
-				request.options[key] = amount;
-			Game plain(nullptr), traced(nullptr);
-			const auto before = std::chrono::steady_clock::now();
-			REQUIRE(service.generate(plain, request));
-			const auto middle = std::chrono::steady_clock::now();
-			REQUIRE(service.generate(traced, request, true));
-			const auto after = std::chrono::steady_clock::now();
-			// Observations, not timing assertions: telemetry must preserve output, while
-			// wall time varies with the machine and other work running on it.
-			std::printf("HEDGEROW_TIMING thickness=%d amount=%d off_ms=%.3f on_ms=%.3f\n",
-						thickness, amount,
-						std::chrono::duration<double, std::milli>(middle - before).count(),
-						std::chrono::duration<double, std::milli>(after - middle).count());
-			REQUIRE(mapFingerprint(plain) == mapFingerprint(traced));
-			// Farm shape and starting stock are guarantees, independent of random
-			// deposit sprites, team indices, and the ambient abundance slider.
-			const auto fertility = Fertility::forMap(plain.map, false);
-			std::vector<int> expected;
-			for (int team = 0; team < request.nbTeams; ++team)
+			for (std::uint32_t seed : {20001u, 20002u, 20003u})
 			{
-				std::vector<int> kit(4, 0);
-				int renewableWheat = 0, renewableWood = 0;
-				const int cx = plain.teams[team]->startPosX + 5;
-				const int cy = plain.teams[team]->startPosY + 20;
-				for (int dy = -14; dy <= 14; ++dy)
-					for (int dx = -14; dx <= 14; ++dx)
-					{
-						const auto &crop = plain.map.getResource(cx + dx, cy + dy);
-						if (crop.type == WHEAT)
-						{
-							++kit[0];
-							kit[1] += crop.amount;
-							renewableWheat += fertility.at(cx + dx, cy + dy) > 0;
-						}
-						if (crop.type == WOOD)
-						{
-							++kit[2];
-							kit[3] += crop.amount;
-							renewableWood += fertility.at(cx + dx, cy + dy) > 0;
-						}
-					}
-				REQUIRE((kit[0] >= 48 && kit[2] >= 24 && renewableWheat && renewableWood));
-				if (team == 0)
-					expected = kit;
-				REQUIRE(kit == expected);
-			}
-		}
-	// Retain two maps where Euclidean-only placement hid a large land advantage.
-	// Measure from actual workers on the finished world, independently of the
-	// generator's sampled design score. These are seed regressions, not a global
-	// promise that every setting gives exactly equal territories.
-	for (auto [seed, minimumRatio] : {std::pair{7, 45}, std::pair{19, 60}})
-	{
-		D fair;
-		fair.setMethodDefaults(GeneratorRegistry::builtins().idOf("hedgerow-country"));
-		fair.seed = seed;
-		Game world(nullptr), observed(nullptr);
-		REQUIRE(service.generate(world, fair));
-		// Exercise telemetry isolation through the nontrivial start-selection search too.
-		REQUIRE(service.generate(observed, fair, true));
-		REQUIRE(mapFingerprint(world) == mapFingerprint(observed));
-		const MapGeneration::Torus t(world.map);
-		const auto workers = MapGeneration::unitTilesByTeam(world.map, fair.nbTeams);
-		std::vector<std::vector<int>> walks;
-		for (const auto &units : workers)
-			walks.push_back(MapGeneration::costsFrom(world.map, t, units,
-													 MapGeneration::StepCosts::walking()));
-		std::vector<int> territory(fair.nbTeams, 0);
-		for (int i = 0; i < t.size(); ++i)
-		{
-			int best = INT_MAX, owner = -1;
-			for (int team = 0; team < fair.nbTeams; ++team)
-				if (walks[team][i] >= 0 && walks[team][i] < best)
+				request.seed = seed;
+				request.options["gate-width"] = gate;
+				request.options["fords"] = gate == 3 ? 0 : 4;
+				for (const char *key : {"wheat-amount", "wood-amount", "stone-amount",
+										"algae-amount", "fruit-amount"})
+					request.options[key] = amount;
+				Game plain(nullptr), traced(nullptr);
+				const auto quiet = service.generate(plain, request);
+				if (!quiet)
+					std::fprintf(stderr, "Hedgerow contract (gate %d, amount %d, seed %u): %s\n",
+								 gate, amount, seed, quiet.diagnostic().c_str());
+				REQUIRE(quiet);
+				const auto result = service.generate(traced, request, true);
+				REQUIRE(result);
+				// Telemetry observes; it must not change the map.
+				REQUIRE(mapFingerprint(plain) == mapFingerprint(traced));
+				int facing = -1;
+				for (const auto &record : result.telemetry.records())
 				{
-					best = walks[team][i];
-					owner = team;
+					if (record.key == "hedgerow.farmstead.facing")
+						facing = int(std::get<std::int64_t>(record.value));
+					if (record.key == "hedgerow.farmstead.design")
+						designs.insert(std::get<std::string>(record.value));
 				}
-				else if (walks[team][i] == best)
-					owner = -1;
-			if (owner >= 0)
-				++territory[owner];
-		}
-		REQUIRE(100 * *std::min_element(territory.begin(), territory.end()) >=
-			   minimumRatio * *std::max_element(territory.begin(), territory.end()));
+				REQUIRE((facing >= 0 && facing < 4));
+				// The swarm stands eight tiles behind the farmstead's centre, in the map's one
+				// facing. Nothing but the farmstead holds a deposit within 18 tiles of that
+				// centre, so the box counts each colony's opening kit and nothing else.
+				const int back[4][2] = {{-8, 0}, {0, -8}, {8, 0}, {0, 8}};
+				std::vector<int> expected;
+				for (int team = 0; team < request.nbTeams; ++team)
+				{
+					std::vector<int> kit(4, 0);
+					const int cx = plain.teams[team]->startPosX - back[facing][0];
+					const int cy = plain.teams[team]->startPosY - back[facing][1];
+					for (int dy = -18; dy <= 18; ++dy)
+						for (int dx = -18; dx <= 18; ++dx)
+						{
+							const auto &crop = plain.map.getResource(cx + dx, cy + dy);
+							if (crop.type == WHEAT)
+							{
+								++kit[0];
+								kit[1] += crop.amount;
+							}
+							if (crop.type == WOOD)
+							{
+								++kit[2];
+								kit[3] += crop.amount;
+							}
+						}
+					// The starter guarantee does not scale with the amount sliders.
+					REQUIRE((kit[0] >= 48 && kit[2] >= 24));
+					if (team == 0)
+						expected = kit;
+					REQUIRE(kit == expected);
+				}
+			}
+	REQUIRE(designs.size() >= 2);
+	// Rectangles, the smallest map and a crowded large one.
+	D sized;
+	sized.setMethodDefaults(definition.legacyId);
+	for (auto [wDec, hDec, teams] : {std::tuple{7, 7, 2}, std::tuple{7, 8, 3}, std::tuple{9, 8, 6},
+									 std::tuple{9, 9, 8}})
+	{
+		sized.wDec = wDec;
+		sized.hDec = hDec;
+		sized.nbTeams = teams;
+		sized.seed = 30002;
+		Game world(nullptr);
+		const auto result = service.generate(world, sized);
+		if (!result)
+			std::fprintf(stderr, "Hedgerow contract (%d x %d, %d colonies): %s\n", 1 << wDec,
+						 1 << hDec, teams, result.diagnostic().c_str());
+		REQUIRE(result);
 	}
-	// A wide, strongly warped edge used to enter the enlarged pond's diagonal
-	// growth reach. Keep permanent breaches dry even at the largest hedge depth.
-	D wide;
-	wide.setMethodDefaults(GeneratorRegistry::builtins().idOf("hedgerow-country"));
-	wide.seed = 30002;
-	wide.wDec = 8;
-	wide.hDec = 9;
-	wide.nbTeams = 7;
-	wide.options["field-size"] = 80;
-	wide.options["hedge-thickness"] = 4;
-	wide.options["existing-gateways"] = 0;
-	wide.options["wooded-boundary-share"] = 100;
-	Game wideWorld(nullptr);
-	REQUIRE(service.generate(wideWorld, wide));
-	// Retain the mixed-parameter bulk failure: a compact diagonal hedge was
-	// fertile at (179,140). The raster growth-envelope safeguard must also be
-	// deterministic when telemetry is enabled through its contraction branch.
-	D compact = wide;
-	compact.seed = 1012498260;
-	compact.hDec = 8;
-	compact.nbTeams = 5;
-	compact.nbWorkers = 7;
-	compact.options["field-size"] = 64;
-	compact.options["existing-gateways"] = 50;
-	compact.options["wooded-boundary-share"] = 80;
-	compact.options["wheat-amount"] = 75;
-	compact.options["wood-amount"] = 75;
-	compact.options["stone-amount"] = 150;
-	compact.options["fruit-amount"] = 150;
-	Game compactWorld(nullptr), compactObserved(nullptr);
-	REQUIRE(service.generate(compactWorld, compact));
-	REQUIRE(service.generate(compactObserved, compact, true));
-	REQUIRE(mapFingerprint(compactWorld) == mapFingerprint(compactObserved));
-	// Reject the geometric relationship before creating teams, not after a partial map.
-	request.wDec = 6;
+	// Too many colonies for the fields is refused before any team is created.
+	sized.wDec = sized.hDec = 6;
+	sized.nbTeams = 8;
 	Game rejected(nullptr);
-	REQUIRE(service.generate(rejected, request).error == GenerationError::InvalidRequest);
+	REQUIRE(service.generate(rejected, sized).error == GenerationError::InvalidRequest);
 	REQUIRE(rejected.teamsCount() == 0);
-	puts("PASS Hedgerow Country: connected dry hedges, resource extremes, telemetry isolation, "
-		 "size rejection");
+	puts("PASS Hedgerow Country: gated fields at zero gateways, resource extremes, identical "
+		 "farmsteads, telemetry isolation, size rejection");
 }
 
 // Savannah's terrain is invariant under resource sliders, and its final validator must
