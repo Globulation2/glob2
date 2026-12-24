@@ -188,6 +188,38 @@ export function setBindingCookie(identity: Identity, reply: FastifyReply, secret
   });
 }
 
+function returnCookieName(identity: Identity): string {
+  return identity.secureCookies ? '__Host-glob2_return' : 'glob2_return';
+}
+
+/**
+ * Where the browser goes once signed in: a path on this site, or `app:<attempt>`
+ * for a game that takes the player back through its glob2:// link. Like the
+ * binding it must survive Apple's form_post; it authenticates nothing.
+ */
+export function setReturnCookie(identity: Identity, reply: FastifyReply, value: string): void {
+  void reply.setCookie(returnCookieName(identity), value, {
+    path: '/',
+    httpOnly: true,
+    secure: identity.secureCookies,
+    sameSite: identity.secureCookies ? 'none' : 'lax',
+    maxAge: identity.handoffSeconds,
+  });
+}
+
+export function clearReturnCookie(identity: Identity, reply: FastifyReply): void {
+  void reply.clearCookie(returnCookieName(identity), {
+    path: '/',
+    httpOnly: true,
+    secure: identity.secureCookies,
+    sameSite: identity.secureCookies ? 'none' : 'lax',
+  });
+}
+
+export function returnCookie(identity: Identity, request: FastifyRequest): string | undefined {
+  return request.cookies[returnCookieName(identity)];
+}
+
 // --------------------------------------------------------------- guards
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
