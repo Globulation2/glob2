@@ -58,6 +58,9 @@ struct Credits
 		scroll().scrollTo(offset, screen->host());
 		stack.frame(tick, {});
 		REQUIRE(scroll().scrollOffset() == offset);
+		// The render pacer can skip the frame's own paint, and the globules turn by
+		// the last offset painted: paint every offset the test stops at.
+		globules();
 	}
 	// The globules a frame paints, by the y of their sprite.
 	std::map<int, SpriteCanvas::Draw> globules()
