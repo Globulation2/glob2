@@ -13,7 +13,7 @@ Boom Drive, Unit 346, Oakville, Ontario L6H 7X5, Canada ("we"). For privacy
 questions and requests, contact **bradley.allen.arsenault@gmail.com**
 or write to that address.
 
-Last updated: 27 November 2026. Players aged 13 or over can send us a problem
+Last updated: 23 December 2026. Players aged 13 or over can send us a problem
 report from the game's main menu, and a crash report after the game closes
 unexpectedly; see [Problem reports](#problem-reports) and
 [Crash reports](#crash-reports).
@@ -50,6 +50,12 @@ The public website does not use advertising trackers or account cookies. Its
 pages and images are delivered by Firebase Hosting. Hosting providers may
 process request information, such as IP addresses and browser headers, to deliver
 and protect the service.
+
+We keep website request logs for up to 30 days. Each entry records the page
+requested, the time, your IP address, the country and city it maps to, your
+browser's user-agent and the referring website if your browser sends one. We use
+these logs to count visits, see where visitors come from and detect abuse. They
+use no cookies and are kept whether or not you allow analytics.
 
 Search runs in your browser using an index downloaded from the website. Search
 terms are not sent to an account service. The competition page downloads a
