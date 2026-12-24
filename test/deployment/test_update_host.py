@@ -27,6 +27,13 @@ case "$*" in
   *"ps --services --status running"*) echo "${FAKE_RUNNING_SERVICES:-postgres}" ;;
   *"config --format json"*) echo '{"services":{"postgres":{},"ai-map-worker":{"profiles":["ai-maps"],"image":"glob2-ai-map-worker:development","build":{"target":"ai-map-worker"}},"platform-api":{"image":"glob2-platform:development","build":{"target":"platform"}}}}' ;;
   "create "*) echo c0ffee ;;
+  "ps -aq") echo 0123abcd ;;
+  "inspect --format {{.Image}} "*) echo sha256:running ;;
+  "image ls"*"{{.Tag}}") printf 'sha256:running development\nsha256:rollback previous\nsha256:stale old\n' ;;
+  "image ls"*"{{.Repository}}")
+    printf 'sha256:running glob2-platform\nsha256:rollback glob2-platform\nsha256:stale glob2-platform\n'
+    printf 'sha256:pulled registry.example/glob2/platform\nsha256:running registry.example/glob2/relay\n'
+    printf 'sha256:stale-relay glob2-relay\nsha256:unrelated node\nsha256:lookalike glob2-platform-tools\n' ;;
   "cp "*) mkdir -p "$3" && cp -R "$FAKE_WEB_TREE/." "$3" ;;
   *"ps --status running -q postgres"*) echo 0123abcd ;;
   *"exec -T postgres pg_dump"*) echo DUMP ;;
@@ -204,6 +211,21 @@ class UpdateHostTests(unittest.TestCase):
         result = self.run_script(GLOB2_DESIGN_SYSTEM_SHA='main')
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(any(' build' in call for call in self.calls()))
+
+    def test_removes_this_deployments_unused_images_after_a_successful_swap(self):
+        self.env_file.write_text(self.env_file.read_text() + 'GLOB2_IMAGE_REGISTRY=registry.example/glob2\n')
+        result = self.run_script()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        removed = sorted(call.split()[-1] for call in self.calls() if call.startswith('image rm'))
+        # Not a container's image, not a :previous copy, not another project's image.
+        self.assertEqual(removed, ['sha256:pulled', 'sha256:stale', 'sha256:stale-relay'])
+        self.assertLess(self.index('up -d --wait'), self.index('image rm'))
+        self.assertIn('images: removed 3 that are no longer used', result.stdout)
+
+    def test_a_rolled_back_deployment_removes_no_images(self):
+        result = self.run_script(FAKE_UP_FAIL='1')
+        self.assertEqual(result.returncode, 1)
+        self.assertFalse([call for call in self.calls() if call.startswith('image rm')])
 
     def test_keeps_only_the_newest_backups(self):
         # Force three updates into the same timestamp, even on a slow runner.

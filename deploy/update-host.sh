@@ -15,7 +15,9 @@
 #      the running images are first tagged :previous;
 #   3. swap: `compose up --wait` (init runs new migrations first);
 #   4. install the new web client into GLOB2_WEB_CLIENT_DIR, last, so it never
-#      talks to an older platform than the one it was built with.
+#      talks to an older platform than the one it was built with;
+#   5. remove this deployment's images that no container uses, except the :previous
+#      rollback copies.
 # With GLOB2_PREBUILT_IMAGES=<manifest> (deploy/online-deploy.sh sets it for the
 # official instance), step 2 pulls the images and web client CI built for this
 # commit by digest from GLOB2_IMAGE_REGISTRY instead of building them; the manifest
@@ -43,6 +45,31 @@ setting() {
 }
 compose() {
 	docker compose -f deploy/compose.yaml --env-file "$env_file" "$@"
+}
+# Removes this deployment's images that nothing needs any more, so releases do not
+# pile up on the disk: every image of a repository compose uses (and of
+# GLOB2_IMAGE_REGISTRY) except those a container uses and the :previous rollback
+# copies. Other images on the host are left alone.
+prune_images() {
+	registry=$(setting GLOB2_IMAGE_REGISTRY)
+	repositories=$(for image in $images; do image=${image%@*}; echo "${image%:*}"; done | sort -u)
+	containers=$(docker ps -aq)
+	keep=$({
+		# shellcheck disable=SC2086 # one id per word
+		[ -z "$containers" ] || docker inspect --format '{{.Image}}' $containers
+		docker image ls --no-trunc --format '{{.ID}} {{.Tag}}' | awk '$2 == "previous" { print $1 }'
+	} | sort -u)
+	removed=0
+	for id in $(docker image ls --no-trunc --format '{{.ID}} {{.Repository}}' | sort -u |
+		REPOSITORIES="$repositories" REGISTRY="$registry" awk '
+			BEGIN { n = split(ENVIRON["REPOSITORIES"], list, "\n"); for (i = 1; i <= n; i++) own[list[i]] = 1
+			        prefix = ENVIRON["REGISTRY"] "/" }
+			($2 in own) || (prefix != "/" && index($2, prefix) == 1) { print $1 }' | sort -u); do
+		if ! printf '%s\n' "$keep" | grep -qxF "$id" && docker image rm -f "$id" >/dev/null 2>&1; then
+			removed=$((removed + 1))
+		fi
+	done
+	echo "images: removed $removed that are no longer used"
 }
 
 # Include optional services already running on this host in the build and swap.
@@ -236,4 +263,5 @@ phase=done
 git rev-parse HEAD > "$state.tmp" && mv "$state.tmp" "$state"
 compose ps --format 'table {{.Service}}\t{{.State}}\t{{.Health}}'
 docker image prune -f >/dev/null
+prune_images || echo "update-host: could not remove unused images (the deployment succeeded)" >&2
 echo "update-host: $(git rev-parse --short HEAD) is running; backup in $backup"
