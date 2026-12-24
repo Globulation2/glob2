@@ -140,6 +140,8 @@ inline std::uint32_t resourceGrowthRate(const View& v, std::size_t i, int resour
 		|| !v.terrainProperties(i).resourcesGrow || !terrainSupportsResource(v, i, static_cast<ResourceId>(resourceType))) return 0;
 	const auto& p = v.resourceProperties(resourceType);
 	auto rate=v.growth->rate(i, p.ecology, p.growthRate);
+	if (p.ecology==ResourceEcology::Shore && (p.habitatMask & ResourceAquatic))
+		rate=Fertility::aquaticShoreRate(rate);
     if (p.ecology==ResourceEcology::Land && !v.areaFertility.empty())
         rate=std::uint32_t(std::min<std::uint64_t>(std::uint64_t(rate)*v.areaFertility[i]/10000,4u*Fertility::kRateScale));
     return rate;

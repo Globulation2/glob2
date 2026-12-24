@@ -347,18 +347,22 @@ void GrowthCache::rebuild(const Map& map)
 	ready=true;
 }
 
-std::uint32_t GrowthCache::rate(std::size_t index,ResourceEcology ecology,std::uint32_t growthRate) const
+std::uint32_t GrowthCache::terrainChance(std::size_t index,ResourceEcology ecology) const
 {
     assert(ready && index<localGrowth.size());
-    std::uint64_t value=0;
     switch (ecology)
     {
-    case ResourceEcology::Land: value=land.values()[index]; break;
-    case ResourceEcology::Shore: value=std::uint64_t(aquatic[index])*localGrowth[index]/256; break;
-    case ResourceEcology::Uniform: value=std::uint64_t(kScale)*localGrowth[index]/256; break;
-    case ResourceEcology::None: return 0;
+    case ResourceEcology::Land: return land.values()[index];
+    case ResourceEcology::Shore: return static_cast<std::uint32_t>(std::uint64_t(aquatic[index])*localGrowth[index]/256);
+    case ResourceEcology::Uniform: return static_cast<std::uint32_t>(std::uint64_t(kScale)*localGrowth[index]/256);
+    case ResourceEcology::None: break;
     }
-    value=value*growthRate/kScale;
+    return 0;
+}
+
+std::uint32_t GrowthCache::rate(std::size_t index,ResourceEcology ecology,std::uint32_t growthRate) const
+{
+    const std::uint64_t value=std::uint64_t(terrainChance(index,ecology))*growthRate/kScale;
     return static_cast<std::uint32_t>(std::min<std::uint64_t>(value,4u*kRateScale));
 }
 

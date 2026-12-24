@@ -444,11 +444,12 @@ void clearAroundSwarms(GenerationMap &, const GenerationContext &, const Torus &
 int clearDeposits(GenerationMap &, const Torus &, const std::vector<unsigned char> &region,
 				  const std::vector<unsigned char> *keep = nullptr);
 
-/// The chance, per water tile, that algae there passes Map::growResources' test to grow or spread
-/// when the engine visits it. The engine draws an offset of up to 15 tiles each way (the difference
-/// of two draws of 0 to 15) and grows the algae only if the tile at that offset is water and the
-/// tile at the offset turned a quarter and doubled is sand. So algae thrives in water near beaches
-/// and sand, and algae with no sand within 30 tiles never grows at all. Land tiles get 0.
+/// The chance, per water tile, that algae there passes the engine's terrain test to grow or spread
+/// (it then acts on one pass in Fertility::kAquaticShoreRateDivisor). The engine draws an offset of
+/// up to 15 tiles each way (the difference of two draws of 0 to 15) and grows the algae only if the
+/// tile at that offset is water and the tile at the offset turned a quarter and doubled is a coast.
+/// So algae thrives in water near any shore, and algae with no coast within 30 tiles never grows at
+/// all. Land tiles get 0.
 std::vector<double> algaeGrowthChance(const GenerationMap &, const Torus &);
 
 /// Where algae goes: any water, or only water this many steps offshore.

@@ -45,8 +45,8 @@ catalogue need not run `layBeaches`, and the five above no longer do. Lay a beac
 design wants one; a pale-sand beach where grass meets open water reads well, and the maintainer asked
 for it back on Spider web (a grass-only beach pass there, so tundra and ice still meet the water
 bare). Two consequences:
-- **Algae.** Algae regrows only where sand lies at its probe point, so a coast without sand keeps
-  whatever algae was seeded but grows no more.
+- **Algae.** Algae regrows where any coast lies at its probe point, bare bank or beach alike, but
+  slowly (a tenth of its terrain chance), so seed what the colonies need rather than relying on spread.
 - **Order.** `layBeaches` reacts only to `WATER` and turns every other land vertex beside it into
   sand, including paths, cliffs and lava. If you do keep it, run it before any catalogue terrain is
   drawn, and draw walls, decks and bridges after it.
