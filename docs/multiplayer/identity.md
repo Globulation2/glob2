@@ -240,6 +240,18 @@ phones and the web client, and needs no loopback server in the game.
    with `reason` `denied`, `cancelled`, `conflict` (with `conflict`) or
    `expired`. The browser also gets a web session.
 
+The last page leaves by itself. By default it calls `window.close()`, which
+browsers allow for a tab the web client opened; elsewhere its text stays. A game
+that can be reopened by link adds `return=app` to the `signInUrl` it opens, and
+the page then goes to `glob2://signed-in` (with a button, for browsers that want a
+click). That link carries nothing: the socket delivers the result. Older servers
+ignore the parameter.
+
+A plain web sign-in (`/signin` without an attempt) shows no final page: it
+redirects to the page whose link led there, taken from a same-origin `Referer`
+and kept in a short-lived cookie, or to `/`. Other sites, `/signin`, `/auth` and
+`/api` are never return targets.
+
 Tokens are only minted at delivery, so nothing secret is stored or sent through
 NOTIFY. Phones often lose the socket while the browser is in front: pending
 attempts survive a closed socket, and `auth.handoff.resume {attemptId,

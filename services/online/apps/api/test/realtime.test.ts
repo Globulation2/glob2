@@ -507,7 +507,14 @@ describe('browser sign-in handoff', () => {
     ).toBe(410);
     const done = await browser.post(`${ORIGIN}/signin/continue`, { attempt: attempt.attemptId });
     expect(done.status).toBe(200);
-    expect(await done.text()).toContain('Returning Player');
+    const donePage = await done.text();
+    expect(donePage).toContain('Returning Player');
+    // The tab closes itself, under the page's nonce; only a game that asked is linked back.
+    const nonce = /script-src 'self' 'nonce-([^']+)'/.exec(
+      done.headers.get('content-security-policy')!,
+    )![1]!;
+    expect(donePage).toContain(`<script nonce="${nonce}">window.close()</script>`);
+    expect(donePage).not.toContain('glob2://');
     const completed = await game.event('auth.handoff.completed');
     expect((completed['session'] as { account: { id: string } }).account.id).toBe(account);
     game.close();
@@ -725,7 +732,8 @@ describe('browser sign-in handoff', () => {
       username: 'formuser',
       password: 'a long enough password',
     });
-    expect(created.status).toBe(200);
+    expect(created.status).toBe(303);
+    expect(created.headers.get('location')).toBe('/');
     const taken = await problem({
       action: 'register',
       username: 'FormUser',
@@ -745,6 +753,58 @@ describe('browser sign-in handoff', () => {
     expect(unknown.message).toContain('There is no account called nobody-here.');
     const empty = await problem({ action: 'signin', username: 'formuser', password: '' });
     expect(empty).toMatchObject({ field: 'signin-password', message: 'Enter your password.' });
+  });
+
+  it('returns a web sign-in to the page it started from', async () => {
+    const signInFrom = async (referer: string | undefined, username: string) => {
+      const browser = browserViaB();
+      await browser.request(`${ORIGIN}/signin`, referer ? { headers: { referer } } : {});
+      // Reloading from a sign-in page keeps the page remembered.
+      await browser.request(`${ORIGIN}/signin`, {
+        headers: { referer: `${ORIGIN}/signin` },
+      });
+      const done = await browser.post(`${ORIGIN}/signin/local`, {
+        action: 'register',
+        username,
+        password: 'a long enough password',
+      });
+      expect(done.status).toBe(303);
+      return done.headers.get('location');
+    };
+    expect(await signInFrom(`${ORIGIN}/maps?tag=duel`, 'return-page')).toBe('/maps?tag=duel');
+    expect(await signInFrom(undefined, 'return-none')).toBe('/');
+    expect(await signInFrom('https://evil.example/maps', 'return-other')).toBe('/');
+    expect(await signInFrom(`${ORIGIN}//evil.example/x`, 'return-slashes')).toBe('/');
+    expect(await signInFrom(`${ORIGIN}/api/v1/instance`, 'return-api')).toBe('/');
+
+    // Through a provider too, and a later direct visit forgets the page.
+    issuer.nextUser = { sub: 'mock-return', name: 'Return Player' };
+    const browser = browserViaB();
+    const throughProvider = async () => {
+      const start = await browser.get(`${ORIGIN}/auth/mock/start`);
+      const authorize = await fetch(start.headers.get('location')!, { redirect: 'manual' });
+      return browser.get(authorize.headers.get('location')!);
+    };
+    await browser.request(`${ORIGIN}/signin`, { headers: { referer: `${ORIGIN}/skins` } });
+    const done = await throughProvider();
+    expect(done.status).toBe(303);
+    expect(done.headers.get('location')).toBe('/skins');
+    await browser.request(`${ORIGIN}/signin`, { headers: { referer: `${ORIGIN}/skins` } });
+    await browser.get(`${ORIGIN}/signin`);
+    expect((await throughProvider()).headers.get('location')).toBe('/');
+  });
+
+  it('links back into a game that asks for it', async () => {
+    issuer.nextUser = { sub: 'mock-app-return', name: 'Phone Player' };
+    const { client } = await guestSocket();
+    const { signInUrl } = await beginHandoff(client, { provider: 'mock' });
+    const { final, text } = await providerSignIn(browserViaB(), `${signInUrl}&return=app`);
+    expect(final.status).toBe(200);
+    expect(text).toContain('href="glob2://signed-in"');
+    expect(text).toContain('location.replace("glob2://signed-in")');
+    expect(text).not.toContain('window.close()');
+    await client.event('auth.handoff.completed');
+    client.close();
   });
 
   it('lists the configured providers in the instance description', async () => {

@@ -20,8 +20,11 @@ import { randomSecret, sha256Hex } from '../auth/secrets.ts';
 import {
   authenticate,
   bindingCookieName,
+  clearReturnCookie,
+  returnCookie,
   sameOriginRequest,
   setBindingCookie,
+  setReturnCookie,
   setSessionCookie,
   type Identity,
 } from '../identity.ts';
@@ -42,6 +45,16 @@ const FLOW_SECONDS = 15 * 60;
 const USERNAME = /^[A-Za-z0-9._-]{3,32}$/;
 const MIN_PASSWORD = 10;
 const MAX_PASSWORD = 256;
+
+/** Opens the game again; carries nothing, since the realtime socket delivers the result. */
+const GAME_LINK = 'glob2://signed-in';
+
+/** A path on this site worth returning to after sign-in: never another site or a sign-in page. */
+export function safeReturnPath(path: string | undefined): string | undefined {
+  if (!path || path.length > 1024 || !/^\/(?![/\\])[\x21-\x7e]*$/.test(path)) return undefined;
+  if (/^\/(?:signin|auth|api)(?:[/?]|$)/.test(path)) return undefined;
+  return path;
+}
 
 interface Form {
   [key: string]: string | undefined;
@@ -102,6 +115,54 @@ export async function signinRoutes(app: FastifyInstance, identity: Identity): Pr
     if (!attempt || !hash || attempt.browser_binding_hash !== hash) return null;
     if (!attempt.code_confirmed_at) return null;
     return attempt;
+  };
+
+  const continueLink = (reply: FastifyReply, href: string) =>
+    pageHtml(
+      reply,
+    )`<a class="btn button primary" href="${href}">Continue to ${identity.instanceName}</a>`;
+
+  /**
+   * Remembers the page whose Sign in link was followed. A visit from one of the
+   * sign-in pages keeps what is already remembered; any other forgets it.
+   */
+  const rememberPage = (request: FastifyRequest, reply: FastifyReply): string | undefined => {
+    const remembered = safeReturnPath(returnCookie(identity, request));
+    const { referer } = request.headers;
+    if (referer && URL.canParse(referer)) {
+      const from = new URL(referer);
+      if (from.origin === identity.origin) {
+        const path = safeReturnPath(from.pathname + from.search);
+        if (path) setReturnCookie(identity, reply, path);
+        return path ?? remembered;
+      }
+    }
+    if (returnCookie(identity, request)) clearReturnCookie(identity, reply);
+    return undefined;
+  };
+
+  /**
+   * The last page of a game sign-in; the game has already been told. It leaves
+   * by itself: back into a game that asked for its link (`return=app`), or by
+   * closing the tab, which browsers allow for tabs a page opened (the web
+   * client). The text stays for browsers that refuse either.
+   */
+  const gamePage = (
+    request: FastifyRequest,
+    reply: FastifyReply,
+    attemptId: string,
+    title: string,
+    body: Html,
+  ) => {
+    const toGame = returnCookie(identity, request) === `app:${attemptId}`;
+    if (toGame) clearReturnCookie(identity, reply);
+    return sendPage(
+      reply,
+      title,
+      toGame ? pageHtml(reply)`${body}${continueLink(reply, GAME_LINK)}` : body,
+      200,
+      { script: toGame ? `location.replace(${JSON.stringify(GAME_LINK)})` : 'window.close()' },
+    );
   };
 
   /** This browser's binding cookie, or a fresh one to set once the attempt is bound. */
@@ -301,7 +362,7 @@ export async function signinRoutes(app: FastifyInstance, identity: Identity): Pr
   /** The sign-in page: the handoff confirmation (for the game) or plain web sign-in. */
   const signinPage = (
     reply: FastifyReply,
-    view: { attempt?: Attempt; signedInAs?: string; form?: LocalFormState },
+    view: { attempt?: Attempt; signedInAs?: string; returnTo?: string; form?: LocalFormState },
     status = 200,
   ) => {
     const { attempt, form } = view;
@@ -344,7 +405,7 @@ export async function signinRoutes(app: FastifyInstance, identity: Identity): Pr
         view.signedInAs
           ? pageHtml(reply)`<div class="card">
                 <p>Signed in as <strong>${view.signedInAs}</strong>.</p>
-                <a class="btn button primary" href="/">Continue to ${identity.instanceName}</a>
+                ${continueLink(reply, view.returnTo ?? '/')}
               </div>`
           : ''
       }
@@ -360,41 +421,47 @@ export async function signinRoutes(app: FastifyInstance, identity: Identity): Pr
 
   // ------------------------------------------------------------- /signin
 
-  app.get<{ Querystring: { attempt?: string } }>('/signin', async (request, reply) => {
-    const attemptId = request.query.attempt;
-    if (!attemptId) {
-      const caller = await authenticate(identity, request).catch(() => undefined);
-      return signinPage(reply, {
-        ...(caller ? { signedInAs: caller.account.display_name } : {}),
-      });
-    }
-    const attempt = await identity.handoff.pending(attemptId);
-    if (!attempt) {
-      return errorPage(
-        reply,
-        'This sign-in link has expired or was already used. Start signing in again from the game.',
-        410,
-      );
-    }
-    const hash = bindingHash(request);
-    if (attempt.browser_binding_hash && attempt.browser_binding_hash !== hash) {
-      return errorPage(reply, 'This sign-in was already opened in another browser.', 409);
-    }
-    if (!attempt.code_confirmed_at) {
-      if (!identity.handoff.sameNetwork(attempt, request.ip)) return confirmPage(reply, attempt);
-      const cookie = browserCookie(request);
-      if (!(await identity.handoff.bindBrowser(attempt.id, sha256Hex(cookie)))) {
+  app.get<{ Querystring: { attempt?: string; return?: string } }>(
+    '/signin',
+    async (request, reply) => {
+      const attemptId = request.query.attempt;
+      if (!attemptId) {
+        const caller = await authenticate(identity, request).catch(() => undefined);
+        const returnTo = rememberPage(request, reply);
+        return signinPage(reply, {
+          ...(returnTo ? { returnTo } : {}),
+          ...(caller ? { signedInAs: caller.account.display_name } : {}),
+        });
+      }
+      const attempt = await identity.handoff.pending(attemptId);
+      if (!attempt) {
+        return errorPage(
+          reply,
+          'This sign-in link has expired or was already used. Start signing in again from the game.',
+          410,
+        );
+      }
+      if (request.query.return === 'app') setReturnCookie(identity, reply, `app:${attempt.id}`);
+      const hash = bindingHash(request);
+      if (attempt.browser_binding_hash && attempt.browser_binding_hash !== hash) {
         return errorPage(reply, 'This sign-in was already opened in another browser.', 409);
       }
-      setBindingCookie(identity, reply, cookie);
-      return reply.redirect(afterBinding(attempt), 303);
-    }
-    const caller = await authenticate(identity, request).catch(() => undefined);
-    return signinPage(reply, {
-      attempt,
-      ...(caller ? { signedInAs: caller.account.display_name } : {}),
-    });
-  });
+      if (!attempt.code_confirmed_at) {
+        if (!identity.handoff.sameNetwork(attempt, request.ip)) return confirmPage(reply, attempt);
+        const cookie = browserCookie(request);
+        if (!(await identity.handoff.bindBrowser(attempt.id, sha256Hex(cookie)))) {
+          return errorPage(reply, 'This sign-in was already opened in another browser.', 409);
+        }
+        setBindingCookie(identity, reply, cookie);
+        return reply.redirect(afterBinding(attempt), 303);
+      }
+      const caller = await authenticate(identity, request).catch(() => undefined);
+      return signinPage(reply, {
+        attempt,
+        ...(caller ? { signedInAs: caller.account.display_name } : {}),
+      });
+    },
+  );
 
   app.post<{ Body: Form }>('/signin/confirm', authLimit('confirm'), async (request, reply) => {
     if (!sameOriginRequest(identity, request))
@@ -439,18 +506,23 @@ export async function signinRoutes(app: FastifyInstance, identity: Identity): Pr
     if (!sameOriginRequest(identity, request))
       return errorPage(reply, 'Cross-site request refused.', 403);
     const attempt = await boundAttempt(request, request.body?.attempt);
-    if (attempt) await identity.handoff.fail(attempt.id, 'denied');
-    return sendPage(
-      reply,
-      'Sign-in cancelled',
-      pageHtml(reply)`<div class="card"><p>You can close this page.</p></div>`,
-    );
+    const body = pageHtml(reply)`<div class="card"><p>You can close this page.</p></div>`;
+    if (!attempt) return sendPage(reply, 'Sign-in cancelled', body);
+    await identity.handoff.fail(attempt.id, 'denied');
+    return gamePage(request, reply, attempt.id, 'Sign-in cancelled', body);
   });
 
-  /** The last page of a game sign-in: the game has already been told. */
-  const signedInPage = (reply: FastifyReply, displayName: string, linked: boolean) =>
-    sendPage(
+  const signedInPage = (
+    request: FastifyRequest,
+    reply: FastifyReply,
+    attemptId: string,
+    displayName: string,
+    linked: boolean,
+  ) =>
+    gamePage(
+      request,
       reply,
+      attemptId,
       'Signed in',
       pageHtml(reply)`<div class="card">
         <p>
@@ -475,7 +547,7 @@ export async function signinRoutes(app: FastifyInstance, identity: Identity): Pr
       { account: caller.account.id, attempt: attempt.id },
       'browser sign-in completed from web session',
     );
-    return signedInPage(reply, caller.account.display_name, false);
+    return signedInPage(request, reply, attempt.id, caller.account.display_name, false);
   });
 
   // --------------------------------------------------- provider redirects
@@ -672,16 +744,12 @@ export async function signinRoutes(app: FastifyInstance, identity: Identity): Pr
         { account: account.id, attempt: attempt.id, linked },
         'browser sign-in completed',
       );
-      return signedInPage(reply, account.display_name, linked);
+      return signedInPage(request, reply, attempt.id, account.display_name, linked);
     }
-    return sendPage(
-      reply,
-      'Signed in',
-      pageHtml(reply)`<div class="card">
-        <p>You are signed in as <strong>${account.display_name}</strong>.</p>
-        <a class="btn button primary" href="/">Continue to ${identity.instanceName}</a>
-      </div>`,
-    );
+    // Back to the page the player came from; no page of our own in between.
+    const returnTo = safeReturnPath(returnCookie(identity, request));
+    clearReturnCookie(identity, reply);
+    return reply.redirect(returnTo ?? '/', 303);
   };
 
   app.post<{ Body: Form }>('/signin/choose', async (request, reply) => {
@@ -697,8 +765,10 @@ export async function signinRoutes(app: FastifyInstance, identity: Identity): Pr
         return errorPage(reply, 'That account cannot sign in.', 403);
       setSessionCookie(identity, reply, await identity.webSessions.create(owner.id));
       await identity.handoff.complete(attempt.id, owner.id, false);
-      return sendPage(
+      return gamePage(
+        request,
         reply,
+        attempt.id,
         'Signed in',
         pageHtml(reply)`<div class="card">
           <p>
@@ -708,8 +778,10 @@ export async function signinRoutes(app: FastifyInstance, identity: Identity): Pr
       );
     }
     await identity.handoff.fail(attempt.id, 'conflict');
-    return sendPage(
+    return gamePage(
+      request,
       reply,
+      attempt.id,
       'Nothing changed',
       pageHtml(reply)`<div class="card">
         <p>Your game keeps its current account. You can close this page.</p>
