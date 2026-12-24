@@ -67,8 +67,8 @@ constexpr int kHomeClearance = 23;
 constexpr int kMeadowShare = 4;
 // The deck's weights for the kinds dealt at random; wheat's by the control (Few, Normal, Many).
 constexpr int kWheatWeights[] = {12, 26, 42};
-constexpr int kCopseWeight = 20, kPastureWeight = 26, kOrchardWeight = 10, kQuarryWeight = 14,
-			  kPondWeight = 12;
+constexpr int kCopseWeight = 20, kPastureWeight = 18, kOrchardWeight = 14, kQuarryWeight = 14,
+			  kPondWeight = 16;
 // Home crops kept at 0% abundance, and what the amounts scale on top of them.
 constexpr int kHomeWheat = 48, kHomeWood = 24, kHomeWheatExtra = 32, kHomeWoodExtra = 16;
 constexpr int kHomeStone = 3, kCroftStone = 4;
@@ -101,12 +101,81 @@ struct Layout
 	std::vector<Plot> plots;
 	std::vector<KitSeed> homeStone, croftStone;
 	std::vector<FruitSeed> fruit;
-	int facing = 0;
+	int facing = 0, farmstead = 0;
 	Fertility::Field fertility;
 	GenerationTelemetry telemetry;
 	std::string failure;
 	bool homesDidNotFit = false;
 };
+
+// The farmstead every colony on a map shares, one of these per map. All keep the same contract: a
+// paved yard on a drive that runs out to the precinct's edge either side, open grass behind it for
+// the swarm, water ahead, a loam wheat bed for at least kHomeWheat + kHomeWheatExtra tiles, a
+// woodlot for kHomeWood + kHomeWoodExtra, and an outcrop for stone in the back corner.
+enum FarmsteadDesign
+{
+	PondFront,   // a round pond ahead of the yard, the wheat bed on its left and the woodlot on its right
+	LongGarden,  // a ditch across the front, a long wheat bed beyond it, a woodlot either side of the yard
+	TwinPonds,   // a pond in each front corner, the wheat bed between them, woodlots along the sides
+	Courtyard,   // a broad yard, the pond in one front corner, the wheat bed beside it, the woodlot beyond
+	kFarmsteadDesigns
+};
+const char *const kFarmsteadNames[] = {"pond-front", "long-garden", "twin-ponds", "courtyard"};
+// What stands at farmstead offset (a, b): y yard, p pond, k outcrop, w wheat bed, t woodlot, 0 grass.
+char farmsteadAt(int design, int a, int b)
+{
+	const int side = std::abs(b);
+	if ((a + 11) * (a + 11) + (b + 11) * (b + 11) <= 5)
+		return 'k';
+	if (std::abs(a) <= 1)
+		return 'y';
+	switch (design)
+	{
+	case PondFront:
+		if (std::abs(a) <= 3 && side <= 5)
+			return 'y';
+		if ((a - 10) * (a - 10) + b * b <= 18)
+			return 'p';
+		if (a >= 4 && a <= 14 && b >= -14 && b <= -6)
+			return 'w';
+		if (a >= 4 && a <= 14 && b >= 6 && b <= 14)
+			return 't';
+		break;
+	case LongGarden:
+		if (std::abs(a) <= 3 && side <= 6)
+			return 'y';
+		if (a >= 7 && a <= 9 && side <= 11)
+			return 'p';
+		if (a >= 11 && a <= 14 && side <= 13)
+			return 'w';
+		if (a >= 3 && a <= 5 && side >= 8 && side <= 14)
+			return 't';
+		break;
+	case TwinPonds:
+		if (std::abs(a) <= 3 && side <= 5)
+			return 'y';
+		if ((a - 9) * (a - 9) + (side - 9) * (side - 9) <= 8)
+			return 'p';
+		if (a >= 4 && a <= 14 && side <= 4)
+			return 'w';
+		if (a >= 4 && a <= 14 && side >= 13 && side <= 14)
+			return 't';
+		break;
+	default:
+		if (std::abs(a) <= 4 && side <= 7)
+			return 'y';
+		if ((a - 10) * (a - 10) + (b + 9) * (b + 9) <= 12)
+			return 'p';
+		if (a >= 6 && a <= 14 && b >= -4 && b <= 7)
+			return 'w';
+		if (a >= 6 && a <= 14 && b >= 10 && b <= 14)
+			return 't';
+		break;
+	}
+	return 0;
+}
+// Where each design's water is, for the validator's pond check.
+constexpr int kFarmsteadWell[kFarmsteadDesigns][2] = {{10, 0}, {8, 0}, {9, 9}, {10, -9}};
 
 // A farmstead offset (a ahead of the yard, b to its right) as a map offset, by quarter turns.
 std::pair<int, int> turned(int facing, int a, int b)
@@ -290,7 +359,8 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		const bool vertical = c.bounded("hedgerow-brook", 2) == 1;
 		RiverStyle style;
 		style.halfWidth = 2.0;
-		style.wander = 0.14;
+		style.wander = 0.2;
+		style.harmonics = 4;
 		style.swell = 0.25;
 		const int beds = 5;
 		const double across = vertical ? t.w : t.h;
@@ -416,7 +486,9 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		dealStarts(c, L.starts);
 	}
 	L.facing = int(c.bounded("hedgerow-farmstead", 4));
+	L.farmstead = int(c.bounded("hedgerow-farmstead", kFarmsteadDesigns));
 	L.telemetry.measure("hedgerow.farmstead.facing", L.facing);
+	L.telemetry.choice("hedgerow.farmstead.design", kFarmsteadNames[L.farmstead]);
 	L.kind.assign(cells, Field::Count);
 	L.homeOf.assign(n, -1);
 	std::vector<int> teamOf(cells, -1);
@@ -750,7 +822,8 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 	for (int i = 0; i < n; ++i)
 		notHedge[i] = !hedgeTile[i];
 	const std::vector<int> fromHedge = clearance(t, notHedge);
-	const std::vector<int> stands = periodicNoise(t.w, t.h, 5, c.stream("hedgerow-stands"));
+	// Broad noise, so a copse is one canopy with a few glades rather than speckle.
+	const std::vector<int> stands = periodicNoise(t.w, t.h, 11, c.stream("hedgerow-stands"));
 	L.knoll.assign(n, 0);
 	L.trees.assign(n, 0);
 	std::vector<unsigned char> pond(n, 0), loam(n, 0), dirt(n, 0), spur(n, 0);
@@ -809,7 +882,7 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 			p.resource = WOOD;
 			p.fill = true;
 			for (int i : tilesOf[cell])
-				if (openGround[i] && room[i] > 1 && fromHedge[i] > 2 && stands[i] > 22000)
+				if (openGround[i] && room[i] > 1 && fromHedge[i] > 2 && stands[i] > 19000)
 					p.tiles.push_back(i);
 			L.plots.push_back(std::move(p));
 			break;
@@ -901,7 +974,7 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 	// The farmstead, the same in every home field: a paved yard with a drive out to the precinct's
 	// edge either side, the swarm behind it, a pond ahead with the wheat plot on its left and the
 	// woodlot on its right, and a small outcrop for stone in a back corner.
-	std::vector<unsigned char> yard(n, 0);
+	std::vector<unsigned char> yard(n, 0), bed(n, 0);
 	for (int k = 0; k < teams; ++k)
 	{
 		const int x = g.centreTileX(L.starts[k]), y = g.centreTileY(L.starts[k]);
@@ -917,22 +990,34 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 			{
 				const auto [dx, dy] = turned(L.facing, a, b);
 				const int i = t.at(x + dx, y + dy);
-				if ((std::abs(a) <= 3 && std::abs(b) <= 5) || std::abs(a) <= 1)
+				switch (farmsteadAt(L.farmstead, a, b))
+				{
+				case 'y':
 					yard[i] = 1;
-				if ((a - 10) * (a - 10) + b * b <= 13)
+					break;
+				case 'p':
 					pond[i] = 1;
-				if ((a + 11) * (a + 11) + (b + 11) * (b + 11) <= 5)
+					break;
+				case 'k':
 					L.knoll[i] = 1;
-				if (a >= 4 && a <= 14 && b <= -5 && b >= -14)
+					break;
+				case 'w':
+					bed[i] = 1;
 					wheat.tiles.push_back(i);
-				if (a >= 4 && a <= 14 && b >= 5 && b <= 14)
+					break;
+				case 't':
 					wood.tiles.push_back(i);
+					break;
+				default:
+					break;
+				}
 			}
 		L.plots.push_back(std::move(wheat));
 		L.plots.push_back(std::move(wood));
 		const auto [sx, sy] = turned(L.facing, -8, 0);
 		L.swarms.push_back({double(x + sx), double(y + sy)});
-		const auto [wx, wy] = turned(L.facing, 10, 0);
+		const auto [wx, wy] =
+			turned(L.facing, kFarmsteadWell[L.farmstead][0], kFarmsteadWell[L.farmstead][1]);
 		L.wells.push_back({double(x + wx), double(y + wy)});
 		const auto [qx, qy] = turned(L.facing, -11, -8);
 		L.homeStone.push_back({x + qx, y + qy, 3});
@@ -944,10 +1029,12 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 										 yardVertices = tileCorners(t, yard),
 										 pondVertices = tileCorners(t, pond),
 										 spurVertices = dilate(t, spur, 1);
-		const std::vector<unsigned char> loamVertices = erode(t, tileCorners(t, loam), 1),
+		const std::vector<unsigned char> bedVertices = tileCorners(t, bed);
+		std::vector<unsigned char> loamVertices = erode(t, tileCorners(t, loam), 1),
 										 dirtVertices = erode(t, tileCorners(t, dirt), 1);
 		for (int i = 0; i < n; ++i)
 		{
+			loamVertices[i] = loamVertices[i] || bedVertices[i];
 			if (L.terrain[i] != GRASS)
 				continue;
 			if (spurVertices[i] && !laneVerge[i])
