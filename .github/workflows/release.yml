@@ -650,7 +650,9 @@ jobs:
             architecture: arm64
           - runner: macos-15-intel
             architecture: x86_64
-    timeout-minutes: 180
+    # Homebrew has no Intel bottles, so that runner compiles the dependencies
+    # (almost two hours) and the whole job reaches three.
+    timeout-minutes: 330
     runs-on: ${{ matrix.runner }}
     env:
       # Compile SDL GPU's Metal libraries only with a toolchain buildsys/metal-tool-lock.json lists, and fail
