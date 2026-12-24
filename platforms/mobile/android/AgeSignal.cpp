@@ -5,7 +5,8 @@
 // PlayAgeSignals class (platforms/mobile/android-play/, present only in the
 // Play build) and answers through ageSignalAnswered with the same codes as the
 // Apple shim: 0 unavailable, 1 declined, 2 under 13, 3 aged 13 or over. The
-// F-Droid and Amazon builds have no such class and answer 0 at once.
+// F-Droid and Amazon builds have no such class and answer 0 at once. Play's tasks
+// are network calls with no time limit of their own; AgeGate.cpp limits the wait.
 #include <SDL3/SDL_system.h>
 #include <jni.h>
 #include <mutex>
@@ -48,6 +49,24 @@ extern "C" void glob2_request_age_range(void (*done)(int))
 		env->DeleteLocalRef(activity);
 	if (!started)
 		answer(0);
+}
+
+// Play's sharing and verification screens take the window focus from the game's
+// activity (and usually pause the game altogether).
+extern "C" bool glob2_age_range_showing()
+{
+	auto *env = static_cast<JNIEnv *>(SDL_GetAndroidJNIEnv());
+	auto activity = env ? static_cast<jobject>(SDL_GetAndroidActivity()) : nullptr;
+	jclass type = activity ? env->GetObjectClass(activity) : nullptr;
+	jmethodID method = type ? env->GetMethodID(type, "hasWindowFocus", "()Z") : nullptr;
+	const bool focused = !method || env->CallBooleanMethod(activity, method);
+	if (env && env->ExceptionCheck())
+		env->ExceptionClear();
+	if (type)
+		env->DeleteLocalRef(type);
+	if (activity)
+		env->DeleteLocalRef(activity);
+	return !focused;
 }
 
 extern "C" JNIEXPORT void JNICALL Java_org_globulation2_glob2_Glob2Activity_ageSignalAnswered(JNIEnv *, jclass, jint code)

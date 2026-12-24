@@ -13,7 +13,9 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <optional>
 #include <string>
+#include <vector>
 
 using namespace AgeGate;
 
@@ -32,6 +34,31 @@ struct ScopedState
 	{
 		setStore(previous);
 		setMatchChatOn(true);
+	}
+};
+
+// A platform whose answer, sheet and clock the test controls.
+struct FakePlatform
+{
+	void (*answer)(int) = nullptr;
+	int requests = 0;
+	bool sheet = false;
+	std::uint64_t clock = 1000; // milliseconds
+
+	FakePlatform()
+	{
+		setPlatformRequest({[this](void (*done)(int)) { answer = done; ++requests; }, [this] { return sheet; },
+							[this] { return clock; }});
+	}
+	~FakePlatform() { setPlatformRequest({}); }
+	// Polls every 40 ms, as the main menu does.
+	void run(std::uint64_t time)
+	{
+		for (const auto end = clock + time; clock < end;)
+		{
+			clock += 40;
+			pollPlatformSignal();
+		}
 	}
 };
 }
@@ -166,6 +193,69 @@ TEST_SUITE("AgeGate")
 		requestPlatformSignal([&](Signal s) { got = s; });
 		REQUIRE(got.has_value());
 		CHECK(*got == Signal::Unavailable);
+	}
+
+	TEST_CASE("a platform request that never answers becomes unavailable, so the question is asked")
+	{
+		FakePlatform platform;
+		std::vector<Signal> got;
+		const auto ask = [&] { requestPlatformSignal([&](Signal s) { got.push_back(s); }); };
+		ask();
+		platform.run(PLATFORM_SIGNAL_LIMIT / 2);
+		ask(); // tapping again neither asks the system twice nor restarts the wait
+		platform.run(PLATFORM_SIGNAL_LIMIT / 2 - 80);
+		CHECK(got.empty());
+		platform.run(120);
+		CHECK(got == std::vector<Signal>{Signal::Unavailable, Signal::Unavailable});
+		CHECK(shouldAsk(applySignal({}, got.front(), Source::Apple)));
+		// Still unanswered: the next request does not wait again or stack another.
+		ask();
+		CHECK(got.size() == 3);
+		CHECK(got.back() == Signal::Unavailable);
+		CHECK(platform.requests == 1);
+	}
+
+	TEST_CASE("a platform answer after the limit is dropped, and does not answer a later request")
+	{
+		FakePlatform platform;
+		std::vector<Signal> got;
+		const auto ask = [&] { requestPlatformSignal([&](Signal s) { got.push_back(s); }); };
+		ask();
+		platform.run(PLATFORM_SIGNAL_LIMIT);
+		REQUIRE(got == std::vector<Signal>{Signal::Unavailable});
+		platform.answer(3);
+		platform.run(PLATFORM_SIGNAL_LIMIT);
+		CHECK(got.size() == 1);
+		// The system is free again: a new request asks it and gets its own answer.
+		ask();
+		CHECK(platform.requests == 2);
+		CHECK(got.size() == 1);
+		platform.answer(2);
+		platform.answer(3); // a stray second answer changes nothing
+		pollPlatformSignal();
+		CHECK(got == std::vector<Signal>{Signal::Unavailable, Signal::Under13});
+		platform.run(PLATFORM_SIGNAL_LIMIT * 2);
+		CHECK(got.size() == 2);
+	}
+
+	TEST_CASE("the player may take any time over the platform's own sheet")
+	{
+		FakePlatform platform;
+		std::optional<Signal> got;
+		requestPlatformSignal([&](Signal s) { got = s; });
+		platform.run(PLATFORM_SIGNAL_LIMIT / 2);
+		platform.sheet = true;
+		platform.run(PLATFORM_SIGNAL_LIMIT * 10);
+		platform.sheet = false;
+		platform.run(PLATFORM_SIGNAL_LIMIT / 2);
+		CHECK_FALSE(got.has_value());
+		// Nor does time in which the game did not run count (Android pauses it).
+		platform.clock += PLATFORM_SIGNAL_LIMIT * 10;
+		pollPlatformSignal();
+		CHECK_FALSE(got.has_value());
+		platform.answer(3);
+		pollPlatformSignal();
+		CHECK(got == Signal::ThirteenPlus);
 	}
 
 	TEST_CASE("the settings file keeps the band and its source, and ignores unknown values")

@@ -9,7 +9,9 @@
 //
 // The callback gets 0 unavailable (an older system, an error, or no window
 // yet), 1 declined (the player or a parent chose not to share), 2 under 13,
-// 3 aged 13 or over. It is called exactly once, on any thread.
+// 3 aged 13 or over. It is called at most once, on any thread: the system has been
+// seen never to answer, so the C++ side stops waiting after a while. Meanwhile it
+// asks glob2_age_range_showing whether the player is busy with the system's sheet.
 
 import Foundation
 #if os(iOS)
@@ -40,6 +42,39 @@ private func presenter() -> NSWindow? {
 }
 #endif
 
+#if os(iOS)
+@MainActor private weak var anchor: UIViewController?
+
+/// The system presents its sheet from the anchor, inside the game's own scene,
+/// which stays active; it presents nothing until the sheet is ready. An inactive
+/// scene means some other system interface has the player's attention.
+@MainActor
+private func covered() -> Bool {
+    guard let anchor else { return false }
+    let scene = anchor.viewIfLoaded?.window?.windowScene
+    return anchor.presentedViewController != nil || (scene.map { $0.activationState != .foregroundActive } ?? false)
+}
+#elseif os(macOS)
+@MainActor private weak var anchor: NSWindow?
+
+@MainActor
+private func covered() -> Bool {
+    guard let anchor else { return false }
+    return anchor.attachedSheet != nil || !NSApplication.shared.isActive
+}
+#endif
+
+/// Called on the game thread, which is the main thread on Apple systems.
+@_cdecl("glob2_age_range_showing")
+public func glob2AgeRangeShowing() -> Bool {
+#if os(iOS) || os(macOS)
+    guard Thread.isMainThread else { return false }
+    return MainActor.assumeIsolated { covered() }
+#else
+    return false
+#endif
+}
+
 #if canImport(DeclaredAgeRange)
 /// The answer for an age gate of 13: under 13, 13 or over, or neither bound known.
 @available(iOS 26.0, macOS 26.0, *)
@@ -69,12 +104,13 @@ public func glob2RequestAgeRange(_ done: @convention(c) (Int32) -> Void) {
         return
     }
     Task { @MainActor in
-        guard let anchor = presenter() else {
+        guard let from = presenter() else {
             done(0)
             return
         }
+        anchor = from
         do {
-            done(code(for: try await AgeRangeService.shared.requestAgeRange(ageGates: 13, in: anchor)))
+            done(code(for: try await AgeRangeService.shared.requestAgeRange(ageGates: 13, in: from)))
         } catch {
             done(0)
         }
