@@ -2764,12 +2764,12 @@
     {
       "runtime": "manifest.json",
       "source": "pack-metadata/manifest.json",
-      "sha256": "7e5bd69b32b1c401634f8e85030cc3aa0082c35740d561d3f46529b5209ca5b9"
+      "sha256": "52f4cbf7fbb081d7abec09dd3fa3a10671eacca302288424439aab009377ec6b"
     },
     {
       "runtime": "frames.txt",
       "source": "pack-metadata/frames.txt",
-      "sha256": "719c6bac889ab750c9d497fbfe1e9ebfee75722d5facdc34872367ccc922cb78"
+      "sha256": "469a66436e0ee9edb1f034aa3e4977c17a07df48e0ebf70283079a5325600526"
     },
     {
       "runtime": "README.md",
@@ -164350,6 +164350,326 @@
       "runtime": "ressource19s.png",
       "source": "shadows/ressource19s.png",
       "sha256": "04b24847fbd59cca57daf13700abdf1add44342e1fee4986c4187d94479d1a5a"
+    },
+    {
+      "runtime": "minibarracks0b0.png",
+      "source": "building-icons/minibarracks0b0.png",
+      "sha256": "cd26c44fa83b56208d335340701d4f2f9ebba3c87fb1a745f661ea152379de2b"
+    },
+    {
+      "runtime": "minibarracks0b0r.png",
+      "source": "building-icons/minibarracks0b0r.png",
+      "sha256": "79dc10a9ad42674e69e0e5ee26f9468227ed5f58d3710f9b9845ffa64cc46e01"
+    },
+    {
+      "runtime": "minibarracks1b0.png",
+      "source": "building-icons/minibarracks1b0.png",
+      "sha256": "5bad397e1891062a02df695179c54be5cf2345179f76cf2c3054db723eac8eb5"
+    },
+    {
+      "runtime": "minibarracks1b0r.png",
+      "source": "building-icons/minibarracks1b0r.png",
+      "sha256": "b45ca4a7516a4db40d1d8c4e83de4a1624b5e79c6bfad42f3fe9f7cc06354699"
+    },
+    {
+      "runtime": "minibarracks2b0.png",
+      "source": "building-icons/minibarracks2b0.png",
+      "sha256": "57542ab9408a3beee203506830e20ab00e5358b49622acc8fcac337961edf747"
+    },
+    {
+      "runtime": "minibarracks2b0r.png",
+      "source": "building-icons/minibarracks2b0r.png",
+      "sha256": "13fadd7287da72d76484383705fbe8b1bc18dcc2524773a524c697cc9e73a852"
+    },
+    {
+      "runtime": "minibuildingsite0.png",
+      "source": "building-icons/minibuildingsite0.png",
+      "sha256": "db563291f2f7d16ca800d10c921e29986e900a451b25cfc78d41de20b142f314"
+    },
+    {
+      "runtime": "minibuildingsite1.png",
+      "source": "building-icons/minibuildingsite1.png",
+      "sha256": "69f3ce9e3f2341e90b33b1b5699d6976f8b25a59fc2fab1e01647a0d1632bcb9"
+    },
+    {
+      "runtime": "minibuildingsite2.png",
+      "source": "building-icons/minibuildingsite2.png",
+      "sha256": "d8c7a13020187948d123688faae68d54c4a182e6b84817e5ec6124451c25892c"
+    },
+    {
+      "runtime": "minibuildingsite3.png",
+      "source": "building-icons/minibuildingsite3.png",
+      "sha256": "b05b32ff46cddf569c7dcc290411ad4b27fa24274c6d7aa761c058c4e5b85ae3"
+    },
+    {
+      "runtime": "minibuildingsite4.png",
+      "source": "building-icons/minibuildingsite4.png",
+      "sha256": "7e6178c2c48b64e11f160bc53b6541789c2da43f1ece8abe113d34423b3434c9"
+    },
+    {
+      "runtime": "minibuildingsite5.png",
+      "source": "building-icons/minibuildingsite5.png",
+      "sha256": "5667a4f51f82313fc328d537b73da5832f6d63e4075bbbca98295c9218eb3ae2"
+    },
+    {
+      "runtime": "minidefencetower0b0.png",
+      "source": "building-icons/minidefencetower0b0.png",
+      "sha256": "e2b60aadba3a091e1127a4144b0b1824f6ded0dd56d5b01fb8bdd42b6c6d6a07"
+    },
+    {
+      "runtime": "minidefencetower0b0r.png",
+      "source": "building-icons/minidefencetower0b0r.png",
+      "sha256": "228be274383a7c08b4063a83026f77e5d59a0c5ccd785d9071c4bbff48e2a6aa"
+    },
+    {
+      "runtime": "minidefencetower1b0.png",
+      "source": "building-icons/minidefencetower1b0.png",
+      "sha256": "6219eae52b9c8a92fcf2fd77c8e856465d0b73f070d864883f6ea80517e25491"
+    },
+    {
+      "runtime": "minidefencetower1b0r.png",
+      "source": "building-icons/minidefencetower1b0r.png",
+      "sha256": "c8069754491145f00ecbfa13a884fcaa3c64adc658ff8cc48705714d8be6e767"
+    },
+    {
+      "runtime": "minidefencetower2b0.png",
+      "source": "building-icons/minidefencetower2b0.png",
+      "sha256": "180eee73f60ff3971e1788803c88b34e4274c2844dadbe32c56dce61b75e4fdb"
+    },
+    {
+      "runtime": "minidefencetower2b0r.png",
+      "source": "building-icons/minidefencetower2b0r.png",
+      "sha256": "7165f04e6d9e65c99c0b54b416434393c1c0afa4db3a75ec370c0ae36294235f"
+    },
+    {
+      "runtime": "minihosp0b0.png",
+      "source": "building-icons/minihosp0b0.png",
+      "sha256": "2b48ee3542db600f1e947c118301ddbdd9093625b802482727b76e78dfe5fd4d"
+    },
+    {
+      "runtime": "minihosp0b0r.png",
+      "source": "building-icons/minihosp0b0r.png",
+      "sha256": "95651b158fa5d33fa9be13a92d09e896ff7856ce443dbfdcdbd3265e3296c8d2"
+    },
+    {
+      "runtime": "minihosp0c0.png",
+      "source": "building-icons/minihosp0c0.png",
+      "sha256": "470454a54cf8a74c2fe34c689293a82cd3970b02eef11feae3e111e91ce9824c"
+    },
+    {
+      "runtime": "minihosp1b0.png",
+      "source": "building-icons/minihosp1b0.png",
+      "sha256": "b40de7917aadc746481cc471432f4c3409c11be3e6751fafae23e34d40c47548"
+    },
+    {
+      "runtime": "minihosp1b0r.png",
+      "source": "building-icons/minihosp1b0r.png",
+      "sha256": "667c072d8de3101dbfb3574f4e4f1c5ffa83fb9edce6cea1c51fe37166e950fd"
+    },
+    {
+      "runtime": "minihosp1c0.png",
+      "source": "building-icons/minihosp1c0.png",
+      "sha256": "b0b6b1e510bdbc54ebf8347d222863ca9f34129b61cbf7dedd22e049952633d3"
+    },
+    {
+      "runtime": "minihosp2b0.png",
+      "source": "building-icons/minihosp2b0.png",
+      "sha256": "dc9b10cf99e850acfe010d42b8f4eb74f629decf2f49e4719e42bcaca2f3c075"
+    },
+    {
+      "runtime": "minihosp2b0r.png",
+      "source": "building-icons/minihosp2b0r.png",
+      "sha256": "7a72a6d4b5b7a268de05136e4ff45d5fab2ad5821885cfeb8ac6bc1b191f1484"
+    },
+    {
+      "runtime": "minihosp2c0.png",
+      "source": "building-icons/minihosp2c0.png",
+      "sha256": "a9edb277fa14e0c84d0e81c3923d0d46aeeac3ca4f353e62c506ab7e49381fb8"
+    },
+    {
+      "runtime": "miniinn0b0.png",
+      "source": "building-icons/miniinn0b0.png",
+      "sha256": "f6fe30e6a2ea85400774494b985a8ef5c0a6bd440cbcb654d0a03acaaa0110fc"
+    },
+    {
+      "runtime": "miniinn0b0r.png",
+      "source": "building-icons/miniinn0b0r.png",
+      "sha256": "bac7c0ec69c879d0ebbc7094ae9c55e464865d71914d9c0aaaad79d77d0b3761"
+    },
+    {
+      "runtime": "miniinn0c0.png",
+      "source": "building-icons/miniinn0c0.png",
+      "sha256": "f84a4f3901777aeba78460d8b8c87047b41d43fa7ab802aab1d8c3383c35c24b"
+    },
+    {
+      "runtime": "miniinn1b0.png",
+      "source": "building-icons/miniinn1b0.png",
+      "sha256": "d9fb6530b138876b4e42e29491518e7c6071c5f787f42a4219ccbc7f5a09d6e2"
+    },
+    {
+      "runtime": "miniinn1b0r.png",
+      "source": "building-icons/miniinn1b0r.png",
+      "sha256": "c6252b76572b2c1b8dff34b758f5066be5a0f6b56935b87161f466b76dcc46ae"
+    },
+    {
+      "runtime": "miniinn1c0.png",
+      "source": "building-icons/miniinn1c0.png",
+      "sha256": "c122f1042d1b7bf2eea3aaff6c7eafeb64e2310e6d2eb3871df3b8ff155fea30"
+    },
+    {
+      "runtime": "miniinn2b0.png",
+      "source": "building-icons/miniinn2b0.png",
+      "sha256": "7eecf46113209304ed49968aac642c4083f2e035e8219e8b7463c523fcef1c1f"
+    },
+    {
+      "runtime": "miniinn2b0r.png",
+      "source": "building-icons/miniinn2b0r.png",
+      "sha256": "06ce3a1272246deb098f9ffdb1f78eda6c4efcde9d24c073f71ba30376de4fd7"
+    },
+    {
+      "runtime": "miniinn2c0.png",
+      "source": "building-icons/miniinn2c0.png",
+      "sha256": "107e5ae0a1aa78331a9b9bbf1ab2f7bb381033663bfb8ed2ef66214b628e2e5a"
+    },
+    {
+      "runtime": "minimarket0b0.png",
+      "source": "building-icons/minimarket0b0.png",
+      "sha256": "67a84eff4c33cfaf35b5856787111da6c99bcd1021dff8e4b233f0184ae9f1eb"
+    },
+    {
+      "runtime": "minimarket0b0r.png",
+      "source": "building-icons/minimarket0b0r.png",
+      "sha256": "3695ad6dff08673da54919d9a6a356ef3742876239151bd935c240ff982a1030"
+    },
+    {
+      "runtime": "minipool0b0.png",
+      "source": "building-icons/minipool0b0.png",
+      "sha256": "d7ed55fc4db7d319e1bee0902fb4e7069be28e80a6de6a9ceca0fa61ed4f48ac"
+    },
+    {
+      "runtime": "minipool0b0r.png",
+      "source": "building-icons/minipool0b0r.png",
+      "sha256": "81c41d52282462d6f5a065f8255a973d5a8acdb96fab15acbb27c2045491fb29"
+    },
+    {
+      "runtime": "minipool0c0.png",
+      "source": "building-icons/minipool0c0.png",
+      "sha256": "d1337b418badc4a0b9a94cfe4723381135fbb06b57d91aee713e92da00dc865a"
+    },
+    {
+      "runtime": "minipool1b0.png",
+      "source": "building-icons/minipool1b0.png",
+      "sha256": "16e2ce250f147c13aa33bda551c2ccef7aed72dc5da34df0117a6ade79e31f4d"
+    },
+    {
+      "runtime": "minipool1b0r.png",
+      "source": "building-icons/minipool1b0r.png",
+      "sha256": "0e419658558522045fd11557ced4ceb69cbce3fc335ec69271764e49f496c9e4"
+    },
+    {
+      "runtime": "minipool2b0.png",
+      "source": "building-icons/minipool2b0.png",
+      "sha256": "c06a24baf8c2ea6c279c8743e7ca00ec0858fddcdc91b869631bde2f70a59e9d"
+    },
+    {
+      "runtime": "minipool2b0r.png",
+      "source": "building-icons/minipool2b0r.png",
+      "sha256": "1e730696c1544af5885884ed448715f7043aaa2536d7019bbf804d2d8998fb3c"
+    },
+    {
+      "runtime": "miniracetrack0b0.png",
+      "source": "building-icons/miniracetrack0b0.png",
+      "sha256": "497357b6a36f733f2add012d5f78f9593c304feaef7c7809aa628cb9b33a4f1d"
+    },
+    {
+      "runtime": "miniracetrack0b0r.png",
+      "source": "building-icons/miniracetrack0b0r.png",
+      "sha256": "6fd8cd03f890da1a10dc9fb66ae174ad2de82f1610a8dc3e1e0d36fbebae1fb3"
+    },
+    {
+      "runtime": "miniracetrack0c0.png",
+      "source": "building-icons/miniracetrack0c0.png",
+      "sha256": "cd5e68c07d3b40467cbd995f224b76f982a38b80713bd5a07cf73bc390f9d7e1"
+    },
+    {
+      "runtime": "miniracetrack0c0r.png",
+      "source": "building-icons/miniracetrack0c0r.png",
+      "sha256": "f4a4869182bdb8d571a7c08d64554e805d2c7f268825f27261d91dc6a8e6633e"
+    },
+    {
+      "runtime": "miniracetrack1b0.png",
+      "source": "building-icons/miniracetrack1b0.png",
+      "sha256": "e86ee871c7be21fb3245f0842714d3a0a18051258848b37782c264835029737c"
+    },
+    {
+      "runtime": "miniracetrack1b0r.png",
+      "source": "building-icons/miniracetrack1b0r.png",
+      "sha256": "7683c16a7bd81c1774ca22d44743038d00a01373d039b2fb3ff01abe815e0675"
+    },
+    {
+      "runtime": "miniracetrack2b0.png",
+      "source": "building-icons/miniracetrack2b0.png",
+      "sha256": "668d2a4efb883c0be6e68ce4f7c7bd5b39004fd0366fb21e1937e59a5ee4fd54"
+    },
+    {
+      "runtime": "miniracetrack2b0r.png",
+      "source": "building-icons/miniracetrack2b0r.png",
+      "sha256": "8c00489f450c2b84456647144979971f729f5bfe9e1edcd8145c2bd89dd65207"
+    },
+    {
+      "runtime": "minischool0b0.png",
+      "source": "building-icons/minischool0b0.png",
+      "sha256": "6f1b3189023616b8487f0df1074dd93a8674a842065f9a09fba2a27a3cb1ee0e"
+    },
+    {
+      "runtime": "minischool1b0.png",
+      "source": "building-icons/minischool1b0.png",
+      "sha256": "047d091fc013c6300f7de1b68182f0cdce5c4a45250e5a859b2dffa51f696af2"
+    },
+    {
+      "runtime": "minischool1b0r.png",
+      "source": "building-icons/minischool1b0r.png",
+      "sha256": "bcfd03e8d070ba6ea2daa1fac57c7b2f6d23124ca7df8ea3e2d5d0b5f80e1c92"
+    },
+    {
+      "runtime": "minischool1c0.png",
+      "source": "building-icons/minischool1c0.png",
+      "sha256": "aa6d113126c40f7e3048fe3d889a18cf38d277a5cde03dde764144f2fd3e8e86"
+    },
+    {
+      "runtime": "minischool1c0r.png",
+      "source": "building-icons/minischool1c0r.png",
+      "sha256": "903fca3c4ceb0bc6b49a56c468fca857d8c6ee5604e8fe2a922d8dd98763bde7"
+    },
+    {
+      "runtime": "minischool2b0.png",
+      "source": "building-icons/minischool2b0.png",
+      "sha256": "f21ba0f0c6c2a0a2fa5802a443e3d12b2ffd8c8c484a98fdcb02aeae59845484"
+    },
+    {
+      "runtime": "minischool2b0r.png",
+      "source": "building-icons/minischool2b0r.png",
+      "sha256": "bbb096e5b7cfa50ff9d7b339c3afdc927d7cb1b1b025afd4704548b358e44567"
+    },
+    {
+      "runtime": "miniswarm0b0.png",
+      "source": "building-icons/miniswarm0b0.png",
+      "sha256": "4644e96ad383779ffc3be258fe341d48b032fca55c96f3b3b60b1c54e48a3fe3"
+    },
+    {
+      "runtime": "miniswarm0b0r.png",
+      "source": "building-icons/miniswarm0b0r.png",
+      "sha256": "1a33785bb4518cd36ee333d5fdf19eff7df778ae2cddc57a271a8ece7a01b84a"
+    },
+    {
+      "runtime": "miniswarm0c0.png",
+      "source": "building-icons/miniswarm0c0.png",
+      "sha256": "72b23f46dad037638191e86c6e2604e93d7c3fba9b2b1084827aab48a4509272"
+    },
+    {
+      "runtime": "miniswarm0c0r.png",
+      "source": "building-icons/miniswarm0c0r.png",
+      "sha256": "94968447258d2f551821886bcca08bf192f8d748a334c0e75a81c033e32fa88e"
     }
   ]
 }
