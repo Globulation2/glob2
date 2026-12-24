@@ -56,6 +56,8 @@ def category(recipe):
         return 'resampled-masks'
     if recipe.startswith('cast ground shadow'):  # tools/artwork/cast_shadows.py
         return 'shadows'
+    if recipe.startswith('building mini icon'):  # tools/artwork/export_building_minis.py
+        return 'building-icons'  # resized from the buildings' HD game frames
     raise ValueError('Unclassified recipe: ' + recipe)
 
 

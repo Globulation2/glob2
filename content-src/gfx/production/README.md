@@ -9,7 +9,9 @@ HD frames of the procedurally synthesised terrain catalogue; `resampled-masks/` 
 mask resizes; `shadows/` contains the ground shadow layers (`<frame>s.png`)
 that `tools/artwork/cast_shadows.py` casts from the specs in
 `content-src/gfx/shadows/specs.json` (rerun it after replacing any base or
-team layer it casts from). `atlases/` holds the padded mip levels, and `pack-metadata/` the
+team layer it casts from). `building-icons/` contains the
+building menu icons (`mini<frame>`) that `tools/artwork/export_building_minis.py` resizes from
+the HD game frames; rerun it after replacing a building frame. `atlases/` holds the padded mip levels, and `pack-metadata/` the
 PNG source index, provenance and hashes. Classic fallback assets remain unchanged.
 
 Run `python3 tools/artwork/package_runtime.py --check` before packaging, then

@@ -31,7 +31,9 @@ def render():
         procedural = recipe.startswith('procedural terrain')
         resource = recipe.startswith('procedural resource painter')
         shadow = recipe.startswith('cast ground shadow')  # tools/artwork/cast_shadows.py
+        mini = recipe.startswith('building mini icon')  # tools/artwork/export_building_minis.py
         category = ('Cast ground shadow (deterministic, no AI)' if shadow
+                    else 'Menu icon resized from the building frame (deterministic, no AI)' if mini
                     else 'Recovered original' if original
                     else 'Hand-authored vector' if authored
                     else 'Procedural terrain synthesis' if procedural

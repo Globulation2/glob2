@@ -1071858,6 +1071858,1423 @@
           "original_sha256": "1d10932dd3ebd50911806caece40ddc510f9feb6e695e1920ac3c839b5ed1347"
         }
       ]
+    },
+    {
+      "id": "minibarracks0b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minibarracks0b0.png",
+          "role": "base",
+          "sha256": "cd26c44fa83b56208d335340701d4f2f9ebba3c87fb1a745f661ea152379de2b",
+          "source_sha256": "cd26c44fa83b56208d335340701d4f2f9ebba3c87fb1a745f661ea152379de2b",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "b1359e767422d49c6716e264cbba35d8cc04c15ec669eab88fac129449bf0148"
+        },
+        {
+          "file": "minibarracks0b0r.png",
+          "role": "team",
+          "sha256": "79dc10a9ad42674e69e0e5ee26f9468227ed5f58d3710f9b9845ffa64cc46e01",
+          "source_sha256": "79dc10a9ad42674e69e0e5ee26f9468227ed5f58d3710f9b9845ffa64cc46e01",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "33f618228afdb373df015678453b9c12828e63e50c9f9a3bf512a68f4322e2b7"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/barracks0b0.png",
+          "sha256": "438512d9033b36342e65a61abf1f362216bc97b310149f5d9aad3ca5fa78efa2"
+        },
+        {
+          "path": "content/data/highres/v1/barracks0b0r.png",
+          "sha256": "3ac254fb211104cef8619a8aa791d5baff4b729122a5bac3757320dda905ffe6"
+        }
+      ]
+    },
+    {
+      "id": "minibarracks1b0",
+      "width": 37,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minibarracks1b0.png",
+          "role": "base",
+          "sha256": "5bad397e1891062a02df695179c54be5cf2345179f76cf2c3054db723eac8eb5",
+          "source_sha256": "5bad397e1891062a02df695179c54be5cf2345179f76cf2c3054db723eac8eb5",
+          "logical_width": 37,
+          "logical_height": 40,
+          "original_sha256": "854f307516a66262f7ad163db3371eab56b8f05b8ff4b38845caac798d8e8afc"
+        },
+        {
+          "file": "minibarracks1b0r.png",
+          "role": "team",
+          "sha256": "b45ca4a7516a4db40d1d8c4e83de4a1624b5e79c6bfad42f3fe9f7cc06354699",
+          "source_sha256": "b45ca4a7516a4db40d1d8c4e83de4a1624b5e79c6bfad42f3fe9f7cc06354699",
+          "logical_width": 37,
+          "logical_height": 40,
+          "original_sha256": "4d5f11996c65c687ed3add405097085a875c0e2ce9f5c3ff35acd0a2dc2a4101"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/barracks1b0.png",
+          "sha256": "4e441178d0cc0c4f51fdb7be6ae7d15af23db15cc161bb3911da479c7579f965"
+        },
+        {
+          "path": "content/data/highres/v1/barracks1b0r.png",
+          "sha256": "fcf59038520abb9c9c4bc0f6eab28d90843c72db9d954df2c0bea8b696011e3e"
+        }
+      ]
+    },
+    {
+      "id": "minibarracks2b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minibarracks2b0.png",
+          "role": "base",
+          "sha256": "57542ab9408a3beee203506830e20ab00e5358b49622acc8fcac337961edf747",
+          "source_sha256": "57542ab9408a3beee203506830e20ab00e5358b49622acc8fcac337961edf747",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "da12a71c36e30baf22ce0463f2a9dcad547f581a598bf7348b27ff3886c70818"
+        },
+        {
+          "file": "minibarracks2b0r.png",
+          "role": "team",
+          "sha256": "13fadd7287da72d76484383705fbe8b1bc18dcc2524773a524c697cc9e73a852",
+          "source_sha256": "13fadd7287da72d76484383705fbe8b1bc18dcc2524773a524c697cc9e73a852",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "ce1b05fcfb544249d0b7ffdbe5986cd15358cbf17583c0e191c7979e0e06fb07"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/barracks2b0.png",
+          "sha256": "61c7377a07ac95004e16500906b0c6289b55c747c197270b38a8e117082912e5"
+        },
+        {
+          "path": "content/data/highres/v1/barracks2b0r.png",
+          "sha256": "acbc4ede85725ba2f88c955965763f12bd013ca5ebf99f8182e81221335d1804"
+        }
+      ]
+    },
+    {
+      "id": "minibuildingsite0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minibuildingsite0.png",
+          "role": "base",
+          "sha256": "db563291f2f7d16ca800d10c921e29986e900a451b25cfc78d41de20b142f314",
+          "source_sha256": "db563291f2f7d16ca800d10c921e29986e900a451b25cfc78d41de20b142f314",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "4dd21e0ab0ce365d20061d5e8d6f410489fbc510b91ba2f3c9d125b8740e7fb5"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/buildingsite0.png",
+          "sha256": "64b15293a85cd3b234bf4fc1c0345b5d4384dd8ebf9dec87df0c3cd30e5b6949"
+        }
+      ]
+    },
+    {
+      "id": "minibuildingsite1",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minibuildingsite1.png",
+          "role": "base",
+          "sha256": "69f3ce9e3f2341e90b33b1b5699d6976f8b25a59fc2fab1e01647a0d1632bcb9",
+          "source_sha256": "69f3ce9e3f2341e90b33b1b5699d6976f8b25a59fc2fab1e01647a0d1632bcb9",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "db3ed2d21130a1f4593a0fef34cb76d3491cdd14baad9a52d70b8f3c8567deae"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/buildingsite1.png",
+          "sha256": "d3e049adf14663bad2d3a4bf1070f583a4c9cb6e7b78ff4510688cb65faf1456"
+        }
+      ]
+    },
+    {
+      "id": "minibuildingsite2",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minibuildingsite2.png",
+          "role": "base",
+          "sha256": "d8c7a13020187948d123688faae68d54c4a182e6b84817e5ec6124451c25892c",
+          "source_sha256": "d8c7a13020187948d123688faae68d54c4a182e6b84817e5ec6124451c25892c",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "8fc58a729ab8eba08d94c2c694cec9ff38fa854f0d3b7180166e0f8f2af92016"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/buildingsite2.png",
+          "sha256": "36e5707bc4288b981aac64787d8dbe84e91048bf6ea509354817b45e8b202899"
+        }
+      ]
+    },
+    {
+      "id": "minibuildingsite3",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minibuildingsite3.png",
+          "role": "base",
+          "sha256": "b05b32ff46cddf569c7dcc290411ad4b27fa24274c6d7aa761c058c4e5b85ae3",
+          "source_sha256": "b05b32ff46cddf569c7dcc290411ad4b27fa24274c6d7aa761c058c4e5b85ae3",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "8886a4ad945a03d348a4cc7becbfdb961cbaed9a6a402a748d5361541f4e273c"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/buildingsite3.png",
+          "sha256": "331d2aaaa548662856c0358c5daede97cb55e320f207c3285db8222e296d306c"
+        }
+      ]
+    },
+    {
+      "id": "minibuildingsite4",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minibuildingsite4.png",
+          "role": "base",
+          "sha256": "7e6178c2c48b64e11f160bc53b6541789c2da43f1ece8abe113d34423b3434c9",
+          "source_sha256": "7e6178c2c48b64e11f160bc53b6541789c2da43f1ece8abe113d34423b3434c9",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "c5bfb792e81dae2c82baf1cc08278ad9fa52d66e0f59c6ecd69264a76b0a1697"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/buildingsite4.png",
+          "sha256": "31b0d029b7b8d23b04bebde32440cf80fcba51b9554e6424215cc4d4aa2d7ec3"
+        }
+      ]
+    },
+    {
+      "id": "minibuildingsite5",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minibuildingsite5.png",
+          "role": "base",
+          "sha256": "5667a4f51f82313fc328d537b73da5832f6d63e4075bbbca98295c9218eb3ae2",
+          "source_sha256": "5667a4f51f82313fc328d537b73da5832f6d63e4075bbbca98295c9218eb3ae2",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "5da6d1ea184e1487a086ce14a1b5d9ad2629911767e09f7d795742a8e6517bc9"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/buildingsite5.png",
+          "sha256": "84e4591e9590ac23b062bd6913e788eee0cf450af7b0f8e280c1362fbcaaf240"
+        }
+      ]
+    },
+    {
+      "id": "minidefencetower0b0",
+      "width": 40,
+      "height": 35,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minidefencetower0b0.png",
+          "role": "base",
+          "sha256": "e2b60aadba3a091e1127a4144b0b1824f6ded0dd56d5b01fb8bdd42b6c6d6a07",
+          "source_sha256": "e2b60aadba3a091e1127a4144b0b1824f6ded0dd56d5b01fb8bdd42b6c6d6a07",
+          "logical_width": 40,
+          "logical_height": 35,
+          "original_sha256": "a6b26b9a65c0cbac70af946d5223fda5b1a2d027e7baf737578a081b3a4268e4"
+        },
+        {
+          "file": "minidefencetower0b0r.png",
+          "role": "team",
+          "sha256": "228be274383a7c08b4063a83026f77e5d59a0c5ccd785d9071c4bbff48e2a6aa",
+          "source_sha256": "228be274383a7c08b4063a83026f77e5d59a0c5ccd785d9071c4bbff48e2a6aa",
+          "logical_width": 40,
+          "logical_height": 35,
+          "original_sha256": "5614d881c46aca221fe41f4db8f8848d8080ea3acdf5a691048deb56b428dd07"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/defencetower0b0.png",
+          "sha256": "bb492c68b7aa424de067496e6940dc1d9b9510e5df758e44ac09fc5294cf39bd"
+        },
+        {
+          "path": "content/data/highres/v1/defencetower0b0r.png",
+          "sha256": "4ce15ba651b9f84b28395a97de731cc5ffc8db66c0a13cca11f6a99f75df1218"
+        }
+      ]
+    },
+    {
+      "id": "minidefencetower1b0",
+      "width": 24,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minidefencetower1b0.png",
+          "role": "base",
+          "sha256": "6219eae52b9c8a92fcf2fd77c8e856465d0b73f070d864883f6ea80517e25491",
+          "source_sha256": "6219eae52b9c8a92fcf2fd77c8e856465d0b73f070d864883f6ea80517e25491",
+          "logical_width": 24,
+          "logical_height": 40,
+          "original_sha256": "1c6f5702b5d1bc48c5d064edd1c9e0e404f652506279920477efce3264876bb7"
+        },
+        {
+          "file": "minidefencetower1b0r.png",
+          "role": "team",
+          "sha256": "c8069754491145f00ecbfa13a884fcaa3c64adc658ff8cc48705714d8be6e767",
+          "source_sha256": "c8069754491145f00ecbfa13a884fcaa3c64adc658ff8cc48705714d8be6e767",
+          "logical_width": 24,
+          "logical_height": 40,
+          "original_sha256": "b2eec5f44274313e03617b2ff4e7ea7a1a38eb44eb69662134bce6e427f2e0cc"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/defencetower1b0.png",
+          "sha256": "3c5c32d983c842609a91ae6c355b0e5a72aabd0733b5fd4e10b2431473ac03de"
+        },
+        {
+          "path": "content/data/highres/v1/defencetower1b0r.png",
+          "sha256": "9a7ccb96fe10768a86de3efca5562fe3479b5373bd614c76ee2b4de57b7c5f99"
+        }
+      ]
+    },
+    {
+      "id": "minidefencetower2b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minidefencetower2b0.png",
+          "role": "base",
+          "sha256": "180eee73f60ff3971e1788803c88b34e4274c2844dadbe32c56dce61b75e4fdb",
+          "source_sha256": "180eee73f60ff3971e1788803c88b34e4274c2844dadbe32c56dce61b75e4fdb",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "6d454bed5bbd8c232fe40f626971e6429c11cad0c09b78b61dc7c5986d404a73"
+        },
+        {
+          "file": "minidefencetower2b0r.png",
+          "role": "team",
+          "sha256": "7165f04e6d9e65c99c0b54b416434393c1c0afa4db3a75ec370c0ae36294235f",
+          "source_sha256": "7165f04e6d9e65c99c0b54b416434393c1c0afa4db3a75ec370c0ae36294235f",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "041ff85a8ce78bdc996a4fc17249e28bde8cf44557c56422f8d5e614a5d58f4a"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/defencetower2b0.png",
+          "sha256": "c27e79d302bfa5b2707f6411cede6f537357727353c9c1016bac78bfacbec5cd"
+        },
+        {
+          "path": "content/data/highres/v1/defencetower2b0r.png",
+          "sha256": "90e617d91bd8ac1f7424a62b64ac23aa2768e133e02877174ef4a4cc152da273"
+        }
+      ]
+    },
+    {
+      "id": "minihosp0b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minihosp0b0.png",
+          "role": "base",
+          "sha256": "2b48ee3542db600f1e947c118301ddbdd9093625b802482727b76e78dfe5fd4d",
+          "source_sha256": "2b48ee3542db600f1e947c118301ddbdd9093625b802482727b76e78dfe5fd4d",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "063412b086168a76c59158ebe6e4d964d935cebcec36ede7d9e53e1088ce7b07"
+        },
+        {
+          "file": "minihosp0b0r.png",
+          "role": "team",
+          "sha256": "95651b158fa5d33fa9be13a92d09e896ff7856ce443dbfdcdbd3265e3296c8d2",
+          "source_sha256": "95651b158fa5d33fa9be13a92d09e896ff7856ce443dbfdcdbd3265e3296c8d2",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "3fb3b11dae99d7c618bc74e8cd7e2f5c2f2f156fb9429318397968a7cb58ca01"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/hosp0b0.png",
+          "sha256": "68e17c60ab5801442b7b84360a71475eda1e4eb1d5ffe19f81f0f67b74bc7ca2"
+        },
+        {
+          "path": "content/data/highres/v1/hosp0b0r.png",
+          "sha256": "1f3bad0e4e742087b23517ce16aa4054efdf775a391d478cf780dc0a82234a8c"
+        }
+      ]
+    },
+    {
+      "id": "minihosp0c0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minihosp0c0.png",
+          "role": "base",
+          "sha256": "470454a54cf8a74c2fe34c689293a82cd3970b02eef11feae3e111e91ce9824c",
+          "source_sha256": "470454a54cf8a74c2fe34c689293a82cd3970b02eef11feae3e111e91ce9824c",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "acdccc367e961eae15a57d70914ce32d104a21fc0ffd790c811e7c17f259693c"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/hosp0c0.png",
+          "sha256": "8eaae81c04ded09067291de0e6a5f6534d76f4a2bd11a2cfd34e741c6536bebc"
+        }
+      ]
+    },
+    {
+      "id": "minihosp1b0",
+      "width": 34,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minihosp1b0.png",
+          "role": "base",
+          "sha256": "b40de7917aadc746481cc471432f4c3409c11be3e6751fafae23e34d40c47548",
+          "source_sha256": "b40de7917aadc746481cc471432f4c3409c11be3e6751fafae23e34d40c47548",
+          "logical_width": 34,
+          "logical_height": 40,
+          "original_sha256": "fb011d616e17dc0ab0a4481992c8b9730c7db406e897a783037b172e0145e22b"
+        },
+        {
+          "file": "minihosp1b0r.png",
+          "role": "team",
+          "sha256": "667c072d8de3101dbfb3574f4e4f1c5ffa83fb9edce6cea1c51fe37166e950fd",
+          "source_sha256": "667c072d8de3101dbfb3574f4e4f1c5ffa83fb9edce6cea1c51fe37166e950fd",
+          "logical_width": 34,
+          "logical_height": 40,
+          "original_sha256": "dfe776f8e546f86425dbd763dd4fe64c32ec4d9081566cb328d488d1a4348518"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/hosp1b0.png",
+          "sha256": "7b6421a91192b8349f6da8681f43a74e08779bc8bfd3cbbde2e9c8426f339841"
+        },
+        {
+          "path": "content/data/highres/v1/hosp1b0r.png",
+          "sha256": "d23e4d2701f7297cd858f921da9a66bfc254571b8b4de17027b428d5bb00d250"
+        }
+      ]
+    },
+    {
+      "id": "minihosp1c0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minihosp1c0.png",
+          "role": "base",
+          "sha256": "b0b6b1e510bdbc54ebf8347d222863ca9f34129b61cbf7dedd22e049952633d3",
+          "source_sha256": "b0b6b1e510bdbc54ebf8347d222863ca9f34129b61cbf7dedd22e049952633d3",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "2edd103c2ea18ab7121c6ecbe7ac0499379a0defc78333b5e55b6035e33aaa2a"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/hosp1c0.png",
+          "sha256": "7261dddd322faa8a7daabcc26a93068ceef3af3d3d1403b708d1f382072349a4"
+        }
+      ]
+    },
+    {
+      "id": "minihosp2b0",
+      "width": 33,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minihosp2b0.png",
+          "role": "base",
+          "sha256": "dc9b10cf99e850acfe010d42b8f4eb74f629decf2f49e4719e42bcaca2f3c075",
+          "source_sha256": "dc9b10cf99e850acfe010d42b8f4eb74f629decf2f49e4719e42bcaca2f3c075",
+          "logical_width": 33,
+          "logical_height": 40,
+          "original_sha256": "e904d57e7b4eae2a3981cbe3567959b1402168ec257742983c8a275fd2293727"
+        },
+        {
+          "file": "minihosp2b0r.png",
+          "role": "team",
+          "sha256": "7a72a6d4b5b7a268de05136e4ff45d5fab2ad5821885cfeb8ac6bc1b191f1484",
+          "source_sha256": "7a72a6d4b5b7a268de05136e4ff45d5fab2ad5821885cfeb8ac6bc1b191f1484",
+          "logical_width": 33,
+          "logical_height": 40,
+          "original_sha256": "c5c19a7c7f60f19a0a9f40bf7e8423991143cdd254642e6b2bf873406d61228b"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/hosp2b0.png",
+          "sha256": "959d8fb3c92f8a1a705fed7a296343de85e8208fd4bf2286660a25cddd819bc5"
+        },
+        {
+          "path": "content/data/highres/v1/hosp2b0r.png",
+          "sha256": "95105291bb16246dc13acb1011d4baf04ba20163a5bdb78f54e8a59a419aae10"
+        }
+      ]
+    },
+    {
+      "id": "minihosp2c0",
+      "width": 33,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minihosp2c0.png",
+          "role": "base",
+          "sha256": "a9edb277fa14e0c84d0e81c3923d0d46aeeac3ca4f353e62c506ab7e49381fb8",
+          "source_sha256": "a9edb277fa14e0c84d0e81c3923d0d46aeeac3ca4f353e62c506ab7e49381fb8",
+          "logical_width": 33,
+          "logical_height": 40,
+          "original_sha256": "97cdd19d906b1447bd4342f5f8f56b3e15c725ad3729cdfc7e47c8a50045ff71"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/hosp2c0.png",
+          "sha256": "017377deb5a64f95197be3c1ea4361f7957a2d7d03c089225ac63199f537e9bd"
+        }
+      ]
+    },
+    {
+      "id": "miniinn0b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniinn0b0.png",
+          "role": "base",
+          "sha256": "f6fe30e6a2ea85400774494b985a8ef5c0a6bd440cbcb654d0a03acaaa0110fc",
+          "source_sha256": "f6fe30e6a2ea85400774494b985a8ef5c0a6bd440cbcb654d0a03acaaa0110fc",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "5eda8907da93e37ab98590bb2720214b0e387928c77170b422d4b97bc606d5e9"
+        },
+        {
+          "file": "miniinn0b0r.png",
+          "role": "team",
+          "sha256": "bac7c0ec69c879d0ebbc7094ae9c55e464865d71914d9c0aaaad79d77d0b3761",
+          "source_sha256": "bac7c0ec69c879d0ebbc7094ae9c55e464865d71914d9c0aaaad79d77d0b3761",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "4e595dd926b21c9162098ee1f9549a72b4259e862aba07d0841d382c9e57dc00"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/inn0b0.png",
+          "sha256": "916e4285a2679e22593f5525d6a3d57643f84390629c559b24ba29bbaa9d9f21"
+        },
+        {
+          "path": "content/data/highres/v1/inn0b0r.png",
+          "sha256": "66896cea804db893620f9783b2d5364365e169d3cc10c770319786715d847d1f"
+        }
+      ]
+    },
+    {
+      "id": "miniinn0c0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniinn0c0.png",
+          "role": "base",
+          "sha256": "f84a4f3901777aeba78460d8b8c87047b41d43fa7ab802aab1d8c3383c35c24b",
+          "source_sha256": "f84a4f3901777aeba78460d8b8c87047b41d43fa7ab802aab1d8c3383c35c24b",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "c5301e1b3c9e4715f634bd1f4bb9f1660aa96a62f651942044dffc6478d3edc2"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/inn0c0.png",
+          "sha256": "80c31b09c7b81889bc9160cd361490b19790408cbc409902a30048521bb1351f"
+        }
+      ]
+    },
+    {
+      "id": "miniinn1b0",
+      "width": 37,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniinn1b0.png",
+          "role": "base",
+          "sha256": "d9fb6530b138876b4e42e29491518e7c6071c5f787f42a4219ccbc7f5a09d6e2",
+          "source_sha256": "d9fb6530b138876b4e42e29491518e7c6071c5f787f42a4219ccbc7f5a09d6e2",
+          "logical_width": 37,
+          "logical_height": 40,
+          "original_sha256": "d3eb780ead81264758085b4b95670531da62711ce6f0df89288af17be8ddb471"
+        },
+        {
+          "file": "miniinn1b0r.png",
+          "role": "team",
+          "sha256": "c6252b76572b2c1b8dff34b758f5066be5a0f6b56935b87161f466b76dcc46ae",
+          "source_sha256": "c6252b76572b2c1b8dff34b758f5066be5a0f6b56935b87161f466b76dcc46ae",
+          "logical_width": 37,
+          "logical_height": 40,
+          "original_sha256": "84990f3543e1863990cc73cebdcbe403a05dd5b2ef2783875e80bb302e980b88"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/inn1b0.png",
+          "sha256": "c10f459c7aadf4005c419d1d9c6827f4fa63c6e025c50beb205a2746482ff2f1"
+        },
+        {
+          "path": "content/data/highres/v1/inn1b0r.png",
+          "sha256": "a213e3ad2c8b27f9a7793d01828fad3c50586cb3b7074d77aeb2115082076f8c"
+        }
+      ]
+    },
+    {
+      "id": "miniinn1c0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniinn1c0.png",
+          "role": "base",
+          "sha256": "c122f1042d1b7bf2eea3aaff6c7eafeb64e2310e6d2eb3871df3b8ff155fea30",
+          "source_sha256": "c122f1042d1b7bf2eea3aaff6c7eafeb64e2310e6d2eb3871df3b8ff155fea30",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "4cfaed5670f960cefacf7f022be3a225f2785aa22ed89e62afcd640ebb015ca4"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/inn1c0.png",
+          "sha256": "e65f0f74f2a6ead26ecc1cf8071282a46d1cfc16215ffdeb4caa2630ec3397b8"
+        }
+      ]
+    },
+    {
+      "id": "miniinn2b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniinn2b0.png",
+          "role": "base",
+          "sha256": "7eecf46113209304ed49968aac642c4083f2e035e8219e8b7463c523fcef1c1f",
+          "source_sha256": "7eecf46113209304ed49968aac642c4083f2e035e8219e8b7463c523fcef1c1f",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "6707879e271c0e69b1ae48f4dfe75057455e6cb4557b56ebe67820bf9c082cb2"
+        },
+        {
+          "file": "miniinn2b0r.png",
+          "role": "team",
+          "sha256": "06ce3a1272246deb098f9ffdb1f78eda6c4efcde9d24c073f71ba30376de4fd7",
+          "source_sha256": "06ce3a1272246deb098f9ffdb1f78eda6c4efcde9d24c073f71ba30376de4fd7",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "fa2b2b8e24fcd713d59693a803637234504abf600c25d910cb20e036f0506fea"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/inn2b0.png",
+          "sha256": "5f66da4869f77c4f1ea256fdd06fa950323f7322e85cb6794c3a8f1e46b5c6f2"
+        },
+        {
+          "path": "content/data/highres/v1/inn2b0r.png",
+          "sha256": "aac2c350d6ad68479c36df11f8301ad7a1010d9341626a0df7fc0708086ce4b9"
+        }
+      ]
+    },
+    {
+      "id": "miniinn2c0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniinn2c0.png",
+          "role": "base",
+          "sha256": "107e5ae0a1aa78331a9b9bbf1ab2f7bb381033663bfb8ed2ef66214b628e2e5a",
+          "source_sha256": "107e5ae0a1aa78331a9b9bbf1ab2f7bb381033663bfb8ed2ef66214b628e2e5a",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "faf7b618dcfe851277f59797ad245a81ae39cedb42c7446629167461b195869a"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/inn2c0.png",
+          "sha256": "a1ce615ff70eb52c992289f7adb799afa3d2b1c1c3ead39ec33cea362c0b641a"
+        }
+      ]
+    },
+    {
+      "id": "minimarket0b0",
+      "width": 33,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minimarket0b0.png",
+          "role": "base",
+          "sha256": "67a84eff4c33cfaf35b5856787111da6c99bcd1021dff8e4b233f0184ae9f1eb",
+          "source_sha256": "67a84eff4c33cfaf35b5856787111da6c99bcd1021dff8e4b233f0184ae9f1eb",
+          "logical_width": 33,
+          "logical_height": 40,
+          "original_sha256": "12331928174a33b7c194e80a4c9a73c98c7eeefd697a7a0ef249dfc6ed8d109f"
+        },
+        {
+          "file": "minimarket0b0r.png",
+          "role": "team",
+          "sha256": "3695ad6dff08673da54919d9a6a356ef3742876239151bd935c240ff982a1030",
+          "source_sha256": "3695ad6dff08673da54919d9a6a356ef3742876239151bd935c240ff982a1030",
+          "logical_width": 33,
+          "logical_height": 40,
+          "original_sha256": "ac3a2296ea6c43c375a7463b2f84d230e0333b6ab187b46da5f839a835c326b2"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/market0b0.png",
+          "sha256": "501eb67be2fc77c92df7685711b5b79214e883314689c0fe9c8192e61bb2b317"
+        },
+        {
+          "path": "content/data/highres/v1/market0b0r.png",
+          "sha256": "5152cdf91605f0bd5514af2246b69ec6bfc244024a5cae7aa0f42f3fe8a98da0"
+        }
+      ]
+    },
+    {
+      "id": "minipool0b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minipool0b0.png",
+          "role": "base",
+          "sha256": "d7ed55fc4db7d319e1bee0902fb4e7069be28e80a6de6a9ceca0fa61ed4f48ac",
+          "source_sha256": "d7ed55fc4db7d319e1bee0902fb4e7069be28e80a6de6a9ceca0fa61ed4f48ac",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "c3b78f80ef78d65583ff6c7f8206c395bb9b102da9f56e71283563ef766976e1"
+        },
+        {
+          "file": "minipool0b0r.png",
+          "role": "team",
+          "sha256": "81c41d52282462d6f5a065f8255a973d5a8acdb96fab15acbb27c2045491fb29",
+          "source_sha256": "81c41d52282462d6f5a065f8255a973d5a8acdb96fab15acbb27c2045491fb29",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "7de5b309fbb3ef88e5a8ce33e9ed92f3687d00d29c3773a6a9ab4269b75955e3"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/pool0b0.png",
+          "sha256": "7770191154c4290b52255f23d948aab0b733e2d855ad4428999fa42b1d11d0bf"
+        },
+        {
+          "path": "content/data/highres/v1/pool0b0r.png",
+          "sha256": "b8b7f3eec4ed8c78436d39cb2ee2cdd5dc0e2a2d81ba9e75a0748127e8b978f7"
+        }
+      ]
+    },
+    {
+      "id": "minipool0c0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minipool0c0.png",
+          "role": "base",
+          "sha256": "d1337b418badc4a0b9a94cfe4723381135fbb06b57d91aee713e92da00dc865a",
+          "source_sha256": "d1337b418badc4a0b9a94cfe4723381135fbb06b57d91aee713e92da00dc865a",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "4ebd8aa86e150c58af49b1869eebb204e303a05c1d2711a8839e5d4ae6589300"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/pool0c0.png",
+          "sha256": "964d4b180a9ecabca15b95735a261cc0137291adba9aada7bd88a650d1083dd3"
+        }
+      ]
+    },
+    {
+      "id": "minipool1b0",
+      "width": 40,
+      "height": 36,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minipool1b0.png",
+          "role": "base",
+          "sha256": "16e2ce250f147c13aa33bda551c2ccef7aed72dc5da34df0117a6ade79e31f4d",
+          "source_sha256": "16e2ce250f147c13aa33bda551c2ccef7aed72dc5da34df0117a6ade79e31f4d",
+          "logical_width": 40,
+          "logical_height": 36,
+          "original_sha256": "4f140d41393748e518e23ae4bfcb4526e5dd21b67de46a0d37247196bd232e69"
+        },
+        {
+          "file": "minipool1b0r.png",
+          "role": "team",
+          "sha256": "0e419658558522045fd11557ced4ceb69cbce3fc335ec69271764e49f496c9e4",
+          "source_sha256": "0e419658558522045fd11557ced4ceb69cbce3fc335ec69271764e49f496c9e4",
+          "logical_width": 40,
+          "logical_height": 36,
+          "original_sha256": "b2d99428cc5e300f15cbbd501a29cf318a4a5644a358d69685c130f2bca7cead"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/pool1b0.png",
+          "sha256": "0e70c08c644e4564cff5e89fb58bc59c4ac4ebd05f93ac03d96058244bcaea9b"
+        },
+        {
+          "path": "content/data/highres/v1/pool1b0r.png",
+          "sha256": "ca80ee25baa3b2b903e12f906c4229474d4d916ed2a757936b72fea741d37f5f"
+        }
+      ]
+    },
+    {
+      "id": "minipool2b0",
+      "width": 38,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minipool2b0.png",
+          "role": "base",
+          "sha256": "c06a24baf8c2ea6c279c8743e7ca00ec0858fddcdc91b869631bde2f70a59e9d",
+          "source_sha256": "c06a24baf8c2ea6c279c8743e7ca00ec0858fddcdc91b869631bde2f70a59e9d",
+          "logical_width": 38,
+          "logical_height": 40,
+          "original_sha256": "dd6776ec0512ca13e46566b6ee2a0d0ae3b66d0ea6a08095c7f0a4be8d689260"
+        },
+        {
+          "file": "minipool2b0r.png",
+          "role": "team",
+          "sha256": "1e730696c1544af5885884ed448715f7043aaa2536d7019bbf804d2d8998fb3c",
+          "source_sha256": "1e730696c1544af5885884ed448715f7043aaa2536d7019bbf804d2d8998fb3c",
+          "logical_width": 38,
+          "logical_height": 40,
+          "original_sha256": "d024c4541b96d531d64067c69330029d58a1002f24efe8f17ac6d4d10b693c82"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/pool2b0.png",
+          "sha256": "9880cd89dd96c8080bf40cb5de743929364b2b38ed4547156a5e3490cdf77700"
+        },
+        {
+          "path": "content/data/highres/v1/pool2b0r.png",
+          "sha256": "c562a87c57664f6df0cbf4f960e58290f36d28aab440ea8aff4e3418eeb6b3e0"
+        }
+      ]
+    },
+    {
+      "id": "miniracetrack0b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniracetrack0b0.png",
+          "role": "base",
+          "sha256": "497357b6a36f733f2add012d5f78f9593c304feaef7c7809aa628cb9b33a4f1d",
+          "source_sha256": "497357b6a36f733f2add012d5f78f9593c304feaef7c7809aa628cb9b33a4f1d",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "fc389552bf98a86a5c40c4ac86b4008b46740c23183252fec9c6c5847717d3a1"
+        },
+        {
+          "file": "miniracetrack0b0r.png",
+          "role": "team",
+          "sha256": "6fd8cd03f890da1a10dc9fb66ae174ad2de82f1610a8dc3e1e0d36fbebae1fb3",
+          "source_sha256": "6fd8cd03f890da1a10dc9fb66ae174ad2de82f1610a8dc3e1e0d36fbebae1fb3",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "78dff02c1d8dddf2704df4fc06625905f0d06fb5a8976edbe1b7e5eb499ea0f4"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/racetrack0b0.png",
+          "sha256": "3e18026d1809adf2b3ad66fb66b9637dbc1afebc454aa6952cff984ade8f997d"
+        },
+        {
+          "path": "content/data/highres/v1/racetrack0b0r.png",
+          "sha256": "3bcc0ad016827484e3c3804e303f19b3672dcf202ef3a883d6d05fac765bafd5"
+        }
+      ]
+    },
+    {
+      "id": "miniracetrack0c0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniracetrack0c0.png",
+          "role": "base",
+          "sha256": "cd5e68c07d3b40467cbd995f224b76f982a38b80713bd5a07cf73bc390f9d7e1",
+          "source_sha256": "cd5e68c07d3b40467cbd995f224b76f982a38b80713bd5a07cf73bc390f9d7e1",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "ae1385b20957079f11ce625eae3a01c419e8987585230678767324cc5dee84e1"
+        },
+        {
+          "file": "miniracetrack0c0r.png",
+          "role": "team",
+          "sha256": "f4a4869182bdb8d571a7c08d64554e805d2c7f268825f27261d91dc6a8e6633e",
+          "source_sha256": "f4a4869182bdb8d571a7c08d64554e805d2c7f268825f27261d91dc6a8e6633e",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "f2f629aee9b4501387f4d6241414307eafafeadcc0acb2fa64597120a37662b6"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/racetrack0c0.png",
+          "sha256": "a1bb7aabab9081ae8ebec3d0886bdbe95379d1fe2285103831b1e5926e92f06b"
+        },
+        {
+          "path": "content/data/highres/v1/racetrack0c0r.png",
+          "sha256": "05b6cccd0bc5cde5ea9d4d66bcc2a26f4ddb04771a5185bb61af1047172da5a2"
+        }
+      ]
+    },
+    {
+      "id": "miniracetrack1b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniracetrack1b0.png",
+          "role": "base",
+          "sha256": "e86ee871c7be21fb3245f0842714d3a0a18051258848b37782c264835029737c",
+          "source_sha256": "e86ee871c7be21fb3245f0842714d3a0a18051258848b37782c264835029737c",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "1b785df52cbb9dafebd90947ca7a266654720c03a0b158312db40eeed2200dc9"
+        },
+        {
+          "file": "miniracetrack1b0r.png",
+          "role": "team",
+          "sha256": "7683c16a7bd81c1774ca22d44743038d00a01373d039b2fb3ff01abe815e0675",
+          "source_sha256": "7683c16a7bd81c1774ca22d44743038d00a01373d039b2fb3ff01abe815e0675",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "bb1eed6476cde5eb71d88e93db4607813bf2307d47c0ade2eb1987fffbac37d3"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/racetrack1b0.png",
+          "sha256": "08523868625ea6f0ba16577f7f03b9f6683f9f02a8a4d54f3fe1f7eaad167b3f"
+        },
+        {
+          "path": "content/data/highres/v1/racetrack1b0r.png",
+          "sha256": "fba51bf7fa56d305c537a3620a47364c7008060eb20e53beed1b4d1c91150be3"
+        }
+      ]
+    },
+    {
+      "id": "miniracetrack2b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniracetrack2b0.png",
+          "role": "base",
+          "sha256": "668d2a4efb883c0be6e68ce4f7c7bd5b39004fd0366fb21e1937e59a5ee4fd54",
+          "source_sha256": "668d2a4efb883c0be6e68ce4f7c7bd5b39004fd0366fb21e1937e59a5ee4fd54",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "aaf9a76188b1b027f5e38ea0c9737e06cd47050a7880a100a0f2e244107e7b92"
+        },
+        {
+          "file": "miniracetrack2b0r.png",
+          "role": "team",
+          "sha256": "8c00489f450c2b84456647144979971f729f5bfe9e1edcd8145c2bd89dd65207",
+          "source_sha256": "8c00489f450c2b84456647144979971f729f5bfe9e1edcd8145c2bd89dd65207",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "be96a5ea78ae7d1459abbcf65d191037800feb11f2d7f76640c304d2b6cfef5f"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/racetrack2b0.png",
+          "sha256": "2c2731f16f3a3f002e5ce358e4877b168a4746c6542acb76dd1e61a145ad82ad"
+        },
+        {
+          "path": "content/data/highres/v1/racetrack2b0r.png",
+          "sha256": "bd06a29dd611b46a2bf8ad40abb13fd39b437be77f76266d1c1389c1dde0b351"
+        }
+      ]
+    },
+    {
+      "id": "minischool0b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minischool0b0.png",
+          "role": "base",
+          "sha256": "6f1b3189023616b8487f0df1074dd93a8674a842065f9a09fba2a27a3cb1ee0e",
+          "source_sha256": "6f1b3189023616b8487f0df1074dd93a8674a842065f9a09fba2a27a3cb1ee0e",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "602b28c89fac6d9067fcb3d496fe15eb4bbceb4fd937c20153e7768b0cbbbd8f"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/school0b0.png",
+          "sha256": "bf0e570569e6d420c0edd29c1860baffcf413b0e9c4e1e10dce5096b389962df"
+        }
+      ]
+    },
+    {
+      "id": "minischool1b0",
+      "width": 37,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minischool1b0.png",
+          "role": "base",
+          "sha256": "047d091fc013c6300f7de1b68182f0cdce5c4a45250e5a859b2dffa51f696af2",
+          "source_sha256": "047d091fc013c6300f7de1b68182f0cdce5c4a45250e5a859b2dffa51f696af2",
+          "logical_width": 37,
+          "logical_height": 40,
+          "original_sha256": "3d2c81e5b98215c76bc60d82d1172e9bd75ddbed99484084fab60834e294f51f"
+        },
+        {
+          "file": "minischool1b0r.png",
+          "role": "team",
+          "sha256": "bcfd03e8d070ba6ea2daa1fac57c7b2f6d23124ca7df8ea3e2d5d0b5f80e1c92",
+          "source_sha256": "bcfd03e8d070ba6ea2daa1fac57c7b2f6d23124ca7df8ea3e2d5d0b5f80e1c92",
+          "logical_width": 37,
+          "logical_height": 40,
+          "original_sha256": "22648c7b687a3d0b2de6069fb69a09c2f7140b3edccd1c640c641380e7bc66a1"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/school1b0.png",
+          "sha256": "62401712597442571a1cbf5fdde56955936334266951006a40f0ff69b546fe90"
+        },
+        {
+          "path": "content/data/highres/v1/school1b0r.png",
+          "sha256": "d978527455833be9650b77d63fa0df0dba3ca131c8e26401567bbe4968c5af6c"
+        }
+      ]
+    },
+    {
+      "id": "minischool1c0",
+      "width": 34,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minischool1c0.png",
+          "role": "base",
+          "sha256": "aa6d113126c40f7e3048fe3d889a18cf38d277a5cde03dde764144f2fd3e8e86",
+          "source_sha256": "aa6d113126c40f7e3048fe3d889a18cf38d277a5cde03dde764144f2fd3e8e86",
+          "logical_width": 34,
+          "logical_height": 40,
+          "original_sha256": "ec0bea719e8532569b4b8bb70e52ab87da540159d8611046c4edde53e200ffaf"
+        },
+        {
+          "file": "minischool1c0r.png",
+          "role": "team",
+          "sha256": "903fca3c4ceb0bc6b49a56c468fca857d8c6ee5604e8fe2a922d8dd98763bde7",
+          "source_sha256": "903fca3c4ceb0bc6b49a56c468fca857d8c6ee5604e8fe2a922d8dd98763bde7",
+          "logical_width": 34,
+          "logical_height": 40,
+          "original_sha256": "46b7517be288a58ab491efab73496efc1b5a4653ee04e4171069dce4b432cfdb"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/school1c0.png",
+          "sha256": "127b8e545568b1e440845e756c5532e51ed242e581c037d0e56c23f3fd8fb365"
+        },
+        {
+          "path": "content/data/highres/v1/school1c0r.png",
+          "sha256": "81bf30cb3faf8cb5a2595b238269e2708292bfb56e1bec6a786d3f585a8dc55b"
+        }
+      ]
+    },
+    {
+      "id": "minischool2b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "minischool2b0.png",
+          "role": "base",
+          "sha256": "f21ba0f0c6c2a0a2fa5802a443e3d12b2ffd8c8c484a98fdcb02aeae59845484",
+          "source_sha256": "f21ba0f0c6c2a0a2fa5802a443e3d12b2ffd8c8c484a98fdcb02aeae59845484",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "c9447eefa312877c3e402df6cb8860c397ea8d69ac02de0179fdc61c79ebfed7"
+        },
+        {
+          "file": "minischool2b0r.png",
+          "role": "team",
+          "sha256": "bbb096e5b7cfa50ff9d7b339c3afdc927d7cb1b1b025afd4704548b358e44567",
+          "source_sha256": "bbb096e5b7cfa50ff9d7b339c3afdc927d7cb1b1b025afd4704548b358e44567",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "908b66d7151bced18df38f28d67b034ba67a725ffa2d9695d6303716a54b0774"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/school2b0.png",
+          "sha256": "090c2bd4c18a1befa505d5f5d9f44f943c7b0a57d77b14e084e0de73e6c1b8c9"
+        },
+        {
+          "path": "content/data/highres/v1/school2b0r.png",
+          "sha256": "749a30034d786a59e44cdb0390bdbb617ef871539ee233f183df1fd5a34fb5ea"
+        }
+      ]
+    },
+    {
+      "id": "miniswarm0b0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniswarm0b0.png",
+          "role": "base",
+          "sha256": "4644e96ad383779ffc3be258fe341d48b032fca55c96f3b3b60b1c54e48a3fe3",
+          "source_sha256": "4644e96ad383779ffc3be258fe341d48b032fca55c96f3b3b60b1c54e48a3fe3",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "9fa63fcc5fa76ad5b5f4bcaad300bfc9ee83cbcea3e4ab35b6cec88730354c32"
+        },
+        {
+          "file": "miniswarm0b0r.png",
+          "role": "team",
+          "sha256": "1a33785bb4518cd36ee333d5fdf19eff7df778ae2cddc57a271a8ece7a01b84a",
+          "source_sha256": "1a33785bb4518cd36ee333d5fdf19eff7df778ae2cddc57a271a8ece7a01b84a",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "49ef2c7652103d1f5a1cb7615b70aed84e98d77f4c982f70dc70ad89e28545d8"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/swarm0b0.png",
+          "sha256": "020d2feff9a5a0f8b291f3992b569c54cf4ec0b786e102fa9169386a513b3c3b"
+        },
+        {
+          "path": "content/data/highres/v1/swarm0b0r.png",
+          "sha256": "8b8757ea1bb7ffb6583567e7fb3da7ada50a28b9305287a811af96c4fc314fbf"
+        }
+      ]
+    },
+    {
+      "id": "miniswarm0c0",
+      "width": 40,
+      "height": 40,
+      "scale": 4,
+      "recipe": "building mini icon v1: HD frame resized, classic area-averaged",
+      "layers": [
+        {
+          "file": "miniswarm0c0.png",
+          "role": "base",
+          "sha256": "72b23f46dad037638191e86c6e2604e93d7c3fba9b2b1084827aab48a4509272",
+          "source_sha256": "72b23f46dad037638191e86c6e2604e93d7c3fba9b2b1084827aab48a4509272",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": null
+        },
+        {
+          "file": "miniswarm0c0r.png",
+          "role": "team",
+          "sha256": "94968447258d2f551821886bcca08bf192f8d748a334c0e75a81c033e32fa88e",
+          "source_sha256": "94968447258d2f551821886bcca08bf192f8d748a334c0e75a81c033e32fa88e",
+          "logical_width": 40,
+          "logical_height": 40,
+          "original_sha256": "adaf8de2910d1d801eff971cb912e6f91a1b0a97dbfed953fd45e51e5cd0416e"
+        }
+      ],
+      "sources": [
+        {
+          "path": "tools/artwork/export_building_minis.py",
+          "sha256": "a9f6da4f2005e41b774b481edd273ef3978f3b08d2dc5b51bdc4b914cd3ead33"
+        },
+        {
+          "path": "content/data/highres/v1/swarm0c0.png",
+          "sha256": "a5f91696027b0d7c58bb8c9df88557adaa58018771da7573c4777dfeed349dc8"
+        },
+        {
+          "path": "content/data/highres/v1/swarm0c0r.png",
+          "sha256": "1efe3a6e76d39e51f82da285995cc959ed596f01dd3e399528d9f8dacb63c565"
+        }
+      ]
     }
   ],
   "terrain_atlas": {
