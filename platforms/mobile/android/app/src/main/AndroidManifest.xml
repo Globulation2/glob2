@@ -15,6 +15,8 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="glob2" android:host="join" />
                 <data android:scheme="glob2" android:host="play" />
+                <!-- The sign-in page's last step: only brings the game back. -->
+                <data android:scheme="glob2" android:host="signed-in" />
             </intent-filter>
             <!-- App Link for the official instance only (buildsys/official_instance.py fills
                  officialInstanceHost); verified through https://<host>/.well-known/assetlinks.json. -->

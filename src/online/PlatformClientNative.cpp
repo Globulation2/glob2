@@ -35,6 +35,7 @@ ClientEnvironment ClientEnvironment::native()
 	// The only page the client opens is the sign-in handoff.
 	env.openUrl = [](const std::string &url)
 	{ return GAGCore::ApplicationHost::openUrl(url, GAGCore::ApplicationHost::UrlPurpose::SignIn); };
+	env.signInFinished = [] { GAGCore::ApplicationHost::signInFinished(); };
 	return env;
 }
 } // namespace Online

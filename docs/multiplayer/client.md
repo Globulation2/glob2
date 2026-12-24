@@ -106,6 +106,21 @@ sends `auth.handoff.resume`, so a phone that lost its socket while the browser
 was in front still receives `auth.handoff.completed`. Without a result the
 attempt fails locally as `expired` one minute after its expiry.
 
+The player gets back to the game without a step of their own
+(`ApplicationHost::openUrl` with `UrlPurpose::SignIn`, and `signInFinished()`
+once the attempt completes, fails or is cancelled, but not when it expires):
+
+| Platform | Sign-in page | Return |
+| --- | --- | --- |
+| Browser | a tab | the page closes its own tab |
+| macOS, iOS | `ASWebAuthenticationSession` (`libs/gag/src/AppleSignInPage.mm`); the system first asks whether the game may use the site to sign in | the session closes at `glob2://signed-in`, or when the game hears the result |
+| Android | a Custom Tab in the game's task (`Glob2Activity.openSignInPage`) | `glob2://signed-in` reopens the activity, which drops the tab |
+| Windows, Linux | the default browser | the game raises its window, or marks itself in the taskbar where the desktop refuses; the tab stays |
+
+Apple and Android add `return=app` to the page's address for that last step (see
+[identity](identity.md#browser-handoff-sign-in)). A page or session that cannot
+open falls back to the default browser.
+
 
 ## Online screens
 

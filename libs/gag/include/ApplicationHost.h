@@ -175,6 +175,10 @@ bool openUrl(const std::string &url, UrlPurpose purpose = UrlPurpose::Link);
 // reply): the browser opens an empty tab now, while the click still allows it,
 // and the next openUrl loads the page there. Does nothing on native hosts.
 void prepareUrlWindow();
+// Call when the sign-in opened with UrlPurpose::SignIn is over: closes Apple's
+// sign-in window and, on desktops, brings the game back to the front. Nothing
+// on the web (the page closes its own tab) or Android (its link returns).
+void signInFinished();
 // Desktop hosts show a local folder in the system file manager; phones and the
 // browser have no folder to show and return false from both.
 bool canOpenFolder();

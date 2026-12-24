@@ -228,6 +228,7 @@ struct World
 	double random = 0.0;
 	std::vector<std::string> opened;
 	bool openSucceeds = true;
+	int signInsFinished = 0;
 
 	Online::ClientEnvironment environment()
 	{
@@ -246,6 +247,7 @@ struct World
 			opened.push_back(url);
 			return openSucceeds;
 		};
+		env.signInFinished = [this] { ++signInsFinished; };
 		return env;
 	}
 	Socket &socket()

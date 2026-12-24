@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <ApplicationHost.h>
 #include "ThreadSupport.h"
+#if defined(__APPLE__) || defined(__ANDROID__)
+#include "SignInPage.h"
+#endif
 #include <EventQueue.h>
 #include <BrowserTextInput.h>
 #include <GraphicContext.h>
@@ -223,9 +226,43 @@ bool openUrl(const std::string &url, UrlPurpose purpose)
 		return false;
 	if (purpose == UrlPurpose::Link && !externalLinksAllowed())
 		return false;
+#if defined(__APPLE__) || defined(__ANDROID__)
+	// The page's last step then opens glob2://signed-in, which ends the session
+	// (Apple) or brings the game back (Android).
+	if (purpose == UrlPurpose::SignIn &&
+		SignInPage::open(url + (url.find('?') == std::string::npos ? '?' : '&') + "return=app"))
+		return true;
+#endif
 	return SDL_OpenURL(url.c_str());
 }
 void prepareUrlWindow() {}
+void signInFinished()
+{
+	SDL_RunOnMainThread([](void *)
+	{
+#ifdef __APPLE__
+		SignInPage::close();
+#endif
+#ifndef GLOB2_MOBILE
+		int count = 0;
+		SDL_Window **windows = SDL_GetWindows(&count);
+		SDL_Window *window = windows && count > 0 ? windows[0] : nullptr;
+		SDL_free(windows);
+		if (!window || (SDL_GetWindowFlags(window) & SDL_WINDOW_INPUT_FOCUS))
+			return;
+		// Exclusive fullscreen minimizes when the browser takes the focus.
+		if (SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED)
+			SDL_RestoreWindow(window);
+		// Windows otherwise only lets the foreground program do this.
+		SDL_SetHint(SDL_HINT_FORCE_RAISEWINDOW, "1");
+		SDL_RaiseWindow(window);
+		SDL_ResetHint(SDL_HINT_FORCE_RAISEWINDOW);
+		// A desktop that still refuses marks the game in its taskbar instead.
+		if (!(SDL_GetWindowFlags(window) & SDL_WINDOW_INPUT_FOCUS))
+			SDL_FlashWindow(window, SDL_FLASH_UNTIL_FOCUSED);
+#endif
+	}, nullptr, false);
+}
 std::string fileUrl(const std::string &path)
 {
 	std::string normalized = path;

@@ -541,8 +541,10 @@ TEST_SUITE("PlatformClient")
 									{"session",
 									 {{"account", OnlineFakes::account("Alice", "registered")},
 									  {"tokens", OnlineFakes::tokens("registered-refresh")}}}});
+		CHECK_EQ(f.world.signInsFinished, 0);
 		f.client.update();
 		CHECK(seen);
+		CHECK_EQ(f.world.signInsFinished, 1); // the player is brought back
 		CHECK(f.client.handoff().state == PlatformClient::Handoff::State::Completed);
 		CHECK(f.client.handoff().linked);
 		CHECK_EQ(f.client.account()->displayName, "Alice");
@@ -574,6 +576,7 @@ TEST_SUITE("PlatformClient")
 		f.client.update();
 		CHECK(f.client.handoff().state == PlatformClient::Handoff::State::Failed);
 		CHECK_EQ(f.client.handoff().failure, "conflict");
+		CHECK_EQ(f.world.signInsFinished, 1);
 		CHECK_EQ(f.client.handoff().conflict["reason"], "identity_in_use");
 
 		f.client.beginBrowserSignIn("signin");
@@ -587,6 +590,7 @@ TEST_SUITE("PlatformClient")
 		f.client.cancelBrowserSignIn();
 		CHECK_EQ(f.world.socket().find("auth.handoff.cancel")["params"], Json{{"attemptId", "a-3"}});
 		CHECK_EQ(f.client.handoff().failure, "cancelled");
+		CHECK_EQ(f.world.signInsFinished, 2);
 
 		// Locally expired when no result arrives (10 minutes plus a grace minute).
 		f.client.beginBrowserSignIn();
@@ -604,6 +608,7 @@ TEST_SUITE("PlatformClient")
 		}
 		CHECK(f.client.handoff().state == PlatformClient::Handoff::State::Failed);
 		CHECK_EQ(f.client.handoff().failure, "expired");
+		CHECK_EQ(f.world.signInsFinished, 2); // no pulling the player back this late
 
 		// A sign-in page on another origin is never opened.
 		f.client.beginBrowserSignIn();
