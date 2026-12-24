@@ -24,6 +24,8 @@ class FrontendTheme : public GAGGUI::Style
 								  unsigned) override;
 	void drawFrame(GAGCore::DrawableSurface *, int, int, int, int, unsigned) override;
 	std::unique_ptr<MenuColony> colony;
+	// True while the backdrop is the loaded, animating colony.
+	bool colonyLive() const;
 	GAGGUI::Style *original;
 	GAGCore::Font::Style originalFonts[3];
 

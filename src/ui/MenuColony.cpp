@@ -17,6 +17,7 @@
 #include <array>
 #include <iostream>
 #include "render/MapDrawer.h"
+#include "unit/render/UnitMotion.h"
 #include "render/terrain/TerrainCompositor.h"
 #include "Team.h"
 
@@ -122,6 +123,7 @@ void MenuColony::unload()
 void MenuColony::pause()
 {
 	clockStarted = false;
+	stepping = false;
 	pending = 0;
 	// A match keeps the paused colony (FrontendScope::Colony::Keep): its cloud
 	// sampler's threads would otherwise idle beside the match's own.
@@ -140,11 +142,8 @@ void MenuColony::update(Uint64 now, bool visible)
 	while (pending >= GAME_TICK_NS)
 	{
         const std::array<unsigned,1> actors{0};
-        const bool admitted = presentation && presentation->readyToCapture();
-        const auto request = colonyRequest(worldTickTime);
-        const auto options = presentation ? SceneExtractor::captureOptions(request) : SimulationSnapshot::CaptureOptions{};
+        const auto options = presentation ? SceneExtractor::captureOptions(colonyRequest(worldTickTime)) : SimulationSnapshot::CaptureOptions{};
         const auto world = game->observeCompletedWorld(options);
-        if (admitted) presentation->submit(SceneExtractor::inputs(world, request));
         game->admitAIOrders(actors,false,{},world);
         for(const auto& [actor,scheduled]:game->deliverAIOrders(actors,false)) {
             scheduled->sender=actor;
@@ -153,7 +152,16 @@ void MenuColony::update(Uint64 now, bool visible)
         }
 		game->advanceLiveSimulation(0);
 		worldTickTime = SDL_GetTicks();
+		stepping = true;
 		pending -= GAME_TICK_NS;
+		// Capture the finished tick at once, stamped with the time it finished, as a
+		// match does: draw() then moves units from it towards the next tick.
+		if (presentation && presentation->readyToCapture())
+		{
+			const auto request = colonyRequest(worldTickTime);
+			const auto completed = game->observeCompletedWorld(SceneExtractor::captureOptions(request));
+			presentation->submit(SceneExtractor::inputs(completed, request));
+		}
 	}
 }
 
@@ -187,6 +195,10 @@ void MenuColony::draw(int width, int height, bool showStatus)
 	// Place the starting settlement to the right of the front-page panel.
 	const int x = (centerX - width * 2 / 3 / 32) & view->scene->map.getMaskW();
 	const int y = (centerY - height / 2 / 32) & view->scene->map.getMaskH();
+	// Smooth unit motion between the colony's 30 ticks a second, as in a match.
+	// A colony that is not stepping draws exactly its simulated positions.
+	view->render.unitMotion = stepping && globalContainer->settings.unitInterpolation
+		? unitMotionFraction(*view->scene, SDL_GetTicks()) : 0.f;
 	// The first frame waits for finished terrain, so the menu never shows the
 	// overview or unbordered cells while the terrain builds.
 	MapDrawer::drawMap(0, 0, width, height, 0, 0, x, y, 0, *view,

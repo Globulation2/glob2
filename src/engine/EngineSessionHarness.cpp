@@ -777,9 +777,16 @@ TEST_SUITE("EngineSession")
         colony.update(1040);
         CHECK(colony.tick() == initialTick + 1);
         const auto afterStep = colony.game->snapshots().metrics.captures;
-        colony.draw(800, 600);
+        // The step captured its finished tick at once (units then move on from it
+        // between ticks); drawing shows that tick without capturing again.
+        const auto steppedBy = SDL_GetTicks() + 5000;
+        do {
+            colony.draw(800, 600);
+            SDL_Delay(1);
+        } while (colony.view->scene->tick != initialTick + 1 && SDL_GetTicks() < steppedBy);
         CHECK(colony.game->snapshots().metrics.captures == afterStep);
-        CHECK(colony.view->scene->tick == initialTick);
+        CHECK(colony.view->scene->tick == initialTick + 1);
+        CHECK(colony.view->scene->tickTime != 0);
         colony.pause();
 		// FrontendTheme frees this serial colony during a foreground match, but the
 		// results screen paints it while the finished engine is still alive.
