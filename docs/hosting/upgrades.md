@@ -223,7 +223,7 @@ GLOB2_CADDY_IMAGE=ghcr.io/<owner>/<repository>-caddy@sha256:…
 ### Automatic deployment
 
 The official instance, `https://app.glob2.online` (VM `glob2-staging` in project
-`bradley-personal-20261027`, zone `northamerica-northeast2-a`), is deployed by
+`globulation2`, zone `northamerica-northeast2-a`), is deployed by
 `.github/workflows/deploy-online.yml`. Like the store release workflows it is
 defined here but runs only in the owner's release mirror `genixpro/glob2-release`:
 every job is skipped in any other repository, for any other actor, and off the
@@ -318,7 +318,7 @@ None of them is a secret.
 | `roles/artifactregistry.reader` for the VM's `glob2-staging-host` | repository `glob2-online` only | The host pulls with its own identity through the metadata server; no stored credential. |
 | Custom role `glob2OnlineDeployInstance` (`compute.instances.get`, `compute.instances.setMetadata`) | the VM only | Read the VM and add or remove the short-lived SSH key in its own metadata. Nothing project-wide: `gcloud compute ssh` is not used because it also reads and tries to write project metadata. |
 | `roles/iap.tunnelResourceAccessor` | the VM's IAP tunnel resource only | Open the IAP TCP tunnel to port 22. |
-| Firewall rule `glob2-staging-iap-ssh`: tcp:22 from `35.235.240.0/20` to tag `glob2-staging` | the network | IAP's forwarding range, so SSH keeps working through IAP if the open `default-allow-ssh` rule is ever removed. |
+| Firewall rule `glob2-iap-ssh`: tcp:22 from `35.235.240.0/20` to tag `glob2-host` | network `glob2` | IAP's forwarding range, the only way to reach port 22: the project has no rule that opens SSH to the internet. |
 
 Setting instance metadata is root-equivalent on the VM (as is the deploy user's
 `docker` group), so the account is as powerful as a person deploying by hand, but
@@ -328,8 +328,8 @@ on that service account only (better: move the VM to the dedicated
 `glob2-staging-host` account first). The commands that set this up:
 
 ```sh
-P=bradley-personal-20261027 Z=northamerica-northeast2-a SA=glob2-online-deployer@bradley-personal-20261027.iam.gserviceaccount.com
-POOL=projects/888234813688/locations/global/workloadIdentityPools/github-actions
+P=globulation2 Z=northamerica-northeast2-a SA=glob2-online-deployer@globulation2.iam.gserviceaccount.com
+POOL=projects/1001764738396/locations/global/workloadIdentityPools/github-actions
 gcloud iam service-accounts create glob2-online-deployer --project $P
 gcloud iam workload-identity-pools providers create-oidc glob2-online-deploy --project $P \
     --location global --workload-identity-pool github-actions \
@@ -349,8 +349,8 @@ curl -sS -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
     -d "{\"policy\":{\"bindings\":[{\"role\":\"roles/iap.tunnelResourceAccessor\",\"members\":[\"serviceAccount:$SA\"]}]}}" \
     "https://iap.googleapis.com/v1/projects/$P/iap_tunnel/zones/$Z/instances/glob2-staging:setIamPolicy"
-gcloud compute firewall-rules create glob2-staging-iap-ssh --project $P --network default \
-    --source-ranges 35.235.240.0/20 --allow tcp:22 --target-tags glob2-staging
+gcloud compute firewall-rules create glob2-iap-ssh --project $P --network glob2 \
+    --source-ranges 35.235.240.0/20 --allow tcp:22 --target-tags glob2-host
 ```
 
 The prebuilt-image pieces (see [Prebuilt images](#prebuilt-images)):
@@ -435,7 +435,7 @@ configuration that is deleted after the pulls (`GLOB2_IMAGE_REGISTRY_AUTH=docker
 uses the deploy user's own Docker credentials instead). Host settings:
 
 ```dotenv
-GLOB2_IMAGE_REGISTRY=northamerica-northeast2-docker.pkg.dev/bradley-personal-20261027/glob2-online
+GLOB2_IMAGE_REGISTRY=northamerica-northeast2-docker.pkg.dev/globulation2/glob2-online
 GLOB2_IMAGE_REGISTRY_AUTH=gce-metadata
 ```
 
@@ -445,12 +445,10 @@ can push to the two repositories and nothing else. The image builds do decide wh
 the host runs, by design, which is why they build only the owner's reviewed public
 commits. The host accepts only digests from its own registry for its checked-out
 commit, so neither a tag nor a manifest for another commit or registry can change
-what runs. Project-wide roles also reach these repositories: in
-`bradley-personal-20261027`, `roles/editor` on the default Compute Engine service
-account and `roles/cloudbuild.builds.builder` (the legacy Cloud Build account and
-`personal-site-deployer`) include Artifact Registry write. No VM or build uses the
-first two today; keep it that way, or move the repositories to a project of their
-own, before running other workloads under those accounts.
+what runs. The repositories live in the dedicated project `globulation2`, which runs
+nothing but this instance: besides the owner, no project-wide role reaches them
+(the default Compute Engine service account holds no role there). Keep it that
+way; do not run other workloads in this project.
 
 **Fall back** to building on the host by dispatching with `build_on_host` (needed to
 roll back to a revision from before prebuilt images), or for every deploy by

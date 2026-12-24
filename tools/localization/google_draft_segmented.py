@@ -838,7 +838,7 @@ def append_attempt(path, attempt):
         os.fsync(stream.fileno())
 
 
-def run_editorial(output, locale='fil', project='bradley-personal-20261027', limit=None,
+def run_editorial(output, locale='fil', project='globulation2', limit=None,
         max_usd=10, batch_characters=12000, root=PROGRAM.ROOT, send=request_google):
     if (output / 'google-budget.json').exists():
         raise ValueError('Existing plan/blank-fill campaign: do not mix editorial budget ledgers in this kit')
@@ -994,7 +994,7 @@ def run_editorial(output, locale='fil', project='bradley-personal-20261027', lim
 
 
 
-def run(output, locale='fil', project='bradley-personal-20261027', *args, **kwargs):
+def run(output, locale='fil', project='globulation2', *args, **kwargs):
     """Compatibility entry point; explicit functions remove positional ambiguity.
 
     Existing Filipino editorial callers retain their exact cache/payload format.
@@ -1035,7 +1035,7 @@ def main():
         if editorial:
             if args.mode in ('plan', 'blank-fill') or args.execute or args.batches or args.max_characters is not None or args.retry_invalid_responses or args.run or args.surface is not None or args.limit is not None:
                 raise ValueError('Editorial and plan/blank-fill flags cannot be combined')
-            summary = run_editorial(args.output, args.locale, args.project or 'bradley-personal-20261027', args.pilot,
+            summary = run_editorial(args.output, args.locale, args.project or 'globulation2', args.pilot,
                                     args.max_usd if args.max_usd is not None else 10,
                                     args.batch_characters if args.batch_characters is not None else 12000)
             print(json.dumps(summary, indent=2))

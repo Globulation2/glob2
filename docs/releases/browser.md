@@ -33,7 +33,7 @@ rules bump the static packaging policy so changed output receives a new cache
 identity even when the build inputs are unchanged.
 
 The destination is `gs://glob2-browser` in project
-`bradley-personal-20261027`. Versioned JavaScript, WebAssembly and data objects receive
+`globulation2`. Versioned JavaScript, WebAssembly and data objects receive
 explicit content types and immutable one-year caching. Publication uses
 `platforms/web/publish-static.py` to verify the complete package and upload its gzip
 representations, including translation catalogs, launcher font CSS, pinned fonts

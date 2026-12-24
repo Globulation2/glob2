@@ -82,7 +82,7 @@ checks the redirects.
 `glob2.online` is the public website, **Globulation 2 Online**: an Astro site
 in the separate
 [Globulation2/glob2-online-website](https://github.com/Globulation2/glob2-online-website)
-repository on Firebase Hosting (project `bradley-personal-20261027`), with the [app-route redirects](#separate-public-website-and-app) in its `firebase.json`.
+repository on Firebase Hosting (project `globulation2`), with the [app-route redirects](#separate-public-website-and-app) in its `firebase.json`.
 `app.glob2.online` runs this stack and is the official instance origin
 (`buildsys/official_instance.py`; former origins are `https://glob2online.com` and
 `https://app.glob2online.com`).
