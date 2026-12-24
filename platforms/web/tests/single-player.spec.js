@@ -5,6 +5,7 @@ const {gameURL,clickMainMenu,clickSettingsDone,clickCustomGameStart,clickCustomA
 const {darkShare}=require('./pixels');
 const {test, expect} = require('@playwright/test');
 const viewportHeader = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../../../src/hud/GameGUIViewport.h'), 'utf8');
+const campaignFixture = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../../../test/fixtures/campaign/Browser_Test_Campaign.txt'), 'utf8');
 const rightMenuWidth = Number(viewportHeader.match(/GAME_GUI_RIGHT_MENU_WIDTH = (\d+)/)[1]);
 
 const state = page => page.evaluate(() => glob2Diagnostics.snapshot());
@@ -66,6 +67,12 @@ test('application host returns from settings and credits and shuts down cleanly'
 });
 
 test('campaign selector returns to its suspended parent and can reopen', async ({page}) => {
+  // The game ships no campaign; the main menu offers Campaign when it opens with one installed.
+  await page.evaluate(text => FS.writeFile('/campaigns/Browser_Test_Campaign.txt', text), campaignFixture);
+  await clickMainMenu(page, 'settings');
+  await screen(page, 'SettingsScreen');
+  await clickSettingsDone(page);
+  await screen(page, 'MainMenuScreen');
   await clickMainMenu(page, 'campaign');
   await screen(page, 'CampaignMainMenu');
   for (let attempt = 0; attempt < 2; ++attempt) {

@@ -57,9 +57,11 @@ for (const fault of ['quota','aborted transaction']) test(`settings survive ${fa
   const done=await controlBox(page,'done'), panel=await require('./main-menu').rootBox(page,'done');
   // Small support text has antialiased ink lighter than interactive labels.
   // Keep the pixel-count floor and verify that bare footer paper does not pass.
-  const blankX=panel.x+panel.width/2;
-  await expect.poll(()=>hasDarkText(page,{x:blankX,y:done.y,width:Math.max(24,done.x-blankX-160),height:done.height},180)).toBe(false);
-  await expect.poll(()=>hasDarkText(page,{x:panel.x,y:done.y,width:Math.max(24,done.x-panel.x-160),height:done.height},180)).toBe(true);
+  // The game version ends the note's line, just left of the buttons: stay clear
+  // of it, so it neither spoils the blank sample nor stands in for the status.
+  const middle=panel.x+panel.width/2, versionAndButtons=240;
+  await expect.poll(()=>hasDarkText(page,{x:middle,y:done.y,width:Math.max(24,done.x-middle-versionAndButtons),height:done.height},180)).toBe(false);
+  await expect.poll(()=>hasDarkText(page,{x:panel.x,y:done.y,width:panel.width/2,height:done.height},180)).toBe(true);
   await page.screenshot({path:info.outputPath('settings-save-failure.png')});
   const restored=await context.newPage(); await restored.goto(gameURL()); await screen(restored,'MainMenuScreen');
   expect(await preferences(restored)).toEqual(initial); await restored.close();
