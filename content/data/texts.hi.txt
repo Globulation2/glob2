@@ -2438,12 +2438,8 @@ Globulation 2 का कर्सर दिखाएँ।
 झाड़ियों की बाड़ वाला देहात
 [Field size]
 खेत का आकार
-[Hedge thickness]
-बाड़ की मोटाई
 [Existing gateways]
 मौजूदा प्रवेश रास्ते
-[Wooded boundary share]
-वन वाली सीमा का हिस्सा
 [The Glacis]
 किले की ढलवाँ रक्षा भूमि
 [Allotments]

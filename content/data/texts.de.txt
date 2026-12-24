@@ -2460,12 +2460,8 @@ Bewaldete Pässe
 Heckenlandschaft
 [Field size]
 Feldgröße
-[Hedge thickness]
-Heckendicke
 [Existing gateways]
 Vorhandene Durchgänge
-[Wooded boundary share]
-Anteil bewaldeter Grenzen
 [The Glacis]
 Das Glacis
 [Allotments]

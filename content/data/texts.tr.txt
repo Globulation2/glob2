@@ -2460,12 +2460,8 @@ Ormanlık geçitler
 Çitli kırlar
 [Field size]
 Tarla boyutu
-[Hedge thickness]
-Çit kalınlığı
 [Existing gateways]
 Mevcut geçitler
-[Wooded boundary share]
-Ağaçlık sınır oranı
 [The Glacis]
 Glasi
 [Allotments]

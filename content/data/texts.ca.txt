@@ -2460,12 +2460,8 @@ Colls boscosos
 Camps amb bardisses
 [Field size]
 Mida dels camps
-[Hedge thickness]
-Gruix de les bardisses
 [Existing gateways]
 Passos existents
-[Wooded boundary share]
-Proporció de límits arbrats
 [The Glacis]
 El Glacis
 [Allotments]

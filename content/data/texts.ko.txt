@@ -2460,12 +2460,8 @@ Globulation 2 커서를 표시합니다.
 산울타리 전원
 [Field size]
 밭 크기
-[Hedge thickness]
-산울타리 두께
 [Existing gateways]
 기존 통로
-[Wooded boundary share]
-나무 경계 비율
 [The Glacis]
 글라시
 [Allotments]

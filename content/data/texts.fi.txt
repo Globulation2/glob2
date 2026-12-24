@@ -2460,12 +2460,8 @@ Metsäiset solat
 Pensasaitamaaseutu
 [Field size]
 Peltojen koko
-[Hedge thickness]
-Pensasaitojen paksuus
 [Existing gateways]
 Olemassa olevat kulkuaukot
-[Wooded boundary share]
-Puustoisten rajojen osuus
 [The Glacis]
 Glasiisi
 [Allotments]

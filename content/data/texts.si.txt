@@ -2460,12 +2460,8 @@ Gozdnata sedla
 Pokrajina živih mej
 [Field size]
 Velikost polj
-[Hedge thickness]
-Debelina živih mej
 [Existing gateways]
 Obstoječi prehodi
-[Wooded boundary share]
-Delež gozdnatih meja
 [The Glacis]
 Predpolje
 [Allotments]

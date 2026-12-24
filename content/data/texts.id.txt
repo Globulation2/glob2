@@ -2460,12 +2460,8 @@ Celah berhutan
 Pedesaan berpagar tanaman
 [Field size]
 Ukuran ladang
-[Hedge thickness]
-Ketebalan pagar tanaman
 [Existing gateways]
 Jalur masuk yang ada
-[Wooded boundary share]
-Proporsi batas berpohon
 [The Glacis]
 Glasis
 [Allotments]

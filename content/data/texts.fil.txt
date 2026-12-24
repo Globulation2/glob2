@@ -2462,12 +2462,8 @@ Mga mababang bahagi ng tagaytay na may kakahuyan
 Mga bukiring may bakod na halaman
 [Field size]
 Laki ng bukirin
-[Hedge thickness]
-Kapal ng bakod
 [Existing gateways]
 Mga bukas na lagusan
-[Wooded boundary share]
-Bahaging may kakahuyan
 [The Glacis]
 Ang Glacis
 [Allotments]

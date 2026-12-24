@@ -2460,12 +2460,8 @@ OpenGL недоступен в этой сборке.
 Край живых изгородей
 [Field size]
 Размер полей
-[Hedge thickness]
-Толщина изгородей
 [Existing gateways]
 Существующие проходы
-[Wooded boundary share]
-Доля лесистых границ
 [The Glacis]
 Гласис
 [Allotments]

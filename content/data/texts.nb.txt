@@ -2438,12 +2438,8 @@ Skogkledde skar
 Hekkland
 [Field size]
 Feltstørrelse
-[Hedge thickness]
-Hekktykkelse
 [Existing gateways]
 Eksisterende åpninger
-[Wooded boundary share]
-Andel skogkledd grense
 [The Glacis]
 Glacis
 [Allotments]

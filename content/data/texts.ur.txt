@@ -2438,12 +2438,8 @@ HP ≤25/50/75%
 باڑوں کا دیس
 [Field size]
 کھیت کا سائز
-[Hedge thickness]
-باڑ کی موٹائی
 [Existing gateways]
 موجودہ داخلی راستے
-[Wooded boundary share]
-درختوں والی سرحد کا حصہ
 [The Glacis]
 قلعے کی بیرونی ڈھلوان
 [Allotments]

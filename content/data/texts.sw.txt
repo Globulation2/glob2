@@ -2438,12 +2438,8 @@ Matandiko ya milima yenye miti
 Mandhari ya ua wa mimea
 [Field size]
 Ukubwa wa shamba
-[Hedge thickness]
-Unene wa ua wa mimea
 [Existing gateways]
 Malango yaliyopo
-[Wooded boundary share]
-Sehemu ya mpaka yenye miti
 [The Glacis]
 Mteremko wa ngome
 [Allotments]

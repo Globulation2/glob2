@@ -2460,12 +2460,8 @@ Zalesione przełęcze
 Kraina żywopłotów
 [Field size]
 Wielkość pól
-[Hedge thickness]
-Grubość żywopłotów
 [Existing gateways]
 Istniejące przejścia
-[Wooded boundary share]
-Udział zadrzewionych granic
 [The Glacis]
 Przedstok
 [Allotments]

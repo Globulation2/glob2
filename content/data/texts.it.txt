@@ -2460,12 +2460,8 @@ Selle boscose
 Campagna di siepi
 [Field size]
 Dimensione dei campi
-[Hedge thickness]
-Spessore delle siepi
 [Existing gateways]
 Passaggi esistenti
-[Wooded boundary share]
-Quota dei confini alberati
 [The Glacis]
 Lo Spalto
 [Allotments]
