@@ -517,7 +517,8 @@ inline void hedgerowContracts()
 				std::vector<int> expected;
 				for (int team = 0; team < request.nbTeams; ++team)
 				{
-					std::vector<int> kit(4, 0);
+					// Tiles are counted, not levels: the planter gives each deposit its own level.
+					std::vector<int> kit(2, 0);
 					const int cx = plain.teams[team]->startPosX - back[facing][0];
 					const int cy = plain.teams[team]->startPosY - back[facing][1];
 					for (int dy = -18; dy <= 18; ++dy)
@@ -525,18 +526,12 @@ inline void hedgerowContracts()
 						{
 							const auto &crop = plain.map.getResource(cx + dx, cy + dy);
 							if (crop.type == WHEAT)
-							{
 								++kit[0];
-								kit[1] += crop.amount;
-							}
 							if (crop.type == WOOD)
-							{
-								++kit[2];
-								kit[3] += crop.amount;
-							}
+								++kit[1];
 						}
 					// The starter guarantee does not scale with the amount sliders.
-					REQUIRE((kit[0] >= 48 && kit[2] >= 24));
+					REQUIRE((kit[0] >= 48 && kit[1] >= 24));
 					if (team == 0)
 						expected = kit;
 					REQUIRE(kit == expected);
