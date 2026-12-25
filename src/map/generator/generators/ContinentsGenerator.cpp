@@ -177,6 +177,9 @@ constexpr int kRiverClearance = 6;
 // The fertile half of the squares is where colonies go while spreading them there keeps this
 // percentage of the spacing every square would give.
 constexpr int kChoosySpread = 70;
+// A colony's home ground: the farmable land within this many tiles of its site (a 29x29 square)
+// is furnished as farmland whatever kind of land it is.
+constexpr int kHomeGround = 14;
 // A site must have room a unit can reach: at least this many walkable tiles within the 24 steps a
 // young colony works in (StartQuality's catchment), on the bare sketch. The fertile grass count
 // sees ground and not the way to it; a site between two river arms or on a cape can score well
@@ -1125,12 +1128,26 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		BiomeKit kit;
 		const char *stream;
 	};
+	// Tropical savanna is where half of Africa farms: the savanna kit (written for steppe) with
+	// wider fields. The home ground is every colony's own: whatever kind of land a colony was
+	// dealt, the farmable ground within kHomeGround tiles of its site is furnished as farmland, so
+	// a start in the taiga or the scrub has fields to grow into (in the first AI games a colony
+	// in Labrador and one in Siberia were still at six units after 30000 ticks).
+	BiomeKit tropical = savanna();
+	tropical.name = "tropical savanna";
+	tropical.farmPerMille = 280;
+	tropical.dryFarmPerMille = 110;
+	std::vector<unsigned char> atHome(size_t(n), 0);
+	for (int k = 0; k < teams; ++k)
+		atHome[L.sites[k]] = 1;
+	atHome = dilate(t, atHome, kHomeGround);
+	std::vector<unsigned char> homeGround(size_t(n), 0);
 	const Land lands[] = {{LandClass::Plain, farmland(), "continents-plain"},
 						  {LandClass::Cropland, cropland(), "continents-cropland"},
 						  {LandClass::Rainforest, rainforest(), "continents-rainforest"},
 						  {LandClass::Forest, woodland(), "continents-forest"},
 						  {LandClass::Taiga, taiga(), "continents-taiga"},
-						  {LandClass::Savanna, savanna(), "continents-savanna"},
+						  {LandClass::Savanna, tropical, "continents-savanna"},
 						  {LandClass::Steppe, savanna(), "continents-steppe"},
 						  {LandClass::Shrubland, scrub(), "continents-scrub"},
 						  {LandClass::Wetland, marsh(), "continents-marsh"},
@@ -1147,6 +1164,11 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		{
 			if (land.kind != LandClass::Count && L.foothill[i])
 				region[i] = 0;
+			if (land.kind != LandClass::Count && region[i] && atHome[i])
+			{
+				region[i] = 0;
+				homeGround[i] = 1;
+			}
 			tiles += region[i];
 		}
 		if (context.telemetry.enabled())
@@ -1157,6 +1179,11 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		furnishBiome(map, t, context, region, bare, scaledBiome(land.kit, amounts), ambientClear,
 					 land.stream, &L.noCover);
 	}
+	context.telemetry.measure("continents.land.home.tiles",
+							  std::count(homeGround.begin(), homeGround.end(), 1));
+	if (std::count(homeGround.begin(), homeGround.end(), 1) > 0)
+		furnishBiome(map, t, context, homeGround, bare, scaledBiome(farmland(), amounts), ambientClear,
+					 "continents-home", &L.noCover);
 	stockIslands(map, context, L.islets, "continents-islets");
 	seedAlgae(map, context, t, "continents-algae", o.algae,
 			  AlgaeBand::shallows(1, 8).thriving(0.5));

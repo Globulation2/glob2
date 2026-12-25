@@ -161,14 +161,14 @@ BiomeKit rainforest()
 {
 	BiomeKit kit;
 	kit.name = "rainforest";
-	// Closed forest: wood over two thirds of the ground, what fields there are mostly wood too,
+	// Closed forest: wood over two thirds of the ground, what fields there are more wood than wheat,
 	// and fruit thicker than on any other land. A colony here cuts its way to everything.
-	kit.farmPerMille = 220;
-	kit.woodPercent = 70;
+	kit.farmPerMille = 300;
+	kit.woodPercent = 60;
 	kit.outcropsPer1000 = 1;
 	kit.grovesPer1000 = 4;
 	kit.coverPercent = 65;
-	kit.dryFarmPerMille = 120;
+	kit.dryFarmPerMille = 150;
 	return kit;
 }
 
@@ -177,12 +177,12 @@ BiomeKit taiga()
 	BiomeKit kit;
 	kit.name = "taiga";
 	// Boreal forest: wood over half the ground, thin fields, more stone than fruit.
-	kit.farmPerMille = 160;
-	kit.woodPercent = 65;
+	kit.farmPerMille = 240;
+	kit.woodPercent = 55;
 	kit.outcropsPer1000 = 3;
 	kit.grovesPer1000 = 1;
 	kit.coverPercent = 50;
-	kit.dryFarmPerMille = 80;
+	kit.dryFarmPerMille = 100;
 	return kit;
 }
 
@@ -192,10 +192,10 @@ BiomeKit scrub()
 	kit.name = "scrub";
 	// Shrubland: a third of its ground is bare earth already; the rest carries thin crops where
 	// water reaches, a little brushwood, and outcrops.
-	kit.farmPerMille = 140;
+	kit.farmPerMille = 200;
 	kit.woodPercent = 40;
 	kit.outcropsPer1000 = 3;
-	kit.dryFarmPerMille = 50;
+	kit.dryFarmPerMille = 70;
 	return kit;
 }
 
