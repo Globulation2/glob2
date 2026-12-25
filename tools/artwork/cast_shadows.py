@@ -27,6 +27,10 @@ For each frame the tool
    * `canopy` (trees): every canopy pixel is projected to the ground along the
      sun by `ratio` times its height above the trunk base, blurred, plus a soft
      contact shadow at the trunk;
+   * `tower` (an addition to any method): a tower standing on the building's
+     own floor, as a prism under a flat roof slab (tower_shadow). What falls on
+     the floor is painted into the base art (the shadow layer draws under the
+     whole sprite), at the renderer's opacity; the rest joins the shadow layer;
 4. writes the HD shadow (padded right and bottom to whole 4-native-pixel steps)
    and the classic one, which is the HD layer area-averaged 4x, so both match.
 
@@ -91,6 +95,9 @@ def _sunlight():
 
 
 SHADOW, FLIGHT_HEIGHT = _sunlight()
+GROUND_SHADOW_OPACITY = float(re.search(r"groundShadowOpacity\s*=\s*([\d.]+)f",
+                                        (ROOT / "src/render/Sunlight.h").read_text()).group(1))
+TOWER = Path("content-src/gfx/shadows/tower")  # tower masks and the bases before their painted shadow
 # Building shadow length: screen px of throw per screen px of height. Specs set
 # it per building as art direction (`length`), so small buildings read as low
 # and towers as tall; see docs/assets/lighting.md for the sun elevations.
@@ -104,6 +111,7 @@ DEFAULTS = {
     "mesh_scale": 1.0,     # mesh: the mask scaled about the building's base (a borrowed shape, resized)
     "mesh_smooth": 0,      # mesh: radius (HD px) of an opening that removes thin parts poking out
     "proxy": None,         # proxy: a hand-built stand-in shape (see proxy_shadow), cast at `length`
+    "tower": None,         # a tower on the building's own floor, with its own height and length (see tower_shadow)
     "cap": 180,            # longest throw, HD px: 45 native, under the 52 px flight height
     "blur": 2.0,           # softening of block shadows, HD px
     "body_alpha": 200,     # base pixels at least this opaque cast
@@ -438,6 +446,82 @@ def proxy_shadow(canvas, team_body, spec):
     return ndimage.gaussian_filter(out.astype(float), spec["blur"])
 
 
+def _shift(mask, dx, dy):
+    """The mask moved right and down by whole pixels."""
+    dx, dy = int(round(dx)), int(round(dy))
+    out = np.zeros_like(mask)
+    out[dy:, dx:] = mask[:mask.shape[0] - dy, :mask.shape[1] - dx]
+    return out
+
+
+def tower_shadow(spec, shape, root=ROOT):
+    """A tower that stands on the building's own floor: (floor, ground) shadow
+    coverage as uint8, the floor's the frame's size, the ground's on a canvas
+    with MARGIN more room right and below.
+
+    The spec's `tower` names two committed masks in `content-src/gfx/shadows/tower/`
+    (`body`: the tower's whole silhouette; `roof`: its flat roof slab), its
+    `height` (screen px from the floor to the roof), its own `length` (throw per
+    px of height) and `stands`, the height of the floor above the ground. The
+    walls are a prism: the silhouette's footprint (eroded upward by the height)
+    swept along the sun. The roof is a thin slab: its outline dropped to the
+    floor and moved by the whole throw, so an overhang casts apart from the
+    walls. On the floor the tower itself hides its shadow; on the ground the
+    shadow lies one floor height further along."""
+    tower = spec["tower"]
+    h0, w0 = shape
+    canvas = np.zeros((h0 + MARGIN, w0 + MARGIN), bool)
+    body, roof = canvas.copy(), canvas.copy()
+    for target, name in ((body, tower["body"]), (roof, tower["roof"])):
+        with Image.open(root / TOWER / name) as image:
+            mask = np.asarray(image.convert("L")) >= 128
+        if mask.shape != (h0, w0):
+            raise ValueError(f"{name}: a tower mask must be the HD frame's size")
+        target[:h0, :w0] = mask
+    height, stands = tower["height"], tower.get("stands", 0)
+    throw = min(tower["length"] * height, spec["cap"])
+    floor = sweep(footprint(body, height), throw) | _shift(_shift(roof, 0, height), throw * SHADOW[0], throw * SHADOW[1])
+    floor = ndimage.binary_closing(floor, iterations=2) | floor
+    lower = min(tower["length"] * stands, spec["cap"])
+    ground = _shift(floor, lower * SHADOW[0], stands + lower * SHADOW[1])
+    soft = lambda mask: np.rint(np.clip(ndimage.gaussian_filter(mask.astype(float), spec["blur"]), 0, 1) * 255).astype(np.uint8)
+    on_floor = soft(floor)[:h0, :w0].copy()
+    on_floor[body[:h0, :w0]] = 0
+    return on_floor, soft(ground)
+
+
+def tower_bases(spec, root=ROOT):
+    """(HD, classic) bases of a `tower` spec with its shadow painted on the floor:
+    the committed bases without it (`base`, `classic` in the tower folder),
+    darkened by the renderer's ground shadow opacity times the coverage, where
+    the art is opaque (so the strip never takes a darkened edge pixel). The
+    classic coverage is the HD one area-averaged."""
+    tower = spec["tower"]
+    hd, classic = _open(root / TOWER / tower["base"]), _open(root / TOWER / tower["classic"])
+    coverage = tower_shadow(spec, hd.shape[:2], root)[0]
+    out = []
+    for image, cover in ((hd, coverage), (classic, downscale(coverage))):
+        image = np.array(image)
+        keep = 1 - GROUND_SHADOW_OPACITY * (cover / 255.0) * (image[..., 3] >= STRIP_ALPHA)
+        image[..., :3] = np.rint(image[..., :3] * keep[..., None]).astype(np.uint8)
+        out.append(image)
+    return out[0], out[1]
+
+
+def with_tower(layer, spec, shape, root=ROOT):
+    """A frame's HD shadow layer joined with its tower's shadow on the ground."""
+    if not spec["tower"]:
+        return layer
+    ground = tower_shadow(spec, shape, root)[1]
+    ys, xs = np.nonzero(ground)
+    ground = mesh_pad(ground[:max(shape[0], ys.max() + 1 if len(ys) else 0),
+                             :max(shape[1], xs.max() + 1 if len(xs) else 0)], *shape)
+    out = np.zeros((max(layer.shape[0], ground.shape[0]), max(layer.shape[1], ground.shape[1])), np.uint8)
+    out[:layer.shape[0], :layer.shape[1]] = layer
+    out[:ground.shape[0], :ground.shape[1]] = np.maximum(out[:ground.shape[0], :ground.shape[1]], ground)
+    return out
+
+
 def cast(base, team, spec):
     """(HD shadow alpha, classic shadow alpha) as uint8 arrays for a de-shadowed
     HD base (and optional team layer) at SCALE x the classic frame."""
@@ -572,6 +656,8 @@ def compute(job):
     classic = inputs.get("classic") if inputs.get("classic") is not None else _open(root / GFX / f"{frame_id}.png")
     team_path = root / PACK / f"{frame_id}r.png"
     team = _open(team_path) if team_path.exists() else None
+    if spec["tower"]:  # the bases are the committed ones with the tower's shadow painted on
+        hd, classic = tower_bases(spec, root)
     if inputs.get("classic_stripped"):
         hd = deshadow(hd, None, spec)[0]
     else:
@@ -583,6 +669,9 @@ def compute(job):
         classic_shadow = downscale(hd_shadow)
     else:
         hd_shadow, classic_shadow = cast(hd, team, spec)
+    if spec["tower"]:
+        hd_shadow = with_tower(hd_shadow, spec, hd.shape[:2], root)
+        classic_shadow = downscale(hd_shadow)
     return frame_id, {"hd": hd, "classic": classic, "hd_shadow": hd_shadow, "classic_shadow": classic_shadow}
 
 
@@ -687,6 +776,8 @@ def write(results, specs, root=ROOT):
         sources = [tool, _source(SPECS, root), _source(PACK / f"{frame_id}.png", root)]
         if spec["method"] == "mesh":
             sources += [_source(MESH / f"{spec['mesh']}s.png", root), _source(MESH / f"{spec['mesh']}.json", root)]
+        if spec["tower"]:
+            sources += [_source(TOWER / spec["tower"][key], root) for key in ("body", "roof", "base", "classic")]
         if (runtime / f"{frame_id}r.png").exists():
             sources.append(_source(PACK / f"{frame_id}r.png", root))
         sources.append(_source(GFX / f"{frame_id}.png", root))

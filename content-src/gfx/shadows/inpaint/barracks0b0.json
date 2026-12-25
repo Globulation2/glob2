@@ -2,7 +2,7 @@
  "frame": "barracks0b0",
  "endpoint": "fal-ai/flux-pro/v1/fill",
  "model": "FLUX.1 Fill [pro] via fal.ai (BFL API terms allow commercial use of outputs)",
- "why": "the old shadow was painted opaque into the art (the crescent around the arena and the tower's streak); the ground shadow is now cast from the mesh",
+ "why": "the old shadows were painted opaque into the art (the crescent around the arena, passes 1 and 2, and the tower's streak up and to the right, pass 3); the ground shadow is cast from the mesh and the tower's own shadow from its proxy (specs.json `tower`)",
  "procedure": "each pass composites the HD sprite on grass (78, 124, 58), upscales image 2x Lanczos and mask 2x nearest, fills, resizes the fill back (Lanczos) and blends it in with the mask blurred 1.5 px; alpha unchanged by the passes",
  "passes": [
   {
@@ -20,11 +20,24 @@
    "input_sha256": "7286a5a50c7c8bc523319c0ce8fe743143af7986659530c263f7f3805e2ac36f",
    "mask": "alpha >= 220, max RGB < 115, chroma < 55, outside a tower guard (R - G > 32 and R > 90, closed 6, holes filled, dilated 3), opened twice, regions > 300 HD px, dilated 6",
    "output_sha256": "730209470dbe05017a37c0c091ba9dcce70ec5abdc8706da17293261da18d231"
+  },
+  {
+   "seed": 3,
+   "prompt": "hand-painted top-down strategy game sprite, an empty round arena of sunlit pale sand with fine cracks and grooves, plain bare sand only, nothing standing on it, no building, no rocks, no shadow, no dark areas, no plants, no objects, no people",
+   "input": "the committed HD base after passes 1 and 2 and the strip (ddf6654c1b)",
+   "input_sha256": "438512d9033b36342e65a61abf1f362216bc97b310149f5d9aad3ca5fa78efa2",
+   "mask": "barracks0b0_pass3_model_mask.png, what the model repainted: the tower guard (R - G > 32 and R > 90 at alpha > 200, closed 6, holes filled) dilated 21, with the streak's region, where alpha >= 220. The whole tower is hidden from the model: with the tower in view it grew rocks out of it into the hole",
+   "kept": "barracks0b0_pass3_keep_mask.png, what was taken from the fill, blurred 1.5 px, nothing inside the tower guard: the convex hull of the streak (opaque, max RGB < 125, chroma < 60, outside the guard, right of x 290 and above y 340, regions > 300 px, closed 9, dilated 13) dilated 25 and smoothed, outside the guard, without the notch between two tower blocks (x 326-356, y 236-276), which stays as drawn",
+   "output_sha256": "850194ccbb174f646f065400b80b6e517b3563cfc27d159760150364a50fc603",
+   "tidy": "after the fill, without AI: the bright and green fringe the fill left beside the tower and the ghost outline of the streak's tip (darker than the 21 px median sand by more than 10, x 326-376, y 56-104) were filled from the sand around them (OpenCV Telea, radius 6, never drawing from the tower), and the tower's dark outline (44, 26, 16) was redrawn 3 px wide where the fill ran up to it",
+   "tidy_output": "content-src/gfx/shadows/tower/barracks0b0_base.png",
+   "tidy_output_sha256": "742ec40346fca09b92171cd25938404f2fffd514af50a122e14cacbfdbb37461"
   }
  ],
- "mask_file": "barracks0b0_mask.png: every HD pixel the two passes changed",
- "mask_sha256": "c8a1d8f83b82f1b85fe820bfada710faa37d007e2261513ec82aa55fdfbb71e5",
- "output_sha256": "730209470dbe05017a37c0c091ba9dcce70ec5abdc8706da17293261da18d231",
+ "mask_file": "barracks0b0_mask.png: every HD pixel the three passes and the tidy changed",
+ "mask_sha256": "d79a8a90474e58d5ecd90aaa9d3ce42875b6fec9579ff343d7c8fd7f2f2c4ed0",
+ "output_sha256": "742ec40346fca09b92171cd25938404f2fffd514af50a122e14cacbfdbb37461",
  "classic": "the classic base takes the HD result area-averaged 4x, weighted by the changed pixels' coverage of each classic pixel",
- "after": "cast_shadows.py's strip then clears 744 translucent near-black pixels (alpha < 220, every channel < 45) of the pass 2 output, as for every stripped frame; RGB and opaque alpha are pass 2's"
+ "after": "cast_shadows.py's strip then clears 744 translucent near-black pixels (alpha < 220, every channel < 45) of the pass 2 output, as for every stripped frame; alpha is pass 2's",
+ "tower_shadow": "the tower's shadow on the sand is painted onto that base by cast_shadows.py (specs.json `tower`; tower_bases), which also writes the classic base from content-src/gfx/shadows/tower/barracks0b0_classic.png: the classic base before, with the HD result of pass 3 and the tidy area-averaged 4x, weighted by the changed pixels' coverage"
 }
