@@ -64,8 +64,8 @@ constexpr bool sameTerrainProperties(const TerrainProperties& a, const TerrainPr
 // walking/swimming category wins, with walking winning their tie. Every numeric
 // modifier uses the arithmetic mean of all four corners, independently of that
 // vote. Equal corner weights give speed, health and ecology gradual transitions
-// at 1:3, 2:2 and 3:1 boundaries. Q8 averages round toward zero. Transitions are
-// never buildable; permissions still require all corners and blockers any corner.
+// at 1:3, 2:2 and 3:1 boundaries. Q8 averages round toward zero. Permissions,
+// building included, require all four corners and blockers any corner.
 // A transition with both walking and swimming corners is a shoreline, as if a
 // beach stood there: grass straight against water hosts shore resources, not
 // land crops, whichever way its movement vote went. It is also a coast, and
@@ -88,10 +88,9 @@ constexpr TerrainProperties combineCornerRules(const TerrainProperties& a, const
 	const bool coast = walking > 0 && swimming > 0;
 	result.walkable = blocked < 2 && walking >= swimming;
 	result.swimmable = blocked < 2 && swimming > walking;
-	result.buildable = false;
 	result.projectileBlocks = false;
 	result.shoreline = result.coast = coast;
-	result.flyable = result.resourcesGrow = result.nonGrowingResources = result.fertilitySource = true;
+	result.flyable = result.buildable = result.resourcesGrow = result.nonGrowingResources = result.fertilitySource = true;
 	result.farmMaterial = 255;
 	// Promote every term before adding: authored signed health rates can span
 	// the full int16 range. Integer division rounds signed fractions toward zero;
@@ -112,6 +111,7 @@ constexpr TerrainProperties combineCornerRules(const TerrainProperties& a, const
 	for (const auto* p : corners)
 	{
 		result.flyable = result.flyable && p->flyable;
+		result.buildable = result.buildable && p->buildable;
 		result.resourcesGrow = result.resourcesGrow && p->resourcesGrow;
 		result.nonGrowingResources = result.nonGrowingResources && p->nonGrowingResources;
 		result.fertilitySource = result.fertilitySource && p->fertilitySource;

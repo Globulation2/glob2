@@ -16,14 +16,15 @@ How corners combine into a tile's rules is in
 **Engine rule.** Every type in a group has a byte-identical property profile; types inside a group
 differ only in artwork. Corners of two looks of one group combine into that group's rules, so
 lush grass beside dry grass is still buildable grass and water beside dark water still swims.
-Corners of two *groups* make a transition tile: never buildable, the numeric effects averaged.
+Corners of two *groups* make a transition tile: buildable only when all four corners
+are, the numeric effects averaged.
 
 | Group (canonical type; looks) | In play (engine rule) | Where it works | Where it hurts | Precedent |
 | --- | --- | --- | --- | --- |
 | Ridges (`RIDGE_ROCK`; outcrop, hoodoos, penitentes...) | Impassable on the ground; towers shoot over | Ranges, bluffs, rims, tors, knots with quarry faces cut in | Costs the farmland it covers; a knot can wall ground off | Bajada, Rain shadow, Crater lakes, Braided river |
 | Obstacles (`THICKET`, `BOULDERS`; cliffs, hedge...) | Impassable; stop projectiles | Hammocks and headlands that should also block fire | Same as rock, plus towers cannot cover across them | Everglades, Swamp, Ring world |
 | Deep water (`DEEP_WATER`, `DARK_WATER`) | Swims at 192/256 speed; waters land fully; no algae | Lake, sea and channel cores | A core reaching the bank kills algae and beaches; slower swimming changes every swim shortcut | All the water maps |
-| Fertile (`LOAM`; moss, spring meadow) | Buildable crop land that waters the ground round it at 48/256 of water | Levees, lake rings, seeps, bog hollows | Its edge row is unbuildable; it waters wood too | River, Watershed, Ring world, Crater lakes, Everglades |
+| Fertile (`LOAM`; moss, spring meadow) | Buildable crop land that waters the ground round it at 48/256 of water | Levees, lake rings, seeps, bog hollows | Its edge row is not farm-paintable; it waters wood too | River, Watershed, Ring world, Crater lakes, Everglades |
 | Barren (`SHALE`; heath, tundra, laterite, ash...) | Buildable; holds nothing; inhibits growth exactly like sand; no shore support | Dry uplands and towns that must never overgrow | Inhibits crops up to about 30 tiles from water | Bajada, Watershed, River, Crater lakes |
 | Rough (`MUDFLAT`, `SCREE`; mud, hardpan, pumice) | Walks at 160/256 speed; unbuildable; holds nothing; no inhibition, no shore support | Flats, talus, point bars, far beaches | Slows footpaths beside homes; algae loses its sand | Tidal flats, Shattered coast, Rain shadow |
 | Paths (`TRAIL`; boardwalk, sandstone, brick...) | Walks at 512/256 speed; buildable; nothing grows on or across it; no inhibition | Ring roads, caravan routes, portage trails, fords | A ruler-straight road reads as a diagram | Ring world, Caravanserai, Portage Lakes, Everglades |
@@ -158,7 +159,7 @@ band needs about a tile more depth than a step band to keep the same rock (Crate
 ## Fertile ground
 
 - It waters itself and its neighbours at 48/256 of water, so a band must be wide to pay: its
-  boundary with grass is a row of transition tiles, unbuildable and not farm-paintable. River's
+  boundary with grass is a row of transition tiles, buildable but not farm-paintable. River's
   levees two or three deep lost food, seven gained about 5%; Watershed's five deep gained 8% and nine
   52%. Measure the width rather than guessing.
 - It waters wood as well as wheat: Portage Lakes' loam bay farms shrank the dry forest until a

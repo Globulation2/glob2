@@ -3442,7 +3442,8 @@ TEST_SUITE("TerrainPresentation")
 		CHECK(map.vertexTerrainAt(20, 10) == TRAIL);
 		CHECK(map.vertexTerrainAt(19, 10) == GRASS);
 		CHECK(map.terrainPropertiesAt(18, 10).buildable);
-		CHECK_FALSE(map.terrainPropertiesAt(19, 10).buildable);
+		CHECK(map.terrainTypeAt(19, 10) == MIXED_TERRAIN);
+		CHECK(map.terrainPropertiesAt(19, 10).buildable); // grass and trail both are
 		CHECK(map.vertexTerrainAt(30, 30) == DARK_WATER);
 		CHECK(map.vertexTerrainAt(34, 30) == WATER);
 		// An ordinary grass/water boundary still receives a sand beach.

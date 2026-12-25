@@ -155,8 +155,8 @@ bool quayed(int kind)
 // garden's pond and loam beds, the quarry's outcrop, the pad (4 tiles square, paved), how far apart a
 // hamlet's two pads stand, the share of a woodlot, wheatfield or garden under its crop, and the
 // piazza paved round every home's swarm: wide enough that the ring of tiles round the swarm's
-// footprint, where its workers stand, is pure paving (a paving-grass seam is never buildable, and
-// at 3.5 it cost the swarm its central site and half its worker room).
+// footprint, where its workers stand, is pure paving (tuned
+// when paving-grass seams could not be built on; at 3.5 they cost the swarm its central site).
 constexpr double kLakeRadius = 3.5, kOrchardPond = 2.5, kMarshRadius = 4.5, kMarshCore = 3.2;
 constexpr double kGardenPond = 2.0, kGardenBeds = 6.5, kQuarryRock = 2.5, kPiazzaRadius = 4.6;
 constexpr int kPadSize = 4, kPadsApart = 10, kCoverPercent = 60;

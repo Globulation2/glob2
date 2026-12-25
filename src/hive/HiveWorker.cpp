@@ -224,7 +224,7 @@ std::vector<char> occupied(const Json &s, const Json &reserved = Json::array())
 						b.value("team", -1) == self ? ClaimOwn : ClaimOther;
 	return mask;
 }
-// As far as this colony can tell: explored, one buildable terrain on all four corners,
+// As far as this colony can tell: explored, buildable terrain on all four corners,
 // no resource and no known building. Empty when it is; otherwise what is in the way.
 // The game still decides when the order arrives.
 std::string blocked(const Json &s, const Json &tile, const std::vector<char> &taken, int x, int y)
@@ -242,16 +242,12 @@ std::string blocked(const Json &s, const Json &tile, const std::vector<char> &ta
 	default:
 		break;
 	}
-	const auto &corners = tile.at("corners");
-	const int terrain = corners.at(0);
-	for (const auto &c : corners)
-		if (c != terrain)
-			return "mixed terrain (its corners differ)";
 	const auto &terrains = s.at("terrainTypes");
-	if (terrain < 0 || terrain >= int(terrains.size()) || !terrains[terrain].value("buildable", false))
-		return "unbuildable terrain" + (terrain >= 0 && terrain < int(terrains.size())
-											? " (" + terrains[terrain].value("name", std::string("?")) + ")"
-											: std::string());
+	for (const int terrain : tile.at("corners"))
+		if (terrain < 0 || terrain >= int(terrains.size()) || !terrains[terrain].value("buildable", false))
+			return "unbuildable terrain" + (terrain >= 0 && terrain < int(terrains.size())
+												? " (" + terrains[terrain].value("name", std::string("?")) + ")"
+												: std::string());
 	if (const int resource = tile.at("resource").value("type", NoResource); resource != NoResource)
 	{
 		const auto &resources = s.at("resourceTypes");

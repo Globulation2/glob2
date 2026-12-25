@@ -60,15 +60,16 @@ TEST_CASE("Hive Mind reads the match's terrain and resource rule tables" * docte
 }
 TEST_CASE("Hive Mind helpers: names, filters, placement, scans, events and wrap" * doctest::test_suite("HiveMind"))
 {
-	// A 6x4 map: grass everywhere (buildable), wheat at (1,0), water corners at (5,*),
+	// A 6x4 map: grass everywhere (buildable), wheat at (1,0), water at (5,*),
+	// a grass/trail boundary at (3,*) (buildable), a grass/water one at (4,*) (not),
 	// the colony's 2x2 Inn site at (2,2), an enemy warrior and the colony's worker.
 	Json tiles = Json::array();
 	for (int y = 0; y < 4; ++y)
 		for (int x = 0; x < 6; ++x)
 		{
-			const int terrain = x == 5 ? 1 : 0;
+			const int left = x == 5 ? 1 : 0, right = x == 3 ? 2 : x >= 4 ? 1 : 0;
 			tiles.push_back({{"x", x}, {"y", y}, {"visible", true}, {"explored", true}, {"observedTick", 1},
-							 {"corners", {terrain, terrain, terrain, terrain}},
+							 {"corners", {left, right, left, right}},
 							 {"resource", {{"type", x == 1 && y == 0 ? 0 : 65535}, {"variety", 0}, {"amount", x == 1 && y == 0 ? 9 : 0}}},
 							 {"groundUnit", 65535}, {"airUnit", 65535}, {"building", 65535}});
 		}
@@ -81,7 +82,7 @@ TEST_CASE("Hive Mind helpers: names, filters, placement, scans, events and wrap"
 		{"buildingTypes", Json::array({{{"id", 0}, {"name", "inn"}, {"level", 0}, {"site", false}, {"virtual", false}, {"width", 2}, {"height", 2}},
 									   {{"id", 1}, {"name", "inn"}, {"level", 0}, {"site", true}, {"virtual", false}, {"width", 2}, {"height", 2}},
 									   {{"id", 2}, {"name", "warflag"}, {"level", 0}, {"site", false}, {"virtual", true}, {"width", 1}, {"height", 1}}})},
-		{"terrainTypes", Json::array({{{"id", 0}, {"name", "grass"}, {"buildable", true}}, {{"id", 1}, {"name", "water"}, {"buildable", false}}})},
+		{"terrainTypes", Json::array({{{"id", 0}, {"name", "grass"}, {"buildable", true}}, {{"id", 1}, {"name", "water"}, {"buildable", false}}, {{"id", 2}, {"name", "trail"}, {"buildable", true}}})},
 		{"resourceTypes", Json::array({{{"id", 0}, {"key", "wheat"}, {"name", "Wheat"}}})},
 		{"events", Json::array({{{"kind", "unit_attacked"}, {"x", 4}, {"y", 3}, {"count", 1}, {"tick", 400}},
 								{{"kind", "building_completed"}, {"x", 2}, {"y", 2}, {"count", 1}, {"tick", 490}}})},
@@ -115,17 +116,17 @@ TEST_CASE("Hive Mind helpers: names, filters, placement, scans, events and wrap"
 	CHECK(out.at("events") == Json::array({"building_completed"}));
 	CHECK(out.at("wheat") == "wheat");
 	CHECK(out.at("scan").at("resource") == Json::array({65535, 0, 65535, 65535, 65535, 65535}));
-	CHECK(out.at("scan").at("buildable") == Json::array({1, 0, 1, 1, 1, 0}));
-	CHECK(out.at("scan").at("terrain") == Json::array({0, 0, 0, 0, 0, 1}));
+	CHECK(out.at("scan").at("buildable") == Json::array({1, 0, 1, 1, 0, 0}));
+	CHECK(out.at("scan").at("terrain") == Json::array({0, 0, 0, -1, -1, 1}));
 	CHECK(out.at("free") == true);
-	CHECK(out.at("blocked") == false); // its right column is water
+	CHECK(out.at("blocked") == false); // water corners
 	CHECK(out.at("onSite") == false);	 // overlaps the colony's Inn site
 	// The reason names the tile and what is in the way.
-	CHECK(out.at("why") == Json{"tile (5, 0): unbuildable terrain (water)", "tile (2, 2): one of your buildings",
+	CHECK(out.at("why") == Json{"tile (4, 0): unbuildable terrain (water)", "tile (2, 2): one of your buildings",
 								 "tile (1, 0): a resource (wheat)"});
 	// A known name without that level is null (an unknown name throws, below).
 	CHECK(out.at("names")[1].is_null());
-	CHECK(out.at("spot").at("x") == 2); // nearest ring, scanned top-left first
+	CHECK(out.at("spot").at("x") == 2); // nearest ring, scanned top-left first; straddles the grass/trail boundary
 	CHECK(out.at("spot").at("y") == 0);
 	// The map wraps: from x=5 to x=0 is one step right; from y=0 to y=3 one step up.
 	CHECK(out.at("delta").at("dx") == 1);

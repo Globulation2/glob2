@@ -19,8 +19,8 @@
   otherwise walking or swimming wins by count, with walking winning their tie. Numeric
   effects use the arithmetic mean of all four corners: ground/air speed and health, growth, fertility, inhibition and shoreline support.
   Q8 averages round toward zero; damage and healing can offset each other. This blends speed
-  boundaries and gives mixed shores partial ecological effects. Mixed profiles are never
-  buildable, and other permissions remain conservative. A single walkable corner cannot open a blocked or water
+  boundaries and gives mixed shores partial ecological effects. A mixed tile is
+  buildable only when all four corners are, and other permissions are as conservative. A single walkable corner cannot open a blocked or water
   cell. Two walking corners suffice unless both remaining corners are blocked. Both
   two-land/two-blocked and two-water/two-blocked cells stay blocked, while
   different water profiles can mix and still swim. So a tile is pure grass only when all four of its corners are grass, and a single sand
@@ -28,7 +28,7 @@
   strip about two tiles wide, and why generators stamp grass inside a one-tile sand ring. Read a
   vertex with `vertexTerrainAt`, a tile's corners with `cellCorners`, and a tile's rules with
   `terrainPropertiesAt`; `terrainTypeAt` answers `MIXED_TERRAIN` for a mixed tile.
-- **Beaches are a convention, not a rule.** Grass directly against water is legal: mixed tiles
+- **Beaches are a convention, not a rule.** Grass directly against water is legal: such tiles
   are unbuildable and walk with at least two grass corners, otherwise they swim. Sand/water
   uses the same movement vote; grass/sand always walks. Any tile mixing walking and swimming
   corners is a shoreline, as a beach would be, so it takes shore and water resources but never
@@ -44,8 +44,8 @@
   of farmable grass means four rows of grass laid down.
 - **Buildings need buildable tiles.** `Map::isFreeForBuilding` requires buildable terrain, no
   resource and no unit on every tile of the footprint (`Map::checkTile`). Among the classic
-  terrains only pure grass is buildable. Mixed property profiles are never buildable, while
-  different terrain IDs sharing one buildable profile keep that permission. For classic terrain,
+  terrains only pure grass is buildable. A mixed tile is buildable when all four
+  of its corners are (grass beside a road, say); one unbuildable corner forbids building. For classic terrain,
   building room is pure grass, not all land. A swarm is 4×4; the start scorer counts free 4×4
   footprints as a colony's room (`StartQuality`).
 - **Water blocks walking until a colony can swim.** Ground units without swimming cannot enter

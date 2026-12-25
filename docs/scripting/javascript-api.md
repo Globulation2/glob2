@@ -347,7 +347,7 @@ ground movement. Otherwise walking or swimming wins by corner count, with
 walking winning a tie between the two. All numeric modifiers use the arithmetic mean
 of all four corners: ground/air speed and health, growth, fertility, inhibition and
 shoreline support. Q8 averages round toward zero, and signed health rates can
-offset each other. Mixed profiles are never buildable; they block projectiles and count as a shoreline when any corner does,
+offset each other. A tile is buildable only when all four corners are; mixed profiles block projectiles and count as a shoreline when any corner does,
 and require all corners for flight and growth permissions. There is
 no single per-tile terrain field. `corners` follows the same visibility and
 remembered-observation rules as `resource`. The registry is static public metadata

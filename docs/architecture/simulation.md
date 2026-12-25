@@ -209,8 +209,8 @@ checksum adapter remains available for diagnostic fixtures.
   by four, rounding toward zero. A 100%/200% speed boundary therefore has 125%,
   150% and 175% cells when one, two or three corners have the higher speed. Damage and healing are signed
   rates and can offset each other; fractions below one Q8 unit round to zero.
-  Mixed profiles are never buildable; flight and growth permissions require all
-  corners, while projectile blocking and shoreline flags require any corner.
+  Building, flight and growth permissions require all four corners, so a boundary
+  between two buildable terrains is itself buildable, while projectile blocking and shoreline flags require any corner.
   Resource masks are intersected and mixed profiles have no automatic farming
   material. Shore transitions blend ecology instead of using a fixed shore
   profile, so partial inhibition and shoreline support affect nearby crop growth.
@@ -225,7 +225,7 @@ checksum adapter remains available for diagnostic fixtures.
   category. Write vertices with `setVertexTerrain`, `paintVertices`,
   `paintVertexSquare`, `assignVertexTerrain` or `fillTerrain`, and batch edits with
   `editTerrain()` so snapshots, topology and ecology caches stay consistent.
-- Grass directly against water is legal: mixed cells are unbuildable and walk
+- Grass directly against water is legal: such cells are unbuildable and walk
   with at least two grass corners, otherwise they swim. Beaches are a painting and generation convention. `paintVertices`
   (by default) and `paintVertexSquare` turn an opposite vertex next to painted
   grass or water into sand. `Map::layBeaches()` handles a whole map independently
