@@ -7350,3 +7350,11 @@ CPU (αυτόματα)
 Κήποι περιπάτου
 [Mosaic Gardens]
 Ψηφιδωτοί κήποι
+[Rift Country]
+Χώρα των Ρηγμάτων
+[Plate size]
+Μέγεθος πλάκας
+[Glacier width]
+Πλάτος παγετώνα
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Η Χώρα των Ρηγμάτων χρειάζεται χάρτη με τουλάχιστον 256 τετράγωνα στη μικρότερη πλευρά.

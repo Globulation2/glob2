@@ -7350,3 +7350,11 @@ AI สำหรับ​ทุก​อาณานิคม​ที่​ค�
 สวนทางเดิน
 [Mosaic Gardens]
 สวนโมเสก
+[Rift Country]
+ดินแดนรอยแยก
+[Plate size]
+ขนาดแผ่นเปลือกโลก
+[Glacier width]
+ความกว้างธารน้ำแข็ง
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+ดินแดนรอยแยกต้องใช้แผนที่ที่ด้านสั้นยาวอย่างน้อย 256 ช่อง

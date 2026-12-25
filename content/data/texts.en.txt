@@ -7350,3 +7350,11 @@ Sunken Gardens
 Promenade Gardens
 [Mosaic Gardens]
 Mosaic Gardens
+[Rift Country]
+Rift Country
+[Plate size]
+Plate size
+[Glacier width]
+Glacier width
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Rift Country needs a map at least 256 tiles on its shorter side.

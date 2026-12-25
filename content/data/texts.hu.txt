@@ -7350,3 +7350,11 @@ Süllyesztett kertek
 Sétánykertek
 [Mosaic Gardens]
 Mozaikkertek
+[Rift Country]
+Hasadékvidék
+[Plate size]
+Lemez mérete
+[Glacier width]
+Gleccser szélessége
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+A Hasadékvidékhez olyan térkép kell, amelynek rövidebb oldala legalább 256 mező.

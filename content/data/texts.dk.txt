@@ -7350,3 +7350,11 @@ Nedsænkede haver
 Promenadehaver
 [Mosaic Gardens]
 Mosaikhaver
+[Rift Country]
+Riftlandet
+[Plate size]
+Pladestørrelse
+[Glacier width]
+Gletsjerbredde
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Riftlandet kræver et kort på mindst 256 felter på den korteste side.

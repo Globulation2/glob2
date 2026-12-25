@@ -7350,3 +7350,11 @@ MCP сървър
 Градини с алеи
 [Mosaic Gardens]
 Мозаечни градини
+[Rift Country]
+Рифтова земя
+[Plate size]
+Размер на плочата
+[Glacier width]
+Ширина на ледника
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Рифтовата земя се нуждае от карта с по-къса страна поне 256 полета.

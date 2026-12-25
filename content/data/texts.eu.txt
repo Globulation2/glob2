@@ -7350,3 +7350,11 @@ Lorategi hondoratuak
 Pasealekudun lorategiak
 [Mosaic Gardens]
 Mosaiko lorategiak
+[Rift Country]
+Rift Lurraldea
+[Plate size]
+Plakaren tamaina
+[Glacier width]
+Glaziarraren zabalera
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Rift Lurraldeak alde laburrenean gutxienez 256 lauki dituen mapa behar du.

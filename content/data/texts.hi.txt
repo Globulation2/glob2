@@ -7350,3 +7350,11 @@ MCP सर्वर चालू करें
 सैर के उद्यान
 [Mosaic Gardens]
 मोज़ेक उद्यान
+[Rift Country]
+दरारों का देश
+[Plate size]
+प्लेट का आकार
+[Glacier width]
+हिमनद की चौड़ाई
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+दरारों के देश के लिए नक्शे की छोटी भुजा कम से कम 256 खाने होनी चाहिए।

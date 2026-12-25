@@ -7350,3 +7350,11 @@ Grădini adâncite
 Grădini de promenadă
 [Mosaic Gardens]
 Grădini mozaic
+[Rift Country]
+Ținutul riftului
+[Plate size]
+Mărimea plăcii
+[Glacier width]
+Lățimea ghețarului
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Ținutul riftului are nevoie de o hartă cu latura mai scurtă de cel puțin 256 de pătrate.

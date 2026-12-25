@@ -7350,3 +7350,11 @@ AI
 산책로 정원
 [Mosaic Gardens]
 모자이크 정원
+[Rift Country]
+열곡의 땅
+[Plate size]
+판 크기
+[Glacier width]
+빙하 너비
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+열곡의 땅에는 짧은 변이 256칸 이상인 지도가 필요합니다.

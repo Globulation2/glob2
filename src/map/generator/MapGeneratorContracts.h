@@ -5693,6 +5693,95 @@ inline void swampContracts()
 		 "extremes, growth");
 }
 
+// Rift Country: the supported envelope, the six seam kinds round every home, what each kind lets
+// across on the finished tiles (the generator's own validator, run again here), growth that cannot
+// close the country, and refusals of a world whose seams were damaged.
+inline void riftCountryContracts()
+{
+	const int method = GeneratorRegistry::builtins().idOf("rift-country");
+	const auto &definition = GeneratorRegistry::builtins().at(method);
+	D request;
+	request.setMethodDefaults(method);
+	// Too small for plates.
+	request.wDec = request.hDec = 7;
+	request.nbTeams = 2;
+	REQUIRE(!definition.validateRequest(request).empty());
+	// The seam kinds as the generator numbers them: open 1, glacier 2, fjord 3, columns 4, lava 5,
+	// fissure 6, causeway 7. A home has the last six.
+	const std::int64_t everyKind = (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5) | (1 << 6) | (1 << 7);
+	struct Shape
+	{
+		int wDec, hDec, teams, amount, glacier;
+	};
+	for (const Shape &shape : {Shape{8, 8, 2, 100, 20}, Shape{8, 8, 4, 0, 8}, Shape{8, 8, 4, 300, 32},
+							   Shape{8, 9, 6, 100, 20}, Shape{9, 9, 12, 100, 20}})
+	{
+		request.wDec = shape.wDec;
+		request.hDec = shape.hDec;
+		request.nbTeams = shape.teams;
+		request.seed = 40 + shape.teams;
+		request.options["glacier-width"] = shape.glacier;
+		for (const char *key : {"wheat-amount", "wood-amount", "stone-amount", "algae-amount", "fruit-amount"})
+			request.options[key] = shape.amount;
+		Game world(nullptr);
+		const auto result = GenerationService().generate(world, request, true);
+		if (!result)
+			std::fprintf(stderr, "Rift Country: %s\n", result.diagnostic().c_str());
+		REQUIRE(result);
+		int homes = 0;
+		std::int64_t seams = 0;
+		for (const auto &record : result.telemetry.records())
+		{
+			if (record.key == "rift-country.home.kinds")
+			{
+				++homes;
+				REQUIRE(std::get<std::int64_t>(record.value) == everyKind);
+			}
+			for (const char *kind : {"glacier", "fjord", "columns", "lava", "fissure", "causeway"})
+				if (record.key == std::string("rift-country.seams.") + kind)
+				{
+					REQUIRE(std::get<std::int64_t>(record.value) >= shape.teams);
+					seams += std::get<std::int64_t>(record.value);
+				}
+		}
+		REQUIRE(homes == shape.teams);
+		REQUIRE(seams >= 6 * shape.teams);
+		GenerationContext context(request);
+		REQUIRE(definition.validateWorld(world, context).empty());
+		if (shape.amount == 300)
+		{
+			// Crops left to grow with nobody harvesting must not close the walk between colonies.
+			setSyncRandSeed(4471);
+			for (int tick = 0; tick < 4096; ++tick)
+				world.map.growResources();
+			const std::string grown = definition.validateWorld(world, context);
+			if (!grown.empty())
+				std::fprintf(stderr, "Rift Country growth: %s\n", grown.c_str());
+			REQUIRE(grown.empty());
+		}
+		if (shape.amount == 0)
+		{
+			// A fissure filled in, a glacier thawed and a bridge fallen are each refused.
+			const Torus t(world.map);
+			for (TerrainType seam : {CHASM, GLACIER_ICE, BASALT_CAUSEWAY})
+			{
+				Game damaged(nullptr);
+				REQUIRE(GenerationService().generate(damaged, request, false));
+				int changed = 0;
+				for (int i = 0; i < t.size(); ++i)
+					if (damaged.map.vertexTerrainAt(i % t.w, i / t.w) == seam)
+					{
+						damaged.map.setVertexTerrain(i % t.w, i / t.w, seam == BASALT_CAUSEWAY ? CHASM : GRASS);
+						++changed;
+					}
+				REQUIRE(changed > 0);
+				REQUIRE(!definition.validateWorld(damaged, context).empty());
+			}
+		}
+	}
+	puts("PASS Rift Country: envelope, six seam kinds a home, crossings, growth and damaged-seam refusals");
+}
+
 struct NamedContracts
 {
 	const char *name;
@@ -5703,6 +5792,7 @@ struct NamedContracts
 inline const std::vector<NamedContracts> &catalogContracts()
 {
 	static const std::vector<NamedContracts> all = {
+		{"rift-country", riftCountryContracts},
 		{"bastion-keys", bastionKeysContracts},
 		{"drowned-forest", drownedForestContracts},
 		{"portage-lakes", portageLakesContracts},

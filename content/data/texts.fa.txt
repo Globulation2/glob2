@@ -7350,3 +7350,11 @@ Discord باز شد. هر زمان بخواهید می‌توانید به با�
 باغ‌های گردشگاه
 [Mosaic Gardens]
 باغ‌های موزاییکی
+[Rift Country]
+سرزمین کافت
+[Plate size]
+اندازهٔ ورقه
+[Glacier width]
+پهنای یخچال
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+سرزمین کافت به نقشه‌ای نیاز دارد که ضلع کوتاه‌ترش دست‌کم ۲۵۶ خانه باشد.

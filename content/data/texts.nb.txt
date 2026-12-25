@@ -7350,3 +7350,11 @@ Nedsenkede hager
 Promenadehager
 [Mosaic Gardens]
 Mosaikkhager
+[Rift Country]
+Riftlandet
+[Plate size]
+Platestørrelse
+[Glacier width]
+Isbreens bredde
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Riftlandet trenger et kart med minst 256 ruter på den korteste siden.

@@ -7350,3 +7350,11 @@ GL మాత్రమే
 నడక తోటలు
 [Mosaic Gardens]
 మొజాయిక్ తోటలు
+[Rift Country]
+పగుళ్ల సీమ
+[Plate size]
+ఫలకం పరిమాణం
+[Glacier width]
+హిమానీనదం వెడల్పు
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+పగుళ్ల సీమకు చిన్న వైపు కనీసం 256 గడులు ఉన్న మ్యాప్ అవసరం.

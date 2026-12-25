@@ -79,6 +79,7 @@ guide is warranted.
 | [The Glacis](the-glacis.md) | `glacis` | 39 |
 | [The Hungry Marches](hungry-marches.md) | `hungry-marches` | 69 |
 | [The Last Treeline](last-treeline.md) | `last-treeline` | 70 |
+| [Rift Country](rift-country.md) | `rift-country` | 71 |
 | [Tidal flats](tidal-flats.md) | `tidal-flats` | 18 |
 | [uniform terrain](../../src/map/generator/generators/UniformGenerator.cpp) | `uniform` | 0 |
 | [Watershed](watershed.md) | `watershed` | 13 |

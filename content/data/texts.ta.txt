@@ -7350,3 +7350,11 @@ GL மட்டும்
 நடைபாதைத் தோட்டங்கள்
 [Mosaic Gardens]
 மொசைக் தோட்டங்கள்
+[Rift Country]
+பிளவு நாடு
+[Plate size]
+தட்டின் அளவு
+[Glacier width]
+பனியாற்றின் அகலம்
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+பிளவு நாட்டிற்கு குறுகிய பக்கம் குறைந்தது 256 கட்டங்கள் கொண்ட வரைபடம் தேவை.

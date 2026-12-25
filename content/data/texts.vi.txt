@@ -7350,3 +7350,11 @@ Vườn trũng
 Vườn dạo bộ
 [Mosaic Gardens]
 Vườn khảm
+[Rift Country]
+Xứ khe nứt
+[Plate size]
+Kích thước mảng
+[Glacier width]
+Bề rộng sông băng
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Xứ khe nứt cần bản đồ có cạnh ngắn ít nhất 256 ô.

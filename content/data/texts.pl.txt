@@ -7350,3 +7350,11 @@ Ogrody wgłębione
 Ogrody spacerowe
 [Mosaic Gardens]
 Ogrody mozaikowe
+[Rift Country]
+Kraina ryftów
+[Plate size]
+Rozmiar płyty
+[Glacier width]
+Szerokość lodowca
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Kraina ryftów wymaga mapy o krótszym boku co najmniej 256 pól.

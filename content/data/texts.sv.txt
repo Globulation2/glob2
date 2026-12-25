@@ -7350,3 +7350,11 @@ Nedsänkta trädgårdar
 Promenadträdgårdar
 [Mosaic Gardens]
 Mosaikträdgårdar
+[Rift Country]
+Riftlandet
+[Plate size]
+Plattstorlek
+[Glacier width]
+Glaciärbredd
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Riftlandet behöver en karta med minst 256 rutor på den kortare sidan.

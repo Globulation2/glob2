@@ -7350,3 +7350,11 @@ Jardines hundidos
 Jardines de paseo
 [Mosaic Gardens]
 Jardines de mosaico
+[Rift Country]
+Tierra del Rift
+[Plate size]
+Tamaño de la placa
+[Glacier width]
+Anchura del glaciar
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+La Tierra del Rift necesita un mapa de al menos 256 casillas en su lado más corto.

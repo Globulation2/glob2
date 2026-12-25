@@ -7350,3 +7350,11 @@ Giardini ribassati
 Giardini dei viali
 [Mosaic Gardens]
 Giardini a mosaico
+[Rift Country]
+Terra del Rift
+[Plate size]
+Dimensione della placca
+[Glacier width]
+Larghezza del ghiacciaio
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+La Terra del Rift richiede una mappa di almeno 256 caselle sul lato più corto.

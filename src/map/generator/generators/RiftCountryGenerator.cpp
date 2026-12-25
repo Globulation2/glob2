@@ -1,0 +1,1067 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "RiftCountryGenerator.h"
+#include "Drawing.h"
+#include "GenerationContext.h"
+#include "GenerationWorld.h"
+#include "Geometry.h"
+#include "Grid.h"
+#include "Homes.h"
+#include "LatticeNoise.h"
+#include "Morphology.h"
+#include "Pipeline.h"
+#include "Planting.h"
+#include "Resources.h"
+#include "Rock.h"
+#include "Settlements.h"
+#include "Sketch.h"
+#include "Tessellation.h"
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <numeric>
+#include <string>
+#include <vector>
+using namespace MapGeneration;
+
+// Rift Country: a rift zone of basalt plates pulled apart, with a different kind of seam along
+// every border. What a seam is made of decides what may cross it:
+//
+//   seam            terrain             walk        swim   fly        tower shots
+//   fissure         chasm               no          no     no         no
+//   causeway        chasm + one bridge  on the bridge, at double speed (and buildable)
+//   column line     basalt columns      no          no     yes        yes
+//   glacier tongue  glacier ice         half speed, wearing units down; nothing can be built
+//   fjord           deep water          no          slow   yes        yes
+//   lava flow       lava                no          no     burning    yes
+//
+// WHY IT PLAYS WELL (docs/map-generators/game-rules-for-map-design.md). Every home plate has six
+// sides and one seam of each kind, so every colony has the same six relationships with the country
+// round it: a fast door that towers and walls can shut (the causeway), a slow door nothing can be
+// built on and so nothing can shut (the glacier), a side towers duel across (the columns), a side
+// only swimmers cross (the fjord), a side fliers cross at a price (the lava) and a blind side no
+// explorer crosses at all (the fissure). The causeway and the blind fissure are neighbouring sides,
+// and the crack runs on past them into neutral country, so scouting round it is a journey.
+// Neutral plates carry warm springs (a pond in a ring of spring meadow) and the prizes, and every
+// plate can be walked to: the seam kinds are dealt so glaciers and causeways join all the land.
+//
+// Order of stages: the plates and their seams are one pure design; terrain is drawn from tile
+// masks (rockVertices for what blocks, so the blocked ground is exactly the drawn tiles), then
+// colonies, kits, springs and prizes, then the shared crop guarantee.
+namespace
+{
+enum Kind : unsigned char
+{
+	kNone = 0,
+	kOpen, // no seam: two neutral plates that are one country
+	kGlacier,
+	kFjord,
+	kColumns,
+	kLava,
+	kFissure,
+	kCauseway, // a fissure with a bridge at its middle
+	kKinds
+};
+const char *const kKindNames[kKinds] = {"none", "open",    "glacier", "fjord",
+										"columns", "lava", "fissure", "causeway"};
+// One of each round a home, clockwise from a per-home turn (mirrored on a per-home draw). The
+// causeway and the blind fissure are neighbours, so they lie on one crack; the glacier is opposite
+// the causeway, so a home's two doors face opposite ways.
+constexpr Kind kHomeSides[6] = {kCauseway, kFissure, kColumns, kGlacier, kFjord, kLava};
+// Half-widths in tiles at the reference plate size of 64; plates of another size scale them.
+constexpr double kFissureHalf = 5.0;
+constexpr double kLavaHalf = 4.0;
+constexpr double kFjordHalf = 5.0;
+// Four drawn tiles: three vertices of rock, the least that reads as one mass, and a gap a level-1
+// tower on one verge reaches across.
+constexpr double kColumnsHalf = 1.6;
+constexpr double kBridgeHalf = 2.5;
+// A home's own hot spring, as shares of the home's radius: how far out from the middle its pond
+// lies, how far the meadow reaches round the pond, and how far in towards the causeway the swarm
+// stands (clear of the meadow's rim).
+constexpr double kHomeSpringOut = 0.35, kHomeMeadow = 0.6, kHomeSwarmIn = 0.45;
+// A cramped home keeps a meadow this wide, and its swarm steps towards the causeway instead.
+constexpr double kSmallestMeadow = 11;
+double homeMeadow(double homeRadius) { return std::max(kHomeMeadow * homeRadius, kSmallestMeadow); }
+// A home's kit, whatever the amounts are set to: wheat and wood either side of its spring.
+constexpr int kHomeWheat = 56, kHomeWood = 20, kHomeStone = 2;
+// How far a tile is read from itself, so seams wander: tiles at the reference plate size.
+constexpr double kWander = 14.0;
+constexpr double kFray = 3.0;
+constexpr int kSmallestPitch = 40;
+constexpr int kPlatesPerColony = 3;
+constexpr int kSmallestHome = 12;
+
+bool walkable(Kind k) { return k == kOpen || k == kGlacier || k == kCauseway; }
+bool isBlocked(Kind k) { return k == kColumns || k == kLava || k == kFissure || k == kCauseway; }
+TerrainType terrainOf(Kind k)
+{
+	switch (k)
+	{
+	case kGlacier:
+		return GLACIER_ICE;
+	case kFjord:
+		return DEEP_WATER;
+	case kColumns:
+		return RIDGE_ROCK;
+	case kLava:
+		return LAVA;
+	case kFissure:
+	case kCauseway:
+		return CHASM;
+	default:
+		return GRASS;
+	}
+}
+
+struct Spring
+{
+	int plate;
+	ShapePoint centre;
+	double pond, meadow; // the pond's radius, and how far the meadow ring reaches from the centre
+};
+
+// A neutral plate without a spring: an ash field round a stone outcrop, or dry heath with a copse.
+struct Field
+{
+	int plate;
+	ShapePoint centre;
+	bool ash;
+};
+
+struct Layout
+{
+	Torus t{1, 1};
+	TerrainSketch terrain;
+	Tessellation g;
+	std::vector<unsigned char> kindOfEdge;
+	std::vector<int> plateOf;            // per tile, the plate it lies on
+	std::vector<int> edgeAt;             // per tile, the seam it belongs to, or -1 on open land
+	std::vector<unsigned char> kindAt;   // per tile, that seam's kind (kNone on open land)
+	std::vector<unsigned char> bridge;   // per tile, a causeway's paved crossing
+	std::vector<unsigned char> plot;     // per tile, a spring meadow's wheat side (1) or copse (2)
+	std::vector<int> homePlate;          // per colony
+	std::vector<int> homeOf;             // per tile, the colony whose garden it is, or -1
+	std::vector<ShapePoint> homes, kits; // per colony
+	std::vector<double> homeAxis;        // per colony, the heading away from its causeway
+	std::vector<Spring> springs;
+	std::vector<Field> fields;
+	double homeRadius = 0;
+	int pitch = 0;
+	int joins = 0;
+	std::vector<int> sharedSides; // colonies whose home shares a side of another kind
+	bool cramped = false;         // the failure is a home without room: a calmer layout may fit
+	std::string failure;
+};
+
+double pointToSegment(double px, double py, double ax, double ay, double bx, double by)
+{
+	const double dx = bx - ax, dy = by - ay;
+	const double length2 = dx * dx + dy * dy;
+	const double s =
+		length2 > 0 ? std::clamp(((px - ax) * dx + (py - ay) * dy) / length2, 0.0, 1.0) : 0.0;
+	return std::hypot(px - (ax + s * dx), py - (ay + s * dy));
+}
+
+// Deals a seam kind to every edge of the tiling: the home plates' six sides first, then cracks
+// running on from each home's fissures and a few of their own, then the rest by weight, and last
+// whatever glaciers and bridges it takes for every plate to be walked to.
+bool dealSeams(Layout &L, GenerationContext &context)
+{
+	const Tessellation &g = L.g;
+	const int edges = int(g.edges.size());
+	L.kindOfEdge.assign(edges, kNone);
+	std::vector<unsigned char> fixed(edges, 0); // a home's side: never changed afterwards
+	std::vector<std::vector<int>> edgesAtCorner(g.corners.size());
+	for (int e = 0; e < edges; ++e)
+		for (int c : g.edges[e].corners)
+			edgesAtCorner[c].push_back(e);
+	// A crack walks from a corner along unclaimed edges, up to `steps` of them.
+	const auto crack = [&](int corner, int from, int steps)
+	{
+		for (int n = 0; n < steps; ++n)
+		{
+			std::vector<int> onward;
+			for (int e : edgesAtCorner[corner])
+				if (e != from && L.kindOfEdge[e] == kNone)
+					onward.push_back(e);
+			if (onward.empty())
+				return;
+			const int e = onward[context.bounded("rift-country-cracks", std::uint32_t(onward.size()))];
+			L.kindOfEdge[e] = kFissure;
+			corner = g.edges[e].corners[0] == corner ? g.edges[e].corners[1] : g.edges[e].corners[0];
+			from = e;
+		}
+	};
+	for (size_t k = 0; k < L.homePlate.size(); ++k)
+	{
+		const auto &sides = g.cells[L.homePlate[k]].edges;
+		const int turn0 = int(context.bounded("rift-country-home-turn", 6));
+		const int mirror0 = int(context.bounded("rift-country-home-turn", 2));
+		int best = -1, bestClashes = 7;
+		for (int n = 0; n < 12 && bestClashes > 0; ++n)
+		{
+			const int turn = (turn0 + n) % 6, mirror = (mirror0 + n / 6) % 2;
+			int clashes = 0;
+			for (int j = 0; j < 6; ++j)
+			{
+				const int e = sides[(turn + (mirror ? 6 - j : j)) % 6];
+				clashes += fixed[e] && L.kindOfEdge[e] != kHomeSides[j];
+			}
+			if (clashes < bestClashes)
+			{
+				bestClashes = clashes;
+				best = turn + 6 * mirror;
+			}
+		}
+		if (bestClashes > 0)
+			L.sharedSides.push_back(int(k));
+		const int turn = best % 6, mirror = best / 6;
+		int chain[2] = {-1, -1};
+		for (int j = 0; j < 6; ++j)
+		{
+			const int e = sides[(turn + (mirror ? 6 - j : j)) % 6];
+			if (!fixed[e])
+				L.kindOfEdge[e] = kHomeSides[j];
+			fixed[e] = 1;
+			if (j < 2)
+				chain[j] = e;
+		}
+		// The crack runs on from both free ends of the causeway and the blind fissure.
+		for (int side = 0; side < 2; ++side)
+		{
+			const auto &mine = g.edges[chain[side]].corners, &other = g.edges[chain[1 - side]].corners;
+			for (int c : mine)
+				if (c != other[0] && c != other[1])
+					crack(c, chain[side], 2 + int(context.bounded("rift-country-cracks", 3)));
+		}
+	}
+	// Cracks of the neutral country's own, until a quarter of its seams are fissures.
+	int open = 0, fissures = 0;
+	for (int e = 0; e < edges; ++e)
+	{
+		open += !fixed[e];
+		fissures += !fixed[e] && L.kindOfEdge[e] == kFissure;
+	}
+	for (int tries = 0; tries < 4 * edges && fissures * 4 < open; ++tries)
+	{
+		const int e = int(context.bounded("rift-country-cracks", std::uint32_t(edges)));
+		if (L.kindOfEdge[e] != kNone)
+			continue;
+		L.kindOfEdge[e] = kFissure;
+		crack(g.edges[e].corners[1], e, 1 + int(context.bounded("rift-country-cracks", 3)));
+		fissures = 0;
+		for (int f = 0; f < edges; ++f)
+			fissures += !fixed[f] && L.kindOfEdge[f] == kFissure;
+	}
+	// The rest by weight.
+	constexpr Kind kRest[] = {kGlacier, kGlacier, kGlacier, kColumns, kColumns, kColumns, kFjord,
+							  kFjord,   kFjord,   kLava,    kLava,    kOpen,    kOpen,    kOpen};
+	for (int e = 0; e < edges; ++e)
+		if (L.kindOfEdge[e] == kNone)
+			L.kindOfEdge[e] = kRest[context.bounded("rift-country-seams", std::size(kRest))];
+	// Every plate can be walked to: join the walking graph's pieces through neutral seams, a
+	// fissure by bridging it and anything else by freezing it.
+	std::vector<int> parent(g.cellCount());
+	std::iota(parent.begin(), parent.end(), 0);
+	const auto find = [&](int c)
+	{
+		while (parent[c] != c)
+			c = parent[c] = parent[parent[c]];
+		return c;
+	};
+	for (int e = 0; e < edges; ++e)
+		if (walkable(Kind(L.kindOfEdge[e])))
+			parent[find(g.edges[e].cells[0])] = find(g.edges[e].cells[1]);
+	std::vector<int> order(edges);
+	std::iota(order.begin(), order.end(), 0);
+	context.shuffle(order.begin(), order.end(), "rift-country-joins");
+	for (int e : order)
+	{
+		const int a = find(g.edges[e].cells[0]), b = find(g.edges[e].cells[1]);
+		if (a == b || fixed[e])
+			continue;
+		L.kindOfEdge[e] = L.kindOfEdge[e] == kFissure ? kCauseway : kGlacier;
+		parent[a] = b;
+		++L.joins;
+	}
+	for (int c = 1; c < g.cellCount(); ++c)
+		if (find(c) != find(0))
+			return false;
+	return true;
+}
+
+// One layout at a given calm: 0 warps the plates and their seams in full, 1 by half and 2 leaves
+// the plates regular, which gives every home the most room a plate of this pitch can.
+Layout attempt(const GenerationRequest &request, GenerationContext &context, int calm)
+{
+	const RiftCountryOptions o(request);
+	Layout L;
+	L.t = {1 << request.wDec, 1 << request.hDec};
+	const Torus &t = L.t;
+	const int teams = request.nbTeams;
+	if (std::min(t.w, t.h) < 256)
+	{
+		L.failure = "Rift Country needs a map at least 256 tiles on its shorter side.";
+		return L;
+	}
+	// Plates: hexagons at the requested pitch, shrunk until every colony has its share of them.
+	const auto platesAt = [&](int pitch)
+	{
+		Tessellation g = hexTessellation(t.w, t.h, pitch);
+		return g.columns >= 3 && g.rows >= 4 ? g : Tessellation{};
+	};
+	int pitch = std::min(o.plateSize, std::min(t.w / 3, t.h / 3));
+	L.g = platesAt(pitch);
+	while (L.g.cellCount() < kPlatesPerColony * teams && pitch > kSmallestPitch)
+	{
+		pitch = std::max(kSmallestPitch, pitch - 4);
+		L.g = platesAt(pitch);
+	}
+	if (L.g.cellCount() < std::max(kPlatesPerColony * teams, 12))
+	{
+		L.failure = "Too many colonies for this map; use a bigger map or fewer colonies.";
+		return L;
+	}
+	Tessellation &g = L.g;
+	L.pitch = t.w / g.columns;
+	const double scale = std::clamp((L.pitch - 16) / 48.0, 0.5, 1.1);
+	const double ease = calm == 0 ? 1.0 : calm == 1 ? 0.5 : 0.0;
+	const std::vector<unsigned char> allEdges(g.edges.size(), 1);
+	if (calm < 2)
+		warpCorners(g, warpLimit(g), allEdges, 2 * int(kFissureHalf) + 4, L.pitch / (calm ? 10 : 5),
+					context, "rift-country-warp");
+
+	// Homes: plates spread as far apart as the tiling allows, then dealt to the colonies.
+	{
+		std::vector<int> chosen{int(context.bounded("rift-country-homes", std::uint32_t(g.cellCount())))};
+		while (int(chosen.size()) < teams)
+		{
+			int best = -1;
+			long long bestGap = -1;
+			for (int c = 0; c < g.cellCount(); ++c)
+			{
+				long long gap = -1;
+				for (int h : chosen)
+					gap = gap < 0 ? g.distance2(c, h) : std::min(gap, g.distance2(c, h));
+				if (gap > bestGap)
+				{
+					bestGap = gap;
+					best = c;
+				}
+			}
+			chosen.push_back(best);
+		}
+		L.homePlate = chosen;
+		dealStarts(context, L.homePlate, "rift-country-deal");
+	}
+	if (!dealSeams(L, context))
+	{
+		L.failure = "Too many colonies for this map; use a bigger map or fewer colonies.";
+		return L;
+	}
+
+	// Rasterize. Every tile is read at a gently warped copy of itself, so seams wander instead of
+	// running ruled between corners, and their widths breathe with a second noise.
+	const std::vector<int> labels = labelTiles(g);
+	std::vector<std::vector<ShapePoint>> outlines(g.cellCount());
+	std::vector<ShapePoint> centres(g.cellCount());
+	for (int c = 0; c < g.cellCount(); ++c)
+	{
+		centres[c] = tilePoint(g.cells[c].centre);
+		for (const SubtilePoint &p : g.outline(c))
+			outlines[c].push_back(tilePoint(p));
+	}
+	// Two scales: a long drift that bends whole borders and a short one that frays them.
+	const std::vector<int> driftX = periodicNoise(t.w, t.h, 96, context.stream("rift-country-wander"));
+	const std::vector<int> driftY = periodicNoise(t.w, t.h, 96, context.stream("rift-country-wander"));
+	const std::vector<int> frayX = periodicNoise(t.w, t.h, 32, context.stream("rift-country-wander"));
+	const std::vector<int> frayY = periodicNoise(t.w, t.h, 32, context.stream("rift-country-wander"));
+	const std::vector<int> breath = periodicNoise(t.w, t.h, 20, context.stream("rift-country-breath"));
+	const double wander = kWander * scale * ease, fray = kFray * scale * (0.5 + 0.5 * ease);
+	const double glacierHalf = 0.5 * o.glacierWidth * scale;
+	const auto halfWidth = [&](Kind k)
+	{
+		switch (k)
+		{
+		case kOpen:
+			return 0.0;
+		case kGlacier:
+			return glacierHalf;
+		case kFjord:
+			return kFjordHalf * scale;
+		case kColumns:
+			return kColumnsHalf;
+		case kLava:
+			return kLavaHalf * scale;
+		default:
+			return kFissureHalf * scale;
+		}
+	};
+	L.plateOf.assign(t.size(), 0);
+	L.edgeAt.assign(t.size(), -1);
+	L.kindAt.assign(t.size(), kNone);
+	L.bridge.assign(t.size(), 0);
+	for (int y = 0; y < t.h; ++y)
+		for (int x = 0; x < t.w; ++x)
+		{
+			const int i = t.at(x, y);
+			const double qx = x + 0.5 + wander * (driftX[i] / 32767.5 - 1) +
+							  fray * (frayX[i] / 32767.5 - 1);
+			const double qy = y + 0.5 + wander * (driftY[i] / 32767.5 - 1) +
+							  fray * (frayY[i] / 32767.5 - 1);
+			const int c = labels[t.at(int(std::floor(qx)), int(std::floor(qy)))];
+			L.plateOf[i] = c;
+			// The warped point in the plate's own unwrapped frame.
+			double px = qx - centres[c].x, py = qy - centres[c].y;
+			px -= t.w * std::round(px / t.w);
+			py -= t.h * std::round(py / t.h);
+			px += centres[c].x;
+			py += centres[c].y;
+			const double swell = 0.85 + 0.3 * breath[i] / 65535.0;
+			const auto &outline = outlines[c];
+			const auto &sides = g.cells[c].edges;
+			for (size_t s = 0; s < sides.size(); ++s)
+			{
+				const Kind kind = Kind(L.kindOfEdge[sides[s]]);
+				const ShapePoint a = outline[s], b = outline[(s + 1) % outline.size()];
+				const double reach = halfWidth(kind) * (kind == kColumns ? 1.0 : swell);
+				if (pointToSegment(px, py, a.x, a.y, b.x, b.y) < reach && kind > L.kindAt[i])
+				{
+					L.kindAt[i] = kind;
+					L.edgeAt[i] = sides[s];
+				}
+				if (kind == kCauseway)
+				{
+					// The bridge: a strip across the fissure at the middle of the edge.
+					const double mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+					const double length = std::hypot(b.x - a.x, b.y - a.y);
+					const double ux = (b.x - a.x) / length, uy = (b.y - a.y) / length;
+					const double along = (px - mx) * ux + (py - my) * uy;
+					const double across = -(px - mx) * uy + (py - my) * ux;
+					if (std::abs(along) <= kBridgeHalf &&
+						std::abs(across) <= kFissureHalf * scale * 1.2 + 2)
+					{
+						L.bridge[i] = 1;
+						L.edgeAt[i] = sides[s];
+					}
+				}
+			}
+			if (L.bridge[i])
+				L.kindAt[i] = kCauseway;
+		}
+
+	// The wander can pinch a seam thin, and a seam that blocks is drawn only where whole 2x2 blocks
+	// of it stand: every blocking tile takes the open land touching it, so a seam is three tiles
+	// through at its narrowest and never parts.
+	{
+		std::vector<int> grown, source(t.size(), -1);
+		for (int i = 0; i < t.size(); ++i)
+		{
+			if (L.kindAt[i] != kNone)
+				continue;
+			int from = -1;
+			for (int dy = -1; dy <= 1; ++dy)
+				for (int dx = -1; dx <= 1; ++dx)
+				{
+					const int n = t.at(t.remainderX(i) + dx, i / t.w + dy);
+					if (isBlocked(Kind(L.kindAt[n])) && !L.bridge[n] &&
+						(from < 0 || L.kindAt[n] > L.kindAt[from]))
+						from = n;
+				}
+			if (from >= 0)
+			{
+				grown.push_back(i);
+				source[i] = from;
+				L.edgeAt[i] = L.edgeAt[from];
+			}
+		}
+		for (int i : grown)
+			L.kindAt[i] = L.kindAt[source[i]];
+	}
+
+	// Where each plate has the most room: its home or its spring goes there.
+	std::vector<unsigned char> land(t.size(), 0);
+	for (int i = 0; i < t.size(); ++i)
+		land[i] = L.kindAt[i] == kNone;
+	const std::vector<int> room = clearance(t, land);
+	std::vector<int> roomiest(g.cellCount(), -1);
+	for (int i = 0; i < t.size(); ++i)
+	{
+		const int c = L.plateOf[i];
+		if (land[i] && (roomiest[c] < 0 || room[i] > room[roomiest[c]]))
+			roomiest[c] = i;
+	}
+	std::vector<int> colonyOf(g.cellCount(), -1);
+	L.homeRadius = o.homeSize;
+	for (int k = 0; k < teams; ++k)
+	{
+		const int c = L.homePlate[k];
+		colonyOf[c] = k;
+		if (roomiest[c] < 0)
+		{
+			L.failure = "Too many colonies for this map; use a bigger map or fewer colonies.";
+			L.cramped = true;
+			return L;
+		}
+		L.homeRadius = std::min(L.homeRadius, double(room[roomiest[c]] - 1));
+	}
+	if (L.homeRadius < kSmallestHome || !homeHasRoom(L.homeRadius))
+	{
+		L.failure = "Too many colonies for this map; use a bigger map or fewer colonies.";
+		L.cramped = true;
+		return L;
+	}
+
+	L.terrain.assign(t.size(), GRASS);
+	L.homeOf.assign(t.size(), -1);
+	std::vector<unsigned char> water(t.size(), 0);
+	const RadialShape home(L.homeRadius, 0.2, context, "rift-country-home");
+	const double homePond = std::clamp(0.22 * L.homeRadius, 3.0, 5.0);
+	const RadialShape pond(homePond, 0.3, context, "rift-country-pond");
+	for (int k = 0; k < teams; ++k)
+	{
+		const int c = L.homePlate[k];
+		// A fjord's shore is the richest wheat ground there is, and a colony that starts beside
+		// its fjord outgrows one that starts across the plate from it. So every home stands as
+		// close to its own fjord as a home of this size can, and turns its back to the water:
+		// the swarm on the shore side, the spring behind.
+		int at = roomiest[c];
+		double axis = 0;
+		const auto &sides = g.cells[c].edges;
+		int fjord = -1;
+		for (size_t s = 0; s < sides.size(); ++s)
+			if (L.kindOfEdge[sides[s]] == kFjord)
+				fjord = sides[s];
+		std::vector<int> shore;
+		for (int i = 0; fjord >= 0 && i < t.size(); ++i)
+			if (L.edgeAt[i] == fjord && L.kindAt[i] == kFjord)
+				shore.push_back(i);
+		const auto toShore = [&](int i)
+		{
+			std::pair<long long, int> best{-1, -1};
+			for (int n : shore)
+			{
+				const long long d = t.dist2(t.remainderX(i), i / t.w, t.remainderX(n), n / t.w);
+				if (best.second < 0 || d < best.first)
+					best = {d, n};
+			}
+			return best;
+		};
+		if (!shore.empty())
+		{
+			long long nearest = -1;
+			// Every eighth tile is tried: the roomy ground is a broad patch, not a point.
+			for (int i = 0; i < t.size(); ++i)
+			{
+				if (L.plateOf[i] != c || !land[i] || room[i] < L.homeRadius + 1 ||
+					(t.remainderX(i) + 3 * (i / t.w)) % 8)
+					continue;
+				const long long d = toShore(i).first;
+				if (nearest < 0 || d < nearest)
+				{
+					nearest = d;
+					at = i;
+				}
+			}
+			const int n = toShore(at).second;
+			double dx = t.remainderX(at) - t.remainderX(n), dy = at / t.w - n / t.w;
+			dx -= t.w * std::round(dx / t.w);
+			dy -= t.h * std::round(dy / t.h);
+			axis = std::atan2(dy, dx);
+		}
+		const ShapePoint centre{double(t.remainderX(at)), double(at / t.w)};
+		L.homes.push_back(centre);
+		L.homeAxis.push_back(axis);
+		// The home's spring lies out from the middle, away from the causeway, and the swarm stands
+		// in towards it, clear of the meadow.
+		forEachTileInShape(t, centre.x, centre.y, home, axis, [&](int i, double, double) { L.homeOf[i] = k; });
+		const ShapePoint spring = polarPoint(centre.x, centre.y, kHomeSpringOut * L.homeRadius, axis);
+		fillShape(water, t, spring.x, spring.y, pond, axis);
+		L.kits.push_back(spring);
+	}
+	// What a colony walks to first is the same for every colony: the plate over its causeway is
+	// spring country and the one over its glacier a wooded heath. The rest are dealt.
+	std::vector<int> promised(g.cellCount(), -1);
+	for (int want : {kGlacier, kCauseway})
+		for (int k = 0; k < teams; ++k)
+			for (int e : g.cells[L.homePlate[k]].edges)
+				if (L.kindOfEdge[e] == want)
+				{
+					const int across = g.edges[e].cells[g.edges[e].cells[0] == L.homePlate[k]];
+					promised[across] = want == kCauseway ? 0 : 3;
+				}
+	// Warm springs on the neutral plates that have the room: a pond in a ring of spring meadow.
+	for (int c = 0; c < g.cellCount(); ++c)
+	{
+		if (colonyOf[c] >= 0 || roomiest[c] < 0 || room[roomiest[c]] < 6)
+			continue;
+		const int at = roomiest[c], reach = room[at];
+		// Half the neutral plates are spring country; the rest are ash fields and dry heath.
+		const int dealt = int(context.bounded("rift-country-country", 4));
+		const int country = promised[c] >= 0 ? promised[c] : dealt;
+		if (country >= 2 || reach < 9)
+		{
+			const Field field{c, {double(t.remainderX(at)), double(at / t.w)}, country == 2};
+			// A heath has a tarn where there is room: water for the woods round it.
+			if (!field.ash && reach >= 7)
+				fillShape(water, t, field.centre.x, field.centre.y,
+						  RadialShape(3.0, 0.3, context, "rift-country-tarns"), 0);
+			L.fields.push_back(field);
+			continue;
+		}
+		Spring spring{c, {double(t.remainderX(at)), double(at / t.w)},
+					  std::clamp(0.22 * reach, 2.5, 5.0), 0};
+		spring.meadow = spring.pond + 2 + std::clamp(0.35 * reach, 4.0, 9.0);
+		const RadialShape basin(spring.pond, 0.3, context, "rift-country-springs");
+		fillShape(water, t, spring.centre.x, spring.centre.y, basin, 0);
+		L.springs.push_back(spring);
+	}
+	for (int i = 0; i < t.size(); ++i)
+		if (water[i])
+			L.terrain[i] = WATER;
+	layBeaches(L.terrain, t);
+	// A spring's meadow: fertile ground round its pond, cut by two spokes of sinter (ash, where
+	// nothing grows) from the water to its edge, so the copse on the smaller side is slow to
+	// smother the wheat on the larger.
+	L.plot.assign(t.size(), 0);
+	const auto layMeadow = [&](ShapePoint centre, double radius, double woodAxis, int plate)
+	{
+		const int reach = int(std::ceil(radius * 1.2)) + 3;
+		const int cx = int(std::lround(centre.x)), cy = int(std::lround(centre.y));
+		constexpr double kWoodHalf = 0.96; // radians: the copse has 110 degrees of the ring
+		for (int dy = -reach; dy <= reach; ++dy)
+			for (int dx = -reach; dx <= reach; ++dx)
+			{
+				const int i = t.at(cx + dx, cy + dy);
+				const double edge = radius * (0.85 + 0.3 * breath[i] / 65535.0);
+				if (L.terrain[i] != GRASS || L.kindAt[i] != kNone || L.plateOf[i] != plate ||
+					dx * dx + dy * dy >= edge * edge)
+					continue;
+				double turn = std::atan2(double(dy), double(dx)) - woodAxis;
+				turn -= 2 * kPi * std::round(turn / (2 * kPi));
+				// A spoke: within a tile and a quarter of either edge of the copse's sector.
+				const double d = std::hypot(double(dx), double(dy));
+				const bool spoke = d * std::abs(std::sin(std::abs(turn) - kWoodHalf)) < 1.25 &&
+								   std::cos(std::abs(turn) - kWoodHalf) > 0;
+				L.terrain[i] = spoke ? VOLCANIC_ASH : SPRING_MEADOW;
+				if (!spoke)
+				{
+					L.plot[i] = std::abs(turn) < kWoodHalf ? 2 : 1;
+				}
+			}
+	};
+	for (const Spring &spring : L.springs)
+		layMeadow(spring.centre, spring.meadow, 0.0, spring.plate);
+	for (int k = 0; k < teams; ++k)
+		layMeadow(L.kits[k], homeMeadow(L.homeRadius), L.homeAxis[k] + kPi / 2, L.homePlate[k]);
+
+	// Ash: over the ash fields, but for a green hollow round each one's outcrop, and as a frayed
+	// apron along every lava flow. Barren ground: buildable, and nothing grows on it.
+	{
+		const std::vector<int> drift = fractalNoise(t.w, t.h, 32, 2, context.stream("rift-country-ash"));
+		std::vector<int> ashPlate(g.cellCount(), -1);
+		for (size_t n = 0; n < L.fields.size(); ++n)
+			if (L.fields[n].ash)
+				ashPlate[L.fields[n].plate] = int(n);
+		std::vector<unsigned char> lava(t.size(), 0);
+		for (int i = 0; i < t.size(); ++i)
+			lava[i] = L.kindAt[i] == kLava;
+		const std::vector<std::int64_t> fromLava = distanceSquaredTo(t, lava);
+		for (int i = 0; i < t.size(); ++i)
+		{
+			if (L.terrain[i] != GRASS || L.homeOf[i] >= 0 || L.kindAt[i] != kNone)
+				continue;
+			const double apron = 2 + 4.0 * drift[i] / 65535.0;
+			bool ash = fromLava[i] >= 0 && fromLava[i] < apron * apron;
+			if (const int n = ashPlate[L.plateOf[i]]; n >= 0)
+			{
+				const Field &field = L.fields[n];
+				const int d2 = t.dist2(t.remainderX(i), i / t.w, int(field.centre.x), int(field.centre.y));
+				ash = ash || (d2 > 5 * 5 && drift[i] > 20000);
+			}
+			if (ash)
+				L.terrain[i] = VOLCANIC_ASH;
+		}
+	}
+
+	// Seams. What is crossed (ice, deep water, a bridge) takes every corner of its tiles; what
+	// blocks takes only the vertices all of whose tiles block, so the blocked ground is exactly
+	// the drawn tiles and a seam never leans out over the land beside it.
+	std::vector<unsigned char> blocked(t.size(), 0), crossed(t.size(), 0);
+	for (int i = 0; i < t.size(); ++i)
+	{
+		const Kind k = Kind(L.kindAt[i]);
+		blocked[i] = isBlocked(k) && !L.bridge[i];
+		crossed[i] = k == kGlacier || k == kFjord;
+	}
+	const std::vector<unsigned char> crossedCorners = tileCorners(t, crossed);
+	for (int y = 0; y < t.h; ++y)
+		for (int x = 0; x < t.w; ++x)
+		{
+			if (!crossedCorners[t.at(x, y)])
+				continue;
+			// A vertex takes the kind of the crossed tile it is a corner of; fjord over glacier.
+			Kind k = kNone;
+			for (int dy = -1; dy <= 0; ++dy)
+				for (int dx = -1; dx <= 0; ++dx)
+				{
+					const int n = t.at(x + dx, y + dy);
+					if (crossed[n])
+						k = std::max(k, Kind(L.kindAt[n]));
+				}
+			L.terrain[t.at(x, y)] = terrainOf(k);
+		}
+	const std::vector<unsigned char> rock = rockVertices(t, blocked);
+	for (int y = 0; y < t.h; ++y)
+		for (int x = 0; x < t.w; ++x)
+		{
+			if (!rock[t.at(x, y)])
+				continue;
+			Kind k = kNone;
+			for (int dy = -1; dy <= 0; ++dy)
+				for (int dx = -1; dx <= 0; ++dx)
+					k = std::max(k, Kind(L.kindAt[t.at(x + dx, y + dy)]));
+			L.terrain[t.at(x, y)] = terrainOf(k);
+		}
+	const std::vector<unsigned char> paved = tileCorners(t, L.bridge);
+	for (int i = 0; i < t.size(); ++i)
+		if (paved[i])
+			L.terrain[i] = BASALT_CAUSEWAY;
+
+	if (context.telemetry.enabled())
+	{
+		std::array<int, kKinds> counts{};
+		for (unsigned char k : L.kindOfEdge)
+			++counts[k];
+		for (int k = 1; k < kKinds; ++k)
+			context.telemetry.measure(std::string("rift-country.seams.") + kKindNames[k], counts[k]);
+	}
+	// Which seam kinds each home has round it, as a set of bits: all six unless homes are neighbours.
+	for (size_t k = 0; k < L.homePlate.size(); ++k)
+	{
+		int kinds = 0;
+		for (int e : g.cells[L.homePlate[k]].edges)
+			kinds |= 1 << L.kindOfEdge[e];
+		context.telemetry.measure("rift-country.home.kinds", kinds, int(k));
+	}
+	for (int k : L.sharedSides)
+		context.telemetry.fallback("rift-country.home.shared-sides",
+								   "Neighbouring homes share a side of another kind", k);
+	context.telemetry.measure("rift-country.seams.joins", L.joins);
+	context.telemetry.measure("rift-country.calm", calm);
+	context.telemetry.measure("rift-country.plates", g.cellCount());
+	context.telemetry.measure("rift-country.plate.pitch", L.pitch);
+	context.telemetry.measure("rift-country.home.radius", L.homeRadius);
+	context.telemetry.measure("rift-country.springs", L.springs.size());
+	return L;
+}
+
+// The whole layout as a pure function of the request and the context's streams: validateWorld builds
+// it again and checks the finished map against it. A layout whose homes are cramped is drawn again
+// calmer, with the plates warped less, before the request is refused.
+Layout design(const GenerationRequest &request, GenerationContext &context)
+{
+	Layout L = attempt(request, context, 0);
+	for (int calm = 1; calm <= 2 && L.cramped; ++calm)
+		L = attempt(request, context, calm);
+	return L;
+}
+
+bool generate(GenerationWorld &game, GenerationContext &context)
+{
+	context.stage = "rift-country layout";
+	const RiftCountryOptions o(context.request);
+	const Layout L = design(context.request, context);
+	if (!L.failure.empty())
+	{
+		context.detail = L.failure;
+		return false;
+	}
+	GenerationMap &map = game.map;
+	const Torus &t = L.t;
+	const int teams = context.request.nbTeams;
+	for (int k = 0; k < teams; ++k)
+		game.addTeam();
+
+	context.stage = "rift-country terrain";
+	writeVertices(map, L.terrain);
+
+	context.stage = "rift-country colonies";
+	const auto homeMask = [&](int team)
+	{
+		std::vector<unsigned char> ground(size_t(t.size()), 0);
+		for (int i = 0; i < t.size(); ++i)
+			ground[i] = L.homeOf[i] == team && map.terrainPropertiesAt(size_t(i)).buildable;
+		return ground;
+	};
+	const auto anchor = [&](int team)
+	{
+		const double in = std::max(kHomeSwarmIn * L.homeRadius,
+								   homeMeadow(L.homeRadius) - kHomeSpringOut * L.homeRadius + 3);
+		const ShapePoint p = polarPoint(L.homes[team].x, L.homes[team].y, in, L.homeAxis[team] + kPi);
+		return MapGeneratorPoint(int(std::lround(p.x)) - 2, int(std::lround(p.y)) - 2);
+	};
+	if (!settleColonies(game, context, "rift-country-starts", homeMask, anchor))
+		return false;
+
+	context.stage = "rift-country resources";
+	const std::vector<unsigned char> reserved = swarmSurroundings(t, context);
+	// A home's kit round its own spring: wheat on the meadow to one side, a copse on the other and
+	// a little stone beyond the water. Fixed amounts; the controls scale the country, not the homes.
+	for (int k = 0; k < teams; ++k)
+	{
+		const double ax = std::cos(L.homeAxis[k]), ay = std::sin(L.homeAxis[k]);
+		const auto plant = [&](double along, double across, int type, int count)
+		{
+			const auto eligible = [&](int i)
+			{
+				const int x = t.remainderX(i), y = i / t.w;
+				return L.plateOf[i] == L.homePlate[k] && L.kindAt[i] == kNone && !reserved[i] &&
+					   (type == STONE ? L.plot[i] == 0 : L.plot[i] == (type == WHEAT ? 1 : 2)) &&
+					   clearGround(map, x, y) && map.isResourceAllowed(x, y, type);
+			};
+			const int x = int(std::lround(L.kits[k].x + along * ax - across * ay));
+			const int y = int(std::lround(L.kits[k].y + along * ay + across * ax));
+			const int seed = seedNear(t, x, y, 8, eligible);
+			if (seed >= 0)
+				growPatch(map, t, seed, type, count, eligible);
+		};
+		const double side = 0.3 * L.homeRadius + 2;
+		plant(-2, -side, WHEAT, kHomeWheat);
+		plant(-2, side, WOOD, kHomeWood);
+		plant(side + 2, 0, STONE, kHomeStone);
+	}
+	// Springs: a wheat bank and a copse on the meadow either side of the pond, and on every
+	// third plate an orchard or an outcrop beyond them.
+	int orchards = 0, outcrops = 0;
+	for (size_t n = 0; n < L.springs.size(); ++n)
+	{
+		const Spring &spring = L.springs[n];
+		const int cx = int(spring.centre.x), cy = int(spring.centre.y);
+		const auto plant = [&](int dx, int dy, int type, int count)
+		{
+			const auto eligible = [&](int i)
+			{
+				const int x = t.remainderX(i), y = i / t.w;
+				const int plot = type == WHEAT ? 1 : type == WOOD ? 2 : 0;
+				return L.plateOf[i] == spring.plate && L.kindAt[i] == kNone && L.plot[i] == plot &&
+					   clearGround(map, x, y) && map.isResourceAllowed(x, y, type);
+			};
+			const int seed = seedNear(t, cx + dx, cy + dy, 6, eligible);
+			return seed < 0 || count <= 0 ? 0 : growPatch(map, t, seed, type, count, eligible);
+		};
+		const int out = int(spring.pond) + 4;
+		plant(0, -out, WHEAT, int(scaledCount(44, o.wheat)));
+		plant(out, 0, WOOD, int(scaledCount(16, o.wood)));
+		const int beyond = int(spring.meadow) + 5;
+		if (n % 3 == 0)
+			orchards += plant(0, beyond, CHERRY + int(n / 3) % 3, int(scaledCount(8, o.fruit))) > 0;
+		else if (n % 3 == 1)
+			outcrops += plant(0, beyond, STONE, int(scaledCount(6, o.stone))) > 0;
+	}
+	for (const Field &field : L.fields)
+	{
+		const int cx = int(field.centre.x), cy = int(field.centre.y);
+		const int type = field.ash ? STONE : WOOD;
+		const auto eligible = [&](int i)
+		{
+			const int x = t.remainderX(i), y = i / t.w;
+			return L.plateOf[i] == field.plate && L.kindAt[i] == kNone && clearGround(map, x, y) &&
+				   map.isResourceAllowed(x, y, type);
+		};
+		const int seed = seedNear(t, cx, cy, 8, eligible);
+		const int count = int(scaledCount(field.ash ? 14 : 40, field.ash ? o.stone : o.wood));
+		if (seed >= 0 && count > 0 && growPatch(map, t, seed, type, count, eligible) > 0)
+			outcrops += field.ash;
+	}
+	// The seams furnish the land beside them: wheat banks on a fjord's shores, where its water
+	// regrows them; birch along a glacier's edges; stone under the columns and beside the lava.
+	// So what a colony wants lies along its borders, and each border offers something else.
+	{
+		std::vector<std::vector<int>> beside(2 * L.g.edges.size());
+		for (int i = 0; i < t.size(); ++i)
+		{
+			if (L.kindAt[i] != kNone || L.plot[i] || reserved[i])
+				continue;
+			const int x = t.remainderX(i), y = i / t.w;
+			constexpr int kNearby[8][2] = {{3, 0}, {-3, 0}, {0, 3}, {0, -3}, {2, 2}, {-2, 2}, {2, -2}, {-2, -2}};
+			for (const auto &d : kNearby)
+			{
+				const int n = t.at(x + d[0], y + d[1]);
+				if (L.kindAt[n] == kNone || L.edgeAt[n] < 0)
+					continue;
+				const int e = L.edgeAt[n];
+				beside[2 * e + (L.g.edges[e].cells[1] == L.plateOf[i])].push_back(i);
+				break;
+			}
+		}
+		int banks = 0;
+		for (size_t e = 0; e < L.g.edges.size(); ++e)
+			for (int side = 0; side < 2; ++side)
+			{
+				int type = -1, count = 0, patches = 1;
+				switch (Kind(L.kindOfEdge[e]))
+				{
+				case kFjord:
+					type = WHEAT, count = int(scaledCount(40, o.wheat)), patches = 2;
+					break;
+				case kGlacier:
+					type = WOOD, count = int(scaledCount(28, o.wood)), patches = 2;
+					break;
+				case kLava:
+					type = STONE, count = int(scaledCount(9, o.stone));
+					break;
+				case kColumns:
+					type = STONE, count = side == int(e % 2) ? int(scaledCount(12, o.stone)) : 0;
+					break;
+				default:
+					break;
+				}
+				const std::vector<int> &shore = beside[2 * e + side];
+				const int plate = L.g.edges[e].cells[side];
+				for (int n = 0; n < patches && count > 0 && !shore.empty(); ++n)
+				{
+					const auto eligible = [&](int i)
+					{
+						const int x = t.remainderX(i), y = i / t.w;
+						return L.plateOf[i] == plate && L.kindAt[i] == kNone && !L.plot[i] && !reserved[i] &&
+							   clearGround(map, x, y) && map.isResourceAllowed(x, y, type);
+					};
+					// Two banks on one shore start in its two halves.
+					const size_t half = shore.size() / size_t(patches);
+					int from = shore[size_t(n) * half +
+									 context.bounded("rift-country-shores", std::uint32_t(std::max<size_t>(1, half)))];
+					// A home's own fjord has its first bank on the shore nearest the home.
+					if (n == 0 && type == WHEAT)
+						for (size_t k = 0; k < L.homePlate.size(); ++k)
+							if (L.homePlate[k] == plate)
+								for (int i : shore)
+									if (t.dist2(t.remainderX(i), i / t.w, int(L.homes[k].x), int(L.homes[k].y)) <
+										t.dist2(t.remainderX(from), from / t.w, int(L.homes[k].x), int(L.homes[k].y)))
+										from = i;
+					const int seed = seedNear(t, t.remainderX(from), from / t.w, 4, eligible);
+					if (seed >= 0)
+						banks += growPatch(map, t, seed, type, count, eligible) > 0;
+				}
+			}
+		context.telemetry.measure("rift-country.seam-patches", banks);
+	}
+	context.telemetry.measure("rift-country.orchards", orchards);
+	context.telemetry.measure("rift-country.outcrops", outcrops);
+	seedAlgae(map, context, t, "rift-country-algae", o.algae, AlgaeBand::anyWater(25));
+	secureStartingCrops(game, context, t);
+	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit});
+	return true;
+}
+
+// Whether plate `b` can be reached from plate `a` across seam `e` alone: a flood over the two
+// plates' open land and that one seam's tiles, through tiles `passes` allows.
+template <typename Passes>
+bool crosses(const Layout &L, int e, std::vector<int> &stamp, int mark, Passes passes)
+{
+	const Torus &t = L.t;
+	const int a = L.g.edges[e].cells[0], b = L.g.edges[e].cells[1];
+	const auto inside = [&](int i)
+	{
+		return (L.plateOf[i] == a || L.plateOf[i] == b) && (L.edgeAt[i] < 0 || L.edgeAt[i] == e) &&
+			   passes(i);
+	};
+	std::vector<int> queue;
+	for (int i = 0; i < t.size(); ++i)
+		if (L.plateOf[i] == a && L.edgeAt[i] < 0 && passes(i))
+		{
+			stamp[i] = mark;
+			queue.push_back(i);
+		}
+	for (size_t head = 0; head < queue.size(); ++head)
+	{
+		const int i = queue[head], x = t.remainderX(i), y = i / t.w;
+		for (int dy = -1; dy <= 1; ++dy)
+			for (int dx = -1; dx <= 1; ++dx)
+			{
+				const int n = t.at(x + dx, y + dy);
+				if (stamp[n] == mark || !inside(n))
+					continue;
+				if (L.plateOf[n] == b && L.edgeAt[n] < 0)
+					return true;
+				stamp[n] = mark;
+				queue.push_back(n);
+			}
+	}
+	return false;
+}
+
+std::string validateWorld(const GenerationWorld &game, const GenerationContext &context)
+{
+	GenerationContext replay(context.request);
+	const Layout L = design(context.request, replay);
+	if (const std::string mismatch = designMismatch(L, game.map, "rift country"); !mismatch.empty())
+		return mismatch;
+	const GenerationMap &map = game.map;
+	const Torus &t = L.t;
+	for (int i = 0; i < t.size(); ++i)
+		if (map.vertexTerrainAt(size_t(i)) != L.terrain[i])
+			return "The rift country's terrain does not match its design.";
+	// Every seam passes exactly what its kind promises, measured on the finished tiles.
+	const auto walks = [&](int i) { return map.terrainPropertiesAt(size_t(i)).walkable; };
+	const auto swims = [&](int i)
+	{
+		const auto &p = map.terrainPropertiesAt(size_t(i));
+		return p.walkable || p.swimmable;
+	};
+	const auto flies = [&](int i) { return map.terrainPropertiesAt(size_t(i)).flyable; };
+	std::vector<int> stamp(t.size(), 0);
+	int mark = 0;
+	for (int e = 0; e < int(L.g.edges.size()); ++e)
+	{
+		const Kind kind = Kind(L.kindOfEdge[e]);
+		const std::string name =
+			std::string("A ") + kKindNames[kind] + " seam (" + std::to_string(e) + ") ";
+		if (crosses(L, e, stamp, ++mark, walks) != walkable(kind))
+			return name + (walkable(kind) ? "cannot be walked across." : "can be walked across.");
+		if (kind == kFjord && !crosses(L, e, stamp, ++mark, swims))
+			return name + "cannot be swum across.";
+		if (crosses(L, e, stamp, ++mark, flies) != (kind != kFissure))
+			return name + (kind == kFissure ? "can be flown across." : "cannot be flown across.");
+	}
+	if (const std::string error =
+			walkFromFirstColony(map, context.request.nbTeams, "the rift country", "").error;
+		!error.empty())
+		return error;
+	return startingAccessFailure(map, context.request.nbTeams,
+								 {{MaterialId::Food, 24, "food"}, {MaterialId::Wood, 32, "wood"}});
+}
+} // namespace
+
+RiftCountryOptions::RiftCountryOptions(const GenerationRequest &r)
+	: plateSize(r.option("plate-size")), glacierWidth(r.option("glacier-width")),
+	  homeSize(r.option("home-size")), wheat(r.option("wheat-amount")), wood(r.option("wood-amount")),
+	  stone(r.option("stone-amount")), algae(r.option("algae-amount")), fruit(r.option("fruit-amount"))
+{
+}
+
+GeneratorDefinition riftCountryDefinition()
+{
+	return {"rift-country",
+			71,
+			"Rift Country",
+			1,
+			false,
+			{GeneratorControl{"plate-size", "Plate size", 44, 88, 4, 64, ControlGroup::Layout}
+				 .withSearchRange(56, 76),
+			 GeneratorControl{"glacier-width", "Glacier width", 8, 32, 2, 20, ControlGroup::Terrain}
+				 .withSearchRange(14, 26),
+			 GeneratorControl{"home-size", "Home size", 12, 26, 1, 20, ControlGroup::Layout}
+				 .withSearchRange(16, 22),
+			 GeneratorControl::percentage("wheat-amount", "Wheat amount"),
+			 GeneratorControl::percentage("wood-amount", "Wood amount"),
+			 GeneratorControl::percentage("stone-amount", "Stone amount"),
+			 GeneratorControl::percentage("algae-amount", "Algae amount"),
+			 GeneratorControl::percentage("fruit-amount", "Fruit amount")},
+			generate,
+			true,
+			designFailure<design>,
+			validateWorld,
+			{"terrain:natural", "feature:mountains", "feature:lakes", "style:siege",
+			 "style:contested-center"}};
+}

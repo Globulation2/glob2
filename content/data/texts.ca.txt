@@ -7350,3 +7350,11 @@ Jardins enfonsats
 Jardins de passeig
 [Mosaic Gardens]
 Jardins de mosaic
+[Rift Country]
+Terra del Rift
+[Plate size]
+Mida de la placa
+[Glacier width]
+Amplada de la glacera
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+La Terra del Rift necessita un mapa d'almenys 256 caselles al costat més curt.

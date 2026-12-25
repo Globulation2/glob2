@@ -7350,3 +7350,11 @@ MCP সার্ভার চালু করুন
 বিহার উদ্যান
 [Mosaic Gardens]
 মোজাইক বাগান
+[Rift Country]
+ফাটলের দেশ
+[Plate size]
+পাতের আকার
+[Glacier width]
+হিমবাহের প্রস্থ
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+ফাটলের দেশের জন্য মানচিত্রের ছোট দিকটি অন্তত ২৫৬ ঘর হতে হবে।

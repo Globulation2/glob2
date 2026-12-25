@@ -7350,3 +7350,11 @@ MCP сервер није доступан у овој апликацији
 Вртови са шеталиштима
 [Mosaic Gardens]
 Мозаички вртови
+[Rift Country]
+Рифтна земља
+[Plate size]
+Величина плоче
+[Glacier width]
+Ширина глечера
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Рифтној земљи потребна је мапа чија је краћа страна бар 256 поља.

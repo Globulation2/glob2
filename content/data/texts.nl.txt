@@ -7350,3 +7350,11 @@ Verdiepte tuinen
 Wandeltuinen
 [Mosaic Gardens]
 Mozaïektuinen
+[Rift Country]
+Riftland
+[Plate size]
+Plaatgrootte
+[Glacier width]
+Gletsjerbreedte
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Het Riftland heeft een kaart nodig van minstens 256 vakjes aan de kortste zijde.

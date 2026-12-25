@@ -7350,3 +7350,11 @@ GL فقط
 حدائق التنزه
 [Mosaic Gardens]
 حدائق الفسيفساء
+[Rift Country]
+بلاد الصدع
+[Plate size]
+حجم الصفيحة
+[Glacier width]
+عرض النهر الجليدي
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+تحتاج بلاد الصدع إلى خريطة لا يقل ضلعها الأقصر عن 256 مربعًا.

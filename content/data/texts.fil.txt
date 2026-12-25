@@ -7350,3 +7350,11 @@ Mga harding mababa
 Mga harding pasyalan
 [Mosaic Gardens]
 Mga harding mosaiko
+[Rift Country]
+Lupain ng Bitak
+[Plate size]
+Laki ng plaka
+[Glacier width]
+Lapad ng glacier
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Kailangan ng Lupain ng Bitak ng mapang hindi bababa sa 256 tile ang mas maikling gilid.

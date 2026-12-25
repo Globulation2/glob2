@@ -7350,3 +7350,11 @@ Jardins en contrebas
 Jardins de promenade
 [Mosaic Gardens]
 Jardins en mosaïque
+[Rift Country]
+Pays du rift
+[Plate size]
+Taille des plaques
+[Glacier width]
+Largeur des glaciers
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Le Pays du rift nécessite une carte d'au moins 256 cases sur son côté le plus court.
