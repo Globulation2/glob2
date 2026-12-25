@@ -641,17 +641,17 @@ std::vector<int> spreadSites(const Torus &t, const std::vector<unsigned char> &c
 		while (int(sites.size()) < count)
 		{
 			const int last = sites.back();
-			size_t far = 0;
+			size_t farthest = 0;
 			for (size_t c = 0; c < pool.size(); ++c)
 			{
 				nearest[c] = std::min<std::int64_t>(
 					nearest[c], t.dist2(t.remainderX(last), last / t.w, t.remainderX(pool[c]),
 										pool[c] / t.w));
-				if (nearest[c] > nearest[far])
-					far = c;
+				if (nearest[c] > nearest[farthest])
+					farthest = c;
 			}
-			closest = std::min(closest, nearest[far]);
-			sites.push_back(pool[far]);
+			closest = std::min(closest, nearest[farthest]);
+			sites.push_back(pool[farthest]);
 		}
 		if (closest > bestApart)
 		{
@@ -696,10 +696,10 @@ std::vector<unsigned char> innerCommons(const Layout &L, const std::vector<unsig
 	std::vector<unsigned char> owned(t.size(), 0);
 	for (int i = 0; i < t.size(); ++i)
 		owned[i] = L.ownerOf[i] >= 0;
-	const std::vector<unsigned char> near = dilateRound(t, owned, kCollarWidth + kLandformVerge);
+	const std::vector<unsigned char> verge = dilateRound(t, owned, kCollarWidth + kLandformVerge);
 	std::vector<unsigned char> inner(t.size(), 0);
 	for (int i = 0; i < t.size(); ++i)
-		inner[i] = !near[i] && !water[i];
+		inner[i] = !verge[i] && !water[i];
 	return inner;
 }
 
