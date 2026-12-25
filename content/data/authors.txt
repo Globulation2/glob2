@@ -261,7 +261,12 @@ Ellen Reitmayr <>
 *
 Map data
 
-The Continents landscape is drawn from Natural Earth (naturalearthdata.com), free vector map data in the public domain,
-and from the Köppen-Geiger climate classification of Kottek, Grieser, Beck, Rudolf and Rubel (2006),
-"World Map of the Köppen-Geiger climate classification updated", Meteorologische Zeitschrift 15, 259-263
-(koeppen-geiger.vu-wien.ac.at), used with attribution.
+The Continents landscape is drawn from Natural Earth (naturalearthdata.com), free vector map data in the public domain;
+from the ETOPO 2022 global relief model of the NOAA National Centers for Environmental Information
+(doi:10.25921/fd45-gt74), in the public domain;
+from the Köppen-Geiger climate maps of Beck, McVicar, Vergopolan, Berg, Lutsko, Dufour, Zeng, Jiang, van Dijk
+and Miralles (2023), "High-resolution (1 km) Köppen-Geiger maps for 1901-2099 based on constrained CMIP6
+projections", Scientific Data 10, 724, used under the Creative Commons Attribution 4.0 licence;
+and from the Copernicus Global Land Service 100 m land cover map, collection 3, epoch 2019, of Buchhorn, Smets,
+Bertels, De Roo, Lesiv, Tsendbazar, Herold and Fritz (2020), doi:10.5281/zenodo.3939050, used under the
+Creative Commons Attribution 4.0 licence. The maps are generalised and reclassified for the game.

@@ -27,6 +27,9 @@ pandas==3.0.6
 scikit-learn==1.9.1
 matplotlib==3.11.2
 
+# World atlas baking (tools/world_atlas.py): GeoTIFF/netCDF reading and polygon rasterization.
+rasterio==1.5.2
+
 # Build, web asset and deployment helpers
 fonttools==4.66.1
 brotli==1.2.0

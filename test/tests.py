@@ -185,6 +185,7 @@ ENGINE_TESTS = [
     ('UntrustedFilesTest.cpp', dict(require={'ai:cabino'}, cxxflags=['-fno-access-control'])),
     ('TournamentCompatibilityTest.cpp', dict(require={'ai:cortex'}, cxxflags=['-fno-access-control'])),
     ('#src/map/generator/CombGeneratorTest.cpp', dict(require={'generators'})),
+    ('#src/map/generator/shared/ReliefTest.cpp', dict(require={'generators'})),
     ('#src/map/generator/OrchardCommonsConversionTest.cpp', dict(require={'generators'})),
     'PortableGameHarness.cpp',
     'support/HeadlessGlobalsTest.cpp',

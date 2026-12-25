@@ -2,34 +2,40 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Bake real-world geography into the engine's world atlas.
 
-Writes src/map/generator/shared/WorldAtlasData.cpp: one small categorical raster per continent
-(ocean, lake, plain, forest, steppe, desert, mountain, tundra, ice, plus a river flag), which the
-Continents map generator (and any other generator that wants real geography) fits onto a map. The
-generator itself never reads a file: the rasters are compiled into the client, so a map depends on
-nothing but the request and the seed, on every platform.
+Writes src/map/generator/shared/WorldAtlasData.cpp and one WorldAtlasData<Region>.cpp per region:
+four small rasters per region (what kind of land a cell is, how high it stands or how deep its sea
+is, how rugged it is, and what water runs through it), which the Continents map generator (and any
+other generator that wants real geography) fits onto a map. The generator itself never reads a
+file: the rasters are compiled into the client, so a map depends on nothing but the request and
+the seed, on every platform.
 
 Sources, all downloaded into a cache directory on first use (--cache, default
-artifacts/world-atlas/cache, which Git ignores):
+artifacts/world-atlas/cache, which Git ignores; about 2.4 GB):
 
-  * Natural Earth 1:50m vector data (public domain, naturalearthdata.com, fetched from the
-    nvkelso/natural-earth-vector GitHub mirror as GeoJSON): land, lakes, rivers, glaciated areas
-    and the named geography regions (deserts, mountain ranges, tundra).
-  * The Köppen-Geiger climate classification of Kottek, Grieser, Beck, Rudolf and Rubel (2006),
-    "World Map of the Köppen-Geiger climate classification updated", Meteorol. Z. 15, 259-263,
-    as the 0.5 degree ASCII grid published at koeppen-geiger.vu-wien.ac.at. It supplies the
-    biomes: which land is forest, farmland, steppe, desert, tundra or ice.
+  * Natural Earth 1:10m vector data (public domain, naturalearthdata.com, fetched from the
+    nvkelso/natural-earth-vector GitHub mirror as GeoJSON): land, minor islands, lakes, rivers
+    with their scale rank, glaciated areas and playas.
+  * ETOPO 2022, the 60 arc-second global relief model of NOAA's National Centers for
+    Environmental Information (public domain; doi:10.25921/fd45-gt74): elevation and sea depth.
+  * The Köppen-Geiger climate maps of Beck et al. (2023), "High-resolution (1 km) Köppen-Geiger
+    maps for 1901-2099 based on constrained CMIP6 projections", Scientific Data 10, 724 (CC BY
+    4.0), the 1991-2020 map at 0.1 degrees: which climate a cell has.
+  * The Copernicus Global Land Service 100 m land cover map, collection 3, epoch 2019 (Buchhorn
+    et al. 2020, doi:10.5281/zenodo.3939050, CC BY 4.0): forest, shrub, grass, crops, bare
+    ground, wetland, snow and open water as a satellite saw them.
 
-Why these: the 1:50m scale resolves a continent at 512 pixels across (about 15 km a pixel) without
-hair-thin coastlines, and the 0.5 degree climate grid (about 55 km) is coarse enough to read as
-regions of a game map rather than speckle. Natural Earth's named deserts and ranges override the
-climate classes so the Sahara, Gobi, Rockies, Andes, Alps and Himalayas are where a player expects.
+How they combine: the climate says what zone a cell lies in, the land cover says what actually
+stands on it (so the Nile valley is cropland inside a desert and the Amazon is forest whatever the
+climate grid's edge says), Natural Earth draws the coasts, lakes, rivers, glaciers and salt flats,
+and the relief model gives every cell a height band and a ruggedness, which is how a generator
+tells the Himalayan crest (high and rugged) from the Tibetan plateau behind it (high and flat),
+and a sand sea (flat desert) from a rocky desert (rugged).
 
-Everything here is plain Python 3: polygons are filled by an even-odd scanline so holes need no
-special handling, and no numpy, GDAL or PIL is required (PIL is used only for --preview PNGs).
+Needs numpy, scipy, rasterio and Pillow (requirements-dev.txt).
 
-    python3 tools/world_atlas.py                     # regenerate the C++ data file
+    python3 tools/world_atlas.py                     # regenerate the C++ data files
     python3 tools/world_atlas.py --preview artifacts/world-atlas/previews
-    python3 tools/world_atlas.py --size 256 --output /tmp/small.cpp
+    python3 tools/world_atlas.py --only europe --preview artifacts/world-atlas/previews
 
 The output is deterministic for a given cache, so re-running it changes nothing unless the
 sources or this script change. Bump the Continents generator's revision when the data changes:
@@ -37,8 +43,6 @@ sim-diff fingerprints the maps built from it.
 """
 
 import argparse
-import datetime
-import io
 import json
 import math
 import os
@@ -46,46 +50,91 @@ import sys
 import urllib.request
 import zipfile
 
+import numpy as np
+from scipy import ndimage
+
 NE_BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
 NE_LAYERS = [
-    "ne_50m_land",
-    "ne_50m_lakes",
-    "ne_50m_rivers_lake_centerlines",
-    "ne_50m_geography_regions_polys",
-    "ne_50m_glaciated_areas",
+    "ne_10m_land",
+    "ne_10m_minor_islands",
+    "ne_10m_lakes",
+    "ne_10m_rivers_lake_centerlines_scale_rank",
+    "ne_10m_glaciated_areas",
+    "ne_10m_playas",
 ]
-KG_URL = "http://koeppen-geiger.vu-wien.ac.at/data/Koeppen-Geiger-ASCII.zip"
-KG_MEMBER = "Koeppen-Geiger-ASCII.txt"
+ETOPO_URL = ("https://www.ngdc.noaa.gov/thredds/fileServer/global/ETOPO2022/60s/"
+             "60s_surface_elev_netcdf/ETOPO_2022_v1_60s_N90W180_surface.nc")
+ETOPO_FILE = "ETOPO_2022_v1_60s_N90W180_surface.nc"
+KG_URL = "https://ndownloader.figshare.com/files/61012822"
+KG_FILE = "koppen_geiger_tif.zip"
+KG_MEMBER = "1991_2020/koppen_geiger_0p1.tif"
+LC_URL = ("https://zenodo.org/api/records/3939050/files/"
+          "PROBAV_LC100_global_v3.0.1_2019-nrt_Discrete-Classification-map_EPSG-4326.tif/content")
+LC_FILE = "PROBAV_LC100_global_v3.0.1_2019-nrt_Discrete-Classification-map_EPSG-4326.tif"
+# The land cover map is 100 m; a region is drawn at 2 to 8 km a cell, so it is reduced once, by
+# majority, to this many cells a degree (a divisor of its 1008) and kept in the cache.
+LC_CELLS_PER_DEGREE = 48
 
 # The land classes, in the order WorldAtlas.h declares LandClass. Ocean is 0 so an unset cell is
-# sea, and the classes a map treats alike are adjacent (the three buildable, farmable kinds first).
-CLASSES = ["ocean", "lake", "plain", "forest", "steppe", "desert", "mountain", "tundra", "ice"]
-OCEAN, LAKE, PLAIN, FOREST, STEPPE, DESERT, MOUNTAIN, TUNDRA, ICE = range(9)
-RIVER = 0x10  # flag bit above the class nibble
+# sea.
+CLASSES = ["ocean", "lake", "plain", "cropland", "rainforest", "forest", "taiga", "savanna",
+           "steppe", "shrubland", "sand-desert", "rock-desert", "salt-flat", "wetland", "tundra",
+           "ice"]
+(OCEAN, LAKE, PLAIN, CROPLAND, RAINFOREST, FOREST, TAIGA, SAVANNA, STEPPE, SHRUBLAND, SAND_DESERT,
+ ROCK_DESERT, SALT_FLAT, WETLAND, TUNDRA, ICE) = range(16)
 
-# Köppen-Geiger main classes to land classes. The game has three terrains and five deposits, so
-# thirty climates collapse to six kinds of land: rainforest and taiga (Af, Am, Dfc-Dwd) are forest,
-# where wood dominates; the temperate and continental climates people farm (C*, Dfa/Dfb, Dwa/Dwb,
-# Dsa/Dsb) are plain, where wheat dominates; savanna and steppe (Aw, As, BS*) are dry grassland
-# with sparse crops; true deserts (BW*) are sand; tundra (ET) is grass nothing grows on; ice (EF)
-# is sand too, since nothing lives there.
-KOPPEN = {
-    "Af": FOREST, "Am": FOREST, "Aw": STEPPE, "As": STEPPE,
-    "BWh": DESERT, "BWk": DESERT, "BSh": STEPPE, "BSk": STEPPE,
-    "Cfa": PLAIN, "Cfb": PLAIN, "Cfc": PLAIN, "Csa": PLAIN, "Csb": PLAIN, "Csc": PLAIN,
-    "Cwa": PLAIN, "Cwb": PLAIN, "Cwc": PLAIN,
-    "Dfa": PLAIN, "Dfb": PLAIN, "Dwa": PLAIN, "Dwb": PLAIN, "Dsa": PLAIN, "Dsb": PLAIN,
-    "Dfc": FOREST, "Dfd": FOREST, "Dwc": FOREST, "Dwd": FOREST, "Dsc": FOREST,
-    "ET": TUNDRA, "EF": ICE,
-}
-# Natural Earth's tundra polygons are not used: its "Canadian Shield" is boreal forest for the most
-# part, and the climate grid already draws the true tundra along the Arctic coasts.
-GEOGRAPHY_CLASSES = {"Desert": DESERT, "Range/mtn": MOUNTAIN}
-# Only the great rivers: Natural Earth ranks rivers 1 (widest, longest) to 6. At 512 pixels across
-# a continent a river is a one-tile line of water on the map, and every one fragments the land, so
-# the cut is at rank 3: the Mississippi, Amazon, Nile, Congo, Niger, Danube, Volga, Ob, Yenisei,
-# Lena, Ganges, Yangtze, Huang He, Mekong, Murray and their kind, about a hundred worldwide.
-RIVER_MAX_RANK = 3
+# The Köppen-Geiger classes of Beck et al., numbered as their legend.txt numbers them.
+KG = ["", "Af", "Am", "Aw", "BWh", "BWk", "BSh", "BSk", "Csa", "Csb", "Csc", "Cwa", "Cwb", "Cwc",
+      "Cfa", "Cfb", "Cfc", "Dsa", "Dsb", "Dsc", "Dsd", "Dwa", "Dwb", "Dwc", "Dwd", "Dfa", "Dfb",
+      "Dfc", "Dfd", "ET", "EF"]
+
+
+def kg_set(*prefixes):
+    return np.array([any(name.startswith(p) for p in prefixes) and name != "" for name in KG])
+
+
+KG_TROPICAL = kg_set("A")
+KG_SAVANNA = kg_set("Aw")
+KG_DESERT = kg_set("BW")
+KG_STEPPE = kg_set("BS")
+KG_BOREAL = kg_set("Dsc", "Dsd", "Dwc", "Dwd", "Dfc", "Dfd")
+KG_TUNDRA = kg_set("ET")
+KG_ICE = kg_set("EF")
+
+# Land elevation bands: a land cell's height byte is kElevationLand + the index of the last
+# threshold (metres) at or below its mean height. Finer low down, where most land and every
+# coastal plain is; WorldAtlas.h carries the same table.
+ELEVATION_BANDS = [0, 50, 100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000,
+                   2250, 2500, 2750, 3000, 3500, 4000, 4500, 5000, 5500, 6000]
+ELEVATION_LAND = 8
+# Sea depth bands, for cells that are not land: the shelf (to 200 m), the slope (to 2000 m) and
+# the abyss.
+SEA_SHELF, SEA_SLOPE, SEA_ABYSS = 0, 1, 2
+# Ruggedness: the difference between the highest and the lowest ground within RUGGED_REACH arc
+# minutes of a cell, banded by these thresholds (metres). A plain or a plateau is 0 or 1, hill
+# country 2 or 3, a range's flank 4 and up, an alpine crest 6 or 7.
+RUGGED_BANDS = [0, 100, 250, 500, 800, 1200, 1800, 2600]
+RUGGED_REACH = 6
+# Rivers: Natural Earth ranks its 1:10m rivers from 1 (the Amazon, the Nile, the Mississippi, the
+# Yangtze) to 12 by how far out a map would still draw them. The water byte holds the rank up to
+# this one, 0 where no river runs: a generator draws as many ranks as its map has room for.
+RIVER_MAX_RANK = 6
+# The least piece of land that the frame is stretched to hold: a square this fraction of the
+# region's box on a side.
+FRAME_LAND_SIDE = 0.01
+VOLCANO = 0x80  # flag bit in the water byte: a landmark volcano stands in this cell
+
+# Landmark volcanoes (longitude, latitude): the ones a player might look for on the map. A cell
+# each; the generator decides what a volcano is.
+VOLCANOES = [
+    ("Etna", 15.0, 37.75), ("Vesuvius", 14.43, 40.82), ("Hekla", -19.7, 63.98),
+    ("Teide", -16.64, 28.27), ("Fuji", 138.73, 35.36), ("Krakatoa", 105.42, -6.1),
+    ("Merapi", 110.45, -7.54), ("Tambora", 118.0, -8.25), ("Pinatubo", 120.35, 15.14),
+    ("Mayon", 123.69, 13.26), ("Klyuchevskaya", 160.64, 56.06), ("Ararat", 44.3, 39.7),
+    ("Kilimanjaro", 37.35, -3.07), ("Nyiragongo", 29.25, -1.52), ("Erta Ale", 40.67, 13.6),
+    ("Mount Cameroon", 9.17, 4.2), ("St Helens", -122.19, 46.2), ("Popocatepetl", -98.62, 19.02),
+    ("Cotopaxi", -78.44, -0.68), ("Villarrica", -71.93, -39.42), ("Ruapehu", 175.57, -39.28),
+]
 
 # The Europe/Asia divide, west to east then north: across the Aegean between the Greek islands
 # and the Turkish coast, through the Dardanelles and the Sea of Marmara, along Turkey's Black Sea
@@ -176,13 +225,12 @@ CONTINENTS = [
 # away from the equator, which is what an atlas does and what makes North America, Europe and
 # Asia look like themselves; a continent straddling or near the equator uses a plain equirectangular
 # projection scaled by the cosine of its middle latitude, where a conic would be nearly cylindrical
-# anyway and its arithmetic degenerates. Both are exact inverses of each other, which the climate
-# lookup needs: every pixel asks what latitude and longitude it is.
+# anyway and its arithmetic degenerates. Both are exact inverses of each other, which the raster
+# lookups need: every cell asks what latitude and longitude it is. Both take and return arrays.
 
 
 class Equirectangular:
     def __init__(self, lon0, lon1, lat0, lat1):
-        self.lon0 = lon0
         self.mid = (lon0 + lon1) / 2
         self.k = math.cos(math.radians((lat0 + lat1) / 2))
 
@@ -207,22 +255,22 @@ class Albers:
         self.rho0 = math.sqrt(self.c - 2 * self.n * math.sin(phi0)) / self.n
 
     def forward(self, lon, lat):
-        phi = math.radians(lat)
-        rho = math.sqrt(max(0.0, self.c - 2 * self.n * math.sin(phi))) / self.n
-        theta = self.n * (math.radians(lon) - self.lam0)
-        return rho * math.sin(theta), -(self.rho0 - rho * math.cos(theta))
+        phi = np.radians(lat)
+        rho = np.sqrt(np.maximum(0.0, self.c - 2 * self.n * np.sin(phi))) / self.n
+        theta = self.n * (np.radians(lon) - self.lam0)
+        return rho * np.sin(theta), -(self.rho0 - rho * np.cos(theta))
 
     def inverse(self, x, y):
         y = -y
-        rho = math.hypot(x, self.rho0 - y)
+        rho = np.hypot(x, self.rho0 - y)
         if self.n < 0:
             rho = -rho
-            theta = math.atan2(-x, -(self.rho0 - y))
+            theta = np.arctan2(-x, -(self.rho0 - y))
         else:
-            theta = math.atan2(x, self.rho0 - y)
+            theta = np.arctan2(x, self.rho0 - y)
         s = (self.c - rho * rho * self.n * self.n) / (2 * self.n)
-        phi = math.asin(max(-1.0, min(1.0, s)))
-        return math.degrees(self.lam0 + theta / self.n), math.degrees(phi)
+        phi = np.arcsin(np.clip(s, -1.0, 1.0))
+        return np.degrees(self.lam0 + theta / self.n), np.degrees(phi)
 
 
 def projection_for(spec):
@@ -237,87 +285,20 @@ def projection_for(spec):
 # Rasterization.
 
 
-def densify(ring, step=0.5):
-    """Points every `step` degrees along a ring's edges, so a straight edge in degrees becomes the
-    curve it is under the projection."""
-    out = []
-    n = len(ring)
-    for i in range(n):
-        (x0, y0), (x1, y1) = ring[i], ring[(i + 1) % n]
-        parts = max(1, int(math.ceil(max(abs(x1 - x0), abs(y1 - y0)) / step)))
-        for p in range(parts):
-            f = p / parts
-            out.append((x0 + (x1 - x0) * f, y0 + (y1 - y0) * f))
-    return out
-
-
-class Canvas:
-    """A width by height grid of bytes with a pixel transform from projected units."""
-
-    def __init__(self, width, height, sx, sy, ox, oy):
-        self.w, self.h = width, height
-        self.sx, self.sy, self.ox, self.oy = sx, sy, ox, oy
-        self.cells = bytearray(width * height)
-
-    def to_pixel(self, x, y):
-        return (x - self.ox) * self.sx, (y - self.oy) * self.sy
-
-    def from_pixel(self, px, py):
-        return px / self.sx + self.ox, py / self.sy + self.oy
-
-    def fill(self, rings, paint):
-        """Even-odd scanline fill of pixel-space rings: `paint(index)` for every pixel whose centre
-        is inside an odd number of rings. Holes are just inner rings."""
-        edges = []
-        for ring in rings:
-            n = len(ring)
-            for i in range(n):
-                (x0, y0), (x1, y1) = ring[i], ring[(i + 1) % n]
-                if y0 == y1:
-                    continue
-                if y0 > y1:
-                    x0, y0, x1, y1 = x1, y1, x0, y0
-                edges.append((y0, y1, x0, (x1 - x0) / (y1 - y0)))
-        if not edges:
-            return
-        edges.sort()
-        top = max(0, int(math.floor(min(e[0] for e in edges))))
-        bottom = min(self.h - 1, int(math.ceil(max(e[1] for e in edges))))
-        active, first = [], 0
-        for py in range(top, bottom + 1):
-            yc = py + 0.5
-            while first < len(edges) and edges[first][0] <= yc:
-                active.append(edges[first])
-                first += 1
-            active = [e for e in active if e[1] > yc]
-            xs = sorted(e[2] + (yc - e[0]) * e[3] for e in active if e[0] <= yc)
-            row = py * self.w
-            for i in range(0, len(xs) - 1, 2):
-                xa = max(0, int(math.ceil(xs[i] - 0.5)))
-                xb = min(self.w - 1, int(math.floor(xs[i + 1] - 0.5)))
-                for px in range(xa, xb + 1):
-                    paint(row + px)
-
-    def line(self, points, paint):
-        """Bresenham along a polyline of pixel-space points."""
-        for (x0, y0), (x1, y1) in zip(points, points[1:]):
-            ix0, iy0 = int(math.floor(x0)), int(math.floor(y0))
-            ix1, iy1 = int(math.floor(x1)), int(math.floor(y1))
-            dx, dy = abs(ix1 - ix0), -abs(iy1 - iy0)
-            sx, sy = (1 if ix0 < ix1 else -1), (1 if iy0 < iy1 else -1)
-            err = dx + dy
-            while True:
-                if 0 <= ix0 < self.w and 0 <= iy0 < self.h:
-                    paint(iy0 * self.w + ix0)
-                if ix0 == ix1 and iy0 == iy1:
-                    break
-                e2 = 2 * err
-                if e2 >= dy:
-                    err += dy
-                    ix0 += sx
-                if e2 <= dx:
-                    err += dx
-                    iy0 += sy
+def densify(points, step):
+    """Points every `step` degrees along a polyline's edges, so a straight edge in degrees becomes
+    the curve it is under the projection. The last point is kept."""
+    points = np.asarray(points, dtype=np.float64)[:, :2]
+    if len(points) < 2:
+        return points
+    delta = np.abs(np.diff(points, axis=0)).max(axis=1)
+    parts = np.maximum(1, np.ceil(delta / step).astype(np.int64))
+    if parts.max() == 1:
+        return points
+    start = np.repeat(np.arange(len(parts)), parts)
+    frac = (np.arange(len(start)) - np.repeat(np.cumsum(parts) - parts, parts)) / np.repeat(parts, parts)
+    dense = points[start] + (points[start + 1] - points[start]) * frac[:, None]
+    return np.vstack([dense, points[-1:]])
 
 
 def geometry_rings(geometry):
@@ -342,60 +323,94 @@ def geometry_lines(geometry):
 
 
 class Region:
-    """One continent being drawn: its projection, canvas and the longitude wrap it uses."""
+    """One region being drawn: its projection, its canvas and the longitude wrap it uses."""
 
     def __init__(self, spec, size):
         self.spec = spec
         self.proj = projection_for(spec)
-        self.lon0 = spec["lon"][0]
+        self.lon0, self.lon1 = spec["lon"]
+        self.lat0, self.lat1 = spec["lat"]
         # Frame the box: its projected outline's bounds set the scale so the box's longer side is
-        # `size` pixels; the continent's own extent is cropped afterwards.
-        outline = [self.proj.forward(*p) for p in densify(box(*spec["lon"], *spec["lat"]))]
-        xs, ys = [p[0] for p in outline], [p[1] for p in outline]
-        span = max(max(xs) - min(xs), max(ys) - min(ys))
-        scale = size / span
-        width = int(math.ceil((max(xs) - min(xs)) * scale))
-        height = int(math.ceil((max(ys) - min(ys)) * scale))
-        self.canvas = Canvas(width, height, scale, scale, min(xs), min(ys))
-        self.inside = bytearray(width * height)
-        self.canvas.fill([self.pixels(box(*spec["lon"], *spec["lat"]))], lambda i: self.inside.__setitem__(i, 1))
+        # `size` cells; the land's own extent is cropped afterwards.
+        outline = densify(box(*spec["lon"], *spec["lat"]) + [box(*spec["lon"], *spec["lat"])[0]], 0.5)
+        xs, ys = self.proj.forward(outline[:, 0], outline[:, 1])
+        self.scale = size / max(xs.max() - xs.min(), ys.max() - ys.min())
+        self.ox, self.oy = xs.min(), ys.min()
+        self.w = int(math.ceil((xs.max() - xs.min()) * self.scale))
+        self.h = int(math.ceil((ys.max() - ys.min()) * self.scale))
+        self.inside = self.fill([[box(*spec["lon"], *spec["lat"])]])
         for polygon in spec["exclude"]:
-            self.canvas.fill([self.pixels(polygon)], lambda i: self.inside.__setitem__(i, 0))
+            self.inside &= ~self.fill([[polygon]])
+        px, py = np.meshgrid(np.arange(self.w) + 0.5, np.arange(self.h) + 0.5)
+        lon, lat = self.proj.inverse(px / self.scale + self.ox, py / self.scale + self.oy)
+        self.lon = np.where(lon > 180, lon - 360, lon)
+        self.lat = lat
+        # A cell's size in degrees of latitude, for choosing how much of a finer grid it covers.
+        self.cell_degrees = abs(float(self.lat[self.h // 2, self.w // 2] - self.lat[self.h // 2 + 1, self.w // 2]))
 
-    def shift(self, points):
-        """The longitude shift that carries a ring or line into the box's frame: a whole ring lying
-        west of the box's start moves round by 360 degrees, so a box crossing the antimeridian (Asia's,
-        which runs on to Alaska) is contiguous. Natural Earth splits every polygon at the antimeridian,
-        so a ring never straddles it, and shifting whole rings rather than vertices keeps a ring that
-        straddles the box's own start (the Andes at 70 W, for Oceania's box) in one piece."""
-        return 360.0 if max(p[0] for p in points) < self.lon0 else 0.0
+    def near(self, points):
+        """Whether a ring or line (already shifted) comes near the box at all: far features are
+        skipped rather than projected, since a conic projection folds the far side of the globe."""
+        lon, lat = points[:, 0], points[:, 1]
+        return (lon.max() >= self.lon0 - 5 and lon.min() <= self.lon1 + 5 and
+                lat.max() >= self.lat0 - 5 and lat.min() <= self.lat1 + 5)
 
-    def pixels(self, ring):
-        shift = self.shift(ring)
-        return [self.canvas.to_pixel(*self.proj.forward(p[0] + shift, p[1])) for p in densify(ring)]
+    def to_cells(self, points, step):
+        """A ring or line in degrees as cell coordinates, or None when it lies far from the box.
+        A whole ring lying west of the box's start moves round by 360 degrees, so a box crossing
+        the antimeridian (Asia's, which runs on to Alaska) is contiguous. Natural Earth splits
+        every polygon at the antimeridian, so a ring never straddles it, and shifting whole rings
+        rather than vertices keeps a ring that straddles the box's own start in one piece."""
+        points = np.asarray(points, dtype=np.float64)[:, :2]
+        if points[:, 0].max() < self.lon0:
+            points = points + np.array([360.0, 0.0])
+        if not self.near(points):
+            return None
+        # Clamp to a band round the box before projecting, for the same reason as `near`: a ring
+        # as large as Eurasia has vertices half a world away from Africa's box.
+        points = np.column_stack([np.clip(points[:, 0], self.lon0 - 40, self.lon1 + 40),
+                                  np.clip(points[:, 1], max(-89.0, self.lat0 - 40), min(89.0, self.lat1 + 40))])
+        dense = densify(points, step)
+        x, y = self.proj.forward(dense[:, 0], dense[:, 1])
+        return np.column_stack([(x - self.ox) * self.scale, (y - self.oy) * self.scale])
 
-    def fill_feature(self, geometry, paint):
-        for polygon in geometry_rings(geometry):
-            self.canvas.fill([self.pixels(ring) for ring in polygon], paint)
+    def fill(self, polygons):
+        """The cells whose centres lie inside any of the polygons (each a list of rings in degrees,
+        holes after the outer ring)."""
+        from rasterio import features
+        shapes = []
+        for polygon in polygons:
+            # Closed explicitly, so the closing edge is densified like the rest: a straight edge
+            # in degrees is a curve on the canvas.
+            rings = [self.to_cells(list(ring) + [ring[0]], 0.25) for ring in polygon]
+            if rings[0] is None:
+                continue
+            rings = [r.tolist() for r in rings if r is not None and len(r) >= 4]
+            if rings:
+                shapes.append(({"type": "Polygon", "coordinates": rings}, 1))
+        if not shapes:
+            return np.zeros((self.h, self.w), dtype=bool)
+        return features.rasterize(shapes, out_shape=(self.h, self.w), fill=0, dtype="uint8").astype(bool)
 
-    def draw_feature(self, geometry, paint):
-        for line in geometry_lines(geometry):
-            dense = []
-            for (x0, y0), (x1, y1) in zip(line, line[1:]):
-                parts = max(1, int(math.ceil(max(abs(x1 - x0), abs(y1 - y0)) / 0.25)))
-                for p in range(parts):
-                    f = p / parts
-                    dense.append((x0 + (x1 - x0) * f, y0 + (y1 - y0) * f))
-            dense.append(tuple(line[-1][:2]))
-            shift = self.shift(line)
-            self.canvas.line([self.canvas.to_pixel(*self.proj.forward(p[0] + shift, p[1])) for p in dense], paint)
+    def trace(self, lines):
+        """The cells a set of lines (in degrees) passes through."""
+        from rasterio import features
+        shapes = []
+        for line in lines:
+            cells = self.to_cells(line, 0.1) if len(line) >= 2 else None
+            if cells is not None:
+                shapes.append(({"type": "LineString", "coordinates": cells.tolist()}, 1))
+        if not shapes:
+            return np.zeros((self.h, self.w), dtype=bool)
+        return features.rasterize(shapes, out_shape=(self.h, self.w), fill=0, dtype="uint8").astype(bool)
 
-    def lonlat(self, index):
-        px, py = index % self.canvas.w + 0.5, index // self.canvas.w + 0.5
-        lon, lat = self.proj.inverse(*self.canvas.from_pixel(px, py))
-        if lon > 180:
-            lon -= 360
-        return lon, lat
+    def cell_of(self, lon, lat):
+        """The cell holding a point, or None outside the canvas."""
+        if lon < self.lon0:
+            lon += 360
+        x, y = self.proj.forward(np.array([lon]), np.array([lat]))
+        cx, cy = int((x[0] - self.ox) * self.scale), int((y[0] - self.oy) * self.scale)
+        return (cy, cx) if 0 <= cx < self.w and 0 <= cy < self.h else None
 
 
 # ---------------------------------------------------------------------------------------------
@@ -407,8 +422,13 @@ def fetch(cache, name, url):
     if not os.path.exists(path):
         os.makedirs(cache, exist_ok=True)
         print("downloading", url, file=sys.stderr)
-        with urllib.request.urlopen(url, timeout=120) as response, open(path + ".part", "wb") as out:
-            out.write(response.read())
+        request = urllib.request.Request(url, headers={"User-Agent": "world-atlas-builder"})
+        with urllib.request.urlopen(request, timeout=600) as response, open(path + ".part", "wb") as out:
+            while True:
+                block = response.read(1 << 22)
+                if not block:
+                    break
+                out.write(block)
         os.replace(path + ".part", path)
     return path
 
@@ -421,208 +441,401 @@ def load_layers(cache):
     return layers
 
 
-class Climate:
-    """The 0.5 degree Köppen-Geiger grid: rows of latitude from -89.75 up, columns of longitude
-    from -179.75 east; None where the grid has no land."""
+class GlobalGrid:
+    """A whole-Earth raster in plain latitude and longitude: row 0 at 90 N, column 0 at 180 W,
+    `per_degree` cells a degree."""
 
-    def __init__(self, cache):
-        with zipfile.ZipFile(fetch(cache, "Koeppen-Geiger-ASCII.zip", KG_URL)) as z:
-            text = z.read(KG_MEMBER).decode("ascii", "replace")
-        self.grid = [[None] * 720 for _ in range(360)]
-        for line in io.StringIO(text):
-            parts = line.split()
-            if len(parts) != 3 or parts[2] not in KOPPEN:
-                continue
-            lat, lon = float(parts[0]), float(parts[1])
-            self.grid[int((lat + 90) / 0.5)][int((lon + 180) / 0.5)] = KOPPEN[parts[2]]
+    def __init__(self, cells, per_degree):
+        self.cells, self.per_degree = cells, per_degree
 
     def at(self, lon, lat):
-        """The class of the cell containing the point, or of the nearest classified cell within
-        three cells (a coast the coarse grid calls sea), or plain when none is that near."""
-        row = max(0, min(359, int((lat + 90) / 0.5)))
-        col = int((lon + 180) / 0.5) % 720
-        for radius in range(0, 4):
-            best = None
-            for dr in range(-radius, radius + 1):
-                for dc in range(-radius, radius + 1):
-                    if max(abs(dr), abs(dc)) != radius:
-                        continue
-                    r = row + dr
-                    if 0 <= r < 360:
-                        value = self.grid[r][(col + dc) % 720]
-                        if value is not None and best is None:
-                            best = value
-            if best is not None:
-                return best
-        return PLAIN
+        """The cell holding each point (nearest neighbour), wrapping in longitude."""
+        rows = np.clip(((90.0 - lat) * self.per_degree).astype(np.int64), 0, self.cells.shape[0] - 1)
+        cols = ((lon + 180.0) * self.per_degree).astype(np.int64) % self.cells.shape[1]
+        return self.cells[rows, cols]
+
+
+def cached(cache, name, build):
+    path = os.path.join(cache, name)
+    if not os.path.exists(path):
+        array = build()
+        np.save(path + ".part.npy", array)
+        os.replace(path + ".part.npy", path)
+    return np.load(path, mmap_mode="r")
+
+
+def load_relief(cache):
+    """ETOPO 2022 at 60 arc seconds as whole metres, north up."""
+    def build():
+        import rasterio
+        with rasterio.open("netcdf:%s:z" % fetch(cache, ETOPO_FILE, ETOPO_URL)) as source:
+            cells = np.rint(source.read(1)).astype(np.int16)
+            # North up: the file's rows may run south to north.
+            if source.transform.e > 0:
+                cells = cells[::-1]
+        return cells
+    return GlobalGrid(cached(cache, "etopo-60s.npy", build), 60)
+
+
+def load_climate(cache):
+    def build():
+        import rasterio
+        with rasterio.open("zip://%s!%s" % (fetch(cache, KG_FILE, KG_URL), KG_MEMBER)) as source:
+            return source.read(1).astype(np.uint8)
+    cells = cached(cache, "koppen-0p1.npy", build)
+    return GlobalGrid(cells, cells.shape[1] // 360)
+
+
+def reduce_land_cover_band(job):
+    """One band of latitude of the land cover map reduced by majority, saved beside the cache so a
+    stopped run resumes where it was (the whole reduction reads 51 billion cells)."""
+    path, source_path, band, rows, width, factor = job
+    if os.path.exists(path):
+        return path
+    import rasterio
+    from rasterio.enums import Resampling
+    from rasterio.windows import Window
+    with rasterio.open(source_path) as source:
+        cells = source.read(1, window=Window(0, band * factor, width * factor, rows * factor),
+                            out_shape=(rows, width), resampling=Resampling.mode)
+    np.save(path + ".part.npy", cells)
+    os.replace(path + ".part.npy", path)
+    return path
+
+
+def load_land_cover(cache):
+    """The 100 m land cover map reduced by majority to LC_CELLS_PER_DEGREE, padded to the whole
+    globe (the product runs from 80 N to 60 S; the padding is 0, no data)."""
+    def build():
+        import concurrent.futures
+        import rasterio
+        source_path = fetch(cache, LC_FILE, LC_URL)
+        with rasterio.open(source_path) as source:
+            per_degree = round(1 / source.transform.a)
+            if per_degree % LC_CELLS_PER_DEGREE:
+                sys.exit("LC_CELLS_PER_DEGREE must divide the land cover map's %d cells a degree" % per_degree)
+            factor = per_degree // LC_CELLS_PER_DEGREE
+            top = round((90 - source.transform.f) * LC_CELLS_PER_DEGREE)
+            left = round((source.transform.c + 180) * LC_CELLS_PER_DEGREE)
+            height, width = source.height // factor, source.width // factor
+        out = np.zeros((180 * LC_CELLS_PER_DEGREE, 360 * LC_CELLS_PER_DEGREE), dtype=np.uint8)
+        rows_per_band = 5 * LC_CELLS_PER_DEGREE
+        jobs = [(os.path.join(cache, "land-cover-%d-band%03d.npy" % (LC_CELLS_PER_DEGREE, band // rows_per_band)),
+                 source_path, band, min(rows_per_band, height - band), width, factor)
+                for band in range(0, height, rows_per_band)]
+        # A few workers: each holds a band of the full map while it reduces it.
+        with concurrent.futures.ProcessPoolExecutor(max_workers=4) as pool:
+            for done, path in enumerate(pool.map(reduce_land_cover_band, jobs)):
+                print("  land cover band %d of %d" % (done + 1, len(jobs)), file=sys.stderr, flush=True)
+        for path, _source, band, rows, _width, _factor in jobs:
+            out[top + band:top + band + rows, left:left + width] = np.load(path)
+        return out
+    return GlobalGrid(cached(cache, "land-cover-%d.npy" % LC_CELLS_PER_DEGREE, build), LC_CELLS_PER_DEGREE)
 
 
 # ---------------------------------------------------------------------------------------------
-# Drawing a continent.
+# Drawing a region.
 
 
-def draw(spec, layers, climate, size):
+def window_of(grid, region, margin):
+    """The part of a global grid covering the region's box plus `margin` degrees, wrapped in
+    longitude, as an array with the GlobalGrid that reads it by the region's own longitudes."""
+    per = grid.per_degree
+    r0 = max(0, int((90 - region.lat1 - margin) * per))
+    r1 = min(grid.cells.shape[0], int((90 - region.lat0 + margin) * per) + 1)
+    c0 = int((region.lon0 - margin + 180) * per)
+    c1 = int((region.lon1 + margin + 180) * per) + 1
+    cols = np.arange(c0, c1) % grid.cells.shape[1]
+    return np.asarray(grid.cells[r0:r1])[:, cols], r0, c0
+
+
+def sample(window, r0, c0, per, region):
+    rows = np.clip(((90.0 - region.lat) * per).astype(np.int64) - r0, 0, window.shape[0] - 1)
+    lon = np.where(region.lon < region.lon0 - 20, region.lon + 360, region.lon)
+    cols = np.clip(((lon + 180.0) * per).astype(np.int64) - c0, 0, window.shape[1] - 1)
+    return window[rows, cols]
+
+
+def majority(cells, mask, classes, size=3):
+    """Each masked cell's most common class among the masked cells of the square round it (its own
+    class on a tie with it): takes the speckle off a classification without moving its borders."""
+    best = np.zeros(cells.shape, dtype=np.float32)
+    out = cells.copy()
+    for value in classes:
+        count = ndimage.uniform_filter(((cells == value) & mask).astype(np.float32), size=size, mode="nearest")
+        count += (cells == value) * (0.5 / (size * size))
+        better = count > best
+        out[better] = value
+        best[better] = count[better]
+    return np.where(mask, out, cells)
+
+
+def draw(spec, sources, size):
+    layers, relief, climate, cover = sources
     region = Region(spec, size)
-    canvas = region.canvas
-    cells = canvas.cells
-    land = bytearray(canvas.w * canvas.h)
-    for feature in layers["ne_50m_land"]:
-        region.fill_feature(feature["geometry"], lambda i: land.__setitem__(i, 1))
-    for i in range(len(land)):
-        if land[i] and region.inside[i]:
-            cells[i] = climate.at(*region.lonlat(i))
-        else:
-            land[i] = 0
-    # Named regions override the climate: a desert or range is drawn where the atlas names it.
-    for feature in layers["ne_50m_geography_regions_polys"]:
-        value = GEOGRAPHY_CLASSES.get(feature["properties"].get("FEATURECLA"))
-        if value is None:
-            continue
+    land = region.fill([p for layer in ("ne_10m_land", "ne_10m_minor_islands")
+                        for feature in layers[layer] for p in geometry_rings(feature["geometry"])])
+    world = land
+    land = land & region.inside
+    # The frame is the land a map would keep. A speck far out to sea (Guam off Asia, the Azores off
+    # Europe) would stretch the frame over an ocean to hold an island that no map is large enough
+    # to draw, so specks outside the frame of the larger land are dropped.
+    pieces, count = ndimage.label(land)
+    if count:
+        sizes = ndimage.sum_labels(land, pieces, np.arange(1, count + 1))
+        large = np.isin(pieces, 1 + np.nonzero(sizes >= (size * FRAME_LAND_SIDE) ** 2)[0])
+        if large.any():
+            ys, xs = np.nonzero(large)
+            frame = np.zeros_like(land)
+            frame[ys.min():ys.max() + 1, xs.min():xs.max() + 1] = True
+            keep = np.unique(pieces[frame & land])
+            land = np.isin(pieces, keep[keep > 0])
 
-        def paint(i, value=value):
-            if land[i]:
-                cells[i] = value
+    # Relief: every cell's mean height over its own footprint, and its ruggedness (highest less
+    # lowest ground within RUGGED_REACH arc minutes, or the cell's footprint when that is larger).
+    window, r0, c0 = window_of(relief, region, 2)
+    foot = max(1, int(round(region.cell_degrees * relief.per_degree)))
+    mean = ndimage.uniform_filter(window.astype(np.float32), size=foot, mode="nearest")
+    reach = max(2 * RUGGED_REACH + 1, foot)
+    span = (ndimage.maximum_filter(window, size=reach, mode="nearest").astype(np.int32) -
+            ndimage.minimum_filter(window, size=reach, mode="nearest"))
+    height = sample(mean, r0, c0, relief.per_degree, region)
+    span = sample(span, r0, c0, relief.per_degree, region)
+    rugged = (np.searchsorted(RUGGED_BANDS, span, side="right") - 1).astype(np.uint8)
+    # A median over each cell's neighbours takes the one-cell flecks off both bands: they carry no
+    # geography at a map's scale and they are most of what the run-length encoding would pay for.
+    rugged = ndimage.median_filter(rugged, size=3, mode="nearest")
 
-        region.fill_feature(feature["geometry"], paint)
-    for feature in layers["ne_50m_glaciated_areas"]:
-        region.fill_feature(feature["geometry"], lambda i: cells.__setitem__(i, ICE) if land[i] else None)
-    for feature in layers["ne_50m_lakes"]:
-        region.fill_feature(feature["geometry"], lambda i: cells.__setitem__(i, LAKE) if land[i] else None)
-    for feature in layers["ne_50m_rivers_lake_centerlines"]:
+    # Climate and land cover, each read from the nearest classified cell: both grids call a coast
+    # cell sea now and then, and a land cell must have a climate.
+    def nearest_valid(grid, valid_of):
+        window, r0, c0 = window_of(grid, region, 2)
+        valid = valid_of(window)
+        if not valid.all() and valid.any():
+            index = ndimage.distance_transform_edt(~valid, return_distances=False, return_indices=True)
+            window = window[tuple(index)]
+        return sample(window, r0, c0, grid.per_degree, region)
+
+    kg = nearest_valid(climate, lambda w: w != 0)
+    lc = nearest_valid(cover, lambda w: (w != 0) & (w != 200) & (w != 80))
+    water = sample(*window_of(cover, region, 2)[:3], cover.per_degree, region) == 80
+
+    tropical, desert, steppe = KG_TROPICAL[kg], KG_DESERT[kg], KG_STEPPE[kg]
+    boreal, tundra = KG_BOREAL[kg], KG_TUNDRA[kg]
+    closed = (lc >= 111) & (lc <= 116)
+    open_forest = (lc >= 121) & (lc <= 126)
+    needle = (lc == 111) | (lc == 113) | (lc == 121) | (lc == 123)
+    # The climate's own answer, for land cover that says little (urban, no data): the zones as the
+    # first atlas drew them.
+    cells = np.full(land.shape, PLAIN, dtype=np.uint8)
+    cells[tropical] = RAINFOREST
+    cells[KG_SAVANNA[kg]] = SAVANNA
+    cells[steppe] = STEPPE
+    cells[desert] = ROCK_DESERT
+    cells[boreal] = TAIGA
+    cells[tundra] = TUNDRA
+    # What stands on it.
+    cells[lc == 30] = PLAIN                         # herbaceous: grassland
+    cells[(lc == 30) & tropical] = SAVANNA
+    cells[(lc == 30) & steppe] = STEPPE
+    cells[(lc == 30) & desert] = ROCK_DESERT        # spinifex and tussock: the Outback is desert
+    cells[lc == 20] = SHRUBLAND
+    cells[closed | open_forest] = FOREST
+    cells[closed & tropical] = RAINFOREST
+    cells[open_forest & tropical] = SAVANNA         # open tropical woodland: miombo, cerrado
+    cells[(closed | open_forest) & (boreal | tundra | needle & ~tropical & (height > 1500))] = TAIGA
+    cells[lc == 40] = CROPLAND
+    cells[lc == 60] = ROCK_DESERT                   # bare or sparse
+    cells[(lc == 60) & (tundra | KG_ICE[kg])] = TUNDRA
+    cells[(lc == 100)] = TUNDRA                     # moss and lichen
+    cells[((lc == 30) | (lc == 20)) & tundra] = TUNDRA
+    cells[lc == 90] = WETLAND
+    # A flat desert is a sand sea, a rugged one rock: the relief is the only thing that tells an
+    # erg from a hamada in these sources, and it is right about the big ones.
+    cells[(cells == ROCK_DESERT) & desert & (rugged <= 1)] = SAND_DESERT
+    cells[(lc == 70) | KG_ICE[kg]] = ICE
+    cells[region.fill([p for f in layers["ne_10m_glaciated_areas"] for p in geometry_rings(f["geometry"])])] = ICE
+    cells[region.fill([p for f in layers["ne_10m_playas"] for p in geometry_rings(f["geometry"])])] = SALT_FLAT
+    cells = majority(cells, land, range(PLAIN, ICE + 1))
+    lakes = region.fill([p for f in layers["ne_10m_lakes"] for p in geometry_rings(f["geometry"])])
+    # Open water the satellite saw on land (a river a few kilometres wide, a reservoir) is lake
+    # where it fills most of a cell's neighbourhood.
+    broad = ndimage.uniform_filter(water.astype(np.float32), size=3, mode="nearest") >= 0.5
+    cells[lakes | broad & water] = LAKE
+    cells[~land] = OCEAN
+
+    # Height: land in elevation bands, everything else in sea depth bands (a lake counts as shelf).
+    band = (np.searchsorted(ELEVATION_BANDS, height, side="right") - 1).clip(0, len(ELEVATION_BANDS) - 1)
+    band = ndimage.median_filter(band.astype(np.uint8), size=3, mode="nearest")
+    elevation = (ELEVATION_LAND + band).astype(np.uint8)
+    sea = np.where(height > -200, SEA_SHELF, np.where(height > -2000, SEA_SLOPE, SEA_ABYSS)).astype(np.uint8)
+    wet = (cells == OCEAN) | (cells == LAKE)
+    # Sea nearer to land that was cut away (another continent, a dropped speck) than to land that
+    # was kept is drawn as abyss: the shelf of a coast that is not on the map would be a ghost of
+    # it, and the cut land itself has no depth at all.
+    to_kept = ndimage.distance_transform_edt(~land)
+    to_cut = ndimage.distance_transform_edt(~(world & ~land)) if (world & ~land).any() else np.full(land.shape, np.inf)
+    sea[to_cut < to_kept] = SEA_ABYSS
+    elevation[wet] = sea[wet]
+    elevation[cells == LAKE] = SEA_SHELF
+    rugged[wet] = 0
+
+    # Rivers, the lowest rank (the greatest river) winning where two share a cell; then volcanoes.
+    flow = np.zeros(land.shape, dtype=np.uint8)
+    by_rank = {}
+    for feature in layers["ne_10m_rivers_lake_centerlines_scale_rank"]:
         props = feature["properties"]
-        if props.get("featurecla") != "River" or (props.get("scalerank") or 9) > RIVER_MAX_RANK:
+        rank = props.get("scalerank")
+        if props.get("featurecla") != "River" or rank is None or not 1 <= rank <= RIVER_MAX_RANK:
             continue
+        by_rank.setdefault(int(rank), []).extend(geometry_lines(feature["geometry"]))
+    for rank in sorted(by_rank, reverse=True):
+        flow[region.trace(by_rank[rank]) & ~wet] = rank
+    for _name, lon, lat in VOLCANOES:
+        cell = region.cell_of(lon, lat)
+        if cell is not None and land[cell] and cells[cell] != LAKE:
+            flow[cell] |= VOLCANO
 
-        def river(i):
-            if land[i] and cells[i] != LAKE:
-                cells[i] |= RIVER
+    # Crop to the land with a one-cell sea border; the generator adds its own ocean margin.
+    ys, xs = np.nonzero(land)
+    x0, x1 = max(0, xs.min() - 1), min(region.w - 1, xs.max() + 1)
+    y0, y1 = max(0, ys.min() - 1), min(region.h - 1, ys.max() + 1)
+    crop = (slice(y0, y1 + 1), slice(x0, x1 + 1))
+    return {"class": cells[crop], "elevation": elevation[crop], "rugged": rugged[crop], "water": flow[crop]}
 
-        region.draw_feature(feature["geometry"], river)
-    # Crop to the land with a one-pixel sea border; the generator adds its own ocean margin.
-    xs = [i % canvas.w for i in range(len(land)) if land[i]]
-    ys = [i // canvas.w for i in range(len(land)) if land[i]]
-    x0, x1 = max(0, min(xs) - 1), min(canvas.w - 1, max(xs) + 1)
-    y0, y1 = max(0, min(ys) - 1), min(canvas.h - 1, max(ys) + 1)
-    width, height = x1 - x0 + 1, y1 - y0 + 1
-    cropped = bytearray(width * height)
-    for y in range(height):
-        row = (y + y0) * canvas.w + x0
-        cropped[y * width:(y + 1) * width] = cells[row:row + width]
-    return width, height, cropped
+
+LAYERS = ["class", "elevation", "rugged", "water"]
 
 
 def rle(cells):
-    """Byte pairs (value, run), runs of 1 to 255."""
-    out = bytearray()
-    i = 0
-    while i < len(cells):
-        run = 1
-        while i + run < len(cells) and cells[i + run] == cells[i] and run < 255:
-            run += 1
-        out += bytes((cells[i], run))
-        i += run
-    return out
+    """Byte pairs (value, run), runs of 1 to 255, row-major."""
+    flat = np.ascontiguousarray(cells, dtype=np.uint8).ravel()
+    starts = np.concatenate([[0], np.nonzero(np.diff(flat))[0] + 1])
+    lengths = np.diff(np.concatenate([starts, [len(flat)]]))
+    values = flat[starts]
+    pieces = (lengths + 254) // 255
+    out_values = np.repeat(values, pieces)
+    out_runs = np.full(len(out_values), 255, dtype=np.int64)
+    last = np.cumsum(pieces) - 1
+    out_runs[last] = lengths - (pieces - 1) * 255
+    return np.column_stack([out_values, out_runs.astype(np.uint8)]).astype(np.uint8).ravel().tobytes()
 
 
-def emit(path, rasters, size):
-    stamp = datetime.date.today().isoformat()
-    lines = [
-        "// SPDX-License-Identifier: GPL-3.0-or-later",
-        "// GENERATED by tools/world_atlas.py on %s; do not edit. Regenerate with" % stamp,
-        "//   python3 tools/world_atlas.py",
-        "// and bump the revision of every generator built on it (their golden rows fingerprint it).",
+def symbol(spec):
+    return "".join(part.capitalize() for part in spec["id"].split("-"))
+
+
+HEADER = [
+    "// SPDX-License-Identifier: GPL-3.0-or-later",
+    "// GENERATED by tools/world_atlas.py; do not edit. Regenerate with",
+    "//   python3 tools/world_atlas.py",
+    "// and bump the revision of every generator built on it (sim-diff fingerprints their maps).",
+    "//",
+    "// Sources: Natural Earth 1:10m vector data (public domain; naturalearthdata.com) for coasts,",
+    "// lakes, rivers, glaciers and playas; ETOPO 2022 (NOAA NCEI, public domain) for elevation and",
+    "// sea depth; the Köppen-Geiger maps of Beck et al. (2023), Scientific Data 10, 724 (CC BY 4.0)",
+    "// for climate; and the Copernicus Global Land Service 100 m land cover map, epoch 2019",
+    "// (Buchhorn et al. 2020, CC BY 4.0). See docs/map-generators/world-atlas.md.",
+]
+
+
+def emit_region(directory, spec, raster):
+    height, width = raster["class"].shape
+    lines = HEADER + [
         "//",
-        "// Sources: Natural Earth 1:50m vector data (public domain; naturalearthdata.com) for land,",
-        "// lakes, rivers, glaciers and named deserts, ranges and tundra; and the Köppen-Geiger climate",
-        "// classification (Kottek et al. 2006, Meteorol. Z. 15, 259-263; koeppen-geiger.vu-wien.ac.at)",
-        "// for the biomes. Each region is a %d-pixel-wide categorical raster, run-length encoded as" % size,
-        "// (value, run) byte pairs; a value is a WorldAtlas.h LandClass in its low nibble and the river",
-        "// flag in bit 4. Regions are cropped to their land plus a one-pixel border of sea.",
+        "// %s: %d x %d cells, each layer run-length encoded as (value, run) byte pairs." % (spec["name"], width, height),
         '#include "WorldAtlas.h"',
         "namespace MapGeneration",
         "{",
         "namespace",
         "{",
     ]
-    for spec, (width, height, cells) in zip(CONTINENTS, rasters):
-        name = "k" + "".join(part.capitalize() for part in spec["id"].split("-")) + "Rle"
-        data = rle(cells)
-        lines.append("// %s: %d x %d cells, %d bytes encoded." % (spec["name"], width, height, len(data)))
-        lines.append("const unsigned char %s[] = {" % name)
-        for start in range(0, len(data), 24):
-            lines.append("\t" + ",".join(str(b) for b in data[start:start + 24]) + ",")
+    for layer in LAYERS:
+        data = rle(raster[layer])
+        lines.append("// %s: %d bytes encoded." % (layer, len(data)))
+        lines.append("const unsigned char k%s[] = {" % layer.capitalize())
+        for start in range(0, len(data), 32):
+            lines.append("\t" + ",".join(map(str, data[start:start + 32])) + ",")
         lines.append("};")
     lines.append("} // namespace")
+    lines.append("extern const AtlasRegion kAtlas%s;" % symbol(spec))
+    lines.append('const AtlasRegion kAtlas%s = {"%s", %d, %d, {%s}};' % (
+        symbol(spec), spec["id"], width, height,
+        ", ".join("{k%s, sizeof k%s}" % (layer.capitalize(), layer.capitalize()) for layer in LAYERS)))
+    lines.append("} // namespace MapGeneration")
     lines.append("")
-    lines.append("const AtlasRegion kAtlasRegions[] = {")
-    for spec, (width, height, cells) in zip(CONTINENTS, rasters):
-        name = "k" + "".join(part.capitalize() for part in spec["id"].split("-")) + "Rle"
-        lines.append('\t{"%s", %d, %d, %s, sizeof %s},' % (spec["id"], width, height, name, name))
+    with open(os.path.join(directory, "WorldAtlasData%s.cpp" % symbol(spec)), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines))
+
+
+def emit_index(path):
+    lines = HEADER + ['#include "WorldAtlas.h"', "namespace MapGeneration", "{"]
+    for spec in CONTINENTS:
+        lines.append("extern const AtlasRegion kAtlas%s;" % symbol(spec))
+    lines.append("const AtlasRegion *const kAtlasRegions[] = {")
+    for spec in CONTINENTS:
+        lines.append("\t&kAtlas%s," % symbol(spec))
     lines.append("};")
-    lines.append("const int kAtlasRegionCount = %d;" % len(rasters))
+    lines.append("const int kAtlasRegionCount = %d;" % len(CONTINENTS))
     lines.append("} // namespace MapGeneration")
     lines.append("")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
 
 
-PALETTE = {
-    OCEAN: (30, 60, 120), LAKE: (60, 120, 200), PLAIN: (120, 180, 80), FOREST: (30, 100, 40),
-    STEPPE: (190, 190, 110), DESERT: (230, 210, 150), MOUNTAIN: (130, 120, 110),
-    TUNDRA: (170, 190, 170), ICE: (240, 245, 250),
-}
+PALETTE = np.array([
+    (30, 60, 120), (60, 120, 200), (150, 200, 100), (200, 210, 90), (20, 110, 50), (50, 140, 60),
+    (40, 90, 70), (190, 180, 90), (200, 200, 130), (170, 160, 100), (235, 215, 150), (190, 150, 110),
+    (235, 235, 220), (90, 140, 130), (170, 185, 170), (245, 248, 252),
+], dtype=np.uint8)
 
 
-def preview(directory, spec, width, height, cells):
-    try:
-        from PIL import Image
-    except ImportError:
-        print("PIL not installed; no preview for", spec["id"], file=sys.stderr)
-        return
-    image = Image.new("RGB", (width, height))
-    pixels = image.load()
-    for i, value in enumerate(cells):
-        colour = PALETTE[value & 0x0F]
-        if value & RIVER:
-            colour = (90, 150, 230)
-        pixels[i % width, i // width] = colour
+def preview(directory, spec, raster):
+    from PIL import Image
     os.makedirs(directory, exist_ok=True)
-    image.save(os.path.join(directory, spec["id"] + ".png"))
+    cells, flow = raster["class"], raster["water"]
+    picture = PALETTE[cells]
+    picture[(flow & 0x7F) != 0] = (90, 150, 230)
+    picture[(flow & VOLCANO) != 0] = (230, 40, 20)
+    Image.fromarray(picture).save(os.path.join(directory, spec["id"] + "-class.png"))
+    high = raster["elevation"].astype(np.int32)
+    shade = np.where(high >= ELEVATION_LAND, 40 + (high - ELEVATION_LAND) * 215 // (len(ELEVATION_BANDS) - 1), 0)
+    grey = np.stack([shade, shade, np.where(high < ELEVATION_LAND, 200 - high * 60, shade)], axis=-1).astype(np.uint8)
+    Image.fromarray(grey).save(os.path.join(directory, spec["id"] + "-elevation.png"))
+    Image.fromarray((raster["rugged"] * 36).astype(np.uint8)).save(os.path.join(directory, spec["id"] + "-rugged.png"))
 
 
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    shared = os.path.join(root, "src", "map", "generator", "shared")
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--cache", default=os.path.join(root, "artifacts", "world-atlas", "cache"))
-    parser.add_argument("--output", default=os.path.join(root, "src", "map", "generator", "shared", "WorldAtlasData.cpp"))
-    parser.add_argument("--size", type=int, default=512, help="pixels across a continent's box (default 512)")
-    parser.add_argument("--preview", help="directory for one PNG per continent (needs PIL)")
-    parser.add_argument("--only", help="comma-separated continent ids, for a quick look")
+    parser.add_argument("--output", default=shared, help="directory for the WorldAtlasData*.cpp files")
+    parser.add_argument("--size", type=int, default=2048, help="cells across a region's land (default 2048)")
+    parser.add_argument("--preview", help="directory for PNGs of each region's layers")
+    parser.add_argument("--only", help="comma-separated region ids: draw (and write) only these")
     args = parser.parse_args()
-    layers = load_layers(args.cache)
-    climate = Climate(args.cache)
-    rasters = []
+    sources = (load_layers(args.cache), load_relief(args.cache), load_climate(args.cache),
+               load_land_cover(args.cache))
     for spec in CONTINENTS:
         if args.only and spec["id"] not in args.only.split(","):
             continue
         print("drawing", spec["name"], file=sys.stderr)
-        # Draw once to learn how much of the box the land fills, then again so the land itself, not
-        # the box, is `size` pixels on its longer side: every continent is stored at the same detail.
-        width, height, cells = draw(spec, layers, climate, args.size)
-        width, height, cells = draw(spec, layers, climate, args.size * args.size // max(width, height))
-        rasters.append((width, height, cells))
-        counts = {}
-        for value in cells:
-            counts[CLASSES[value & 0x0F]] = counts.get(CLASSES[value & 0x0F], 0) + 1
-        print("  %d x %d, encoded %d bytes, %s" % (width, height, len(rle(cells)),
-              ", ".join("%s %d%%" % (k, 100 * v // len(cells)) for k, v in sorted(counts.items(), key=lambda kv: -kv[1]))),
-              file=sys.stderr)
+        # Draw once, small, to learn how much of the box the land fills, then again so the land
+        # itself, not the box, is `size` cells on its longer side: every region has the same detail.
+        probe = draw(spec, sources, 256)["class"]
+        raster = draw(spec, sources, args.size * 256 // max(probe.shape))
+        cells = raster["class"]
+        counts = np.bincount(cells.ravel(), minlength=len(CLASSES))
+        print("  %d x %d; %s; %s" % (
+            cells.shape[1], cells.shape[0],
+            ", ".join("%s %d" % (layer, len(rle(raster[layer]))) for layer in LAYERS),
+            ", ".join("%s %d%%" % (CLASSES[k], 100 * counts[k] // cells.size)
+                      for k in np.argsort(-counts) if counts[k] * 100 >= cells.size)), file=sys.stderr)
         if args.preview:
-            preview(args.preview, spec, width, height, cells)
-    if args.only:
-        print("--only given: not writing", args.output, file=sys.stderr)
-        return
-    emit(args.output, rasters, args.size)
+            preview(args.preview, spec, raster)
+        emit_region(args.output, spec, raster)
+    emit_index(os.path.join(args.output, "WorldAtlasData.cpp"))
     print("wrote", args.output, file=sys.stderr)
 
 

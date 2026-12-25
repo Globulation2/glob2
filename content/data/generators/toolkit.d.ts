@@ -1696,16 +1696,20 @@ export interface AtlasRegion {
 id: string;
 width: number;
 height: number;
-encodedBytes: number;
 }
 export function AtlasRegion(value?: Partial<AtlasRegion>): AtlasRegion;
-export function atlasClass(cell: number): number;
-export function atlasRiver(cell: number): boolean;
 export function atlasLand(cell: number): boolean;
+export function atlasElevation(cell: number): number;
+export function atlasRiverRank(cell: number): number;
+export function atlasVolcano(cell: number): boolean;
 export function atlasRegion(id: string): WorldAtlas.AtlasRegion | null;
-export function decodeAtlas(arg0: Partial<WorldAtlas.AtlasRegion>): Buffer<number, "u8">;
+export function decodeAtlas(arg0: Partial<WorldAtlas.AtlasRegion>, arg1: number): Buffer<number, "u8">;
+export const kAtlasElevationBands: number;
+export const kAtlasRiverRanks: number;
 export const kAtlasRegionCount: number;
-export const LandClass: { readonly Ocean: number; readonly Lake: number; readonly Plain: number; readonly Forest: number; readonly Steppe: number; readonly Desert: number; readonly Mountain: number; readonly Tundra: number; readonly Ice: number; readonly Count: number };
+export const LandClass: { readonly Ocean: number; readonly Lake: number; readonly Plain: number; readonly Cropland: number; readonly Rainforest: number; readonly Forest: number; readonly Taiga: number; readonly Savanna: number; readonly Steppe: number; readonly Shrubland: number; readonly SandDesert: number; readonly RockDesert: number; readonly SaltFlat: number; readonly Wetland: number; readonly Tundra: number; readonly Ice: number; readonly Count: number };
+export const AtlasLayer: { readonly Class: number; readonly Elevation: number; readonly Rugged: number; readonly Water: number; readonly Count: number };
+export const AtlasSea: { readonly Shelf: number; readonly Slope: number; readonly Abyss: number };
 }
 export namespace Blueprints {
 export interface FortDesign { layout: number; x(u: number,v: number): number; y(u: number,v: number): number; }

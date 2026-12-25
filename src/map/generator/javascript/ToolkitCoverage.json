@@ -4543,15 +4543,21 @@
   },
   {
     "header": "WorldAtlas",
-    "symbol": "MapGeneration::atlasClass",
-    "signature": "LandClass (unsigned char)",
-    "binding": "atlasClass"
+    "symbol": "MapGeneration::atlasElevation",
+    "signature": "int (unsigned char)",
+    "binding": "atlasElevation"
   },
   {
     "header": "WorldAtlas",
-    "symbol": "MapGeneration::atlasRiver",
+    "symbol": "MapGeneration::atlasRiverRank",
+    "signature": "int (unsigned char)",
+    "binding": "atlasRiverRank"
+  },
+  {
+    "header": "WorldAtlas",
+    "symbol": "MapGeneration::atlasVolcano",
     "signature": "bool (unsigned char)",
-    "binding": "atlasRiver"
+    "binding": "atlasVolcano"
   },
   {
     "header": "WorldAtlas",
@@ -4568,7 +4574,7 @@
   {
     "header": "WorldAtlas",
     "symbol": "MapGeneration::decodeAtlas",
-    "signature": "std::vector<unsigned char> (const AtlasRegion &)",
+    "signature": "std::vector<unsigned char> (const AtlasRegion &, AtlasLayer)",
     "binding": "decodeAtlas"
   },
   {
@@ -4738,6 +4744,18 @@
     "symbol": "MapGeneration::kGrainHeadings",
     "kind": "constant",
     "binding": "kGrainHeadings"
+  },
+  {
+    "header": "WorldAtlas",
+    "symbol": "MapGeneration::kAtlasElevationBands",
+    "kind": "constant",
+    "binding": "kAtlasElevationBands"
+  },
+  {
+    "header": "WorldAtlas",
+    "symbol": "MapGeneration::kAtlasRiverRanks",
+    "kind": "constant",
+    "binding": "kAtlasRiverRanks"
   },
   {
     "header": "WorldAtlas",
