@@ -368,6 +368,7 @@ set(GLOB2_CLIENT_SOURCES
     src/map/generator/generators/KarstTowersGenerator.cpp
     src/map/generator/generators/HoneycombIsleGenerator.cpp
     src/map/generator/generators/EmojiGenerator.cpp
+    src/map/generator/generators/EmojiGlyphs.cpp
     src/map/generator/generators/BraidedRiverGenerator.cpp
     src/map/generator/generators/FortsGenerator.cpp
     src/map/generator/generators/BraidedDeltaGenerator.cpp
@@ -771,6 +772,7 @@ set(GLOB2_STRICT_NUMERIC_SOURCES
     src/map/generator/generators/KarstTowersGenerator.cpp
     src/map/generator/generators/HoneycombIsleGenerator.cpp
     src/map/generator/generators/EmojiGenerator.cpp
+    src/map/generator/generators/EmojiGlyphs.cpp
     src/map/generator/generators/BraidedRiverGenerator.cpp
     src/map/generator/generators/FortsGenerator.cpp
     src/map/generator/generators/BraidedDeltaGenerator.cpp
@@ -1378,6 +1380,7 @@ set(GLOB2_ANDROID_SOURCES
     src/map/generator/generators/KarstTowersGenerator.cpp
     src/map/generator/generators/HoneycombIsleGenerator.cpp
     src/map/generator/generators/EmojiGenerator.cpp
+    src/map/generator/generators/EmojiGlyphs.cpp
     src/map/generator/generators/BraidedRiverGenerator.cpp
     src/map/generator/generators/FortsGenerator.cpp
     src/map/generator/generators/BraidedDeltaGenerator.cpp
@@ -2219,6 +2222,7 @@ set(GLOB2_IOS_SOURCES
     src/map/generator/generators/KarstTowersGenerator.cpp
     src/map/generator/generators/HoneycombIsleGenerator.cpp
     src/map/generator/generators/EmojiGenerator.cpp
+    src/map/generator/generators/EmojiGlyphs.cpp
     src/map/generator/generators/BraidedRiverGenerator.cpp
     src/map/generator/generators/FortsGenerator.cpp
     src/map/generator/generators/BraidedDeltaGenerator.cpp
@@ -2753,6 +2757,7 @@ set(GLOB2_MOBILE_STRICT_NUMERIC_SOURCES
     src/map/generator/generators/KarstTowersGenerator.cpp
     src/map/generator/generators/HoneycombIsleGenerator.cpp
     src/map/generator/generators/EmojiGenerator.cpp
+    src/map/generator/generators/EmojiGlyphs.cpp
     src/map/generator/generators/BraidedRiverGenerator.cpp
     src/map/generator/generators/FortsGenerator.cpp
     src/map/generator/generators/BraidedDeltaGenerator.cpp
@@ -3229,6 +3234,7 @@ set(GLOB2_WEB_SOURCES
     src/map/generator/generators/KarstTowersGenerator.cpp
     src/map/generator/generators/HoneycombIsleGenerator.cpp
     src/map/generator/generators/EmojiGenerator.cpp
+    src/map/generator/generators/EmojiGlyphs.cpp
     src/map/generator/generators/BraidedRiverGenerator.cpp
     src/map/generator/generators/FortsGenerator.cpp
     src/map/generator/generators/BraidedDeltaGenerator.cpp
@@ -3725,6 +3731,7 @@ set(GLOB2_WEB_STRICT_NUMERIC_SOURCES
     src/map/generator/generators/KarstTowersGenerator.cpp
     src/map/generator/generators/HoneycombIsleGenerator.cpp
     src/map/generator/generators/EmojiGenerator.cpp
+    src/map/generator/generators/EmojiGlyphs.cpp
     src/map/generator/generators/BraidedRiverGenerator.cpp
     src/map/generator/generators/FortsGenerator.cpp
     src/map/generator/generators/BraidedDeltaGenerator.cpp
@@ -4309,6 +4316,7 @@ set(GLOB2_CORE_EXCLUDED_SOURCES
     src/map/generator/generators/KarstTowersGenerator.cpp
     src/map/generator/generators/HoneycombIsleGenerator.cpp
     src/map/generator/generators/EmojiGenerator.cpp
+    src/map/generator/generators/EmojiGlyphs.cpp
     src/map/generator/generators/BraidedRiverGenerator.cpp
     src/map/generator/generators/BraidedDeltaGenerator.cpp
     src/map/generator/generators/BreachableHighlandsGenerator.cpp
