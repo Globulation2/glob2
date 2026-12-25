@@ -473,7 +473,7 @@ inline void hedgerowContracts()
 	GenerationService service;
 	D request;
 	request.setMethodDefaults(definition.legacyId);
-	REQUIRE((request.option("field-size") == 48 && request.option("existing-gateways") == 25 &&
+	REQUIRE((request.option("field-size") == 48 && request.option("existing-gateways") == 50 &&
 		   request.option("gate-width") == 4 && request.option("fords") == 1 &&
 		   request.option("wheat-fields") == 1));
 	request.wDec = 8;

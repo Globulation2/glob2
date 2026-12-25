@@ -53,10 +53,12 @@ enum class Field : unsigned char
 	Orchard, // fruit in rows
 	Quarry,  // bare earth round an outcrop with stone at its foot
 	Pond,    // a larger pond with wheat and wood on its shore
+	Paddock, // a home's own water meadow, through the gate ahead of its farmstead: the same for all
 	Count
 };
 const char *const kFieldNames[] = {"home",    "wheat",  "meadow", "copse",
-								   "pasture", "orchard", "quarry", "pond"};
+								   "pasture", "orchard", "quarry", "pond",
+								   "paddock"};
 
 // The farmstead's precinct: the square round a home field's centre, this many tiles each way, that
 // every colony gets identically. Lanes stop at its edge and nothing else is drawn inside it.
@@ -69,18 +71,29 @@ constexpr int kMeadowShare = 4;
 constexpr int kWheatWeights[] = {12, 26, 42};
 constexpr int kCopseWeight = 20, kPastureWeight = 18, kOrchardWeight = 14, kQuarryWeight = 14,
 			  kPondWeight = 16;
-// Home crops kept at 0% abundance, and what the amounts scale on top of them.
-// What a field is worth as food to the homes round it, per tile, when the deal is balanced: loam
-// under wheat, a brook's wheat band, a pond meadow's shore, a copse pond's glades.
-constexpr int kWheatFood = 8, kMeadowFood = 3, kPondFood = 3, kCopseFood = 1;
+// What a field is worth as food to the homes round it, per tile, when the deal is balanced.
+// Measured over four-AI games: what feeds a colony past its farmstead is ground a pond or the brook
+// waters. A wheat field or a copse beside a home made no difference to it.
+constexpr int kMeadowFood = 3, kPondFood = 3;
 // The walk at which a field is worth half as much to a home (the worth falls with its cube, so
 // the fields beside a home decide its share), and the most swaps a deal is given.
 constexpr int kFoodReach = 40, kDealSwaps = 16;
 // The kitchen garden: a block of wheat on plain grass beside the swarm, inside what a colony sees
 // at the start, with open grass between the two for its first inn.
 constexpr int kGardenWheat = 24;
+// Home crops kept at 0% abundance, and what the amounts scale on top of them.
 constexpr int kHomeWheat = 48, kHomeWood = 24, kHomeWheatExtra = 32, kHomeWoodExtra = 16;
 constexpr int kHomeStone = 3, kCroftStone = 4;
+// The farthest a swarm may be from its wheat bed, in walked tiles.
+constexpr int kBedWalk = 16;
+// The paddock's pond and the wheat round it.
+constexpr int kPaddockWheat = 72;
+// Rival homes are placed this many walked tiles apart where the country allows: a warrior that
+// turns hungry more than about 88 tiles from food dies on the road, and homes farther apart than
+// that fight a war of stragglers that no one wins.
+constexpr int kRivalWalk = 85, kRivalNearest = 60;
+// A wheat field's ridge and furrow: loam strips this many vertices wide, parted by bare baulks.
+constexpr int kRidge = 6, kBaulk = 4, kHeadland = 4, kStackyard = 5;
 
 struct Plot
 {
@@ -91,6 +104,8 @@ struct Plot
 	bool fill = false;
 	// A dry plot is finite: it is planted whether or not anything will regrow there.
 	bool dry = false;
+	// A ridge's wheat also stands on the tiles where its loam meets the bare baulk.
+	bool seam = false;
 	int team = -1;
 };
 struct FruitSeed
@@ -126,7 +141,7 @@ struct Layout
 enum FarmsteadDesign
 {
 	PondFront,   // a round pond ahead of the yard, the wheat bed on its left and the woodlot on its right
-	LongGarden,  // a ditch across the front, a long wheat bed beyond it, a woodlot either side of the yard
+	LongGarden,  // a long wheat bed ahead of the yard, a ditch beyond it and the woodlot beyond that, a paved causeway through all three
 	TwinPonds,   // a pond in each front corner, the wheat bed between them, woodlots along the sides
 	Courtyard,   // a broad yard, the pond in one front corner, the wheat bed beside it, the woodlot beyond
 	kFarmsteadDesigns
@@ -153,13 +168,15 @@ char farmsteadAt(int design, int a, int b)
 			return 't';
 		break;
 	case LongGarden:
-		if (std::abs(a) <= 3 && side <= 6)
+		// The bed lies on the yard's side of the water. Beyond the ditch it starved colonies: a
+		// 27-tile walk round a full-width ditch whose ends the woodlots grew across.
+		if ((std::abs(a) <= 3 && side <= 6) || (a >= 2 && a <= 15 && side <= 1))
 			return 'y';
-		if (a >= 7 && a <= 9 && side <= 11)
+		if (a >= 10 && a <= 11 && side >= 3 && side <= 11)
 			return 'p';
-		if (a >= 11 && a <= 14 && side <= 13)
+		if (a >= 5 && a <= 8 && side >= 3 && side <= 13)
 			return 'w';
-		if (a >= 3 && a <= 5 && side >= 8 && side <= 14)
+		if (a >= 13 && a <= 15 && side >= 3 && side <= 11)
 			return 't';
 		break;
 	case TwinPonds:
@@ -186,7 +203,7 @@ char farmsteadAt(int design, int a, int b)
 	return 0;
 }
 // Where each design's water is, for the validator's pond check.
-constexpr int kFarmsteadWell[kFarmsteadDesigns][2] = {{10, 0}, {8, 0}, {9, 9}, {10, -9}};
+constexpr int kFarmsteadWell[kFarmsteadDesigns][2] = {{10, 0}, {10, 6}, {9, 9}, {10, -9}};
 
 // A farmstead offset (a ahead of the yard, b to its right) as a map offset, by quarter turns.
 std::pair<int, int> turned(int facing, int a, int b)
@@ -331,36 +348,6 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		gateAcross[e] = {-(b.y - a.y) / length, (b.x - a.x) / length};
 	}
 
-	// Hedges: every boundary, three vertices thick so the hedge draws as one mass, less the gates.
-	// A gate is cut right across the hedge, however the boundary slants.
-	L.hedge = rasterizeBoundaries(g, everyEdge, 1);
-	// `gateway` is the ground kept clear round every gate, laned or not.
-	std::vector<unsigned char> gateZone(n, 0), gateway;
-	{
-		std::vector<unsigned char> cut(n, 0), mouth(n, 0), every(n, 0);
-		for (int e = 0; e < int(g.edges.size()); ++e)
-			if (open[e])
-			{
-				// A laned gate is never narrower than its lane.
-				const double radius = laned[e] ? std::max(o.gateWidth / 2.0, 2.0) : o.gateWidth / 2.0;
-				const ShapePoint p = gateAt[e], across = gateAcross[e];
-				strokePath(cut, t,
-						   {{p.x - across.x * 3.5, p.y - across.y * 3.5, radius},
-							{p.x + across.x * 3.5, p.y + across.y * 3.5, radius}});
-				every[t.at(int(p.x), int(p.y))] = 1;
-				if (laned[e])
-					mouth[t.at(int(p.x), int(p.y))] = 1;
-			}
-		gateway = dilateRound(t, every, o.gateWidth / 2.0 + 3.0);
-		const std::vector<unsigned char> zone = dilateRound(t, mouth, o.gateWidth / 2.0 + 6.0);
-		for (int i = 0; i < n; ++i)
-		{
-			if (cut[i])
-				L.hedge[i] = 0;
-			gateZone[i] = zone[i];
-		}
-	}
-
 	// The brook: one bed right round the torus, the candidate that keeps farthest from the
 	// fields' middles, so as many fields as possible can hold a farmstead.
 	std::vector<unsigned char> water(n, 0);
@@ -400,17 +387,87 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		}
 		L.telemetry.measure("hedgerow.brook.fields-crossed", bestCost);
 	}
-	for (int i = 0; i < n; ++i)
-		if (water[i])
-			L.hedge[i] = 0;
 
-	// Which fields can hold a farmstead: the precinct clear of the brook.
+	// Hedges: every boundary, three vertices thick so the hedge draws as one mass, less the gates.
+	// A gate is cut right across the hedge, however the boundary slants; a corner gate opens the
+	// crossroads where four hedges meet. The hedges are cut once to place the homes and again when
+	// the homes have opened and closed their own gates.
+	// `gateway` is the ground kept clear round every gate, laned or not.
+	std::vector<ShapePoint> cornerGates;
+	std::vector<unsigned char> gateZone(n, 0), gateway;
+	const auto cutHedges = [&]
+	{
+		L.hedge = rasterizeBoundaries(g, everyEdge, 1);
+		std::vector<unsigned char> cut(n, 0), mouth(n, 0), every(n, 0);
+		for (int e = 0; e < int(g.edges.size()); ++e)
+			if (open[e])
+			{
+				// A laned gate is never narrower than its lane.
+				const double radius = laned[e] ? std::max(o.gateWidth / 2.0, 2.0) : o.gateWidth / 2.0;
+				const ShapePoint p = gateAt[e], across = gateAcross[e];
+				strokePath(cut, t,
+						   {{p.x - across.x * 3.5, p.y - across.y * 3.5, radius},
+							{p.x + across.x * 3.5, p.y + across.y * 3.5, radius}});
+				every[t.at(int(p.x), int(p.y))] = 1;
+				if (laned[e])
+					mouth[t.at(int(p.x), int(p.y))] = 1;
+			}
+		for (const ShapePoint &p : cornerGates)
+		{
+			const double radius = o.gateWidth / 2.0 + 2.5;
+			strokePath(cut, t, {{p.x - 0.5, p.y, radius}, {p.x + 0.5, p.y, radius}});
+			every[t.at(int(p.x), int(p.y))] = 1;
+		}
+		gateway = dilateRound(t, every, o.gateWidth / 2.0 + 3.0);
+		gateZone = dilateRound(t, mouth, o.gateWidth / 2.0 + 6.0);
+		for (int i = 0; i < n; ++i)
+			if (cut[i] || water[i])
+				L.hedge[i] = 0;
+	};
+	cutHedges();
+
+	// The farmstead's design and facing, the same for every home; and the field ahead of each
+	// field in that facing, which a home takes as its paddock.
+	L.facing = int(c.bounded("hedgerow-farmstead", 4));
+	L.farmstead = int(c.bounded("hedgerow-farmstead", kFarmsteadDesigns));
+	L.telemetry.measure("hedgerow.farmstead.facing", L.facing);
+	L.telemetry.choice("hedgerow.farmstead.design", kFarmsteadNames[L.farmstead]);
+	std::vector<int> aheadEdge(cells, -1);
+	{
+		const auto [fx, fy] = turned(L.facing, 1, 0);
+		for (int cell = 0; cell < cells; ++cell)
+		{
+			double best = -1e300;
+			for (int edge : g.cells[cell].edges)
+			{
+				const double dx = t.offsetX(g.centreTileX(cell), int(gateAt[edge].x)),
+							 dy = t.offsetY(g.centreTileY(cell), int(gateAt[edge].y));
+				const double along = dx * fx + dy * fy;
+				if (along > best && g.other(edge, cell) != cell)
+				{
+					best = along;
+					aheadEdge[cell] = edge;
+				}
+			}
+		}
+	}
+	// A small country has no fields to spare for paddocks.
+	const bool paddocks = cells >= 3 * teams;
+	if (!paddocks)
+		L.telemetry.fallback("hedgerow.paddocks.dropped",
+							 "Too few fields for every home to have a paddock.");
+
+	// Which fields can hold a farmstead: the precinct clear of the brook, and the paddock ahead of
+	// it clear of the brook too, so that no home's paddock is richer than another's.
 	std::vector<int> waterTiles(cells, 0), cellTiles(cells, 0);
 	for (int i = 0; i < n; ++i)
 	{
 		++cellTiles[L.cell[i]];
 		waterTiles[L.cell[i]] += water[i];
 	}
+	std::vector<unsigned char> brookField(cells, 0);
+	for (int cell = 0; cell < cells; ++cell)
+		brookField[cell] = waterTiles[cell] * 100 >= cellTiles[cell] * kMeadowShare;
 	std::vector<unsigned char> homeable(cells, 1);
 	for (int cell = 0; cell < cells; ++cell)
 	{
@@ -419,6 +476,8 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 			for (int dx = -kPrecinct - 2; dx <= kPrecinct + 2 && homeable[cell]; ++dx)
 				if (water[t.at(x + dx, y + dy)] || L.hedge[t.at(x + dx, y + dy)])
 					homeable[cell] = 0;
+		if (paddocks && (aheadEdge[cell] < 0 || waterTiles[g.other(aheadEdge[cell], cell)] > 0))
+			homeable[cell] = 0;
 	}
 	const int homeableCount = int(std::count(homeable.begin(), homeable.end(), 1));
 	L.telemetry.measure("hedgerow.fields", cells);
@@ -430,76 +489,245 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		return L;
 	}
 
-	// Homes. Farthest-point spreading proposes one arrangement per first field; the arrangement
-	// with the most even walking territory and contact is kept (the hedges and gates as drawn; the
-	// brook's fords are laid later, so it is walked through here). Then the sites are dealt.
+	// The walk from field to field when every gate on the way is open: across a boundary, or
+	// through the crossroads where four fields meet. Rival homes are placed by it, and the gates
+	// along it are then opened.
+	struct Step
+	{
+		int cell, edge, corner;
+	};
+	std::vector<std::vector<Step>> steps(cells);
+	std::vector<std::vector<int>> walk(cells, std::vector<int>(cells, INT_MAX / 4));
+	std::vector<std::vector<Step>> first(cells, std::vector<Step>(cells, Step{-1, -1, -1}));
+	{
+		const auto pitch = [&](int a, int b)
+		{
+			return int(std::lround(std::hypot(t.offsetX(g.centreTileX(a), g.centreTileX(b)),
+											  t.offsetY(g.centreTileY(a), g.centreTileY(b)))));
+		};
+		const auto joined = [&](int a, int b)
+		{
+			for (const Step &step : steps[a])
+				if (step.cell == b)
+					return true;
+			return false;
+		};
+		for (int e = 0; e < int(g.edges.size()); ++e)
+		{
+			const int a = g.edges[e].cells[0], b = g.edges[e].cells[1];
+			if (a == b || joined(a, b))
+				continue;
+			steps[a].push_back({b, e, -1});
+			steps[b].push_back({a, e, -1});
+		}
+		std::vector<std::vector<int>> cornerCells(g.corners.size());
+		for (int cell = 0; cell < cells; ++cell)
+			for (int corner : g.cells[cell].corners)
+				cornerCells[corner].push_back(cell);
+		for (int corner = 0; corner < int(cornerCells.size()); ++corner)
+			for (int a : cornerCells[corner])
+				for (int b : cornerCells[corner])
+					if (a != b && !joined(a, b))
+						steps[a].push_back({b, -1, corner});
+		for (int a = 0; a < cells; ++a)
+		{
+			walk[a][a] = 0;
+			for (const Step &step : steps[a])
+				if (const int d = pitch(a, step.cell); d < walk[a][step.cell])
+				{
+					walk[a][step.cell] = d;
+					first[a][step.cell] = step;
+				}
+		}
+		for (int via = 0; via < cells; ++via)
+			for (int a = 0; a < cells; ++a)
+				for (int b = 0; b < cells; ++b)
+					if (walk[a][via] + walk[via][b] < walk[a][b])
+					{
+						walk[a][b] = walk[a][via] + walk[via][b];
+						first[a][b] = first[a][via];
+					}
+	}
+
+	// Homes. Arrangements are proposed two ways: farthest-point spreading from each field, and
+	// clusters grown at random so that each new home stands about a rival's walk from one already
+	// placed. The arrangement kept puts every home's nearest rival nearest that walk, gives every
+	// home the same number of brook meadows through its laned gates, the same number of near
+	// rivals, and the most even walking territory. Then the sites are dealt.
 	{
 		std::vector<int> firsts;
 		for (int cell = 0; cell < cells; ++cell)
 			if (homeable[cell])
 				firsts.push_back(cell);
-		const int first = firsts[c.bounded("hedgerow-homes", std::uint32_t(firsts.size()))];
-		L.starts = spreadHomes(g, homeable, first, teams);
-		if (teams > 1 && teams < homeableCount)
+		const auto fits = [&](const std::vector<int> &sites)
 		{
-			TerrainSketch skeleton(n, GRASS);
-			for (int i = 0; i < n; ++i)
-				if (L.hedge[i])
-					skeleton[i] = HEDGE;
-			const std::vector<unsigned char> walkable = walkableTiles(skeleton, t);
-			std::vector<int> samples, origins(cells, 0);
-			for (int y = 2; y < t.h; y += 4)
-				for (int x = 2; x < t.w; x += 4)
-					if (walkable[t.at(x, y)])
-						samples.push_back(t.at(x, y));
-			std::vector<std::vector<int>> distance(cells);
-			for (int cell = 0; cell < cells; ++cell)
-			{
-				origins[cell] = centreTile(cell);
-				if (homeable[cell])
-					distance[cell] = stepsFrom(t, tileMask(t, {origins[cell]}), walkable);
-			}
-			const auto separation = [&](const std::vector<int> &sites)
-			{
-				long long closest = LLONG_MAX;
-				for (size_t a = 0; a < sites.size(); ++a)
-					for (size_t b = a + 1; b < sites.size(); ++b)
-						closest = std::min(closest, g.distance2(sites[a], sites[b]));
-				return closest;
-			};
-			const long long minimumSpacing = separation(L.starts);
-			const HomeScore original = scoreHomes(distance, origins, samples, L.starts);
-			HomeScore best = original;
-			for (int candidateFirst : firsts)
-			{
-				if (candidateFirst == first)
-					continue;
-				const std::vector<int> candidate = spreadHomes(g, homeable, candidateFirst, teams);
-				if (candidate.empty() || separation(candidate) < minimumSpacing)
-					continue;
-				const HomeScore score = scoreHomes(distance, origins, samples, candidate);
-				if (score > best)
+			if (int(sites.size()) != teams)
+				return false;
+			for (size_t a = 0; a < sites.size(); ++a)
+				for (size_t b = 0; b < sites.size(); ++b)
 				{
-					best = score;
-					L.starts = candidate;
+					if (a == b)
+						continue;
+					if (walk[sites[a]][sites[b]] < kRivalNearest)
+						return false;
+					if (!paddocks)
+						continue;
+					const int paddock = g.other(aheadEdge[sites[a]], sites[a]);
+					if (paddock == sites[b] ||
+						(a < b && paddock == g.other(aheadEdge[sites[b]], sites[b])))
+						return false;
 				}
-			}
-			L.telemetry.measure("hedgerow.homes.original-sampled-territory-ratio",
-								original[1] / 10000.0);
-			L.telemetry.measure("hedgerow.homes.selected-sampled-territory-ratio", best[1] / 10000.0);
-			L.telemetry.measure("hedgerow.homes.original-contact-ratio", original[2] / 10000.0);
-			L.telemetry.measure("hedgerow.homes.selected-contact-ratio", best[2] / 10000.0);
-			L.telemetry.choice("hedgerow.homes.selection", "walking-territory");
+			return true;
+		};
+		const auto meadowGates = [&](int home)
+		{
+			int count = 0;
+			for (int edge : g.cells[home].edges)
+				count += laned[edge] && brookField[g.other(edge, home)];
+			return count;
+		};
+		TerrainSketch skeleton(n, GRASS);
+		for (int i = 0; i < n; ++i)
+			if (L.hedge[i])
+				skeleton[i] = HEDGE;
+		const std::vector<unsigned char> walkable = walkableTiles(skeleton, t);
+		std::vector<int> samples, origins(cells, 0);
+		for (int y = 2; y < t.h; y += 4)
+			for (int x = 2; x < t.w; x += 4)
+				if (walkable[t.at(x, y)])
+					samples.push_back(t.at(x, y));
+		std::vector<std::vector<int>> distance(cells);
+		for (int cell = 0; cell < cells; ++cell)
+		{
+			origins[cell] = centreTile(cell);
+			if (homeable[cell])
+				distance[cell] = stepsFrom(t, tileMask(t, {origins[cell]}), walkable);
 		}
-		else
-			L.telemetry.choice("hedgerow.homes.selection",
-							   teams == 1 ? "single-colony" : "all-fields");
+		// Lower is better.
+		const auto cost = [&](const std::vector<int> &sites)
+		{
+			if (teams == 1)
+				return 0;
+			int offTarget = 0, meadowMin = INT_MAX, meadowMax = 0, nearMin = INT_MAX, nearMax = 0;
+			int walkMin = INT_MAX, walkMax = 0;
+			for (int a : sites)
+			{
+				int nearest = INT_MAX, near = 0;
+				for (int b : sites)
+					if (a != b)
+						nearest = std::min(nearest, walk[a][b]);
+				for (int b : sites)
+					near += a != b && walk[a][b] <= nearest + nearest / 5;
+				offTarget += std::abs(nearest - kRivalWalk);
+				walkMin = std::min(walkMin, nearest);
+				walkMax = std::max(walkMax, nearest);
+				const int meadows = meadowGates(a);
+				meadowMin = std::min(meadowMin, meadows);
+				meadowMax = std::max(meadowMax, meadows);
+				nearMin = std::min(nearMin, near);
+				nearMax = std::max(nearMax, near);
+			}
+			// A home hemmed in by other homes, their paddocks and the brook has no field to take.
+			std::vector<unsigned char> spoken(cells, 0);
+			for (int a : sites)
+			{
+				spoken[a] = 1;
+				if (paddocks)
+					spoken[g.other(aheadEdge[a], a)] = 1;
+			}
+			int hemmed = 0;
+			for (int a : sites)
+			{
+				int free = 0;
+				for (const Step &step : steps[a])
+					free += step.edge >= 0 && !spoken[step.cell] && !brookField[step.cell];
+				hemmed += std::max(0, 2 - free);
+			}
+			const HomeScore score = scoreHomes(distance, origins, samples, sites);
+			return hemmed * 6000 + offTarget * 100 / teams + (walkMax - walkMin) * 60 + (meadowMax - meadowMin) * 4000 + (nearMax - nearMin) * 2500 +
+				   (10000 - score[1]) / 4;
+		};
+		std::vector<std::vector<int>> candidates;
+		for (int candidateFirst : firsts)
+			candidates.push_back(spreadHomes(g, homeable, candidateFirst, teams));
+		const int clusters = teams == 1 ? 0 : 160;
+		for (int round = 0; round < clusters; ++round)
+		{
+			std::vector<int> sites{firsts[c.bounded("hedgerow-homes", std::uint32_t(firsts.size()))]};
+			while (int(sites.size()) < teams)
+			{
+				// The fields whose nearest placed home is closest to a rival's walk away.
+				std::vector<int> next;
+				int best = INT_MAX;
+				for (int cell : firsts)
+				{
+					int nearest = INT_MAX;
+					for (int site : sites)
+						nearest = std::min(nearest, walk[cell][site]);
+					if (nearest < kRivalNearest)
+						continue;
+					const int off = std::abs(nearest - kRivalWalk) / 8;
+					if (off < best)
+					{
+						best = off;
+						next.clear();
+					}
+					if (off == best)
+						next.push_back(cell);
+				}
+				if (next.empty())
+					break;
+				sites.push_back(next[c.bounded("hedgerow-homes", std::uint32_t(next.size()))]);
+			}
+			candidates.push_back(std::move(sites));
+		}
+		int bestCost = INT_MAX;
+		for (const std::vector<int> &candidate : candidates)
+		{
+			if (!fits(candidate))
+				continue;
+			const int candidateCost = cost(candidate);
+			if (candidateCost < bestCost)
+			{
+				bestCost = candidateCost;
+				L.starts = candidate;
+			}
+		}
+		if (L.starts.empty())
+		{
+			// Nothing kept every rule (a crowded country): spread the homes as far as they go.
+			L.starts = spreadHomes(g, homeable, firsts[0], teams);
+			L.telemetry.fallback("hedgerow.homes.crowded",
+								 "No arrangement kept the homes apart with a paddock each.");
+			if (L.starts.empty())
+			{
+				L.homesDidNotFit = true;
+				L.failure = "Too few fields can hold a farmstead; increase map size or reduce colonies.";
+				return L;
+			}
+		}
+		int nearestMin = INT_MAX, nearestMax = 0;
+		for (int a : L.starts)
+		{
+			int nearest = INT_MAX;
+			for (int b : L.starts)
+				if (a != b)
+					nearest = std::min(nearest, walk[a][b]);
+			if (teams > 1)
+			{
+				nearestMin = std::min(nearestMin, nearest);
+				nearestMax = std::max(nearestMax, nearest);
+			}
+		}
+		if (teams > 1)
+		{
+			const HomeScore score = scoreHomes(distance, origins, samples, L.starts);
+			L.telemetry.measure("hedgerow.homes.rival-walk.least", nearestMin);
+			L.telemetry.measure("hedgerow.homes.rival-walk.most", nearestMax);
+			L.telemetry.measure("hedgerow.homes.selected-sampled-territory-ratio", score[1] / 10000.0);
+		}
 		dealStarts(c, L.starts);
 	}
-	L.facing = int(c.bounded("hedgerow-farmstead", 4));
-	L.farmstead = int(c.bounded("hedgerow-farmstead", kFarmsteadDesigns));
-	L.telemetry.measure("hedgerow.farmstead.facing", L.facing);
-	L.telemetry.choice("hedgerow.farmstead.design", kFarmsteadNames[L.farmstead]);
 	L.kind.assign(cells, Field::Count);
 	L.homeOf.assign(n, -1);
 	std::vector<int> teamOf(cells, -1);
@@ -508,6 +736,115 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		L.kind[L.starts[k]] = Field::Home;
 		teamOf[L.starts[k]] = k;
 	}
+	// The kinds the homes decide. Fields the brook runs through are water meadows. Each home takes
+	// the field ahead of its farmstead as its paddock, through a laned gate. Any plain gate from a
+	// home straight into a brook meadow is shut: a meadow through the gate was worth two fifths of
+	// a colony, and the brook cannot be shared out evenly. The gates on the way to each home's
+	// nearest rivals are opened. Then every home takes the same kinds beside it, slot by slot,
+	// from its free neighbours, opening a gate to one where it has none.
+	for (int cell = 0; cell < cells; ++cell)
+		if (L.kind[cell] == Field::Count && brookField[cell])
+			L.kind[cell] = Field::Meadow;
+	{
+		int paddockCount = 0;
+		if (paddocks)
+			for (int k = 0; k < teams; ++k)
+			{
+				const int edge = aheadEdge[L.starts[k]], paddock = g.other(edge, L.starts[k]);
+				if (L.kind[paddock] != Field::Count)
+					continue;
+				L.kind[paddock] = Field::Paddock;
+				open[edge] = laned[edge] = 1;
+				++paddockCount;
+			}
+		L.telemetry.measure("hedgerow.paddocks", paddockCount);
+		int shut = 0;
+		for (int k = 0; k < teams; ++k)
+			for (int edge : g.cells[L.starts[k]].edges)
+				if (open[edge] && !laned[edge] && L.kind[g.other(edge, L.starts[k])] == Field::Meadow)
+				{
+					open[edge] = 0;
+					++shut;
+				}
+		L.telemetry.measure("hedgerow.gateways.shut-on-meadows", shut);
+		std::vector<unsigned char> crossroads(g.corners.size(), 0);
+		for (int a : L.starts)
+		{
+			int nearest = INT_MAX;
+			for (int b : L.starts)
+				if (a != b)
+					nearest = std::min(nearest, walk[a][b]);
+			for (int b : L.starts)
+			{
+				if (a == b || walk[a][b] > nearest + nearest / 20)
+					continue;
+				for (int at = a; at != b;)
+				{
+					const Step step = first[at][b];
+					if (step.cell < 0)
+						break;
+					if (step.edge >= 0)
+						open[step.edge] = 1;
+					else
+						crossroads[step.corner] = 1;
+					at = step.cell;
+				}
+			}
+		}
+		for (int corner = 0; corner < int(crossroads.size()); ++corner)
+			if (crossroads[corner])
+				cornerGates.push_back(tilePoint(g.corners[corner]));
+		L.telemetry.measure("hedgerow.gateways.crossroads", cornerGates.size());
+
+		const Field slots[] = {Field::Wheat, Field::Copse, Field::Pasture};
+		int filled = 0;
+		for (const Field slot : slots)
+		{
+			std::vector<int> taken, opened;
+			bool every = true;
+			for (int k = 0; k < teams && every; ++k)
+			{
+				const int home = L.starts[k];
+				int best = -1, bestRank = INT_MAX, bestEdge = -1;
+				for (int edge : g.cells[home].edges)
+				{
+					const int next = g.other(edge, home);
+					if (L.kind[next] != Field::Count)
+						continue;
+					const int rank = (laned[edge] ? 0 : open[edge] ? 1 : 2) * cells + next;
+					if (rank < bestRank)
+					{
+						bestRank = rank;
+						best = next;
+						bestEdge = edge;
+					}
+				}
+				if (best < 0)
+				{
+					every = false;
+					break;
+				}
+				L.kind[best] = slot;
+				taken.push_back(best);
+				if (!open[bestEdge])
+				{
+					open[bestEdge] = 1;
+					opened.push_back(bestEdge);
+				}
+			}
+			if (!every)
+			{
+				for (int cell : taken)
+					L.kind[cell] = Field::Count;
+				for (int edge : opened)
+					open[edge] = 0;
+				break;
+			}
+			++filled;
+		}
+		L.telemetry.measure("hedgerow.homes.neighbour-kinds", filled);
+	}
+	cutHedges();
 	// The precinct of each home, and each vertex's farmstead offset inside it.
 	std::vector<unsigned char> precinct(n, 0);
 	for (int k = 0; k < teams; ++k)
@@ -741,11 +1078,9 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 			double food = 0;
 			for (int cell = 0; cell < cells; ++cell)
 			{
-				const int worth = kind[cell] == Field::Wheat	? kWheatFood
-								  : kind[cell] == Field::Meadow ? kMeadowFood
-								  : kind[cell] == Field::Pond	? kPondFood
-								  : kind[cell] == Field::Copse	? kCopseFood
-																: 0;
+				const int worth = kind[cell] == Field::Meadow ? kMeadowFood
+								  : kind[cell] == Field::Pond || kind[cell] == Field::Paddock ? kPondFood
+								  : 0;
 				const int d = fieldWalk[k][cell];
 				if (worth == 0 || d < 0)
 					continue;
@@ -758,60 +1093,7 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		return most > 0 ? least / most : 1.0;
 	};
 
-	// The kinds. Fields the brook runs through are water meadows. Every home then takes the same
-	// kinds beside it, slot by slot, from its free neighbours (those through a gate first); a meadow
-	// already beside a home is its wheat. The rest are dealt from a shuffled deck.
-	for (int cell = 0; cell < cells; ++cell)
-		if (L.kind[cell] == Field::Count && waterTiles[cell] * 100 >= cellTiles[cell] * kMeadowShare)
-			L.kind[cell] = Field::Meadow;
-	std::vector<unsigned char> besideHome(cells, 0);
-	{
-		const Field slots[] = {Field::Wheat, Field::Copse, Field::Pasture};
-		int filled = 0;
-		for (const Field slot : slots)
-		{
-			std::vector<int> taken;
-			bool every = true;
-			for (int k = 0; k < teams && every; ++k)
-			{
-				const int home = L.starts[k];
-				bool has = false;
-				int best = -1, bestRank = INT_MAX;
-				for (int edge : g.cells[home].edges)
-				{
-					const int next = g.other(edge, home);
-					if (L.kind[next] != Field::Count)
-						continue;
-					const int rank = (laned[edge] ? 0 : open[edge] ? 1 : 2) * cells + next;
-					if (rank < bestRank)
-					{
-						bestRank = rank;
-						best = next;
-					}
-				}
-				if (has)
-					continue;
-				if (best < 0)
-				{
-					every = false;
-					break;
-				}
-				L.kind[best] = slot;
-				taken.push_back(best);
-			}
-			if (!every)
-			{
-				for (int cell : taken)
-					L.kind[cell] = Field::Count;
-				break;
-			}
-			++filled;
-		}
-		L.telemetry.measure("hedgerow.homes.neighbour-kinds", filled);
-		for (int k = 0; k < teams; ++k)
-			for (int edge : g.cells[L.starts[k]].edges)
-				besideHome[g.other(edge, L.starts[k])] = 1;
-	}
+	// The rest of the kinds are dealt from a shuffled deck.
 	{
 		std::vector<int> remaining;
 		for (int cell = 0; cell < cells; ++cell)
@@ -904,7 +1186,16 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 	const std::vector<int> stands = periodicNoise(t.w, t.h, 11, c.stream("hedgerow-stands"));
 	L.knoll.assign(n, 0);
 	L.trees.assign(n, 0);
-	std::vector<unsigned char> pond(n, 0), loam(n, 0), dirt(n, 0), spur(n, 0);
+	std::vector<unsigned char> pond(n, 0), dirt(n, 0), spur(n, 0);
+	// A wheat field is drawn by vertex: those with open ground on all four sides.
+	std::vector<unsigned char> fieldVertex(n, 0), ridge(n, 0), baulk(n, 0), stackyard(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		const int x = t.remainderX(i), y = i / t.w;
+		fieldVertex[i] = openGround[i] && openGround[t.at(x - 1, y)] && openGround[t.at(x, y - 1)] &&
+						 openGround[t.at(x - 1, y - 1)];
+	}
+
 	std::vector<std::vector<int>> tilesOf(cells);
 	for (int i = 0; i < n; ++i)
 		tilesOf[L.cell[i]].push_back(i);
@@ -925,14 +1216,34 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		{
 		case Field::Wheat:
 		{
+			// Ridge and furrow. Loam strips under wheat, parted by bare baulks wide enough to
+			// build on, inside a bare headland, with a paved stackyard in the middle. A solid
+			// block of wheat on loam fed no one: nothing can be built on a crop or where loam
+			// meets grass, so a colony could neither stand in the field nor reach past its rim.
+			// The strips run in from the side the field is entered by.
+			const int cx = g.centreTileX(cell), cy = g.centreTileY(cell);
+			const int gx = t.remainderX(L.access[cell]), gy = L.access[cell] / t.w;
+			const bool alongX = std::abs(t.offsetX(cx, gx)) > std::abs(t.offsetY(cy, gy));
+			for (int i : tilesOf[cell])
+			{
+				if (!fieldVertex[i])
+					continue;
+				const int dx = t.offsetX(cx, t.remainderX(i)), dy = t.offsetY(cy, i / t.w);
+				if (std::abs(dx) <= kStackyard && std::abs(dy) <= kStackyard)
+					stackyard[i] = 1;
+				else if (fromHedge[i] <= kHeadland)
+					baulk[i] = 1;
+				else if (((alongX ? dy : dx) + 900 * (kRidge + kBaulk)) % (kRidge + kBaulk) < kRidge)
+					ridge[i] = 1;
+				else
+					baulk[i] = 1;
+			}
 			Plot p;
 			p.fill = true;
+			p.seam = true;
 			for (int i : tilesOf[cell])
-				if (openGround[i] && fromHedge[i] > 2 && room[i] > 1)
-				{
-					loam[i] = 1;
+				if (openGround[i])
 					p.tiles.push_back(i);
-				}
 			L.plots.push_back(std::move(p));
 			break;
 		}
@@ -1044,6 +1355,29 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 			L.plots.push_back(std::move(wood));
 			break;
 		}
+		case Field::Paddock:
+		{
+			// The same in every home's paddock: a round pond with wheat on plain grass all round
+			// it, and open grass beyond for inns and a second swarm.
+			if (space < 7)
+			{
+				L.telemetry.fallback("hedgerow.paddock.cramped", "A paddock had no room for its pond.",
+									 cell);
+				break;
+			}
+			Plot wheat;
+			wheat.extra = kPaddockWheat;
+			for (int i : tilesOf[cell])
+			{
+				const std::int64_t d = near2(i, sx, sy);
+				if (d <= 20)
+					pond[i] = 1;
+				else if (openGround[i] && room[i] > 1 && d >= 36 && d <= 110)
+					wheat.tiles.push_back(i);
+			}
+			L.plots.push_back(std::move(wheat));
+			break;
+		}
 		default:
 			break;
 		}
@@ -1125,11 +1459,12 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 										 pondVertices = tileCorners(t, pond),
 										 spurVertices = dilate(t, spur, 1);
 		const std::vector<unsigned char> bedVertices = tileCorners(t, bed);
-		std::vector<unsigned char> loamVertices = erode(t, tileCorners(t, loam), 1),
+		std::vector<unsigned char> loamVertices = ridge,
 										 dirtVertices = erode(t, tileCorners(t, dirt), 1);
 		for (int i = 0; i < n; ++i)
 		{
 			loamVertices[i] = loamVertices[i] || bedVertices[i];
+			dirtVertices[i] = dirtVertices[i] || baulk[i];
 			if (L.terrain[i] != GRASS)
 				continue;
 			if (spurVertices[i] && !laneVerge[i])
@@ -1141,7 +1476,7 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 				L.terrain[i] = RIDGE_ROCK;
 			else if (pondVertices[i])
 				L.terrain[i] = WATER;
-			else if (yardVertices[i])
+			else if (yardVertices[i] || stackyard[i])
 				L.terrain[i] = TRAIL;
 			else if (loamVertices[i])
 				L.terrain[i] = LOAM;
@@ -1150,25 +1485,36 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		}
 	}
 
-	// Deposits stand only on tiles whose four corners can hold a crop.
+	// Deposits stand only on tiles whose four corners can hold a crop. A ridge's wheat also stands
+	// where its loam meets a baulk, so that it grows against ground an inn can be built on.
 	{
-		const auto cropCorner = [&](int i) { return L.terrain[i] == GRASS || L.terrain[i] == LOAM; };
-		std::vector<unsigned char> crop(n, 0);
-		for (int i = 0; i < n; ++i)
+		const auto count = [&](int i, TerrainType terrain)
 		{
 			const int x = t.remainderX(i), y = i / t.w;
-			crop[i] = cropCorner(i) && cropCorner(t.at(x + 1, y)) && cropCorner(t.at(x, y + 1)) &&
-					  cropCorner(t.at(x + 1, y + 1));
-		}
+			return (L.terrain[i] == terrain) + (L.terrain[t.at(x + 1, y)] == terrain) +
+				   (L.terrain[t.at(x, y + 1)] == terrain) + (L.terrain[t.at(x + 1, y + 1)] == terrain);
+		};
 		for (Plot &p : L.plots)
-			p.tiles.erase(std::remove_if(p.tiles.begin(), p.tiles.end(), [&](int i) { return !crop[i]; }),
+			p.tiles.erase(std::remove_if(p.tiles.begin(), p.tiles.end(),
+										 [&](int i)
+										 {
+											 const int loam = count(i, LOAM);
+											 if (p.seam)
+												 return loam < 2 || loam + count(i, DIRT) < 4;
+											 return loam + count(i, GRASS) < 4;
+										 }),
 						  p.tiles.end());
 	}
 	L.fertility = cropGrowthField(L.terrain, t);
-	// What the deal came to: the crop growth each home can walk to, in full-fertility tiles, on the
-	// finished ground. The deal is balanced on a guess made before the fields were drawn; this is
-	// the measure of it.
+	// What the placing and the deal came to: the crop growth that water gives within each home's
+	// walk, in full-fertility tiles, on the finished ground. Loam is left out: it feeds the wheat
+	// planted on it and nothing a colony can build beside.
 	{
+		TerrainSketch watered = L.terrain;
+		for (int i = 0; i < n; ++i)
+			if (watered[i] == LOAM)
+				watered[i] = DIRT;
+		const Fertility::Field growth = cropGrowthField(watered, t);
 		const std::vector<unsigned char> walkable = walkableTiles(L.terrain, t);
 		for (const int reach : {48, 96})
 		{
@@ -1179,15 +1525,47 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 					stepsFrom(t, tileMask(t, {centreTile(L.starts[k])}), walkable);
 				double yield = 0;
 				for (int i = 0; i < n; ++i)
-					if (steps[i] >= 0 && steps[i] <= reach &&
-						(L.terrain[i] == GRASS || L.terrain[i] == LOAM))
-						yield += L.fertility.at(t.remainderX(i), i / t.w) / 65536.0;
+					if (steps[i] >= 0 && steps[i] <= reach && L.terrain[i] == GRASS)
+						yield += growth.at(t.remainderX(i), i / t.w) / 65536.0;
 				least = std::min(least, yield);
 				most = std::max(most, yield);
 			}
-			const std::string key = "hedgerow.homes.yield-" + std::to_string(reach);
+			const std::string key = "hedgerow.homes.water-yield-" + std::to_string(reach);
 			L.telemetry.measure(key + ".least", least);
 			L.telemetry.measure(key + ".most", most);
+		}
+		// The walk from each swarm to its wheat bed, with the woodlot grown three tiles out and
+		// the kitchen garden left aside: a bed a colony cannot reach in a few steps starves it.
+		std::vector<unsigned char> crop(n, 0), wood(n, 0), bedSide(n, 0);
+		for (const Plot &p : L.plots)
+			if (p.team >= 0)
+				for (int i : p.tiles)
+					(p.resource == WOOD ? wood : crop)[i] = 1;
+		const std::vector<unsigned char> grown = dilate(t, wood, 3);
+		std::vector<unsigned char> clear = walkable;
+		for (int i = 0; i < n; ++i)
+			clear[i] = clear[i] && !grown[i] && !crop[i];
+		for (const Plot &p : L.plots)
+			if (p.team >= 0 && p.resource == WHEAT && !p.dry)
+				for (int i : p.tiles)
+					bedSide[i] = 1;
+		bedSide = dilate(t, bedSide, 1);
+		int bedWalk = 0;
+		for (int k = 0; k < teams; ++k)
+		{
+			const std::vector<int> steps = stepsFrom(
+				t, tileMask(t, {t.at(int(L.swarms[k].x), int(L.swarms[k].y))}), clear);
+			int nearest = INT_MAX;
+			for (int i = 0; i < n; ++i)
+				if (bedSide[i] && L.homeOf[i] == k && steps[i] >= 0)
+					nearest = std::min(nearest, steps[i]);
+			bedWalk = std::max(bedWalk, nearest);
+		}
+		L.telemetry.measure("hedgerow.farmstead.bed-walk", bedWalk);
+		if (bedWalk > kBedWalk)
+		{
+			L.failure = "A farmstead's wheat bed is too far from its swarm.";
+			return L;
 		}
 	}
 
@@ -1332,9 +1710,8 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 	c.telemetry.measure("hedgerow.stone.home", homeStone);
 	c.telemetry.measure("hedgerow.stone.crofts", croftStone);
 	int fruit = 0;
-	const int perTree = int(scaledCount(4, o.fruit));
-	if (perTree > 0)
-		for (const FruitSeed &f : L.fruit)
+	for (const FruitSeed &f : L.fruit)
+		if (const int perTree = int(scaledCount(4, o.fruit)); perTree > 0)
 		{
 			const auto eligible = [&](int i)
 			{
@@ -1405,9 +1782,9 @@ GeneratorDefinition hedgerowCountryDefinition()
 		false,
 		{GeneratorControl{"field-size", "Field size", 48, 80, 8, 48, ControlGroup::Layout}
 			 .withSearchRange(48, 64),
-		 GeneratorControl{"existing-gateways", "Existing gateways", 0, 100, 25, 25,
+		 GeneratorControl{"existing-gateways", "Existing gateways", 0, 100, 25, 50,
 						  ControlGroup::Layout}
-			 .withSearchRange(0, 50),
+			 .withSearchRange(25, 75),
 		 GeneratorControl{"gate-width", "Gate width", 3, 7, 1, 4, ControlGroup::Terrain}
 			 .withSearchRange(3, 6),
 		 GeneratorControl{"fords", "Fords", 0, 4, 1, 1, ControlGroup::Layout}.withSearchRange(0, 3),

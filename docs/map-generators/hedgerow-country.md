@@ -20,15 +20,19 @@ room) and which gates to hold.
   the late flank.
 - **Farmsteads.** Every colony starts in the same farmstead, drawn in the same facing: a paved
   yard on a drive, water, a loam wheat bed, a woodlot, an outcrop with stone on its face and a
-  kitchen garden of wheat beside the swarm. Each home's nearest free neighbours are a wheat field,
-  a copse and a pasture where the map has room.
+  kitchen garden of wheat beside the swarm. Through the gate it faces lies the colony's own
+  paddock, a water meadow with a pond, where the map has fields to spare.
+- **Neighbours.** Rival homes are placed about 85 walked tiles apart, with a gated road between
+  nearest rivals, so an army reaches its enemy before it goes hungry. Homes farther apart fought
+  wars of stragglers that nobody won.
 
 ## Field kinds
 
 | Kind | Ground | Gives |
 | --- | --- | --- |
 | Farmstead | Lush grass, paved yard and drive, pond or ditch, loam bed, woodlot, outcrop | The opening |
-| Wheat field | Loam under wheat, a grass headland along the hedges | Food; loam waters itself, so there is no pond |
+| Wheat field | Ridge and furrow: loam strips under wheat parted by bare earth baulks, a bare headland along the hedges and a paved stackyard in the middle | Food; loam waters itself, so there is no pond. The baulks and stackyard are building room inside the crop |
+| Paddock | Grass round a pond ringed with wheat, through each farmstead's facing gate | The colony's second food ground; no home may be placed in one |
 | Brook meadow | Grass with a band of wheat along the brook | Food; any field the brook takes 4% of |
 | Copse | Woodland with glades round a small pond | Wood; the hedges contain it |
 | Pasture | Plain grass with a hedge spur running in from one side | Building room and cover |
@@ -52,32 +56,52 @@ writes it, settles the colonies and plants the deposits.
 2. **Gates.** `carveSpanningTree` picks the laned gates; the Existing gateways control then opens
    that share of the remaining boundaries. A gate is cut square across the hedge at the edge's
    midpoint to the Gate width. Ground round every gate is kept clear of deposits.
-3. **Hedges.** `rasterizeBoundaries` draws every boundary three vertices thick. Hedges run to the
-   brook's bank.
-4. **Brook.** The best of five `drawRiver` beds, preferring the one that enters the fewest
+3. **Brook.** The best of five `drawRiver` beds, preferring the one that enters the fewest
    farmstead precincts. If the brook leaves fewer fields that can hold a farmstead than there are
    colonies, the map is laid out again without it (`hedgerow.brook.dropped`).
-5. **Homes.** A field can hold a farmstead when its 35-tile precinct is free of hedge and water.
-   Farthest-point selection proposes an arrangement per first field; each is scored by sampled
-   walking territory and nearest-rival distance over the hedges, gates and brook, and
-   `dealStarts` deals the chosen fields to the teams.
+4. **Hedges.** `rasterizeBoundaries` draws every boundary three vertices thick. Hedges run to the
+   brook's bank. They are cut again after the homes are chosen, because choosing homes opens and
+   shuts gates.
+5. **Homes.** A field can hold a farmstead when its 35-tile precinct is free of hedge and water
+   and the field through its facing gate, its paddock, holds no brook. Walks between fields are
+   measured over the field lattice (across an edge, or diagonally over a shared corner).
+   Candidate arrangements are farthest-point spreads and 160 random clusters that add each home
+   at the field whose nearest placed home is closest to 85 steps. No two homes may be nearer than
+   60. The arrangement kept has the least cost: homes hemmed in by other homes' paddocks, walks
+   off the 85-step target, uneven nearest-rival walks, uneven counts of brook meadows and of near
+   neighbours, then sampled walking territory. `hedgerow.homes.rival-walk.least` and `.most`
+   record the result; twelve 256 by 256 four-colony seeds gave 72 to 123, mostly 72 or 73. With
+   fewer than three fields per colony the paddocks are dropped (`hedgerow.paddocks.dropped`), and
+   a country that fits no arrangement spreads the homes as far as they go
+   (`hedgerow.homes.crowded`).
+   Each home's paddock gate is opened and laned. A home's plain gate into a brook meadow is shut
+   (`hedgerow.gateways.shut-on-meadows`): a meadow through a home's gate was worth about 40% more
+   units to a colony by the end of a four-AI game, and only some homes had one. Gates are opened
+   along the lattice path from each home to its nearest rivals; where the path turns a corner the
+   four hedges meeting there are cut back into a crossroads (`hedgerow.gateways.crossroads`).
 6. **Lanes.** `cheapestWalk` routes each lane from its gate to the field's centre, or to the ends
    of the farmstead's drive, over a noise field so it wanders, sharing existing lanes at half cost
    and avoiding water. Where a lane crosses the brook it becomes boardwalk. `fordsToRejoin` adds
    whatever crossings the banks still need, and the Fords control adds more.
 7. **Kinds.** Brook fields become meadows. Each home's free neighbours are set to wheat, copse and
-   pasture in turn, laned neighbours first; a kind that some home has no free neighbour for is
-   given to none. The rest come from a shuffled deck weighted by the Wheat fields control. The
-   deal is then balanced: each home's food is every food field's worth (wheat 8, meadow and pond
-   meadow 3, copse 1, per tile) divided by one plus the cube of the walk to its nearest gate over
-   40 steps, and the pair of dealt fields whose swap most raises the poorest home's share against
-   the richest's is swapped, up to sixteen times. `hedgerow.deal.food-balance` records the result
-   and `hedgerow.homes.yield-48` and `-96` (`.least`, `.most`) the crop growth each home can
-   actually walk to on the finished ground. On twelve 256 by 256 four-colony seeds the swaps
-   raised the poorest home's share of growth within 96 steps from a mean of 42% of the richest's
-   to 73%.
+   pasture in turn, laned neighbours first, opening a gate where the boundary was closed; a kind
+   that some home has no free neighbour for is given to none
+   (`hedgerow.homes.neighbour-kinds`). With homes this close most maps fill one kind of the
+   three. The rest come from a shuffled deck weighted by the Wheat fields control. The deal is
+   then balanced on watered ground alone: each home's food is every meadow's, pond meadow's and
+   paddock's tiles divided by one plus the cube of the walk to its nearest gate over 40 steps, and
+   the pair of dealt fields whose swap most raises the poorest home's share against the richest's
+   is swapped, up to sixteen times. Wheat fields and copses count for nothing: in four-AI games a
+   loam wheat field or a copse beside a home made no difference to the colony, and the ground
+   that fed it past its farmstead was ground a pond or the brook waters.
+   `hedgerow.deal.food-balance` records the result, and `hedgerow.homes.water-yield-48` and `-96`
+   (`.least`, `.most`) the crop growth on water-fed grass each home can walk to on the finished
+   ground, loam left out. On twelve 256 by 256 four-colony seeds the poorest home had 42% to 82%
+   of the richest's within 96 steps (mean 64%) and 29% to 75% within 48.
 8. **Farmstead.** One of four designs per map (`hedgerow.farmstead.design`: pond front, long
-   garden, twin ponds, courtyard) in one facing. Every design holds a wheat bed for at least 80
+   garden, twin ponds, courtyard) in one facing. The layout is refused if the swarm's walk to its
+   wheat bed exceeds 16 steps (`hedgerow.farmstead.bed-walk`); an earlier long garden put the bed
+   behind the woodlot and its colonies stalled. Every design holds a wheat bed for at least 80
    tiles and a woodlot for at least 40, of which 48 and 24 are planted whatever the amount
    controls say. The bed's wheat is planted one tile out over the loam's edge, and a kitchen
    garden of 24 wheat tiles on plain grass stands four tiles from the swarm. Both are for the
@@ -106,7 +130,7 @@ steps, wood within 32 and 16 building sites.
 | Control | Values; default | Effect |
 | --- | --- | --- |
 | Field size | 48–80, step 8; **48** | Target pitch. Actual pitch is the map dimension divided by the whole number of fields that fit. |
-| Existing gateways | 0, 25, 50, 75, 100; **25** | Percentage of the boundaries the lane network left closed that also get a gate. Zero remains connected. |
+| Existing gateways | 0, 25, 50, 75, 100; **50** | Percentage of the boundaries the lane network left closed that also get a gate. Zero remains connected. |
 | Gate width | 3–7; **4** | Tiles of opening in a gate. Laned gates are never narrower than the lane. |
 | Fords | 0–4; **1** | Brook crossings beyond those the lanes and the banks need. |
 | Wheat fields | Few, Normal, Many; **Normal** | The deck's share of wheat fields. |
