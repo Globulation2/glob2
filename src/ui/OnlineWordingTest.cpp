@@ -237,6 +237,30 @@ TEST_SUITE("OnlineWording")
 		CHECK_FALSE(anyContains(plainHub, "MCP"));
 	}
 
+	TEST_CASE("a signed-out player is told so and offered to sign in [display]")
+	{
+		Display display;
+		GAGGUI::ScreenStack stack(*globalContainer->gfx);
+		auto hub = [&](bool signedOut) {
+			return paintedTexts(OnlineUIFixtures::hubFixture(stack, [&](OnlineHubScreen::Model &model) {
+				model.displayName.clear();
+				model.accountKind.clear();
+				model.accountId.clear();
+				model.signedOut = signedOut;
+			}));
+		};
+		const auto out = hub(true);
+		INFO(joined(out));
+		CHECK(anyContains(out, "Not signed in."));
+		CHECK_FALSE(anyContains(out, "Signing in"));
+		CHECK_FALSE(anyContains(out, "kept on this device"));
+		CHECK(std::find(out.begin(), out.end(), "Sign in") != out.end());
+		const auto pending = hub(false);
+		INFO(joined(pending));
+		CHECK(anyContains(pending, "Signing in"));
+		CHECK_FALSE(anyContains(pending, "Not signed in."));
+	}
+
 	TEST_CASE("the room reads positively and hides seeds and pairing strings [display]")
 	{
 		Display display;

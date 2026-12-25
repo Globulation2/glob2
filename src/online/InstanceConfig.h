@@ -53,16 +53,19 @@ std::string apiUrl(const std::string &origin, const std::string &path);
 struct InstanceRecord
 {
 	// Guest device credential (returned once by POST /api/v1/auth/guest).
-	// Keeps signing in the same account, also after it is upgraded, so it is
-	// kept across sign-outs.
+	// Keeps signing in the same account, also after it is upgraded.
 	std::string deviceCredential;
 	// Current refresh token; rotated on every refresh.
 	std::string refreshToken;
 	// The player trusted this instance and asked to remember it.
 	bool trusted = false;
-	// Sign in automatically on connect (guest or refresh token). Cleared by
-	// signing out, set again by any explicit sign-in.
+	// Sign in automatically on connect (guest or refresh token). Cleared when
+	// the server revokes the sign-in, set again by any explicit sign-in.
 	bool autoSignIn = true;
+	// The player signed out: the device credential may only sign in a guest.
+	// Remembered so that it holds when the guest sign-in happens later (offline,
+	// or on the next start). Cleared by the next sign-in.
+	bool guestOnly = false;
 	// Display name of the last account, for showing before connecting.
 	std::string lastDisplayName;
 };
