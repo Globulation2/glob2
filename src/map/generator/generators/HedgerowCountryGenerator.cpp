@@ -1729,6 +1729,22 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 
 	c.stage = "hedgerow fields";
 	const std::vector<unsigned char> reserved = swarmSurroundings(t, c);
+	// Every farmstead plants the same kit. A lane that runs along a precinct's edge paves a few
+	// tiles of the bed or woodlot beside it, a different number at each home, so a plot the amount
+	// control asks to fill is planted only as full as the home with the least room for it.
+	const auto homePlot = [](const Plot &p) { return p.dry ? 0 : p.resource == WHEAT ? 1 : 2; };
+	const auto renewable = [](const Plot &p) { return !p.fill && !p.dry; };
+	int homeRoom[3] = {INT_MAX, INT_MAX, INT_MAX};
+	for (const Plot &p : L.plots)
+	{
+		if (p.team < 0)
+			continue;
+		int room = 0;
+		for (int i : p.tiles)
+			room += !reserved[i] && clearGround(map, t.remainderX(i), i / t.w) &&
+					(!renewable(p) || L.fertility.at(t.remainderX(i), i / t.w) > 0);
+		homeRoom[homePlot(p)] = std::min(homeRoom[homePlot(p)], room);
+	}
 	for (size_t k = 0; k < L.plots.size(); ++k)
 	{
 		const Plot &p = L.plots[k];
@@ -1738,10 +1754,12 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 			if (!reserved[i])
 				tiles.push_back(i);
 		const int size = int(tiles.size());
-		const int wanted = p.fill ? int(std::min<std::int64_t>(size, scaledCount(size, amount)))
-								  : p.minimum + int(scaledCount(p.extra, amount));
+		int wanted = p.fill ? int(std::min<std::int64_t>(size, scaledCount(size, amount)))
+							: p.minimum + int(scaledCount(p.extra, amount));
+		if (p.team >= 0)
+			wanted = std::min(wanted, homeRoom[homePlot(p)]);
 		const int planted =
-			plantContainedPlot(map, t, tiles, L.fertility, p.resource, wanted, !p.fill && !p.dry);
+			plantContainedPlot(map, t, tiles, L.fertility, p.resource, wanted, renewable(p));
 		if (planted < p.minimum)
 		{
 			c.detail = "A farmstead cannot hold its colony's starting crops (" +
@@ -1832,7 +1850,8 @@ GeneratorDefinition hedgerowCountryDefinition()
 		"Hedgerow Country",
 		// Revision 10 (2.0): a bocage on the terrain catalogue. Permanent hedges with gates, fast
 		// lanes, a brook with boardwalk fords, stamped farmsteads and a deck of field landscapes.
-		10,
+		// Revision 11: every farmstead plants the same kit where a lane takes part of a home plot.
+		11,
 		false,
 		{GeneratorControl{"field-size", "Field size", 48, 80, 8, 48, ControlGroup::Layout}
 			 .withSearchRange(48, 64),

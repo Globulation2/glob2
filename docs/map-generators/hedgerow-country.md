@@ -111,7 +111,9 @@ writes it, settles the colonies and plants the deposits.
    wheat bed exceeds 16 steps (`hedgerow.farmstead.bed-walk`); an earlier long garden put the bed
    behind the woodlot and its colonies stalled. Every design holds a wheat bed for at least 80
    tiles and a woodlot for at least 40, of which 48 and 24 are planted whatever the amount
-   controls say. The bed's wheat is planted one tile out over the loam's edge, and a kitchen
+   controls say. A lane along a precinct's edge paves a few tiles of the plot beside it, a
+   different number at each home, so each home plot is planted only as full as the home with
+   the least room for it: every colony's kit is the same at every amount. The bed's wheat is planted one tile out over the loam's edge, and a kitchen
    garden of 24 wheat tiles on plain grass stands four tiles from the swarm. Both are for the
    AIs' first inn: a tile where loam meets grass holds a crop but no building, so wheat kept
    inside the loam has no buildable ground against it, and Cortex places its first inn only
