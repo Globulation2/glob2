@@ -143,6 +143,12 @@ Known limits:
 - Monument's homes are identical, but the character is not symmetric. A colony facing a hollow
   or a point has a longer bridge than one facing a broad side.
 - Island seats are searched, not constructed. Opening crops are equal; expansion land is not.
+- A long thin body seats Island colonies in a chain. On the crescent moon with four colonies the
+  two end seats took 13 of 14 wins in 16 rotation games and one middle seat was eliminated in 13.
+  Prefer Monument, or fewer colonies, for a fair game on the moon.
+- Cortex and Cabino overgrow a small island and collapse late on Island (final populations of a
+  few dozen on the moon and the clover). Revision 13 showed the same collapse; it is an AI
+  behaviour, not a start.
 - The sun's rays and the fire's tip can still seat an Island colony on a point when the body is
   small.
 - Colour follows the catalogue. There is no buildable yellow, no walkable red brighter than
@@ -156,7 +162,20 @@ ones. Reproduce measurements against the current engine and AIs; see
 [generator verification](../verification.md) and the
 [fairness tournament](../fairness-tournament.md).
 
-Revise the design if home crops cannot sustain a colony, an AI stalls on the paved or barren
+Revision 14 was checked with four colonies at 256, one map seed, full seat rotations and four
+AIs (16 games a map). Monument's most eliminated start went out in 7 of 16 games on the smiley,
+4 on the moon and 5 on the clover, and no start was weakest for every AI. Island's weakest start
+went out in 9 of 16 on the smiley (11 on revision 13) and 6 on the clover (12 on revision 13),
+with mean peak populations about 70% higher than revision 13's.
+
+- Island seats are searched, not constructed. Opening crops are equal; expansion land is not.
+- A long thin body seats Island colonies in a chain. On the crescent moon with four colonies the
+  two end seats took 13 of 14 wins in 16 rotation games and one middle seat was eliminated in 13.
+  Prefer Monument, or fewer colonies, for a fair game on the moon.
+- Cortex and Cabino overgrow a small island and collapse late on Island (final populations of a
+  few dozen on the moon and the clover). Revision 13 showed the same collapse; it is an AI
+  behaviour, not a start.
+ cannot sustain a colony, an AI stalls on the paved or barren
 ground, a bridge or the ring road closes, the character becomes unreadable, or one start keeps
 winning whoever plays it. When an AI misreads the map's rules, fix the AI, not the map.
 
