@@ -7286,3 +7286,33 @@ AI
 
 [settings Close the game]
 
+[Garden design]
+庭園の設計
+[Fractal complexity]
+フラクタルの複雑さ
+[Sanctuary size]
+聖域の広さ
+[Water abundance]
+水の豊富さ
+[Avenue width]
+大通りの幅
+[Garden density]
+庭園の密度
+[Fortification]
+防備
+[Royal Gardens]
+王立庭園
+[Water Gardens]
+水の庭園
+[Terraced Gardens]
+段々庭園
+[Orchard Gardens]
+果樹園
+[Labyrinth Gardens]
+迷路庭園
+[Sunken Gardens]
+沈床庭園
+[Promenade Gardens]
+遊歩庭園
+[Mosaic Gardens]
+モザイク庭園

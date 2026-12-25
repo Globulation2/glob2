@@ -7286,3 +7286,33 @@ Solo de tundra
 
 [settings Close the game]
 
+[Garden design]
+Projeto do jardim
+[Fractal complexity]
+Complexidade fractal
+[Sanctuary size]
+Tamanho do santuário
+[Water abundance]
+Abundância de água
+[Avenue width]
+Largura das avenidas
+[Garden density]
+Densidade do jardim
+[Fortification]
+Fortificação
+[Royal Gardens]
+Jardins reais
+[Water Gardens]
+Jardins aquáticos
+[Terraced Gardens]
+Jardins em terraços
+[Orchard Gardens]
+Pomares
+[Labyrinth Gardens]
+Jardins labirínticos
+[Sunken Gardens]
+Jardins rebaixados
+[Promenade Gardens]
+Jardins de passeio
+[Mosaic Gardens]
+Jardins de mosaico

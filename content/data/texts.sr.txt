@@ -7286,3 +7286,33 @@ MCP сервер није доступан у овој апликацији
 
 [settings Close the game]
 
+[Garden design]
+План врта
+[Fractal complexity]
+Сложеност фрактала
+[Sanctuary size]
+Величина светилишта
+[Water abundance]
+Количина воде
+[Avenue width]
+Ширина алеја
+[Garden density]
+Густина врта
+[Fortification]
+Утврђења
+[Royal Gardens]
+Краљевски вртови
+[Water Gardens]
+Водени вртови
+[Terraced Gardens]
+Терасасти вртови
+[Orchard Gardens]
+Воћњаци
+[Labyrinth Gardens]
+Лавиринтски вртови
+[Sunken Gardens]
+Укопани вртови
+[Promenade Gardens]
+Вртови са шеталиштима
+[Mosaic Gardens]
+Мозаички вртови

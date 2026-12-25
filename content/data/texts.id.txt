@@ -7286,3 +7286,33 @@ Tanah tundra
 
 [settings Close the game]
 
+[Garden design]
+Desain taman
+[Fractal complexity]
+Kerumitan fraktal
+[Sanctuary size]
+Ukuran tempat suci
+[Water abundance]
+Kelimpahan air
+[Avenue width]
+Lebar jalan raya
+[Garden density]
+Kerapatan taman
+[Fortification]
+Benteng
+[Royal Gardens]
+Taman kerajaan
+[Water Gardens]
+Taman air
+[Terraced Gardens]
+Taman berundak
+[Orchard Gardens]
+Kebun buah
+[Labyrinth Gardens]
+Taman labirin
+[Sunken Gardens]
+Taman cekung
+[Promenade Gardens]
+Taman pejalan kaki
+[Mosaic Gardens]
+Taman mosaik

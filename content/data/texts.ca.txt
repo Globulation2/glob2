@@ -7286,3 +7286,33 @@ Sòl de tundra
 
 [settings Close the game]
 
+[Garden design]
+Disseny del jardí
+[Fractal complexity]
+Complexitat fractal
+[Sanctuary size]
+Mida del santuari
+[Water abundance]
+Abundància d’aigua
+[Avenue width]
+Amplada dels passeigs
+[Garden density]
+Densitat del jardí
+[Fortification]
+Fortificació
+[Royal Gardens]
+Jardins reials
+[Water Gardens]
+Jardins aquàtics
+[Terraced Gardens]
+Jardins en terrasses
+[Orchard Gardens]
+Horts de fruiters
+[Labyrinth Gardens]
+Jardins laberíntics
+[Sunken Gardens]
+Jardins enfonsats
+[Promenade Gardens]
+Jardins de passeig
+[Mosaic Gardens]
+Jardins de mosaic

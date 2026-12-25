@@ -7286,3 +7286,33 @@ MCP सर्वर चालू करें
 
 [settings Close the game]
 
+[Garden design]
+उद्यान की बनावट
+[Fractal complexity]
+फ्रैक्टल जटिलता
+[Sanctuary size]
+तीर्थ का आकार
+[Water abundance]
+जल की प्रचुरता
+[Avenue width]
+मार्ग की चौड़ाई
+[Garden density]
+उद्यान का घनत्व
+[Fortification]
+किलेबंदी
+[Royal Gardens]
+शाही उद्यान
+[Water Gardens]
+जल उद्यान
+[Terraced Gardens]
+सीढ़ीदार उद्यान
+[Orchard Gardens]
+फलों के बाग
+[Labyrinth Gardens]
+भूलभुलैया उद्यान
+[Sunken Gardens]
+धँसे हुए उद्यान
+[Promenade Gardens]
+सैर के उद्यान
+[Mosaic Gardens]
+मोज़ेक उद्यान

@@ -7286,3 +7286,33 @@ Tundratalaj
 
 [settings Close the game]
 
+[Garden design]
+Kertterv
+[Fractal complexity]
+Fraktál összetettsége
+[Sanctuary size]
+Szentély mérete
+[Water abundance]
+Vízmennyiség
+[Avenue width]
+Fasorok szélessége
+[Garden density]
+Kert sűrűsége
+[Fortification]
+Erődítések
+[Royal Gardens]
+Királyi kertek
+[Water Gardens]
+Vízi kertek
+[Terraced Gardens]
+Teraszos kertek
+[Orchard Gardens]
+Gyümölcsösök
+[Labyrinth Gardens]
+Labirintuskertek
+[Sunken Gardens]
+Süllyesztett kertek
+[Promenade Gardens]
+Sétánykertek
+[Mosaic Gardens]
+Mozaikkertek

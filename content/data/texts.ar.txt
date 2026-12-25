@@ -7286,3 +7286,33 @@ GL فقط
 
 [settings Close the game]
 
+[Garden design]
+تصميم الحديقة
+[Fractal complexity]
+تعقيد النمط الكسيري
+[Sanctuary size]
+حجم الحرم
+[Water abundance]
+وفرة المياه
+[Avenue width]
+عرض الجادات
+[Garden density]
+كثافة الحديقة
+[Fortification]
+التحصينات
+[Royal Gardens]
+الحدائق الملكية
+[Water Gardens]
+الحدائق المائية
+[Terraced Gardens]
+الحدائق المدرّجة
+[Orchard Gardens]
+بساتين الفاكهة
+[Labyrinth Gardens]
+حدائق المتاهات
+[Sunken Gardens]
+الحدائق المنخفضة
+[Promenade Gardens]
+حدائق التنزه
+[Mosaic Gardens]
+حدائق الفسيفساء

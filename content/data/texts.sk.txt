@@ -7286,3 +7286,33 @@ Tundrová pôda
 
 [settings Close the game]
 
+[Garden design]
+Návrh záhrady
+[Fractal complexity]
+Zložitosť fraktálu
+[Sanctuary size]
+Veľkosť svätyne
+[Water abundance]
+Množstvo vody
+[Avenue width]
+Šírka alejí
+[Garden density]
+Hustota záhrady
+[Fortification]
+Opevnenie
+[Royal Gardens]
+Kráľovské záhrady
+[Water Gardens]
+Vodné záhrady
+[Terraced Gardens]
+Terasovité záhrady
+[Orchard Gardens]
+Ovocné sady
+[Labyrinth Gardens]
+Záhradné bludiská
+[Sunken Gardens]
+Zapustené záhrady
+[Promenade Gardens]
+Promenádne záhrady
+[Mosaic Gardens]
+Mozaikové záhrady

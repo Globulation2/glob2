@@ -7286,3 +7286,33 @@ Tundraboden
 
 [settings Close the game]
 
+[Garden design]
+Gartenanlage
+[Fractal complexity]
+Fraktale Komplexität
+[Sanctuary size]
+Größe des Heiligtums
+[Water abundance]
+Wassermenge
+[Avenue width]
+Alleebreite
+[Garden density]
+Gartendichte
+[Fortification]
+Befestigung
+[Royal Gardens]
+Königsgärten
+[Water Gardens]
+Wassergärten
+[Terraced Gardens]
+Terrassengärten
+[Orchard Gardens]
+Obstgärten
+[Labyrinth Gardens]
+Labyrinthgärten
+[Sunken Gardens]
+Senkgärten
+[Promenade Gardens]
+Promenadengärten
+[Mosaic Gardens]
+Mosaikgärten

@@ -127,6 +127,11 @@ std::vector<unsigned char> topShare(const std::vector<int> &value,
 									const std::vector<unsigned char> &eligible, double share,
 									bool highest);
 
+/// Place the first swarm at a vertex and reproduce its footprint and worker ring under
+/// each transform. One team per transform must have already been added.
+bool placeOrbitSettlements(GenerationWorld &game, GenerationContext &context, const Symmetry &s,
+						   int homeU, int homeV);
+
 /// The engine draws each deposit's amount and look from the gameplay RNG (Map::setResource). Every
 /// orbit takes its lowest-indexed tile's, so deposits are symmetric in size as well as type. Fails,
 /// naming the tile in `detail`, when an orbit's deposits differ in type.

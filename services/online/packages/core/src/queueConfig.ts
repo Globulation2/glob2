@@ -53,7 +53,7 @@ const FAIR_GENERATORS: readonly {
 }[] = [
   // exact symmetry and solved fairness
   { id: 'symmetric-arena', revision: 3, fourColonies: true },
-  { id: 'sierpinski-gardens', revision: 10, fourColonies: false },
+  { id: 'sierpinski-gardens', revision: 11, fourColonies: false },
   { id: 'even-ground', revision: 5, fourColonies: true },
   { id: 'marchland', revision: 4, fourColonies: true },
   // repeated wedge

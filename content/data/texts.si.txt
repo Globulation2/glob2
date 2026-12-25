@@ -7286,3 +7286,33 @@ Tundrska tla
 
 [settings Close the game]
 
+[Garden design]
+Zasnova vrta
+[Fractal complexity]
+Zapletenost fraktala
+[Sanctuary size]
+Velikost svetišča
+[Water abundance]
+Količina vode
+[Avenue width]
+Širina drevoredov
+[Garden density]
+Gostota vrta
+[Fortification]
+Utrdbe
+[Royal Gardens]
+Kraljevi vrtovi
+[Water Gardens]
+Vodni vrtovi
+[Terraced Gardens]
+Terasasti vrtovi
+[Orchard Gardens]
+Sadovnjaki
+[Labyrinth Gardens]
+Labirintni vrtovi
+[Sunken Gardens]
+Poglobljeni vrtovi
+[Promenade Gardens]
+Sprehajalni vrtovi
+[Mosaic Gardens]
+Mozaični vrtovi

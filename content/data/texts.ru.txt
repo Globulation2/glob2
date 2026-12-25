@@ -7286,3 +7286,33 @@ Discord открыт. Вы можете вернуться в игру в люб
 
 [settings Close the game]
 
+[Garden design]
+План сада
+[Fractal complexity]
+Сложность фрактала
+[Sanctuary size]
+Размер святилища
+[Water abundance]
+Количество воды
+[Avenue width]
+Ширина аллей
+[Garden density]
+Густота сада
+[Fortification]
+Укрепления
+[Royal Gardens]
+Королевские сады
+[Water Gardens]
+Водные сады
+[Terraced Gardens]
+Террасные сады
+[Orchard Gardens]
+Фруктовые сады
+[Labyrinth Gardens]
+Сады-лабиринты
+[Sunken Gardens]
+Углублённые сады
+[Promenade Gardens]
+Прогулочные сады
+[Mosaic Gardens]
+Мозаичные сады

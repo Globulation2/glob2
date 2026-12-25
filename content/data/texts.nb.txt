@@ -7286,3 +7286,33 @@ Tundramark
 
 [settings Close the game]
 
+[Garden design]
+Hagedesign
+[Fractal complexity]
+Fraktal kompleksitet
+[Sanctuary size]
+Helligdommens størrelse
+[Water abundance]
+Vannmengde
+[Avenue width]
+Allébredde
+[Garden density]
+Hagetetthet
+[Fortification]
+Befestning
+[Royal Gardens]
+Kongelige hager
+[Water Gardens]
+Vannhager
+[Terraced Gardens]
+Terrassehager
+[Orchard Gardens]
+Frukthager
+[Labyrinth Gardens]
+Labyrinthager
+[Sunken Gardens]
+Nedsenkede hager
+[Promenade Gardens]
+Promenadehager
+[Mosaic Gardens]
+Mosaikkhager

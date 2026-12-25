@@ -7286,3 +7286,33 @@ Sol de tundră
 
 [settings Close the game]
 
+[Garden design]
+Planul grădinii
+[Fractal complexity]
+Complexitate fractală
+[Sanctuary size]
+Mărimea sanctuarului
+[Water abundance]
+Abundența apei
+[Avenue width]
+Lățimea aleilor
+[Garden density]
+Densitatea grădinii
+[Fortification]
+Fortificații
+[Royal Gardens]
+Grădini regale
+[Water Gardens]
+Grădini acvatice
+[Terraced Gardens]
+Grădini terasate
+[Orchard Gardens]
+Livezi
+[Labyrinth Gardens]
+Grădini labirint
+[Sunken Gardens]
+Grădini adâncite
+[Promenade Gardens]
+Grădini de promenadă
+[Mosaic Gardens]
+Grădini mozaic

@@ -7286,3 +7286,33 @@ Tundra grundo
 
 [settings Close the game]
 
+[Garden design]
+Ĝardenplano
+[Fractal complexity]
+Fraktala komplekseco
+[Sanctuary size]
+Grandeco de la sanktejo
+[Water abundance]
+Akvokvanto
+[Avenue width]
+Larĝo de aleoj
+[Garden density]
+Ĝardendenseco
+[Fortification]
+Fortikaĵoj
+[Royal Gardens]
+Reĝaj ĝardenoj
+[Water Gardens]
+Akvaj ĝardenoj
+[Terraced Gardens]
+Terasaj ĝardenoj
+[Orchard Gardens]
+Fruktoĝardenoj
+[Labyrinth Gardens]
+Labirintaj ĝardenoj
+[Sunken Gardens]
+Enprofundigitaj ĝardenoj
+[Promenade Gardens]
+Promenĝardenoj
+[Mosaic Gardens]
+Mozaikaj ĝardenoj

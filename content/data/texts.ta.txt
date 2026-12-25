@@ -7286,3 +7286,33 @@ GL மட்டும்
 
 [settings Close the game]
 
+[Garden design]
+தோட்ட வடிவமைப்பு
+[Fractal complexity]
+பின்ன வடிவச் சிக்கல்
+[Sanctuary size]
+புனித இடத்தின் அளவு
+[Water abundance]
+நீர் வளம்
+[Avenue width]
+பெருவழியின் அகலம்
+[Garden density]
+தோட்ட அடர்த்தி
+[Fortification]
+அரண்
+[Royal Gardens]
+அரச தோட்டங்கள்
+[Water Gardens]
+நீர்த் தோட்டங்கள்
+[Terraced Gardens]
+படித் தோட்டங்கள்
+[Orchard Gardens]
+பழத்தோட்டங்கள்
+[Labyrinth Gardens]
+புதிர்த் தோட்டங்கள்
+[Sunken Gardens]
+தாழ்வான தோட்டங்கள்
+[Promenade Gardens]
+நடைபாதைத் தோட்டங்கள்
+[Mosaic Gardens]
+மொசைக் தோட்டங்கள்

@@ -10,17 +10,39 @@
 
 ## Play contract
 
-**Sierpiński Gardens** (`sierpinski-gardens`, numeric ID 49) surrounds a
-central orchard island with a rectangular lake, eight first-level districts, and
-smaller central-third lakes in eligible districts. Home reservations stop further
-cutting. Opposing causeway pairs provide distinct island approaches; the outside
-land remains joined across the torus. Every lake bank offers contained farms and
-nearby construction land, and garden beds, square sand paths and sparse copses fill the
-meadows the recursion leaves between them.
+**Sierpiński Gardens 2.0** (`sierpinski-gardens`, ID 49, revision 11) repeats the
+central third of each district at smaller scales. A rectangular lake surrounds a
+formal sanctuary. When there is room for another usable island, a second lake and
+island repeat the pattern inside it. Smaller pools finish the motif. Straight avenues
+continue across the water on the same axes. One pair crosses on one axis, two
+form a cross and three form a central avenue and two perpendicular parallels.
+The outside route wraps across both seams.
 
-![Sierpiński Gardens at 256×256 with four colonies](images/sierpinski-gardens.png)
+Start with a private court, then choose between developing an unoccupied estate,
+controlling the outer districts and advancing on the sanctuary. The island offers
+fertile ground, fruit, stone and building room as space and resource settings allow.
+The mirrored gardens remain viable with fruit disabled.
 
-Engine map preview: seed 20001, default controls, 256×256, four colonies.
+| Garden design | What changes |
+| --- | --- |
+| Random (0) | The seed selects one of the eight designs below. |
+| Royal (1) | Broad avenues meet at open courts. |
+| Water (2) | Canals separate the outer beds. Cross at causeways or train swimmers. |
+| Terraced (3) | Ridges channel traffic while towers can fire across them. |
+| Orchard (4) | Fertile plots and ordered fruit trees flank the avenues. |
+| Labyrinth (5) | Staggered hedges shelter indirect approaches from tower fire. |
+| Sunken (6) | Narrow gates connect enclosed courts. |
+| Promenade (7) | Fast paved circuits link districts and the perimeter. |
+| Mosaic (8) | Repeating beds distribute different supplies across the map. |
+
+Each map reflects terrain vertices about both axes and mirrors deposits including
+their amounts. Four estates serve two to four colonies. Five to eight colonies use
+eight estates and require at least one axis of 256 tiles. Empty estates remain
+stocked. Candidate sets are scored using wrapped separation and differences in
+distance to vacant estates. For two or four colonies the engine also checks the
+symmetry of the finished swarms and workers. Other counts have flexible occupancy.
+Default online matchmaking includes the 128 × 128 duel. Four-player custom
+games do not imply eligibility for online 2v2.
 
 **Hilbert River** (`hilbert-river`, numeric ID 50) follows a continuous
 Hilbert curve. Broad pockets between folds hold colonies. Walking around the river
@@ -33,22 +55,34 @@ the pockets the folds enclose, and square sand paths join them.
 
 Engine map preview: seed 20001, default controls, 256×256, four colonies.
 
-Both maps favor establishing an economy before contesting expansion. They permit
-different surroundings rather than promise tile symmetry. Defaults are 256×256 and
-four colonies. Supported inputs are 128–512 tiles on each axis and 2–8 colonies,
-**subject to geometric fit**. In particular, dense 128-tile maps can lack room for
-the requested number of homes. Every failed request is retained in studies; the
-CLI does not substitute another seed. The evidence report records the measured
-support envelope and any unresolved failures.
+Both maps favor establishing an economy before contesting expansion. Defaults
+are 256×256 and four colonies. Each axis supports 128–512 tiles, with 2–8
+colonies subject to fit. Keep rejected requests in studies.
 
 ### Controls
 
 | Gardens control | Range | Default | Meaning |
 | --- | --- | --- | --- |
-| `maximum-nesting` | 1–4 | 3 | Maximum lake nesting, stopped by district size or homes |
-| `minimum-district-side` | 24–48, step 4 | 24 | Minimum side of children created by subdivision |
-| `lake-size` | 75–125%, step 5 | 100% | Size relative to the exact central-third opening |
-| `major-crossing-pairs` | 1–3 | 2 | Opposing pairs, giving 2–6 island approaches |
+| `garden-design` | 0–8 | 0 | Random or a named design from the table above |
+| `fractal-complexity` | 1–4 | 3 | Upper limit on playable nesting and repeated details |
+| `sanctuary-size` | 26–42, step 2 | 34 | Percentage of each map axis for the central lake |
+| `water-abundance` | 1–4 | 2 | Width of moats and scale of pools |
+| `avenue-width` | 2–4 | 2 | Half-width in vertices before shoreline transitions |
+| `garden-density` | 1–4 | 3 | Planting and ornamental bed density |
+| `fortification` | 0–4 | 2 | Higher settings narrow gates and enclose courts |
+| `major-crossing-pairs` | 1–3 | 2 | Mirrored sanctuary approaches |
+
+Revision 11 replaces `maximum-nesting`, `minimum-district-side` and `lake-size`.
+Use the new keys when recreating a request. Seeds reproduce the same map within
+a revision on the same platform. The generator reduces nesting as space runs out.
+If the estates or requested approaches cannot fit, reduce sanctuary size for more
+estate room, or reduce avenue width or crossing count for a small island.
+
+Each estate has a 22 × 22 central court, four corner pools, two fertile wheat
+strips, two timber strips and a small quarry. A grass strip beside the wheat
+leaves room for inns within sight of the swarm. Paving contains growth. The five
+amount controls adjust stock. Opening food, timber and stone remain even at
+zero, while zero fruit and algae remove those resources.
 
 | River control | Range | Default | Meaning |
 | --- | --- | --- | --- |
@@ -62,17 +96,18 @@ Hilbert always retains one direct bank crossing with both optional budgets at ze
 It is mandatory by the map's play contract, although the open-ended river does not
 necessarily disconnect land without it. Optional crossings must improve graph
 travel; counts are upper budgets and reported shortfalls are possible. At 256×256,
-spacing and homes commonly reduce order 3 to order 2. Maximum nesting is not an
-instruction to destroy home ground to achieve a number.
+spacing and homes commonly reduce order 3 to order 2.
 
-Both have 0–300% wheat, wood, stone, algae and fruit controls. Home wheat/wood retain
+### Hilbert River economy
+
+Hilbert uses the same five 0–300% resource controls. Home wheat/wood retain
 an opening minimum at zero; ambient bank crops do not. Home stock density ranges
 from 50% to 100%, and ambient bank density from 0% to 100%. Opening quarries retain
 six tiles per module at zero stone amount. Objective-court fruit, shore wheat spots,
 ambient copses, distant quarries and algae scale with their amounts. Plot area and
 permanent lanes do not grow with abundance.
 
-### Garden beds and the open land
+#### Garden beds and the open land
 
 Four resource treatments fill the land between design features. None may touch a
 home module, crossing, objective court or existing plot:
@@ -82,7 +117,7 @@ home module, crossing, objective court or existing plot:
   a plot laid a dozen tiles inland was not worth the walk. They slide along the bank
   and retry two tiles smaller before reporting an omission, instead of refusing on the
   first blocked box, and a site that would leave fewer than forty crop tiles is passed
-  over rather than stamped. Gardens proposes all four banks of every smaller lake; Hilbert proposes one plot on each bank of every segment, large and square-ish,
+  over rather than stamped. Hilbert proposes one plot on each bank of every segment, large and square-ish,
   since a plot's sand rim is set by its perimeter and many small plots cost a tenth of
   the map in rim alone. Three banks in four carry food.
 - **Garden beds** are the home module at a quarter scale — a square pool, a ring of
@@ -101,32 +136,17 @@ home module, crossing, objective court or existing plot:
   building court, typically sixty tiles or more from the nearest module. The six-tile
   opening quarry inside every module is what keeps a colony from being stuck before it
   gets there. **Fruit** fills the objective courts instead, at full density: a court
-  sits on the central island or beside a crossing, which is where a prize worth
+  sits beside a crossing, which is where a prize worth
   fighting over belongs. Scattering both across the whole map read as confetti and gave
   neither of them anywhere to be.
-
-Measured over 128/256/512 maps at two to eight colonies, six seeds each, this takes
-Hilbert from 1,871 to 3,519 resource tiles and Gardens from 1,422 to 3,137, against
-a 7,764 median across the 48 playable landscapes. They stay deliberately short of that
-median: most of it is timber, and on a map with water across its open land every scattered
-tree is a future forest, so these maps lean on food instead — about two tiles of wheat for
-every one of timber (Hilbert 1,966 to 990, Gardens 1,560 to 942). Water rises from 10.2% to
-13.8% and from 12.7% to 18.5%, still well
-under the field's 29.8%: these are maps of land
-cut by one fractal channel, and the median belongs to archipelagos. Widening the
-channel was tried and rejected — a seven-tile river leaves no room for a crossing
-court on a 128 map, which costs the smallest supported size entirely — so the extra
-water comes from the beds instead. `river-width` and `lake-size` remain the controls
-for players who want more.
 
 Inside a module, the two irrigation strips are five rows deep and continuous: the sand
 aisles that limit crop width stop at the crops, where they used to run on through the
 water and leave each strip as four short ponds. The southern strip was once two rows deep,
 which read dry and fed its plot slowly, since regrowth depends on nearby water.
 
-### Garden paths, causeways and shorelines
+#### Garden paths, causeways and shorelines
 
-Both maps are formal gardens, and the connections between their parts are drawn that way.
 `gardenPaths` joins every recorded feature — home modules, beds, bank plots, lakes and
 crossing landings — with a spanning tree built shortest edge first. Each edge is an L or a
 Z of straight horizontal and vertical legs, never a staircase or a diagonal, laid only over
@@ -136,29 +156,18 @@ crop can grow over sand, so the ways between the gardens survive overgrowth. A c
 two landings count as already joined; each landing is the last grass tile on the bridge's
 axis, and a path must arrive along that axis, centred on the bridge, so it runs straight on
 from the causeway rather than turning onto it.
-At 256×256 with four colonies Gardens joins every feature; Hilbert leaves the few pockets
-that river folds seal off without a bridge, which a path could only reach through water.
-
-Gardens' causeways run horizontal and vertical only. A pair is a causeway and its mirror
-along its own axis, so the third pair is two parallels rather than a diagonal. On a 128 map a
-home's court can block a whole axis; only then does the original angled search return, for
-the missing axis alone, recorded as `sierpinski.crossings.angled-fallback`. On both maps a
-crossing's protection mask covers its whole stroke, but its sand is painted only over water:
-nothing is drawn onto the land beyond the lake, or across Gardens' orchard island.
+Hilbert leaves pockets cut off by a river fold unlinked when no bridge reaches them.
 
 Grass never touches water. Both designs end with a full `layBeaches` pass once the last
 terrain is cut, because beds, plots and paths are all laid after the pass the home modules
 use. A bed lays four rows of grass round its pool so the beach can take the innermost and
 leave three rows of crops.
 
-Wheat also grows along the shore of each map's centrepiece — Hilbert's river, Gardens'
-central lake — in 3×3 spots, at least twenty tiles apart and never on anything the design
-owns. They sit right against the beach and grow and spread like any
-farmland; the beaches and paths round them are sand, so a spot can spread along the bank
-without shutting a route. Gardens' four bank plots
-round every smaller lake are three wheat and one timber, the seed choosing which bank.
+Wheat grows along the river in 3×3 spots at least twenty tiles apart, clear of
+reserved features. Beaches and paths allow crops to spread along the bank while
+keeping routes open.
 
-Clean, neat and tidy is these maps' aesthetic, and the paths are held to it. Every path
+Every path
 meets the sand or water of the feature it joins, not the edge of that feature's recorded box,
 which is larger than its visible rim, and it meets it flush: both of its tiles stop against
 the rim, so nothing juts past a join and no join is one tile wide. A path keeps a tile of
@@ -167,23 +176,17 @@ into a wider smear; bends are full two-by-two corners. A route that cannot be dr
 is not drawn. A crossing's two landings are joined to the tree separately, so every bridge is
 met by a path on both banks.
 
-No growth is frozen anywhere on either map: generated maps may not use the engine's saved
-no-growth flag, which is for hand-made scenarios such as the tutorial, and the shared
-structural check refuses any generated world that has one. Everything that must not spread
-is contained by terrain. Plots and beds are sand-capped. Copses sit only on dry ground and on
-one lattice cell in eight. Quarries need nothing: stone never extends. Before any of this,
-one 50,000-tick game per map (map seed 3001, game seed 19, four AIs) took wood from 2,858 to
-17,682 tiles on Gardens and 2,882 to 20,737 on Hilbert — 27% and 32% of the map, one forest of
-9,132 tiles.
+Both generators contain growth through terrain. Generated maps cannot use
+the saved no-growth flag.
 
 The home module's rim is straight-edged, two corners of sand on every side, including
 beyond each water strip, so it is the same width as the paths that meet it. A
 formal, straight rim lets garden paths meet the home module flush and preserves the
 intended square geometry.
 
-### Home gardens
+#### Home gardens
 
-A map draws its homes in one of four formal garden designs
+Hilbert draws its homes in one of four formal garden designs
 (`HomeDesign`, from the `fractal-home-design` stream, recorded as `fractal.homes.design`).
 Every home on the map gets the same design; the next map may draw another. All four are
 tidy and square, mostly wheat with a little timber, and all keep the same 24×24
@@ -198,7 +201,7 @@ therefore the same for every design.
 | Cloister | A canal all the way round, crops on its inner bank, timber in the southern corners, a causeway across it on each side, and the quarry as a well in a corner of the court |
 | Four beds | A short north canal feeding the wheat along the apron, and a square pool bed in each corner of the module, one of them timber |
 
-![The four home garden designs on Sierpiński Gardens (top) and Hilbert River (bottom)](images/fractal-home-designs.png)
+![The four home garden designs on revision 10 of Sierpiński Gardens (top) and Hilbert River (bottom)](images/fractal-home-designs.png)
 
 The horseshoe and cloister canals are narrower than a parterre's and keep two corners of
 lawn outside their sand, with a causeway beside the starting point. A home in a tight
@@ -210,10 +213,9 @@ home's reservation, or the map fails. The opening quarry's tiles are held like a
 court, so a garden path running in to meet the court across open lawn cannot pave them
 first.
 
-### Home and start policy
+#### Home and start policy
 
-`generators/FractalMapSupport` contains the economic policy shared by these two
-maps; it is deliberately outside the neutral geometry toolkit. A home module
+`generators/FractalMapSupport` contains Hilbert River’s economic policy; it is deliberately outside the neutral geometry toolkit. A home module
 occupies roughly 56×56 corners. It contains 24×24 pure-grass construction tiles, a
 garden of wheat with a little timber in one of the designs above, harvesting aisles, a
 quarry, and access to outside building ground. Sand caps contain most crop edges.
@@ -223,8 +225,7 @@ court below. The near timber bays shorten inn construction and upgrade deliverie
 emergency resource clearer may carve another crossing.
 
 A bounded maximin search tries up to 64 initial anchors, with toroidal separation.
-Gardens prefers complete first-level districts where they are large enough; narrow
-maps use wrapped lattice anchors. Hilbert reduces the entire order when necessary
+Hilbert reduces the entire order when necessary
 for homes, preserving entry/exit continuity. One spare module may be furnished
 where it fits without reducing order. It becomes an expansion farm/court.
 
@@ -244,8 +245,7 @@ alone are not this proof.
 ### Reusable operations on existing toolkit modules
 
 The generators compose these operations; home sizes, crop budgets, resource guarantees,
-scoring weights, and rejection messages remain economic policy in the small shared
-`generators/FractalMapSupport` layer.
+scoring weights and rejection messages belong to each generator.
 
 | Module | New operation | Reuse example |
 | --- | --- | --- |
@@ -315,15 +315,8 @@ The result includes crossings in selection order, their benefit estimates, count
 shortfalls, and connectivity failure. This is a bounded greedy heuristic, not an
 optimal constrained-network solver; separation choices can prevent later connections.
 
-The generators' coarse graph uses raster land floods that include seam and end-around
-routes. The graph precedes resources and settlements, so final-world validation still
-matters: a correct graph cannot prove a beach preserved a crossing, a building did not
-block access, or farms left useful gathering frontage. Benefit estimates are not game
-travel times. Gardens ranks an approach to the required island destination and stamps its opposing
-counterpart as the same causeway pair. The counterpart is not credited in that coarse
-benefit estimate. Pair paths may share the island court; distinct approach positions
-and the shared compatibility predicate provide separation. Measuring only travel between outer banks would omit the island
-objective and incorrectly reject valid maps with short seam routes.
+Hilbert’s coarse graph includes seam and end-around routes. A final walk checks
+that beaches, resources and settlements preserved the connections.
 
 ## Worked reuse examples
 
@@ -397,14 +390,6 @@ reserved masks. `selectCrossings` also accepts a pure symmetric compatibility pr
 for constraints beyond midpoint separation (for example, keeping both shores of an
 opposing causeway pair distinct). These operations support roads, canals, and bridges
 without embedding either fractal map's layout.
-
-Gardens first proposes its two square centre lines, then parallels on both axes that
-still land on the orchard island, rejecting complete strokes that touch protected
-irrigation water, crop corners, the construction court or its service apron. Only when
-home reservations leave an axis with no square candidate does it add a bounded
-five-degree angular grid for that shortfall. Empty external home lanes may meet a causeway. Pair selection keeps both bank
-approaches at least ten tiles apart, including across seams.
-It never clears a home farm or changes the nested lakes to force a crossing.
 
 `transverseCrossings` proposes perpendicular crossings along caller-supplied recursive
 segments at stable fractional sample slots. Span and end clearance are tile units;

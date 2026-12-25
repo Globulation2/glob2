@@ -7286,3 +7286,33 @@ Ardhi ya tundra
 
 [settings Close the game]
 
+[Garden design]
+Muundo wa bustani
+[Fractal complexity]
+Utata wa fraktali
+[Sanctuary size]
+Ukubwa wa patakatifu
+[Water abundance]
+Wingi wa maji
+[Avenue width]
+Upana wa barabara
+[Garden density]
+Msongamano wa bustani
+[Fortification]
+Ngome
+[Royal Gardens]
+Bustani za kifalme
+[Water Gardens]
+Bustani za maji
+[Terraced Gardens]
+Bustani za matuta
+[Orchard Gardens]
+Bustani za matunda
+[Labyrinth Gardens]
+Bustani za vichochoro
+[Sunken Gardens]
+Bustani zilizodidimia
+[Promenade Gardens]
+Bustani za matembezi
+[Mosaic Gardens]
+Bustani za mosaiki

@@ -7286,3 +7286,33 @@ Tundrako lurra
 
 [settings Close the game]
 
+[Garden design]
+Lorategiaren diseinua
+[Fractal complexity]
+Konplexutasun fraktala
+[Sanctuary size]
+Santutegiaren tamaina
+[Water abundance]
+Ur kantitatea
+[Avenue width]
+Etorbideen zabalera
+[Garden density]
+Lorategiaren dentsitatea
+[Fortification]
+Gotorlekuak
+[Royal Gardens]
+Errege lorategiak
+[Water Gardens]
+Ur lorategiak
+[Terraced Gardens]
+Terrazadun lorategiak
+[Orchard Gardens]
+Fruta arboladiak
+[Labyrinth Gardens]
+Labirinto lorategiak
+[Sunken Gardens]
+Lorategi hondoratuak
+[Promenade Gardens]
+Pasealekudun lorategiak
+[Mosaic Gardens]
+Mosaiko lorategiak

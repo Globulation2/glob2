@@ -7286,3 +7286,33 @@ AI
 
 [settings Close the game]
 
+[Garden design]
+정원 배치
+[Fractal complexity]
+프랙털 복잡도
+[Sanctuary size]
+성소 크기
+[Water abundance]
+물의 양
+[Avenue width]
+대로 너비
+[Garden density]
+정원 밀도
+[Fortification]
+요새화
+[Royal Gardens]
+왕실 정원
+[Water Gardens]
+수상 정원
+[Terraced Gardens]
+계단식 정원
+[Orchard Gardens]
+과수원
+[Labyrinth Gardens]
+미로 정원
+[Sunken Gardens]
+선큰 정원
+[Promenade Gardens]
+산책로 정원
+[Mosaic Gardens]
+모자이크 정원

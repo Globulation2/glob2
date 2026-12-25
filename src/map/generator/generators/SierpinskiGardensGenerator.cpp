@@ -1,391 +1,679 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "SierpinskiGardensGenerator.h"
 #include "FractalMapSupport.h"
-#include "GenerationWorld.h"
 #include "Drawing.h"
+#include "Pipeline.h"
+#include "Resources.h"
+#include "Orbits.h"
+#include "Room.h"
 #include <algorithm>
-#include <cmath>
-using namespace FractalMaps;
+#include <array>
+#include <limits>
+
 namespace
 {
-struct GardensOptions
+using namespace MapGeneration;
+using FractalMaps::Home;
+
+enum Garden
 {
-	int nesting, minimumSide, lakePercent, pairs;
-	explicit GardensOptions(const GenerationRequest &r)
-		: nesting(r.option("maximum-nesting")), minimumSide(r.option("minimum-district-side")),
-		  lakePercent(r.option("lake-size")), pairs(r.option("major-crossing-pairs"))
-	{
-	}
+	Random,
+	Royal,
+	Canals,
+	Terraces,
+	Orchard,
+	Labyrinth,
+	Sunken,
+	Promenade,
+	Mosaic
 };
-RegionBounds lakeIn(RegionBounds b, int percent)
+const std::vector<const char *> names{"Random",           "Royal Gardens",     "Water Gardens",
+									  "Terraced Gardens", "Orchard Gardens",   "Labyrinth Gardens",
+									  "Sunken Gardens",   "Promenade Gardens", "Mosaic Gardens"};
+
+struct Plan
 {
-	// Central-third openings use the parent's exact integer boundaries; the size slider
-	// expands about that opening's centre. Rounding is shared by terrain and reservations.
-	const int x0 = b.x0 + b.width() / 3, x1 = b.x0 + b.width() * 2 / 3;
-	const int y0 = b.y0 + b.height() / 3, y1 = b.y0 + b.height() * 2 / 3;
-	const int width = (x1 - x0) * percent / 100, height = (y1 - y0) * percent / 100;
-	return {(x0 + x1 - width) / 2, (y0 + y1 - height) / 2, (x0 + x1 - width) / 2 + width,
-			(y0 + y1 - height) / 2 + height};
-}
-Layout design(const GenerationRequest &r, GenerationContext &context)
+	Torus t;
+	int garden, depth, water, width, density, walls, pairs, rx, ry;
+	bool eastWest, turn;
+	std::vector<Home> estates, starts;
+	std::string failure;
+};
+
+// Keep whole estates even when some of them are vacant. The longer axis can fit a
+// second pair of columns. A 128-square cannot fit eight such courts around the lake.
+Plan plan(const GenerationRequest &r)
 {
-	const GardensOptions o(r);
-	Layout L;
-	initialize(L, r);
-	if (!L.failure.empty())
-		return L;
-	const auto &t = L.t;
-	const RegionBounds root{0, 0, t.w, t.h}, lake = lakeIn(root, o.lakePercent);
-	fillRectangle(L.terrain, t, lake, WATER);
-	// The central lake's outer shore gets wheat spots when the resources go down.
-	fillRectangle(L.wheatShore, t, lake, 1);
-	// Reserve homes against the largest, unavoidable lake FIRST. Smaller lakes are only
-	// allowed in unreserved districts. No late "make room" pass may flatten the nesting.
-	std::vector<Home> districts;
-	// At 256 and above, put a home wholly inside its first-level district. Letting a
-	// module straddle a third boundary reserved two or four districts and suppressed
-	// every smaller lake in the first probe. Narrow maps instead use the seam-aware
-	// general search: their first-level districts cannot contain a whole module.
-	if (std::min(t.w, t.h) >= 256)
-		for (int y = 0; y < 3; ++y)
-			for (int x = 0; x < 3; ++x)
-				if (x != 1 || y != 1)
-					districts.push_back({(2 * x + 1) * t.w / 6, (2 * y + 1) * t.h / 6});
-	if (!reserveHomes(L, context, districts))
-		return L;
-	const RegionTree tree = partitionRegions(
-		root, 3, o.nesting, o.minimumSide,
-		[&](const RecursiveRegion &region)
-		{
-			if (region.depth == 0)
-				return RegionStop::None;
-			const auto &parent = region.bounds;
-			// The middle child is the parent's lake, not another land district. Its whole
-			// region remains in the hierarchy but never receives another recursive lake.
-			const int cx = (parent.x0 + parent.x1) / 2, cy = (parent.y0 + parent.y1) / 2;
-			if ((region.id - 1) % 9 == 4 || L.terrain[t.at(cx, cy)] == WATER)
-				return RegionStop::Caller;
-			if (overlapsHome(L, parent))
-				return RegionStop::Home;
-			// A small seeded fraction of otherwise eligible districts stays as expansion
-			// meadow. The stable region identity drives this choice, independently of teams.
-			if (region.depth > 1 &&
-				GenerationContext::deriveSeed(r.seed, "garden-stop-" + std::to_string(region.id)) %
-						5 ==
-					0)
-				return RegionStop::Caller;
-			return RegionStop::None;
-		});
-	if (!tree.failure.empty())
+	Plan p{Torus(1, 1)};
+	if (r.wDec < 7 || r.hDec < 7 || r.wDec > 9 || r.hDec > 9 || r.nbTeams < 2 || r.nbTeams > 8)
 	{
-		L.failure = tree.failure;
-		return L;
+		p.failure = "Gardens require 128–512 tiles per axis and 2–8 colonies.";
+		return p;
 	}
-	std::vector<RegionBounds> smallerLakes;
-	int lakes = 1, homeStops = 0, sizeStops = 0, actualNesting = 1;
-	for (const auto &region : tree.regions)
+	p.t = Torus(1 << r.wDec, 1 << r.hDec);
+	const int w = p.t.w, h = p.t.h;
+	p.garden = r.option("garden-design");
+	if (!p.garden)
+		p.garden = GenerationContext::choiceFromSeed(
+			r.seed, "gardens-layout",
+			{Royal, Canals, Terraces, Orchard, Labyrinth, Sunken, Promenade, Mosaic});
+	p.depth = r.option("fractal-complexity");
+	p.water = r.option("water-abundance");
+	p.width = r.option("avenue-width");
+	p.density = r.option("garden-density");
+	p.walls = r.option("fortification");
+	p.pairs = r.option("major-crossing-pairs");
+	p.eastWest = GenerationContext::deriveSeed(r.seed, "gardens-axis") % 2;
+	p.turn = GenerationContext::deriveSeed(r.seed, "gardens-gates") % 2;
+	const int size = r.option("sanctuary-size");
+	p.rx = w * size / 200;
+	p.ry = h * size / 200;
+	const bool eight = r.nbTeams > 4;
+	const bool columns = eight && w >= h;
+	const bool rows = eight && !columns;
+	if (eight && std::max(w, h) < 256)
 	{
-		homeStops += region.stop == RegionStop::Home;
-		sizeStops += region.stop == RegionStop::Size;
-		if (region.depth == 0 || region.terminal())
+		p.failure = "Enlarge one axis to 256 tiles for more than four estates.";
+		return p;
+	}
+	const int x = columns ? w / 8 : std::min(w / 5, w / 2 - p.rx - 21);
+	const int y = rows ? h / 8 : std::min(h / 5, h / 2 - p.ry - 21);
+	if (std::min(x, y) < 20)
+	{
+		p.failure = "Reduce sanctuary size or enlarge the map to leave room for the estate farms.";
+		return p;
+	}
+	if (p.pairs == 3 && std::min(p.rx, p.ry) < 3 * p.width + 9)
+	{
+		p.failure = "Increase sanctuary size or reduce avenue width or crossing pairs.";
+		return p;
+	}
+	for (int k = 0; k <= (eight ? 1 : 0); ++k)
+	{
+		int a = x + (columns ? k * w / 4 : 0), b = y + (rows ? k * h / 4 : 0);
+		for (int u : {a, w - a})
+			for (int v : {b, h - b})
+				p.estates.push_back({u, v});
+	}
+	// Exhaust the at most 70 subsets. Balance wrapped separation against
+	// the spread in squared distances to the nearest unused estate.
+	int best = std::numeric_limits<int>::min();
+	for (unsigned mask = 1; mask < (1u << p.estates.size()); ++mask)
+	{
+		std::vector<Home> sites;
+		for (size_t i = 0; i < p.estates.size(); ++i)
+			if (mask & (1u << i))
+				sites.push_back(p.estates[i]);
+		if (int(sites.size()) != r.nbTeams)
 			continue;
-		const auto opening = lakeIn(region.bounds, o.lakePercent);
-		// Enlarged lake corners must leave at least a beach and a broad walking rim in
-		// their own district. Reject this geometry instead of reducing the requested lake.
-		if (std::min(opening.x0 - region.bounds.x0, opening.y0 - region.bounds.y0) < 8 ||
-			overlapsHome(L, opening, 3))
+		int separation = w * w + h * h, nearest = w * w + h * h, farthest = 0;
+		for (auto a : sites)
 		{
-			L.failure = "Nested lake leaves insufficient land rim; reduce lake size or nesting.";
-			return L;
+			int vacant = w * w + h * h;
+			for (size_t i = 0; i < p.estates.size(); ++i)
+			{
+				auto b = p.estates[i];
+				int d = p.t.dist2(a.x, a.y, b.x, b.y);
+				if (!(mask & (1u << i)))
+					vacant = std::min(vacant, d);
+				else if (d)
+					separation = std::min(separation, d);
+			}
+			nearest = std::min(nearest, vacant);
+			farthest = std::max(farthest, vacant);
 		}
-		fillRectangle(L.terrain, t, opening, WATER);
-		++lakes;
-		smallerLakes.push_back(opening);
-		actualNesting = std::max(actualNesting, region.depth + 1);
+		int score = separation - (farthest - nearest);
+		if (score > best)
+		{
+			best = score;
+			p.starts = sites;
+		}
 	}
-	// The orchard island is large enough for several building courts at 256. On a 128
-	// map it is an orchard objective, not an extra promised home. The outer land remains
-	// a continuous toroidal route whatever causeway count the player chooses.
-	const int cx = (lake.x0 + lake.x1) / 2, cy = (lake.y0 + lake.y1) / 2;
-	const int ix = std::max(8, lake.width() / 4), iy = std::max(8, lake.height() / 4);
-	fillRectangle(L.terrain, t, {cx - ix, cy - iy, cx + ix + 1, cy + iy + 1}, GRASS);
-	fillRectangle(L.objectives, t, {cx - ix + 3, cy - iy + 3, cx + ix - 2, cy + iy - 2}, 1);
-	// Finish home irrigation before measuring bridge travel. Protect its actual
-	// water, crop corners, and building courts; empty external lanes may still meet
-	// a causeway. Protecting an entire bounding square would reject safe narrow-map
-	// approaches, while stamping farms afterwards could erase the selected road.
-	if (!layHomeEconomies(L, context))
-		return L;
-	auto protectedPlots = L.wheat;
-	for (int i = 0; i < t.size(); ++i)
-		protectedPlots[i] |= L.wood[i];
-	auto crossingExclusion = tileCorners(t, protectedPlots);
-	for (int i = 0; i < t.size(); ++i)
-		crossingExclusion[i] |= L.reserved[i] && L.terrain[i] == WATER;
-	// A causeway may cross neither a home's construction court nor the service apron above it.
-	for (Home h : L.homes)
-		fillRectangle(crossingExclusion, t, {h.x - 12, h.y - 16, h.x + 13, h.y + 15});
-	// Each candidate is a complete opposing pair of causeways, represented as one path
-	// across the island. Selecting halves independently could leave all approaches on
-	// one shore.
-	//
-	// Every causeway is square to the lake: horizontal or vertical, never at an angle. This is
-	// a formal garden, and a causeway struck across a square lake at sixty degrees reads as a
-	// diagram of access rather than a garden path. A pair is the causeway and its
-	// mirror image across the lake along its own axis, so a pair off the centre line is two
-	// parallel causeways rather than one diagonal. The centre lines come first; the parallels,
-	// still landing on the orchard island, are the third pair and the fallback when a home's
-	// ground blocks a centre line.
-	std::vector<CrossingCandidate> candidates;
-	int blockedApproaches = 0;
-	// How each candidate's far half mirrors its near one, recorded when it is proposed rather
-	// than guessed from geometry afterwards: a shallow angled causeway can sit within a
-	// parallel's offset of the centre line. Square ones mirror along their own axis, angled
-	// fallbacks through the centre.
-	enum class Mirror { Horizontal, Vertical, Centre };
-	std::vector<Mirror> mirrors;
-	// Ids index `mirrors`, so every proposal records one whether or not it is kept.
-	const auto recordMirror = [&](int k, Mirror m)
+	return p;
+}
+
+// Rectangles use inclusive vertex coordinates. Resources occupy cells, so their
+// reflection is one index lower than that of the corresponding terrain vertex.
+struct GardenMap
+{
+	const Plan &p;
+	const Torus &t;
+	TerrainSketch land;
+	std::vector<int> beds;
+	int layers = 0, carpetDepth = 0;
+	explicit GardenMap(const Plan &plan)
+		: p(plan), t(p.t), land(t.size(), GRASS), beds(t.size(), -1)
 	{
-		if (mirrors.size() <= size_t(k))
-			mirrors.resize(size_t(k) + 1, Mirror::Centre);
-		mirrors[size_t(k)] = m;
-	};
-	const auto mirrorPoint = [&](ShapePoint p, Mirror m)
+	}
+	void rect(int x, int y, int a, int b, TerrainType type)
 	{
-		switch (m)
+		for (int j = y - b; j <= y + b; ++j)
+			for (int i = x - a; i <= x + a; ++i)
+				land[t.at(i, j)] = type;
+	}
+	void bed(int x, int y, int a, int b, int type)
+	{
+		for (int j = y - b; j < y + b; ++j)
+			for (int i = x - a; i < x + a; ++i)
+				beds[t.at(i, j)] = type;
+	}
+	// Four irrigated strips outside a paved growth break. The 22-tile
+	// central court reserves space for inns and full upgrades.
+	void estate(Home h)
+	{
+		int x = h.x, y = h.y;
+		rect(x, y, 19, 19, GRASS);
+		bed(x, y, 19, 19, -1);
+		rect(x, y, 18, 18, TRAIL);
+		for (int s : {-1, 1})
 		{
-		case Mirror::Horizontal:
-			return ShapePoint{2.0 * cx - p.x, p.y};
-		case Mirror::Vertical:
-			return ShapePoint{p.x, 2.0 * cy - p.y};
-		default:
-			return ShapePoint{2.0 * cx - p.x, 2.0 * cy - p.y};
+			rect(x, y + s * 15, 10, 2, LOAM);
+			rect(x + s * 15, y, 2, 10, LOAM);
+			bed(x, y + s * 15, 10, 2, WHEAT);
+			bed(x + s * 15, y, 2, 10, WOOD);
+			for (int q : {-1, 1})
+			{
+				int a = x + s * 15, b = y + q * 15;
+				// At maximum complexity repeat the square pool in miniature
+				// as a tiled border in the eight surrounding positions.
+				if (p.depth == 4)
+					for (int i : {-3, 0, 3})
+						for (int j : {-3, 0, 3})
+							if (i || j)
+								rect(a + i, b + j, 1, 1, DIRT);
+				rect(a, b, 2, 2, WATER);
+			}
 		}
-	};
-	const auto mirror = [&](const CrossingCandidate &c)
-	{ return mirrorPoint(c.from, mirrors[size_t(c.id)]); };
-	const auto propose = [&](int k, bool horizontal, double offset)
+		rect(x, y, 11, 11, GRASS);
+		// Leave buildable grass directly against the grain for inns.
+		// Paving keeps regrowth out of the inner court.
+		rect(x, y - 10, 4, 3, GRASS);
+		rect(x, y - 7, 4, 0, TRAIL);
+		for (int s : {-1, 1})
+			rect(x + s * 4, y - 10, 0, 2, TRAIL);
+		bed(x + 9, y + 8, 1, 2, STONE);
+	}
+	// The same central-third opening reappears in the eight surrounding
+	// districts. Small leaves become ornamental beds instead of more lakes.
+	void carpet(int x, int y, int a, int b, int level, unsigned seed)
 	{
-		// Scale the APPROACH positions with the rectangle, not the causeway width.
-		// Unscaled angles bunched every approach onto the short bank on 128×512,
-		// making the second pair useless once seam routes were included.
-		const ShapePoint bank = horizontal ? ShapePoint{lake.x0 - 5.0, cy + offset}
-										   : ShapePoint{cx + offset, lake.y0 - 5.0};
-		const ShapePoint opposite = mirrorPoint(bank, horizontal ? Mirror::Horizontal : Mirror::Vertical);
-		// Test the full opposing stroke against the protected economic footprint.
-		// The half represented in the graph alone would miss damage on the far bank
-		// (the original 128x256, seed 20001 regression).
-		if (strokeIntersectsMask(t, {{bank.x, bank.y, 3.5}, {opposite.x, opposite.y, 3.5}},
-								 crossingExclusion))
+		generationCheckpoint();
+		int u = a / 3, v = b / 3;
+		if (std::min(u, v) < 2)
+			return;
+		int cx = x + a, cy = y + b;
+		const int m = std::min(u, v);
+		carpetDepth = std::max(carpetDepth, level);
+		// A leaf too small for a lake still has a central opening and
+		// eight planted squares. Keep it walkable on crowded maps.
+		if (m == 2)
 		{
-			++blockedApproaches;
+			rect(cx, cy, 2, 2, LOAM);
+			rect(cx, cy, 1, 1, TRAIL);
 			return;
 		}
-		const ShapePoint landing = horizontal ? ShapePoint{double(cx), cy + offset}
-											  : ShapePoint{cx + offset, double(cy)};
-		recordMirror(k, horizontal ? Mirror::Horizontal : Mirror::Vertical);
-		candidates.push_back({k,
-							  0,
-							  0,
-							  0,
-							  0,
-							  int(horizontal ? lake.width() / 2.0 + 5 : lake.height() / 2.0 + 5),
-							  bank,
-							  landing});
-	};
-	// Centre lines, then parallels that still land on the island. The seeded choice of which
-	// axis leads is the variety: the drawing stays square either way.
-	const bool horizontalFirst = context.bounded("garden-approaches", 2) == 0;
-	propose(0, horizontalFirst, 0);
-	propose(1, !horizontalFirst, 0);
-	int k = 2;
-	for (const double fraction : {0.55, 0.3, 0.8})
-		for (const bool horizontal : {horizontalFirst, !horizontalFirst})
-			for (const double sign : {1.0, -1.0})
+		int gate = std::max(3, m / 2 + 2 - p.walls);
+		int gap = std::max(3, m / 3);
+		for (int j = -v; j <= v; ++j)
+			for (int i = -u; i <= u; ++i)
 			{
-				const double half = horizontal ? iy : ix;
-				propose(k++, horizontal, sign * fraction * half);
+				int dx = std::abs(i), dy = std::abs(j);
+				int rim = std::min(u - dx, v - dy);
+				bool open = dx <= gate || dy <= gate;
+				auto &cell = land[t.at(cx + i, cy + j)];
+				if (m >= 6 && rim < 3 && !open)
+					cell = p.walls == 0 ? TRAIL : HEDGE;
+				else if (rim >= 3 && rim <= 4)
+					cell = TRAIL;
+				if (m < 6)
+					continue;
+				switch (p.garden)
+				{
+				case Royal:
+					if (dx <= p.width || dy <= p.width)
+						cell = TRAIL;
+					break;
+				case Canals:
+					if (rim < 2 + p.water && !open)
+						cell = WATER;
+					break;
+				case Terraces:
+					if (rim < 3 && !open)
+						cell = RIDGE_ROCK;
+					break;
+				case Orchard:
+					if (rim >= 5 && dx > 1 && dy > 1)
+						cell = LOAM;
+					break;
+				case Labyrinth:
+					if (rim < 3 && (dx > gate || dy < v - 2) && (dy > gate || dx < u - 2))
+						cell = HEDGE;
+					if (rim >= 6 && rim < 9 && (p.turn ? dx : dy) > gap)
+						cell = HEDGE;
+					break;
+				case Sunken:
+					if (rim < 3)
+						cell = (p.turn ? dx : dy) <= gate ? TRAIL : THICKET;
+					break;
+				case Promenade:
+					if (rim <= p.width || dx <= 1 || dy <= 1)
+						cell = TRAIL;
+					break;
+				case Mosaic:
+					if (rim >= 4 && (dx < 2 || dy < 2))
+						cell = TRAIL;
+					break;
+				}
 			}
-	// Square is the rule, not a precondition. On a 128 map a home's court can block a whole
-	// axis — its centre line and every parallel share the same reach — and refusing the map
-	// there would trade the smallest supported size for a drawing. Only then, and only for the
-	// missing axis, the causeway may leave the square: the angled search the map used before.
-	// It is the one place a diagonal survives, and telemetry records every time it is used.
-	int squareAxes = 0;
-	for (const Mirror axis : {Mirror::Horizontal, Mirror::Vertical})
-		for (const auto &c : candidates)
-			if (mirrors[size_t(c.id)] == axis)
+		if (m >= 9 || (m >= 3 && (seed % 4) < unsigned(p.density)))
+		{
+			int r = m >= 9 ? std::max(2, m * p.water / 12) : 2;
+			if (p.garden == Orchard || p.garden == Mosaic)
 			{
-				++squareAxes;
+				rect(cx, cy, r, r, LOAM);
+				bed(cx, cy, r, r,
+					p.garden == Orchard ? CHERRY + int(seed % 3)
+										: std::array<int, 4>{WHEAT, WOOD, STONE, CHERRY}[seed % 4]);
+			}
+			else
+			{
+				rect(cx, cy, r, r, WATER);
+			}
+		}
+		if (level >= p.depth || m < 6)
+			return;
+		for (int i = 0; i < 3; ++i)
+			for (int j = 0; j < 3; ++j)
+				if (i != 1 || j != 1)
+					carpet(x + 2 * a * i / 3, y + 2 * b * j / 3, u, v, level + 1,
+						   GenerationContext::deriveSeed(seed, std::to_string(i * 3 + j)));
+	}
+	void sanctuary()
+	{
+		int x = t.w / 2, y = t.h / 2;
+		int a = p.rx, b = p.ry;
+		bed(x, y, a, b, -1);
+		const int moat = 3 + p.water;
+		const int lane = p.width + 2;
+		const int third = p.pairs == 3 ? 2 * lane : 0;
+		for (;;)
+		{
+			rect(x, y, a, b, WATER);
+			a -= moat;
+			b -= moat;
+			rect(x, y, a, b, GRASS);
+			++layers;
+			// Plant separated courts between the avenues. Reserve their outer
+			// corners for quarries and leave the flanks free to build on.
+			int d = std::min(a, b);
+			int r = std::clamp(d / 7, 1, 5);
+			if (d >= lane + 2 * r + 2)
+			{
+				rect(x - a + r + 2, y - b + r + 2, r + 1, r + 1, LOAM);
+				bed(x - a + r + 2, y - b + r + 2, r, r, WHEAT);
+				bed(x - a + 2, y - lane - 2, 1, 1, STONE);
+				for (int k = 0; k < 3 && lane + 3 + 3 * k < d; ++k)
+					bed(x - lane - 2 - 3 * k, y - b + 2, 1, 1, CHERRY + k);
+			}
+			int u = a / 2, v = b / 2;
+			if (layers >= p.depth || std::min(u, v) < moat + third + lane + 3)
+			{
+				// Four small reflecting pools keep the avenues through the heart clear.
+				if (d >= lane + 6 && p.depth >= 2)
+					rect(x - lane - 2, y - lane - 2, 1, 1, WATER);
 				break;
 			}
-	const bool angledFallback = squareAxes < std::min(o.pairs, 2);
-	context.telemetry.measure("sierpinski.crossings.square-axes", squareAxes);
-	context.telemetry.measure("sierpinski.crossings.angled-fallback", angledFallback);
-	if (angledFallback)
-		for (int step = 1; step < 36; ++step)
-			if (step % 9 != 0)
+			a = u;
+			b = v;
+		}
+		auto avenue = [&](bool horizontal, int offset)
+		{
+			if (horizontal)
+				rect(x, y - offset, p.rx + 2, p.width, TRAIL);
+			else
+				rect(x - offset, y, p.width, p.ry + 2, TRAIL);
+		};
+		if (p.pairs == 2)
+		{
+			avenue(true, 0);
+			avenue(false, 0);
+		}
+		else
+		{
+			avenue(p.eastWest, 0);
+			if (p.pairs == 3)
+				avenue(!p.eastWest, third);
+		}
+	}
+	// Each end of the main avenues has a pair of long side gardens.
+	// Draw the north and west ones in local coordinates. Their gates
+	// can move between seeds without moving the ceremonial crossing.
+	void gallery(bool north, int length, int span, int shift)
+	{
+		int a = span - p.width - 4, b = length - 4;
+		if (a < 9 || b < 16)
+			return;
+		const int gate = std::max(2, 6 - p.walls);
+		const int entrance = b / 2 + (p.turn ? shift : -shift);
+		for (int i = 0; i <= a; ++i)
+			for (int j = 0; j <= b; ++j)
 			{
-				const double angle = step * kPi / 36;
-				const double dx = std::cos(angle) * lake.width(), dy = std::sin(angle) * lake.height();
-				const double reach =
-					std::min((lake.width() / 2.0 + 5) / std::max(0.001, std::abs(dx)),
-							 (lake.height() / 2.0 + 5) / std::max(0.001, std::abs(dy)));
-				const ShapePoint bank{cx + dx * reach, cy + dy * reach};
-				const ShapePoint opposite{2 * cx - bank.x, 2 * cy - bank.y};
-				if (strokeIntersectsMask(t, {{bank.x, bank.y, 3.5}, {opposite.x, opposite.y, 3.5}},
-										 crossingExclusion))
+				int x = north ? t.w / 2 - p.width - 2 - i : j + 3;
+				int y = north ? j + 3 : t.h / 2 - p.width - 2 - i;
+				auto &c = land[t.at(x, y)];
+				int rim = std::min({i, a - i, j, b - j});
+				bool side = std::abs(j - entrance) <= gate;
+				bool end = std::abs(i - a / 2) <= gate;
+				if (rim < 3)
 				{
-					++blockedApproaches;
+					bool door = (i < 3 || i > a - 3) ? side : end;
+					if (door || p.garden == Promenade)
+						c = TRAIL;
+					else if (p.garden == Terraces)
+						c = RIDGE_ROCK;
+					else if (p.garden == Canals)
+						c = WATER;
+					else if (p.garden == Sunken)
+						c = THICKET;
+					else if (p.garden == Labyrinth || p.walls > 2)
+						c = HEDGE;
 					continue;
 				}
-				recordMirror(k, Mirror::Centre);
-				candidates.push_back({k++, 0, 0, 0, 0,
-									  int(reach * std::max(std::abs(dx), std::abs(dy))), bank,
-									  {double(cx), double(cy)}});
+				switch (p.garden)
+				{
+				case Royal:
+					if (end || side)
+						c = TRAIL;
+					break;
+				case Canals:
+					if (!side && std::abs(i - a / 2) < p.water + 1)
+						c = WATER;
+					break;
+				case Terraces:
+					if (!end && std::abs(j - b / 2) <= 1)
+						c = RIDGE_ROCK;
+					break;
+				case Orchard:
+				case Mosaic:
+					if (i % 9 < 2 || j % 9 < 2)
+						c = TRAIL;
+					else if (i % 9 < 8 && j % 9 < 8)
+					{
+						c = LOAM;
+						if (i % 9 < 7 && j % 9 < 7)
+						{
+							int k = (i / 9 + 2 * (j / 9) + shift) % 4;
+							beds[t.at(x, y)] =
+								p.garden == Orchard
+									? CHERRY + k % 3
+									: std::array<int, 4>{WHEAT, WOOD, STONE, CHERRY}[k];
+						}
+					}
+					break;
+				case Labyrinth:
+					if (j % 10 < 3 && !side && ((j / 10) % 2 ? i > gate + 2 : i < a - gate - 2))
+						c = HEDGE;
+					break;
+				case Sunken:
+					if (!end && j % 17 < 3)
+						c = THICKET;
+					break;
+				case Promenade:
+					if (end || side || rim == 3)
+						c = TRAIL;
+					break;
+				}
 			}
-	context.telemetry.measure("sierpinski.crossings.blocked-approaches", blockedApproaches);
-	context.telemetry.measure("sierpinski.crossings.legal-candidates", candidates.size());
-	// Garden pools in the meadows the recursion left empty. They go in before the causeway
-	// graph is measured, so a pool can never appear under a selected approach.
-	gardenBeds(L, context, 30, 13, 4);
-	// A provisional shoreline for the causeway graph below, which measures walking over the
-	// preliminary land mask. The real one is laid at the end, once the bank plots are down.
-	layBeaches(L.terrain, t);
-	// Graph travel uses the preliminary land mask. Finished-world validators later
-	// account for deposits, settlements, and actual engine movement predicates.
-	const auto passable = walkableTiles(L.terrain, t);
-	const auto graph = crossingEndpointGraph(t, passable, candidates);
-	if (!graph.failure.empty())
-	{
-		L.failure = graph.failure;
-		return L;
 	}
-	auto edges = graph.edges;
-	std::vector<int> required;
-	for (int i = 0; i < int(candidates.size()) * 2; ++i)
-		required.push_back(i);
-	// Include the orchard island in the required graph. Comparing only outer-bank
-	// detours incorrectly called island approaches useless on narrow rectangular tori:
-	// the seam is a short route between banks, but it cannot reach the island at all.
-	// The first approach is mandatory connectivity; subsequent approaches are ranked
-	// by access benefit. The opposite half of each pair is a fixed tactical counterpart
-	// and is not credited in this coarse graph estimate.
-	// Pair midpoints deliberately meet on the same court, so separation is zero here;
-	// approach separation is enforced on both banks by the compatibility predicate.
-	auto selected = selectCrossings(
-		t, int(candidates.size()) * 2, edges, required, candidates, 0, o.pairs - 1, 0, r.seed,
-		[&](const CrossingCandidate &a, const CrossingCandidate &b)
+	void draw(GenerationContext &context)
+	{
+		int x = t.w / 2, y = t.h / 2;
+		carpet(0, 0, x, y, 1, context.request.seed);
+		// Frame the eight districts and vary the gates in reflected pairs.
+		// The perimeter road remains connected across both wrap seams.
+		int dx = x - p.rx - 5, dy = y - p.ry - 5;
+		int gate = std::max(4, 11 - 2 * p.walls);
+		int shift = 2 + context.bounded("gardens-gate-position", 6);
+		for (int j = 0; j <= y; ++j)
+			for (int i = 0; i <= x; ++i)
+			{
+				int u = x - i, v = y - j;
+				int a = std::abs(i - dx), b = std::abs(j - dy);
+				auto &c = land[t.at(i, j)];
+				if (i <= 1 || j <= 1)
+					c = TRAIL;
+				else if ((a <= 1 && j < dy) || (b <= 1 && i < dx))
+				{
+					int pos = a <= 1 ? j : i;
+					int length = a <= 1 ? dy : dx;
+					bool opening = std::abs(pos - (length / 2 + (p.turn ? shift : -shift))) <= gate;
+					if (opening)
+						c = TRAIL;
+					else if (p.garden == Canals)
+						c = WATER;
+					else if (p.garden == Terraces)
+						c = RIDGE_ROCK;
+					else if (p.garden == Labyrinth || p.garden == Sunken || p.walls >= 2)
+						c = HEDGE;
+					else
+						c = TRAIL;
+				}
+				if (p.garden == Promenade &&
+					(a <= p.width || b <= p.width || i <= p.width || j <= p.width))
+					c = TRAIL;
+				if (p.garden == Labyrinth && ((a >= 8 && a <= 10 && j < dy - 6 && j > gate * 2) ||
+											  (b >= 8 && b <= 10 && i < dx - 6 && i > gate * 2)))
+					c = HEDGE;
+				if (p.garden == Canals && ((a <= p.water && j < dy && j > gate * 2) ||
+										   (b <= p.water && i < dx && i > gate * 2)))
+					c = WATER;
+				if (u <= p.width || v <= p.width)
+					c = TRAIL;
+			}
+		gallery(true, dy, p.rx, shift);
+		gallery(false, dx, p.ry, shift);
+		sanctuary();
+		for (auto h : p.estates)
+			if (h.x < x && h.y < y)
+				estate(h);
+		for (int j = 0; j < t.h; ++j)
 		{
-			// A candidate represents BOTH banks. Keep at least
-			// 10 tiles between their approach centres: seven
-			// corners of road plus a visible shoulder gap.
-			for (const ShapePoint pa : {a.from, mirror(a)})
-				for (const ShapePoint pb : {b.from, mirror(b)})
-					if (t.dist2(int(std::floor(pa.x)), int(std::floor(pa.y)), int(std::floor(pb.x)),
-								int(std::floor(pb.y))) < 100)
-						return false;
-			return true;
-		});
-	if (int(selected.selected.size()) != o.pairs)
-	{
-		L.failure = "The requested causeway pairs do not provide distinct useful approaches; "
-					"enlarge the central lake.";
-		return L;
+			generationCheckpoint();
+			for (int i = 0; i < t.w; ++i)
+				land[t.at(i, j)] = land[t.at(std::min(i, t.w - i), std::min(j, t.h - j))];
+		}
+		layBeaches(land, t);
+		TerrainSketch looks(t.size(), 0);
+		for (int i = 0; i < t.size(); ++i)
+		{
+			if (land[i] == TRAIL)
+				looks[i] = p.garden == Canals ? BOARDWALK : BRICK_PATH;
+			if (land[i] == GRASS)
+				looks[i] = LUSH_GRASS;
+		}
+		land = composeLooks(land, looks);
 	}
-	for (auto &crossing : selected.selected)
-		crossing.to = mirror(crossing);
-	stampCrossings(L, selected, context);
-	int farms = 0;
-	for (size_t k = 0; k < smallerLakes.size(); ++k)
+	void plant(GenerationMap &map, GenerationContext &context)
 	{
-		const auto b = smallerLakes[k];
-		const int y = (b.y0 + b.y1) / 2;
-		// Three banks of every lake grow wheat and exactly one grows timber, the seed choosing
-		// which: a garden lake is somewhere a colony feeds itself, with one stand of wood
-		// beside it. Unsuccessful plots are genuine omissions, never an excuse to fill part of
-		// the recursive lake.
-		const int timberSide =
-			int(GenerationContext::deriveSeed(r.seed, "garden-farm-" + std::to_string(k)) % 4);
-		const int x = (b.x0 + b.x1) / 2;
-		// All four banks: a garden lake with crops on one shore and bare grass on the other
-		// three was most of what made this map read as empty. Each box
-		// runs up to the lake's own edge, so the plot shares the shore's sand and its crops
-		// stand in the water's growth range instead of a few tiles inland of it.
-		farms += bankFarm(L, {b.x0 - 15, y - 12, b.x0 + 1, y + 12}, timberSide == 0);
-		farms += bankFarm(L, {b.x1 - 1, y - 12, b.x1 + 15, y + 12}, timberSide == 1);
-		farms += bankFarm(L, {x - 12, b.y0 - 15, x + 12, b.y0 + 1}, timberSide == 2);
-		farms += bankFarm(L, {x - 12, b.y1 - 1, x + 12, b.y1 + 15}, timberSide == 3);
+		const auto &r = context.request;
+		const int amounts[] = {r.option("wheat-amount"), r.option("wood-amount"),
+							   r.option("stone-amount"), r.option("algae-amount"),
+							   r.option("fruit-amount")};
+		for (int y = 0; y < t.h / 2; ++y)
+		{
+			generationCheckpoint();
+			for (int x = 0; x < t.w / 2; ++x)
+			{
+				int i = t.at(x, y);
+				int type = beds[i];
+				bool starter = false;
+				for (auto h : p.estates)
+					if (x >= h.x - 19 && x < h.x + 19 && y >= h.y - 19 && y < h.y + 19)
+						starter = true;
+				if (!starter && type < 0)
+				{
+					if (map.terrainSupportsResourceAtByIndex(x, y, ALGA))
+						type = ALGA;
+					else if (x % 10 < p.density && y % 10 < p.density &&
+							 (t.w / 2 - x > p.rx || t.h / 2 - y > p.ry))
+					{
+						int pattern = (x / 10 + 2 * (y / 10)) % 3;
+						if (p.garden == Orchard)
+							type = CHERRY + pattern;
+						else if (p.garden == Mosaic)
+							type = std::array<int, 3>{STONE, CHERRY, ORANGE}[pattern];
+						else
+							type = pattern == 0 ? STONE : CHERRY + pattern;
+					}
+				}
+				if (type < 0 || !map.terrainSupportsResourceAtByIndex(x, y, type))
+					continue;
+				int amount = amounts[type == WHEAT   ? 0
+									 : type == WOOD  ? 1
+									 : type == STONE ? 2
+									 : type == ALGA  ? 3
+													 : 4];
+				int chance = starter ? (type == STONE ? 100 : 55 + amount / 6)
+									 : (type == ALGA ? amount / 12 : amount / 3);
+				if (!starter && type >= CHERRY && type <= CHERRY + 2 && beds[i] != -1)
+					chance = amount;
+				if (int(context.bounded("garden-stock", 100)) >= chance)
+					continue;
+				for (int u : {x, t.w - 1 - x})
+					for (int v : {y, t.h - 1 - y})
+						map.setResourceByIndex(u, v, type, 1);
+			}
+		}
 	}
-	// The lakes are features too, so paths lead to their shores as well as to the plots.
-	L.features.push_back({lake.x0 - 2, lake.y0 - 2, lake.x1 + 2, lake.y1 + 2});
-	for (const auto &b : smallerLakes)
-		L.features.push_back({b.x0 - 2, b.y0 - 2, b.x1 + 2, b.y1 + 2});
-	gardenPaths(L, context);
-	// Every plot and path that just went in may meet a lake: give the whole map its shoreline
-	// again now that nothing further will cut terrain. Grass may never touch water.
-	layBeaches(L.terrain, t);
-	context.telemetry.measure("sierpinski.bank-farms.proposed", smallerLakes.size() * 4);
-	context.telemetry.measure("sierpinski.bank-farms.placed", farms);
-	context.telemetry.measure("sierpinski.depth.requested", o.nesting);
-	context.telemetry.measure("sierpinski.depth.achieved", actualNesting);
-	context.telemetry.measure("sierpinski.regions.home-stops", homeStops);
-	context.telemetry.measure("sierpinski.regions.size-stops", sizeStops);
-	context.telemetry.measure("sierpinski.lakes", lakes);
-	context.telemetry.measure("sierpinski.crossing-pairs.requested", o.pairs);
-	return L;
+};
+
+Symmetry reflections(const Torus &t)
+{
+	return {t.w, t.h, {{1, 0, 0, 1}, {-1, 0, 0, 1}, {-1, 0, 0, -1}, {1, 0, 0, -1}}};
 }
+Symmetry occupiedSymmetry(const Plan &p)
+{
+	return p.starts.size() == 2 ? pointSymmetry(p.t.w, p.t.h, 2) : reflections(p.t);
+}
+
 bool generate(GenerationWorld &game, GenerationContext &context)
 {
-	context.stage = "Sierpiński Gardens design";
-	const Layout L = design(context.request, context);
-	if (!L.failure.empty())
+	auto p = plan(context.request);
+	if (!p.failure.empty())
 	{
-		context.detail = L.failure;
+		context.detail = p.failure;
 		return false;
 	}
-	return furnishAndSettle(game, context, L);
+	context.stage = "formal gardens";
+	GardenMap map(p);
+	map.draw(context);
+	writeVertices(game.map, map.land);
+	map.plant(game.map, context);
+	context.telemetry.choice("sierpinski.layout", names[p.garden]);
+	context.telemetry.measure("sierpinski.depth.requested", p.depth);
+	context.telemetry.measure("sierpinski.depth.achieved", map.carpetDepth);
+	context.telemetry.measure("sierpinski.sanctuary.layers", map.layers);
+	context.telemetry.measure("sierpinski.crossing-pairs.requested", p.pairs);
+	if (map.layers < p.depth)
+		context.telemetry.fallback("sierpinski.sanctuary", "No room for another usable island");
+	context.telemetry.measure("sierpinski.estates", int(p.estates.size()));
+	if (!equaliseDeposits(game.map, reflections(p.t), context.detail))
+		return false;
+	// Start within sight of the feeding apron on either reflected bank.
+	for (auto &h : p.starts)
+		h.y += h.y < p.t.h / 2 ? -3 : 3;
+	dealStarts(context, p.starts);
+	if (p.starts.size() == 2 || p.starts.size() == 4)
+	{
+		for (size_t i = 0; i < p.starts.size(); ++i)
+			game.addTeam();
+		return placeOrbitSettlements(game, context, occupiedSymmetry(p), p.starts[0].x,
+									 p.starts[0].y);
+	}
+	for (int team = 0; team < context.request.nbTeams; ++team)
+	{
+		auto h = p.starts[team];
+		game.addTeam();
+		std::vector<unsigned char> court(p.t.size());
+		fillRectangle(court, p.t, {h.x - 8, h.y - 8, h.x + 8, h.y + 8}, 1);
+		if (!placeSettlement(game, context, team, court, {h.x - 2, h.y - 2}, "garden-settlements"))
+			return false;
+	}
+	return true;
 }
-std::string validateRequest(const GenerationRequest &r)
-{
-	GenerationContext context(r);
-	return design(r, context).failure;
-}
+
 std::string validateWorld(const GenerationWorld &game, const GenerationContext &context)
 {
-	GenerationContext replay(context.request);
-	return validate(game, context, design(context.request, replay));
+	const auto &m = game.map;
+	auto p = plan(context.request);
+	const auto &t = p.t;
+	if (p.starts.size() == 2 || p.starts.size() == 4)
+		if (auto error = orbitMismatch(game, occupiedSymmetry(p), context.request.nbTeams);
+			!error.empty())
+			return error;
+	auto walk =
+		walkFromFirstColony(m, context.request.nbTeams, "garden estates", "via the avenues");
+	if (!walk.error.empty())
+		return walk.error;
+	if (walk.steps[t.at(t.w / 2, t.h / 2)] < 0)
+		return "The sanctuary is cut off from the estates.";
+	const auto open = groundUnitTiles(m);
+	const auto sites = potentialBuildingTiles(m);
+	for (auto h : p.estates)
+	{
+		int entrance = t.at(h.x - 5, h.y);
+		if (walk.steps[entrance] < 0)
+			return "An estate is cut off from the avenues.";
+		// A free grass count cannot establish that upgrades fit after the
+		// swarm and quarry have taken their places. Reserve aisles too.
+		const BuildingGrid upgrades{{h.x - 12, h.y - 12, h.x + 12, h.y + 12}, 6, 6, 2, 1};
+		const auto grid = arrangeBuildingGrid(t, sites, open, upgrades, {t.at(h.x - 12, h.y)});
+		if (!grid.failure.empty() || grid.footprints.size() < 6)
+			return "An estate lacks room for six upgrades and access lanes.";
+	}
+	for (const auto &workers : walk.workers)
+	{
+		auto access = floodFrom(t, tileMask(t, workers), open, 32);
+		auto frontage = materialFrontages(m, access, 32, true);
+		if (!frontage[MaterialId::Food].renewableEdges ||
+			!frontage[MaterialId::Wood].renewableEdges)
+			return "An estate lacks reachable renewable wheat or timber.";
+	}
+	return startingAccessFailure(m, context.request.nbTeams,
+								 {{MaterialId::Food, 32, "wheat"},
+								  {MaterialId::Wood, 32, "wood"},
+								  {MaterialId::Stone, 32, "stone"}});
 }
 } // namespace
+
 GeneratorDefinition sierpinskiGardensDefinition()
 {
 	std::vector<GeneratorControl> controls{
-		GeneratorControl{"maximum-nesting", "Maximum nesting", 1, 4, 1, 3, ControlGroup::Layout}
-			.withSearchRange(2, 3),
-		GeneratorControl{"minimum-district-side", "Minimum terminal district side", 24, 48, 4, 24,
+		GeneratorControl::choice("garden-design", "Garden design", names, 0)
+			.withSearchValues({1, 2, 3, 4, 5, 6, 7, 8}),
+		GeneratorControl{"fractal-complexity", "Fractal complexity", 1, 4, 1, 3,
 						 ControlGroup::Layout}
-			.withSearchRange(24, 40),
-		GeneratorControl{"lake-size", "Lake size", 75, 125, 5, 100, ControlGroup::Terrain}
-			.withSearchRange(85, 115),
+			.withSearchRange(1, 4),
+		GeneratorControl{"sanctuary-size", "Sanctuary size", 26, 42, 2, 34, ControlGroup::Layout}
+			.withSearchRange(30, 36),
+		GeneratorControl{"water-abundance", "Water abundance", 1, 4, 1, 2}.withSearchRange(1, 4),
+		GeneratorControl{"avenue-width", "Avenue width", 2, 4, 1, 2}.withSearchRange(2, 4),
+		GeneratorControl{"garden-density", "Garden density", 1, 4, 1, 3}.withSearchRange(1, 4),
+		GeneratorControl{"fortification", "Fortification", 0, 4, 1, 2}.withSearchRange(0, 4),
 		GeneratorControl{"major-crossing-pairs", "Major crossing pairs", 1, 3, 1, 2,
 						 ControlGroup::Layout}
-			.withSearchRange(2, 3)};
-	const auto resources = resourceControls();
+			.withSearchRange(1, 3)};
+	const auto resources = FractalMaps::resourceControls();
 	controls.insert(controls.end(), resources.begin(), resources.end());
-	return {
-			"sierpinski-gardens",
+	return {"sierpinski-gardens",
 			49,
 			"Sierpiński Gardens",
-			// Revision 8: one of four home garden designs per map (FractalMapSupport.h).
-			10,
+			11,
 			false,
 			controls,
 			generate,
 			true,
-			validateRequest,
+			[](const GenerationRequest &r) { return plan(r).failure; },
 			validateWorld,
-			// The nested squares are lakes (see lakeIn/wheatShore above); the connectors between
-			// them are plain sand paths, not water, so there is no canal feature here.
-			{"terrain:urban", "feature:lakes", "style:tight-building", "fairness:exact-symmetry"}};
+			{"terrain:urban", "feature:lakes", "style:contested-center", "style:tight-building"}};
 }

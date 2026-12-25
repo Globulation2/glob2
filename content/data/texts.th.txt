@@ -7286,3 +7286,33 @@ AI สำหรับ​ทุก​อาณานิคม​ที่​ค�
 
 [settings Close the game]
 
+[Garden design]
+แบบสวน
+[Fractal complexity]
+ความซับซ้อนของแฟร็กทัล
+[Sanctuary size]
+ขนาดเขตศักดิ์สิทธิ์
+[Water abundance]
+ปริมาณน้ำ
+[Avenue width]
+ความกว้างถนนใหญ่
+[Garden density]
+ความหนาแน่นของสวน
+[Fortification]
+ป้อมปราการ
+[Royal Gardens]
+สวนหลวง
+[Water Gardens]
+สวนน้ำ
+[Terraced Gardens]
+สวนขั้นบันได
+[Orchard Gardens]
+สวนผลไม้
+[Labyrinth Gardens]
+สวนเขาวงกต
+[Sunken Gardens]
+สวนระดับต่ำ
+[Promenade Gardens]
+สวนทางเดิน
+[Mosaic Gardens]
+สวนโมเสก

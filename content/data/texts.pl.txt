@@ -7286,3 +7286,33 @@ Gleba tundrowa
 
 [settings Close the game]
 
+[Garden design]
+Projekt ogrodu
+[Fractal complexity]
+Złożoność fraktala
+[Sanctuary size]
+Rozmiar sanktuarium
+[Water abundance]
+Ilość wody
+[Avenue width]
+Szerokość alei
+[Garden density]
+Gęstość ogrodu
+[Fortification]
+Fortyfikacje
+[Royal Gardens]
+Ogrody królewskie
+[Water Gardens]
+Ogrody wodne
+[Terraced Gardens]
+Ogrody tarasowe
+[Orchard Gardens]
+Sady
+[Labyrinth Gardens]
+Ogrody labiryntowe
+[Sunken Gardens]
+Ogrody wgłębione
+[Promenade Gardens]
+Ogrody spacerowe
+[Mosaic Gardens]
+Ogrody mozaikowe
