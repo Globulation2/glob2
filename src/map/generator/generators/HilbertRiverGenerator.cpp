@@ -2,6 +2,7 @@
 #include "HilbertRiverGenerator.h"
 #include "FractalMapSupport.h"
 #include "Drawing.h"
+#include "Morphology.h"
 #include "GenerationWorld.h"
 #include <algorithm>
 #include <cmath>
@@ -18,6 +19,182 @@ struct RiverOptions
 	{
 	}
 };
+// Cell centres and the fold endpoints of a default 64-tile reach sit
+// halfway between the principal avenues. The border repeat divides the
+// shortest possible reach, so a turn never leaves a partial panel.
+constexpr int avenuePitch = 64;
+constexpr int borderPitch = 16;
+
+// A knot garden is read from the centre out: a scalloped pool, a cream
+// surround, four floral quarters and an octagonal frame.
+void knotGarden(Layout &L, int cx, int cy, int r)
+{
+	const auto &t = L.t;
+	for (int y = -r; y <= r; ++y)
+		for (int x = -r; x <= r; ++x)
+		{
+			const int a = std::abs(x), b = std::abs(y);
+			const int outer = std::max(a, b), inner = std::min(a, b);
+			const int edge = std::min(r - outer, 2 * r - r / 2 - a - b);
+			if (edge < 0)
+				continue;
+			const int i = t.at(cx + x, cy + y);
+			const int lobe =
+				std::min((outer - r / 4) * (outer - r / 4) + inner * inner, a * a + b * b);
+			const int pool = std::max(2, r / 5);
+			if (r >= 10 && lobe <= pool * pool)
+				L.terrain[i] = WATER;
+			else if (r < 10 && outer + inner <= 4)
+				L.terrain[i] = outer + inner <= 2 ? TRAIL : DIRT;
+			else if ((r >= 10 && lobe <= (pool + 2) * (pool + 2)) || edge == 0)
+				L.terrain[i] = SAND;
+			else if (edge <= 1)
+				L.terrain[i] = DIRT;
+			else if (inner == 0 || (r >= 14 && a == b))
+				L.terrain[i] = SAND;
+			else
+			{
+				L.terrain[i] = LOAM;
+				const int u = std::abs(2 * x + 1), v = std::abs(2 * y + 1);
+				(std::max(u, v) >= 2 * r - 6 && std::min(u, v) >= 6 ? L.wood : L.wheat)[i] = 1;
+			}
+		}
+}
+
+// The two banks use the same centres. Fit the shorter bed or leave a blank
+// on the axis before covering a bridge approach, a home or an orchard.
+bool bankPanel(Layout &L, int cx, int cy, int rx, int ry)
+{
+	// Protect a four-tile expansion strip even if the planting itself fits.
+	const RegionBounds box{cx - rx, cy - ry, cx + rx + 1, cy + ry + 1};
+	if (!gardenFits(L, box) || overlapsHome(L, box, 4))
+		return false;
+	for (int y = -ry; y <= ry; ++y)
+		for (int x = -rx; x <= rx; ++x)
+		{
+			const int a = std::abs(x), b = std::abs(y);
+			if (a + b > rx + ry - 2)
+				continue;
+			const int i = L.t.at(cx + x, cy + y);
+			if (a + b <= 1)
+				L.terrain[i] = DIRT;
+			else if (a == rx || b == ry || a + b == rx + ry - 2)
+				L.terrain[i] = SAND;
+			else
+			{
+				L.terrain[i] = LOAM;
+				// Evaluate the tile centre so timber frames both ends equally.
+				(std::max(std::abs(2 * x + 1), std::abs(2 * y + 1)) >= 9 ? L.wood : L.wheat)[i] = 1;
+			}
+		}
+	return true;
+}
+
+int canalBorders(Layout &L, const HilbertPath &path, int width)
+{
+	int beds = 0;
+	const int bank = (width + 1) / 2 + 1;
+	for (const auto &s : path.segments)
+	{
+		const int dx = (s.to.x > s.from.x) - (s.to.x < s.from.x);
+		const int dy = (s.to.y > s.from.y) - (s.to.y < s.from.y);
+		const int length = int(std::abs(s.to.x - s.from.x) + std::abs(s.to.y - s.from.y));
+		for (int step = borderPitch / 2; step < length; step += borderPitch)
+			for (int side : {-1, 1})
+				for (int half : {5, 3})
+				{
+					const int offset = side * (bank + half);
+					const int x = int(s.from.x) + dx * step - dy * offset;
+					const int y = int(s.from.y) + dy * step + dx * offset;
+					if (bankPanel(L, x, y, dx ? 6 : half, dy ? 6 : half))
+					{
+						++beds;
+						break;
+					}
+				}
+	}
+	return beds;
+}
+
+void layAvenues(Layout &L)
+{
+	const auto &t = L.t;
+	// Unbuildable sand can split the only strip of expansion land on a
+	// crowded map. Pave the approaches within six steps of the estates.
+	const auto apron = dilate(t, L.reserved, 6);
+	const auto quay = dilate(t, L.wheatShore, 2);
+	const auto axisDistance = [](int x)
+	{ return std::min(x % avenuePitch, avenuePitch - x % avenuePitch); };
+	for (int y = 0; y < t.h; ++y)
+		for (int x = 0; x < t.w; ++x)
+		{
+			const int i = t.at(x, y);
+			if (L.terrain[i] != GRASS || L.wheat[i] || L.wood[i])
+				continue;
+			const int distance = std::min(axisDistance(x), axisDistance(y));
+			if (distance > 3)
+			{
+				if (quay[i] && !L.objectives[i])
+					L.terrain[i] = DIRT;
+				continue;
+			}
+			if (L.reserved[i])
+			{
+				// The four detached beds leave the sides of the court open.
+				const int extent = L.homeDesign == HomeDesign::FourBeds ? 16 : kHomeHalf;
+				if (L.objectives[i] ||
+					std::any_of(L.homes.begin(), L.homes.end(),
+								[&](Home h) { return t.chebyshev(x, y, h.x, h.y) < extent; }))
+					continue;
+			}
+			L.terrain[i] = distance <= 1 ? (apron[i] ? TRAIL : SAND) : DIRT;
+		}
+}
+
+void finishGardens(Layout &L)
+{
+	const auto &t = L.t;
+	// A buildable moonstone and clay inlay centred on the construction court.
+	// Leave the service apron and the openings at all four corners untouched.
+	for (Home h : L.homes)
+		for (int y = -9; y <= 13; ++y)
+			for (int x = -11; x <= 11; ++x)
+			{
+				const int i = t.at(h.x + x, h.y + y);
+				const int a = std::abs(x), b = std::abs(y - 2);
+				if (L.terrain[i] == GRASS && (a + b <= 7 || (std::max(a, b) >= 9 && a + b <= 16)))
+					L.terrain[i] = (std::max(a, b) <= 3 || a + b <= 4) ? TRAIL : DIRT;
+			}
+	// Highlight only planted plots inside the estate, never the building court.
+	for (int i = 0; i < t.size(); ++i)
+		if (L.reserved[i] && (L.wheat[i] || L.wood[i]) && L.terrain[i] == GRASS)
+			L.terrain[i] = LOAM;
+	layBeaches(L.terrain, t);
+	TerrainSketch looks = L.terrain;
+	for (int i = 0; i < t.size(); ++i)
+	{
+		switch (L.terrain[i])
+		{
+		case GRASS:
+			looks[i] = LUSH_GRASS;
+			break;
+		case LOAM:
+			looks[i] = SPRING_MEADOW;
+			break;
+		case DIRT:
+			looks[i] = CLAY;
+			break;
+		case SAND:
+			looks[i] = PALE_SAND;
+			break;
+		case TRAIL:
+			looks[i] = MOONSTONE_LOZENGE;
+			break;
+		}
+	}
+	L.terrain = composeLooks(L.terrain, looks);
+}
+
 Layout design(const GenerationRequest &r, GenerationContext &context)
 {
 	const RiverOptions o(r);
@@ -146,7 +323,7 @@ Layout design(const GenerationRequest &r, GenerationContext &context)
 	stampCrossings(L, mandatory, context);
 	stampCrossings(L, selected, context);
 	// Fruit courts flank the mandatory bridge and the selected regional crossings. Their
-	// gathering lanes and the permanently sandy crossings stay open even when fruit is high.
+	// gathering lanes and the sand crossings stay open even when fruit is high.
 	for (const auto &c : selected.selected)
 		if (c.level == 0)
 			for (ShapePoint p : {c.from, c.to})
@@ -155,42 +332,26 @@ Layout design(const GenerationRequest &r, GenerationContext &context)
 	for (ShapePoint p : {bridge.from, bridge.to})
 		fillRectangle(L.objectives, t, {int(p.x) - 10, int(p.y) - 10, int(p.x) + 11, int(p.y) + 11},
 					  1);
-	// Pools in the pockets between the folds, before the bank plots, so the river's own
-	// banks keep first claim on the ground beside them.
-	gardenBeds(L, context, (o.width + o.spacing) / 2, (o.spacing - 8) / 2, 4);
-	int farms = 0;
-	for (const auto &segment : path.segments)
-	{
-		const double dx = segment.to.x - segment.from.x, dy = segment.to.y - segment.from.y;
-		const double length = std::hypot(dx, dy);
-		// One plot on each bank of every segment, at its midpoint, sliding along the bank
-		// when the first position is taken. Plot orientation follows the bank, so
-		// rectangular scaling never widens the river.
-		for (int side : {-1, 1})
-		{
-			// Offset by half the river plus half the plot: the plot's inner edge lands on
-			// the bank itself, so its crops share the river's sand and stand in its
-			// growth range. Laid a dozen tiles inland they regrew too slowly to be worth
-			// the walk.
-			const int x = int(segment.from.x + dx * 0.5 - side * dy / length * (o.width / 2 + 8));
-			const int y = int(segment.from.y + dy * 0.5 + side * dx / length * (o.width / 2 + 8));
-			// Square-ish and large: a plot's sand rim is fixed by its perimeter, so a few
-			// big plots cost far less sand per crop tile than many small ones. At four
-			// narrow plots a segment the rims alone covered a tenth of the map.
-			const int hx = dx == 0 ? 8 : 11, hy = dx == 0 ? 11 : 8;
-			// One bank in four carries timber, the rest food: the ambient copses are the
-			// map's wood, and a river bank is worth more as somewhere a colony can feed
-			// itself. (The +2 is the midpoint's slot, kept so existing seeds keep their plots.)
-			farms += bankFarm(L, {x - hx, y - hy, x + hx, y + hy},
-							  (segment.id + side + 2) % 4 == 0);
-		}
-	}
-	gardenPaths(L, context);
-	// The beds, plots and paths just laid may meet the river: give the whole map its
-	// shoreline again now that nothing further will cut terrain. Grass may never touch water.
-	layBeaches(L.terrain, t);
-	context.telemetry.measure("hilbert.bank-farms.proposed", path.segments.size() * 2);
-	context.telemetry.measure("hilbert.bank-farms.placed", farms);
+	// Fit whole knots at avenue junctions, scaling down in place. The last
+	// size uses a dry inlay where there is no room for a pool and walks.
+	int knots = 0, smallKnots = 0;
+	for (int y = 0; y < t.h; y += avenuePitch)
+		for (int x = 0; x < t.w; x += avenuePitch)
+			for (int radius : {o.spacing / 2 + 3, 13, 10, 7})
+			{
+				if (!gardenFits(L, {x - radius, y - radius, x + radius + 1, y + radius + 1}, 1))
+					continue;
+				knotGarden(L, x, y, radius);
+				++knots;
+				smallKnots += radius == 7;
+				break;
+			}
+	const int borders = canalBorders(L, path, o.width);
+	layAvenues(L);
+	finishGardens(L);
+	context.telemetry.measure("hilbert.canal-borders.placed", borders);
+	context.telemetry.measure("hilbert.knot-gardens.placed", knots);
+	context.telemetry.measure("hilbert.knot-gardens.dry", smallKnots);
 	context.telemetry.measure("hilbert.depth.requested", o.depth);
 	context.telemetry.measure("hilbert.depth.achieved", path.actualOrder);
 	context.telemetry.measure("hilbert.depth.home-reductions", homeLimited);
@@ -241,12 +402,11 @@ GeneratorDefinition hilbertRiverDefinition()
 			.withSearchRange(1, 3)};
 	const auto resources = resourceControls();
 	controls.insert(controls.end(), resources.begin(), resources.end());
-	// Revision 8: one of four home garden designs per map (FractalMapSupport.h).
-	return {
-			"hilbert-river",
+	// Revision 11: Royal Gardens along the Grand Canal.
+	return {"hilbert-river",
 			50,
 			"Hilbert River",
-			10,
+			11,
 			false,
 			controls,
 			generate,

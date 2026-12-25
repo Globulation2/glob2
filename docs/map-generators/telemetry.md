@@ -126,10 +126,11 @@ map; do not treat their mean as the map's bridge count.
 `hilbert.crossings.extra-samples` is 1 when no midpoint court fitted and interior
 fractions were tried.
 
-Hilbert’s finishing stages report what they laid: `fractal.beds.*` (pools placed, water and
-crop tiles), `fractal.paths.*` (features to join, path edges drawn, sand tiles laid, and
-`unjoined-groups`, the number of path-tree components left over after crossing landings are
-linked), `fractal.shore-wheat.*` (spots and planted tiles), `fractal.ambient.deposit-tiles`
+Hilbert counts the junction gardens in `hilbert.knot-gardens.placed`, including
+the smaller dry inlays counted in `hilbert.knot-gardens.dry`. Each bank panel
+counts once in `hilbert.canal-borders.placed`. These counts replace the older
+jittered pool and path tree metrics in revision 11.
+The resource stages report `fractal.shore-wheat.*` (spots and planted tiles), `fractal.ambient.deposit-tiles`
 (dry-ground copse tiles) and `fractal.quarries.*` (quarries placed, stone tiles, and the
 nearest quarry-to-home Chebyshev distance, emitted only when at least one quarry was placed).
 No telemetry-only scans or random draws are used.
