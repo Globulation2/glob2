@@ -62,30 +62,29 @@ writes it, settles the colonies and plants the deposits.
 4. **Hedges.** `rasterizeBoundaries` draws every boundary three vertices thick. Hedges run to the
    brook's bank. They are cut again after the homes are chosen, because choosing homes opens and
    shuts gates.
-5. **Homes.** A field can hold a farmstead when its 35-tile precinct is free of hedge and water
+5. **Homes.** A field can hold a farmstead when the 35-tile square round its 31-tile precinct is free of hedge and water
    and the field through its facing gate, its paddock, holds no brook. Walks between fields are
    measured over the field lattice (across an edge, or diagonally over a shared corner).
    Candidate arrangements are farthest-point spreads and 320 random clusters; half add each home
    at the field whose nearest placed home is closest to 85 steps, half at any field within reach
    of one. No two homes may be nearer than 60. Each candidate is then improved a home at a time,
    taking the move that most lowers its cost until none does. The cost puts an equal number of
-   rivals within 110 steps of every home first: the clusters alone grew chains, and over 96
-   mirror games a chain's middle homes, with two rivals in reach, ended with about half the units
-   of its end homes. With the counts even, 15 of 24 four-AI games were decided by tick 90,000
-   (12 of 24 on the chained maps, about one in four before homes were moved closer); the spread
-   between a map's best and worst start over eight mirror games did not narrow, because a pair of
-   close rivals ends with a loser. After that come homes hemmed in by other homes' paddocks, uneven counts of
-   brook meadows, walks off the 85-step target, uneven nearest-rival walks and sampled walking
+   rivals within 110 steps of every home first: the clusters alone grew chains, whose
+   middle homes, with two rivals in reach, ended four-AI games with about half the units of the
+   end homes. After that come homes hemmed in by other homes' paddocks, uneven counts of brook
+   meadows, walks off the 85-step target, uneven nearest-rival walks and sampled walking
    territory. `hedgerow.homes.rivals-in-reach.least` and `.most` and
-   `hedgerow.homes.rival-walk.least` and `.most` record the result. Ten 256 by 256 four-colony
-   seeds all came out even, seven of them as two pairs of rivals; five and six colonies on that
-   size are too crowded to come out even. With
+   `hedgerow.homes.rival-walk.least` and `.most` record the result. Four colonies on 256 by 256
+   come out even, usually as two pairs of rivals; five and six colonies on that size are too
+   crowded to. Closer homes are what lets a game end: most four-AI games are decided by tick
+   90,000, where about one in four was with homes spread as far as they go. They do not make
+   starts equal, since a pair of close rivals ends with a loser. With
    fewer than three fields per colony the paddocks are dropped (`hedgerow.paddocks.dropped`), and
    a country that fits no arrangement spreads the homes as far as they go
    (`hedgerow.homes.crowded`).
    Each home's paddock gate is opened and laned. A home's plain gate into a brook meadow is shut
    (`hedgerow.gateways.shut-on-meadows`): a meadow through a home's gate was worth about 40% more
-   units to a colony by the end of a four-AI game, and only some homes had one. Gates are opened
+   units to a colony by the end of a four-AI game, and only some homes had one. A meadow gate that the road to a home's nearest rival runs through is opened again. Gates are opened
    along the lattice path from each home to its nearest rivals; where the path turns a corner the
    four hedges meeting there are cut back into a crossroads (`hedgerow.gateways.crossroads`).
 6. **Lanes.** `cheapestWalk` routes each lane from its gate to the field's centre, or to the ends
@@ -105,8 +104,8 @@ writes it, settles the colonies and plants the deposits.
    that fed it past its farmstead was ground a pond or the brook waters.
    `hedgerow.deal.food-balance` records the result, and `hedgerow.homes.water-yield-48` and `-96`
    (`.least`, `.most`) the crop growth on water-fed grass each home can walk to on the finished
-   ground, loam left out. On twelve 256 by 256 four-colony seeds the poorest home had 42% to 82%
-   of the richest's within 96 steps (mean 64%) and 29% to 75% within 48.
+   ground, loam left out. The poorest home typically has about two thirds of the richest's
+   within 96 steps and well under half within 48, so the nearest watered ground is still uneven.
 8. **Farmstead.** One of four designs per map (`hedgerow.farmstead.design`: pond front, long
    garden, twin ponds, courtyard) in one facing. The layout is refused if the swarm's walk to its
    wheat bed exceeds 16 steps (`hedgerow.farmstead.bed-walk`); an earlier long garden put the bed
@@ -117,8 +116,7 @@ writes it, settles the colonies and plants the deposits.
    AIs' first inn: a tile where loam meets grass holds a crop but no building, so wheat kept
    inside the loam has no buildable ground against it, and Cortex places its first inn only
    against wheat it has seen. With the bed alone, twelve or more tiles from the swarm, Cortex
-   colonies on the pond-front and long-garden designs found no inn site and starved by tick
-   5,000 to 11,000.
+   colonies on the pond-front and long-garden designs found no inn site and starved.
 9. **Planting.** Field crops are planted full and scaled by their amount controls. Stone is
    planted on outcrop faces with `plantQuarryFaces`; fruit by `growPatch`; algae in every pond
    and the brook.

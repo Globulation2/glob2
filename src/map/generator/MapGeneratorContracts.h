@@ -501,15 +501,24 @@ inline void hedgerowContracts()
 				REQUIRE(result);
 				// Telemetry observes; it must not change the map.
 				REQUIRE(mapFingerprint(plain) == mapFingerprint(traced));
-				int facing = -1;
+				int facing = -1, paddocks = -1, homeStone = -1;
 				for (const auto &record : result.telemetry.records())
 				{
 					if (record.key == "hedgerow.farmstead.facing")
 						facing = int(std::get<std::int64_t>(record.value));
+					if (record.key == "hedgerow.paddocks")
+						paddocks = int(std::get<std::int64_t>(record.value));
+					if (record.key == "hedgerow.stone.home")
+						homeStone = int(std::get<std::int64_t>(record.value));
+					// Four colonies on 256 by 256 always fit apart, each with its paddock.
+					REQUIRE(record.key != "hedgerow.homes.crowded");
 					if (record.key == "hedgerow.farmstead.design")
 						designs.insert(std::get<std::string>(record.value));
 				}
 				REQUIRE((facing >= 0 && facing < 4));
+				REQUIRE(paddocks == request.nbTeams);
+				// Every farmstead keeps its stone at 0%.
+				REQUIRE(homeStone >= request.nbTeams);
 				// The swarm stands eight tiles behind the farmstead's centre, in the map's one
 				// facing. Nothing but the farmstead holds a deposit within 18 tiles of that
 				// centre, so the box counts each colony's opening kit and nothing else.

@@ -53,7 +53,7 @@ enum class Field : unsigned char
 	Orchard, // fruit in rows
 	Quarry,  // bare earth round an outcrop with stone at its foot
 	Pond,    // a larger pond with wheat and wood on its shore
-	Paddock, // a home's own water meadow, through the gate ahead of its farmstead: the same for all
+	Paddock, // a home's own water meadow, through the gate ahead of its farmstead
 	Count
 };
 const char *const kFieldNames[] = {"home",    "wheat",  "meadow", "copse",
@@ -256,7 +256,7 @@ std::vector<int> spreadHomes(const Tessellation &g, const std::vector<unsigned c
 // Score samples of actual traversable ground, not just field adjacency. Tied ground is divided
 // equally; 27720 is divisible by every tie count from 1 to 12. The score is the product of the
 // weakest/strongest sampled territory ratio and the nearest-rival walk ratio, then each alone,
-// then the longer opening.
+// then the longer opening. The home search reads only the territory ratio, as its last term.
 using HomeScore = std::array<int, 4>;
 HomeScore scoreHomes(const std::vector<std::vector<int>> &distance, const std::vector<int> &origins,
 					 const std::vector<int> &samples, const std::vector<int> &sites)
@@ -347,7 +347,7 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		const auto ends = g.edgeEnds(e, g.edges[e].cells[0]);
 		const ShapePoint a = tilePoint(ends.first), b = tilePoint(ends.second);
 		gateAt[e] = {std::floor((a.x + b.x) / 2), std::floor((a.y + b.y) / 2)};
-		const double length = std::max(1e-9, std::hypot(b.x - a.x, b.y - a.y));
+		const double length = std::max(1e-9, std::sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)));
 		gateAcross[e] = {-(b.y - a.y) / length, (b.x - a.x) / length};
 	}
 
@@ -1411,8 +1411,8 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 		}
 		case Field::Paddock:
 		{
-			// The same in every home's paddock: a round pond with wheat on plain grass all round
-			// it, and open grass beyond for inns and a second swarm.
+			// A round pond with wheat on plain grass all round it, and open grass beyond for inns
+			// and a second swarm: the same in every paddock that has the room.
 			if (space < 7)
 			{
 				L.telemetry.fallback("hedgerow.paddock.cramped", "A paddock had no room for its pond.",
@@ -1438,8 +1438,8 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 	}
 
 	// The farmstead, the same in every home field: a paved yard with a drive out to the precinct's
-	// edge either side, the swarm behind it, a pond ahead with the wheat plot on its left and the
-	// woodlot on its right, and a small outcrop for stone in a back corner.
+	// edge either side, the swarm behind it, a small outcrop for stone in a back corner, and water,
+	// a wheat bed and a woodlot laid out by the map's design.
 	std::vector<unsigned char> yard(n, 0), bed(n, 0);
 	for (int k = 0; k < teams; ++k)
 	{
@@ -1790,8 +1790,8 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		return error;
 	const Torus &t = L.t;
 	const int teams = c.request.nbTeams;
-	// The finished terrain is the design's, vertex for vertex: every hedge stands, every gate,
-	// lane and ford is open.
+	// The finished terrain is the design's, vertex for vertex, so every hedge stands and every
+	// gate, lane and ford is the ground it was drawn as.
 	for (int i = 0; i < t.size(); ++i)
 		if (map.vertexTerrainAt(t.remainderX(i), i / t.w) != TerrainType(L.paint[i]))
 			return "The terrain at " + std::to_string(t.remainderX(i)) + "," +
