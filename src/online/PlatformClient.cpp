@@ -1035,6 +1035,22 @@ void PlatformClient::guestSignIn(bool allowCreate)
 			return;
 		if (response.ok)
 		{
+			const auto account = Account::fromJson(response.result.value("account", Json::object()));
+			if (withCredential && config.record(instance).guestOnly && account && account->kind != "guest")
+			{
+				// This device's guest was upgraded to the account the player signed
+				// out of. That account has its own way to sign in, so the
+				// credential can go.
+				if (auto issued = AuthTokens::fromJson(response.result.value("tokens", Json::object())))
+					revoke(issued->refreshToken);
+				config.record(instance).deviceCredential.clear();
+				saveConfig();
+				if (allowCreate)
+					guestSignIn(true);
+				else
+					signInFinished(false);
+				return;
+			}
 			adoptSession(response.result, link == Connection::Online);
 			signInFinished(true);
 			return;
@@ -1089,11 +1105,7 @@ void PlatformClient::refreshTokens()
 			// linger, so revoke it with the token just issued.
 			if (response.ok)
 				if (auto issued = AuthTokens::fromJson(response.result))
-				{
-					auto revoke = makeRest(HttpFetch::Method::Post, Api::authSignOut(),
-										   Json{{"refreshToken", issued->refreshToken}});
-					startRest(std::move(revoke));
-				}
+					revoke(issued->refreshToken);
 			return;
 		}
 		if (response.ok)
@@ -1158,6 +1170,7 @@ void PlatformClient::adoptSession(const Json &signInResponse, bool authenticateS
 			record.lastDisplayName = parsed->displayName;
 		}
 	record.autoSignIn = true;
+	record.guestOnly = false;
 	if (auto found = signInResponse.find("tokens"); found != signInResponse.end())
 		if (auto issued = AuthTokens::fromJson(*found))
 		{
@@ -1205,41 +1218,36 @@ void PlatformClient::forgetTokens()
 		config.record(instance).refreshToken.clear();
 }
 
-void PlatformClient::signInAsGuest()
+void PlatformClient::revoke(const std::string &refreshToken)
 {
-	if (!running || !options.signIn)
-		return;
+	if (!refreshToken.empty())
+		startRest(makeRest(HttpFetch::Method::Post, Api::authSignOut(), Json{{"refreshToken", refreshToken}}));
+}
+
+void PlatformClient::becomeGuest()
+{
 	auto &record = config.record(instance);
-	record.autoSignIn = true;
-	if (!record.refreshToken.empty())
-	{
-		auto revoke = makeRest(HttpFetch::Method::Post, Api::authSignOut(),
-							   Json{{"refreshToken", record.refreshToken}});
-		startRest(std::move(revoke));
-	}
+	revoke(record.refreshToken);
 	++epoch;
 	refreshing = false;
 	signingIn = false;
 	forgetTokens();
+	record.autoSignIn = true;
+	record.guestOnly = true;
 	saveConfig();
+}
+
+void PlatformClient::signInAsGuest()
+{
+	if (!running || !options.signIn)
+		return;
+	becomeGuest();
 	guestSignIn(true);
 }
 
 void PlatformClient::signOut()
 {
-	auto &record = config.record(instance);
-	if (!record.refreshToken.empty())
-	{
-		auto revoke = makeRest(HttpFetch::Method::Post, Api::authSignOut(),
-							   Json{{"refreshToken", record.refreshToken}});
-		startRest(std::move(revoke));
-	}
-	++epoch;
-	refreshing = false;
-	signingIn = false;
-	forgetTokens();
-	record.autoSignIn = false;
-	saveConfig();
+	becomeGuest();
 	tokenAvailable(false);
 	if (signIn.state == Handoff::State::Starting || signIn.state == Handoff::State::Waiting)
 		cancelBrowserSignIn();
@@ -1250,6 +1258,16 @@ void PlatformClient::signOut()
 		problem.clear();
 		retryAt = env.now();
 		backoff.reset();
+	}
+	if (running && options.signIn)
+	{
+		guestSignIn(options.createGuest);
+		if (signingIn && !transport)
+		{
+			// As on start(): connect once the sign-in has finished.
+			link = Connection::Connecting;
+			phaseStarted = env.now();
+		}
 	}
 	changed();
 }

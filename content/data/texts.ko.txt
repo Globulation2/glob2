@@ -2874,6 +2874,18 @@ Globulation 2 커서를 표시합니다.
 살짝 한 입
 [Hungry]
 배고픔
+[Flavour]
+맛
+[Biscuit]
+비스킷
+[Lava cake]
+용암 케이크
+[Frosted bun]
+아이싱 번
+[Mint slice]
+민트 슬라이스
+[The starting positions are too unequal; try another seed.]
+시작 위치가 너무 불균등합니다. 다른 시드를 사용해 보세요.
 [Portage Lakes]
 호수와 숲 통로
 [Lake elongation]

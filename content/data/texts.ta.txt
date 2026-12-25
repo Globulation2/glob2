@@ -2852,6 +2852,18 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 ஒரு சிறிய கடி
 [Hungry]
 பசியாக
+[Flavour]
+சுவை
+[Biscuit]
+பிஸ்கட்
+[Lava cake]
+எரிமலைக் குழம்பு கேக்
+[Frosted bun]
+ஐசிங் பன்
+[Mint slice]
+புதினா துண்டு
+[The starting positions are too unequal; try another seed.]
+தொடக்க இடங்கள் மிகவும் சமமற்றவை; வேறு விதையை முயலவும்.
 [Portage Lakes]
 தரைவழிக் கடப்பு ஏரிகள்
 [Lake elongation]

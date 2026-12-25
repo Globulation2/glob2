@@ -264,11 +264,12 @@ class PlatformClient
 		return signIn;
 	}
 	// Signs in as this device's guest (creating one if needed) and turns
-	// automatic sign-in back on.
+	// automatic sign-in back on. Never signs in a registered account: a device
+	// credential whose guest was upgraded is replaced by a new guest's.
 	void signInAsGuest();
-	// Revokes the sign-in on the server, forgets the tokens and stays signed
-	// out (also on the next start) until the player signs in again. The guest
-	// device credential is kept: it is the only key to a guest account.
+	// Revokes the sign-in on the server, forgets the tokens, and reconnects as
+	// signInAsGuest() does. A credential that still belongs to a guest is kept:
+	// it is the only key to that account.
 	void signOut();
 
   private:
@@ -284,6 +285,10 @@ class PlatformClient
 	struct RestCall;
 
 	void changed();
+	// Ends the current sign-in here and on the server; from now on only a guest
+	// may sign in without the player's action.
+	void becomeGuest();
+	void revoke(const std::string &refreshToken);
 	void setProblem(const std::string &text);
 	void beginSignIn();
 	void connectNow();

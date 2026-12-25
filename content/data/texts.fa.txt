@@ -2874,6 +2874,18 @@ Emoji
 یک گاز کوچک
 [Hungry]
 گرسنه
+[Flavour]
+طعم
+[Biscuit]
+بیسکویت
+[Lava cake]
+کیک گدازه
+[Frosted bun]
+نان شیرینی با رویهٔ شکری
+[Mint slice]
+برش نعنایی
+[The starting positions are too unequal; try another seed.]
+موقعیت‌های شروع بیش از حد نابرابرند؛ بذر دیگری را امتحان کنید.
 [Portage Lakes]
 دریاچه‌ها و گذرگاه‌های جنگلی
 [Lake elongation]

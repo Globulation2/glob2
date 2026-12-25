@@ -2852,6 +2852,18 @@ Hamu ya kula
 Tonge dogo
 [Hungry]
 Mwenye njaa
+[Flavour]
+Ladha
+[Biscuit]
+Biskuti
+[Lava cake]
+Keki ya lava
+[Frosted bun]
+Andazi lenye sukari
+[Mint slice]
+Kipande cha mnanaa
+[The starting positions are too unequal; try another seed.]
+Nafasi za kuanzia hazina usawa kabisa; jaribu mbegu nyingine.
 [Portage Lakes]
 Maziwa ya vivuko
 [Lake elongation]

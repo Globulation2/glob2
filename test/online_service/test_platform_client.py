@@ -363,16 +363,20 @@ class PlatformClientIntegration(unittest.TestCase):
         self.assertEqual(linked['me']['result']['identities'][0]['provider'], 'local')
         self.assertEqual(self.probe('returning')['online']['kind'], 'registered')
 
-        # 5. Signing out revokes the sign-in and stays signed out.
+        # 5. Signing out revokes the sign-in and leaves a new guest: the device
+        # credential belongs to the upgraded account, so it must not sign back in.
         before = self.stored()['refreshToken']
         fourth = self.probe('signout')
         self.assertEqual((fourth['signed-out']['connection'], fourth['signed-out']['auth']),
-                         ('online', 'signed-out'))
-        self.assertFalse(fourth['signed-out']['autoSignIn'])
+                         ('online', 'signed-in'))
+        self.assertEqual(fourth['signed-out']['kind'], 'guest')
+        guest = fourth['signed-out']['accountId']
+        self.assertNotEqual(guest, account)
+        self.assertTrue(fourth['signed-out']['autoSignIn'])
         self.assertEqual(self.refresh_status(before), 401)
         fifth = self.probe('returning')['online']
-        self.assertEqual((fifth['connection'], fifth['auth'], fifth['accountId']), ('online', 'signed-out', ''))
-        self.assertEqual(self.stored()['deviceCredential'], online['deviceCredential'])
+        self.assertEqual((fifth['connection'], fifth['auth'], fifth['accountId']), ('online', 'signed-in', guest))
+        self.assertNotEqual(self.stored()['deviceCredential'], online['deviceCredential'])
 
 
 if __name__ == '__main__':

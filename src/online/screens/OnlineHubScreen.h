@@ -71,6 +71,9 @@ class OnlineHubScreen : public Glob2UI::Screen
 		} outdated = Outdated::Unknown;
 		int retryInSeconds = 0;
 		std::string displayName, accountKind, accountId;
+		// Online without an account, and not getting one unless the player acts
+		// (the server ended the sign-in, or refused a new guest).
+		bool signedOut = false;
 		std::vector<std::string> linkedProviders;
 		// The queues this client may search (Online::queueFits), from every queue of
 		// the instance; assistedQueues says which kind they were picked for.
@@ -129,6 +132,7 @@ class OnlineHubScreen : public Glob2UI::Screen
 	void cancelSignIn();
 	void copyCode();
 	void signOut();
+	void joinAsGuest();
 	void openAccountMenu(bool open);
 	void openSettings();
 	// Invite links (Online::takePendingJoin) and the trust prompt for other instances.

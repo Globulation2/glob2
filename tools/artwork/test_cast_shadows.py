@@ -274,5 +274,61 @@ class ProxyTests(unittest.TestCase):
         self.assertFalse(extra[40:60, 150:160].any())
 
 
+class TowerTests(unittest.TestCase):
+    """A tower on the building's own floor: a prism under a roof slab."""
+
+    def setUp(self):
+        self._dir = tempfile.TemporaryDirectory()
+        self.root = Path(self._dir.name)
+        folder = self.root / tool.TOWER
+        folder.mkdir(parents=True)
+        body = np.zeros((240, 240), bool)
+        body[20:160, 60:100] = True   # walls 40 px wide; with the roof, 140 px of silhouette
+        body[20:60, 40:120] = True    # the roof overhangs 20 px on each side
+        roof = np.zeros_like(body)
+        roof[20:60, 40:120] = True
+        Image.fromarray(body).save(folder / "body.png")
+        Image.fromarray(roof).save(folder / "roof.png")
+        base = np.zeros((240, 240, 4), np.uint8)
+        base[:] = (200, 180, 120, 255)
+        base[:8] = (200, 180, 120, 100)  # a translucent edge
+        Image.fromarray(base, "RGBA").save(folder / "base.png")
+        Image.fromarray(base[::4, ::4].copy(), "RGBA").save(folder / "classic.png")
+        self.spec = dict(tool.DEFAULTS, method="mesh", tower={
+            "body": "body.png", "roof": "roof.png", "base": "base.png", "classic": "classic.png",
+            "height": 100, "length": 0.5, "stands": 10})
+
+    def tearDown(self):
+        self._dir.cleanup()
+
+    def test_the_roof_casts_apart_from_the_walls_down_and_right(self):
+        floor, ground = tool.tower_shadow(self.spec, (240, 240), self.root)
+        # The slab: dropped 100 px to the floor, then thrown 50 px along the sun (30, 40).
+        self.assertGreater(floor[190, 140], 250)   # under the right overhang's shadow
+        self.assertEqual(floor[130, 45], 0)        # nothing up and to the left of the tower
+        self.assertEqual(floor[100, 80], 0)        # the tower hides its own shadow
+        # On the ground it lies one floor height further along: 3 px right, 14 px down.
+        self.assertGreater(ground[204, 143], 250)
+        self.assertEqual(ground.shape, (240 + tool.MARGIN, 240 + tool.MARGIN))
+
+    def test_the_floor_shadow_is_painted_at_the_renderer_opacity_on_opaque_art(self):
+        hd, classic = tool.tower_bases(self.spec, self.root)
+        dark = round(200 * (1 - tool.GROUND_SHADOW_OPACITY))
+        self.assertEqual(hd[190, 140, 0], dark)
+        self.assertEqual(classic[190 // 4, 140 // 4, 0], dark)
+        self.assertEqual(tuple(hd[130, 45]), (200, 180, 120, 255))
+        self.assertTrue((hd[:8, :, :3] == (200, 180, 120)).all())  # translucent art is left alone
+        self.assertTrue((hd[..., 3] == np.asarray(Image.open(self.root / tool.TOWER / "base.png"))[..., 3]).all())
+
+    def test_the_ground_shadow_joins_the_frames_layer_in_whole_steps(self):
+        layer = np.zeros((240, 240), np.uint8)
+        layer[230:, 230:] = 77
+        joined = tool.with_tower(layer, self.spec, (240, 240), self.root)
+        self.assertEqual(joined[235, 235], 77)
+        self.assertGreater(joined[204, 143], 250)
+        self.assertEqual((joined.shape[0] - 240) % (tool.STEP * tool.SCALE), 0)
+        self.assertTrue(np.array_equal(tool.with_tower(layer, dict(self.spec, tower=None), (240, 240), self.root), layer))
+
+
 if __name__ == "__main__":
     unittest.main()

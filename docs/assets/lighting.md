@@ -103,12 +103,27 @@ in the sprite's HD pixels (defence tower level 2: a tapered cylinder, `frustum`,
 from its rim and ground ellipses, and three `banners`, each a box of team-layer
 pixels with the ground row they stand on), and `cast_shadows.py` throws every
 point from its true height, so the banners held up on the rim cast apart from
-the base. barracks0b0's old shadow was painted
-opaque into its art; two masked FLUX.1 Fill [pro] passes (fal.ai) repainted it
-as sand before the mesh was made, recorded with their masks, prompts and hashes
-in `content-src/gfx/shadows/inpaint/` (the classic base takes the HD result
-area-averaged 4×). The pass outputs keep the input alpha; `cast_shadows.py`'s
-`strip` then clears the translucent near-black edge pixels as for every frame.
+the base. barracks0b0's old shadows were painted
+opaque into its art; masked FLUX.1 Fill [pro] passes (fal.ai) repainted them
+as sand (two for the crescent around the arena before the mesh was made, a
+third for the tower's streak up and to the right), recorded with their masks,
+prompts and hashes in `content-src/gfx/shadows/inpaint/` (the classic base
+takes the HD result area-averaged 4×). The pass outputs keep the input alpha;
+`cast_shadows.py`'s `strip` then clears the translucent near-black edge pixels
+as for every frame.
+
+A `tower` in a spec adds a tower that stands on the building's own floor, which
+no shadow layer can show: the layer draws under the whole sprite. barracks0b0's
+mesh casts its sand disc, but TRELLIS made the tower on it about half as tall as
+drawn and its overhanging roof a solid lump. The tower is instead a prism under
+a flat roof slab, from two committed masks in `content-src/gfx/shadows/tower/`
+(its silhouette and its roof), its `height` on screen, its own `length`, and
+`stands`, the height of the floor above the ground. `cast_shadows.py` paints
+what falls on the floor onto the base art, from the committed bases without it
+in the same folder, at `Sunlight::groundShadowOpacity` so it continues the
+shadow layer; what passes the floor's edge joins the layer one floor height
+further along. Change `groundShadowOpacity` and `cast_shadows.py` must run
+again; `validate_runtime.py` fails until it has.
 A mesh record's `sprite` hashes name the base the mesh was aligned to, before
 that strip; rerun `mesh_shadows.py` whenever a frame's opaque art changes.
 

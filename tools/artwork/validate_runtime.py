@@ -128,8 +128,14 @@ def validate_shadows(root, pack, frames):
                 team_path = pack / (frame_id + 'r.png')
                 team = np.asarray(rgba(team_path)) if team_path.exists() else None
                 expected = cast_shadows.mesh_layer(spec, hd.shape[:2], root, cast_shadows.mesh_body(hd, team, spec))
+                expected = cast_shadows.with_tower(expected, spec, hd.shape[:2], root)
                 require(np.array_equal(np.asarray(rgba(pack / (frame_id + 's.png')))[..., 3], expected),
                         f'Shadow layer is not its mesh mask: {frame_id}')
+            if spec['tower']:
+                for path, expected in zip((pack / (frame_id + '.png'), gfx / (frame_id + '.png')),
+                                          cast_shadows.tower_bases(spec, root)):
+                    require(np.array_equal(np.asarray(rgba(path)), cast_shadows.strip(expected)),
+                            f"Base is not its tower's unshadowed base with the shadow painted on: {path}")
             if spec['paint_out']:
                 params = {k: v for k, v in spec['paint_out'].items() if k != 'method'}
                 require(not cast_shadows.paint_out_mask(np.asarray(rgba(pack / (frame_id + '.png'))), params).any(),

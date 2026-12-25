@@ -2852,6 +2852,18 @@ HP ≤25/50/75%
 একটুখানি কামড়
 [Hungry]
 ক্ষুধার্ত
+[Flavour]
+স্বাদ
+[Biscuit]
+বিস্কুট
+[Lava cake]
+লাভা কেক
+[Frosted bun]
+আইসিং দেওয়া বান
+[Mint slice]
+পুদিনা স্লাইস
+[The starting positions are too unequal; try another seed.]
+শুরুর অবস্থানগুলো খুব অসম; অন্য একটি সিড চেষ্টা করুন।
 [Portage Lakes]
 পোর্টেজ লেকস
 [Lake elongation]

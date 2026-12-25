@@ -17,6 +17,15 @@ docstring and [ground shadows](../../../docs/assets/lighting.md#ground-shadows).
   `[x0, y0, x1, y1, height]`, `spires` `[x0, y0, x1, y1, base_y, base_height]`.
   Every mesh entry keeps its block geometry as the fallback.
 - `canopy` (trees, fruit trees).
+- `tower` (with any method; barracks level 1): a tower standing on the
+  building's own floor, as a prism under a roof slab. `tower/` holds its masks
+  (`body`: the whole silhouette; `roof`: the slab) and the HD and classic bases
+  without its shadow (`base`, `classic`); `height` is screen px from the floor
+  to the roof, `length` its own throw per px, `stands` the floor's height above
+  the ground. `cast_shadows.py` paints the shadow on the floor into the base
+  art and adds the rest to the shadow layer.
+- `inpaint/` records old shadows that were painted opaque into the art and
+  repainted by a masked fill model.
 
 Rerun order after new base art: `trellis_meshes.py` for frames whose sprites
 changed (staging only), `mesh_shadows.py --out content-src/gfx/shadows/mesh`,

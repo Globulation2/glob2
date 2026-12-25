@@ -2874,6 +2874,18 @@ Apetito
 Un mordisquito
 [Hungry]
 Con hambre
+[Flavour]
+Sabor
+[Biscuit]
+Galleta
+[Lava cake]
+Pastel de lava
+[Frosted bun]
+Bollo glaseado
+[Mint slice]
+Porción de menta
+[The starting positions are too unequal; try another seed.]
+Las posiciones iniciales son demasiado desiguales; prueba otra semilla.
 [Portage Lakes]
 Lagos y pasos boscosos
 [Lake elongation]

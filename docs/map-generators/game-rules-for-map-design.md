@@ -208,7 +208,7 @@ when existing maps and saves load; embedded custom terrain keeps its authored va
 | Wheat (corn) | Swarms turn it into units; inns store it to feed units | Grass | Grows and spreads, one visit in three, only where a random probe finds water and the opposite probe finds no sand |
 | Wood | Every building site's construction; many upgrades | Grass | Grows and spreads under the same water/no-sand test as wheat |
 | Stone | Upgrades of inns, hospitals, towers, barracks, schools, racetracks and pools; stone walls | Grass | Never grows and never runs out (not shrinkable): a quarry is permanent. Cannot be cleared |
-| Algae | School and swimming pool upgrades, the top defence tower | Water | Grows and spreads only where a random probe (up to 15 tiles) finds water and the probe turned a quarter and doubled (up to 30 tiles) finds a coast, any tile mixing walking and swimming corners, beach or bare bank alike (`algaeGrowthChance`) |
+| Algae | School and swimming pool upgrades, the top defence tower | Water | Grows and spreads only where a random probe (up to 15 tiles) finds water and the probe turned a quarter and doubled (up to 30 tiles) finds a coast, any tile mixing walking and swimming corners, beach or bare bank alike (`algaeGrowthChance`), and then on one pass in ten (`Fertility::kAquaticShoreRateDivisor`) |
 | Fruit (cherry, orange, prune) | Stocked in inns. Each kind an inn holds raises its happiness level (`Building::availableHappynessLevel`), and a hungry unit that can see a happier enemy inn than any of its own walks there and is converted to that team (`Team::findNearestFood`); traded at markets. A unit that ate fruit also carries less armour for it (`armorReductionPerHappyness`) | Grass | Regrows in place wherever it stands; never spreads, never cleared |
 
 The growth test lives in `Map::growResources` (`src/map/MapStep.cpp`), the resource table in
@@ -259,7 +259,8 @@ Consequences a generator has to design around:
   decides *where* colonies go for upgrades rather than how long they last.
 - **Algae needs a coast near its water.** A beach or grass straight against the water both
   serve, and sand away from the water does not; algae in open sea far from any coast never
-  regrows.
+  regrows. Growth near a coast runs at a tenth of its terrain chance, so waterways mostly stay
+  open through a game, as they did when only solid sand counted; do not count on fast regrowth.
 - **Every placed deposit draws from the gameplay RNG.** `Map::setResource` draws each tile's amount
   from the synchronised random stream in call order, so the order deposits are placed in is part of
   the map. Reordering placement changes the map even when the positions are the same.

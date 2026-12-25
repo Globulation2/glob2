@@ -2852,6 +2852,18 @@ HP ≤ 25/50/75 %
 కొద్దిగా కొరకడం
 [Hungry]
 ఆకలిగా ఉంది
+[Flavour]
+రుచి
+[Biscuit]
+బిస్కెట్
+[Lava cake]
+లావా కేక్
+[Frosted bun]
+ఐసింగ్ బన్
+[Mint slice]
+పుదీనా ముక్క
+[The starting positions are too unequal; try another seed.]
+ప్రారంభ స్థానాలు చాలా అసమానంగా ఉన్నాయి; మరో సీడ్ ప్రయత్నించండి.
 [Portage Lakes]
 పోర్టేజ్ సరస్సులు
 [Lake elongation]

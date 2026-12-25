@@ -197,6 +197,8 @@ std::string InstanceConfig::toJson() const
 	for (const auto &[origin, record] : records)
 	{
 		nlohmann::json entry = {{"trusted", record.trusted}, {"autoSignIn", record.autoSignIn}};
+		if (record.guestOnly)
+			entry["guestOnly"] = true;
 		if (!record.deviceCredential.empty())
 			entry["deviceCredential"] = record.deviceCredential;
 		if (!record.refreshToken.empty())
@@ -245,6 +247,7 @@ bool InstanceConfig::fromJson(const std::string &text)
 			record.lastDisplayName = string(entry, "lastDisplayName");
 			record.trusted = boolean(entry, "trusted", false);
 			record.autoSignIn = boolean(entry, "autoSignIn", true);
+			record.guestOnly = boolean(entry, "guestOnly", false);
 			newRecords[*origin] = std::move(record);
 		}
 	selected = std::move(newSelected);

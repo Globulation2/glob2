@@ -2874,6 +2874,18 @@ OpenGL недоступен в этой сборке.
 Маленький кусочек
 [Hungry]
 Голодный
+[Flavour]
+Вкус
+[Biscuit]
+Печенье
+[Lava cake]
+Лавовый кекс
+[Frosted bun]
+Булочка с глазурью
+[Mint slice]
+Мятный ломтик
+[The starting positions are too unequal; try another seed.]
+Стартовые позиции слишком неравны; попробуйте другое зерно.
 [Portage Lakes]
 Озёра и лесные волоки
 [Lake elongation]

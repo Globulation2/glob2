@@ -2852,6 +2852,18 @@ Globulation 2 का कर्सर दिखाएँ।
 छोटी कुतरन
 [Hungry]
 भूखा
+[Flavour]
+स्वाद
+[Biscuit]
+बिस्कुट
+[Lava cake]
+लावा केक
+[Frosted bun]
+आइसिंग वाला बन
+[Mint slice]
+पुदीना स्लाइस
+[The starting positions are too unequal; try another seed.]
+शुरुआती स्थान बहुत असमान हैं; कोई दूसरा सीड आज़माएँ।
 [Portage Lakes]
 झीलों के बीच ज़मीनी रास्ते
 [Lake elongation]

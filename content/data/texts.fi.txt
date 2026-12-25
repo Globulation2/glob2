@@ -2874,6 +2874,18 @@ Ruokahalu
 Pieni haukkaus
 [Hungry]
 Nälkäinen
+[Flavour]
+Maku
+[Biscuit]
+Keksi
+[Lava cake]
+Laavakakku
+[Frosted bun]
+Kuorrutettu pulla
+[Mint slice]
+Minttupala
+[The starting positions are too unequal; try another seed.]
+Aloituspaikat ovat liian epätasaiset; kokeile toista siemenlukua.
 [Portage Lakes]
 Järvet ja metsätaipaleet
 [Lake elongation]
