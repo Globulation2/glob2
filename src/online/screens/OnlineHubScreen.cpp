@@ -258,6 +258,8 @@ void OnlineHubScreen::syncFromClient()
 	else
 		data.link = Model::Link::Connecting;
 	data.retryInSeconds = int((platform.retryInMs() + 999) / 1000);
+	data.signedOut = connection == C::Online && platform.auth() == Online::PlatformClient::Auth::SignedOut;
+	const auto shownAccount = data.accountId;
 	if (const auto &account = platform.account())
 	{
 		data.displayName = account->displayName;
@@ -271,6 +273,13 @@ void OnlineHubScreen::syncFromClient()
 	{
 		data.displayName.clear();
 		data.accountKind.clear();
+		data.accountId.clear();
+	}
+	if (data.accountId != shownAccount)
+	{
+		// Another player's matches; fetch this one's on the next timer tick.
+		history = Json::array();
+		lastRefresh = now - REFRESH_MS;
 	}
 	const auto &handoff = platform.handoff();
 	using H = Online::PlatformClient::Handoff::State;
@@ -769,6 +778,14 @@ void OnlineHubScreen::signOut()
 	invalidate();
 }
 
+void OnlineHubScreen::joinAsGuest()
+{
+	accountMenu = false;
+	if (!previewing)
+		client().signInAsGuest();
+	invalidate();
+}
+
 void OnlineHubScreen::openAccountMenu(bool open)
 {
 	accountMenu = open;
@@ -826,10 +843,10 @@ void OnlineHubScreen::onEscape()
 Element OnlineHubScreen::accountChip(const Presentation &p)
 {
 	const auto palette = theme().palette;
-	std::string name = data.displayName.empty() ? tr("[hub signing in]") : data.displayName;
+	const std::string name = data.signedOut ? tr("[settings Not signed in.]") : data.displayName.empty() ? tr("[hub signing in]") : data.displayName;
 	const bool guest = data.accountKind != "registered";
 	std::vector<Element> words{label(name)};
-	if (!p.compact())
+	if (!p.compact() && !data.signedOut)
 		words.push_back(caption(guest ? tr("[hub guest kept on device]") : formatted("[hub signed in on %0]", hostOf(data.origin))));
 	auto initial = sized({p.pt(28), p.pt(28)}, canvas("", {p.pt(28), p.pt(28)}, [palette, name](Canvas &c, Rect r, const Frame &) {
 		const auto clusters = GAGGUI::ui::shapingClusterEnds(c.measurer(), FontRole::Body, name);
@@ -845,7 +862,7 @@ Element OnlineHubScreen::accountChip(const Presentation &p)
 	std::vector<Element> cells{p.compact() ? nullptr : initial, column(std::move(words), {0}),
 							   button("account/menu", "", [this] { openAccountMenu(!accountMenu); },
 									  {.flat = true, .tooltip = tr("[hub account menu]"), .accessibleLabel = tr("[hub account menu]"), .icon = uiIcon(UIIcon::More)})};
-	if (guest && !p.compact() && !data.displayName.empty())
+	if (guest && !p.compact() && (data.signedOut || !data.displayName.empty()))
 		// Secondary: Find match is the one primary action on the hub.
 		cells.push_back(button("account/signin", tr("[hub sign in]"), [this] { openSignIn(); }, {.icon = uiIcon(UIIcon::SignIn), .iconSize = 16}));
 	return row(std::move(cells), {p.pt(8), CrossAlign::Center});
@@ -942,7 +959,9 @@ Element OnlineHubScreen::accountPanel(const Presentation &p)
 {
 	const bool guest = data.accountKind != "registered";
 	std::vector<Element> items;
-	items.push_back(heading(data.displayName));
+	items.push_back(heading(data.signedOut ? tr("[settings Not signed in.]") : data.displayName));
+	if (data.signedOut)
+		items.push_back(button("account/guest", tr("[trust join as guest]"), [this] { joinAsGuest(); }, {.flat = true, .alignLeft = true, .icon = uiIcon(UIIcon::Player)}));
 	if (guest)
 		items.push_back(button("account/signin-menu", tr("[hub sign in]"), [this] { openSignIn(); }, {.flat = true, .alignLeft = true, .icon = uiIcon(UIIcon::SignIn)}));
 	// Linked accounts, the server and the display name all live in Settings › Online.

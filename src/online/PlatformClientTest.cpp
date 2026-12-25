@@ -631,7 +631,7 @@ TEST_SUITE("PlatformClient")
 		CHECK_EQ(f.client.lastError(), "Signed out elsewhere.");
 	}
 
-	TEST_CASE("sign-out revokes the refresh token, reconnects anonymously and stays signed out")
+	TEST_CASE("sign-out revokes the refresh token and reconnects as this device's guest")
 	{
 		Fixture f;
 		f.startOnline();
@@ -639,23 +639,99 @@ TEST_SUITE("PlatformClient")
 		auto signOut = f.world.http.pending("/api/v1/auth/sign-out");
 		REQUIRE(signOut);
 		CHECK_EQ(signOut->body(), Json{{"refreshToken", "r1"}});
-		CHECK(f.client.auth() == PlatformClient::Auth::SignedOut);
-		CHECK_FALSE(f.config.find(ORIGIN)->autoSignIn);
-		CHECK_EQ(f.config.find(ORIGIN)->deviceCredential, CREDENTIAL);
+		CHECK(f.client.auth() == PlatformClient::Auth::SigningIn);
+		CHECK_FALSE(f.client.account().has_value());
 		CHECK(f.config.find(ORIGIN)->refreshToken.empty());
+		// The old socket is gone, and the next one waits for the guest.
+		CHECK(f.world.sockets[0]->closed);
 		f.client.update();
-		REQUIRE(f.world.sockets.size() == 2);
-		f.connect(false);
-		CHECK_FALSE(f.world.socket().find("session.hello")["params"].contains("accessToken"));
-		CHECK_EQ(f.world.http.count("/api/v1/auth/guest"), 1);
-
-		// Signing in as guest again uses the kept credential.
-		f.client.signInAsGuest();
+		CHECK_EQ(f.world.sockets.size(), 1);
+		// The kept credential is the only key to the guest's account.
 		auto guest = f.world.http.pending("/api/v1/auth/guest");
 		REQUIRE(guest);
 		CHECK_EQ(guest->body()["deviceCredential"], CREDENTIAL);
 		f.answerGuest("again");
+		REQUIRE(f.world.sockets.size() == 2);
+		f.connect();
+		CHECK(f.world.socket().find("session.hello")["params"].contains("accessToken"));
+		CHECK(f.client.auth() == PlatformClient::Auth::SignedIn);
+		CHECK_EQ(f.client.account()->kind, "guest");
 		CHECK(f.config.find(ORIGIN)->autoSignIn);
+		CHECK_FALSE(f.config.find(ORIGIN)->guestOnly);
+	}
+
+	TEST_CASE("sign-out never signs back in to an account the guest was upgraded to")
+	{
+		Fixture f;
+		f.startOnline();
+		auto registered = OnlineFakes::account();
+		registered["kind"] = "registered";
+		f.client.signOut();
+		auto guest = f.world.http.pending("/api/v1/auth/guest");
+		REQUIRE(guest);
+		CHECK_EQ(guest->body()["deviceCredential"], CREDENTIAL);
+		guest->reply(200, Json{{"account", registered}, {"tokens", OnlineFakes::tokens("unwanted")}});
+		f.client.update();
+		CHECK_FALSE(f.client.account().has_value());
+		CHECK(f.client.accessToken().empty());
+		CHECK(f.config.find(ORIGIN)->deviceCredential.empty());
+		CHECK(f.config.find(ORIGIN)->refreshToken.empty());
+		int revoked = 0;
+		for (const auto &exchange : f.world.http.exchanges)
+			if (exchange->request.url == ORIGIN + "/api/v1/auth/sign-out" &&
+				exchange->body() == Json{{"refreshToken", "unwanted"}})
+				++revoked;
+		CHECK_EQ(revoked, 1);
+		// A new guest instead, once.
+		auto fresh = f.world.http.pending("/api/v1/auth/guest");
+		REQUIRE(fresh);
+		CHECK_FALSE(fresh->body().contains("deviceCredential"));
+		f.answerGuest("fresh");
+		f.connect();
+		CHECK_EQ(f.client.account()->kind, "guest");
+		CHECK_EQ(f.world.http.count("/api/v1/auth/guest"), 3);
+	}
+
+	TEST_CASE("a sign-out that could not reach the server still holds on the next start")
+	{
+		Fixture f;
+		f.startOnline();
+		f.client.signOut();
+		f.client.stop();
+		InstanceConfig stored{f.storage};
+		REQUIRE(stored.load());
+		REQUIRE(stored.find(ORIGIN));
+		CHECK(stored.find(ORIGIN)->guestOnly);
+		PlatformClient next{stored, testOptions(), f.world.environment()};
+		next.start(ORIGIN);
+		auto registered = OnlineFakes::account();
+		registered["kind"] = "registered";
+		auto guest = f.world.http.pending("/api/v1/auth/guest");
+		REQUIRE(guest);
+		guest->reply(200, Json{{"account", registered}, {"tokens", OnlineFakes::tokens("unwanted")}});
+		next.update();
+		CHECK_FALSE(next.account().has_value());
+		CHECK(stored.find(ORIGIN)->deviceCredential.empty());
+		CHECK(stored.find(ORIGIN)->guestOnly);
+	}
+
+	TEST_CASE("a refused guest after sign-out leaves the player online and signed out")
+	{
+		Fixture f;
+		f.startOnline();
+		f.client.signOut();
+		auto guest = f.world.http.pending("/api/v1/auth/guest");
+		REQUIRE(guest);
+		guest->reply(429, Json{{"error", {{"code", "rate_limited"}, {"message", "Too many guests."}}}});
+		f.client.update();
+		REQUIRE(f.world.sockets.size() == 2);
+		f.connect(false);
+		CHECK(f.client.connection() == PlatformClient::Connection::Online);
+		CHECK(f.client.auth() == PlatformClient::Auth::SignedOut);
+		CHECK_EQ(f.world.http.count("/api/v1/auth/guest"), 2);
+		// The player's own retry attaches the guest to the open socket.
+		f.client.signInAsGuest();
+		f.answerGuest("again");
 		CHECK_FALSE(f.world.socket().find("session.authenticate").is_null());
 	}
 

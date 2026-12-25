@@ -60,6 +60,7 @@ TEST_SUITE("InstanceConfig")
 			auto &official = config.record(OFFICIAL_INSTANCE_ORIGIN);
 			official.refreshToken = "official-refresh";
 			official.autoSignIn = false;
+			official.guestOnly = true;
 			config.trust("https://friend.example", true);
 			config.trust("https://once.example", false);
 			CHECK(config.isTrusted("https://once.example"));
@@ -81,6 +82,8 @@ TEST_SUITE("InstanceConfig")
 		REQUIRE(official);
 		CHECK_EQ(official->refreshToken, "official-refresh");
 		CHECK_FALSE(official->autoSignIn);
+		CHECK(official->guestOnly);
+		CHECK_FALSE(self->guestOnly);
 		CHECK(loaded.isTrusted("https://friend.example"));
 		CHECK_FALSE(loaded.isTrusted("https://once.example")); // not remembered
 		loaded.untrust("https://friend.example");
