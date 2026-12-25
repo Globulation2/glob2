@@ -32,6 +32,7 @@
 #include <cmath>
 #include <chrono>
 #include <cstdio>
+#include <map>
 #include <set>
 #include <string>
 #include <tuple>
@@ -50,69 +51,165 @@ using namespace MapGeneration;
 inline void emojiContracts()
 {
 	const int method = GeneratorRegistry::builtins().idOf("emoji");
+	const auto &definition = GeneratorRegistry::builtins().at(method);
 	D request;
 	request.setMethodDefaults(method);
 	for (const char *key : {"character", "outline", "inverse"})
 		REQUIRE(request.option(key) == 0);
+	// Random, then every character: the choice list follows the glyph table.
+	int characters = 0;
+	for (const auto &control : definition.controls)
+		if (control.id == "character")
+			characters = int(control.valueLabels.size()) - 1;
+	REQUIRE(characters == 31);
 	GenerationService service;
-	std::set<std::string> characters, styles, terrains;
+	std::set<std::string> drawn, modes;
 	for (unsigned seed = 1; seed <= 16; ++seed)
 	{
 		request.seed = seed;
 		Game world(nullptr);
 		const auto result = service.generate(world, request, true);
+		if (!result)
+			std::fprintf(stderr, "%s\n", result.diagnostic().c_str());
 		REQUIRE(result);
 		for (const auto &record : result.telemetry.records())
 		{
 			if (record.key == "emoji.character")
-				characters.insert(std::get<std::string>(record.value));
-			if (record.key == "emoji.style")
-				styles.insert(std::get<std::string>(record.value));
-			if (record.key == "emoji.terrain")
-				terrains.insert(std::get<std::string>(record.value));
+				drawn.insert(std::get<std::string>(record.value));
+			if (record.key == "emoji.mode")
+				modes.insert(std::get<std::string>(record.value));
 		}
 	}
-	REQUIRE((characters.size() >= 4 && styles.size() == 2 && terrains.size() == 2));
-	// All explicit variants must work and yield distinct maps at the same seed.
+	REQUIRE((drawn.size() >= 4 && modes.size() == 2));
+	const int w = 1 << request.wDec, h = 1 << request.hDec;
+	const auto commons = [](TerrainType type)
+	{
+		const TerrainGroup group = terrainGroup(type);
+		return group == TerrainGroup::Water || group == TerrainGroup::Grass ||
+			   group == TerrainGroup::Paths;
+	};
+	// Every character works in both modes, and all are distinct maps at one seed.
 	std::set<std::uint64_t> variants;
-	for (int character = 1; character <= 23; ++character)
-		for (int outline : {1, 2})
-			for (int inverse : {1, 2})
+	for (int character = 1; character <= characters; ++character)
+		for (int mode : {1, 2})
+		{
+			request.options["character"] = character;
+			request.options["inverse"] = mode;
+			request.seed = 71;
+			Game world(nullptr);
+			const auto result = service.generate(world, request);
+			if (!result)
+				std::fprintf(stderr, "%s\n", result.diagnostic().c_str());
+			REQUIRE(result);
+			variants.insert(mapFingerprint(world));
+			// One look per rule group, the boardwalk of a bridge excepted.
+			std::map<TerrainGroup, std::set<TerrainType>> looks;
+			for (int y = 0; y < h; ++y)
+				for (int x = 0; x < w; ++x)
+					if (const TerrainType type = world.map.vertexTerrainAt(x, y); type != BOARDWALK)
+						looks[terrainGroup(type)].insert(type);
+			for (const auto &entry : looks)
+				REQUIRE(entry.second.size() == 1);
+			auto solo = request;
+			solo.nbTeams = 1;
+			solo.nbWorkers = 1;
+			Game alone(nullptr);
+			REQUIRE(service.generate(alone, solo));
+			for (int y = 0; y < h; ++y)
+				for (int x = 0; x < w; ++x)
+				{
+					const TerrainType many = world.map.vertexTerrainAt(x, y),
+									  one = alone.map.vertexTerrainAt(x, y);
+					// An island is the same whoever plays on it. A monument's character is
+					// too: only the lagoon's bridges and islets, the roads and the homes follow
+					// the colonies, and those are water, grass and paving.
+					if (mode == 2)
+						REQUIRE(many == one);
+					else if (std::hypot(x - w / 2.0, y - h / 2.0) <= 0.24 * w)
+						REQUIRE((many == one || (commons(many) && commons(one))));
+				}
+		}
+	REQUIRE(int(variants.size()) == 2 * characters);
+	// The retired style control is read by nothing.
+	{
+		request.options["character"] = 1;
+		request.options["inverse"] = 1;
+		request.seed = 71;
+		std::set<std::uint64_t> styles;
+		for (int outline : {0, 1, 2})
+		{
+			request.options["outline"] = outline;
+			Game world(nullptr);
+			REQUIRE(service.generate(world, request));
+			styles.insert(mapFingerprint(world));
+		}
+		REQUIRE(styles.size() == 1);
+		request.options["outline"] = 0;
+	}
+	// The validator rebuilds the design: a bridge plank lost to the lagoon, a hole in an island
+	// and a filled home pond are all refused, and 2,000 growth passes close nothing.
+	for (int mode : {1, 2})
+	{
+		request.options["character"] = mode == 1 ? 25 : 15;
+		request.options["inverse"] = mode;
+		request.seed = 71;
+		GenerationContext check(request);
+		Game grown(nullptr);
+		REQUIRE(service.generate(grown, request));
+		setSyncRandSeed(3821);
+		for (int tick = 0; tick < 2000; ++tick)
+			grown.map.growResources();
+		const auto growthError = definition.validateWorld(grown, check);
+		if (!growthError.empty())
+			std::fprintf(stderr, "Emoji growth: %s\n", growthError.c_str());
+		REQUIRE(growthError.empty());
+		for (int damage : {0, 1})
+		{
+			Game damaged(nullptr);
+			REQUIRE(service.generate(damaged, request));
+			bool changed = false;
+			for (int i = 0; i < w * h && !changed; ++i)
 			{
-				request.options["character"] = character;
-				request.options["outline"] = outline;
-				request.options["inverse"] = inverse;
-				request.seed = 71;
-				Game world(nullptr);
-				const auto result = service.generate(world, request);
-				if (!result)
-					std::fprintf(stderr, "%s\n", result.diagnostic().c_str());
-				REQUIRE(result);
-				variants.insert(mapFingerprint(world));
-				// Colony count and workers must not stamp home terrain onto the art.
-				auto solo = request;
-				solo.nbTeams = 1;
-				solo.nbWorkers = 1;
-				Game alone(nullptr);
-				REQUIRE(service.generate(alone, solo));
-				for (int y = 0; y < (1 << request.hDec); ++y)
-					for (int x = 0; x < (1 << request.wDec); ++x)
-						REQUIRE(world.map.vertexTerrainAt(x, y) == alone.map.vertexTerrainAt(x, y));
+				const int x = i % w, y = i / w;
+				const TerrainType type = damaged.map.vertexTerrainAt(x, y);
+				const bool middle = std::hypot(x - w / 2.0, y - h / 2.0) <= 0.3 * w;
+				if (mode == 1 && damage == 0 && type == BOARDWALK)
+				{
+					damaged.map.setVertexTerrain(x, y, WATER);
+					changed = true;
+				}
+				// The first water outside the lagoon is a pond in the country.
+				if (mode == 1 && damage == 1 && type == WATER && !middle)
+				{
+					damaged.map.setVertexTerrain(x, y, GRASS);
+					changed = true;
+				}
+				if (mode == 2 && terrainGroup(type) == TerrainGroup::Grass &&
+					(damage == 0 || !middle))
+				{
+					damaged.map.setVertexTerrain(x, y, damage == 0 ? WATER : SAND);
+					changed = true;
+				}
 			}
-	REQUIRE(variants.size() == 92);
-	// Playtest regression: dense deposits consumed the remaining construction room
-	// around an eight-colony filled-water sunglasses start. Relief must preserve terrain.
+			REQUIRE((changed && !definition.validateWorld(damaged, check).empty()));
+		}
+	}
+	// Playtest regression: dense deposits consumed the remaining construction room around an
+	// eight-colony sunglasses start. Relief must preserve terrain. Both modes.
 	request.seed = 74021;
 	request.nbTeams = request.nbWorkers = 8;
 	request.options["character"] = 6;
-	request.options["outline"] = 2;
-	request.options["inverse"] = 1;
 	for (const char *key : {"wheat-amount", "wood-amount", "stone-amount", "algae-amount",
 							"fruit-amount"})
 		request.options[key] = 200;
+	for (int mode : {1, 2})
 	{
+		request.options["inverse"] = mode;
 		Game crowdedResources(nullptr);
-		REQUIRE(service.generate(crowdedResources, request));
+		const auto result = service.generate(crowdedResources, request);
+		if (!result)
+			std::fprintf(stderr, "%s\n", result.diagnostic().c_str());
+		REQUIRE(result);
 	}
 	for (auto dimensions : {std::pair{7, 7}, std::pair{8, 9}, std::pair{9, 8}})
 	{
@@ -126,8 +223,8 @@ inline void emojiContracts()
 	request.nbTeams = 9;
 	Game crowded(nullptr);
 	REQUIRE(service.generate(crowded, request).error == GenerationError::InvalidRequest);
-	puts("PASS Emoji: random defaults, all 92 explicit variants, terrain independent of "
-		 "colonies/workers, unsupported geometry rejected");
+	puts("PASS Emoji: random defaults, every character in both modes, one look per group, "
+		 "characters independent of colonies, damaged worlds and unsupported geometry rejected");
 }
 
 // The smallest fort must retain its enclosure and usable food/wood at both abundance extremes.

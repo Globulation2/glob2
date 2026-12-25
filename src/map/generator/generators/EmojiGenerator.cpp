@@ -246,17 +246,22 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	for (int j = 0; j < teams * perHome; ++j)
 	{
 		const double a = phase + 2 * kPi * j / (teams * perHome);
-		// Inward from the road to the first of the character's ground a unit can stand on.
-		double landing = -1;
-		for (double r = roadRadius; r >= 0.15 * radius && landing < 0; r -= 0.5)
+		// Inward from the road to the first of the character's ground a unit can stand on, and on
+		// through the middle where the character is hollow on this side (a crescent's bay).
+		bool lands = false;
+		double landing = 0;
+		for (double r = roadRadius; r >= -radius && !lands; r -= 0.5)
 		{
 			const ShapePoint p = polarPoint(cx, cy, r, a);
 			const int i = t.at(int(std::lround(p.x)), int(std::lround(p.y)));
 			if (layers[i] != Emoji::GlyphLayer::None &&
 				terrainGroup(TerrainType(L.mechanics[i])) != TerrainGroup::Lava)
+			{
 				landing = r;
+				lands = true;
+			}
 		}
-		if (landing < 0)
+		if (!lands)
 			continue;
 		++placed;
 		const ShapePoint from = polarPoint(cx, cy, roadRadius, a),
@@ -271,7 +276,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			// both in a few rounds.
 			for (int round = 0; round < 3; ++round)
 			{
-				middle = (kLagoon * radius + landing) / 2;
+				middle = (kLagoon * radius + std::max(landing, 0.15 * radius)) / 2;
 				const double b = a + side * (reach + 2) / middle;
 				double inner = 0.15 * radius;
 				for (double r = kLagoon * radius; r >= inner; r -= 0.5)
@@ -367,6 +372,11 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	context.telemetry.measure("emoji.radius-tiles", radius);
 	context.telemetry.measure("emoji.crossings.requested", o.crossings);
 	context.telemetry.measure("emoji.crossings.placed", placed);
+	if (placed < teams * perHome)
+	{
+		L.failure = "Emoji could not land every bridge on this character.";
+		return L;
+	}
 	context.telemetry.measure("emoji.islets.placed", L.islets.size());
 	context.telemetry.measure("emoji.country.ponds", wildPonds);
 	context.telemetry.measure("emoji.homes.phase-radians", phase);
@@ -806,10 +816,14 @@ GeneratorDefinition emojiDefinition()
 			{GeneratorControl::choice("character", "Emoji character", characterLabels, 0,
 									  ControlGroup::Terrain)
 				 .withSearchValues(characterValues),
+			 // Retired in revision 14 and read by nothing: both outline styles were pruned. It
+			 // stays registered because a saved request naming an unknown option is refused.
 			 GeneratorControl::choice("outline", "Emoji style", {"Random", "Outline", "Filled"}, 0,
 									  ControlGroup::Terrain)
-				 .withSearchValues({1, 2}),
-			 GeneratorControl::choice("inverse", "Emoji terrain", {"Random", "Regular", "Inverse"},
+				 .withSearchValues({0}),
+			 // The mode keeps the id and the values of revision 13's terrain choice: Regular (the
+			 // character in water) became Monument, Inverse (the character as land) became Island.
+			 GeneratorControl::choice("inverse", "Emoji terrain", {"Random", "Monument", "Island"},
 									  0, ControlGroup::Terrain)
 				 .withSearchValues({1, 2}),
 			 GeneratorControl{"crossings", "Crossings", 2, 8, 2, 4, ControlGroup::Layout}

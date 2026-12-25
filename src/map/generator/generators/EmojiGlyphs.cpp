@@ -136,6 +136,106 @@ void shieldBody(GlyphCanvas &c)
 	c.polygon(c.body, points);
 }
 
+// Characters added with colour (revision 14). Each draws its features with its silhouette.
+void sunBody(GlyphCanvas &c)
+{
+	c.fill(c.body, [](double u, double v) { return inDisc(u, v, 0, 0, 0.64); });
+	for (int j = 0; j < 8; ++j)
+	{
+		const double a = 2 * kPi * j / 8;
+		c.polygon(c.body, {{0.60 * std::cos(a - 0.21), 0.60 * std::sin(a - 0.21)},
+						   {std::cos(a), std::sin(a)},
+						   {0.60 * std::cos(a + 0.21), 0.60 * std::sin(a + 0.21)}});
+	}
+	c.oval(c.ink, -0.22, -0.15, 0.06, 0.09);
+	c.oval(c.ink, 0.22, -0.15, 0.06, 0.09);
+	std::vector<StrokePoint> smile;
+	for (int j = 0; j <= 16; ++j)
+	{
+		const double x = -0.30 + 0.60 * j / 16;
+		smile.push_back({x, 0.30 - 1.2 * x * x, 0.04});
+	}
+	c.stroke(c.ink, smile);
+}
+void moonBody(GlyphCanvas &c)
+{
+	c.fill(c.body, [](double u, double v)
+		   { return inDisc(u, v, 0, 0, 0.95) && !inDisc(u, v, 0.38, -0.10, 0.80); });
+	c.oval(c.ink, -0.62, -0.30, 0.09, 0.09);
+	c.oval(c.ink, -0.66, 0.25, 0.07, 0.07);
+	c.oval(c.ink, -0.35, 0.66, 0.06, 0.06);
+}
+void fireBody(GlyphCanvas &c)
+{
+	// A teardrop whose tip leans: lava inside the flame, and a sand-yellow heart inside the lava.
+	std::vector<std::pair<double, double>> flame, lava, core;
+	for (int j = 0; j < 120; ++j)
+	{
+		const double a = 2 * kPi * j / 120, w = std::sin(a / 2);
+		const double x = 0.80 * std::sin(a) * w + 0.16 * (1 - w) * (1 - w), y = -0.98 * std::cos(a);
+		flame.push_back({x, y});
+		lava.push_back({0.55 * x, 0.55 * y + 0.30});
+		core.push_back({0.25 * x, 0.25 * y + 0.52});
+	}
+	c.polygon(c.body, flame);
+	c.polygon(c.accent, lava);
+	c.polygon(c.ink, core);
+}
+void pumpkinBody(GlyphCanvas &c)
+{
+	c.oval(c.body, -0.38, 0.08, 0.50, 0.66);
+	c.oval(c.body, 0.38, 0.08, 0.50, 0.66);
+	c.oval(c.body, 0, 0.08, 0.42, 0.70);
+	c.stroke(c.accent, {{0, -0.58, 0.07}, {0.10, -0.88, 0.07}});
+	c.polygon(c.ink, {{-0.42, -0.08}, {-0.18, -0.08}, {-0.30, -0.30}});
+	c.polygon(c.ink, {{0.42, -0.08}, {0.18, -0.08}, {0.30, -0.30}});
+	c.polygon(c.ink, {{-0.45, 0.25}, {-0.25, 0.33}, {-0.10, 0.25}, {0, 0.33}, {0.10, 0.25},
+					  {0.25, 0.33}, {0.45, 0.25}, {0.25, 0.50}, {-0.25, 0.50}});
+}
+void ghostBody(GlyphCanvas &c)
+{
+	c.fill(c.body, [](double u, double v)
+		   {
+			   const bool dome = v <= -0.15 && inDisc(u, v, 0, -0.15, 0.75);
+			   // Three scallops along the hem.
+			   const bool sheet = std::abs(u) <= 0.75 && v >= -0.15 &&
+								  v <= 0.70 + 0.16 * std::abs(std::sin(u * kPi / 0.5));
+			   return dome || sheet;
+		   });
+	c.oval(c.ink, -0.28, -0.25, 0.10, 0.15);
+	c.oval(c.ink, 0.28, -0.25, 0.10, 0.15);
+	c.oval(c.ink, 0, 0.18, 0.13, 0.17);
+}
+void mushroomBody(GlyphCanvas &c)
+{
+	c.fill(c.body, [](double u, double v) { return v <= 0.05 && inDisc(u, v, 0, 0.05, 0.92); });
+	c.fill(c.accent,
+		   [](double u, double v) { return inRoundedBox(u, v, 0, 0.48, 0.28, 0.45, 0.15); });
+	c.oval(c.ink, -0.45, -0.25, 0.13, 0.13);
+	c.oval(c.ink, 0.10, -0.50, 0.15, 0.15);
+	c.oval(c.ink, 0.52, -0.18, 0.11, 0.11);
+}
+void snowmanBody(GlyphCanvas &c)
+{
+	c.fill(c.body, [](double u, double v)
+		   { return inDisc(u, v, 0, -0.56, 0.38) || inDisc(u, v, 0, 0.32, 0.64); });
+	c.oval(c.ink, -0.13, -0.64, 0.05, 0.06);
+	c.oval(c.ink, 0.13, -0.64, 0.05, 0.06);
+	for (double y : {0.08, 0.32, 0.56})
+		c.oval(c.ink, 0, y, 0.06, 0.06);
+	c.stroke(c.accent, {{0, -0.50, 0.05}, {0.24, -0.46, 0.02}});
+}
+void watermelonBody(GlyphCanvas &c)
+{
+	// A slice: the lower half of a disc, a fertile rind round red flesh, and seeds.
+	c.fill(c.body, [](double u, double v) { return v >= -0.45 && inDisc(u, v, 0, -0.45, 0.98); });
+	c.fill(c.accent, [](double u, double v)
+		   { return v >= -0.45 && inDisc(u, v, 0, -0.45, 0.98) && !inDisc(u, v, 0, -0.45, 0.80); });
+	for (const auto &[x, y] : std::vector<std::pair<double, double>>{
+			 {-0.45, -0.18}, {-0.16, 0.04}, {0.16, 0.04}, {0.45, -0.18}, {0, -0.24}})
+		c.oval(c.ink, x, y, 0.045, 0.07);
+}
+
 // Features. Keep feature land within about 0.55 of the radius: crossings stop short of that, so a
 // larger eye, tongue or facet island would get a causeway and a cramped colony of its own.
 void smileInk(GlyphCanvas &c)
@@ -278,6 +378,15 @@ constexpr Glyph kGlyphs[] = {
 	{"apple", "Apple", appleBody, nullptr, {LATERITE, MUD, SPRING_MEADOW, LATERITE, 0}},
 	{"speech-bubble", "Speech bubble", speechBubbleBody, speechBubbleInk, {MOONSTONE_LOZENGE, PUMICE, MOONSTONE_LOZENGE, MOONSTONE_LOZENGE, 0}},
 	{"shield", "Shield", shieldBody, shieldInk, {SLATE_ASHLAR, SAND, SLATE_ASHLAR, SLATE_ASHLAR, 0}},
+	// Appended in revision 14; saved games store the position, so new characters go last.
+	{"sun", "Sun", sunBody, nullptr, {WEATHERED_SANDSTONE, PUMICE, WEATHERED_SANDSTONE, SAND, 0.14, DRY_GRASS}},
+	{"moon", "Crescent moon", moonBody, nullptr, {MOONSTONE_LOZENGE, PUMICE, MOONSTONE_LOZENGE, MOONSTONE_LOZENGE, 0}},
+	{"fire", "Fire", fireBody, nullptr, {LATERITE, SAND, MOLTEN_LAVA_POOL, LATERITE, 0, DRY_GRASS}},
+	{"pumpkin", "Pumpkin", pumpkinBody, nullptr, {LATERITE, PUMICE, SPRING_MEADOW, DUNE_SAND, 0.18, DRY_GRASS}},
+	{"ghost", "Ghost", ghostBody, nullptr, {MOONSTONE_LOZENGE, PUMICE, MOONSTONE_LOZENGE, MOONSTONE_LOZENGE, 0}},
+	{"mushroom", "Mushroom", mushroomBody, nullptr, {LATERITE, MOONSTONE_LOZENGE, PALE_SAND, LATERITE, 0}},
+	{"snowman", "Snowman", snowmanBody, nullptr, {MOONSTONE_LOZENGE, PUMICE, LATERITE, MOONSTONE_LOZENGE, 0}},
+	{"watermelon", "Watermelon", watermelonBody, nullptr, {LATERITE, PUMICE, SPRING_MEADOW, LATERITE, 0}},
 };
 } // namespace
 
