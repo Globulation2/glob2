@@ -108,7 +108,7 @@ void Unit::handleActionGoingTarget()
 {
 	clearOccupiedMapSlot();
 	// An explorer on patrol, on its way to one, or heading for an exploration goal.
-	const bool exploring = performance[FLY] && (displacement == DIS_REMOVING_BLACK_AROUND
+	const bool exploring = performance[FLY] && owner->map->hasAirRoutingConstraints() && (displacement == DIS_REMOVING_BLACK_AROUND
 		|| (displacement == DIS_GOING_TO_FLAG && jobPurpose == UnitJobPurpose::Explore));
     if (performance[FLY] && !owner->map->hasAirRoutingConstraints())
         flyToTarget();

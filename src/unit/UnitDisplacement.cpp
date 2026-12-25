@@ -527,31 +527,27 @@ void Unit::handleDisplacement(void)
 		case ACT_FLAG:
 		{
 			assert(attachedBuilding);
-			// A patrol on an air-routed map keeps its waypoint, on the way there too, and
-			// may hold a wider ring when the flag's own range has too little safe ground.
-			const bool patrolling=displacement==DIS_REMOVING_BLACK_AROUND && validTarget();
-			const bool approaching=displacement==DIS_GOING_TO_FLAG && validTarget();
-			const Sint32 waypointX=targetX, waypointY=targetY;
-			displacement=DIS_GOING_TO_FLAG;
-			targetX=attachedBuilding->posX;
-			targetY=attachedBuilding->posY;
-			setValidTarget(true);
-			int distance=owner->map->warpDistSquare(targetX, targetY, posX, posY);
-			int usr=attachedBuilding->unitStayRange;
+			// Where air travel is routed, an explorer patrols a ring that may be wider than the
+			// flag's range, and keeps its waypoint, on the way there too.
 			const int patrolRadius=jobPurpose==UnitJobPurpose::Explore ? routedPatrolRadius() : 0;
-			usr=std::max(usr,patrolRadius);
-			int usr2=usr*usr;
+			const int usr=std::max(int(attachedBuilding->unitStayRange),patrolRadius);
+			const int usr2=usr*usr;
+			const bool keepWaypoint=patrolRadius && validTarget()
+				&& (displacement==DIS_REMOVING_BLACK_AROUND || displacement==DIS_GOING_TO_FLAG)
+				&& owner->map->warpDistSquare(attachedBuilding->posX, attachedBuilding->posY, targetX, targetY)<=usr2;
+			// Its way to a waypoint may lead out of range, around a hazard or a wall.
+			const bool detour=keepWaypoint && displacement==DIS_REMOVING_BLACK_AROUND;
+			displacement=DIS_GOING_TO_FLAG;
+			if (!keepWaypoint)
+			{
+				targetX=attachedBuilding->posX;
+				targetY=attachedBuilding->posY;
+			}
+			setValidTarget(true);
+			const int distance=owner->map->warpDistSquare(attachedBuilding->posX, attachedBuilding->posY, posX, posY);
 			if (verbose)
 				printf("guid=(%d) ACT_FLAG distance=%d, usr2=%d\n", gid, distance, usr2);
 
-			const bool keepWaypoint=(patrolling || approaching) && patrolRadius && owner->map->warpDistSquare(targetX, targetY, waypointX, waypointY)<=usr2;
-			if (keepWaypoint)
-			{
-				targetX=waypointX;
-				targetY=waypointY;
-			}
-			// Its way to a waypoint may lead out of range, around a hazard or a wall.
-			const bool detour=patrolling && keepWaypoint;
 			if (distance<=usr2 || detour)
 			{
 				setValidTarget(false);

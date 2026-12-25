@@ -5,19 +5,16 @@
 #include "HeadlessGlobals.h"
 #include "HeadlessGame.h"
 #include "Building.h"
-#include "GameGUI.h"
 #include "Map.h"
 #include "Team.h"
 #include "Unit.h"
-#include <BinaryStream.h>
-#include <StreamBackend.h>
+#include "Continuation.h"
 #include <algorithm>
+#include <cmath>
 #include <cstdlib>
 #include <iterator>
 #include <random>
 #include <set>
-#include <string>
-#include <cmath>
 #include <utility>
 #include <vector>
 
@@ -42,6 +39,18 @@ struct LavaWorld : glob2test::HeadlessGame
 		const auto* units = game.teams[0]->myUnits;
 		return std::find(units, units + Unit::MAX_COUNT, unit) != units + Unit::MAX_COUNT;
 	}
+	// One tick after which the unit lives and will not leave to eat, nor to heal if healed.
+	void stepFed(Unit* unit, bool heal)
+	{
+		step(1);
+		keepFed(unit, heal);
+	}
+	void keepFed(Unit* unit, bool heal) const
+	{
+		REQUIRE(alive(unit));
+		unit->hungry = unit->HUNGRY_MAX;
+		if (heal) unit->hp = unit->performance[HP];
+	}
 	Unit* assign(Building* flag, int x, int y)
 	{
 		auto* unit = addUnit(EXPLORER, x, y);
@@ -59,20 +68,35 @@ struct LavaWorld : glob2test::HeadlessGame
 	}
 };
 
+int tileOf(const Unit& unit) { return unit.posY * 64 + unit.posX; }
+
+// Append the unit's tile if it has moved.
+void recordTile(std::vector<int>& tiles, const Unit& unit)
+{
+	if (tiles.empty() || tiles.back() != tileOf(unit)) tiles.push_back(tileOf(unit));
+}
+
+// Whether the tiles lie in all four quadrants around the flag.
+bool surroundFlag(const std::vector<int>& tiles)
+{
+	std::set<int> quadrants;
+	for (const int tile : tiles) quadrants.insert((tile % 64 > CENTRE) + 2 * (tile / 64 > CENTRE));
+	return quadrants.size() == 4;
+}
+
 // Step until the unit has moved `count` times, returning the tiles it entered.
 // Only a trip to otherwise unseen ground may burn it.
 std::vector<int> route(LavaWorld& world, Unit* unit, int count, int maxTicks, bool mayBurn = false)
 {
 	std::vector<int> tiles;
-	int x = unit->posX, y = unit->posY;
+	int last = tileOf(*unit);
 	for (int tick = 0; tick < maxTicks && int(tiles.size()) < count; ++tick)
 	{
 		world.step(1);
 		REQUIRE(world.alive(unit));
-		if (unit->posX == x && unit->posY == y) continue;
-		x = unit->posX;
-		y = unit->posY;
-		tiles.push_back(y * 64 + x);
+		if (tileOf(*unit) == last) continue;
+		last = tileOf(*unit);
+		tiles.push_back(last);
 		if (!mayBurn) CHECK_FALSE(burning(*unit));
 	}
 	return tiles;
@@ -94,6 +118,10 @@ int longestPacing(const std::vector<int>& tiles, size_t few)
 	}
 	return longest;
 }
+
+// The most of a flag's range that may stay unseen: the middle of a hazard, when looking
+// at it would send the explorer off to heal.
+constexpr int DEEP_PERCENT = 10;
 
 // The share of the flag's range, in percent, that the team never saw.
 int unseenPercent(const LavaWorld& world, int range)
@@ -134,14 +162,8 @@ TEST_SUITE("ExplorerHazardFlight")
 				auto* flag = world.explorationFlag(range);
 				auto* unit = world.assign(flag, 14, 14);
 				// The first look around crosses the lava for whatever no safe tile overlooks.
-				for (int tick = 0; tick < 4000 || burning(*unit); ++tick)
-				{
-					world.step(1);
-					REQUIRE(world.alive(unit));
-					unit->hungry = unit->HUNGRY_MAX;
-					unit->hp = unit->performance[HP];
-				}
-				CHECK(unseenPercent(world, range) <= 10);
+				for (int tick = 0; tick < 4000 || burning(*unit); ++tick) world.stepFed(unit, true);
+				CHECK(unseenPercent(world, range) <= DEEP_PERCENT);
 				REQUIRE(unit->displacement == Unit::DIS_REMOVING_BLACK_AROUND);
 				const auto tiles = route(world, unit, 120, 2400);
 				REQUIRE(tiles.size() == 120);
@@ -176,11 +198,9 @@ TEST_SUITE("ExplorerHazardFlight")
 				const auto tiles = route(world, unit, 120, 2400);
 				REQUIRE(tiles.size() == 120);
 				CHECK(unit->activity == Unit::ACT_FLAG);
+				// The smallest patrol, of radius 4, still has a rim of more than 14 tiles.
 				CHECK(std::set<int>(tiles.begin(), tiles.end()).size() >= 14);
-				// Seen from the flag, it passes through all four quadrants.
-				bool quadrants[4] = {};
-				for (const int tile : tiles) quadrants[(tile % 64 > CENTRE) + 2 * (tile / 64 > CENTRE)] = true;
-				CHECK(std::all_of(std::begin(quadrants), std::end(quadrants), [](bool seen) { return seen; }));
+				CHECK(surroundFlag(tiles));
 			}
 	}
 
@@ -195,47 +215,44 @@ TEST_SUITE("ExplorerHazardFlight")
 		REQUIRE(tiles.size() == 120);
 		CHECK(unit->activity == Unit::ACT_FLAG);
 		CHECK(unit->medical == Unit::MED_FREE);
-		bool quadrants[4] = {};
-		for (const int tile : tiles) quadrants[(tile % 64 > CENTRE) + 2 * (tile / 64 > CENTRE)] = true;
-		CHECK(std::all_of(std::begin(quadrants), std::end(quadrants), [](bool seen) { return seen; }));
+		CHECK(surroundFlag(tiles));
 	}
 
 	TEST_CASE("an explorer reaches its patrol from every side without rocking at the edge")
 	{
 		glob2test::HeadlessGlobals globals;
-		bool (*const layouts[])(int, int) = {
-			[](int x, int y) { return x >= -8 && x <= -2 && std::abs(y) < 8; },
-			[](int x, int y) { return x * x + y * y >= 32 && x * x + y * y <= 64; },
-			[](int x, int y) { return std::abs(x) <= 8 && std::abs(y) <= 8; },
-			// No explorer could reach this flag's range and return, so none tries.
-			[](int, int) { return true; },
+		struct Layout { const char* name; bool (*lava)(int, int); bool looksInside; };
+		const Layout layouts[] = {
+			{"slab", [](int x, int y) { return x >= -8 && x <= -2 && std::abs(y) < 8; }, true},
+			{"ring", [](int x, int y) { return x * x + y * y >= 32 && x * x + y * y <= 64; }, true},
+			{"lake", [](int x, int y) { return std::abs(x) <= 8 && std::abs(y) <= 8; }, true},
+			// Lava reaches 20 tiles from the flag. The patrol widens to its shore, from which
+			// no explorer could look into the range and return, so none tries.
+			{"sea", [](int, int) { return true; }, false},
 		};
 		const std::pair<int, int> starts[] = {{20, 0}, {18, 8}, {14, 14}, {8, 18}, {0, 20}, {-8, 18}, {-14, 14}, {-18, 8},
 			{-20, 0}, {-18, -8}, {-14, -14}, {-8, -18}, {0, -20}, {8, -18}, {14, -14}, {18, -8}};
-		for (size_t layout = 0; layout < std::size(layouts); ++layout)
+		for (const auto& layout : layouts)
 			for (const auto& [x, y] : starts)
 			{
-				CAPTURE(layout);
+				CAPTURE(layout.name);
 				CAPTURE(x);
 				CAPTURE(y);
 				LavaWorld world;
-				world.paint(layouts[layout]);
+				world.paint(layout.lava);
 				auto* unit = world.assign(world.explorationFlag(8), CENTRE + x, CENTRE + y);
 				std::vector<int> tiles;
 				int burnt = 0;
 				for (int tick = 0; tick < 1500; ++tick)
 				{
-					world.step(1);
-					REQUIRE(world.alive(unit));
+					world.stepFed(unit, true);
 					burnt += tick >= 500 && burning(*unit); // Some start over the lava.
-					unit->hungry = unit->HUNGRY_MAX;
-					unit->hp = unit->performance[HP];
-					const int tile = unit->posY * 64 + unit->posX;
-					if (tiles.empty() || tiles.back() != tile) tiles.push_back(tile);
+					recordTile(tiles, *unit);
 				}
 				CHECK(tiles.size() > 100);
+				// Rocking lasts for as long as it is watched; turning back takes a few moves.
 				CHECK(longestPacing(tiles, 4) <= 12);
-				if (layout < 3) CHECK(unseenPercent(world, 8) <= 10);
+				if (layout.looksInside) CHECK(unseenPercent(world, 8) <= DEEP_PERCENT);
 				else CHECK(burnt == 0);
 			}
 	}
@@ -244,35 +261,31 @@ TEST_SUITE("ExplorerHazardFlight")
 	TEST_CASE("an explorer goes round a hazard whenever there is a way")
 	{
 		glob2test::HeadlessGlobals globals;
-		// A slab across half the range, and a river whose only ford lies outside it.
-		const auto slab = [](int x, int y) { return x >= -8 && x <= -2 && std::abs(y) < 8; };
+		struct Layout { const char* name; bool (*lava)(int, int); bool seen; int mostLost; };
+		// The river's only ford lies outside the range. It is one tile too wide to overlook
+		// from its banks, which costs three short looks of about four points at most.
 		const auto river = [](int x, int y) { return (x >= 1 && x <= 5 && std::abs(y + 14) > 2) || x == 20; };
-		for (const int layout : {0, 1})
-			for (const bool seen : {true, false})
-				for (int angle = 0; angle < 16; ++angle)
-				{
-					if (layout == 0 && !seen) continue; // The middle of the slab is worth a trip.
-					CAPTURE(layout);
-					CAPTURE(seen);
-					CAPTURE(angle);
-					LavaWorld world(4921 + angle);
-					world.paint([&](int x, int y) { return layout ? river(x, y) : slab(x, y); });
-					if (seen) world.game.map.setMapExploredByUnit(0, 0, 64, 64, 0);
-					const double turn = angle * 0.3927;
-					auto* unit = world.assign(world.explorationFlag(8), CENTRE + int(std::lround(18 * std::cos(turn))),
-						CENTRE + int(std::lround(18 * std::sin(turn))));
-					if (burning(*unit)) continue; // Started over the bank.
-					const int before = unit->hp;
-					for (int tick = 0; tick < 2500; ++tick)
-					{
-						world.step(1);
-						REQUIRE(world.alive(unit));
-						unit->hungry = unit->HUNGRY_MAX;
-					}
-					// Unseen lava too wide to overlook from its banks costs one short look.
-					if (seen) CHECK(unit->hp == before);
-					else CHECK(before - unit->hp <= 14);
-				}
+		const Layout layouts[] = {
+			{"slab across half the range, seen", [](int x, int y) { return x >= -8 && x <= -2 && std::abs(y) < 8; }, true, 0},
+			{"river, seen", river, true, 0},
+			{"river, unseen", river, false, 14},
+		};
+		for (const auto& layout : layouts)
+			for (int angle = 0; angle < 16; ++angle)
+			{
+				CAPTURE(layout.name);
+				CAPTURE(angle);
+				LavaWorld world(4921 + angle);
+				world.paint(layout.lava);
+				if (layout.seen) world.game.map.setMapExploredByUnit(0, 0, 64, 64, 0);
+				const double turn = angle * 0.3927;
+				auto* unit = world.assign(world.explorationFlag(8), CENTRE + int(std::lround(18 * std::cos(turn))),
+					CENTRE + int(std::lround(18 * std::sin(turn))));
+				if (burning(*unit)) continue; // Started over the bank.
+				const int before = unit->hp;
+				for (int tick = 0; tick < 2500; ++tick) world.stepFed(unit, false);
+				CHECK(before - unit->hp <= layout.mostLost);
+			}
 	}
 
 	TEST_CASE("a free explorer does not cross a hazard for ground it has just seen")
@@ -287,9 +300,7 @@ TEST_SUITE("ExplorerHazardFlight")
 		REQUIRE(unit);
 		for (int tick = 0; tick < 4000; ++tick)
 		{
-			world.step(1);
-			REQUIRE(world.alive(unit));
-			unit->hungry = unit->HUNGRY_MAX;
+			world.stepFed(unit, false);
 			CHECK_FALSE(burning(*unit));
 		}
 	}
@@ -307,13 +318,8 @@ TEST_SUITE("ExplorerHazardFlight")
 			auto* unit = world.assign(world.explorationFlag(12), 14, 32);
 			unit->hp = unit->trigHP + 4;
 			const int before = unit->hp;
-			for (int tick = 0; tick < 3000 && unit->activity == Unit::ACT_FLAG; ++tick)
-			{
-				world.step(1);
-				REQUIRE(world.alive(unit));
-				unit->hungry = unit->HUNGRY_MAX;
-			}
-			CHECK(unit->hp > 0);
+			for (int tick = 0; tick < 3000 && unit->activity == Unit::ACT_FLAG; ++tick) world.stepFed(unit, false);
+			// Crossing the widest river would cost all it has; it may only look in from the bank.
 			if (width == 9) CHECK(unit->hp >= before / 2);
 		}
 	}
@@ -357,16 +363,14 @@ TEST_SUITE("ExplorerHazardFlight")
 				world.step(1);
 				for (size_t i = 0; i < units.size(); ++i)
 				{
-					REQUIRE(world.alive(units[i]));
-					units[i]->hungry = units[i]->HUNGRY_MAX;
-					units[i]->hp = units[i]->performance[HP];
-					const int tile = units[i]->posY * 64 + units[i]->posX;
-					if (tiles[i].empty() || tiles[i].back() != tile) tiles[i].push_back(tile);
+					world.keepFed(units[i], true);
+					recordTile(tiles[i], *units[i]);
 				}
 			}
 			for (const auto& path : tiles)
 			{
 				++explorers;
+				// Some are penned into small pockets, where 40 moves over 5 tiles is honest touring.
 				pacing += path.size() < 100 || longestPacing(path, 5) > 40;
 			}
 		}
@@ -408,23 +412,9 @@ TEST_SUITE("ExplorerHazardFlight")
 			for (int tick = 0; tick < 2000 && !(unit->validTarget() && unit->displacement == Unit::DIS_REMOVING_BLACK_AROUND); ++tick) world.step(1);
 			REQUIRE(unit->validTarget());
 			REQUIRE(unit->displacement == Unit::DIS_REMOVING_BLACK_AROUND);
-			auto* storage = new GAGCore::MemoryStreamBackend;
-			GAGCore::BinaryOutputStream output(storage);
-			world.game.save(&output, false, "explorer goal");
-			const std::string bytes(storage->getBuffer(), storage->getPosition());
-			std::vector<Uint32> expected;
-			for (int tick = 0; tick < 400; ++tick) { world.game.step(0); expected.push_back(world.game.checkSum()); }
-			GameGUI restored;
-			GAGCore::BinaryInputStream input(new GAGCore::MemoryStreamBackend(bytes.data(), bytes.size()));
-			input.seekFromStart(0);
-			REQUIRE(restored.game.load(&input));
-			restored.game.setWaitingOnMask(0);
-			for (int tick = 0; tick < 400; ++tick)
-			{
-				restored.game.step(0);
-				CAPTURE(tick);
-				REQUIRE(restored.game.checkSum() == expected[tick]);
-			}
+			glob2test::ContinuationOptions options;
+			options.ticks = 400;
+			glob2test::expectContinuation(world.game, options);
 		}
 	}
 }

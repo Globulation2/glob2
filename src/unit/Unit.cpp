@@ -468,6 +468,15 @@ void Unit::applyAreaServices()
 		setNeedToRecheckMedical(true);
 }
 
+int Unit::visionRadius() const
+{
+	// Historical saves derive sight from the unit's cached flight ability,
+	// which can differ from its saved Race table or change during training.
+	if (hasCapability(UnitRuntimeTraits::LegacyPerformancePolicies))
+		return performance[FLY] ? UNIT_VISION_RADIUS_FLY : UNIT_VISION_RADIUS_GROUND;
+	return configuredVisionRadius;
+}
+
 void Unit::syncStep(void)
 {
     const MaterialClaimObservation claimObservation{*this};
@@ -556,11 +565,7 @@ void Unit::syncStep(void)
 
 		endOfAction();
 
-		// Historical saves derive sight from the unit's cached flight ability,
-		// which can differ from its saved Race table or change during training.
-		const int r=hasCapability(UnitRuntimeTraits::LegacyPerformancePolicies)
-			? (performance[FLY]?UNIT_VISION_RADIUS_FLY:UNIT_VISION_RADIUS_GROUND)
-			: configuredVisionRadius;
+		const int r=visionRadius();
 		const int d=2*r+1;
 		owner->map->setMapDiscovered(posX-r,posY-r,d,d,owner->sharedVisionOther);
 		owner->map->setMapBuildingsDiscovered(posX-r,posY-r,d,d,owner->sharedVisionOther,owner->ctx.teams);

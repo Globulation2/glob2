@@ -177,37 +177,6 @@ bool Unit::tryClaimClearingAreaForHarvesting()
 	return false;
 }
 
-// Free exploration steers by the explored map alone. When its step would enter
-// terrain that hurts or stops fliers, commit to a goal around it (UnitExploration.cpp).
-// With nowhere to go, take the nearest safe heading; leaving a hazard is always
-// allowed. With no safe heading, random flight's terrain-safety search takes over.
-void Unit::steerExplorerAroundAirHazards()
-{
-	const Map& map=*owner->map;
-	const auto hurts=[&](int x,int y){ return map.terrainPropertiesAt(x,y).airHealthQ8<0; };
-	const auto walled=[&](int x,int y){ return !map.terrainPropertiesAt(x,y).flyable || map.resourceBlocksAir(map.coordToIndex(x,y)); };
-	if (!map.hasAirRoutingConstraints() || (!hurts(posX+dx,posY+dy) && !walled(posX+dx,posY+dy)))
-		return;
-	if (!attachedBuilding && chooseExplorationGoal())
-		return;
-	const int preferred=directionFromDxDy(dx,dy);
-	if (preferred==UNIT_DIRECTION_NONE)
-		return;
-	for (const int offset : {1, -1, 2, -2, 3, -3, 4})
-	{
-		const int candidate=(preferred+offset)&UNIT_DIRECTION_MASK;
-		int cx, cy;
-		dxDyFromDirection(candidate, &cx, &cy);
-		if (hurts(posX+cx,posY+cy) || !map.isFreeForMovement(posX+cx,posY+cy,AIR_MOVEMENT_CLASS,owner->me))
-			continue;
-		dx=cx;
-		dy=cy;
-		direction=candidate;
-		return;
-	}
-	movement=MOV_RANDOM_FLY;
-}
-
 void Unit::handleMovementRemovingBlackAround()
 {
 	if (attachedBuilding)
@@ -765,7 +734,7 @@ void Unit::handleMovementGoingToFlagOrBuilding()
 	{
 		movement=MOV_FLYING_TARGET;
 	}
-	else if (performance[FLY] && activity==ACT_FLAG && jobPurpose==UnitJobPurpose::Explore && approachRoutedFlag(false))
+	else if (performance[FLY] && activity==ACT_FLAG && jobPurpose==UnitJobPurpose::Explore && approachRoutedFlag())
 		return;
 	else
 	{

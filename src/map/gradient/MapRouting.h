@@ -345,7 +345,8 @@ public:
 
 	//! A* from (x,y) toward a target within maximumLength land steps of cost.
 	//! Writes the first step to (dx,dy), or (0,0) when no path is found; a
-	//! ground target cell may be entered even when occupied.
+	//! ground target cell may be entered even when occupied. A wary flier takes long
+	//! detours around hazards (gradient_kernel::waryRouteCost); ground units ignore it.
 	bool pathfindPointToPoint(int x, int y, int targetX, int targetY, int *dx, int *dy, MovementAccess movementAccessValue, Uint32 teamMask, int maximumLength, bool wary = false);
 	bool pathfindAirPointToPoint(int x, int y, int targetX, int targetY, int *dx, int *dy);
 	struct PointTarget { int x, y; };

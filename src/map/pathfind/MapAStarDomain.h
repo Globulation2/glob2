@@ -5,16 +5,19 @@
 // every engine snapshot expose alike, and answers one cell at a time: the
 // search samples a cell when it first touches it.
 #include "MapStateView.h"
+#include "field/EntrySteps.h"
 #include "field/TerrainHazardCost.h"
 #include "field/TerrainMovementCosts.h"
 #include "field/astar/AStar.h"
 
 namespace MapAStar
 {
+inline unsigned pack(unsigned cardinal, unsigned diagonal) { return cardinal | diagonal << 8; }
+
 inline unsigned packedSteps(const CellRule &rule, int movement)
 {
 	const auto steps = rule.ground[movement];
-	return steps.cardinal | steps.diagonal << 8;
+	return pack(steps.cardinal, steps.diagonal);
 }
 
 inline astar::Floor floorOf(gradient_kernel::EntrySteps minima)
@@ -43,8 +46,8 @@ template <bool Air> struct UnitDomain
 				return 0;
 			if (wary)
 			{
-				const unsigned cardinal = gradient_kernel::waryRouteCost(rule.airCost, rule.airRouteCost);
-				return cardinal | (cardinal * 14 / 10) << 8;
+				const auto steps = gradient_kernel::entrySteps(int(gradient_kernel::waryRouteCost(rule.airCost, rule.airRouteCost)));
+				return pack(steps.cardinal, steps.diagonal);
 			}
 		}
 		else
