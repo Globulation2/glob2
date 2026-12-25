@@ -469,7 +469,7 @@ inline void hedgerowContracts()
 {
 	const auto &definition =
 		GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("hedgerow-country"));
-	REQUIRE((definition.legacyId == 38 && definition.revision == 10));
+	REQUIRE((definition.legacyId == 38 && definition.revision == 11));
 	GenerationService service;
 	D request;
 	request.setMethodDefaults(definition.legacyId);
