@@ -26,6 +26,17 @@ namespace Fertility
     constexpr std::uint32_t kRateScale=3u*kScale;
     constexpr std::uint32_t kRateDrawLimit=std::uint32_t((std::uint64_t{1}<<32)/kRateScale*kRateScale);
 
+    // Shore-fed deposits that stand in water (algae) block swimmers. Every shore
+    // counts as a coast, while the classic engine let algae grow only near solid
+    // sand, which thin beaches rarely have. Without this divisor algae closes most
+    // waterways by mid-game; ten matches the classic engine's average swim
+    // connectivity after 90,000 ticks on the shipped and generated maps. Shore crops
+    // on land (rice) keep their full rate.
+    constexpr std::uint32_t kAquaticShoreRateDivisor=10;
+    /// Rounds up, so the faintest shore keeps a positive rate.
+    constexpr std::uint32_t aquaticShoreRate(std::uint32_t rate)
+    { return (rate+kAquaticShoreRateDivisor-1)/kAquaticShoreRateDivisor; }
+
     /// Draw must return a uniform full-width uint32. Reject the incomplete top
     /// bucket (1/65536 of draws) before modulo; fractional rates are unbiased.
     template<class Draw> unsigned growthOpportunities(std::uint32_t rate,Draw&& draw)
@@ -101,6 +112,9 @@ namespace Fertility
 		/// terrain gating is the caller's (MapState::resourceGrowthRate), so a
 		/// frozen copy never reads the live map.
 		std::uint32_t rate(std::size_t index, ResourceEcology ecology, std::uint32_t growthRate) const;
+		/// The terrain's share of that rate, over kScale:
+		/// the chance that a visit passes the ecology's terrain test.
+		std::uint32_t terrainChance(std::size_t index, ResourceEcology ecology) const;
 		const Field& landField() const { return land; }
 		const std::vector<std::uint32_t>& aquaticField() const { return aquatic; }
 		std::array<std::size_t,3> storageCapacities() const { return {land.capacity(),aquatic.capacity(),localGrowth.capacity()}; }

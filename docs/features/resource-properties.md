@@ -11,7 +11,7 @@ Companion to [resource catalogs](resource-catalogs.md).
 | `requiresGrowthTerrain` | Placement additionally requires terrain that supports resource growth |
 | `requiresPermanentDepositsTerrain` | Placement additionally requires terrain that permits permanent deposits |
 | `ecology` | Fertility source: `land`, `shore`, `uniform`, or `none` |
-| `growthRate` | Growth opportunities before the selected ecology factor; zero disables natural growth |
+| `growthRate` | Growth opportunities before the selected ecology factor; zero disables natural growth. Deposits with `shore` ecology and the aquatic habitat (algae) then grow at a tenth of that (`Fertility::kAquaticShoreRateDivisor`), whichever catalog the map embeds |
 | `spreadRate` | Probability of a neighbor-spreading opportunity |
 | `stockDependentGrowth`, `stockBranchDivisor` | Select the stock-dependent in-place/spread arbitration; divisor defaults to 8 |
 | `blocksGround`, `blocksAir`, `blocksBuilding` | Independent ground movement, flight and building-placement obstruction |

@@ -141,7 +141,11 @@ public:
   AlgaeGrowth(const GenerationMap &map, const Torus &) : view(checkedView(map)) {}
   double at(int i) const
   {
-	  return double(MapState::resourceGrowthRate(view, i, ALGA)) / Fertility::kRateScale;
+	  // The terrain test alone: the engine's shore rate divisor scales every tile alike,
+	  // and its rounding must not reorder the best-growing water.
+	  if (!MapState::resourceGrowthRate(view, i, ALGA))
+		  return 0;
+	  return double(view.growth->terrainChance(i, ResourceEcology::Shore)) / Fertility::kScale;
   }
 private:
 	const MapState::View view;

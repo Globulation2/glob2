@@ -535,6 +535,39 @@ TEST_CASE("one-point wheat fertility retains exact positive growth potential")
     CHECK(draws==1);
 }
 
+TEST_CASE("algae grows at a tenth of its terrain chance while shore crops on land keep theirs")
+{
+    static_assert(Fertility::aquaticShoreRate(0)==0 && Fertility::aquaticShoreRate(1)==1 &&
+        Fertility::aquaticShoreRate(Fertility::kRateScale)==(Fertility::kRateScale+9)/10);
+    TinyMap map;
+    for(int y=0;y<map.getH();++y)for(int x=0;x<map.getW()/2;++x)map.setVertexTerrain(x,y,WATER);
+    const auto& registry=map.resourceRegistry();
+    const auto rice=registry.find("rice");
+    REQUIRE(rice);
+    const auto& crop=registry.properties(*rice);
+    REQUIRE(crop.ecology==ResourceEcology::Shore);
+    const auto& field=map.resourceGrowthField();
+    unsigned algaeTiles=0,riceTiles=0;
+    for(int y=0;y<map.getH();++y)for(int x=0;x<map.getW();++x)
+    {
+        const auto i=map.coordToIndex(x,y);
+        const auto chance=field.terrainChance(i,ResourceEcology::Shore);
+        if(!chance)continue;
+        if(map.terrainSupportsResourceAtByIndex(x,y,ALGA))
+        {
+            ++algaeTiles;
+            CHECK(map.resourceGrowthRateAt(i,ALGA)==(3*chance+9)/10);
+        }
+        if(map.terrainSupportsResourceAt(i,*rice))
+        {
+            ++riceTiles;
+            CHECK(map.resourceGrowthRateAt(i,resourceIndex(*rice))==std::uint64_t(chance)*crop.growthRate/Fertility::kScale);
+        }
+    }
+    CHECK(algaeTiles>0);
+    CHECK(riceTiles>0);
+}
+
 TEST_CASE("fractional growth rejects incomplete RNG bucket and preserves whole bonuses")
 {
     static_assert(Fertility::kRateDrawLimit==4294901760u);
