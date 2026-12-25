@@ -46,6 +46,8 @@ struct ClientEnvironment
 	std::function<double()> random;
 	// Opens a URL in the system browser; false if that is impossible.
 	std::function<bool(const std::string &)> openUrl;
+	// The browser sign-in ended: return the player to the game. May be empty.
+	std::function<void()> signInFinished;
 	// Native transport and HTTP, steady clock, ApplicationHost::openUrl.
 	static ClientEnvironment native();
 };

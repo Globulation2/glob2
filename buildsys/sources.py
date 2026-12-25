@@ -978,12 +978,14 @@ MOBILE_SOURCES = ('platforms/web/VoiceRecorder.cpp', 'platforms/mobile/MobilePat
                   'platforms/mobile/Documents.cpp', 'platforms/mobile/CertificateTrust.cpp',
                   'platforms/mobile/TemporaryFiles.cpp')
 ANDROID_SOURCES = ('platforms/mobile/android/Documents.cpp', 'platforms/mobile/android/CertificateTrust.cpp',
-                   'platforms/mobile/android/AgeSignal.cpp', 'platforms/mobile/android/CrashCapture.cpp')
+                   'platforms/mobile/android/AgeSignal.cpp', 'platforms/mobile/android/CrashCapture.cpp',
+                   'platforms/mobile/android/SignInPage.cpp')
 IOS_SOURCES = ('platforms/mobile/ios/SafeArea.mm', 'platforms/mobile/ios/Documents.mm',
                'platforms/mobile/ios/LaunchLinks.mm', 'platforms/mobile/ios/CertificateTrust.cpp',
-               'platforms/apple/CrashCapture.mm')
-# iOS compiles this one with automatic reference counting.
-IOS_ARC_SOURCES = ('platforms/mobile/ios/Documents.mm', 'platforms/apple/CrashCapture.mm')
+               'platforms/apple/CrashCapture.mm', 'libs/gag/src/AppleSignInPage.mm')
+# iOS compiles these with automatic reference counting.
+IOS_ARC_SOURCES = ('platforms/mobile/ios/Documents.mm', 'platforms/apple/CrashCapture.mm',
+                   'libs/gag/src/AppleSignInPage.mm')
 
 
 def mobile_sources(target):
@@ -1096,7 +1098,7 @@ def web_sources():
 
 
 # libgag sources only native macOS builds compile (Objective-C++).
-GAG_DARWIN_SOURCES = ('MacScrollMonitor.mm',)
+GAG_DARWIN_SOURCES = ('MacScrollMonitor.mm', 'AppleSignInPage.mm')
 
 # Runs USL scripts against libusl; built on request.
 USL_RUNNER_SOURCE = 'libs/usl/test/usl_runner.cpp'

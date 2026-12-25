@@ -374,7 +374,8 @@ if(darwin)
   set(frameworks Security CoreFoundation)
   if(NOT relay)
     # MetricKit: crash diagnostics (src/app/CrashCapture.h).
-    list(APPEND frameworks AppKit MetricKit)
+    # AuthenticationServices: online sign-in (libs/gag/src/AppleSignInPage.mm).
+    list(APPEND frameworks AppKit MetricKit AuthenticationServices)
   endif()
 endif()
 if(windows)

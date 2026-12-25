@@ -100,6 +100,20 @@ public final class Glob2Activity extends SDLActivity {
         }
         return false;
     }
+    // The online sign-in page, in a Custom Tab where the browser has them (the null
+    // session extra asks for one). It opens in the game's own task, so when its last
+    // step opens glob2://signed-in, this singleTask activity returns to the front and
+    // the tab goes away. Other browsers open the page normally.
+    public boolean openSignInPage(String url) {
+        android.content.Intent page = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
+        Bundle session = new Bundle();
+        session.putBinder("android.support.customtabs.extra.SESSION", null);
+        page.putExtras(session);
+        try { startActivity(page); }
+        catch (android.content.ActivityNotFoundException | SecurityException refused) { return false; }
+        return true;
+    }
+
     // Invite links (glob2://join?... and the official https://.../j/... App
     // Link). The game thread takes the newest one with takeLaunchLink().
     private static final Object launchLinkLock = new Object();
@@ -114,7 +128,7 @@ public final class Glob2Activity extends SDLActivity {
     private static void keepLaunchLink(android.content.Intent intent) {
         if (intent == null || !android.content.Intent.ACTION_VIEW.equals(intent.getAction()) || intent.getData() == null) return;
         String link = intent.getData().toString();
-        if (link.length() > 2048) return;
+        if (link.length() > 2048 || "signed-in".equals(intent.getData().getHost())) return;
         synchronized (launchLinkLock) { launchLink = link; }
     }
     @Override

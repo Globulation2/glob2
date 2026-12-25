@@ -482,6 +482,8 @@ void PlatformClient::handleEvent(const ServerMessage &message)
 			signIn.attemptId = attempt;
 			handoffResumeToken.clear();
 			handoffDeadline = 0;
+			if (env.signInFinished)
+				env.signInFinished();
 			changed();
 		}
 	}
@@ -496,6 +498,9 @@ void PlatformClient::handleEvent(const ServerMessage &message)
 				signIn.conflict = *conflict;
 			handoffResumeToken.clear();
 			handoffDeadline = 0;
+			// An attempt that ran out must not pull the player away from other work.
+			if (env.signInFinished && signIn.failure != "expired")
+				env.signInFinished();
 			changed();
 		}
 	}
@@ -1341,6 +1346,8 @@ void PlatformClient::cancelBrowserSignIn()
 	signIn.failure = "cancelled";
 	handoffResumeToken.clear();
 	handoffDeadline = 0;
+	if (env.signInFinished)
+		env.signInFinished();
 	changed();
 }
 

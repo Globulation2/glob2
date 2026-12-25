@@ -168,3 +168,9 @@ add_compile_definitions(
   $<$<BOOL:${windows}>:WIN32> $<$<BOOL:${windows}>:BOOST_ASIO_HAS_PTHREADS>
   ${opusfile_defines} ${sdl3_defines} ${webp_defines})
 add_compile_options(${opusfile_options} ${sdl3_options} ${webp_options})
+
+# The macOS sign-in window (libgag, no simulation) uses automatic reference counting.
+if(darwin)
+  set_source_files_properties("${GLOB2_ROOT}/libs/gag/src/AppleSignInPage.mm" PROPERTIES
+    COMPILE_OPTIONS -fobjc-arc SKIP_PRECOMPILE_HEADERS ON)
+endif()

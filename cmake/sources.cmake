@@ -1872,6 +1872,7 @@ set(GLOB2_ANDROID_SOURCES
     platforms/mobile/android/CertificateTrust.cpp
     platforms/mobile/android/AgeSignal.cpp
     platforms/mobile/android/CrashCapture.cpp
+    platforms/mobile/android/SignInPage.cpp
 )
 
 # buildsys/sources.py mobile_sources("ios"): libglob2.a (cmake/mobile.cmake).
@@ -2594,6 +2595,7 @@ set(GLOB2_IOS_SOURCES
     platforms/mobile/ios/LaunchLinks.mm
     platforms/mobile/ios/CertificateTrust.cpp
     platforms/apple/CrashCapture.mm
+    libs/gag/src/AppleSignInPage.mm
     libs/gag/src/AssetLoader.cpp
     libs/gag/src/EtcpakSse41.cpp
     libs/gag/src/AstcEncoder.cpp
@@ -2727,6 +2729,7 @@ set(GLOB2_IOS_SOURCES
 set(GLOB2_IOS_ARC_SOURCES
     platforms/mobile/ios/Documents.mm
     platforms/apple/CrashCapture.mm
+    libs/gag/src/AppleSignInPage.mm
 )
 
 # Mobile sources compiled with GLOB2_STRICT_CXXFLAGS (javascript.strict_numeric_source).
@@ -3915,6 +3918,7 @@ set(GLOB2_WEB_WORKER_hive_SOURCES
 # buildsys/sources.py GAG_DARWIN_SOURCES.
 set(GLOB2_GAG_DARWIN_SOURCES
     libs/gag/src/MacScrollMonitor.mm
+    libs/gag/src/AppleSignInPage.mm
 )
 
 set(GLOB2_USL_RUNNER_SOURCE libs/usl/test/usl_runner.cpp)
