@@ -2546,6 +2546,28 @@ Ulaya
 Asia
 [Oceania]
 Oshania
+[Region]
+Kanda
+[Mediterranean]
+Mediterania
+[British Isles]
+Visiwa vya Britania
+[Scandinavia]
+Skandinavia
+[Iberia]
+Rasi ya Iberia
+[Middle East]
+Mashariki ya Kati
+[Japan]
+Japani
+[Malay Archipelago]
+Funguvisiwa la Malay
+[New Zealand]
+Nyuzilandi
+[India]
+India
+[Mexico and Central America]
+Meksiko na Amerika ya Kati
 [Orientation]
 Mwelekeo
 [Turn to fit]

@@ -2546,6 +2546,28 @@ HP ≤25/50/75%
 Азия
 [Oceania]
 Океания
+[Region]
+Регион
+[Mediterranean]
+Средиземноморие
+[British Isles]
+Британски острови
+[Scandinavia]
+Скандинавия
+[Iberia]
+Иберия
+[Middle East]
+Близък изток
+[Japan]
+Япония
+[Malay Archipelago]
+Малайски архипелаг
+[New Zealand]
+Нова Зеландия
+[India]
+Индия
+[Mexico and Central America]
+Мексико и Централна Америка
 [Orientation]
 Ориентация
 [Turn to fit]

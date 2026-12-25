@@ -2568,6 +2568,28 @@ Európa
 Ázia
 [Oceania]
 Oceánia
+[Region]
+Región
+[Mediterranean]
+Stredomorie
+[British Isles]
+Britské ostrovy
+[Scandinavia]
+Škandinávia
+[Iberia]
+Pyrenejský polostrov
+[Middle East]
+Blízky východ
+[Japan]
+Japonsko
+[Malay Archipelago]
+Malajské súostrovie
+[New Zealand]
+Nový Zéland
+[India]
+India
+[Mexico and Central America]
+Mexiko a Stredná Amerika
 [Orientation]
 Orientácia
 [Turn to fit]

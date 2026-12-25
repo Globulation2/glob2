@@ -421,6 +421,16 @@ set(GLOB2_CLIENT_SOURCES
     src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
     src/map/generator/shared/WorldAtlasDataOceania.cpp
     src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataBritishIsles.cpp
+    src/map/generator/shared/WorldAtlasDataIndia.cpp
+    src/map/generator/shared/WorldAtlasDataCentralAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataIberia.cpp
+    src/map/generator/shared/WorldAtlasDataJapan.cpp
+    src/map/generator/shared/WorldAtlasDataMalayArchipelago.cpp
+    src/map/generator/shared/WorldAtlasDataMediterranean.cpp
+    src/map/generator/shared/WorldAtlasDataMiddleEast.cpp
+    src/map/generator/shared/WorldAtlasDataNewZealand.cpp
+    src/map/generator/shared/WorldAtlasDataScandinavia.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -832,6 +842,16 @@ set(GLOB2_STRICT_NUMERIC_SOURCES
     src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
     src/map/generator/shared/WorldAtlasDataOceania.cpp
     src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataBritishIsles.cpp
+    src/map/generator/shared/WorldAtlasDataIndia.cpp
+    src/map/generator/shared/WorldAtlasDataCentralAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataIberia.cpp
+    src/map/generator/shared/WorldAtlasDataJapan.cpp
+    src/map/generator/shared/WorldAtlasDataMalayArchipelago.cpp
+    src/map/generator/shared/WorldAtlasDataMediterranean.cpp
+    src/map/generator/shared/WorldAtlasDataMiddleEast.cpp
+    src/map/generator/shared/WorldAtlasDataNewZealand.cpp
+    src/map/generator/shared/WorldAtlasDataScandinavia.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -1447,6 +1467,16 @@ set(GLOB2_ANDROID_SOURCES
     src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
     src/map/generator/shared/WorldAtlasDataOceania.cpp
     src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataBritishIsles.cpp
+    src/map/generator/shared/WorldAtlasDataIndia.cpp
+    src/map/generator/shared/WorldAtlasDataCentralAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataIberia.cpp
+    src/map/generator/shared/WorldAtlasDataJapan.cpp
+    src/map/generator/shared/WorldAtlasDataMalayArchipelago.cpp
+    src/map/generator/shared/WorldAtlasDataMediterranean.cpp
+    src/map/generator/shared/WorldAtlasDataMiddleEast.cpp
+    src/map/generator/shared/WorldAtlasDataNewZealand.cpp
+    src/map/generator/shared/WorldAtlasDataScandinavia.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -2297,6 +2327,16 @@ set(GLOB2_IOS_SOURCES
     src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
     src/map/generator/shared/WorldAtlasDataOceania.cpp
     src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataBritishIsles.cpp
+    src/map/generator/shared/WorldAtlasDataIndia.cpp
+    src/map/generator/shared/WorldAtlasDataCentralAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataIberia.cpp
+    src/map/generator/shared/WorldAtlasDataJapan.cpp
+    src/map/generator/shared/WorldAtlasDataMalayArchipelago.cpp
+    src/map/generator/shared/WorldAtlasDataMediterranean.cpp
+    src/map/generator/shared/WorldAtlasDataMiddleEast.cpp
+    src/map/generator/shared/WorldAtlasDataNewZealand.cpp
+    src/map/generator/shared/WorldAtlasDataScandinavia.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -2841,6 +2881,16 @@ set(GLOB2_MOBILE_STRICT_NUMERIC_SOURCES
     src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
     src/map/generator/shared/WorldAtlasDataOceania.cpp
     src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataBritishIsles.cpp
+    src/map/generator/shared/WorldAtlasDataIndia.cpp
+    src/map/generator/shared/WorldAtlasDataCentralAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataIberia.cpp
+    src/map/generator/shared/WorldAtlasDataJapan.cpp
+    src/map/generator/shared/WorldAtlasDataMalayArchipelago.cpp
+    src/map/generator/shared/WorldAtlasDataMediterranean.cpp
+    src/map/generator/shared/WorldAtlasDataMiddleEast.cpp
+    src/map/generator/shared/WorldAtlasDataNewZealand.cpp
+    src/map/generator/shared/WorldAtlasDataScandinavia.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -3325,6 +3375,16 @@ set(GLOB2_WEB_SOURCES
     src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
     src/map/generator/shared/WorldAtlasDataOceania.cpp
     src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataBritishIsles.cpp
+    src/map/generator/shared/WorldAtlasDataIndia.cpp
+    src/map/generator/shared/WorldAtlasDataCentralAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataIberia.cpp
+    src/map/generator/shared/WorldAtlasDataJapan.cpp
+    src/map/generator/shared/WorldAtlasDataMalayArchipelago.cpp
+    src/map/generator/shared/WorldAtlasDataMediterranean.cpp
+    src/map/generator/shared/WorldAtlasDataMiddleEast.cpp
+    src/map/generator/shared/WorldAtlasDataNewZealand.cpp
+    src/map/generator/shared/WorldAtlasDataScandinavia.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -3829,6 +3889,16 @@ set(GLOB2_WEB_STRICT_NUMERIC_SOURCES
     src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
     src/map/generator/shared/WorldAtlasDataOceania.cpp
     src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataBritishIsles.cpp
+    src/map/generator/shared/WorldAtlasDataIndia.cpp
+    src/map/generator/shared/WorldAtlasDataCentralAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataIberia.cpp
+    src/map/generator/shared/WorldAtlasDataJapan.cpp
+    src/map/generator/shared/WorldAtlasDataMalayArchipelago.cpp
+    src/map/generator/shared/WorldAtlasDataMediterranean.cpp
+    src/map/generator/shared/WorldAtlasDataMiddleEast.cpp
+    src/map/generator/shared/WorldAtlasDataNewZealand.cpp
+    src/map/generator/shared/WorldAtlasDataScandinavia.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp

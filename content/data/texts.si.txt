@@ -2568,6 +2568,28 @@ Evropa
 Azija
 [Oceania]
 Oceanija
+[Region]
+Regija
+[Mediterranean]
+Sredozemlje
+[British Isles]
+Britansko otočje
+[Scandinavia]
+Skandinavija
+[Iberia]
+Iberski polotok
+[Middle East]
+Bližnji vzhod
+[Japan]
+Japonska
+[Malay Archipelago]
+Malajsko otočje
+[New Zealand]
+Nova Zelandija
+[India]
+Indija
+[Mexico and Central America]
+Mehika in Srednja Amerika
 [Orientation]
 Usmerjenost
 [Turn to fit]

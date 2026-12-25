@@ -2568,6 +2568,28 @@ Châu Âu
 Châu Á
 [Oceania]
 Châu Đại Dương
+[Region]
+Khu vực
+[Mediterranean]
+Địa Trung Hải
+[British Isles]
+Quần đảo Anh
+[Scandinavia]
+Scandinavia
+[Iberia]
+Bán đảo Iberia
+[Middle East]
+Trung Đông
+[Japan]
+Nhật Bản
+[Malay Archipelago]
+Quần đảo Mã Lai
+[New Zealand]
+New Zealand
+[India]
+Ấn Độ
+[Mexico and Central America]
+Mexico và Trung Mỹ
 [Orientation]
 Hướng
 [Turn to fit]

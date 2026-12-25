@@ -2568,6 +2568,28 @@ Eŭropo
 Azio
 [Oceania]
 Oceanio
+[Region]
+Regiono
+[Mediterranean]
+Mediteraneo
+[British Isles]
+Britaj Insuloj
+[Scandinavia]
+Skandinavio
+[Iberia]
+Iberio
+[Middle East]
+Mez-Oriento
+[Japan]
+Japanio
+[Malay Archipelago]
+Malaja Insularo
+[New Zealand]
+Nov-Zelando
+[India]
+Barato
+[Mexico and Central America]
+Meksiko kaj Centra Ameriko
 [Orientation]
 Orientiĝo
 [Turn to fit]

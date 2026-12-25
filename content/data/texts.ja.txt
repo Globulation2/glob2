@@ -2568,6 +2568,28 @@ Globulation 2のカーソルを表示します。
 アジア
 [Oceania]
 オセアニア
+[Region]
+地域
+[Mediterranean]
+地中海
+[British Isles]
+ブリテン諸島
+[Scandinavia]
+スカンディナビア
+[Iberia]
+イベリア半島
+[Middle East]
+中東
+[Japan]
+日本
+[Malay Archipelago]
+マレー諸島
+[New Zealand]
+ニュージーランド
+[India]
+インド
+[Mexico and Central America]
+メキシコ・中央アメリカ
 [Orientation]
 向き
 [Turn to fit]

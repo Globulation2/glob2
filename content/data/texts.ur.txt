@@ -2546,6 +2546,28 @@ HP ≤25/50/75%
 ایشیا
 [Oceania]
 اوشیانا
+[Region]
+خطہ
+[Mediterranean]
+بحیرہ روم
+[British Isles]
+برطانوی جزائر
+[Scandinavia]
+اسکینڈے نیویا
+[Iberia]
+آئبیریا
+[Middle East]
+مشرق وسطیٰ
+[Japan]
+جاپان
+[Malay Archipelago]
+مجمع الجزائر ملایا
+[New Zealand]
+نیوزی لینڈ
+[India]
+بھارت
+[Mexico and Central America]
+میکسیکو اور وسطی امریکہ
 [Orientation]
 سمت
 [Turn to fit]

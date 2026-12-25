@@ -2546,6 +2546,28 @@ HP ≤ 25/50/75 %
 ఆసియా
 [Oceania]
 ఓషియానియా
+[Region]
+ప్రాంతం
+[Mediterranean]
+మధ్యధరా ప్రాంతం
+[British Isles]
+బ్రిటిష్ దీవులు
+[Scandinavia]
+స్కాండినేవియా
+[Iberia]
+ఐబీరియా
+[Middle East]
+మధ్యప్రాచ్యం
+[Japan]
+జపాన్
+[Malay Archipelago]
+మలయ్ ద్వీపసమూహం
+[New Zealand]
+న్యూజిలాండ్
+[India]
+భారతదేశం
+[Mexico and Central America]
+మెక్సికో మరియు మధ్య అమెరికా
 [Orientation]
 దిశానిర్దేశం
 [Turn to fit]

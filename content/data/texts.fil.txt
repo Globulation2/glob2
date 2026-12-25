@@ -2570,6 +2570,28 @@ Europa
 Asya
 [Oceania]
 Oceania
+[Region]
+Rehiyon
+[Mediterranean]
+Mediteraneo
+[British Isles]
+Kapuluang Britaniko
+[Scandinavia]
+Eskandinabya
+[Iberia]
+Iberia
+[Middle East]
+Gitnang Silangan
+[Japan]
+Hapon
+[Malay Archipelago]
+Kapuluang Malay
+[New Zealand]
+New Zealand
+[India]
+India
+[Mexico and Central America]
+Mehiko at Gitnang Amerika
 [Orientation]
 Oryentasyon
 [Turn to fit]

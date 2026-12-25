@@ -2568,6 +2568,28 @@ Avrupa
 Asya
 [Oceania]
 Okyanusya
+[Region]
+Bölge
+[Mediterranean]
+Akdeniz
+[British Isles]
+Britanya Adaları
+[Scandinavia]
+İskandinavya
+[Iberia]
+İber Yarımadası
+[Middle East]
+Orta Doğu
+[Japan]
+Japonya
+[Malay Archipelago]
+Malay Takımadaları
+[New Zealand]
+Yeni Zelanda
+[India]
+Hindistan
+[Mexico and Central America]
+Meksika ve Orta Amerika
 [Orientation]
 Yön
 [Turn to fit]

@@ -2546,6 +2546,28 @@ HP ≤25/50/75%
 এশিয়া
 [Oceania]
 ওশেনিয়া
+[Region]
+অঞ্চল
+[Mediterranean]
+ভূমধ্যসাগরীয় অঞ্চল
+[British Isles]
+ব্রিটিশ দ্বীপপুঞ্জ
+[Scandinavia]
+স্ক্যান্ডিনেভিয়া
+[Iberia]
+আইবেরিয়া
+[Middle East]
+মধ্যপ্রাচ্য
+[Japan]
+জাপান
+[Malay Archipelago]
+মালয় দ্বীপপুঞ্জ
+[New Zealand]
+নিউজিল্যান্ড
+[India]
+ভারত
+[Mexico and Central America]
+মেক্সিকো ও মধ্য আমেরিকা
 [Orientation]
 অভিমুখ
 [Turn to fit]

@@ -17,6 +17,16 @@ extern const AtlasRegion kAtlasAfrica;
 extern const AtlasRegion kAtlasEurope;
 extern const AtlasRegion kAtlasAsia;
 extern const AtlasRegion kAtlasOceania;
+extern const AtlasRegion kAtlasMediterranean;
+extern const AtlasRegion kAtlasBritishIsles;
+extern const AtlasRegion kAtlasScandinavia;
+extern const AtlasRegion kAtlasIberia;
+extern const AtlasRegion kAtlasMiddleEast;
+extern const AtlasRegion kAtlasJapan;
+extern const AtlasRegion kAtlasMalayArchipelago;
+extern const AtlasRegion kAtlasNewZealand;
+extern const AtlasRegion kAtlasIndia;
+extern const AtlasRegion kAtlasCentralAmerica;
 const AtlasRegion *const kAtlasRegions[] = {
 	&kAtlasNorthAmerica,
 	&kAtlasSouthAmerica,
@@ -24,6 +34,16 @@ const AtlasRegion *const kAtlasRegions[] = {
 	&kAtlasEurope,
 	&kAtlasAsia,
 	&kAtlasOceania,
+	&kAtlasMediterranean,
+	&kAtlasBritishIsles,
+	&kAtlasScandinavia,
+	&kAtlasIberia,
+	&kAtlasMiddleEast,
+	&kAtlasJapan,
+	&kAtlasMalayArchipelago,
+	&kAtlasNewZealand,
+	&kAtlasIndia,
+	&kAtlasCentralAmerica,
 };
-const int kAtlasRegionCount = 6;
+const int kAtlasRegionCount = 16;
 } // namespace MapGeneration

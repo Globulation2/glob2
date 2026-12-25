@@ -2568,6 +2568,28 @@ OpenGL 在此版本中不可用。
 亚洲
 [Oceania]
 大洋洲
+[Region]
+地区
+[Mediterranean]
+地中海
+[British Isles]
+不列颠群岛
+[Scandinavia]
+斯堪的纳维亚
+[Iberia]
+伊比利亚半岛
+[Middle East]
+中东
+[Japan]
+日本
+[Malay Archipelago]
+马来群岛
+[New Zealand]
+新西兰
+[India]
+印度
+[Mexico and Central America]
+墨西哥和中美洲
 [Orientation]
 方向
 [Turn to fit]

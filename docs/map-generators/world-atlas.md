@@ -90,6 +90,20 @@ like its atlas page. Adjust a box, a divide or the projection rule in the script
 table; adding a region is adding a table entry, its data file to `buildsys/sources.py`, and an id
 to the generator's choice list.
 
+Ten **sub-regions** (`SUBREGIONS`) are drawn the same way at half the size, about 1000 cells across:
+the Mediterranean, the British Isles, Scandinavia, Iberia, the Middle East, Japan, the Malay
+Archipelago, New Zealand, India, and Mexico with Central America. Three rules are theirs alone. Land
+a cut leaves behind (a border, or the edge of the box for the Mediterranean, whose box is its cut)
+gets an invented, uneven coast up to 3% of the canvas deep (`ragged`), not a ruled line. Rivers are
+ranked from the region's own greatest, which become rank 2 (`local_rivers`): the Thames and the
+Shannon are drawn where a continent's ranking would leave the British Isles without a river, and
+none is drawn as wide as the Amazon (New Zealand keeps the continents' ranking, under which it has
+no river: sixteen share its first rank and together cut both islands to ribbons). And the shelf
+reaches only 3.5% of the canvas from the land, because a sub-region's frame is close round its land
+and a shelf sea as wide as the North Sea would otherwise end at the frame in a straight edge. The
+cut lines run through straits and along borders, approximately. The Caribbean was tried and left
+out: at a map's scale only Cuba has room for a colony.
+
 ## Fitting a region onto a map
 
 `shared/Raster.h` fits a source raster inside a map less a sea margin, keeping its aspect ratio,

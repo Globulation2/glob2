@@ -2546,6 +2546,28 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 ஆசியா
 [Oceania]
 ஓசியானியா
+[Region]
+பிராந்தியம்
+[Mediterranean]
+மத்தியதரைக் கடல் பகுதி
+[British Isles]
+பிரித்தானியத் தீவுகள்
+[Scandinavia]
+ஸ்காண்டிநேவியா
+[Iberia]
+ஐபீரியா
+[Middle East]
+மத்திய கிழக்கு
+[Japan]
+ஜப்பான்
+[Malay Archipelago]
+மலாய் தீவுக்கூட்டம்
+[New Zealand]
+நியூசிலாந்து
+[India]
+இந்தியா
+[Mexico and Central America]
+மெக்சிகோ மற்றும் மத்திய அமெரிக்கா
 [Orientation]
 நோக்குநிலை
 [Turn to fit]

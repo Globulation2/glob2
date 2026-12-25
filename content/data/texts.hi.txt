@@ -2546,6 +2546,28 @@ Globulation 2 का कर्सर दिखाएँ।
 एशिया
 [Oceania]
 ओशिआनिया
+[Region]
+क्षेत्र
+[Mediterranean]
+भूमध्यसागरीय क्षेत्र
+[British Isles]
+ब्रिटिश द्वीप समूह
+[Scandinavia]
+स्कैंडिनेविया
+[Iberia]
+आइबेरिया
+[Middle East]
+मध्य पूर्व
+[Japan]
+जापान
+[Malay Archipelago]
+मलय द्वीपसमूह
+[New Zealand]
+न्यूज़ीलैंड
+[India]
+भारत
+[Mexico and Central America]
+मेक्सिको और मध्य अमेरिका
 [Orientation]
 दिशा
 [Turn to fit]

@@ -2568,6 +2568,28 @@ OpenGL غير متوفر في هذا الإصدار.
 آسيا
 [Oceania]
 أوقيانوسيا
+[Region]
+المنطقة
+[Mediterranean]
+البحر المتوسط
+[British Isles]
+الجزر البريطانية
+[Scandinavia]
+إسكندنافيا
+[Iberia]
+أيبيريا
+[Middle East]
+الشرق الأوسط
+[Japan]
+اليابان
+[Malay Archipelago]
+أرخبيل الملايو
+[New Zealand]
+نيوزيلندا
+[India]
+الهند
+[Mexico and Central America]
+المكسيك وأمريكا الوسطى
 [Orientation]
 الاتجاه
 [Turn to fit]
