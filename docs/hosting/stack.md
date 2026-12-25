@@ -36,7 +36,8 @@ Networks:
   downtime, stop the stack with `docker compose down` (without `--volumes`), then
   start it again. Existing data volumes are retained.
 - `egress` gives `platform-api` outbound access for sign-in providers (OIDC
-  discovery, token exchange, Apple keys).
+  discovery, token exchange, Apple keys) and lets `crash-worker` reach the
+  GitHub API for automatic issue posting.
 - `public` carries Caddy's published ports and its ACME traffic.
 
 Volumes (Compose project `glob2-platform`, so named `glob2-platform_<volume>`):
