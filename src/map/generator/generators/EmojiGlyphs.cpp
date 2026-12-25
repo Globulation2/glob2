@@ -2,8 +2,10 @@
 #include "EmojiGlyphs.h"
 #include "Geometry.h"
 #include "Morphology.h"
+#include "TerrainGroupTable.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 
 namespace MapGeneration::Emoji
 {
@@ -37,6 +39,10 @@ void heartBody(GlyphCanvas &c)
 														16});
 	}
 	c.polygon(c.body, points);
+	// A molten heart at its middle.
+	for (auto &p : points)
+		p = {0.42 * p.first, 0.42 * p.second - 0.05};
+	c.polygon(c.accent, points);
 }
 void starBody(GlyphCanvas &c)
 {
@@ -68,7 +74,7 @@ void cloverBody(GlyphCanvas &c)
 					  inDisc(u, v, 0.34, -0.42, 0.38) || inDisc(u, v, -0.34, 0.26, 0.38) ||
 					  inDisc(u, v, 0.34, 0.26, 0.38);
 		   });
-	c.stroke(c.body, {{0, 0.42, 0.09}, {0.10, 0.72, 0.08}, {0.26, 0.94, 0.07}});
+	c.stroke(c.accent, {{0, 0.42, 0.09}, {0.10, 0.72, 0.08}, {0.26, 0.94, 0.07}});
 }
 void teardropBody(GlyphCanvas &c)
 {
@@ -97,13 +103,16 @@ void appleBody(GlyphCanvas &c)
 {
 	c.fill(c.body, [](double u, double v)
 		   {
+			   return inDisc(u, v, -0.33, 0.10, 0.60) || inDisc(u, v, 0.33, 0.10, 0.60);
+		   });
+	c.fill(c.accent, [](double u, double v)
+		   {
 			   // The leaf is an ellipse tilted up and away from the stem.
 			   const double cs = std::cos(-0.44), s = std::sin(-0.44), lu = u - 0.30, lv = v + 0.68;
 			   const double along = (lu * cs + lv * s) / 0.25, across = (-lu * s + lv * cs) / 0.11;
-			   return inDisc(u, v, -0.33, 0.10, 0.60) || inDisc(u, v, 0.33, 0.10, 0.60) ||
-					  along * along + across * across <= 1;
+			   return along * along + across * across <= 1;
 		   });
-	c.stroke(c.body, {{0, -0.32, 0.06}, {0.06, -0.80, 0.05}});
+	c.stroke(c.ink, {{0, -0.32, 0.06}, {0.06, -0.80, 0.05}});
 }
 void speechBubbleBody(GlyphCanvas &c)
 {
@@ -141,22 +150,22 @@ void sadInk(GlyphCanvas &c)
 }
 void winkInk(GlyphCanvas &c)
 {
-	c.oval(-0.34, -0.28, 0.095, 0.14);
+	c.oval(c.ink, -0.34, -0.28, 0.095, 0.14);
 	c.stroke(c.ink, {{0.20, -0.23, 0.045}, {0.34, -0.31, 0.045}, {0.48, -0.23, 0.045}});
 	c.mouth(false);
 }
 void surprisedInk(GlyphCanvas &c)
 {
 	c.eyes();
-	c.oval(0, 0.37, 0.15, 0.21);
+	c.oval(c.ink, 0, 0.37, 0.15, 0.21);
 }
 void heartEyesInk(GlyphCanvas &c)
 {
 	for (double x : {-0.36, 0.36})
 	{
-		c.oval(x - 0.08, -0.29, 0.12, 0.13);
-		c.oval(x + 0.08, -0.29, 0.12, 0.13);
-		c.stroke(c.ink, {{x - 0.14, -0.27, 0.08}, {x, -0.08, 0.06}, {x + 0.14, -0.27, 0.08}});
+		c.oval(c.accent, x - 0.08, -0.29, 0.12, 0.13);
+		c.oval(c.accent, x + 0.08, -0.29, 0.12, 0.13);
+		c.stroke(c.accent, {{x - 0.14, -0.27, 0.08}, {x, -0.08, 0.06}, {x + 0.14, -0.27, 0.08}});
 	}
 	c.mouth(false);
 }
@@ -176,7 +185,7 @@ void sleepingInk(GlyphCanvas &c)
 {
 	for (double x : {-0.30, 0.30})
 		c.stroke(c.ink, {{x - 0.12, -0.29, 0.045}, {x, -0.22, 0.045}, {x + 0.12, -0.29, 0.045}});
-	c.oval(0, 0.45, 0.09, 0.07);
+	c.oval(c.ink, 0, 0.45, 0.09, 0.07);
 }
 void grinInk(GlyphCanvas &c)
 {
@@ -192,7 +201,7 @@ void grinInk(GlyphCanvas &c)
 void kissingInk(GlyphCanvas &c)
 {
 	c.eyes();
-	c.oval(0.08, 0.42, 0.08, 0.11);
+	c.oval(c.ink, 0.08, 0.42, 0.08, 0.11);
 }
 void angryInk(GlyphCanvas &c)
 {
@@ -205,12 +214,12 @@ void tongueOutInk(GlyphCanvas &c)
 {
 	c.eyes();
 	c.mouth(false, 0.16);
-	c.oval(0.12, 0.42, 0.09, 0.08);
+	c.oval(c.accent, 0.12, 0.44, 0.11, 0.10);
 }
 void skullInk(GlyphCanvas &c)
 {
-	c.oval(-0.33, -0.15, 0.19, 0.21);
-	c.oval(0.33, -0.15, 0.19, 0.21);
+	c.oval(c.ink, -0.33, -0.15, 0.19, 0.21);
+	c.oval(c.ink, 0.33, -0.15, 0.19, 0.21);
 	c.polygon(c.ink, {{0, 0.12}, {0.09, 0.30}, {-0.09, 0.30}});
 	c.stroke(c.ink, {{-0.36, 0.58, 0.035}, {0.36, 0.58, 0.035}});
 	for (double x : {-0.24, -0.08, 0.08, 0.24})
@@ -218,7 +227,7 @@ void skullInk(GlyphCanvas &c)
 }
 void flowerInk(GlyphCanvas &c)
 {
-	c.oval(0, 0, 0.20, 0.20);
+	c.oval(c.accent, 0, 0, 0.20, 0.20);
 }
 void gemInk(GlyphCanvas &c)
 {
@@ -230,7 +239,7 @@ void gemInk(GlyphCanvas &c)
 void speechBubbleInk(GlyphCanvas &c)
 {
 	for (double x : {-0.42, 0.0, 0.42})
-		c.oval(x, -0.15, 0.12, 0.12);
+		c.oval(c.ink, x, -0.15, 0.12, 0.12);
 }
 void shieldInk(GlyphCanvas &c)
 {
@@ -238,36 +247,42 @@ void shieldInk(GlyphCanvas &c)
 	c.stroke(c.ink, {{-0.50, -0.28, 0.07}, {0.50, -0.28, 0.07}});
 }
 
+// The faces: a band of true-yellow sand round a buildable ochre middle that holds the eyes and
+// mouth (maintainer, 2026-12-24: "sand rim, ochre core", 22% of the radius). Sand is the only
+// emoji yellow in the catalogue and is unbuildable; weathered sandstone is the nearest buildable
+// look. Pumice is the walkable black.
+constexpr double kFaceRim = 0.22;
+constexpr Palette kFace{WEATHERED_SANDSTONE, PUMICE, WEATHERED_SANDSTONE, SAND, kFaceRim};
 constexpr Glyph kGlyphs[] = {
-	{"smile", "Smiley", nullptr, smileInk},
-	{"sad", "Sad face", nullptr, sadInk},
-	{"wink", "Winking face", nullptr, winkInk},
-	{"surprised", "Surprised face", nullptr, surprisedInk},
-	{"heart-eyes", "Heart eyes", nullptr, heartEyesInk},
-	{"sunglasses", "Sunglasses", nullptr, sunglassesInk},
-	{"heart", "Heart", heartBody, nullptr},
-	{"star", "Star", starBody, nullptr},
-	{"neutral", "Neutral face", nullptr, neutralInk},
-	{"sleeping", "Sleeping face", nullptr, sleepingInk},
-	{"grin", "Grinning face", nullptr, grinInk},
-	{"kissing", "Kissing face", nullptr, kissingInk},
-	{"angry", "Angry face", nullptr, angryInk},
-	{"tongue-out", "Tongue out", nullptr, tongueOutInk},
-	{"skull", "Skull", skullBody, skullInk},
-	{"flower", "Flower", flowerBody, flowerInk},
-	{"clover", "Four-leaf clover", cloverBody, nullptr},
-	{"teardrop", "Teardrop", teardropBody, nullptr},
-	{"cloud", "Cloud", cloudBody, nullptr},
-	{"gem", "Gem", gemBody, gemInk},
-	{"apple", "Apple", appleBody, nullptr},
-	{"speech-bubble", "Speech bubble", speechBubbleBody, speechBubbleInk},
-	{"shield", "Shield", shieldBody, shieldInk},
+	{"smile", "Smiley", nullptr, smileInk, kFace},
+	{"sad", "Sad face", nullptr, sadInk, kFace},
+	{"wink", "Winking face", nullptr, winkInk, kFace},
+	{"surprised", "Surprised face", nullptr, surprisedInk, kFace},
+	{"heart-eyes", "Heart eyes", nullptr, heartEyesInk, {WEATHERED_SANDSTONE, PUMICE, MOLTEN_LAVA_POOL, SAND, kFaceRim}},
+	{"sunglasses", "Sunglasses", nullptr, sunglassesInk, kFace},
+	{"heart", "Heart", heartBody, nullptr, {LATERITE, PUMICE, MOLTEN_LAVA_POOL, LATERITE, 0}},
+	{"star", "Star", starBody, nullptr, {WEATHERED_SANDSTONE, PUMICE, WEATHERED_SANDSTONE, SAND, 0.12}},
+	{"neutral", "Neutral face", nullptr, neutralInk, kFace},
+	{"sleeping", "Sleeping face", nullptr, sleepingInk, kFace},
+	{"grin", "Grinning face", nullptr, grinInk, kFace},
+	{"kissing", "Kissing face", nullptr, kissingInk, kFace},
+	{"angry", "Angry face", nullptr, angryInk, {LATERITE, PUMICE, LATERITE, DUNE_SAND, kFaceRim}},
+	{"tongue-out", "Tongue out", nullptr, tongueOutInk, {WEATHERED_SANDSTONE, PUMICE, BRICK_PATH, SAND, kFaceRim}},
+	{"skull", "Skull", skullBody, skullInk, {MOONSTONE_LOZENGE, PUMICE, MOONSTONE_LOZENGE, MOONSTONE_LOZENGE, 0}},
+	{"flower", "Flower", flowerBody, flowerInk, {CLAY, PUMICE, SAND, CLAY, 0}},
+	{"clover", "Four-leaf clover", cloverBody, nullptr, {SPRING_MEADOW, PUMICE, LUSH_GRASS, SPRING_MEADOW, 0}},
+	{"teardrop", "Teardrop", teardropBody, nullptr, {GLACIER_ICE, PUMICE, GLACIER_ICE, GLACIER_ICE, 0}},
+	{"cloud", "Cloud", cloudBody, nullptr, {MOONSTONE_LOZENGE, PUMICE, MOONSTONE_LOZENGE, MOONSTONE_LOZENGE, 0}},
+	{"gem", "Gem", gemBody, gemInk, {GLACIER_ICE, RIME_ASHLAR, GLACIER_ICE, GLACIER_ICE, 0}},
+	{"apple", "Apple", appleBody, nullptr, {LATERITE, MUD, SPRING_MEADOW, LATERITE, 0}},
+	{"speech-bubble", "Speech bubble", speechBubbleBody, speechBubbleInk, {MOONSTONE_LOZENGE, PUMICE, MOONSTONE_LOZENGE, MOONSTONE_LOZENGE, 0}},
+	{"shield", "Shield", shieldBody, shieldInk, {SLATE_ASHLAR, SAND, SLATE_ASHLAR, SLATE_ASHLAR, 0}},
 };
 } // namespace
 
 GlyphCanvas::GlyphCanvas(const Torus &torus, double r)
 	: t(torus), cx(torus.w / 2.0), cy(torus.h / 2.0), radius(r), body(torus.size(), 0),
-	  ink(torus.size(), 0)
+	  ink(torus.size(), 0), accent(torus.size(), 0)
 {
 }
 void GlyphCanvas::fill(std::vector<unsigned char> &mask,
@@ -296,20 +311,20 @@ void GlyphCanvas::stroke(std::vector<unsigned char> &mask, std::vector<StrokePoi
 	}
 	strokePath(mask, t, path);
 }
-void GlyphCanvas::oval(double x, double y, double rx, double ry)
+void GlyphCanvas::oval(std::vector<unsigned char> &mask, double x, double y, double rx, double ry)
 {
 	for (int i = 0; i < t.size(); ++i)
 	{
 		const double dx = ((t.remainderX(i) - cx) / radius - x) / rx,
 					 dy = ((i / t.w - cy) / radius - y) / ry;
 		if (dx * dx + dy * dy <= 1)
-			ink[i] = 1;
+			mask[i] = 1;
 	}
 }
 void GlyphCanvas::eyes()
 {
-	oval(-0.34, -0.28, 0.095, 0.14);
-	oval(0.34, -0.28, 0.095, 0.14);
+	oval(ink, -0.34, -0.28, 0.095, 0.14);
+	oval(ink, 0.34, -0.28, 0.095, 0.14);
 }
 void GlyphCanvas::mouth(bool frown, double lift)
 {
@@ -335,8 +350,7 @@ const Glyph &glyph(int character)
 {
 	return kGlyphs[character];
 }
-std::vector<unsigned char> glyphMask(const Torus &t, int character, bool outline, double radius,
-									 double thickness)
+std::vector<GlyphLayer> glyphLayers(const Torus &t, int character, double radius)
 {
 	GlyphCanvas c(t, radius);
 	const Glyph &g = glyph(character);
@@ -344,17 +358,32 @@ std::vector<unsigned char> glyphMask(const Torus &t, int character, bool outline
 		g.drawBody(c);
 	else
 		c.disc();
-	if (outline)
-	{
-		const auto inside = erode(t, c.body, int(std::ceil(thickness)));
-		for (int i = 0; i < t.size(); ++i)
-			c.body[i] = c.body[i] && !inside[i];
-	}
-	if (g.drawInk)
-		g.drawInk(c);
-	// Features are negative space in a filled shape, and ink in an outlined one.
+	if (g.drawFeatures)
+		g.drawFeatures(c);
+	// The rim is the body within its width of the body's edge, by straight-line distance, so a
+	// disc's band is round inside as well as out.
+	std::vector<unsigned char> outside(t.size());
 	for (int i = 0; i < t.size(); ++i)
-		c.body[i] = outline ? (c.body[i] || c.ink[i]) : (c.body[i] && !c.ink[i]);
-	return c.body;
+		outside[i] = !c.body[i];
+	const double width = g.palette.rimWidth * radius;
+	const auto toEdge = width > 0 ? distanceSquaredTo(t, outside) : std::vector<std::int64_t>();
+	std::vector<GlyphLayer> layers(t.size(), GlyphLayer::None);
+	for (int i = 0; i < t.size(); ++i)
+		layers[i] = c.ink[i]                                              ? GlyphLayer::Ink
+					: c.accent[i]                                         ? GlyphLayer::Accent
+					: !c.body[i]                                          ? GlyphLayer::None
+					: width > 0 && double(toEdge[i]) <= width * width     ? GlyphLayer::Rim
+																		  : GlyphLayer::Body;
+	return layers;
+}
+
+bool paletteIsOneLookPerGroup(const Palette &p)
+{
+	const TerrainType looks[] = {p.body, p.ink, p.accent, p.rim};
+	for (TerrainType a : looks)
+		for (TerrainType b : looks)
+			if (a != b && terrainGroup(a) == terrainGroup(b))
+				return false;
+	return true;
 }
 } // namespace MapGeneration::Emoji

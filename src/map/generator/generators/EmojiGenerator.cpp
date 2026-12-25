@@ -14,6 +14,9 @@
 #include "Roads.h"
 #include "Topology.h"
 #include "Sketch.h"
+#include "HeightFieldLooks.h"
+#include "Climates.h"
+#include "TerrainGroupTable.h"
 #include <algorithm>
 #include <cmath>
 #include <functional>
@@ -21,27 +24,61 @@
 #include <vector>
 using namespace MapGeneration;
 
-// An emoji lagoon or island. Colonies are seated on existing grass after the entire terrain
-// is finished: no home pad, pond, beach or connecting road is painted for a player. Shore
-// fertility and building clearance constrain the sites, then shared point dispersion spreads
-// them out. Resource reservations protect the opening only; later clearing is part of play.
+// Emoji 2.0: a full-colour character on an island in a round lagoon at the middle of the map, a
+// paved ring road round the lagoon, boardwalk bridges onto the character, and identical homes in
+// the country outside the ring. The character is drawn from the glyph table (EmojiGlyphs) in its
+// own palette of terrain looks; each look is also a rule, so the design is drawn in the canonical
+// terrain of each look's group, measured and settled there, and painted last.
 namespace
 {
-constexpr int kStartClearance = 10;
-constexpr int kCloseClearance = 6;
-constexpr int kCloseRange = 10;
-constexpr int kCloseWheat = 24;
-constexpr int kCloseWood = 16;
-constexpr int kSiteRefinementRadius = 10;
-constexpr int kFoodSearchRadius = 12;
-constexpr int kMinimumStartSpacing = 28;
 constexpr int kMinimumBuildingOrigins = 32;
-constexpr int kStarterCrop = 48;
+constexpr int kHomeWheat = 48, kHomeWood = 48;
+// Shares of the map's width and of the character's radius. The lagoon leaves about ten tiles of
+// water beyond a full-radius silhouette at 256; the bank is the lagoon's beach; the road rings both.
+constexpr double kGlyphShare = 0.24, kLagoon = 1.17, kBank = 1.20, kRoad = 1.30;
+// A home: open grass this far round the swarm, a paved core for the town, and a pond a short walk
+// along the map's one facing, with the kit planted round it.
+constexpr double kHomeRadius = 16, kHomeCore = 6, kHomePond = 4.5, kPondWalk = 10.5;
+
+// The canonical terrain of a look's rule group: what every shared helper and check reads.
+TerrainType mechanicOf(TerrainType look)
+{
+	switch (terrainGroup(look))
+	{
+	case TerrainGroup::Grass: return GRASS;
+	case TerrainGroup::Sand: return SAND;
+	case TerrainGroup::Barren: return DIRT;
+	case TerrainGroup::Paths: return TRAIL;
+	case TerrainGroup::Rough: return MUD;
+	case TerrainGroup::Fertile: return LOAM;
+	case TerrainGroup::Ice: return ICE;
+	case TerrainGroup::Lava: return LAVA;
+	case TerrainGroup::Ridges: return RIDGE_ROCK;
+	case TerrainGroup::Obstacles: return CLIFFS;
+	case TerrainGroup::DeepWater: return DEEP_WATER;
+	default: return look;
+	}
+}
+// The palette's look for a rule group, or `otherwise` when it draws nothing in that group: the
+// bank, the road and the country take the character's own sand, paving and grass, so the map
+// keeps one look per group.
+TerrainType lookFor(const Emoji::Palette &p, TerrainGroup group, TerrainType otherwise)
+{
+	for (TerrainType look : {p.body, p.rim, p.ink, p.accent})
+		if (terrainGroup(look) == group)
+			return look;
+	return otherwise;
+}
 struct Layout
 {
 	Torus t{1, 1};
-	TerrainSketch terrain;
-	std::vector<unsigned char> roads;
+	/// Canonical terrain per vertex, and the look painted over it (0 for none).
+	TerrainSketch mechanics, looks;
+	/// The home each tile belongs to, or -1.
+	std::vector<int> homeOf;
+	std::vector<ShapePoint> homes, ponds;
+	std::vector<MapGeneratorPoint> swarms;
+	double axis = 0;
 	std::string failure;
 };
 
@@ -51,205 +88,140 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	Layout L;
 	L.t = {1 << request.wDec, 1 << request.hDec};
 	const Torus &t = L.t;
-	if (t.w != t.h || t.w < 256 || request.nbTeams > 8)
+	const int teams = request.nbTeams;
+	if (t.w != t.h || t.w < 256 || teams > 8)
 	{
 		L.failure = "Emoji needs a square map of at least 256 tiles and at most 8 colonies.";
 		return L;
 	}
-	const double cx = t.w / 2.0, cy = t.h / 2.0, radius = 0.26 * t.w;
-	const int character =
-		o.character == 0 ? int(context.bounded("emoji-character", Emoji::glyphCount())) : o.character - 1;
-	const bool outline = o.outline == 0 ? context.bounded("emoji-style", 2) != 0 : o.outline == 1;
-	const bool inverse = o.inverse == 0 ? context.bounded("emoji-terrain", 2) != 0 : o.inverse == 2;
-	// An inverse outline is the only land: a rim ribbon every colony's town, farm and front share.
-	// Rotation tournaments found the rim start beside a facial-feature junction losing every game;
-	// drawing the rim at a quarter of the radius instead (16 corners at 256) changed neither the
-	// eliminations (36 against 32 in 96 colony-games on the same six seeds) nor the position bias,
-	// so the width stays at what the drawing wants and the exposure is the variant's character.
-	const double thickness = inverse ? std::max(14.0, 0.19 * radius) : std::max(7.0, 0.11 * radius);
-	auto ink = Emoji::glyphMask(t, character, outline, radius, thickness);
-	L.terrain.resize(t.size());
-	L.roads.assign(t.size(), 0);
-	int inkCorners = 0;
+	const double cx = t.w / 2.0, cy = t.h / 2.0, radius = kGlyphShare * t.w;
+	const int character = o.character == 0
+							  ? int(context.bounded("emoji-character", Emoji::glyphCount()))
+							  : o.character - 1;
+	const Emoji::Palette &palette = Emoji::glyph(character).palette;
+	const TerrainType sandLook = lookFor(palette, TerrainGroup::Sand, PALE_SAND),
+					  roadLook = lookFor(palette, TerrainGroup::Paths, SANDSTONE),
+					  grassLook = lookFor(palette, TerrainGroup::Grass, GRASS);
+	const auto layers = Emoji::glyphLayers(t, character, radius);
+	const auto lookOf = [&](Emoji::GlyphLayer layer)
+	{
+		return layer == Emoji::GlyphLayer::Body	  ? palette.body
+			   : layer == Emoji::GlyphLayer::Rim  ? palette.rim
+			   : layer == Emoji::GlyphLayer::Ink  ? palette.ink
+												  : palette.accent;
+	};
+	L.mechanics.assign(t.size(), GRASS);
+	L.looks.assign(t.size(), 0);
+	L.homeOf.assign(t.size(), -1);
 	for (int i = 0; i < t.size(); ++i)
 	{
-		inkCorners += ink[i];
-		L.terrain[i] = (bool(ink[i]) != inverse) ? WATER : GRASS;
-	}
-	// A narrow sand spine through a generous land bypass. No crops or buildings can close it.
-	auto ring = arcPath(cx, cy, 0.30 * t.w, 0, 2 * kPi, 6);
-	std::vector<unsigned char> land(t.size(), 0);
-	strokePath(land, t, ring, 1, true);
-	for (auto &p : ring)
-		p.halfWidth = 1.5;
-	strokePath(L.roads, t, ring, 1, true);
-	const double phase = (context.bounded("emoji-crossings", 16) + 0.5) * kPi / 16;
-	int placed = 0;
-	for (int j = 0; j < o.crossings; ++j)
-	{
-		const double a = phase + 2 * kPi * j / o.crossings;
-		const auto from = polarPoint(cx, cy, 0.30 * t.w, a);
-		// A crossing joins the bypass to the drawing: it runs inward to the first land beyond the
-		// first water and stops there. One with no water to cross is not needed, and one that
-		// finds no land before 0.55 of the radius only leads into a lake, where it would
-		// hand a single eye or mouth island to whichever colony stands nearest (maintainer review
-		// 2026-09-16: "they make one of the eyeballs connected but the other ones not"), so it
-		// is not laid at all.
-		bool wet = false, landed = false;
-		ShapePoint to = from;
-		for (double r = 0.30 * t.w; r >= 0.55 * radius && !landed; r -= 0.5)
+		const double d = std::hypot(t.remainderX(i) - cx, i / t.w - cy);
+		if (layers[i] != Emoji::GlyphLayer::None)
 		{
-			to = polarPoint(cx, cy, r, a);
-			const bool water =
-				L.terrain[t.at(int(std::lround(to.x)), int(std::lround(to.y)))] == WATER;
-			landed = wet && !water;
-			wet |= water;
+			L.looks[i] = lookOf(layers[i]);
+			L.mechanics[i] = mechanicOf(TerrainType(L.looks[i]));
 		}
-		if (!landed)
+		else if (d <= kLagoon * radius)
+			L.mechanics[i] = WATER;
+		else if (d <= kBank * radius)
+		{
+			L.mechanics[i] = SAND;
+			L.looks[i] = sandLook;
+		}
+	}
+	// Homes stand evenly round the ring, halfway between the road and the map's seam along their
+	// own ray, so the square's corners give the diagonal homes their extra depth.
+	const double phase = (context.bounded("emoji-homes", 16) + 0.5) / 16 * 2 * kPi / teams;
+	L.axis = context.bounded("emoji-facing", 4) * kPi / 2;
+	const double roadRadius = kRoad * radius;
+	std::vector<unsigned char> road(t.size(), 0), deck(t.size(), 0);
+	strokePath(road, t, arcPath(cx, cy, roadRadius, 0, 2 * kPi, 1.5), 1, true);
+	for (int k = 0; k < teams; ++k)
+	{
+		const double a = phase + 2 * kPi * k / teams;
+		const double seam = (t.w / 2.0) / std::max(std::abs(std::cos(a)), std::abs(std::sin(a)));
+		const ShapePoint site = polarPoint(cx, cy, (roadRadius + seam) / 2, a);
+		if ((roadRadius + seam) / 2 - kHomeRadius < roadRadius + 4)
+			L.failure = "Emoji has no room for homes outside its ring road; use a larger map.";
+		for (const auto &other : L.homes)
+			if (std::hypot(t.offsetX(int(other.x), int(site.x)), t.offsetY(int(other.y), int(site.y))) <
+				2 * kHomeRadius + 4)
+				L.failure = "Emoji cannot separate this many colonies; use fewer colonies or a larger map.";
+		L.homes.push_back(site);
+		L.ponds.push_back(polarPoint(site.x, site.y, kPondWalk, L.axis));
+		L.swarms.push_back(MapGeneratorPoint(int(std::lround(site.x)) - 2, int(std::lround(site.y)) - 2));
+		// A paved spur from the home's edge to the ring road.
+		const ShapePoint from = polarPoint(cx, cy, (roadRadius + seam) / 2 - kHomeCore, a),
+						 to = polarPoint(cx, cy, roadRadius, a);
+		strokePath(road, t, {{from.x, from.y, 1.5}, {to.x, to.y, 1.5}});
+	}
+	if (!L.failure.empty())
+		return L;
+	// Bridges are keyed to the homes: every colony has one at its own spur, and the crossings
+	// setting adds the same number between each pair of neighbours.
+	const int perHome = std::max(1, int(std::lround(double(o.crossings) / teams)));
+	int placed = 0;
+	for (int j = 0; j < teams * perHome; ++j)
+	{
+		const double a = phase + 2 * kPi * j / (teams * perHome);
+		// Inward from the road to the first of the character's ground a unit can stand on.
+		double landing = -1;
+		for (double r = roadRadius; r >= 0.15 * radius && landing < 0; r -= 0.5)
+		{
+			const ShapePoint p = polarPoint(cx, cy, r, a);
+			const int i = t.at(int(std::lround(p.x)), int(std::lround(p.y)));
+			if (layers[i] != Emoji::GlyphLayer::None &&
+				terrainGroup(TerrainType(L.mechanics[i])) != TerrainGroup::Lava)
+				landing = r;
+		}
+		if (landing < 0)
 			continue;
 		++placed;
-		std::vector<StrokePoint> bridge{{from.x, from.y, 4}, {to.x, to.y, 4}};
-		strokePath(land, t, bridge);
-		for (auto &p : bridge)
-			p.halfWidth = 1.5;
-		strokePath(L.roads, t, bridge);
+		const ShapePoint from = polarPoint(cx, cy, roadRadius, a),
+						 to = polarPoint(cx, cy, landing - 1, a);
+		strokePath(deck, t, {{from.x, from.y, 2}, {to.x, to.y, 2}});
 	}
-	// Crossings are causeways: their land and sand spine are laid only over water, and their spine
-	// over the country outside the drawing, where it joins the bypass. Over the drawing's own land
-	// they draw nothing, so the face is not scored with sand lines; that land is walkable already
-	// (maintainer review 2026-09-16: bridges "ruining the nice appearance of the emoji itself").
 	for (int i = 0; i < t.size(); ++i)
 	{
-		const bool outside =
-			std::hypot(t.offsetX(int(cx), t.remainderX(i)), t.offsetY(int(cy), i / t.w)) > radius + 1;
-		if (L.roads[i] && !outside && L.terrain[i] != WATER)
-			L.roads[i] = 0;
-		if (land[i])
-			L.terrain[i] = L.roads[i] ? SAND : GRASS;
+		if (layers[i] != Emoji::GlyphLayer::None || !(road[i] || deck[i]))
+			continue;
+		const bool wet = L.mechanics[i] == WATER;
+		if (wet && !deck[i])
+			continue;
+		L.mechanics[i] = TRAIL;
+		// One paving per map, a bridge excepted.
+		L.looks[i] = wet ? BOARDWALK : roadLook;
 	}
-	layBeaches(L.terrain, t);
-	context.telemetry.choice("emoji.character", Emoji::glyph(character).name);
-	context.telemetry.choice("emoji.style", outline ? "outline" : "filled");
-	context.telemetry.choice("emoji.terrain", inverse ? "grass-ink" : "water-ink");
-	context.telemetry.measure("emoji.stroke.width-corners", thickness);
-	context.telemetry.measure("emoji.ink.corners", inkCorners);
-	context.telemetry.measure("emoji.crossings.requested", o.crossings);
-	context.telemetry.measure("emoji.crossings.placed", placed);
-	context.telemetry.measure("emoji.crossings.phase-radians", phase);
-	context.telemetry.measure("emoji.home.crop-target-tiles", kStarterCrop);
-	return L;
-}
-
-// Choose from the finished terrain. Converting the eligible mask to an area grid lets the
-// existing whole-region dispersion search do the spacing without modifying the landscape.
-std::vector<MapGeneratorPoint> existingStarts(GenerationMap &map, const Layout &L,
-											  const Fertility::Field &fertility,
-											  GenerationContext &context)
-{
-	const Torus &t = L.t;
-	const auto grass = pureTiles(L.terrain, t, GRASS);
-	const auto roomy = buildAnchors(t, grass, 8);
-	const auto open = walkableTiles(map);
-	const auto labels = connectedRegions(open, t.w, t.h, true, GridNeighbors::Eight);
-	std::vector<int> sizes(t.size(), 0);
-	for (int i = 0; i < t.size(); ++i)
-		if (open[i] && labels[i] >= 0)
-			++sizes[labels[i]];
-	const int main = int(std::max_element(sizes.begin(), sizes.end()) - sizes.begin());
-	const auto water = pureTiles(L.terrain, t, WATER);
-	const auto shore = stepsFrom(t, water);
-	std::vector<int> eligible(t.size(), 1);
-	int candidates = 0;
-	for (int y = 0; y < t.h; ++y)
-		for (int x = 0; x < t.w; ++x)
-		{
-			const int i = t.at(x, y), centre = t.at(x + 2, y + 2);
-			if (!roomy[t.at(x - 2, y - 2)] || labels[i] != main || shore[centre] > 14)
-				continue;
-			// Require actual fertile grass around the town, not merely a nearby sand shoreline.
-			std::uint64_t food = 0;
-			for (int dy = -10; dy <= 13; dy += 3)
-				for (int dx = -10; dx <= 13; dx += 3)
-				{
-					const int j = t.at(x + dx, y + dy);
-					if (grass[j])
-						food += fertility.at(t.remainderX(j), j / t.w);
-				}
-			if (food < 12000)
-				continue;
-			eligible[i] = 0;
-			++candidates;
-		}
-	context.telemetry.measure("emoji.starts.eligible", candidates);
-	if (candidates < context.request.nbTeams)
+	for (int k = 0; k < teams; ++k)
 	{
-		context.detail = "The unchanged emoji has too few roomy shoreline sites.";
-		return {};
-	}
-	std::vector<MapGeneratorPoint> sites(context.request.nbTeams, MapGeneratorPoint(0, 0));
-	std::vector<int> weights(sites.size(), 1);
-	const int spacing =
-		splitUpPoints(map, context, eligible, 0, sites, weights, PointSearch::WholeRegion, 64);
-	context.telemetry.measure("emoji.starts.spacing-tiles", spacing);
-	if (spacing < kMinimumStartSpacing)
-	{
-		context.detail = "The unchanged emoji cannot separate this many colonies; use fewer "
-						 "colonies or a larger map.";
-		return {};
-	}
-	// Refine dispersed sites using the best nearby growing area. A distant fertile shore
-	// passed the old geometric check but left some colonies unable to feed and reproduce.
-	// This is a terrain heuristic; actual crop access and AI openings still need validation.
-	const auto anchors = buildAnchors(t, grass);
-	for (int k = 0; k < int(sites.size()); ++k)
-	{
-		const auto original = sites[k];
-		MapGeneratorPoint selected = original;
-		int bestScore = -1, bestShift = 100000;
-		for (int oy = -kSiteRefinementRadius; oy <= kSiteRefinementRadius; ++oy)
-			for (int ox = -kSiteRefinementRadius; ox <= kSiteRefinementRadius; ++ox)
+		const ShapePoint site = L.homes[k], pond = L.ponds[k];
+		for (int dy = -int(kHomeRadius) - 1; dy <= int(kHomeRadius) + 1; ++dy)
+			for (int dx = -int(kHomeRadius) - 1; dx <= int(kHomeRadius) + 1; ++dx)
 			{
-				const int x = t.x(original.x + ox), y = t.y(original.y + oy);
-				if (eligible[t.at(x, y)] != 0)
-					continue;
-				bool separated = true;
-				for (int j = 0; j < int(sites.size()); ++j)
-					if (j != k && t.dist2(x, y, sites[j].x, sites[j].y) <
-									  kMinimumStartSpacing * kMinimumStartSpacing)
-						separated = false;
-				if (!separated)
-					continue;
-				std::vector<int> growing;
-				int room = 0;
-				for (int dy = -kFoodSearchRadius; dy <= kFoodSearchRadius; ++dy)
-					for (int dx = -kFoodSearchRadius; dx <= kFoodSearchRadius; ++dx)
-					{
-						const int i = t.at(x + 2 + dx, y + 2 + dy);
-						room += anchors[i];
-						if (dx * dx + dy * dy > kCloseClearance * kCloseClearance && grass[i])
-							growing.push_back(fertility.at(t.remainderX(i), i / t.w));
-					}
-				std::sort(growing.begin(), growing.end(), std::greater<int>());
-				int supply = 0;
-				for (int i = 0; i < std::min(kStarterCrop, int(growing.size())); ++i)
-					supply += growing[i];
-				// Reward a complete local crop budget and some redundant building room.
-				// Capping fertility made unequal shoreline sites indistinguishable in playtests.
-				const int score = supply + 500 * std::min(room, 200);
-				const int shift = ox * ox + oy * oy;
-				if (score > bestScore || (score == bestScore && shift < bestShift))
+				const int x = int(std::lround(site.x)) + dx, y = int(std::lround(site.y)) + dy, i = t.at(x, y);
+				if (std::hypot(x + 0.5 - site.x, y + 0.5 - site.y) <= kHomeRadius)
+					L.homeOf[i] = k;
+				if (std::hypot(x - pond.x, y - pond.y) <= kHomePond)
 				{
-					bestScore = score;
-					bestShift = shift;
-					selected = MapGeneratorPoint(x, y);
+					L.mechanics[i] = WATER;
+					L.looks[i] = 0;
 				}
 			}
-		sites[k] = selected;
-		context.telemetry.measure("emoji.starts.refinement-score", bestScore, k);
+		paveCore(L.mechanics, t, site.x, site.y, kHomeCore, [&](int i) { return L.homeOf[i] == k; });
 	}
-	dealStarts(context, sites, "emoji-start-deal");
-	context.telemetry.measure("emoji.starts.placed", sites.size());
-	return sites;
+	for (int i = 0; i < t.size(); ++i)
+		if (!L.looks[i])
+			L.looks[i] = L.mechanics[i] == TRAIL   ? roadLook
+						 : L.mechanics[i] == GRASS ? (grassLook == GRASS ? 0 : grassLook)
+												   : 0;
+	context.telemetry.choice("emoji.character", Emoji::glyph(character).name);
+	context.telemetry.choice("emoji.mode", "monument");
+	context.telemetry.measure("emoji.radius-tiles", radius);
+	context.telemetry.measure("emoji.crossings.requested", o.crossings);
+	context.telemetry.measure("emoji.crossings.placed", placed);
+	context.telemetry.measure("emoji.homes.phase-radians", phase);
+	context.telemetry.measure("emoji.homes.facing-radians", L.axis);
+	return L;
 }
 
 bool generate(GenerationWorld &game, GenerationContext &context)
@@ -263,131 +235,41 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		return false;
 	}
 	const Torus &t = L.t;
+	const int teams = context.request.nbTeams;
 	GenerationMap &map = game.map;
-	writeVertices(map, L.terrain);
+	// Canonical terrain first: every placement and repair below reads the rules, not the looks.
+	writeVertices(map, L.mechanics);
 	const auto fertility = Fertility::forMap(map, false);
-	context.stage = "emoji existing-land starts";
-	const auto sites = existingStarts(map, L, fertility, context);
-	if (sites.empty())
-		return false;
-	for (int k = 0; k < context.request.nbTeams; ++k)
+	context.stage = "emoji homes";
+	for (int k = 0; k < teams; ++k)
 		game.addTeam();
-	const auto grass = pureTiles(L.terrain, t, GRASS);
-	if (!settleColonies(
-			game, context, "emoji-starts", [&](int) { return grass; },
-			[&](int k) { return sites[k]; }))
+	const auto homeGround = [&](int k)
+	{
+		std::vector<unsigned char> ground(t.size(), 0);
+		for (int i = 0; i < t.size(); ++i)
+			ground[i] = L.homeOf[i] == k && map.terrainPropertiesAt(t.remainderX(i), i / t.w).buildable;
+		return ground;
+	};
+	if (!settleColonies(game, context, "emoji-starts", homeGround, [&](int k) { return L.swarms[k]; }))
 		return false;
-	// Reserve existing grass for initial construction; this mask never changes terrain or growth flags.
-	std::vector<unsigned char> reserved(t.size(), 0), starterReserved(t.size(), 0);
-	for (const auto &p : sites)
-		for (int dy = -kStartClearance; dy <= kStartClearance; ++dy)
-			for (int dx = -kStartClearance; dx <= kStartClearance; ++dx)
-				if (dx * dx + dy * dy <= kStartClearance * kStartClearance)
-				{
-					reserved[t.at(p.x + 2 + dx, p.y + 2 + dy)] = 1;
-					if (dx * dx + dy * dy <= kCloseClearance * kCloseClearance)
-						starterReserved[t.at(p.x + 2 + dx, p.y + 2 + dy)] = 1;
-				}
-	const auto units = unitTilesByTeam(map, context.request.nbTeams);
-	const auto bare = walkableTiles(map);
-	context.stage = "emoji shoreline starter crops";
-	for (int k = 0; k < context.request.nbTeams; ++k)
+	const auto reserved = swarmSurroundings(t, context);
+	for (int k = 0; k < teams; ++k)
 	{
-		const auto walk = stepsFrom(t, tileMask(t, units[k]), bare);
-		int first = -1;
-		for (int type : {WHEAT, WOOD})
-		{
-			const auto eligible = [&](int i)
-			{
-				return walk[i] >= 0 && walk[i] <= 24 && !reserved[i] &&
-					   fertility.at(t.remainderX(i), i / t.w) > 0 && clearGround(map, t.remainderX(i), i / t.w) &&
-					   (first < 0 || t.dist2(t.remainderX(first), first / t.w, t.remainderX(i), i / t.w) >= 64);
-			};
-			int placed = 0, firstSeed = -1;
-			// Follow the natural shore in several patches when a bay or narrow strip
-			// ends a patch. Never enlarge it by changing the terrain.
-			while (placed < kStarterCrop)
-			{
-				int seed = -1;
-				double best = -1;
-				for (int i = 0; i < t.size(); ++i)
-					if (eligible(i))
-					{
-						const double score = double(fertility.at(t.remainderX(i), i / t.w)) / (8 + walk[i]);
-						if (score > best)
-						{
-							best = score;
-							seed = i;
-						}
-					}
-				if (seed < 0)
-					break;
-				if (firstSeed < 0)
-					firstSeed = seed;
-				const int added = growPatch(map, t, seed, type, kStarterCrop - placed, eligible);
-				if (!added)
-					break;
-				placed += added;
-			}
-			context.telemetry.measure(
-				type == WHEAT ? "emoji.home.wheat-placed" : "emoji.home.wood-placed", placed, k);
-			if (placed < 24)
-			{
-				context.detail = "The unchanged shoreline cannot fit sufficient starter crops.";
-				return false;
-			}
-			if (placed < kStarterCrop)
-				context.telemetry.fallback("emoji.starts.crop-patch-limited",
-										   "Shoreline bounds the starter patch", k);
-			if (type == WHEAT)
-				first = firstSeed;
-		}
+		const auto eligible = [&](int i)
+		{ return L.homeOf[i] == k && !reserved[i] && clearGround(map, t.remainderX(i), i / t.w); };
+		// Wheat and wood either side of the pond, stone beyond it: the same kit in the same frame
+		// at every home, since every home is a translation of the others.
+		const KitFrame frame{int(std::lround(L.ponds[k].x)), int(std::lround(L.ponds[k].y)), L.axis};
+		plantKit(map, t, context,
+				 {frame.at(-2, -8, 8), frame.at(-2, 8, 8), frame.at(9, 0, 6), kHomeWheat, kHomeWood, 2},
+				 eligible);
 	}
-	// A short supply line supplements the renewable shore farm. It does not replace it.
-	for (int k = 0; k < context.request.nbTeams; ++k)
-	{
-		const auto walk = stepsFrom(t, tileMask(t, units[k]), bare);
-		for (int type : {WHEAT, WOOD})
-		{
-			const auto eligible = [&](int i)
-			{
-				return walk[i] >= 0 && walk[i] <= kCloseRange && !starterReserved[i] &&
-					   fertility.at(t.remainderX(i), i / t.w) > 0 && clearGround(map, t.remainderX(i), i / t.w);
-			};
-			const int target = type == WHEAT ? kCloseWheat : kCloseWood;
-			int placed = 0;
-			while (placed < target)
-			{
-				int seed = -1;
-				double best = -1;
-				for (int i = 0; i < t.size(); ++i)
-					if (eligible(i))
-					{
-						const double score = double(fertility.at(t.remainderX(i), i / t.w)) / (4 + walk[i]);
-						if (score > best)
-						{
-							best = score;
-							seed = i;
-						}
-					}
-				if (seed < 0)
-					break;
-				const int added = growPatch(map, t, seed, type, target - placed, eligible);
-				if (!added)
-					break;
-				placed += added;
-			}
-
-			context.telemetry.measure(
-				type == WHEAT ? "emoji.home.close-wheat-placed" : "emoji.home.close-wood-placed",
-				placed, k);
-		}
-	}
+	context.stage = "emoji country";
 	const auto patch = periodicNoise(t.w, t.h, 10, context.stream("emoji-fields"));
 	const auto split = periodicNoise(t.w, t.h, 6, context.stream("emoji-crops"));
 	furnishGround(
 		map, t, context, fertility,
-		[&](int i) { return !reserved[i] && !L.roads[i] && clearGround(map, t.remainderX(i), i / t.w); },
+		[&](int i) { return L.homeOf[i] < 0 && clearGround(map, t.remainderX(i), i / t.w); },
 		[&](int i) { return float(patch[i]); }, [&](int i) { return split[i]; },
 		[&](int area)
 		{
@@ -397,21 +279,19 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		},
 		"emoji-quarries", "emoji-orchards");
 	seedAlgae(map, context, t, "emoji-algae", o.algae, AlgaeBand::shallows(1, 6, 60));
+	const auto units = unitTilesByTeam(map, teams);
 	// Only deposits may be cleared. openRoad cannot paint a ford or edit any terrain corner.
-	for (int k = 1; k < context.request.nbTeams; ++k)
+	for (int k = 1; k < teams; ++k)
 		if (!openRoad(map, t, units[0], tileMask(t, units[k])))
 		{
-			context.detail = "Colonies cannot connect over the unchanged emoji terrain.";
+			context.detail = "Colonies cannot connect over the emoji's roads.";
 			return false;
 		}
 	secureStartingCrops(game, context, t);
 	if (o.wheat != 100 || o.wood != 100 || o.stone != 100 || o.algae != 100 || o.fruit != 100)
-	{
-		// Dense optional deposits can consume the remaining building origins. Clear only
-		// resources, with headroom for the subsequent crop guarantee; terrain stays intact.
-		openCrampedStarts(game, context, kMinimumBuildingOrigins + 16, 24);
-		secureStartingCrops(game, context, t);
-	}
+		reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit});
+	// The looks last.
+	writeLayeredTerrain(map, L.mechanics, L.looks);
 	return true;
 }
 
@@ -421,10 +301,11 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 	const Layout L = design(context.request, replay);
 	if (auto error = designMismatch(L, game.map, "emoji"); !error.empty())
 		return error;
-	// Stronger than checking the silhouette: every single terrain vertex must survive settlement.
+	const TerrainSketch designed = composeLooks(L.mechanics, L.looks);
 	for (int i = 0; i < L.t.size(); ++i)
-		if (game.map.vertexTerrainAt(L.t.remainderX(i), i / L.t.w) != L.terrain[i])
-			return "Emoji terrain changed during colony placement.";
+		if (game.map.vertexTerrainAt(L.t.remainderX(i), i / L.t.w) != designed[i])
+			return "The emoji at (" + std::to_string(L.t.remainderX(i)) + ", " +
+				   std::to_string(i / L.t.w) + ") is not as designed.";
 	const auto anchors = buildAnchors(L.t, buildableTiles(game.map));
 	const auto units = unitTilesByTeam(game.map, context.request.nbTeams);
 	const auto open = walkableTiles(game.map);
@@ -446,12 +327,12 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 				}
 		}
 		if (room < kMinimumBuildingOrigins)
-			return "Emoji start has insufficient existing construction room.";
+			return "Emoji home " + std::to_string(k) + " has only " + std::to_string(room) +
+				   " building sites within 24 steps.";
 		if (!wheat || !wood)
-			return "Emoji start cannot reach both crops on the unchanged terrain.";
+			return "Emoji home " + std::to_string(k) + " cannot reach both crops.";
 	}
-	return walkFromFirstColony(game.map, context.request.nbTeams, "emoji",
-							   "along the existing land")
+	return walkFromFirstColony(game.map, context.request.nbTeams, "emoji", "along the ring road")
 		.error;
 }
 } // namespace
@@ -475,7 +356,7 @@ GeneratorDefinition emojiDefinition()
 	return {"emoji",
 			34,
 			"Emoji",
-			13,
+			14,
 			false,
 			{GeneratorControl::choice("character", "Emoji character", characterLabels, 0,
 									  ControlGroup::Terrain)
