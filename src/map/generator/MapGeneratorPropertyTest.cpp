@@ -63,6 +63,8 @@ const Exception kExceptions[] = {
 	{"plantations", false, 32, 16, "every colony owns its islands (validator: coloniesApart)"},
 	{"bastion-keys", false, 32, 16, "colonies start on separate keys"},
 	{"contested-commons", false, 32, 16, "homes sit behind a moat; bridges are optional"},
+	{"continents", false, 32, 16,
+	 "an archipelago's colonies may start on different islands (validator: walking and swimming)"},
 	// Wood is a voyage away by design: their validators ask the floor with kReachableAnywhere.
 	{"concrete-islands", false, MapGeneration::kReachableAnywhere, 16,
 	 "plots cut apart by channels; wood may lie on another plot"},
