@@ -30,6 +30,10 @@
 // Tile codes are render_terrain.py's: 0 grass, 1 sand, 2 water, 3 mixed, 4 wheat, 5 wood, 6 stone,
 // 7 building, 8 fruit, 9 algae. A dump records a resource rather than the ground under it, so a probe
 // landing on a resource other than algae counts as neither water nor sand.
+// For the same reason loam, moss or spring meadow under a deposit is not seen as a water source: a
+// loam field planted full of wheat reads as dry, and the yield round it is undercounted (Hedgerow
+// Country's planted loam fields measured a third of the generator's own cropGrowthField figure).
+// Dump with the crop amounts at 0%, or measure in the generator, when fertile ground is planted.
 #include <stdio.h>
 #include <stdlib.h>
 

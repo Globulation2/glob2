@@ -76,6 +76,9 @@ constexpr int kWheatFood = 8, kMeadowFood = 3, kPondFood = 3, kCopseFood = 1;
 // The walk at which a field is worth half as much to a home (the worth falls with its cube, so
 // the fields beside a home decide its share), and the most swaps a deal is given.
 constexpr int kFoodReach = 40, kDealSwaps = 16;
+// The kitchen garden: a block of wheat on plain grass beside the swarm, inside what a colony sees
+// at the start, with open grass between the two for its first inn.
+constexpr int kGardenWheat = 24;
 constexpr int kHomeWheat = 48, kHomeWood = 24, kHomeWheatExtra = 32, kHomeWoodExtra = 16;
 constexpr int kHomeStone = 3, kCroftStone = 4;
 
@@ -86,6 +89,8 @@ struct Plot
 	// Planted to `minimum` plus `extra` scaled by the amount; a `fill` plot is planted full.
 	int minimum = 0, extra = 0;
 	bool fill = false;
+	// A dry plot is finite: it is planted whether or not anything will regrow there.
+	bool dry = false;
 	int team = -1;
 };
 struct FruitSeed
@@ -1051,8 +1056,11 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 	for (int k = 0; k < teams; ++k)
 	{
 		const int x = g.centreTileX(L.starts[k]), y = g.centreTileY(L.starts[k]);
-		Plot wheat, wood;
+		Plot wheat, wood, garden;
 		wood.resource = WOOD;
+		garden.minimum = kGardenWheat;
+		garden.dry = true;
+		garden.team = k;
 		wheat.minimum = kHomeWheat;
 		wheat.extra = kHomeWheatExtra;
 		wood.minimum = kHomeWood;
@@ -1082,9 +1090,23 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 					wood.tiles.push_back(i);
 					break;
 				default:
+				{
+					if (a >= -11 && a <= -6 && b >= 5 && b <= 8)
+						garden.tiles.push_back(i);
+					// The bed's wheat runs one tile out over the loam's edge, so that it stands
+					// against plain grass an inn can be built on: a tile where loam meets grass
+					// holds a crop but no building.
+					bool edge = false;
+					for (int db = -1; db <= 1 && !edge; ++db)
+						for (int da = -1; da <= 1 && !edge; ++da)
+							edge = farmsteadAt(L.farmstead, a + da, b + db) == 'w';
+					if (edge)
+						wheat.tiles.push_back(i);
 					break;
 				}
+				}
 			}
+		L.plots.push_back(std::move(garden));
 		L.plots.push_back(std::move(wheat));
 		L.plots.push_back(std::move(wood));
 		const auto [sx, sy] = turned(L.facing, -8, 0);
@@ -1260,7 +1282,8 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 			{
 				std::vector<unsigned char> mask(n, 0);
 				const int x = int(L.swarms[team].x), y = int(L.swarms[team].y);
-				for (int b = -7; b <= 7; ++b)
+				// Clear of the kitchen garden, with room between for the first inn.
+				for (int b = -6; b <= 1; ++b)
 					for (int a = -5; a <= 3; ++a)
 					{
 						const auto [dx, dy] = turned(L.facing, a, b);
@@ -1286,7 +1309,7 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 		const int wanted = p.fill ? int(std::min<std::int64_t>(size, scaledCount(size, amount)))
 								  : p.minimum + int(scaledCount(p.extra, amount));
 		const int planted =
-			plantContainedPlot(map, t, tiles, L.fertility, p.resource, wanted, !p.fill);
+			plantContainedPlot(map, t, tiles, L.fertility, p.resource, wanted, !p.fill && !p.dry);
 		if (planted < p.minimum)
 		{
 			c.detail = "A farmstead cannot hold its colony's starting crops (" +
@@ -1294,7 +1317,8 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 			return false;
 		}
 		if (p.team >= 0)
-			c.telemetry.measure(p.resource == WHEAT ? "hedgerow.home.wheat" : "hedgerow.home.wood",
+			c.telemetry.measure(p.dry ? "hedgerow.home.garden"
+									  : p.resource == WHEAT ? "hedgerow.home.wheat" : "hedgerow.home.wood",
 								planted, p.team);
 	}
 	const auto stoneGround = [&](int i)

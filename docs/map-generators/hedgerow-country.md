@@ -19,8 +19,9 @@ room) and which gates to hold.
   boardwalk, and the Fords control adds crossings. Swimmers can follow it past every gate: it is
   the late flank.
 - **Farmsteads.** Every colony starts in the same farmstead, drawn in the same facing: a paved
-  yard on a drive, water, a loam wheat bed, a woodlot and an outcrop with stone on its face. Each
-  home's nearest free neighbours are a wheat field, a copse and a pasture where the map has room.
+  yard on a drive, water, a loam wheat bed, a woodlot, an outcrop with stone on its face and a
+  kitchen garden of wheat beside the swarm. Each home's nearest free neighbours are a wheat field,
+  a copse and a pasture where the map has room.
 
 ## Field kinds
 
@@ -65,12 +66,26 @@ writes it, settles the colonies and plants the deposits.
    and avoiding water. Where a lane crosses the brook it becomes boardwalk. `fordsToRejoin` adds
    whatever crossings the banks still need, and the Fords control adds more.
 7. **Kinds.** Brook fields become meadows. Each home's free neighbours are set to wheat, copse and
-   pasture in turn, laned neighbours first. The rest come from a shuffled deck weighted by the
-   Wheat fields control; no dealt wheat field lies against a home.
+   pasture in turn, laned neighbours first; a kind that some home has no free neighbour for is
+   given to none. The rest come from a shuffled deck weighted by the Wheat fields control. The
+   deal is then balanced: each home's food is every food field's worth (wheat 8, meadow and pond
+   meadow 3, copse 1, per tile) divided by one plus the cube of the walk to its nearest gate over
+   40 steps, and the pair of dealt fields whose swap most raises the poorest home's share against
+   the richest's is swapped, up to sixteen times. `hedgerow.deal.food-balance` records the result
+   and `hedgerow.homes.yield-48` and `-96` (`.least`, `.most`) the crop growth each home can
+   actually walk to on the finished ground. On twelve 256 by 256 four-colony seeds the swaps
+   raised the poorest home's share of growth within 96 steps from a mean of 42% of the richest's
+   to 73%.
 8. **Farmstead.** One of four designs per map (`hedgerow.farmstead.design`: pond front, long
    garden, twin ponds, courtyard) in one facing. Every design holds a wheat bed for at least 80
    tiles and a woodlot for at least 40, of which 48 and 24 are planted whatever the amount
-   controls say.
+   controls say. The bed's wheat is planted one tile out over the loam's edge, and a kitchen
+   garden of 24 wheat tiles on plain grass stands four tiles from the swarm. Both are for the
+   AIs' first inn: a tile where loam meets grass holds a crop but no building, so wheat kept
+   inside the loam has no buildable ground against it, and Cortex places its first inn only
+   against wheat it has seen. With the bed alone, twelve or more tiles from the swarm, Cortex
+   colonies on the pond-front and long-garden designs found no inn site and starved by tick
+   5,000 to 11,000.
 9. **Planting.** Field crops are planted full and scaled by their amount controls. Stone is
    planted on outcrop faces with `plantQuarryFaces`; fruit by `growPatch`; algae in every pond
    and the brook.
