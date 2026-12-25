@@ -259,7 +259,7 @@
     {
       "runtime": "barracks0b0.png",
       "source": "ai-upscaled/barracks0b0.png",
-      "sha256": "438512d9033b36342e65a61abf1f362216bc97b310149f5d9aad3ca5fa78efa2"
+      "sha256": "6ab3c8371a5fd3a3c20e59e0875ce806a75696c7229b06a8f9b0eaa167ffc36b"
     },
     {
       "runtime": "barracks0b0r.png",
@@ -2764,12 +2764,12 @@
     {
       "runtime": "manifest.json",
       "source": "pack-metadata/manifest.json",
-      "sha256": "52f4cbf7fbb081d7abec09dd3fa3a10671eacca302288424439aab009377ec6b"
+      "sha256": "79480b28610c0293637094bea4601fac5b1ae1a55bb6f8f0a2504d1c5e4d2b45"
     },
     {
       "runtime": "frames.txt",
       "source": "pack-metadata/frames.txt",
-      "sha256": "469a66436e0ee9edb1f034aa3e4977c17a07df48e0ebf70283079a5325600526"
+      "sha256": "ed8816e05910d3a69e9fc7d45260ec2aaec352f4bc6b789e91b433c7870d550d"
     },
     {
       "runtime": "README.md",
@@ -163979,7 +163979,7 @@
     {
       "runtime": "barracks0b0s.png",
       "source": "shadows/barracks0b0s.png",
-      "sha256": "1c37caabfc6a5e278569e73533910bc6d0e50bddfe77fe2a65f1d2da63862782"
+      "sha256": "12e8410e5a2110e2b8625ba5260eb2637319da467ac5ced9e4575c38ae658332"
     },
     {
       "runtime": "barracks1b0s.png",
@@ -164354,7 +164354,7 @@
     {
       "runtime": "minibarracks0b0.png",
       "source": "building-icons/minibarracks0b0.png",
-      "sha256": "cd26c44fa83b56208d335340701d4f2f9ebba3c87fb1a745f661ea152379de2b"
+      "sha256": "580f7db3c73e04e39b54851d3eaeb675c9c286275b89d66c302bc11fe25c1680"
     },
     {
       "runtime": "minibarracks0b0r.png",
