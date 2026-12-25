@@ -2394,6 +2394,22 @@ Jabolko
 Oblaček z besedilom
 [Shield]
 Ščit
+[Sun]
+Sonce
+[Crescent moon]
+Polmesec
+[Fire]
+Ogenj
+[Pumpkin]
+Buča
+[Ghost]
+Duh
+[Mushroom]
+Goba
+[Snowman]
+Snežak
+[Watermelon]
+Lubenica
 [Emoji style]
 Slog emojija
 [Outline]
@@ -2402,10 +2418,10 @@ Obris
 Zapolnjeno
 [Emoji terrain]
 Teren emojija
-[Regular]
-Običajno
-[Inverse]
-Obrnjeno
+[Monument]
+Spomenik
+[Island]
+Otok
 [Crossings]
 Prehodi
 [Forts]

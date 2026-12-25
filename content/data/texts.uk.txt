@@ -2394,6 +2394,22 @@ OpenGL недоступний у цій збірці.
 Бульбашка з реплікою
 [Shield]
 Щит
+[Sun]
+Сонце
+[Crescent moon]
+Півмісяць
+[Fire]
+Вогонь
+[Pumpkin]
+Гарбуз
+[Ghost]
+Привид
+[Mushroom]
+Гриб
+[Snowman]
+Сніговик
+[Watermelon]
+Кавун
 [Emoji style]
 Стиль емодзі
 [Outline]
@@ -2402,10 +2418,10 @@ OpenGL недоступний у цій збірці.
 Заливка
 [Emoji terrain]
 Ландшафт емодзі
-[Regular]
-Звичайний
-[Inverse]
-Зворотний
+[Monument]
+Монумент
+[Island]
+Острів
 [Crossings]
 Переправи
 [Forts]

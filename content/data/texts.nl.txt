@@ -2394,6 +2394,22 @@ Appel
 Tekstballon
 [Shield]
 Schild
+[Sun]
+Zon
+[Crescent moon]
+Maansikkel
+[Fire]
+Vuur
+[Pumpkin]
+Pompoen
+[Ghost]
+Spook
+[Mushroom]
+Paddenstoel
+[Snowman]
+Sneeuwpop
+[Watermelon]
+Watermeloen
 [Emoji style]
 Emoji-stijl
 [Outline]
@@ -2402,10 +2418,10 @@ Omtrek
 Gevuld
 [Emoji terrain]
 Emoji-terrein
-[Regular]
-Normaal
-[Inverse]
-Omgekeerd
+[Monument]
+Gedenkteken
+[Island]
+Eiland
 [Crossings]
 Oversteken
 [Forts]

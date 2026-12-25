@@ -2394,6 +2394,22 @@ Elma
 Konuşma balonu
 [Shield]
 Kalkan
+[Sun]
+Güneş
+[Crescent moon]
+Hilal
+[Fire]
+Ateş
+[Pumpkin]
+Balkabağı
+[Ghost]
+Hayalet
+[Mushroom]
+Mantar
+[Snowman]
+Kardan adam
+[Watermelon]
+Karpuz
 [Emoji style]
 Emoji biçimi
 [Outline]
@@ -2402,10 +2418,10 @@ Ana hat
 Dolu
 [Emoji terrain]
 Emoji arazisi
-[Regular]
-Normal
-[Inverse]
-Ters
+[Monument]
+Anıt
+[Island]
+Ada
 [Crossings]
 Geçitler
 [Forts]

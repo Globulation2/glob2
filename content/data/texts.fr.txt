@@ -2394,6 +2394,22 @@ Pomme
 Bulle de dialogue
 [Shield]
 Bouclier
+[Sun]
+Soleil
+[Crescent moon]
+Croissant de lune
+[Fire]
+Feu
+[Pumpkin]
+Citrouille
+[Ghost]
+Fantôme
+[Mushroom]
+Champignon
+[Snowman]
+Bonhomme de neige
+[Watermelon]
+Pastèque
 [Emoji style]
 Style d’émoji
 [Outline]
@@ -2402,10 +2418,10 @@ Contour
 Plein
 [Emoji terrain]
 Terrain d’émoji
-[Regular]
-Normal
-[Inverse]
-Inversé
+[Monument]
+Monument
+[Island]
+Île
 [Crossings]
 Passages
 [Forts]

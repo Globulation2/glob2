@@ -2394,6 +2394,22 @@ Apel
 Balon kata
 [Shield]
 Perisai
+[Sun]
+Matahari
+[Crescent moon]
+Bulan sabit
+[Fire]
+Api
+[Pumpkin]
+Labu
+[Ghost]
+Hantu
+[Mushroom]
+Jamur
+[Snowman]
+Manusia salju
+[Watermelon]
+Semangka
 [Emoji style]
 Gaya emoji
 [Outline]
@@ -2402,10 +2418,10 @@ Garis luar
 Terisi
 [Emoji terrain]
 Medan emoji
-[Regular]
-Biasa
-[Inverse]
-Terbalik
+[Monument]
+Monumen
+[Island]
+Pulau
 [Crossings]
 Penyeberangan
 [Forts]

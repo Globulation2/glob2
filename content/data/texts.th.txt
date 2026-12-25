@@ -2372,6 +2372,22 @@ HP ≤25/50/75%
 กรอบ​คำพูด
 [Shield]
 โล่
+[Sun]
+ดวงอาทิตย์
+[Crescent moon]
+พระจันทร์เสี้ยว
+[Fire]
+ไฟ
+[Pumpkin]
+ฟักทอง
+[Ghost]
+ผี
+[Mushroom]
+เห็ด
+[Snowman]
+ตุ๊กตาหิมะ
+[Watermelon]
+แตงโม
 [Emoji style]
 รูปแบบ​อีโมจิ
 [Outline]
@@ -2380,10 +2396,10 @@ HP ≤25/50/75%
 ทึบ
 [Emoji terrain]
 ภูมิประเทศ​อีโมจิ
-[Regular]
-ปกติ
-[Inverse]
-กลับ​สี
+[Monument]
+อนุสาวรีย์
+[Island]
+เกาะ
 [Crossings]
 ทางข้าม
 [Forts]

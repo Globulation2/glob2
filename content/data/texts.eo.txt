@@ -2394,6 +2394,22 @@ Pomo
 Parolbalono
 [Shield]
 Ŝildo
+[Sun]
+Suno
+[Crescent moon]
+Lunarko
+[Fire]
+Fajro
+[Pumpkin]
+Kukurbo
+[Ghost]
+Fantomo
+[Mushroom]
+Fungo
+[Snowman]
+Neĝhomo
+[Watermelon]
+Akvomelono
 [Emoji style]
 Emoĝia stilo
 [Outline]
@@ -2402,10 +2418,10 @@ Konturo
 Plenigita
 [Emoji terrain]
 Emoĝia tereno
-[Regular]
-Normala
-[Inverse]
-Inversa
+[Monument]
+Monumento
+[Island]
+Insulo
 [Crossings]
 Transirejoj
 [Forts]

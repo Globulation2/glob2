@@ -2372,6 +2372,22 @@ HP ≤25/50/75%
 گفتگو کا غبارہ
 [Shield]
 ڈھال
+[Sun]
+سورج
+[Crescent moon]
+ہلال
+[Fire]
+آگ
+[Pumpkin]
+کدو
+[Ghost]
+بھوت
+[Mushroom]
+کھمبی
+[Snowman]
+برفانی آدمی
+[Watermelon]
+تربوز
 [Emoji style]
 ایموجی کا انداز
 [Outline]
@@ -2380,10 +2396,10 @@ HP ≤25/50/75%
 بھرا ہوا
 [Emoji terrain]
 ایموجی کی زمین
-[Regular]
-معمول
-[Inverse]
-الٹ
+[Monument]
+یادگار
+[Island]
+جزیرہ
 [Crossings]
 گزرگاہیں
 [Forts]

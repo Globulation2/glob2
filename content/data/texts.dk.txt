@@ -2394,6 +2394,22 @@ Sky
 Taleboble
 [Shield]
 Skjold
+[Sun]
+Sol
+[Crescent moon]
+Halvmåne
+[Fire]
+Ild
+[Pumpkin]
+Græskar
+[Ghost]
+Spøgelse
+[Mushroom]
+Svamp
+[Snowman]
+Snemand
+[Watermelon]
+Vandmelon
 [Emoji style]
 Emoji-stil
 [Outline]
@@ -2402,10 +2418,10 @@ Omrids
 Udfyldt
 [Emoji terrain]
 Emoji-terræn
-[Regular]
-Normal
-[Inverse]
-Omvendt
+[Monument]
+Mindesmærke
+[Island]
+Ø
 [Crossings]
 Overgange
 [Forts]

@@ -2394,6 +2394,22 @@ Jablko
 Bublina
 [Shield]
 Štít
+[Sun]
+Slunce
+[Crescent moon]
+Půlměsíc
+[Fire]
+Oheň
+[Pumpkin]
+Dýně
+[Ghost]
+Duch
+[Mushroom]
+Houba
+[Snowman]
+Sněhulák
+[Watermelon]
+Vodní meloun
 [Emoji style]
 Styl emoji
 [Outline]
@@ -2402,10 +2418,10 @@ Obrys
 Výplň
 [Emoji terrain]
 Terén emoji
-[Regular]
-Běžný
-[Inverse]
-Obrácený
+[Monument]
+Pomník
+[Island]
+Ostrov
 [Crossings]
 Přechody
 [Forts]

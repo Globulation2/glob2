@@ -2372,6 +2372,22 @@ HP ≤ 25/50/75 %
 స్పీచ్ బబుల్
 [Shield]
 షీల్డ్
+[Sun]
+సూర్యుడు
+[Crescent moon]
+నెలవంక
+[Fire]
+అగ్ని
+[Pumpkin]
+గుమ్మడికాయ
+[Ghost]
+దెయ్యం
+[Mushroom]
+పుట్టగొడుగు
+[Snowman]
+మంచు మనిషి
+[Watermelon]
+పుచ్చకాయ
 [Emoji style]
 ఎమోజీ శైలి
 [Outline]
@@ -2380,10 +2396,10 @@ HP ≤ 25/50/75 %
 నింపబడింది
 [Emoji terrain]
 ఎమోజీ భూభాగం
-[Regular]
-సాధారణ
-[Inverse]
-విలోమ
+[Monument]
+స్మారకం
+[Island]
+ద్వీపం
 [Crossings]
 క్రాసింగ్‌లు
 [Forts]

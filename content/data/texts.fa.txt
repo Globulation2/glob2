@@ -2394,6 +2394,22 @@ Emoji
 حباب گفتگو
 [Shield]
 سپر
+[Sun]
+خورشید
+[Crescent moon]
+هلال ماه
+[Fire]
+آتش
+[Pumpkin]
+کدو تنبل
+[Ghost]
+شبح
+[Mushroom]
+قارچ
+[Snowman]
+آدم‌برفی
+[Watermelon]
+هندوانه
 [Emoji style]
 سبک شکلک
 [Outline]
@@ -2402,10 +2418,10 @@ Emoji
 توپر
 [Emoji terrain]
 زمین شکلک
-[Regular]
-عادی
-[Inverse]
-وارونه
+[Monument]
+بنای یادبود
+[Island]
+جزیره
 [Crossings]
 گذرگاه‌ها
 [Forts]

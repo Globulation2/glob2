@@ -2394,6 +2394,22 @@ OpenGL недоступен в этой сборке.
 Облачко с репликой
 [Shield]
 Щит
+[Sun]
+Солнце
+[Crescent moon]
+Полумесяц
+[Fire]
+Огонь
+[Pumpkin]
+Тыква
+[Ghost]
+Призрак
+[Mushroom]
+Гриб
+[Snowman]
+Снеговик
+[Watermelon]
+Арбуз
 [Emoji style]
 Стиль эмодзи
 [Outline]
@@ -2402,10 +2418,10 @@ OpenGL недоступен в этой сборке.
 Заливка
 [Emoji terrain]
 Ландшафт эмодзи
-[Regular]
-Обычный
-[Inverse]
-Обратный
+[Monument]
+Монумент
+[Island]
+Остров
 [Crossings]
 Переправы
 [Forts]

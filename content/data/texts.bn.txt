@@ -2372,6 +2372,22 @@ HP ≤25/50/75%
 কথার বুদবুদ
 [Shield]
 ঢাল
+[Sun]
+সূর্য
+[Crescent moon]
+অর্ধচন্দ্র
+[Fire]
+আগুন
+[Pumpkin]
+কুমড়া
+[Ghost]
+ভূত
+[Mushroom]
+মাশরুম
+[Snowman]
+তুষারমানব
+[Watermelon]
+তরমুজ
 [Emoji style]
 ইমোজি শৈলী
 [Outline]
@@ -2380,10 +2396,10 @@ HP ≤25/50/75%
 ভরা
 [Emoji terrain]
 ইমোজি ভূখণ্ড
-[Regular]
-সাধারণ
-[Inverse]
-বিপরীত
+[Monument]
+স্মৃতিস্তম্ভ
+[Island]
+দ্বীপ
 [Crossings]
 পারাপারের পথ
 [Forts]

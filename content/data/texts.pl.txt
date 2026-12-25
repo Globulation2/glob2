@@ -2394,6 +2394,22 @@ Jabłko
 Dymek
 [Shield]
 Tarcza
+[Sun]
+Słońce
+[Crescent moon]
+Półksiężyc
+[Fire]
+Ogień
+[Pumpkin]
+Dynia
+[Ghost]
+Duch
+[Mushroom]
+Grzyb
+[Snowman]
+Bałwan
+[Watermelon]
+Arbuz
 [Emoji style]
 Styl emoji
 [Outline]
@@ -2402,10 +2418,10 @@ Obrys
 Wypełnienie
 [Emoji terrain]
 Teren emoji
-[Regular]
-Zwykły
-[Inverse]
-Odwrócony
+[Monument]
+Pomnik
+[Island]
+Wyspa
 [Crossings]
 Przejścia
 [Forts]

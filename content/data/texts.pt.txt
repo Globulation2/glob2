@@ -2394,6 +2394,22 @@ Maçã
 Balão de fala
 [Shield]
 Escudo
+[Sun]
+Sol
+[Crescent moon]
+Lua crescente
+[Fire]
+Fogo
+[Pumpkin]
+Abóbora
+[Ghost]
+Fantasma
+[Mushroom]
+Cogumelo
+[Snowman]
+Boneco de neve
+[Watermelon]
+Melancia
 [Emoji style]
 Estilo do emoji
 [Outline]
@@ -2402,10 +2418,10 @@ Contorno
 Preenchido
 [Emoji terrain]
 Terreno do emoji
-[Regular]
-Normal
-[Inverse]
-Invertido
+[Monument]
+Monumento
+[Island]
+Ilha
 [Crossings]
 Passagens
 [Forts]

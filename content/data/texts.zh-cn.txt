@@ -2394,6 +2394,22 @@ OpenGL 在此版本中不可用。
 对话框
 [Shield]
 盾牌
+[Sun]
+太阳
+[Crescent moon]
+新月
+[Fire]
+火焰
+[Pumpkin]
+南瓜
+[Ghost]
+幽灵
+[Mushroom]
+蘑菇
+[Snowman]
+雪人
+[Watermelon]
+西瓜
 [Emoji style]
 表情样式
 [Outline]
@@ -2402,10 +2418,10 @@ OpenGL 在此版本中不可用。
 实心
 [Emoji terrain]
 表情地形
-[Regular]
-常规
-[Inverse]
-反转
+[Monument]
+纪念碑
+[Island]
+岛屿
 [Crossings]
 通道
 [Forts]

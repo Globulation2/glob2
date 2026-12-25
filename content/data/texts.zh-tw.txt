@@ -2394,6 +2394,22 @@ Emoji
 對話框
 [Shield]
 盾牌
+[Sun]
+太陽
+[Crescent moon]
+新月
+[Fire]
+火焰
+[Pumpkin]
+南瓜
+[Ghost]
+幽靈
+[Mushroom]
+蘑菇
+[Snowman]
+雪人
+[Watermelon]
+西瓜
 [Emoji style]
 表情樣式
 [Outline]
@@ -2402,10 +2418,10 @@ Emoji
 實心
 [Emoji terrain]
 表情地形
-[Regular]
-一般
-[Inverse]
-反轉
+[Monument]
+紀念碑
+[Island]
+島嶼
 [Crossings]
 通道
 [Forts]

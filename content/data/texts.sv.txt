@@ -2394,6 +2394,22 @@ Moln
 Pratbubbla
 [Shield]
 Sköld
+[Sun]
+Sol
+[Crescent moon]
+Månskära
+[Fire]
+Eld
+[Pumpkin]
+Pumpa
+[Ghost]
+Spöke
+[Mushroom]
+Svamp
+[Snowman]
+Snögubbe
+[Watermelon]
+Vattenmelon
 [Emoji style]
 Emoji-stil
 [Outline]
@@ -2402,10 +2418,10 @@ Kontur
 Fylld
 [Emoji terrain]
 Emoji-terräng
-[Regular]
-Normal
-[Inverse]
-Omvänd
+[Monument]
+Minnesmärke
+[Island]
+Ö
 [Crossings]
 Övergångar
 [Forts]

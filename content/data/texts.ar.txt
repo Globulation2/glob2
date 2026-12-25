@@ -2394,6 +2394,22 @@ OpenGL غير متوفر في هذا الإصدار.
 فقاعة كلام
 [Shield]
 درع
+[Sun]
+شمس
+[Crescent moon]
+هلال
+[Fire]
+نار
+[Pumpkin]
+يقطينة
+[Ghost]
+شبح
+[Mushroom]
+فطر
+[Snowman]
+رجل الثلج
+[Watermelon]
+بطيخ
 [Emoji style]
 نمط الرمز التعبيري
 [Outline]
@@ -2402,10 +2418,10 @@ OpenGL غير متوفر في هذا الإصدار.
 ممتلئ
 [Emoji terrain]
 تضاريس الرموز التعبيرية
-[Regular]
-عادي
-[Inverse]
-معكوس
+[Monument]
+نصب تذكاري
+[Island]
+جزيرة
 [Crossings]
 معابر
 [Forts]
