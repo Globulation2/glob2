@@ -143,6 +143,74 @@ BiomeKit highland()
 	return kit;
 }
 
+BiomeKit cropland()
+{
+	BiomeKit kit;
+	kit.name = "cropland";
+	// The farmed plains: more of the watered ground under crops than anywhere, nearly all of it
+	// wheat, and a wide dry reserve, since people farm it whether or not a lake is near.
+	kit.farmPerMille = 520;
+	kit.woodPercent = 22;
+	kit.outcropsPer1000 = 1;
+	kit.grovesPer1000 = 2;
+	kit.dryFarmPerMille = 260;
+	return kit;
+}
+
+BiomeKit rainforest()
+{
+	BiomeKit kit;
+	kit.name = "rainforest";
+	// Closed forest: wood over two thirds of the ground, what fields there are mostly wood too,
+	// and fruit thicker than on any other land. A colony here cuts its way to everything.
+	kit.farmPerMille = 220;
+	kit.woodPercent = 70;
+	kit.outcropsPer1000 = 1;
+	kit.grovesPer1000 = 4;
+	kit.coverPercent = 65;
+	kit.dryFarmPerMille = 120;
+	return kit;
+}
+
+BiomeKit taiga()
+{
+	BiomeKit kit;
+	kit.name = "taiga";
+	// Boreal forest: wood over half the ground, thin fields, more stone than fruit.
+	kit.farmPerMille = 160;
+	kit.woodPercent = 65;
+	kit.outcropsPer1000 = 3;
+	kit.grovesPer1000 = 1;
+	kit.coverPercent = 50;
+	kit.dryFarmPerMille = 80;
+	return kit;
+}
+
+BiomeKit scrub()
+{
+	BiomeKit kit;
+	kit.name = "scrub";
+	// Shrubland: a third of its ground is bare earth already; the rest carries thin crops where
+	// water reaches, a little brushwood, and outcrops.
+	kit.farmPerMille = 140;
+	kit.woodPercent = 40;
+	kit.outcropsPer1000 = 3;
+	kit.dryFarmPerMille = 50;
+	return kit;
+}
+
+BiomeKit marsh()
+{
+	BiomeKit kit;
+	kit.name = "marsh";
+	// Wetland: the moss between the mud waters itself, so it is all fertile; wood and wheat in
+	// equal parts over a third of it, no stone to be had, a little fruit.
+	kit.farmPerMille = 350;
+	kit.woodPercent = 50;
+	kit.grovesPer1000 = 1;
+	return kit;
+}
+
 BiomeKit scaledBiome(const BiomeKit &kit, const ResourceAmounts &amounts)
 {
 	BiomeKit scaled = kit;

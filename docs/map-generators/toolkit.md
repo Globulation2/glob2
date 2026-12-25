@@ -202,11 +202,15 @@ Building room as a design decision: `buildableTiles`, `buildAnchors` (every 4x4 
 
 ## Biomes
 
-Kinds of land as data: `BiomeKit` (ponds, stone ring, farmland, wood share, outcrops, groves, cover of wood or stone, a dry reserve of finite crops where nothing regrows, orchard island) with `fertilePlain`, `stoneFortress`, `orchardIsland` and `forest`, and the kinds of real land `farmland`, `woodland`, `savanna`, `barrens` and `highland` (stone scree at 40%, below the percolation threshold, so a range is slow to cross but not a wall); `biomeWorth` (an estimate from the start scorer's weights to share ground by, to be tuned with the fairness tournament); `scaledBiome` (a kit's ambient layers scaled to the map's resource amounts); `sketchBiome` (its ponds, island and ring) and `furnishBiome` (its deposits)
+Kinds of land as data: `BiomeKit` (ponds, stone ring, farmland, wood share, outcrops, groves, cover of wood or stone, a dry reserve of finite crops where nothing regrows, orchard island) with `fertilePlain`, `stoneFortress`, `orchardIsland` and `forest`, and the kinds of real land `farmland`, `cropland`, `woodland`, `rainforest`, `taiga`, `savanna`, `scrub`, `marsh`, `barrens` and `highland` (stone scree at 40%, below the percolation threshold, so a range is slow to cross but not a wall); `biomeWorth` (an estimate from the start scorer's weights to share ground by, to be tuned with the fairness tournament); `scaledBiome` (a kit's ambient layers scaled to the map's resource amounts); `sketchBiome` (its ponds, island and ring) and `furnishBiome` (its deposits)
 
 ## WorldAtlas
 
-Real geography compiled in (see [the world atlas](world-atlas.md)): `LandClass` (ocean, lake, plain, forest, steppe, desert, mountain, tundra, ice) and a river flag per cell, `kAtlasRegions` (the six continents, run-length encoded by `tools/world_atlas.py` from Natural Earth and the Köppen-Geiger climate map), `atlasRegion` and `decodeAtlas`
+Real geography compiled in (see [the world atlas](world-atlas.md)): four rasters a region (`AtlasLayer`: `Class`, `Elevation`, `Rugged`, `Water`), `LandClass` (ocean, lake, plain, cropland, rainforest, forest, taiga, savanna, steppe, shrubland, sand desert, rock desert, salt flat, wetland, tundra, ice) with `atlasLand`, the height bands (`kAtlasElevationMetres`, `atlasElevation`, and `AtlasSea` for the depth of water cells), the ruggedness bands (`kAtlasRuggedMetres`), a river's rank and a volcano flag (`atlasRiverRank`, `atlasVolcano`), `kAtlasRegions` (the six continents, run-length encoded by `tools/world_atlas.py` from Natural Earth, ETOPO 2022, the Köppen-Geiger climate maps and the Copernicus land cover map), `atlasRegion` and `decodeAtlas(region, layer)`
+
+## Relief
+
+Mountain ranges as walls a map can still be played across: `wallRanges` keeps the crest tiles thick enough to be a wall, joins diagonal contacts, and cuts a pass (`RangeWalls::pass`) through the lowest saddle of a height field wherever ground of a given size would otherwise be closed off; smaller pockets join the range. Draw the result with `rockVertices` (Continents)
 
 ## Raster
 

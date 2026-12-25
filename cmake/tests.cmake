@@ -456,6 +456,7 @@ set(GLOB2_ENGINE_TESTS_12_REQUIRE
 # Group 13.
 set(GLOB2_ENGINE_TESTS_13_SOURCES
     src/map/generator/CombGeneratorTest.cpp
+    src/map/generator/shared/ReliefTest.cpp
     src/map/generator/OrchardCommonsConversionTest.cpp
     src/map/generator/MapGeneratorPropertyTest.cpp
 )
@@ -1762,6 +1763,7 @@ set(GLOB2_ANDROID_ENGINE_TESTS_12_REQUIRE
 # Group 13.
 set(GLOB2_ANDROID_ENGINE_TESTS_13_SOURCES
     src/map/generator/CombGeneratorTest.cpp
+    src/map/generator/shared/ReliefTest.cpp
     src/map/generator/OrchardCommonsConversionTest.cpp
     src/map/generator/MapGeneratorPropertyTest.cpp
 )

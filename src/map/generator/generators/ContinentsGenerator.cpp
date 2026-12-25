@@ -2,10 +2,12 @@
 #include "ContinentsGenerator.h"
 #include "Biomes.h"
 #include "Contact.h"
+#include "DesignCache.h"
 #include "GenerationWorld.h"
 #include "GenerationContext.h"
 #include "Grid.h"
 #include "Growth.h"
+#include "HeightFieldLooks.h"
 #include "Homes.h"
 #include "Landmass.h"
 #include "LatticeNoise.h"
@@ -14,10 +16,13 @@
 #include "Planting.h"
 #include "Points.h"
 #include "Raster.h"
+#include "Relief.h"
 #include "Resources.h"
 #include "Roads.h"
+#include "Rock.h"
 #include "Settlements.h"
 #include "Sketch.h"
+#include "TerrainGroupTable.h"
 #include "Territories.h"
 #include "Unit.h"
 #include "WorldAtlas.h"
@@ -30,14 +35,16 @@
 #include <vector>
 using namespace MapGeneration;
 
-// Continents: a real continent, drawn from the world atlas (WorldAtlas.h, baked from Natural Earth
-// and the Köppen-Geiger climate map by tools/world_atlas.py), floating in an ocean that wraps
-// round the torus. North America, South America, Africa, Europe, Asia or Oceania, at random or by choice,
-// with the geography a player knows: the Great Lakes and Victoria and Baikal as lakes, the Sahara
-// and the Gobi and the Outback as sand, the Rockies and the Andes and the Himalayas as stone, the
-// taiga and the Amazon as wood, the Mississippi and the Nile and the Yangtze as rivers, and the
-// plains people farm as wheat country. The colonies are dealt the best ground the continent has,
-// as far from each other by land as it allows, and each is given what the geography left out.
+// Continents: a real continent, drawn from the world atlas (WorldAtlas.h, baked by
+// tools/world_atlas.py from Natural Earth, the ETOPO relief model, the Köppen-Geiger climate maps
+// and the Copernicus land cover map), floating in an ocean that wraps round the torus. North
+// America, South America, Africa, Europe, Asia or Oceania, at random or by choice, with the
+// geography a player knows and the ground it is really made of: the Sahara is dunes and bare rock
+// with the Nile a ribbon of loam through it, Siberia is taiga under tundra, ice lies on the high
+// Arctic and the great ranges, the Amazon and the Congo are forest, the Great Lakes are deep, and the
+// Himalayas, the Andes and the Alps are walls with a few passes. The colonies are dealt the best
+// ground the continent has, as far from each other by land as it allows, and each is given what
+// the geography left out.
 //
 // THIS IS A TOY, NOT A TOURNAMENT MAP. The geography is fixed, so no two colonies get the same
 // ground, and the fairness is a best effort measured after the fact (StartQuality.h; the lobby
@@ -46,27 +53,33 @@ using namespace MapGeneration;
 // rival) and that the continent looks like itself.
 //
 // WHY IT PLAYS (docs/map-generators/game-rules-for-map-design.md):
-// - Wheat and wood regrow only within the growth probe's reach of pure water, so the fertile ground
-//   is the coasts, the lakeshores and the river banks, as it is on Earth: the interior is finite
-//   reserves and then desert. A colony holds its coast and fights for the next.
-// - A desert is sand: walkable, unbuildable, growing nothing. The Sahara and the Outback are open
-//   ground armies cross fast and nobody settles. Ice caps are sand too.
-// - A range is stone in patches over 40% of its ground, below the percolation threshold where the
-//   gaps still thread through: slow, winding, and a quarry at every step, but not a wall. Where the
-//   scree does wall a colony in, the route opener cuts a three-wide pass.
-// - A great river is a line of pure water a tile wide, a barrier to walking, with a ford every so
-//   often where the noise says so. Holding a ford is holding a crossing.
+// - Wheat and wood regrow only within the growth probe's reach of water or fertile ground, so the
+//   rich land is the coasts, the lakeshores, the river banks and the farmed plains (loam), as it
+//   is on Earth: the dry interior is finite reserves. A colony holds its water and fights for the
+//   next.
+// - A sand sea is sand: walkable, unbuildable, growing nothing. A rocky desert and the tundra are
+//   barren ground: a colony can build there, and nothing will ever grow. Salt flats, marsh and
+//   scree are rough ground: slow, and nothing stands on it. Ice wears down whoever crosses it.
+// - A range's crest is rock nothing walks over, with passes cut at its lowest saddles wherever
+//   ground would otherwise be closed off (Relief.h): the Himalayas are a border, not a quarry.
+//   Its foothills are scree and grass under stone, which is where the quarries are.
+// - A great river is a line of pure water, a barrier to walking, with a ford every so often
+//   where the noise says so. Holding a ford is holding a crossing. Through desert its banks are
+//   loam.
 // - The ocean round the continent is the torus's seam, so a continent never meets itself across
-//   the wrap. Islets out in it (`islets`, off by default) are invented, not geography: prizes for the
-//   first colony to swim, for anyone who wants them.
+//   the wrap; beyond the shelf it is deep water, slow to swim and bare of algae. Islets out in it
+//   (`islets`, off by default) are invented, not geography.
 //
-// THE STAGES. The atlas region is fitted into the map with a sea margin and resampled by majority
-// to a corner grid; slivers, specks and islets too small to build on are cleaned off; classes
-// become terrain (water, sand or grass), rivers are drawn and forded; then the colonies' sites are spread
-// over the mainland by walking distance and walked to the middle of their ground, each dry site is
-// given a pond, and beaches are laid. On the written map every kind of land is furnished with its
-// biome kit (Biomes.h), every colony gets a starter kit, the routes between colonies are opened
-// through scree and across rivers, and the crop guarantee has the last word.
+// THE STAGES. The atlas region is fitted into the map with a sea margin and resampled to a corner
+// grid (kind of land by majority, height and ruggedness by mean, rivers by their greatest rank);
+// slivers, specks and islets too small to build on are cleaned off; kinds of land become one
+// canonical terrain per rule (the mechanics sketch), ranges are walled and their passes cut,
+// rivers are drawn and forded; then the colonies' sites are spread over the mainland by walking
+// distance and walked to the middle of their ground, each dry site is given a pond, beaches are
+// laid, the sea is deepened, and every vertex is given its look (the artwork of its kind of land,
+// which never changes a rule). On the written map every kind of land is furnished with its biome
+// kit (Biomes.h), every colony gets a starter kit, the routes between colonies are opened through
+// forest, scree and across rivers, and the crop guarantee has the last word.
 namespace
 {
 // The sea kept round the continent on every side, as a share of the map's shorter side, and its
@@ -86,11 +99,57 @@ constexpr int kSiteRoomFloor = 2;
 // relaxes to make more candidates; a spread that cannot reach even two squares' width plus one
 // (2 * room + 1, so the squares never overlap) fails the request.
 constexpr int kSiteSpacing = 12;
-// Rivers are drawn only when a map tile is at least this many thousandths of an atlas cell: a
-// river is a scar three tiles wide (water and its two beaches) whatever the map's size, and on a
-// 128 map, where a tile is a fifth of a cell, the scars would take more land than the lakes do.
-// 256 maps (about half a cell a tile) and up keep their rivers.
-constexpr int kRiverMinimumTilesPer1000Cells = 300;
+// Rivers by the continent's size on the map (its footprint's longer side, in tiles): a river is a
+// scar three tiles wide (water and its two beaches) whatever the map's size, so a small map draws
+// none (on a 128 map the scars would take more land than the lakes do), a middling one the
+// greatest (atlas ranks 1 to kRiverRanksSmall: the Amazon, the Nile, the Mississippi and their
+// kind) and a large one a rank more. At kWideRiverFootprint and up the very greatest (rank 1) are
+// two tiles of water wide.
+constexpr int kRiverFootprint = 160;
+constexpr int kRiverRanksSmall = 2;
+constexpr int kRiverFootprintLarge = 400;
+constexpr int kRiverRanksLarge = 3;
+constexpr int kWideRiverFootprint = 400;
+// Mountains (atlas bands, WorldAtlas.h). A crest is ground a range would wall: very rugged
+// (kCrestRugged: 1200 m and more between ridge and valley floor), or rugged and high
+// (kCrestRuggedHigh at kCrestBand, 2000 m, and up). A plateau, however high, is neither: Tibet is
+// crossed, the Himalayas are not. Foothills are the hill country round and between: rugged
+// (kFoothillRugged) above kFoothillBand (500 m), half of it scree by a noise field, the rest the
+// grass the range's stone stands on.
+constexpr int kCrestRugged = 5;
+constexpr int kCrestRuggedHigh = 4;
+constexpr int kCrestBand = 14;
+constexpr int kFoothillRugged = 4;
+constexpr int kFoothillBand = 6;
+// A pass is five tiles wide (radius 2): three of open ground between the rock's own ragged
+// corners. Ground a range closes off is given a pass when it is at least a 1/kPocketDivisor of
+// the map (and kPocketMinimum tiles); a smaller pocket joins the range.
+constexpr int kPassRadius = 2;
+constexpr int kPocketDivisor = 800;
+constexpr int kPocketMinimum = 40;
+// Above these bands (4000 m, 2500 m) a crest is glacier and barren ground is shale.
+constexpr int kGlacierBand = 20;
+constexpr int kShaleBand = 16;
+// Deep water starts four tiles from land (two whole tiles of shallows on every shore for beaches,
+// algae and swimmers) and only where the atlas says the sea has left the shelf, or in a lake; a
+// core smaller than twelve vertices is not drawn.
+constexpr int kDeepReach = 4;
+constexpr int kDeepLeast = 12;
+// A loam levee lies two or three vertices from a river's water (the beach takes the first) on the
+// banks of rivers of the first kLeveeRanks ranks, where they cross desert.
+constexpr int kLeveeNearest = 2;
+constexpr int kLeveeFarthest = 3;
+constexpr int kLeveeRanks = 2;
+// A volcano: a core of lava (vertices within kLavaRadius) in an apron of ash (kAshRadius), drawn
+// only when the continent is at least kVolcanoFootprint tiles across.
+constexpr int kLavaRadius = 1;
+constexpr int kAshRadius = 4;
+constexpr int kVolcanoFootprint = 200;
+// Lone rocks (termite mounds on the savanna, hoodoos in the rocky desert): one vertex each, which
+// blocks nothing and spoils four tiles for building, at the low points of a noise field at least
+// this far apart.
+constexpr int kLoneRockSpacing = 9;
+// REPLACED-RIVER-RULE
 // Sites are walked to the middle of their territories this many times: the first spread puts a
 // site at the edge of its ground (it was chosen for being far from the others) and two rounds are
 // enough for the territories to settle; more just wobbles. A round that brings the closest pair
@@ -115,6 +174,9 @@ constexpr std::uint32_t kFertileChance = 400;
 // tiles within its 24-step catchment where the fertile grass count round it said a thousand. The
 // count sees ground; it does not see that a unit cannot get there.
 constexpr int kRiverClearance = 6;
+// The fertile half of the squares is where colonies go while spreading them there keeps this
+// percentage of the spacing every square would give.
+constexpr int kChoosySpread = 70;
 // A site must have room a unit can reach: at least this many walkable tiles within the 24 steps a
 // young colony works in (StartQuality's catchment), on the bare sketch. The fertile grass count
 // sees ground and not the way to it; a site between two river arms or on a cape can score well
@@ -177,10 +239,18 @@ struct Layout
 	Torus t{1, 1};
 	const AtlasRegion *region = nullptr;
 	RasterFit fit;
+	int footprint = 0;                  // the continent's longer side on the map, in tiles
 	std::vector<unsigned char> corners; // each terrain vertex's LandClass
+	std::vector<unsigned char> height;  // each vertex's elevation band (0 at sea)
+	std::vector<unsigned char> rugged;  // each vertex's ruggedness band
+	std::vector<unsigned char> crest;    // tiles of a range's wall
+	std::vector<unsigned char> pass;     // tiles cut through a wall
+	std::vector<unsigned char> foothill; // tiles of hill country: scree and stone
+	std::vector<unsigned char> ash;      // vertices of a volcano's apron
 	std::vector<unsigned char> river;   // corners under a river
 	std::vector<unsigned char> ford;    // river corners turned to sand
-	TerrainSketch terrain;              // with beaches laid
+	TerrainSketch terrain;              // the mechanics: one canonical terrain per rule, beaches laid
+	TerrainSketch looks;                // the artwork over it (composeLooks), 0 where none
 	std::vector<unsigned char> pond;    // corners dug for colonies
 	std::vector<unsigned char> noCover;  // the home clearings, where ambient cover is not planted
 	std::vector<unsigned char> noFields; // the inner clearings, where no ambient deposit goes
@@ -192,22 +262,85 @@ struct Layout
 	std::string failure;
 };
 
-/// What the map draws a class as. Lakes and sea are water; deserts and ice caps sand, since nothing
-/// lives there and sand is what the game has for ground that grows nothing and holds no building;
-/// everything else, mountains included, is grass, and gets its character from what is planted on
-/// it.
-TerrainType terrainOf(LandClass c)
+/// The canonical terrain of a class's rule group, before the noise that mixes some classes: lakes
+/// and sea are water; a sand sea is sand; rocky desert and tundra are barren ground (buildable,
+/// growing nothing); a salt flat and a marsh are rough; an ice cap is ice; everything else is
+/// grass, and gets its character from its look and from what is planted on it.
+TerrainType mechanicOf(LandClass c)
 {
 	switch (c)
 	{
 	case LandClass::Ocean:
 	case LandClass::Lake:
 		return WATER;
-	case LandClass::Desert:
-	case LandClass::Ice:
+	case LandClass::SandDesert:
 		return SAND;
+	case LandClass::RockDesert:
+	case LandClass::Tundra:
+		return DIRT;
+	case LandClass::SaltFlat:
+	case LandClass::Wetland:
+		return MUD;
+	case LandClass::Ice:
+		return ICE;
 	default:
 		return GRASS;
+	}
+}
+// Every look below shares the rules of the mechanic it is painted over (composeLooks refuses one
+// that does not, so a slip would show as plain ground rather than change a rule).
+static_assert(terrainGroup(MUD) == TerrainGroup::Rough && terrainGroup(SCREE) == TerrainGroup::Rough &&
+				  terrainGroup(HARDPAN) == TerrainGroup::Rough && terrainGroup(MUDFLAT) == TerrainGroup::Rough &&
+				  terrainGroup(PUMICE) == TerrainGroup::Rough,
+			  "Rough looks");
+static_assert(terrainGroup(DIRT) == TerrainGroup::Barren && terrainGroup(TUNDRA) == TerrainGroup::Barren &&
+				  terrainGroup(ARCTIC_TUNDRA) == TerrainGroup::Barren &&
+				  terrainGroup(WEATHERED_SANDSTONE) == TerrainGroup::Barren &&
+				  terrainGroup(LATERITE) == TerrainGroup::Barren && terrainGroup(SHALE) == TerrainGroup::Barren &&
+				  terrainGroup(VOLCANIC_ASH) == TerrainGroup::Barren,
+			  "Barren looks");
+static_assert(terrainGroup(ICE) == TerrainGroup::Ice && terrainGroup(DEEP_SNOW) == TerrainGroup::Ice &&
+				  terrainGroup(WIND_SWEPT_SNOW) == TerrainGroup::Ice && terrainGroup(GLACIER_ICE) == TerrainGroup::Ice,
+			  "Ice looks");
+static_assert(terrainGroup(CLIFFS) == TerrainGroup::Obstacles && terrainGroup(GRANITE_TORS) == TerrainGroup::Obstacles &&
+				  terrainGroup(GLACIER) == TerrainGroup::Obstacles && terrainGroup(ICEFALL) == TerrainGroup::Obstacles &&
+				  terrainGroup(SANDSTONE_BENCHES) == TerrainGroup::Obstacles,
+			  "Obstacle looks");
+static_assert(terrainGroup(LOAM) == TerrainGroup::Fertile && terrainGroup(MOSS) == TerrainGroup::Fertile &&
+				  terrainGroup(RIDGE_ROCK) == TerrainGroup::Ridges && terrainGroup(TERMITE_MOUNDS) == TerrainGroup::Ridges &&
+				  terrainGroup(HOODOOS) == TerrainGroup::Ridges && terrainGroup(LAVA) == TerrainGroup::Lava &&
+				  terrainGroup(MOLTEN_LAVA_POOL) == TerrainGroup::Lava &&
+				  terrainGroup(DEEP_WATER) == TerrainGroup::DeepWater && terrainGroup(DARK_WATER) == TerrainGroup::DeepWater,
+			  "Fertile, ridge, lava and deep water looks");
+
+/// The classes whose ground a colony farms: where a site's fertile grass is counted.
+bool farmedClass(LandClass c)
+{
+	switch (c)
+	{
+	case LandClass::Plain:
+	case LandClass::Cropland:
+	case LandClass::Rainforest:
+	case LandClass::Forest:
+	case LandClass::Taiga:
+	case LandClass::Savanna:
+	case LandClass::Steppe:
+		return true;
+	default:
+		return false;
+	}
+}
+/// Desert: where a great river's banks are loam, the only crop land for days.
+bool dryClass(LandClass c)
+{
+	switch (c)
+	{
+	case LandClass::SandDesert:
+	case LandClass::RockDesert:
+	case LandClass::SaltFlat:
+		return true;
+	default:
+		return false;
 	}
 }
 
@@ -226,7 +359,7 @@ std::vector<unsigned char> classTiles(const std::vector<unsigned char> &corners,
 
 // The whole layout as a pure function of the request and the context's streams: validateWorld
 // builds it again and checks the finished map against it.
-Layout design(const GenerationRequest &request, GenerationContext &context)
+Layout designAfresh(const GenerationRequest &request, GenerationContext &context)
 {
 	const ContinentsOptions o(request);
 	Layout L;
@@ -255,18 +388,77 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		L.failure = "The map is too small to hold a continent.";
 		return L;
 	}
-	const std::int64_t tilesPer1000Cells =
-		std::int64_t(L.fit.num) * 1000 / std::max<std::int64_t>(1, L.fit.den);
+	L.footprint = std::max(L.fit.width, L.fit.height);
 	context.telemetry.measure("continents.fit.turned", L.fit.turned);
-	context.telemetry.measure("continents.fit.tiles-per-1000-cells", tilesPer1000Cells);
-	const std::vector<unsigned char> cells = decodeAtlas(*L.region);
-	L.corners = resampleMajority(cells, L.fit, t, (unsigned char)LandClass::Ocean, kAtlasClassMask);
-	const bool rivers = o.rivers && tilesPer1000Cells >= kRiverMinimumTilesPer1000Cells;
+	context.telemetry.measure("continents.fit.footprint", L.footprint);
+	// Kind of land by majority (sea wins a tie, so shrinking never fattens a coast).
+	L.corners = resampleMajority(decodeAtlas(*L.region, AtlasLayer::Class), L.fit, t,
+								 (unsigned char)LandClass::Ocean, 0xFF);
+	// Height: the mean band of a tile's land cells; and whether its water has left the shelf (the
+	// open ocean outside the footprint has).
+	const std::vector<unsigned char> elevationCells = decodeAtlas(*L.region, AtlasLayer::Elevation);
+	L.height = resampleRaster(elevationCells, L.fit, t, 0,
+							  [](const std::vector<unsigned char> &cells)
+							  {
+								  int sum = 0, count = 0;
+								  for (unsigned char c : cells)
+									  if (c >= kAtlasElevationLand)
+									  {
+										  sum += c - kAtlasElevationLand;
+										  ++count;
+									  }
+								  return (unsigned char)(count ? (sum + count / 2) / count : 0);
+							  });
+	const auto seaAtLeast = [&](AtlasSea depth)
+	{
+		return resampleRaster(elevationCells, L.fit, t, 1,
+							  [depth](const std::vector<unsigned char> &cells)
+							  {
+								  int wet = 0, deep = 0;
+								  for (unsigned char c : cells)
+									  if (c < kAtlasElevationLand)
+									  {
+										  ++wet;
+										  deep += c >= (unsigned char)depth;
+									  }
+								  return (unsigned char)(wet > 0 && deep * 2 >= wet);
+							  });
+	};
+	const std::vector<unsigned char> offShelf = seaAtLeast(AtlasSea::Slope);
+	const std::vector<unsigned char> abyss = seaAtLeast(AtlasSea::Abyss);
+	// Ruggedness: halfway between a tile's mean and its most rugged cell, so a crest a few cells
+	// wide still reads as one on a small map.
+	L.rugged = resampleRaster(decodeAtlas(*L.region, AtlasLayer::Rugged), L.fit, t, 0,
+							  [](const std::vector<unsigned char> &cells)
+							  {
+								  int sum = 0, most = 0;
+								  for (unsigned char c : cells)
+								  {
+									  sum += c;
+									  most = std::max(most, int(c));
+								  }
+								  return (unsigned char)((sum / int(cells.size()) + most + 1) / 2);
+							  });
+	// Rivers: a tile's greatest river (lowest rank), 0 for none; and volcanoes.
+	const std::vector<unsigned char> waterCells = decodeAtlas(*L.region, AtlasLayer::Water);
+	const std::vector<unsigned char> riverRank =
+		resampleRaster(waterCells, L.fit, t, 0,
+					   [](const std::vector<unsigned char> &cells)
+					   {
+						   int best = 0;
+						   for (unsigned char c : cells)
+							   if (atlasRiverRank(c) && (best == 0 || atlasRiverRank(c) < best))
+								   best = atlasRiverRank(c);
+						   return (unsigned char)best;
+					   });
+	const std::vector<unsigned char> volcano = resampleAny(waterCells, L.fit, t, kAtlasVolcanoFlag);
+	const int riverRanks = !o.rivers || L.footprint < kRiverFootprint
+							   ? 0
+							   : L.footprint < kRiverFootprintLarge ? kRiverRanksSmall : kRiverRanksLarge;
+	const bool rivers = riverRanks > 0;
 	if (o.rivers && !rivers)
 		context.telemetry.fallback("continents.rivers.omitted",
 								   "Map too small for a river's three-tile scar");
-	L.river = rivers ? resampleAny(cells, L.fit, t, kAtlasRiverFlag)
-					 : std::vector<unsigned char>(size_t(n), 0);
 
 	// Clean the coast: what the majority resampling left as slivers, specks and islets nothing fits
 	// on goes, and filled pools take the land round them. Lakes are cleaned with the sea (a lake
@@ -289,22 +481,145 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			filled[i] = 1;
 	}
 	L.corners = inheritLabels(t, L.corners, filled, (unsigned char)LandClass::Plain);
+	// Vertices the cleaning dropped are shelf sea, not whatever lay under them.
+	for (int i = 0; i < n; ++i)
+		if (!cleaned[i])
+			L.height[i] = L.rugged[i] = 0;
 	context.telemetry.measure("continents.coast.corners-dropped", dropped);
 	context.telemetry.measure("continents.coast.corners-filled",
 							  std::count(filled.begin(), filled.end(), 1));
 
-	// Terrain from classes, then the rivers: a river corner and the three corners that complete
-	// its tile turn to water, so the river is a line of pure water tiles (one water corner alone
-	// makes only shore, which stops nothing), and the line is bridged at its diagonal steps so a
-	// unit cannot slip between two tiles that touch only at a corner. Only on land: at sea a river
-	// is the sea.
+	// The mechanics: one canonical terrain per rule. Classes that are a mixture are mixed by a
+	// noise field in patches a dozen tiles across: a marsh is mud between moss-grown loam, the
+	// tundra barren ground with pockets of moor, scrub dry grass between bare earth, and a share
+	// of the farmed plains is loam.
 	L.terrain.assign(size_t(n), WATER);
+	const std::vector<int> patch = periodicNoise(t.w, t.h, 12, context.stream("continents-ground"));
+	const auto patchCut = [&](LandClass kind, int percent)
+	{
+		std::vector<int> levels;
+		for (int i = 0; i < n; ++i)
+			if (LandClass(L.corners[i]) == kind)
+				levels.push_back(patch[i]);
+		return levels.empty() ? 0 : percentile(levels, percent);
+	};
+	const int marshCut = patchCut(LandClass::Wetland, 50), moorCut = patchCut(LandClass::Tundra, 72),
+			  scrubCut = patchCut(LandClass::Shrubland, 65), loamCut = patchCut(LandClass::Cropland, 65);
 	for (int i = 0; i < n; ++i)
-		L.terrain[i] = terrainOf(LandClass(L.corners[i]));
+	{
+		const LandClass c = LandClass(L.corners[i]);
+		TerrainType m = mechanicOf(c);
+		if (c == LandClass::Wetland && patch[i] >= marshCut)
+			m = LOAM;
+		else if (c == LandClass::Tundra && patch[i] >= moorCut)
+			m = GRASS;
+		else if (c == LandClass::Shrubland && patch[i] >= scrubCut)
+			m = DIRT;
+		else if (c == LandClass::Cropland && patch[i] >= loamCut)
+			m = LOAM;
+		L.terrain[i] = m;
+	}
+
+	// The rivers' tiles: those whose river is great enough for this map, bridged at their diagonal
+	// steps so a unit cannot slip between two tiles that touch only at a corner; the very greatest
+	// a second tile wide on a large map. Only on land: at sea a river is the sea.
 	std::vector<unsigned char> riverTiles(size_t(n), 0);
 	for (int i = 0; i < n; ++i)
-		riverTiles[i] = L.river[i] && cleaned[i];
+		riverTiles[i] = riverRank[i] && riverRank[i] <= riverRanks && cleaned[i];
 	riverTiles = bridgeDiagonals(t, riverTiles);
+	if (L.footprint >= kWideRiverFootprint)
+	{
+		const std::vector<unsigned char> narrow = riverTiles;
+		for (int i = 0; i < n; ++i)
+			if (narrow[i] && riverRank[i] == 1)
+			{
+				const int x = t.remainderX(i), y = i / t.w;
+				for (const int wide : {t.at(x + 1, y), t.at(x, y + 1), t.at(x + 1, y + 1)})
+					riverTiles[wide] = riverTiles[wide] || cleaned[wide];
+			}
+	}
+
+	// The ranges. Crests and foothills from the relief; walls from the crests, with a pass cut at
+	// the lowest saddle wherever ground would be closed off (wallRanges), which is what keeps a
+	// continent one piece of ground; scree over half the foothills. With `mountains` off a range
+	// is foothills throughout. A river keeps its own tiles and one either side: it runs through a
+	// range in a gorge, and a gorge is not a wall.
+	L.crest.assign(size_t(n), 0);
+	L.pass.assign(size_t(n), 0);
+	L.foothill.assign(size_t(n), 0);
+	{
+		const std::vector<unsigned char> gorge = dilate(t, riverTiles, 1);
+		std::vector<unsigned char> crest(size_t(n), 0), solid(size_t(n), 0);
+		std::vector<int> heights(size_t(n), 0);
+		for (int i = 0; i < n; ++i)
+		{
+			const bool dry = cleaned[i] && atlasLand(L.corners[i]);
+			solid[i] = dry;
+			heights[i] = L.height[i];
+			const bool high = L.rugged[i] >= kCrestRugged ||
+							  (L.rugged[i] >= kCrestRuggedHigh && L.height[i] >= kCrestBand);
+			const bool hilly = L.rugged[i] >= kFoothillRugged && L.height[i] >= kFoothillBand;
+			crest[i] = dry && high && o.mountains && !gorge[i];
+			L.foothill[i] = dry && (high || hilly) && !crest[i];
+		}
+		// Ground is the land whose four corners are land: what a wall of tiles stands on.
+		const std::vector<unsigned char> ground = erode(t, solid, 1);
+		const RangeWalls walls =
+			wallRanges(t, crest, ground, heights, kPassRadius, std::max(kPocketMinimum, n / kPocketDivisor));
+		L.crest = walls.wall;
+		L.pass = walls.pass;
+		for (int i = 0; i < n; ++i)
+			L.foothill[i] = (L.foothill[i] || (crest[i] && !walls.wall[i] && !walls.pass[i])) && solid[i];
+		context.telemetry.measure("continents.ranges.wall-tiles", std::count(L.crest.begin(), L.crest.end(), 1));
+		context.telemetry.measure("continents.ranges.passes", walls.passes);
+		context.telemetry.measure("continents.ranges.pocket-tiles", walls.pocketTiles);
+		const std::vector<int> stones = periodicNoise(t.w, t.h, 6, context.stream("continents-scree"));
+		std::vector<int> levels;
+		for (int i = 0; i < n; ++i)
+			if (L.foothill[i])
+				levels.push_back(stones[i]);
+		const int screeCut = levels.empty() ? 0 : percentile(levels, 50);
+		for (int i = 0; i < n; ++i)
+			if (L.foothill[i] && stones[i] >= screeCut && L.terrain[i] != WATER)
+				L.terrain[i] = MUD;
+		const std::vector<unsigned char> rock = rockVertices(t, L.crest);
+		const std::vector<unsigned char> paved = tileCorners(t, L.pass);
+		for (int i = 0; i < n; ++i)
+		{
+			if (rock[i])
+				L.terrain[i] = CLIFFS;
+			else if (paved[i] && L.terrain[i] != WATER)
+				L.terrain[i] = TRAIL;
+		}
+	}
+
+	// Volcanoes: a core of lava in an apron of ash, on land, clear of the ranges' rock.
+	L.ash.assign(size_t(n), 0);
+	if (L.footprint >= kVolcanoFootprint)
+	{
+		int cones = 0;
+		for (int i = 0; i < n; ++i)
+		{
+			if (!volcano[i] || !cleaned[i] || L.ash[i])
+				continue;
+			++cones;
+			const int x = t.remainderX(i), y = i / t.w;
+			for (int dy = -kAshRadius; dy <= kAshRadius; ++dy)
+				for (int dx = -kAshRadius; dx <= kAshRadius; ++dx)
+				{
+					const int c = t.at(x + dx, y + dy);
+					if (dx * dx + dy * dy > kAshRadius * kAshRadius || !cleaned[c] ||
+						L.terrain[c] == WATER || L.terrain[c] == CLIFFS || L.terrain[c] == TRAIL)
+						continue;
+					L.ash[c] = 1;
+					L.terrain[c] = std::max(std::abs(dx), std::abs(dy)) <= kLavaRadius ? LAVA : DIRT;
+				}
+		}
+		context.telemetry.measure("continents.volcanoes", cones);
+	}
+
+	// The rivers themselves: a river tile's four corners turn to water, so the river is a line of
+	// pure water tiles (one water corner alone makes only shore, which stops nothing).
 	L.river.assign(size_t(n), 0);
 	L.ford.assign(size_t(n), 0);
 	int riverCount = 0;
@@ -346,6 +661,26 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		for (int i = 0; i < n; ++i)
 			if (L.ford[i] && !L.river[i])
 				L.terrain[i] = SAND;
+		// Levees: through desert the banks of the greatest rivers are loam, buildable crop
+		// land that waters itself, two or three vertices from the water. The Nile is a dark
+		// ribbon through the sand.
+		std::vector<unsigned char> great(size_t(n), 0);
+		for (int i = 0; i < n; ++i)
+			great[i] = L.river[i] && riverRank[i] && riverRank[i] <= kLeveeRanks;
+		const std::vector<int> fromRiver = stepsFrom(t, great);
+		const std::vector<int> fromWater = stepsFrom(t, L.river);
+		int levee = 0;
+		for (int i = 0; i < n; ++i)
+		{
+			const TerrainType m = TerrainType(L.terrain[i]);
+			if (fromRiver[i] < 0 || fromRiver[i] > kLeveeFarthest || fromWater[i] < kLeveeNearest ||
+				L.ford[i] || !dryClass(LandClass(L.corners[i])) ||
+				(m != GRASS && m != SAND && m != DIRT && m != MUD) || L.foothill[i] || L.ash[i])
+				continue;
+			L.terrain[i] = LOAM;
+			++levee;
+		}
+		context.telemetry.measure("continents.rivers.levee-corners", levee);
 	}
 	context.telemetry.measure("continents.rivers.tiles", riverCount);
 	context.telemetry.measure("continents.rivers.ford-corners",
@@ -372,7 +707,14 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	// when a small or ragged continent has too few roomy squares for its colonies.
 	TerrainSketch beached = L.terrain;
 	layBeaches(beached, t);
-	const std::vector<unsigned char> pureGrass = pureTiles(beached, t, GRASS);
+	// Home ground is pure grass or pure loam (a tile mixing the two is neither, and is not
+	// buildable).
+	std::vector<unsigned char> pureGrass = pureTiles(beached, t, GRASS);
+	{
+		const std::vector<unsigned char> pureLoam = pureTiles(beached, t, LOAM);
+		for (int i = 0; i < n; ++i)
+			pureGrass[i] = pureGrass[i] || pureLoam[i];
+	}
 	const auto walkable = walkableTiles(beached, t);
 	// Islets are not the mainland even when they are the largest land: they must be excluded
 	// before the largest piece is taken.
@@ -395,8 +737,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	for (int i = 0; i < n; ++i)
 	{
 		const LandClass c = LandClass(L.corners[i]);
-		farmable[i] = pureGrass[i] &&
-					  (c == LandClass::Plain || c == LandClass::Forest || c == LandClass::Steppe) &&
+		farmable[i] = pureGrass[i] && farmedClass(c) && !L.foothill[i] &&
 					  startField.at(t.remainderX(i), i / t.w) >= kFertileChance;
 	}
 	const std::vector<int> roomAround = windowCount(t, farmable, kRoomRadius);
@@ -436,7 +777,15 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	bool bestChoosy = false;
 	std::vector<int> bestSites;
 	std::vector<unsigned char> bestCandidates;
+	// At each room both spreads are made: over the fertile half and over every square. The fertile
+	// half is kept when it spreads at least kChoosySpread percent as wide as every square does: on a
+	// continent that is mostly desert or scrub the fertile squares all lie in one basin, and four
+	// colonies a dozen steps apart in the Congo is not Africa.
 	for (int room = kSiteRoom; room >= kSiteRoomFloor && bestSpacing < kSiteSpacing; --room)
+	{
+		int roomSpacing[2] = {-1, -1};
+		std::vector<int> roomSites[2];
+		std::vector<unsigned char> roomSquares[2];
 		for (const bool choosy : {true, false})
 		{
 			auto [squares, count] = candidatesWithRoom(room, choosy);
@@ -457,18 +806,20 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			if (rejected > 0)
 				context.telemetry.fallback("continents.sites.boxed-in",
 										   "A pick had too little reachable room; kept anyway");
-			const int spacing = spacingOf(sites);
-			if (spacing > bestSpacing)
-			{
-				bestSpacing = spacing;
-				bestRoom = room;
-				bestChoosy = choosy;
-				bestSites = sites;
-				bestCandidates = squares;
-			}
-			if (spacing >= kSiteSpacing)
-				break;
+			roomSpacing[choosy] = spacingOf(sites);
+			roomSites[choosy] = sites;
+			roomSquares[choosy] = squares;
 		}
+		const bool choosy = roomSpacing[1] >= 0 && roomSpacing[1] * 100 >= roomSpacing[0] * kChoosySpread;
+		if (roomSpacing[choosy] > bestSpacing)
+		{
+			bestSpacing = roomSpacing[choosy];
+			bestRoom = room;
+			bestChoosy = choosy;
+			bestSites = roomSites[choosy];
+			bestCandidates = roomSquares[choosy];
+		}
+	}
 	if (bestSites.empty() || bestSpacing < 2 * bestRoom + 1)
 	{
 		L.failure = "This continent has no room for that many colonies at this map size; use a "
@@ -551,8 +902,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 				L.terrain, t, L.sites[k], kRoomRadius, floor, plan,
 				[&](int i)
 				{
-					return L.territory[i] == k && L.terrain[i] == GRASS && !L.river[i] &&
-						   !L.ford[i];
+					return L.territory[i] == k && (L.terrain[i] == GRASS || L.terrain[i] == LOAM) &&
+						   !L.river[i] && !L.ford[i];
 				},
 				[&](int i) { return ripple[i] / 65536.0; }, queued, k * kPondsPerColony + 1);
 			for (int i = 0; i < n; ++i)
@@ -579,7 +930,146 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	L.noCover = dilate(t, homes, kHomeClearing);
 	L.noFields = dilate(t, homes, kFieldClearing);
 	layBeaches(L.terrain, t);
+
+	// Lone rocks, away from the homes: termite mounds on the savanna, hoodoos in the rocky desert.
+	// A single rock vertex blocks no tile.
+	std::vector<unsigned char> mound(size_t(n), 0);
+	{
+		const std::vector<int> ripple = periodicNoise(t.w, t.h, 5, context.stream("continents-rocks"));
+		const std::vector<int> lowest = windowMinimum(t, ripple, kLoneRockSpacing);
+		for (int i = 0; i < n; ++i)
+		{
+			const LandClass c = LandClass(L.corners[i]);
+			const TerrainType m = TerrainType(L.terrain[i]);
+			if (ripple[i] != lowest[i] || L.noCover[i] || L.foothill[i] || L.pond[i] ||
+				!((c == LandClass::Savanna && m == GRASS) || (c == LandClass::RockDesert && m == DIRT)))
+				continue;
+			// Only in open country of its own kind: never against a beach, a road or a wall.
+			const int x = t.remainderX(i), y = i / t.w;
+			bool open = true;
+			for (int dy = -1; dy <= 1 && open; ++dy)
+				for (int dx = -1; dx <= 1 && open; ++dx)
+					open = L.terrain[t.at(x + dx, y + dy)] == m;
+			if (open)
+				mound[i] = 1;
+		}
+		for (int i = 0; i < n; ++i)
+			if (mound[i])
+				L.terrain[i] = RIDGE_ROCK;
+	}
+
+	// Deep water beyond the shelf and in the middle of the great lakes, with a shallow margin on
+	// every shore.
+	{
+		std::vector<unsigned char> eligible(size_t(n), 0);
+		for (int i = 0; i < n; ++i)
+			eligible[i] = LandClass(L.corners[i]) == LandClass::Lake ||
+						  (LandClass(L.corners[i]) == LandClass::Ocean && offShelf[i]);
+		const int deepened = deepenWater(L.terrain, t, kDeepReach, kDeepLeast, DEEP_WATER, &eligible);
+		context.telemetry.measure("continents.sea.deep-corners", deepened);
+	}
+
+	// The looks: each vertex's artwork, by its kind of land, its height and a noise field. A look
+	// never changes a rule (composeLooks).
+	L.looks.assign(size_t(n), 0);
+	const std::vector<int> grain = periodicNoise(t.w, t.h, 7, context.stream("continents-looks"));
+	for (int i = 0; i < n; ++i)
+	{
+		const LandClass c = LandClass(L.corners[i]);
+		const bool rough = grain[i] >= 32768;
+		const bool desert = c == LandClass::SandDesert || c == LandClass::RockDesert ||
+							c == LandClass::SaltFlat || c == LandClass::Steppe || c == LandClass::Shrubland;
+		const bool cold = c == LandClass::Tundra || c == LandClass::Taiga || c == LandClass::Ice;
+		TerrainType look = WATER; // none
+		switch (TerrainType(L.terrain[i]))
+		{
+		case GRASS:
+			if (c == LandClass::Cropland || c == LandClass::Rainforest || c == LandClass::Wetland)
+				look = LUSH_GRASS;
+			else if (cold)
+				look = MOOR_GRASS;
+			else if (c == LandClass::Steppe)
+				look = STEPPE_GRASS;
+			else if (c == LandClass::Savanna || desert)
+				look = DRY_GRASS;
+			break;
+		case SAND:
+			if (c == LandClass::SandDesert)
+				look = rough ? WINDY_SAND_DUNE : DUNE_SAND;
+			else if (desert)
+				look = DUNE_SAND;
+			else if (cold)
+				look = PALE_SAND;
+			break;
+		case DIRT:
+			if (L.ash[i])
+				look = VOLCANIC_ASH;
+			else if (cold)
+				look = rough ? ARCTIC_TUNDRA : TUNDRA;
+			else if (L.height[i] >= kShaleBand)
+				look = SHALE;
+			else if (c == LandClass::Shrubland || c == LandClass::Savanna)
+				look = LATERITE;
+			else
+				look = WEATHERED_SANDSTONE;
+			break;
+		case MUD:
+			if (L.ash[i])
+				look = PUMICE;
+			else if (L.foothill[i])
+				look = SCREE;
+			else if (c == LandClass::SaltFlat)
+				look = HARDPAN;
+			else
+				look = MUDFLAT;
+			break;
+		case LOAM:
+			if (c == LandClass::Wetland || cold)
+				look = MOSS;
+			break;
+		case ICE:
+			look = L.rugged[i] >= kCrestRuggedHigh ? GLACIER_ICE : rough ? WIND_SWEPT_SNOW : DEEP_SNOW;
+			break;
+		case CLIFFS:
+			if (c == LandClass::Ice || L.height[i] >= kGlacierBand)
+				look = rough ? ICEFALL : GLACIER;
+			else if (desert || c == LandClass::Savanna)
+				look = SANDSTONE_BENCHES;
+			else if (rough)
+				look = GRANITE_TORS;
+			break;
+		case RIDGE_ROCK:
+			look = c == LandClass::Savanna ? TERMITE_MOUNDS : HOODOOS;
+			break;
+		case LAVA:
+		{
+			// The middle of a core (lava on every side) is the molten pool.
+			const int x = t.remainderX(i), y = i / t.w;
+			bool core = true;
+			for (const auto &s : kCardinalSteps)
+				core = core && L.terrain[t.at(x + s[0], y + s[1])] == LAVA;
+			if (core)
+				look = MOLTEN_LAVA_POOL;
+			break;
+		}
+		case DEEP_WATER:
+			if (abyss[i])
+				look = DARK_WATER;
+			break;
+		default:
+			break;
+		}
+		L.looks[i] = (unsigned char)look;
+	}
 	return L;
+}
+
+// A generation asks for the same design three times (the request check, generate and
+// validateWorld), and decoding and resampling the atlas is most of building it: cachedDesign
+// (DesignCache.h) keeps the last one built.
+Layout design(const GenerationRequest &request, GenerationContext &context)
+{
+	return cachedDesign<Layout>(request, context, designAfresh);
 }
 
 bool generate(GenerationWorld &game, GenerationContext &context)
@@ -600,7 +1090,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		game.addTeam();
 
 	context.stage = "continents terrain";
-	writeVertices(map, L.terrain);
+	writeVertices(map, composeLooks(L.terrain, L.looks));
 
 	// Every colony on its own territory's grass, its swarm at its site.
 	context.stage = "continents colonies";
@@ -631,25 +1121,36 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 							std::vector<unsigned char>(size_t(n), 0)};
 	struct Land
 	{
-		LandClass kind;
+		LandClass kind; // Count for the foothills, which are a region of their own
 		BiomeKit kit;
 		const char *stream;
 	};
 	const Land lands[] = {{LandClass::Plain, farmland(), "continents-plain"},
+						  {LandClass::Cropland, cropland(), "continents-cropland"},
+						  {LandClass::Rainforest, rainforest(), "continents-rainforest"},
 						  {LandClass::Forest, woodland(), "continents-forest"},
+						  {LandClass::Taiga, taiga(), "continents-taiga"},
+						  {LandClass::Savanna, savanna(), "continents-savanna"},
 						  {LandClass::Steppe, savanna(), "continents-steppe"},
+						  {LandClass::Shrubland, scrub(), "continents-scrub"},
+						  {LandClass::Wetland, marsh(), "continents-marsh"},
 						  {LandClass::Tundra, barrens(), "continents-tundra"},
-						  {LandClass::Mountain, o.mountains ? highland() : savanna(),
-						   "continents-mountain"}};
+						  {LandClass::Count, highland(), "continents-mountain"}};
 	for (const Land &land : lands)
 	{
 		// A region is the tiles all four of whose corners are the kind: what the map draws as it.
-		const std::vector<unsigned char> region = classTiles(L.corners, t, land.kind);
+		// The foothills are a region whatever their kind, and no other region's.
+		std::vector<unsigned char> region =
+			land.kind == LandClass::Count ? L.foothill : classTiles(L.corners, t, land.kind);
 		int tiles = 0;
-		for (unsigned char r : region)
-			tiles += r;
+		for (int i = 0; i < n; ++i)
+		{
+			if (land.kind != LandClass::Count && L.foothill[i])
+				region[i] = 0;
+			tiles += region[i];
+		}
 		if (context.telemetry.enabled())
-			context.telemetry.measure(std::string("continents.land.") + land.kit.name + ".tiles",
+			context.telemetry.measure(std::string("continents.land.") + (land.stream + 11) + ".tiles",
 									  tiles);
 		if (tiles == 0)
 			continue;
@@ -727,7 +1228,7 @@ GeneratorDefinition continentsDefinition()
 		44,
 		// 33 was Patchwork, retired 2026-09-13 and never reused
 		"Continents",
-		6, // 6: algae now regrows near any coast, so its best-growing water moved; 3: the dry reserve's fields are dealt patchiest first, not from the top rows
+		7, // 7: the atlas's second edition (relief, land cover, finer coasts) and the full terrain palette; 6: algae now regrows near any coast, so its best-growing water moved; 3: the dry reserve's fields are dealt patchiest first, not from the top rows
 		false,
 		{GeneratorControl::choice(
 			 "continent", "Continent",

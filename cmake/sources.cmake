@@ -407,12 +407,19 @@ set(GLOB2_CLIENT_SOURCES
     src/map/generator/shared/WalkBandStarts.cpp
     src/map/generator/shared/Walls.cpp
     src/map/generator/shared/Rock.cpp
+    src/map/generator/shared/Relief.cpp
     src/map/generator/shared/HeightFieldLooks.cpp
     src/map/generator/shared/Climates.cpp
     src/map/generator/shared/Farmland.cpp
     src/map/generator/shared/Towers.cpp
     src/map/generator/shared/WorldAtlas.cpp
     src/map/generator/shared/WorldAtlasData.cpp
+    src/map/generator/shared/WorldAtlasDataAfrica.cpp
+    src/map/generator/shared/WorldAtlasDataAsia.cpp
+    src/map/generator/shared/WorldAtlasDataEurope.cpp
+    src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataOceania.cpp
+    src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -810,12 +817,19 @@ set(GLOB2_STRICT_NUMERIC_SOURCES
     src/map/generator/shared/WalkBandStarts.cpp
     src/map/generator/shared/Walls.cpp
     src/map/generator/shared/Rock.cpp
+    src/map/generator/shared/Relief.cpp
     src/map/generator/shared/HeightFieldLooks.cpp
     src/map/generator/shared/Climates.cpp
     src/map/generator/shared/Farmland.cpp
     src/map/generator/shared/Towers.cpp
     src/map/generator/shared/WorldAtlas.cpp
     src/map/generator/shared/WorldAtlasData.cpp
+    src/map/generator/shared/WorldAtlasDataAfrica.cpp
+    src/map/generator/shared/WorldAtlasDataAsia.cpp
+    src/map/generator/shared/WorldAtlasDataEurope.cpp
+    src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataOceania.cpp
+    src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -1417,12 +1431,19 @@ set(GLOB2_ANDROID_SOURCES
     src/map/generator/shared/WalkBandStarts.cpp
     src/map/generator/shared/Walls.cpp
     src/map/generator/shared/Rock.cpp
+    src/map/generator/shared/Relief.cpp
     src/map/generator/shared/HeightFieldLooks.cpp
     src/map/generator/shared/Climates.cpp
     src/map/generator/shared/Farmland.cpp
     src/map/generator/shared/Towers.cpp
     src/map/generator/shared/WorldAtlas.cpp
     src/map/generator/shared/WorldAtlasData.cpp
+    src/map/generator/shared/WorldAtlasDataAfrica.cpp
+    src/map/generator/shared/WorldAtlasDataAsia.cpp
+    src/map/generator/shared/WorldAtlasDataEurope.cpp
+    src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataOceania.cpp
+    src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -2258,12 +2279,19 @@ set(GLOB2_IOS_SOURCES
     src/map/generator/shared/WalkBandStarts.cpp
     src/map/generator/shared/Walls.cpp
     src/map/generator/shared/Rock.cpp
+    src/map/generator/shared/Relief.cpp
     src/map/generator/shared/HeightFieldLooks.cpp
     src/map/generator/shared/Climates.cpp
     src/map/generator/shared/Farmland.cpp
     src/map/generator/shared/Towers.cpp
     src/map/generator/shared/WorldAtlas.cpp
     src/map/generator/shared/WorldAtlasData.cpp
+    src/map/generator/shared/WorldAtlasDataAfrica.cpp
+    src/map/generator/shared/WorldAtlasDataAsia.cpp
+    src/map/generator/shared/WorldAtlasDataEurope.cpp
+    src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataOceania.cpp
+    src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -2792,12 +2820,19 @@ set(GLOB2_MOBILE_STRICT_NUMERIC_SOURCES
     src/map/generator/shared/WalkBandStarts.cpp
     src/map/generator/shared/Walls.cpp
     src/map/generator/shared/Rock.cpp
+    src/map/generator/shared/Relief.cpp
     src/map/generator/shared/HeightFieldLooks.cpp
     src/map/generator/shared/Climates.cpp
     src/map/generator/shared/Farmland.cpp
     src/map/generator/shared/Towers.cpp
     src/map/generator/shared/WorldAtlas.cpp
     src/map/generator/shared/WorldAtlasData.cpp
+    src/map/generator/shared/WorldAtlasDataAfrica.cpp
+    src/map/generator/shared/WorldAtlasDataAsia.cpp
+    src/map/generator/shared/WorldAtlasDataEurope.cpp
+    src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataOceania.cpp
+    src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -3268,12 +3303,19 @@ set(GLOB2_WEB_SOURCES
     src/map/generator/shared/WalkBandStarts.cpp
     src/map/generator/shared/Walls.cpp
     src/map/generator/shared/Rock.cpp
+    src/map/generator/shared/Relief.cpp
     src/map/generator/shared/HeightFieldLooks.cpp
     src/map/generator/shared/Climates.cpp
     src/map/generator/shared/Farmland.cpp
     src/map/generator/shared/Towers.cpp
     src/map/generator/shared/WorldAtlas.cpp
     src/map/generator/shared/WorldAtlasData.cpp
+    src/map/generator/shared/WorldAtlasDataAfrica.cpp
+    src/map/generator/shared/WorldAtlasDataAsia.cpp
+    src/map/generator/shared/WorldAtlasDataEurope.cpp
+    src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataOceania.cpp
+    src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp
@@ -3764,12 +3806,19 @@ set(GLOB2_WEB_STRICT_NUMERIC_SOURCES
     src/map/generator/shared/WalkBandStarts.cpp
     src/map/generator/shared/Walls.cpp
     src/map/generator/shared/Rock.cpp
+    src/map/generator/shared/Relief.cpp
     src/map/generator/shared/HeightFieldLooks.cpp
     src/map/generator/shared/Climates.cpp
     src/map/generator/shared/Farmland.cpp
     src/map/generator/shared/Towers.cpp
     src/map/generator/shared/WorldAtlas.cpp
     src/map/generator/shared/WorldAtlasData.cpp
+    src/map/generator/shared/WorldAtlasDataAfrica.cpp
+    src/map/generator/shared/WorldAtlasDataAsia.cpp
+    src/map/generator/shared/WorldAtlasDataEurope.cpp
+    src/map/generator/shared/WorldAtlasDataNorthAmerica.cpp
+    src/map/generator/shared/WorldAtlasDataOceania.cpp
+    src/map/generator/shared/WorldAtlasDataSouthAmerica.cpp
     src/map/generator/shared/Raster.cpp
     src/map/generator/shared/Landmass.cpp
     src/map/generator/shared/Tessellation.cpp

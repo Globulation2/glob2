@@ -236,9 +236,9 @@ void Record<MapGeneration::HeightFieldTiling>::attach(Binding &e,JSValueConst v)
 MapGeneration::HeightFieldLevels Record<MapGeneration::HeightFieldLevels>::read(Binding &e,JSValueConst v) { return e.record<MapGeneration::HeightFieldLevels>(v,[](Binding &e,MapGeneration::HeightFieldLevels &value,JSValueConst v){ e.readField(value,v,"water",&MapGeneration::HeightFieldLevels::water); e.readField(value,v,"sand",&MapGeneration::HeightFieldLevels::sand); e.readField(value,v,"grass",&MapGeneration::HeightFieldLevels::grass); e.readField(value,v,"wheat",&MapGeneration::HeightFieldLevels::wheat); e.readField(value,v,"wood",&MapGeneration::HeightFieldLevels::wood); e.readField(value,v,"algae",&MapGeneration::HeightFieldLevels::algae); e.readField(value,v,"stone",&MapGeneration::HeightFieldLevels::stone); e.readField(value,v,"stoneFloor",&MapGeneration::HeightFieldLevels::stoneFloor); }); }
 std::uint64_t Record<MapGeneration::HeightFieldLevels>::footprint(Binding &e,const MapGeneration::HeightFieldLevels&v) { return sizeof(v)+(e.footprint(v.water)-sizeof(v.water)) + (e.footprint(v.sand)-sizeof(v.sand)) + (e.footprint(v.grass)-sizeof(v.grass)) + (e.footprint(v.wheat)-sizeof(v.wheat)) + (e.footprint(v.wood)-sizeof(v.wood)) + (e.footprint(v.algae)-sizeof(v.algae)) + (e.footprint(v.stone)-sizeof(v.stone)) + (e.footprint(v.stoneFloor)-sizeof(v.stoneFloor)); }
 void Record<MapGeneration::HeightFieldLevels>::attach(Binding &e,JSValueConst v) { e.field(v,"water",&MapGeneration::HeightFieldLevels::water); e.field(v,"sand",&MapGeneration::HeightFieldLevels::sand); e.field(v,"grass",&MapGeneration::HeightFieldLevels::grass); e.field(v,"wheat",&MapGeneration::HeightFieldLevels::wheat); e.field(v,"wood",&MapGeneration::HeightFieldLevels::wood); e.field(v,"algae",&MapGeneration::HeightFieldLevels::algae); e.field(v,"stone",&MapGeneration::HeightFieldLevels::stone); e.field(v,"stoneFloor",&MapGeneration::HeightFieldLevels::stoneFloor); }
-MapGeneration::AtlasRegion Record<MapGeneration::AtlasRegion>::read(Binding &e,JSValueConst v) { return e.record<MapGeneration::AtlasRegion>(v,[](Binding &e,MapGeneration::AtlasRegion &value,JSValueConst v){ e.readField(value,v,"id",&MapGeneration::AtlasRegion::id); e.readField(value,v,"width",&MapGeneration::AtlasRegion::width); e.readField(value,v,"height",&MapGeneration::AtlasRegion::height); e.readField(value,v,"encodedBytes",&MapGeneration::AtlasRegion::encodedBytes); }); }
-std::uint64_t Record<MapGeneration::AtlasRegion>::footprint(Binding &e,const MapGeneration::AtlasRegion&v) { return sizeof(v)+(e.footprint(v.id)-sizeof(v.id)) + (e.footprint(v.width)-sizeof(v.width)) + (e.footprint(v.height)-sizeof(v.height)) + (e.footprint(v.encodedBytes)-sizeof(v.encodedBytes)); }
-void Record<MapGeneration::AtlasRegion>::attach(Binding &e,JSValueConst v) { e.field(v,"id",&MapGeneration::AtlasRegion::id); e.field(v,"width",&MapGeneration::AtlasRegion::width); e.field(v,"height",&MapGeneration::AtlasRegion::height); e.field(v,"encodedBytes",&MapGeneration::AtlasRegion::encodedBytes); }
+MapGeneration::AtlasRegion Record<MapGeneration::AtlasRegion>::read(Binding &e,JSValueConst v) { return e.record<MapGeneration::AtlasRegion>(v,[](Binding &e,MapGeneration::AtlasRegion &value,JSValueConst v){ e.readField(value,v,"id",&MapGeneration::AtlasRegion::id); e.readField(value,v,"width",&MapGeneration::AtlasRegion::width); e.readField(value,v,"height",&MapGeneration::AtlasRegion::height); }); }
+std::uint64_t Record<MapGeneration::AtlasRegion>::footprint(Binding &e,const MapGeneration::AtlasRegion&v) { return sizeof(v)+(e.footprint(v.id)-sizeof(v.id)) + (e.footprint(v.width)-sizeof(v.width)) + (e.footprint(v.height)-sizeof(v.height)); }
+void Record<MapGeneration::AtlasRegion>::attach(Binding &e,JSValueConst v) { e.field(v,"id",&MapGeneration::AtlasRegion::id); e.field(v,"width",&MapGeneration::AtlasRegion::width); e.field(v,"height",&MapGeneration::AtlasRegion::height); }
 void registerToolkit5(Binding &e,JSValueConst root) {
  { Script::JSValueOwner objectOwner(e.ctx,JS_NewObject(e.ctx));auto object=objectOwner.get();e.check(object);
 e.overload(object,"StepCosts",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e,JSValueConst,int n,JSValueConst*a)->JSValue { if(n>1)throw TypeMismatch("Expected optional record"); return e.write(n?e.read<MapGeneration::StepCosts>(a[0]):e.defaultRecord<MapGeneration::StepCosts>()); })(e,self,n,a);});
@@ -925,20 +925,25 @@ e.overload(object,"generateHeightField",[&e](JSValueConst self,int n,JSValueCons
 if(JS_SetPropertyStr(e.ctx,root,"Terrain",objectOwner.release())<0)e.fail(); }
  { Script::JSValueOwner objectOwner(e.ctx,JS_NewObject(e.ctx));auto object=objectOwner.get();e.check(object);
 e.overload(object,"AtlasRegion",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e,JSValueConst,int n,JSValueConst*a)->JSValue { if(n>1)throw TypeMismatch("Expected optional record"); return e.write(n?e.read<MapGeneration::AtlasRegion>(a[0]):e.defaultRecord<MapGeneration::AtlasRegion>()); })(e,self,n,a);});
-e.overload(object,"atlasClass",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e, JSValueConst self, int n, JSValueConst *a)->JSValue {
-  if(n<1 || n>1) throw TypeMismatch("Wrong argument count");
-  Argument<unsigned char> arg0(e,a[0]);
-  return e.write(MapGeneration::atlasClass(arg0.get()));
-})(e,self,n,a);});
-e.overload(object,"atlasRiver",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e, JSValueConst self, int n, JSValueConst *a)->JSValue {
-  if(n<1 || n>1) throw TypeMismatch("Wrong argument count");
-  Argument<unsigned char> arg0(e,a[0]);
-  return e.write(MapGeneration::atlasRiver(arg0.get()));
-})(e,self,n,a);});
 e.overload(object,"atlasLand",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e, JSValueConst self, int n, JSValueConst *a)->JSValue {
   if(n<1 || n>1) throw TypeMismatch("Wrong argument count");
   Argument<unsigned char> arg0(e,a[0]);
   return e.write(MapGeneration::atlasLand(arg0.get()));
+})(e,self,n,a);});
+e.overload(object,"atlasElevation",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e, JSValueConst self, int n, JSValueConst *a)->JSValue {
+  if(n<1 || n>1) throw TypeMismatch("Wrong argument count");
+  Argument<unsigned char> arg0(e,a[0]);
+  return e.write(MapGeneration::atlasElevation(arg0.get()));
+})(e,self,n,a);});
+e.overload(object,"atlasRiverRank",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e, JSValueConst self, int n, JSValueConst *a)->JSValue {
+  if(n<1 || n>1) throw TypeMismatch("Wrong argument count");
+  Argument<unsigned char> arg0(e,a[0]);
+  return e.write(MapGeneration::atlasRiverRank(arg0.get()));
+})(e,self,n,a);});
+e.overload(object,"atlasVolcano",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e, JSValueConst self, int n, JSValueConst *a)->JSValue {
+  if(n<1 || n>1) throw TypeMismatch("Wrong argument count");
+  Argument<unsigned char> arg0(e,a[0]);
+  return e.write(MapGeneration::atlasVolcano(arg0.get()));
 })(e,self,n,a);});
 e.overload(object,"atlasRegion",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e, JSValueConst self, int n, JSValueConst *a)->JSValue {
   if(n<1 || n>1) throw TypeMismatch("Wrong argument count");
@@ -946,23 +951,45 @@ e.overload(object,"atlasRegion",[&e](JSValueConst self,int n,JSValueConst*a){ret
   return e.write(MapGeneration::atlasRegion(arg0.get()));
 })(e,self,n,a);});
 e.overload(object,"decodeAtlas",[&e](JSValueConst self,int n,JSValueConst*a){return ([](Binding &e, JSValueConst self, int n, JSValueConst *a)->JSValue {
-  if(n<1 || n>1) throw TypeMismatch("Wrong argument count");
+  if(n<2 || n>2) throw TypeMismatch("Wrong argument count");
   Argument<const MapGeneration::AtlasRegion &> arg0(e,a[0]);
-  return e.write(MapGeneration::decodeAtlas(arg0.get()));
+  Argument<MapGeneration::AtlasLayer> arg1(e,a[1]);
+  return e.write(MapGeneration::decodeAtlas(arg0.get(),arg1.get()));
 })(e,self,n,a);});
+if(JS_SetPropertyStr(e.ctx,object,"kAtlasElevationBands",e.write(MapGeneration::kAtlasElevationBands))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,object,"kAtlasRiverRanks",e.write(MapGeneration::kAtlasRiverRanks))<0)e.fail();
 if(JS_SetPropertyStr(e.ctx,object,"kAtlasRegionCount",e.write(MapGeneration::kAtlasRegionCount))<0)e.fail();
  { Script::JSValueOwner valuesOwner(e.ctx,JS_NewObject(e.ctx));auto values=valuesOwner.get();e.check(values);
 if(JS_SetPropertyStr(e.ctx,values,"Ocean",e.write(MapGeneration::LandClass::Ocean))<0)e.fail();
 if(JS_SetPropertyStr(e.ctx,values,"Lake",e.write(MapGeneration::LandClass::Lake))<0)e.fail();
 if(JS_SetPropertyStr(e.ctx,values,"Plain",e.write(MapGeneration::LandClass::Plain))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Cropland",e.write(MapGeneration::LandClass::Cropland))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Rainforest",e.write(MapGeneration::LandClass::Rainforest))<0)e.fail();
 if(JS_SetPropertyStr(e.ctx,values,"Forest",e.write(MapGeneration::LandClass::Forest))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Taiga",e.write(MapGeneration::LandClass::Taiga))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Savanna",e.write(MapGeneration::LandClass::Savanna))<0)e.fail();
 if(JS_SetPropertyStr(e.ctx,values,"Steppe",e.write(MapGeneration::LandClass::Steppe))<0)e.fail();
-if(JS_SetPropertyStr(e.ctx,values,"Desert",e.write(MapGeneration::LandClass::Desert))<0)e.fail();
-if(JS_SetPropertyStr(e.ctx,values,"Mountain",e.write(MapGeneration::LandClass::Mountain))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Shrubland",e.write(MapGeneration::LandClass::Shrubland))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"SandDesert",e.write(MapGeneration::LandClass::SandDesert))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"RockDesert",e.write(MapGeneration::LandClass::RockDesert))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"SaltFlat",e.write(MapGeneration::LandClass::SaltFlat))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Wetland",e.write(MapGeneration::LandClass::Wetland))<0)e.fail();
 if(JS_SetPropertyStr(e.ctx,values,"Tundra",e.write(MapGeneration::LandClass::Tundra))<0)e.fail();
 if(JS_SetPropertyStr(e.ctx,values,"Ice",e.write(MapGeneration::LandClass::Ice))<0)e.fail();
 if(JS_SetPropertyStr(e.ctx,values,"Count",e.write(MapGeneration::LandClass::Count))<0)e.fail();
 if(JS_SetPropertyStr(e.ctx,object,"LandClass",valuesOwner.release())<0)e.fail(); }
+ { Script::JSValueOwner valuesOwner(e.ctx,JS_NewObject(e.ctx));auto values=valuesOwner.get();e.check(values);
+if(JS_SetPropertyStr(e.ctx,values,"Class",e.write(MapGeneration::AtlasLayer::Class))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Elevation",e.write(MapGeneration::AtlasLayer::Elevation))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Rugged",e.write(MapGeneration::AtlasLayer::Rugged))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Water",e.write(MapGeneration::AtlasLayer::Water))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Count",e.write(MapGeneration::AtlasLayer::Count))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,object,"AtlasLayer",valuesOwner.release())<0)e.fail(); }
+ { Script::JSValueOwner valuesOwner(e.ctx,JS_NewObject(e.ctx));auto values=valuesOwner.get();e.check(values);
+if(JS_SetPropertyStr(e.ctx,values,"Shelf",e.write(MapGeneration::AtlasSea::Shelf))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Slope",e.write(MapGeneration::AtlasSea::Slope))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,values,"Abyss",e.write(MapGeneration::AtlasSea::Abyss))<0)e.fail();
+if(JS_SetPropertyStr(e.ctx,object,"AtlasSea",valuesOwner.release())<0)e.fail(); }
 if(JS_SetPropertyStr(e.ctx,root,"WorldAtlas",objectOwner.release())<0)e.fail(); }
 }
 }

@@ -53,10 +53,15 @@ BiomeKit forest();        // most of the ground under wood, ponds to keep it gro
 // Kinds of real land (WorldAtlas.h), furnished from whatever water the geography gives them: none
 // dig ponds of their own, and each keeps a dry reserve.
 BiomeKit farmland(); // temperate plains: wide wheat fields with woodlots
-BiomeKit woodland(); // rainforest and taiga: wood cover with clearings, few fields
+BiomeKit woodland(); // temperate forest: wood cover with clearings, few fields
 BiomeKit savanna();  // steppe and savanna: sparse crops, more outcrops than groves
 BiomeKit barrens();  // tundra: a little wood, a few outcrops, no fruit
 BiomeKit highland(); // a mountain range: stone scree with gaps to thread, thin fields between
+BiomeKit cropland();   // farmed plains: the widest fields of any land, few trees
+BiomeKit rainforest(); // closed tropical forest: wood nearly everywhere, the most fruit
+BiomeKit taiga();      // boreal forest: wood cover, thin fields, little fruit
+BiomeKit scrub();      // shrubland: sparse crops between bare earth, outcrops
+BiomeKit marsh();      // wetland: wood and wheat on moss between the mud, no stone
 
 /// The kit with its ambient layers scaled to the map's resource amounts (Pipeline.h): the farmland's
 /// wheat and wood shares by theirs, outcrops by stone, groves by fruit, and the cover by what it is
