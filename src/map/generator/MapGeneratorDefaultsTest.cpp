@@ -1081,6 +1081,58 @@ TEST_SUITE("MapGeneratorDefaults")
 		ToolkitChecks::toolkitChecks();
 		puts("PASS toolkit-only geometry, raster, resource and home contracts");
 	}
+	TEST_CASE("Sierpinski Gardens reflects every layout and preserves vacant estates")
+	{
+		DefaultsFixture fixture;
+		MapGeneratorDefaultsTest::globalsInit();
+		GenerationService service;
+		D request;
+		request.setMethodDefaults(GeneratorRegistry::builtins().idOf("sierpinski-gardens"));
+		REQUIRE(request.option("garden-design") == 0);
+		request.seed = 20001;
+		request.wDec = request.hDec = 7;
+		request.nbTeams = 2;
+		std::set<std::uint64_t> layouts;
+		for (int design = 1; design <= 8; ++design)
+		{
+			CAPTURE(design);
+			request.options["garden-design"] = design;
+			Game game(nullptr);
+			const auto result = service.generate(game, request, true);
+			REQUIRE_MESSAGE(bool(result), result.diagnostic());
+			layouts.insert(mapFingerprint(game));
+			const auto &map = game.map;
+			bool mirrored = true;
+			for (int y = 0; y < 128; ++y)
+				for (int x = 0; x < 128; ++x)
+				{
+					const auto &a = map.getResource(x, y);
+					const auto &b = map.getResource(127 - x, y);
+					const auto &c = map.getResource(x, 127 - y);
+					mirrored &=
+						a.type == b.type && a.type == c.type && a.amount == b.amount &&
+						a.amount == c.amount &&
+						map.vertexTerrainAt(x, y) == map.vertexTerrainAt((128 - x) % 128, y) &&
+						map.vertexTerrainAt(x, y) == map.vertexTerrainAt(x, (128 - y) % 128);
+				}
+			REQUIRE(mirrored);
+		}
+		REQUIRE(layouts.size() == 8);
+		request.nbTeams = 3;
+		request.options["garden-design"] = 0;
+		Game random(nullptr), explicitDesign(nullptr);
+		REQUIRE(service.generate(random, request, true));
+		request.options["garden-design"] = GenerationContext::choiceFromSeed(
+			request.seed, "gardens-layout", {1, 2, 3, 4, 5, 6, 7, 8});
+		REQUIRE(service.generate(explicitDesign, request, true));
+		REQUIRE(mapFingerprint(random) == mapFingerprint(explicitDesign));
+		request.nbTeams = 8;
+		REQUIRE(!request.definition().validateRequest(request).empty());
+		request.wDec = 8;
+		Game full(nullptr);
+		REQUIRE(service.generate(full, request, true));
+	}
+
 	TEST_CASE("Random designs match explicit generated worlds on rectangles [slow]")
 	{
 		DefaultsFixture fixture;

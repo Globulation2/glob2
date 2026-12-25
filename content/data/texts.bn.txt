@@ -7302,3 +7302,33 @@ MCP সার্ভার চালু করুন
 
 [settings Close the game]
 
+[Garden design]
+বাগানের নকশা
+[Fractal complexity]
+ফ্র্যাক্টালের জটিলতা
+[Sanctuary size]
+পবিত্র স্থানের আকার
+[Water abundance]
+জলের প্রাচুর্য
+[Avenue width]
+রাজপথের প্রস্থ
+[Garden density]
+বাগানের ঘনত্ব
+[Fortification]
+দুর্গপ্রাচীর
+[Royal Gardens]
+রাজকীয় বাগান
+[Water Gardens]
+জলবাগান
+[Terraced Gardens]
+ধাপযুক্ত বাগান
+[Orchard Gardens]
+ফলের বাগান
+[Labyrinth Gardens]
+গোলকধাঁধার বাগান
+[Sunken Gardens]
+নিচু বাগান
+[Promenade Gardens]
+বিহার উদ্যান
+[Mosaic Gardens]
+মোজাইক বাগান

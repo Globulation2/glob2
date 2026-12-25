@@ -378,6 +378,78 @@ std::vector<unsigned char> topShare(const std::vector<int> &value,
 	return mask;
 }
 
+// Every swarm, then every worker, from colony 0's choices mapped by each colony's symmetry:
+// its footprint centred on its home corner (the image of a footprint needs its own top-left
+// anchor, since a turn or mirror moves which corner is top-left), and a random choice of the
+// free tiles touching it.
+bool placeOrbitSettlements(GenerationWorld &game, GenerationContext &context, const Symmetry &s,
+						   int homeU, int homeV)
+{
+	context.stage = "settlement";
+	GenerationMap &map = game.map;
+	const int w = s.width, h = s.height;
+	const GenerationBuildingType startingType = game.startingBuildingType();
+	const int type = startingType.typeNum;
+	const GenerationBuildingType *swarm = startingType ? &startingType : nullptr;
+	if (!swarm || !swarm->runtimeAvailable)
+	{
+		context.detail = "catalog has no available starting building";
+		return false;
+	}
+	const int x0 = homeU - swarm->width / 2, y0 = homeV - swarm->height / 2;
+	std::vector<GenerationBuilding> buildings;
+	for (int team = 0; team < s.order(); ++team)
+	{
+		const auto [x, y] = s.anchor(team, x0, y0, swarm->width, swarm->height);
+		const GenerationBuilding building = game.checkRoomForBuilding(x, y, *swarm, team)
+												? game.addBuilding(x, y, type, team, 1, 0)
+												: GenerationBuilding{};
+		if (!building)
+		{
+			context.detail = "Colony " + std::to_string(team) + ": the swarm does not fit its home";
+			return false;
+		}
+		buildings.push_back(building);
+	}
+	std::vector<std::pair<int, int>> ring;
+	for (int dy = -1; dy <= swarm->height; ++dy)
+		for (int dx = -1; dx <= swarm->width; ++dx)
+		{
+			if (dx >= 0 && dx < swarm->width && dy >= 0 && dy < swarm->height)
+				continue;
+			const int x = wrap(x0 + dx, w), y = wrap(y0 + dy, h);
+			if (map.isFreeForGroundUnit(x, y, false, teamNumberToMask(0)))
+				ring.emplace_back(x, y);
+		}
+	const int workers = context.request.nbWorkers;
+	if (int(ring.size()) < workers)
+	{
+		context.detail = "need " + std::to_string(workers) + " worker tiles; found " +
+						 std::to_string(ring.size());
+		return false;
+	}
+	for (int i = 0; i < workers; ++i)
+		std::swap(ring[size_t(i)], ring[size_t(i) + context.bounded("starts", ring.size() - i)]);
+	for (int team = 0; team < s.order(); ++team)
+	{
+		for (int i = 0; i < workers; ++i)
+		{
+			const int tile = s.tile(team, ring[size_t(i)].first, ring[size_t(i)].second);
+			if (!game.addWorker(powerOfTwoRemainder(tile, w), tile / w, team))
+			{
+				context.detail = "Colony " + std::to_string(team) + ": worker placement failed";
+				return false;
+			}
+		}
+		game.setTeamStart(team, buildings[size_t(team)].posX, buildings[size_t(team)].posY,
+						  GenerationTeamStart::FromSwarm);
+		context.bootX[team] = game.teamStart(team).x;
+		context.bootY[team] = game.teamStart(team).y;
+		game.finishTeam(team);
+	}
+	return true;
+}
+
 bool equaliseDeposits(GenerationMap &map, const Symmetry &s, std::string &detail)
 {
 	const int w = s.width, h = s.height;

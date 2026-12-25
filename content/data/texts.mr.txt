@@ -7302,3 +7302,33 @@ MCP सर्व्हर सक्षम करा
 
 [settings Close the game]
 
+[Garden design]
+बागेची रचना
+[Fractal complexity]
+फ्रॅक्टल गुंतागुंत
+[Sanctuary size]
+पवित्र स्थळाचा आकार
+[Water abundance]
+पाण्याचे प्रमाण
+[Avenue width]
+रस्त्याची रुंदी
+[Garden density]
+बागेची घनता
+[Fortification]
+तटबंदी
+[Royal Gardens]
+राजेशाही बागा
+[Water Gardens]
+जल उद्याने
+[Terraced Gardens]
+पायऱ्यांच्या बागा
+[Orchard Gardens]
+फळबागा
+[Labyrinth Gardens]
+भूलभुलैया बागा
+[Sunken Gardens]
+खोलगट बागा
+[Promenade Gardens]
+फेरफटक्याच्या बागा
+[Mosaic Gardens]
+मोझॅक बागा

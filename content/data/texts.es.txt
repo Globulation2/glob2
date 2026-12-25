@@ -7302,3 +7302,33 @@ Suelo de tundra
 
 [settings Close the game]
 
+[Garden design]
+Diseño del jardín
+[Fractal complexity]
+Complejidad fractal
+[Sanctuary size]
+Tamaño del santuario
+[Water abundance]
+Abundancia de agua
+[Avenue width]
+Anchura de avenidas
+[Garden density]
+Densidad del jardín
+[Fortification]
+Fortificación
+[Royal Gardens]
+Jardines reales
+[Water Gardens]
+Jardines acuáticos
+[Terraced Gardens]
+Jardines en terrazas
+[Orchard Gardens]
+Huertos frutales
+[Labyrinth Gardens]
+Jardines laberínticos
+[Sunken Gardens]
+Jardines hundidos
+[Promenade Gardens]
+Jardines de paseo
+[Mosaic Gardens]
+Jardines de mosaico

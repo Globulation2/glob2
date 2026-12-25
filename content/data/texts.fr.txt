@@ -7302,3 +7302,33 @@ Sol de toundra
 
 [settings Close the game]
 
+[Garden design]
+Plan du jardin
+[Fractal complexity]
+Complexité fractale
+[Sanctuary size]
+Taille du sanctuaire
+[Water abundance]
+Abondance en eau
+[Avenue width]
+Largeur des allées
+[Garden density]
+Densité du jardin
+[Fortification]
+Fortifications
+[Royal Gardens]
+Jardins royaux
+[Water Gardens]
+Jardins aquatiques
+[Terraced Gardens]
+Jardins en terrasses
+[Orchard Gardens]
+Vergers
+[Labyrinth Gardens]
+Jardins labyrinthiques
+[Sunken Gardens]
+Jardins en contrebas
+[Promenade Gardens]
+Jardins de promenade
+[Mosaic Gardens]
+Jardins en mosaïque

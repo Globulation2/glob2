@@ -7302,3 +7302,33 @@ Toendrabodem
 
 [settings Close the game]
 
+[Garden design]
+Tuinontwerp
+[Fractal complexity]
+Fractale complexiteit
+[Sanctuary size]
+Grootte heiligdom
+[Water abundance]
+Hoeveelheid water
+[Avenue width]
+Laanbreedte
+[Garden density]
+Tuindichtheid
+[Fortification]
+Versterking
+[Royal Gardens]
+Koninklijke tuinen
+[Water Gardens]
+Watertuinen
+[Terraced Gardens]
+Terrastuinen
+[Orchard Gardens]
+Boomgaarden
+[Labyrinth Gardens]
+Doolhoftuinen
+[Sunken Gardens]
+Verdiepte tuinen
+[Promenade Gardens]
+Wandeltuinen
+[Mosaic Gardens]
+Mozaïektuinen

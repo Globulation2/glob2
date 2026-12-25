@@ -7302,3 +7302,33 @@ AI
 
 [settings Close the game]
 
+[Garden design]
+花园布局
+[Fractal complexity]
+分形复杂度
+[Sanctuary size]
+圣地大小
+[Water abundance]
+水量
+[Avenue width]
+大道宽度
+[Garden density]
+花园密度
+[Fortification]
+防御工事
+[Royal Gardens]
+皇家花园
+[Water Gardens]
+水上花园
+[Terraced Gardens]
+梯田花园
+[Orchard Gardens]
+果园
+[Labyrinth Gardens]
+迷宫花园
+[Sunken Gardens]
+下沉式花园
+[Promenade Gardens]
+步道花园
+[Mosaic Gardens]
+镶嵌花园

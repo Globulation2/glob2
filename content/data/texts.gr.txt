@@ -7302,3 +7302,33 @@ CPU (αυτόματα)
 
 [settings Close the game]
 
+[Garden design]
+Σχέδιο κήπου
+[Fractal complexity]
+Πολυπλοκότητα φράκταλ
+[Sanctuary size]
+Μέγεθος ιερού
+[Water abundance]
+Αφθονία νερού
+[Avenue width]
+Πλάτος λεωφόρων
+[Garden density]
+Πυκνότητα κήπου
+[Fortification]
+Οχύρωση
+[Royal Gardens]
+Βασιλικοί κήποι
+[Water Gardens]
+Υδάτινοι κήποι
+[Terraced Gardens]
+Κλιμακωτοί κήποι
+[Orchard Gardens]
+Οπωρώνες
+[Labyrinth Gardens]
+Κήποι λαβύρινθοι
+[Sunken Gardens]
+Βυθισμένοι κήποι
+[Promenade Gardens]
+Κήποι περιπάτου
+[Mosaic Gardens]
+Ψηφιδωτοί κήποι

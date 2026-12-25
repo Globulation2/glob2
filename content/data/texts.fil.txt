@@ -7302,3 +7302,33 @@ Lupang tundra
 
 [settings Close the game]
 
+[Garden design]
+Disenyo ng hardin
+[Fractal complexity]
+Pagkakumplikado ng fractal
+[Sanctuary size]
+Laki ng santuwaryo
+[Water abundance]
+Dami ng tubig
+[Avenue width]
+Lapad ng abenida
+[Garden density]
+Kapal ng tanim
+[Fortification]
+Kutà
+[Royal Gardens]
+Mga hardin ng hari
+[Water Gardens]
+Mga hardin ng tubig
+[Terraced Gardens]
+Mga harding hagdan-hagdan
+[Orchard Gardens]
+Mga halamanan ng prutas
+[Labyrinth Gardens]
+Mga harding labirinto
+[Sunken Gardens]
+Mga harding mababa
+[Promenade Gardens]
+Mga harding pasyalan
+[Mosaic Gardens]
+Mga harding mosaiko

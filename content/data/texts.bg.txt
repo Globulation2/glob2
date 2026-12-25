@@ -7302,3 +7302,33 @@ MCP сървър
 
 [settings Close the game]
 
+[Garden design]
+План на градината
+[Fractal complexity]
+Сложност на фрактала
+[Sanctuary size]
+Размер на светилището
+[Water abundance]
+Количество вода
+[Avenue width]
+Ширина на алеите
+[Garden density]
+Гъстота на градината
+[Fortification]
+Укрепления
+[Royal Gardens]
+Кралски градини
+[Water Gardens]
+Водни градини
+[Terraced Gardens]
+Терасовидни градини
+[Orchard Gardens]
+Овощни градини
+[Labyrinth Gardens]
+Градини лабиринти
+[Sunken Gardens]
+Вкопани градини
+[Promenade Gardens]
+Градини с алеи
+[Mosaic Gardens]
+Мозаечни градини

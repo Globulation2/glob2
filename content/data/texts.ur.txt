@@ -7302,3 +7302,33 @@ MCP سرور چالو کریں
 
 [settings Close the game]
 
+[Garden design]
+باغ کا نقشہ
+[Fractal complexity]
+فریکٹل کی پیچیدگی
+[Sanctuary size]
+مقدس مقام کا حجم
+[Water abundance]
+پانی کی فراوانی
+[Avenue width]
+شاہراہ کی چوڑائی
+[Garden density]
+باغ کی گنجانی
+[Fortification]
+قلعہ بندی
+[Royal Gardens]
+شاہی باغات
+[Water Gardens]
+آبی باغات
+[Terraced Gardens]
+زینہ دار باغات
+[Orchard Gardens]
+پھلوں کے باغات
+[Labyrinth Gardens]
+بھول بھلیوں کے باغات
+[Sunken Gardens]
+نشیبی باغات
+[Promenade Gardens]
+سیرگاہیں
+[Mosaic Gardens]
+موزیک باغات

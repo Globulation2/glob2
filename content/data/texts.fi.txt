@@ -7302,3 +7302,33 @@ Tundramaa
 
 [settings Close the game]
 
+[Garden design]
+Puutarhan tyyli
+[Fractal complexity]
+Fraktaalin monimutkaisuus
+[Sanctuary size]
+Pyhäkön koko
+[Water abundance]
+Veden määrä
+[Avenue width]
+Puistokadun leveys
+[Garden density]
+Puutarhan tiheys
+[Fortification]
+Linnoitus
+[Royal Gardens]
+Kuninkaalliset puutarhat
+[Water Gardens]
+Vesipuutarhat
+[Terraced Gardens]
+Terassipuutarhat
+[Orchard Gardens]
+Hedelmätarhat
+[Labyrinth Gardens]
+Sokkelopuutarhat
+[Sunken Gardens]
+Upotetut puutarhat
+[Promenade Gardens]
+Kävelypuutarhat
+[Mosaic Gardens]
+Mosaiikkipuutarhat

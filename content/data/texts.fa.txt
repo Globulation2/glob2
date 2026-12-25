@@ -7302,3 +7302,33 @@ Discord باز شد. هر زمان بخواهید می‌توانید به با�
 
 [settings Close the game]
 
+[Garden design]
+طراحی باغ
+[Fractal complexity]
+پیچیدگی فراکتال
+[Sanctuary size]
+اندازهٔ پناهگاه
+[Water abundance]
+فراوانی آب
+[Avenue width]
+پهنای خیابان
+[Garden density]
+تراکم باغ
+[Fortification]
+استحکامات
+[Royal Gardens]
+باغ‌های سلطنتی
+[Water Gardens]
+باغ‌های آبی
+[Terraced Gardens]
+باغ‌های پلکانی
+[Orchard Gardens]
+باغ‌های میوه
+[Labyrinth Gardens]
+باغ‌های هزارتو
+[Sunken Gardens]
+باغ‌های گود
+[Promenade Gardens]
+باغ‌های گردشگاه
+[Mosaic Gardens]
+باغ‌های موزاییکی

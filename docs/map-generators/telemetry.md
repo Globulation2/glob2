@@ -101,7 +101,13 @@ The `MapGeneratorDefaults` suite exercises typed values, bounds, disabled collec
 
 ## Fractal generator records
 
-`fractal.homes.*` reports bounded-search attempts, candidate/fitted counts, optional spare modules,
+Gardens revision 11 records the resolved `sierpinski.layout`, the number of
+`sierpinski.estates` including vacant ones, `sierpinski.crossing-pairs.requested`
+and the requested and achieved carpet depth under `sierpinski.depth.*`.
+`sierpinski.sanctuary.layers` counts playable island layers separately.
+A `sierpinski.sanctuary` fallback explains an early stop.
+
+For Hilbert River, `fractal.homes.*` reports bounded-search attempts, candidate/fitted counts, optional spare modules,
 and the site omitted after finished-world scoring. Search relaxation is always zero;
 Hilbert emits a search batch for every attempted uniform order. `fractal.home.*` subjects are stable
 home-site indices, not team indices; `home.team` records the later random deal. Frontages
@@ -114,17 +120,13 @@ and swimming use the engine's corresponding hard-space predicates.
 `fractal.crossing.*` subjects are candidate IDs; benefits are graph-distance reductions
 at selection time. `fractal.crossings.*` counts are per selector invocation: Hilbert emits
 one mandatory batch followed by an optional batch. Sum counts across batches within a
-map; do not treat their mean as the map's bridge count. Gardens counts opposing pairs.
-`local-shortfall` and `major-shortfall` are unspent optional budgets, not silently omitted
-mandatory connectivity. `sierpinski.depth.*`, `sierpinski.regions.*`, `hilbert.depth.*`, and
-`hilbert.orientation` explain achieved geometry. `*.bank-farms.proposed/placed` exposes
-actual farm omissions. `sierpinski.crossings.square-axes` counts axes (0–2) with at least
-one legal square causeway; `angled-fallback` is 1 only when that falls short of the pairs
-requested and the angled search ran; `blocked-approaches` and `legal-candidates` count its
-proposals. `hilbert.crossings.extra-samples` is 1 when no midpoint court fitted and interior
+map; do not treat their mean as the map's bridge count.
+`local-shortfall` and `major-shortfall` count unused optional crossings.
+`hilbert.depth.*` and `hilbert.orientation` describe the geometry.
+`hilbert.crossings.extra-samples` is 1 when no midpoint court fitted and interior
 fractions were tried.
 
-The shared finishing stages report what they laid: `fractal.beds.*` (pools placed, water and
+Hilbert’s finishing stages report what they laid: `fractal.beds.*` (pools placed, water and
 crop tiles), `fractal.paths.*` (features to join, path edges drawn, sand tiles laid, and
 `unjoined-groups`, the number of path-tree components left over after crossing landings are
 linked), `fractal.shore-wheat.*` (spots and planted tiles), `fractal.ambient.deposit-tiles`

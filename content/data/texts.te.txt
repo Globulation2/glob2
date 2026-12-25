@@ -7302,3 +7302,33 @@ GL మాత్రమే
 
 [settings Close the game]
 
+[Garden design]
+తోట రూపకల్పన
+[Fractal complexity]
+ఫ్రాక్టల్ సంక్లిష్టత
+[Sanctuary size]
+పవిత్ర స్థలం పరిమాణం
+[Water abundance]
+నీటి సమృద్ధి
+[Avenue width]
+ప్రధాన దారి వెడల్పు
+[Garden density]
+తోట సాంద్రత
+[Fortification]
+కోట గోడలు
+[Royal Gardens]
+రాజ తోటలు
+[Water Gardens]
+జల తోటలు
+[Terraced Gardens]
+మెట్ల తోటలు
+[Orchard Gardens]
+పండ్ల తోటలు
+[Labyrinth Gardens]
+చిక్కుదారుల తోటలు
+[Sunken Gardens]
+లోతట్టు తోటలు
+[Promenade Gardens]
+నడక తోటలు
+[Mosaic Gardens]
+మొజాయిక్ తోటలు

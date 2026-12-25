@@ -7302,3 +7302,33 @@ Tundrajord
 
 [settings Close the game]
 
+[Garden design]
+Havedesign
+[Fractal complexity]
+Fraktal kompleksitet
+[Sanctuary size]
+Helligdommens størrelse
+[Water abundance]
+Vandmængde
+[Avenue width]
+Allébredde
+[Garden density]
+Havens tæthed
+[Fortification]
+Befæstning
+[Royal Gardens]
+Kongelige haver
+[Water Gardens]
+Vandhaver
+[Terraced Gardens]
+Terrassehaver
+[Orchard Gardens]
+Frugthaver
+[Labyrinth Gardens]
+Labyrinthaver
+[Sunken Gardens]
+Nedsænkede haver
+[Promenade Gardens]
+Promenadehaver
+[Mosaic Gardens]
+Mosaikhaver

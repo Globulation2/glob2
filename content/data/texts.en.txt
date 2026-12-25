@@ -7302,3 +7302,33 @@ Test crash report
 The game closes now, as it would after a crash. When it starts again, it offers the crash report.
 [settings Close the game]
 Close the game
+[Garden design]
+Garden design
+[Fractal complexity]
+Fractal complexity
+[Sanctuary size]
+Sanctuary size
+[Water abundance]
+Water abundance
+[Avenue width]
+Avenue width
+[Garden density]
+Garden density
+[Fortification]
+Fortification
+[Royal Gardens]
+Royal Gardens
+[Water Gardens]
+Water Gardens
+[Terraced Gardens]
+Terraced Gardens
+[Orchard Gardens]
+Orchard Gardens
+[Labyrinth Gardens]
+Labyrinth Gardens
+[Sunken Gardens]
+Sunken Gardens
+[Promenade Gardens]
+Promenade Gardens
+[Mosaic Gardens]
+Mosaic Gardens

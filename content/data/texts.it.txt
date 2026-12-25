@@ -7302,3 +7302,33 @@ Terreno di tundra
 
 [settings Close the game]
 
+[Garden design]
+Disegno del giardino
+[Fractal complexity]
+Complessità frattale
+[Sanctuary size]
+Dimensione del santuario
+[Water abundance]
+Abbondanza d'acqua
+[Avenue width]
+Larghezza dei viali
+[Garden density]
+Densità del giardino
+[Fortification]
+Fortificazione
+[Royal Gardens]
+Giardini reali
+[Water Gardens]
+Giardini acquatici
+[Terraced Gardens]
+Giardini terrazzati
+[Orchard Gardens]
+Frutteti
+[Labyrinth Gardens]
+Giardini a labirinto
+[Sunken Gardens]
+Giardini ribassati
+[Promenade Gardens]
+Giardini dei viali
+[Mosaic Gardens]
+Giardini a mosaico

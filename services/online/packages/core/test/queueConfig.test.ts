@@ -11,6 +11,11 @@ import {
 } from '../src/index.ts';
 
 describe('queue config', () => {
+  it('offers Sierpinski Gardens revision 11 for duels only', () => {
+    const id = 'sierpinski-gardens';
+    expect(defaultMapPool('1v1').find((m) => m.generatorId === id)?.revision).toBe(11);
+    expect(defaultMapPool('2v2').some((m) => m.generatorId === id)).toBe(false);
+  });
   it('serves the current Even Ground revision in every queue mode', () => {
     for (const mode of ['1v1', '2v2'] as const) {
       expect(defaultMapPool(mode).find((m) => m.generatorId === 'even-ground')?.revision).toBe(5);

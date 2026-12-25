@@ -7302,3 +7302,33 @@ Tundramark
 
 [settings Close the game]
 
+[Garden design]
+Trädgårdsdesign
+[Fractal complexity]
+Fraktal komplexitet
+[Sanctuary size]
+Helgedomens storlek
+[Water abundance]
+Vattenmängd
+[Avenue width]
+Allébredd
+[Garden density]
+Trädgårdstäthet
+[Fortification]
+Befästning
+[Royal Gardens]
+Kungliga trädgårdar
+[Water Gardens]
+Vattenträdgårdar
+[Terraced Gardens]
+Terrassträdgårdar
+[Orchard Gardens]
+Fruktträdgårdar
+[Labyrinth Gardens]
+Labyrintträdgårdar
+[Sunken Gardens]
+Nedsänkta trädgårdar
+[Promenade Gardens]
+Promenadträdgårdar
+[Mosaic Gardens]
+Mosaikträdgårdar

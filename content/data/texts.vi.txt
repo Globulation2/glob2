@@ -7302,3 +7302,33 @@ AI cho mọi thuộc địa do máy tính điều khiển
 
 [settings Close the game]
 
+[Garden design]
+Thiết kế vườn
+[Fractal complexity]
+Độ phức tạp phân dạng
+[Sanctuary size]
+Kích thước thánh địa
+[Water abundance]
+Lượng nước
+[Avenue width]
+Độ rộng đại lộ
+[Garden density]
+Mật độ vườn
+[Fortification]
+Công sự
+[Royal Gardens]
+Vườn hoàng gia
+[Water Gardens]
+Vườn nước
+[Terraced Gardens]
+Vườn bậc thang
+[Orchard Gardens]
+Vườn cây ăn quả
+[Labyrinth Gardens]
+Vườn mê cung
+[Sunken Gardens]
+Vườn trũng
+[Promenade Gardens]
+Vườn dạo bộ
+[Mosaic Gardens]
+Vườn khảm

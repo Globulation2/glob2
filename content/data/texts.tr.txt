@@ -7302,3 +7302,33 @@ Tundra toprağı
 
 [settings Close the game]
 
+[Garden design]
+Bahçe tasarımı
+[Fractal complexity]
+Fraktal karmaşıklığı
+[Sanctuary size]
+Kutsal alan boyutu
+[Water abundance]
+Su bolluğu
+[Avenue width]
+Cadde genişliği
+[Garden density]
+Bahçe yoğunluğu
+[Fortification]
+Tahkimat
+[Royal Gardens]
+Kraliyet bahçeleri
+[Water Gardens]
+Su bahçeleri
+[Terraced Gardens]
+Teraslı bahçeler
+[Orchard Gardens]
+Meyve bahçeleri
+[Labyrinth Gardens]
+Labirent bahçeleri
+[Sunken Gardens]
+Çukur bahçeler
+[Promenade Gardens]
+Gezinti bahçeleri
+[Mosaic Gardens]
+Mozaik bahçeler
