@@ -92,6 +92,9 @@ constexpr int kPaddockWheat = 72;
 // turns hungry more than about 88 tiles from food dies on the road, and homes farther apart than
 // that fight a war of stragglers that no one wins.
 constexpr int kRivalWalk = 85, kRivalNearest = 60;
+// A rival within this walk is in striking range. Homes with two such rivals ended four-AI games
+// with half the units of homes with one, so the count is kept equal before anything else.
+constexpr int kRivalReach = 110, kUnevenRivals = 20000;
 // A wheat field's ridge and furrow: loam strips this many vertices wide, parted by bare baulks.
 constexpr int kRidge = 6, kBaulk = 4, kHeadland = 4, kStackyard = 5;
 
@@ -603,8 +606,9 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 			if (homeable[cell])
 				distance[cell] = stepsFrom(t, tileMask(t, {origins[cell]}), walkable);
 		}
-		// Lower is better.
-		const auto cost = [&](const std::vector<int> &sites)
+		// Lower is better. The plan is everything but the sampled territory, which costs a flood
+		// sum to read.
+		const auto plan = [&](const std::vector<int> &sites)
 		{
 			if (teams == 1)
 				return 0;
@@ -617,7 +621,7 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 					if (a != b)
 						nearest = std::min(nearest, walk[a][b]);
 				for (int b : sites)
-					near += a != b && walk[a][b] <= nearest + nearest / 5;
+					near += a != b && walk[a][b] <= kRivalReach;
 				offTarget += std::abs(nearest - kRivalWalk);
 				walkMin = std::min(walkMin, nearest);
 				walkMax = std::max(walkMax, nearest);
@@ -643,16 +647,25 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 					free += step.edge >= 0 && !spoken[step.cell] && !brookField[step.cell];
 				hemmed += std::max(0, 2 - free);
 			}
-			const HomeScore score = scoreHomes(distance, origins, samples, sites);
-			return hemmed * 6000 + offTarget * 100 / teams + (walkMax - walkMin) * 60 + (meadowMax - meadowMin) * 4000 + (nearMax - nearMin) * 2500 +
-				   (10000 - score[1]) / 4;
+			return hemmed * 6000 + offTarget * 100 / teams + (walkMax - walkMin) * 60 +
+				   (meadowMax - meadowMin) * 4000 + (nearMax - nearMin) * kUnevenRivals;
+		};
+		const auto cost = [&](const std::vector<int> &sites)
+		{
+			return teams == 1 ? 0
+							  : plan(sites) +
+									(10000 - scoreHomes(distance, origins, samples, sites)[1]) / 4;
 		};
 		std::vector<std::vector<int>> candidates;
 		for (int candidateFirst : firsts)
 			candidates.push_back(spreadHomes(g, homeable, candidateFirst, teams));
-		const int clusters = teams == 1 ? 0 : 160;
+		const int clusters = teams == 1 ? 0 : 320;
 		for (int round = 0; round < clusters; ++round)
 		{
+			// Every other cluster takes any field within a rival's reach, not only the nearest to
+			// the target walk: the tight ones grow as chains, whose middle homes have two rivals
+			// in reach and whose ends have one.
+			const bool loose = round % 2 == 1;
 			std::vector<int> sites{firsts[c.bounded("hedgerow-homes", std::uint32_t(firsts.size()))]};
 			while (int(sites.size()) < teams)
 			{
@@ -666,7 +679,7 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 						nearest = std::min(nearest, walk[cell][site]);
 					if (nearest < kRivalNearest)
 						continue;
-					const int off = std::abs(nearest - kRivalWalk) / 8;
+					const int off = loose ? (nearest > kRivalReach) : std::abs(nearest - kRivalWalk) / 8;
 					if (off < best)
 					{
 						best = off;
@@ -680,6 +693,40 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 				sites.push_back(next[c.bounded("hedgerow-homes", std::uint32_t(next.size()))]);
 			}
 			candidates.push_back(std::move(sites));
+		}
+		// Each arrangement that fits is improved a home at a time: the move to another field that
+		// most lowers the plan, until none does. Greedy clusters alone left chains.
+		for (std::vector<int> &candidate : candidates)
+		{
+			if (teams == 1 || !fits(candidate))
+				continue;
+			int current = plan(candidate);
+			for (int pass = 0; pass < 2 * teams; ++pass)
+			{
+				int bestMove = current, bestSlot = -1, bestCell = -1;
+				for (int slot = 0; slot < teams; ++slot)
+				{
+					const int was = candidate[slot];
+					for (int cell : firsts)
+					{
+						if (std::find(candidate.begin(), candidate.end(), cell) != candidate.end())
+							continue;
+						candidate[slot] = cell;
+						if (fits(candidate))
+							if (const int moved = plan(candidate); moved < bestMove)
+							{
+								bestMove = moved;
+								bestSlot = slot;
+								bestCell = cell;
+							}
+					}
+					candidate[slot] = was;
+				}
+				if (bestSlot < 0)
+					break;
+				candidate[bestSlot] = bestCell;
+				current = bestMove;
+			}
 		}
 		int bestCost = INT_MAX;
 		for (const std::vector<int> &candidate : candidates)
@@ -706,13 +753,18 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 				return L;
 			}
 		}
-		int nearestMin = INT_MAX, nearestMax = 0;
+		int nearestMin = INT_MAX, nearestMax = 0, reachMin = INT_MAX, reachMax = 0;
 		for (int a : L.starts)
 		{
-			int nearest = INT_MAX;
+			int nearest = INT_MAX, reach = 0;
 			for (int b : L.starts)
 				if (a != b)
+				{
 					nearest = std::min(nearest, walk[a][b]);
+					reach += walk[a][b] <= kRivalReach;
+				}
+			reachMin = std::min(reachMin, reach);
+			reachMax = std::max(reachMax, reach);
 			if (teams > 1)
 			{
 				nearestMin = std::min(nearestMin, nearest);
@@ -724,6 +776,8 @@ Layout layout(const GenerationRequest &r, GenerationContext &c, bool withBrook)
 			const HomeScore score = scoreHomes(distance, origins, samples, L.starts);
 			L.telemetry.measure("hedgerow.homes.rival-walk.least", nearestMin);
 			L.telemetry.measure("hedgerow.homes.rival-walk.most", nearestMax);
+			L.telemetry.measure("hedgerow.homes.rivals-in-reach.least", reachMin);
+			L.telemetry.measure("hedgerow.homes.rivals-in-reach.most", reachMax);
 			L.telemetry.measure("hedgerow.homes.selected-sampled-territory-ratio", score[1] / 10000.0);
 		}
 		dealStarts(c, L.starts);

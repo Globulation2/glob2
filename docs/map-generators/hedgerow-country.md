@@ -65,12 +65,21 @@ writes it, settles the colonies and plants the deposits.
 5. **Homes.** A field can hold a farmstead when its 35-tile precinct is free of hedge and water
    and the field through its facing gate, its paddock, holds no brook. Walks between fields are
    measured over the field lattice (across an edge, or diagonally over a shared corner).
-   Candidate arrangements are farthest-point spreads and 160 random clusters that add each home
-   at the field whose nearest placed home is closest to 85 steps. No two homes may be nearer than
-   60. The arrangement kept has the least cost: homes hemmed in by other homes' paddocks, walks
-   off the 85-step target, uneven nearest-rival walks, uneven counts of brook meadows and of near
-   neighbours, then sampled walking territory. `hedgerow.homes.rival-walk.least` and `.most`
-   record the result; twelve 256 by 256 four-colony seeds gave 72 to 123, mostly 72 or 73. With
+   Candidate arrangements are farthest-point spreads and 320 random clusters; half add each home
+   at the field whose nearest placed home is closest to 85 steps, half at any field within reach
+   of one. No two homes may be nearer than 60. Each candidate is then improved a home at a time,
+   taking the move that most lowers its cost until none does. The cost puts an equal number of
+   rivals within 110 steps of every home first: the clusters alone grew chains, and over 96
+   mirror games a chain's middle homes, with two rivals in reach, ended with about half the units
+   of its end homes. With the counts even, 15 of 24 four-AI games were decided by tick 90,000
+   (12 of 24 on the chained maps, about one in four before homes were moved closer); the spread
+   between a map's best and worst start over eight mirror games did not narrow, because a pair of
+   close rivals ends with a loser. After that come homes hemmed in by other homes' paddocks, uneven counts of
+   brook meadows, walks off the 85-step target, uneven nearest-rival walks and sampled walking
+   territory. `hedgerow.homes.rivals-in-reach.least` and `.most` and
+   `hedgerow.homes.rival-walk.least` and `.most` record the result. Ten 256 by 256 four-colony
+   seeds all came out even, seven of them as two pairs of rivals; five and six colonies on that
+   size are too crowded to come out even. With
    fewer than three fields per colony the paddocks are dropped (`hedgerow.paddocks.dropped`), and
    a country that fits no arrangement spreads the homes as far as they go
    (`hedgerow.homes.crowded`).
