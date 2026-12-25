@@ -2552,6 +2552,28 @@ Emoji
 亞洲
 [Oceania]
 大洋洲
+[Region]
+地區
+[Mediterranean]
+地中海
+[British Isles]
+不列顛群島
+[Scandinavia]
+斯堪地那維亞
+[Iberia]
+伊比利半島
+[Middle East]
+中東
+[Japan]
+日本
+[Malay Archipelago]
+馬來群島
+[New Zealand]
+紐西蘭
+[India]
+印度
+[Mexico and Central America]
+墨西哥和中美洲
 [Orientation]
 方向
 [Turn to fit]

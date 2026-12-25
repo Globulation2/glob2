@@ -2552,6 +2552,28 @@ Europa
 Asia
 [Oceania]
 Oceania
+[Region]
+Regiune
+[Mediterranean]
+Mediterana
+[British Isles]
+Insulele Britanice
+[Scandinavia]
+Scandinavia
+[Iberia]
+Peninsula Iberică
+[Middle East]
+Orientul Mijlociu
+[Japan]
+Japonia
+[Malay Archipelago]
+Arhipelagul Malaez
+[New Zealand]
+Noua Zeelandă
+[India]
+India
+[Mexico and Central America]
+Mexic și America Centrală
 [Orientation]
 Orientare
 [Turn to fit]

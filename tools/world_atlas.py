@@ -47,6 +47,7 @@ import json
 import math
 import os
 import sys
+import zlib
 import urllib.request
 import zipfile
 
@@ -219,6 +220,121 @@ CONTINENTS = [
     },
 ]
 
+# The sub-regions: famous corners of the continents, each drawn the same way at half the size (a
+# region a tenth of a continent has no more detail in the sources). `ragged` gives the land a cut
+# leaves (a border, the edge of the box) an invented, uneven coast instead of a ruled line;
+# `local_rivers` ranks the region's rivers from its own greatest, so the Thames is to the British
+# Isles what the Missouri is to North America (its greatest rivers are rank 2: a region's rivers
+# are never drawn as wide as a continent's greatest). The cut lines run through straits and along
+# borders, approximately: it is a game map.
+NORTH_OF_CAUCASUS = EUROPE_ASIA + [(24.5, 82.0), (24.5, 34.0)]
+SUBREGIONS = [
+    {
+        # The lands round the sea, to the Alps, the Atlas and the Levant: the box is the cut.
+        "id": "mediterranean", "name": "Mediterranean",
+        "lon": (-10.0, 37.0), "lat": (29.5, 47.0), "exclude": [],
+    },
+    {
+        "id": "british-isles", "name": "British Isles",
+        "lon": (-11.0, 2.5), "lat": (49.8, 61.0),
+        "exclude": [[(-2.5, 49.75), (0.5, 50.2), (1.3, 50.7), (1.7, 51.15), (3.0, 51.6),
+                     (3.0, 48.0), (-2.5, 48.0)]],              # France and Flanders
+    },
+    {
+        # Norway, Sweden, Finland and Denmark: cut at the German border, through the Baltic
+        # south of Bornholm and east of Gotland, up the Gulf of Finland and the Russian border.
+        "id": "scandinavia", "name": "Scandinavia",
+        "lon": (4.0, 32.0), "lat": (54.5, 71.5),
+        "exclude": [[(4.0, 54.95), (8.7, 54.95), (9.45, 54.82), (10.2, 54.75), (10.9, 54.58),
+                     (12.0, 54.45), (13.2, 54.8), (14.2, 54.85), (16.5, 54.85), (18.3, 55.1),
+                     (19.9, 56.5), (20.3, 58.0), (21.3, 59.3), (23.0, 59.5), (24.0, 59.78),
+                     (27.0, 60.05), (27.75, 60.5), (29.2, 61.2), (31.5, 62.9), (30.0, 64.0),
+                     (29.8, 66.0), (29.0, 68.0), (28.6, 69.0), (30.9, 69.6), (31.5, 70.0),
+                     (34.0, 70.5), (34.0, 50.0), (4.0, 50.0)]],
+    },
+    {
+        "id": "iberia", "name": "Iberia",
+        "lon": (-10.0, 4.5), "lat": (35.95, 44.2),
+        "exclude": [
+            [(-1.75, 43.4), (-0.7, 43.0), (0.7, 42.8), (1.7, 42.55), (3.2, 42.47), (5.0, 42.47),
+             (5.0, 46.0), (-1.75, 46.0)],                       # France, along the Pyrenees
+            [(-7.0, 35.95), (-5.3, 35.95), (-2.0, 36.2), (0.5, 36.7), (2.5, 37.2), (5.0, 37.5),
+             (5.0, 34.0), (-7.0, 34.0)],                        # the Maghreb coast
+        ],
+    },
+    {
+        # Anatolia, the Levant, Mesopotamia, Arabia and Iran: cut along the Europe and Africa
+        # divides, down the Caspian's east shore and Iran's eastern border.
+        "id": "middle-east", "name": "Middle East",
+        "lon": (25.5, 63.5), "lat": (12.0, 42.5),
+        "exclude": [
+            NORTH_OF_CAUCASUS,
+            [(24.5, -20.0), (24.5, 32.5)] + AFRICA_ASIA + [(51.6, -20.0)],
+            [(51.5, 43.5), (52.2, 41.5), (52.4, 39.9), (53.2, 38.5), (53.7, 37.4), (54.0, 37.35),
+             (54.8, 37.4), (56.0, 38.1), (57.2, 38.3), (58.5, 37.6), (59.3, 37.5), (61.2, 36.6),
+             (61.1, 35.3), (60.6, 34.3), (60.5, 33.6), (60.85, 31.5), (61.8, 31.3), (60.9, 29.85),
+             (61.9, 28.6), (62.8, 28.2), (63.3, 27.2), (63.2, 26.6), (61.9, 26.2), (61.6, 25.0),
+             (61.6, 10.0), (70.0, 10.0), (70.0, 50.0), (51.5, 50.0)],
+        ],
+    },
+    {
+        "id": "japan", "name": "Japan",
+        "lon": (128.5, 146.0), "lat": (30.0, 45.8),
+        "exclude": [[(120.0, 34.3), (128.5, 34.3), (129.35, 35.0), (129.9, 35.6), (130.3, 37.0),
+                     (130.3, 41.5), (133.5, 42.3), (137.0, 44.5), (139.0, 46.5), (139.0, 50.0),
+                     (120.0, 50.0)]],                           # Korea and the Russian coast
+    },
+    {
+        # Sumatra and the Malay peninsula (cut at 7 N) to the Moluccas and the Philippines.
+        "id": "malay-archipelago", "name": "Malay Archipelago",
+        "lon": (94.5, 130.6), "lat": (-11.1, 20.0),
+        "exclude": [[(90.0, 7.0), (103.5, 7.0), (110.5, 7.5), (110.5, 12.0), (113.0, 17.0),
+                     (117.0, 21.0), (117.0, 25.0), (90.0, 25.0)]],
+    },
+    {
+        "id": "new-zealand", "name": "New Zealand",
+        "lon": (166.0, 179.0), "lat": (-47.5, -34.0), "exclude": [],
+        # Sixteen rivers share its first rank, and drawn together they cut both islands to
+        # ribbons: it keeps the continents' ranking, under which none is drawn.
+        "local_rivers": False,
+    },
+    {
+        # The subcontinent with its wall: cut along Iran's and Afghanistan's borders, north of
+        # the Himalayan crest and down the hills east of Bengal.
+        "id": "india", "name": "India",
+        "lon": (61.0, 93.0), "lat": (5.5, 37.5),
+        "exclude": [[(55.0, 20.0), (61.6, 20.0), (61.6, 25.0), (61.9, 26.2), (63.2, 26.6),
+                     (63.3, 27.2), (62.8, 28.2), (61.9, 28.6), (60.9, 29.85), (66.3, 29.9),
+                     (66.7, 31.2), (69.3, 31.9), (70.0, 33.2), (71.1, 34.1), (71.5, 36.3),
+                     (74.5, 37.1), (78.0, 35.6), (79.5, 33.0), (81.5, 31.0), (86.0, 29.2),
+                     (91.5, 28.6), (95.0, 29.5), (97.5, 28.5), (97.3, 27.5), (95.2, 26.5),
+                     (94.6, 24.5), (93.3, 23.0), (92.6, 21.3), (92.3, 20.3), (93.8, 19.0),
+                     (100.0, 19.0), (100.0, 45.0), (55.0, 45.0)]],
+    },
+    {
+        # Mexico to Panama: cut along the United States border and the Colombian one, and from
+        # Cuba and Jamaica at sea.
+        "id": "central-america", "name": "Mexico and Central America",
+        "lon": (-118.0, -77.0), "lat": (7.0, 33.0),
+        "exclude": [[(-125.0, 32.55), (-117.1, 32.55), (-114.8, 32.5), (-111.0, 31.35),
+                     (-108.2, 31.35), (-106.5, 31.75), (-104.5, 29.6), (-103.2, 29.0),
+                     (-101.4, 29.8), (-99.5, 27.6), (-97.15, 25.95), (-93.0, 25.5), (-88.0, 24.0),
+                     (-86.0, 21.8), (-85.8, 19.5), (-84.0, 17.6), (-81.0, 16.3), (-80.3, 12.5),
+                     (-78.5, 10.2), (-77.3, 8.9), (-77.2, 8.0), (-77.9, 7.2), (-78.5, 6.5),
+                     (-70.0, 6.5), (-70.0, 40.0), (-125.0, 40.0)]],
+    },
+]
+for _spec in SUBREGIONS:
+    _spec.update(ragged=True, scale=0.5)
+    _spec.setdefault("local_rivers", True)
+REGIONS = CONTINENTS + SUBREGIONS
+# How far a ragged cut bites into the land it leaves, as a share of the canvas's longer side, and
+# the size of its bays.
+RAGGED_BITE = 0.03
+RAGGED_BAY = 0.02
+# How far from its land a sub-region's shelf reaches, as a share of the canvas's longer side.
+SHELF_REACH = 0.035
+
 
 # ---------------------------------------------------------------------------------------------
 # Projections. A continent is drawn in an equal-area conic projection (Albers) when it lies well
@@ -341,6 +457,15 @@ class Region:
         self.inside = self.fill([[box(*spec["lon"], *spec["lat"])]])
         for polygon in spec["exclude"]:
             self.inside &= ~self.fill([[polygon]])
+        if spec.get("ragged"):
+            # Smooth noise, the same for a region whatever else changes, decides how far in from
+            # the cut each stretch of the new coast lies.
+            noise = np.random.default_rng(zlib.crc32(spec["id"].encode())).random((64, 64))
+            noise = ndimage.zoom(ndimage.gaussian_filter(noise, 64 * RAGGED_BAY, mode="wrap"),
+                                 (self.h / 64, self.w / 64), order=1, mode="nearest")[:self.h, :self.w]
+            noise = (noise - noise.min()) / max(1e-9, noise.max() - noise.min())
+            depth = ndimage.distance_transform_edt(np.pad(self.inside, 1))[1:-1, 1:-1]
+            self.inside &= depth > noise * RAGGED_BITE * size
         px, py = np.meshgrid(np.arange(self.w) + 0.5, np.arange(self.h) + 0.5)
         lon, lat = self.proj.inverse(px / self.scale + self.ox, py / self.scale + self.oy)
         self.lon = np.where(lon > 180, lon - 360, lon)
@@ -676,6 +801,10 @@ def draw(spec, sources, size):
     to_kept = ndimage.distance_transform_edt(~land)
     to_cut = ndimage.distance_transform_edt(~(world & ~land)) if (world & ~land).any() else np.full(land.shape, np.inf)
     sea[to_cut < to_kept] = SEA_ABYSS
+    if spec.get("ragged"):
+        # A sub-region's frame is drawn close round its land, and a shelf sea as wide as the North
+        # Sea would end at the frame in a ruled line: the shelf reaches only so far from the land.
+        sea[to_kept > SHELF_REACH * size] = SEA_ABYSS
     elevation[wet] = sea[wet]
     elevation[cells == LAKE] = SEA_SHELF
     rugged[wet] = 0
@@ -686,11 +815,19 @@ def draw(spec, sources, size):
     for feature in layers["ne_10m_rivers_lake_centerlines_scale_rank"]:
         props = feature["properties"]
         rank = props.get("scalerank")
-        if props.get("featurecla") != "River" or rank is None or not 1 <= rank <= RIVER_MAX_RANK:
+        if props.get("featurecla") != "River" or rank is None or rank < 1:
             continue
         by_rank.setdefault(int(rank), []).extend(geometry_lines(feature["geometry"]))
-    for rank in sorted(by_rank, reverse=True):
-        flow[region.trace(by_rank[rank]) & ~wet] = rank
+    traced = {rank: region.trace(lines) & ~wet for rank, lines in by_rank.items()}
+    # A sub-region's rivers are ranked from its own greatest: the first rank that runs any real
+    # distance over its land becomes rank 2.
+    first = 1
+    if spec.get("local_rivers"):
+        long_enough = [rank for rank in sorted(traced) if traced[rank].sum() >= size // 8]
+        first = (long_enough[0] if long_enough else 2) - 1
+    for rank in sorted(traced, reverse=True):
+        if max(1, first) <= rank < first + RIVER_MAX_RANK:
+            flow[traced[rank]] = rank - first + 1
     for _name, lon, lat in VOLCANOES:
         cell = region.cell_of(lon, lat)
         if cell is not None and land[cell] and cells[cell] != LAKE:
@@ -770,13 +907,13 @@ def emit_region(directory, spec, raster):
 
 def emit_index(path):
     lines = HEADER + ['#include "WorldAtlas.h"', "namespace MapGeneration", "{"]
-    for spec in CONTINENTS:
+    for spec in REGIONS:
         lines.append("extern const AtlasRegion kAtlas%s;" % symbol(spec))
     lines.append("const AtlasRegion *const kAtlasRegions[] = {")
-    for spec in CONTINENTS:
+    for spec in REGIONS:
         lines.append("\t&kAtlas%s," % symbol(spec))
     lines.append("};")
-    lines.append("const int kAtlasRegionCount = %d;" % len(CONTINENTS))
+    lines.append("const int kAtlasRegionCount = %d;" % len(REGIONS))
     lines.append("} // namespace MapGeneration")
     lines.append("")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -817,14 +954,14 @@ def main():
     args = parser.parse_args()
     sources = (load_layers(args.cache), load_relief(args.cache), load_climate(args.cache),
                load_land_cover(args.cache))
-    for spec in CONTINENTS:
+    for spec in REGIONS:
         if args.only and spec["id"] not in args.only.split(","):
             continue
         print("drawing", spec["name"], file=sys.stderr)
         # Draw once, small, to learn how much of the box the land fills, then again so the land
         # itself, not the box, is `size` cells on its longer side: every region has the same detail.
         probe = draw(spec, sources, 256)["class"]
-        raster = draw(spec, sources, args.size * 256 // max(probe.shape))
+        raster = draw(spec, sources, int(args.size * spec.get("scale", 1.0)) * 256 // max(probe.shape))
         cells = raster["class"]
         counts = np.bincount(cells.ravel(), minlength=len(CLASSES))
         print("  %d x %d; %s; %s" % (

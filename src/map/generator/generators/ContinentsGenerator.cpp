@@ -24,6 +24,7 @@
 #include "Sketch.h"
 #include "TerrainGroupTable.h"
 #include "Territories.h"
+#include "Topology.h"
 #include "Unit.h"
 #include "WorldAtlas.h"
 #include <algorithm>
@@ -233,14 +234,32 @@ constexpr double kIsletMoat = 6;
 constexpr StepCosts kRouteCosts{1, 3, 6, 10, -1};
 constexpr int kRouteRadius = 1;
 
-const char *const kRegionIds[] = {"north-america", "south-america", "africa",
-								  "europe",        "asia",          "oceania"};
-constexpr int kRegions = 6;
+// The regions, in the order of the `continent` control's choices after Random: the six continents,
+// then the sub-regions, appended so a saved setting keeps its meaning. An archipelago's colonies
+// may stand on different islands: nobody walks from Honshu to Hokkaido, and a map of Japan that
+// put every colony on Honshu would not be Japan.
+struct RegionChoice
+{
+	const char *id;
+	bool archipelago;
+};
+constexpr RegionChoice kRegionChoices[] = {
+	{"north-america", false}, {"south-america", false},   {"africa", false},
+	{"europe", false},        {"asia", false},            {"oceania", false},
+	{"mediterranean", false}, {"british-isles", true},    {"scandinavia", false},
+	{"iberia", false},        {"middle-east", false},     {"japan", true},
+	{"malay-archipelago", true}, {"new-zealand", true},   {"india", false},
+	{"central-america", false}};
+constexpr int kRegions = int(sizeof kRegionChoices / sizeof kRegionChoices[0]);
+constexpr int kContinents = 6;
+// The shorter side of the smallest map Random gives a sub-region.
+constexpr int kSubRegionSide = 256;
 
 struct Layout
 {
 	Torus t{1, 1};
 	const AtlasRegion *region = nullptr;
+	bool archipelago = false;           // colonies may stand on different islands
 	RasterFit fit;
 	int footprint = 0;                  // the continent's longer side on the map, in tiles
 	std::vector<unsigned char> corners; // each terrain vertex's LandClass
@@ -372,9 +391,14 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 
 	// The continent: the one asked for, or one drawn from its own stream so the choice never
 	// shifts the draws the rest of the design makes.
+	// Random draws among all the regions on a map with room for a sub-region (they are mostly sea:
+	// in the sweep of 2026-12-24 every refusal was on a map under 256 tiles), among the continents
+	// on a smaller one.
+	const int drawn = std::min(t.w, t.h) >= kSubRegionSide ? kRegions : kContinents;
 	const int which = o.continent > 0 ? std::min(o.continent - 1, kRegions - 1)
-									  : int(context.bounded("continents-choice", kRegions));
-	L.region = atlasRegion(kRegionIds[which]);
+									  : int(context.bounded("continents-choice", drawn));
+	L.region = atlasRegion(kRegionChoices[which].id);
+	L.archipelago = kRegionChoices[which].archipelago;
 	if (!L.region)
 	{
 		L.failure = "The world atlas has no such continent.";
@@ -726,6 +750,32 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 		for (int i : islet.tiles)
 			ground[i] = 0;
 	L.mainland = largestRegion(t, ground, GridNeighbors::Eight);
+	// The ground the colonies are spread over. On an archipelago that is every island with a
+	// colony's catchment of ground, and the spreading counts the sea between them as the swim it
+	// is; elsewhere it is the mainland, by walking.
+	std::vector<unsigned char> spread = walkable;
+	if (L.archipelago)
+	{
+		const std::vector<int> piece = connectedRegions(ground, t.w, t.h, true, GridNeighbors::Eight);
+		std::vector<int> tilesOf;
+		for (int i = 0; i < n; ++i)
+			if (piece[i] >= 0)
+			{
+				if (piece[i] >= int(tilesOf.size()))
+					tilesOf.resize(size_t(piece[i]) + 1, 0);
+				++tilesOf[piece[i]];
+			}
+		const std::vector<unsigned char> sea = pureTiles(beached, t, WATER);
+		int islands = 0;
+		for (int count : tilesOf)
+			islands += count >= kCatchmentFloor;
+		for (int i = 0; i < n; ++i)
+		{
+			L.mainland[i] = piece[i] >= 0 && tilesOf[piece[i]] >= kCatchmentFloor;
+			spread[i] = walkable[i] || sea[i];
+		}
+		context.telemetry.measure("continents.mainland.islands", islands);
+	}
 	context.telemetry.measure("continents.mainland.tiles",
 							  std::count(L.mainland.begin(), L.mainland.end(), 1));
 	// The sites. Room relaxes from kSiteRoom down to the floor until a spread of `teams` sites at
@@ -774,7 +824,7 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 	};
 	// The least walk between any two sites, over walkable ground.
 	const auto spacingOf = [&](const std::vector<int> &sites)
-	{ return closestWalk(t, sites, walkable); };
+	{ return closestWalk(t, sites, spread); };
 	std::vector<unsigned char> candidates;
 	int bestSpacing = -1, bestRoom = 0;
 	bool bestChoosy = false;
@@ -802,7 +852,7 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 				return int(reach.visited.size()) >= kCatchmentFloor;
 			};
 			int rejected = 0;
-			const std::vector<int> sites = farthestSites(t, squares, walkable, teams, context,
+			const std::vector<int> sites = farthestSites(t, squares, spread, teams, context,
 														 "continents-sites", 6, &roomy, &rejected);
 			if (int(sites.size()) < teams)
 				continue;
@@ -1210,11 +1260,22 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	// 200% and stone at 300%, colony 5 walled off again by its own top-up). The second pass is
 	// idle wherever the first still holds.
 	context.stage = "continents routes";
-	const bool routed = openColonyRoutes(map, context, t, kRouteCosts, kRouteRadius);
+	// On an archipelago the sea between islands stays sea: a route is opened only over a colony's
+	// own island (its rivers still forded), never as a ford from Britain to Ireland.
+	std::vector<unsigned char> openSea;
+	if (L.archipelago)
+	{
+		const std::vector<unsigned char> nearRiver = dilate(t, L.river, 1);
+		openSea.assign(size_t(n), 0);
+		for (int i = 0; i < n; ++i)
+			openSea[i] = !map.terrainPropertiesAt(t.remainderX(i), i / t.w).walkable && !nearRiver[i];
+	}
+	const std::vector<unsigned char> *keepSea = L.archipelago ? &openSea : nullptr;
+	const bool routed = openColonyRoutes(map, context, t, kRouteCosts, kRouteRadius, keepSea);
 	context.telemetry.measure("continents.routes.opened", routed);
 	secureStartingCrops(game, context, t);
 	reopenCrampedStarts(game, context, amounts);
-	const bool reopened = openColonyRoutes(map, context, t, kRouteCosts, kRouteRadius);
+	const bool reopened = openColonyRoutes(map, context, t, kRouteCosts, kRouteRadius, keepSea);
 	context.telemetry.measure("continents.routes.reopened", reopened);
 	return true;
 }
@@ -1235,7 +1296,16 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 	for (int y = 0; y < t.h; ++y)
 		if (L.mainland[t.at(0, y)])
 			return "The continent's sea margin has mainland on the map's seam.";
-	return walkFromFirstColony(game.map, context.request.nbTeams, "the continent", "").error;
+	if (!L.archipelago)
+		return walkFromFirstColony(game.map, context.request.nbTeams, "the continent", "").error;
+	// An archipelago's colonies need not walk to each other, but none is out of the game: every
+	// one is reached from the first by walking and swimming.
+	const auto workers = unitTilesByTeam(game.map, context.request.nbTeams);
+	const std::vector<int> swim =
+		stepsFrom(t, tileMask(t, workers.front()), groundUnitTiles(game.map, true));
+	if (const int cut = firstColonyCutOff(swim, workers); cut >= 0)
+		return "Colony " + std::to_string(cut) + " cannot be reached from the first even by swimming.";
+	return "";
 }
 } // namespace
 
@@ -1255,12 +1325,15 @@ GeneratorDefinition continentsDefinition()
 		44,
 		// 33 was Patchwork, retired 2026-09-13 and never reused
 		"Continents",
-		7, // 7: the atlas's second edition (relief, land cover, finer coasts) and the full terrain palette; 6: algae now regrows near any coast, so its best-growing water moved; 3: the dry reserve's fields are dealt patchiest first, not from the top rows
+		8, // 8: ten sub-regions (Random draws among all sixteen on maps of 256 and up) and archipelagos whose colonies stand on different islands; 7: the atlas's second edition (relief, land cover, finer coasts) and the full terrain palette; 6: algae now regrows near any coast, so its best-growing water moved; 3: the dry reserve's fields are dealt patchiest first, not from the top rows
 		false,
 		{GeneratorControl::choice(
-			 "continent", "Continent",
-			 {"Random", "North America", "South America", "Africa", "Europe", "Asia", "Oceania"}, 0)
-			 .withSearchValues({1, 2, 3, 4, 5, 6}),
+			 "continent", "Region",
+			 {"Random", "North America", "South America", "Africa", "Europe", "Asia", "Oceania",
+			  "Mediterranean", "British Isles", "Scandinavia", "Iberia", "Middle East", "Japan",
+			  "Malay Archipelago", "New Zealand", "India", "Mexico and Central America"},
+			 0)
+			 .withSearchValues({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}),
 		 GeneratorControl::choice("orientation", "Orientation", {"Turn to fit", "Upright"}, 0)
 			 .withSearchValues({0, 1}),
 		 GeneratorControl::toggle("mountains", "Mountain ranges", true).withSearchValues({0, 1}),
@@ -1281,5 +1354,5 @@ GeneratorDefinition continentsDefinition()
 		// real coastline (this build's atlas draws Australia and New Zealand), the same kind of
 		// signature Emoji's drawn shapes are tagged novelty for, not a landscape designed for play.
 		{"terrain:natural", "terrain:novelty", "feature:river", "feature:mountains",
-		 "feature:desert", "feature:lakes", "style:wide-open"}};
+		 "feature:desert", "feature:lakes", "feature:islands", "style:wide-open"}};
 }

@@ -2552,6 +2552,28 @@ OpenGL недоступний у цій збірці.
 Азія
 [Oceania]
 Океанія
+[Region]
+Регіон
+[Mediterranean]
+Середземномор’я
+[British Isles]
+Британські острови
+[Scandinavia]
+Скандинавія
+[Iberia]
+Піренейський півострів
+[Middle East]
+Близький Схід
+[Japan]
+Японія
+[Malay Archipelago]
+Малайський архіпелаг
+[New Zealand]
+Нова Зеландія
+[India]
+Індія
+[Mexico and Central America]
+Мексика і Центральна Америка
 [Orientation]
 Орієнтація
 [Turn to fit]

@@ -2554,6 +2554,28 @@ Eropah
 Asia
 [Oceania]
 Oceania
+[Region]
+Rantau
+[Mediterranean]
+Mediterranean
+[British Isles]
+Kepulauan British
+[Scandinavia]
+Scandinavia
+[Iberia]
+Iberia
+[Middle East]
+Timur Tengah
+[Japan]
+Jepun
+[Malay Archipelago]
+Kepulauan Melayu
+[New Zealand]
+New Zealand
+[India]
+India
+[Mexico and Central America]
+Mexico dan Amerika Tengah
 [Orientation]
 Orientasi
 [Turn to fit]

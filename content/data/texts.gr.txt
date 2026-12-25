@@ -2552,6 +2552,28 @@ Emoji
 Ασία
 [Oceania]
 Ωκεανία
+[Region]
+Περιοχή
+[Mediterranean]
+Μεσόγειος
+[British Isles]
+Βρετανικά Νησιά
+[Scandinavia]
+Σκανδιναβία
+[Iberia]
+Ιβηρική Χερσόνησος
+[Middle East]
+Μέση Ανατολή
+[Japan]
+Ιαπωνία
+[Malay Archipelago]
+Μαλαϊκό Αρχιπέλαγος
+[New Zealand]
+Νέα Ζηλανδία
+[India]
+Ινδία
+[Mexico and Central America]
+Μεξικό και Κεντρική Αμερική
 [Orientation]
 Προσανατολισμός
 [Turn to fit]

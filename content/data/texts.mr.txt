@@ -2530,6 +2530,28 @@ HP ≤25/50/75%
 आशिया
 [Oceania]
 ओशेनिया
+[Region]
+प्रदेश
+[Mediterranean]
+भूमध्य प्रदेश
+[British Isles]
+ब्रिटिश बेटे
+[Scandinavia]
+स्कँडिनेव्हिया
+[Iberia]
+आयबेरिया
+[Middle East]
+मध्य पूर्व
+[Japan]
+जपान
+[Malay Archipelago]
+मलय द्वीपसमूह
+[New Zealand]
+न्यू झीलंड
+[India]
+भारत
+[Mexico and Central America]
+मेक्सिको आणि मध्य अमेरिका
 [Orientation]
 अभिमुखता
 [Turn to fit]

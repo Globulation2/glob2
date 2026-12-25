@@ -2552,6 +2552,28 @@ Eurooppa
 Aasia
 [Oceania]
 Oseania
+[Region]
+Alue
+[Mediterranean]
+Välimeren alue
+[British Isles]
+Brittein saaret
+[Scandinavia]
+Skandinavia
+[Iberia]
+Iberian niemimaa
+[Middle East]
+Lähi-itä
+[Japan]
+Japani
+[Malay Archipelago]
+Malaijien saaristo
+[New Zealand]
+Uusi-Seelanti
+[India]
+Intia
+[Mexico and Central America]
+Meksiko ja Väli-Amerikka
 [Orientation]
 Suunta
 [Turn to fit]

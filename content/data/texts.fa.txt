@@ -2552,6 +2552,28 @@ Emoji
 آسیا
 [Oceania]
 اقیانوسیه
+[Region]
+منطقه
+[Mediterranean]
+مدیترانه
+[British Isles]
+جزایر بریتانیا
+[Scandinavia]
+اسکاندیناوی
+[Iberia]
+ایبری
+[Middle East]
+خاورمیانه
+[Japan]
+ژاپن
+[Malay Archipelago]
+مجمع‌الجزایر مالایی
+[New Zealand]
+نیوزیلند
+[India]
+هند
+[Mexico and Central America]
+مکزیک و آمریکای مرکزی
 [Orientation]
 جهت
 [Turn to fit]

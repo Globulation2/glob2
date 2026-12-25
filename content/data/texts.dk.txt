@@ -2552,6 +2552,28 @@ Europa
 Asien
 [Oceania]
 Oceanien
+[Region]
+Region
+[Mediterranean]
+Middelhavsområdet
+[British Isles]
+De Britiske Øer
+[Scandinavia]
+Skandinavien
+[Iberia]
+Den Iberiske Halvø
+[Middle East]
+Mellemøsten
+[Japan]
+Japan
+[Malay Archipelago]
+Det Malajiske Øhav
+[New Zealand]
+New Zealand
+[India]
+Indien
+[Mexico and Central America]
+Mexico og Mellemamerika
 [Orientation]
 Retning
 [Turn to fit]

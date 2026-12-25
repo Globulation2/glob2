@@ -2552,6 +2552,28 @@ Európa
 Ázsia
 [Oceania]
 Óceánia
+[Region]
+Régió
+[Mediterranean]
+Mediterráneum
+[British Isles]
+Brit-szigetek
+[Scandinavia]
+Skandinávia
+[Iberia]
+Ibériai-félsziget
+[Middle East]
+Közel-Kelet
+[Japan]
+Japán
+[Malay Archipelago]
+Maláj-szigetvilág
+[New Zealand]
+Új-Zéland
+[India]
+India
+[Mexico and Central America]
+Mexikó és Közép-Amerika
 [Orientation]
 Tájolás
 [Turn to fit]

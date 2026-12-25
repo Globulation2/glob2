@@ -2552,6 +2552,28 @@ Globulation 2 커서를 표시합니다.
 아시아
 [Oceania]
 오세아니아
+[Region]
+지역
+[Mediterranean]
+지중해
+[British Isles]
+브리튼 제도
+[Scandinavia]
+스칸디나비아
+[Iberia]
+이베리아반도
+[Middle East]
+중동
+[Japan]
+일본
+[Malay Archipelago]
+말레이 제도
+[New Zealand]
+뉴질랜드
+[India]
+인도
+[Mexico and Central America]
+멕시코와 중앙아메리카
 [Orientation]
 방향
 [Turn to fit]

@@ -2552,6 +2552,28 @@ Eropa
 Asia
 [Oceania]
 Oseania
+[Region]
+Wilayah
+[Mediterranean]
+Mediterania
+[British Isles]
+Kepulauan Britania
+[Scandinavia]
+Skandinavia
+[Iberia]
+Iberia
+[Middle East]
+Timur Tengah
+[Japan]
+Jepang
+[Malay Archipelago]
+Kepulauan Melayu
+[New Zealand]
+Selandia Baru
+[India]
+India
+[Mexico and Central America]
+Meksiko dan Amerika Tengah
 [Orientation]
 Orientasi
 [Turn to fit]

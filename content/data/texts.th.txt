@@ -2530,6 +2530,28 @@ HP ≤25/50/75%
 เอเชีย
 [Oceania]
 โอเชียเนีย
+[Region]
+ภูมิภาค
+[Mediterranean]
+เมดิเตอร์เรเนียน
+[British Isles]
+หมู่เกาะบริติช
+[Scandinavia]
+สแกนดิเนเวีย
+[Iberia]
+ไอบีเรีย
+[Middle East]
+ตะวันออกกลาง
+[Japan]
+ญี่ปุ่น
+[Malay Archipelago]
+กลุ่มเกาะมลายู
+[New Zealand]
+นิวซีแลนด์
+[India]
+อินเดีย
+[Mexico and Central America]
+เม็กซิโกและอเมริกากลาง
 [Orientation]
 ทิศทาง​การ​วาง
 [Turn to fit]

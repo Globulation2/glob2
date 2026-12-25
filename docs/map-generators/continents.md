@@ -1,17 +1,21 @@
 # Continents
 
-A real continent from [the world atlas](world-atlas.md): North America, South America, Africa,
-Europe, Asia or Oceania (`continent`, Random by default), floating in an ocean that wraps round the
-torus, with the geography a player knows and the ground it is really made of. The Sahara is dunes
-and bare rock with the Nile a ribbon of loam through it; the Outback is desert inside a green rim;
-Siberia is taiga under tundra; ice lies on the high Arctic and the great ranges; the Amazon and the
-Congo are forest; the Great Lakes, Victoria and Baikal are lakes with deep middles; the ocean is
-deep beyond the shelf; and the Himalayas, the Andes, the Rockies and the Alps are walls of rock with
-a few passes. A toy rather than a tournament map: the geography is fixed, no two colonies get the
-same ground, and fairness is measured after the fact (the fitted model, the lobby's best of several
-rolls) rather than proved by symmetry. What it promises is that every colony can start (water in
-reach, a starter kit, room to build, a walk to every rival) and that the continent looks like
-itself.
+A real part of the world from [the world atlas](world-atlas.md): one of the six continents (North
+America, South America, Africa, Europe, Asia, Oceania) or one of ten famous corners of them (the
+Mediterranean, the British Isles, Scandinavia, Iberia, the Middle East, Japan, the Malay
+Archipelago, New Zealand, India, Mexico and Central America), chosen by `continent` (labelled
+Region; Random by default, drawing among all sixteen on a map at least 256 tiles on its shorter side
+and among the continents on a smaller one, where the sub-regions, mostly sea, have no room),
+floating in an ocean that wraps round the torus, with the geography a player knows and the ground it
+is really made of. The Sahara is dunes and bare rock with the Nile a ribbon of loam through it; the
+Outback is desert inside a green rim; Siberia is taiga under tundra; ice lies on the high Arctic and
+the great ranges; the Amazon and the Congo are forest; the Great Lakes, Victoria and Baikal are
+lakes with deep middles; the ocean is deep beyond the shelf; and the Himalayas, the Andes, the
+Rockies and the Alps are walls of rock with a few passes. A toy rather than a tournament map: the
+geography is fixed, no two colonies get the same ground, and fairness is measured after the fact
+(the fitted model, the lobby's best of several rolls) rather than proved by symmetry. What it
+promises is that every colony can start (water in reach, a starter kit, room to build, a way to
+every rival: a walk, or on an archipelago a swim) and that the continent looks like itself.
 
 - **The fit.** The region is fitted inside a sea margin (a 32nd of the shorter side, at least 3
   tiles: 4 on a 128 map, 8 on a 256, 16 on a 512), centred, turned a quarter turn when that fits a
@@ -102,8 +106,17 @@ itself.
   a lane three wide cuts a way through forest and scree or a ford where a colony cannot otherwise
   walk to the first; then the crop guarantee, then cramped starts reopened at non-default amounts,
   then the routes once more, since a top-up can land on the lane just cut.
+- **Archipelagos.** The British Isles, Japan, the Malay Archipelago and New Zealand are islands, and
+  a map of Japan with every colony on Honshu would not be Japan. There the colonies are spread over
+  every island with a colony's catchment of ground (900 walkable tiles), the spreading counting the
+  sea between islands as the swim it is; each colony's territory is its share of its own island; and
+  the routes are opened only over a colony's own island, its rivers still forded, never as a ford
+  across a strait. Colonies on different islands meet by swimming, as on the other island maps. The
+  sub-regions are mostly sea, so they hold fewer colonies than a continent at the same map size and
+  refuse sooner.
 - **Checked, not assumed.** The design rebuilt from the request, the mainland off the map's seam,
-  and every colony's walk from the first.
+  and every colony's walk from the first; on an archipelago, every colony reached from the first by
+  walking and swimming.
 
 ## Playtest focus
 

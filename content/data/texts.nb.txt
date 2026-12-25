@@ -2530,6 +2530,28 @@ Europa
 Asia
 [Oceania]
 Oseania
+[Region]
+Region
+[Mediterranean]
+Middelhavsområdet
+[British Isles]
+De britiske øyer
+[Scandinavia]
+Skandinavia
+[Iberia]
+Den iberiske halvøy
+[Middle East]
+Midtøsten
+[Japan]
+Japan
+[Malay Archipelago]
+Det malayiske arkipel
+[New Zealand]
+New Zealand
+[India]
+India
+[Mexico and Central America]
+Mexico og Mellom-Amerika
 [Orientation]
 Orientering
 [Turn to fit]
