@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "MarchlandGenerator.h"
 #include "Contact.h"
+#include "DesignCache.h"
 #include "GenerationWorld.h"
 #include "GenerationContext.h"
 #include "Grid.h"
@@ -57,8 +58,24 @@ namespace
 // thing that distinguishes one from another is where it is - which is the thing being solved. Both
 // radii are what the resource sliders ask for at 100 per cent, scaled by area from there.
 constexpr int kGroveRadius = 3;
-constexpr int kQuarryRadius = 1;
-constexpr int kQuarryOffset = 5;
+/// A quarry prize: a face of permanent stone several times a home's own.
+constexpr int kPrizeQuarryRadius = 2;
+/// An oasis prize: a pond in the march, this many vertices across its radius, with wheat round it
+/// out to the field's radius in tiles. The pond keeps the wheat growing back, so it is food that
+/// does not run out, in country that otherwise grows little.
+constexpr double kOasisPond = 3.2;
+constexpr int kOasisField = 4;
+/// What a prize is. Every seed strings a mix unless the lobby names one kind: groves are half the
+/// rope, since fruit is the weapon the rope is named for, and quarries and oases share the rest.
+enum PrizeKind
+{
+	kGrove = 0,
+	kQuarry = 1,
+	kOasis = 2,
+	kPrizeKinds = 3
+};
+constexpr PrizeKind kPrizeMix[] = {kGrove, kQuarry, kGrove, kOasis};
+constexpr const char *kPrizeNames[] = {"grove", "quarry", "oasis"};
 // The grass clearing kept round every prize in the dry march: enough for the grove, the quarry
 // beside it and room to fight over both.
 constexpr int kPrizeClearing = 8;
@@ -982,18 +999,20 @@ struct RopeScore
 	int total() const { return contest + kShareWeight * share + kFrontWeight * fronts; }
 };
 
-RopeScore scoreRope(const std::vector<int> &prize, const std::vector<std::vector<int>> &cost,
-					int margin)
+RopeScore scoreRope(const std::vector<int> &prize, const std::vector<int> &kind,
+					const std::vector<std::vector<int>> &cost, int margin)
 {
 	RopeScore score;
 	const int teams = int(cost.size()), prizes = int(prize.size());
 	if (prizes == 0 || teams == 0)
 		return score;
 	std::vector<std::int64_t> share(teams, 0);
-	std::vector<int> onFront(teams, 0), walk(teams);
+	// Contenders per colony, for the whole rope and for each kind of prize on it.
+	std::vector<int> onFront(size_t(teams) * (kPrizeKinds + 1), 0), walk(teams);
 	std::int64_t contest = 0;
-	for (const int site : prize)
+	for (int p = 0; p < prizes; ++p)
 	{
+		const int site = prize[p];
 		int nearest = kNoWalk, next = kNoWalk;
 		for (int k = 0; k < teams; ++k)
 		{
@@ -1015,19 +1034,30 @@ RopeScore scoreRope(const std::vector<int> &prize, const std::vector<std::vector
 		// measurement to the next. A band is stable, and it is also the truer question: can this
 		// colony fight for this prize on equal terms?
 		for (int k = 0; k < teams; ++k)
-			onFront[k] += walk[k] - nearest <= margin;
+			if (walk[k] - nearest <= margin)
+			{
+				++onFront[size_t(k)];
+				++onFront[size_t(teams) * (1 + kind[p]) + k];
+			}
 	}
 	const auto [least, most] = std::minmax_element(share.begin(), share.end());
-	const auto [fewest, mostFronts] = std::minmax_element(onFront.begin(), onFront.end());
 	score.contest = int(contest / prizes);
 	score.share = int((*most - *least) / prizes);
-	score.fronts = *mostFronts - *fewest;
+	// The whole rope shared out, and then each kind on it: a colony that fights for as many prizes
+	// as its neighbour but for none of the groves has not been dealt the same rope.
+	for (int group = 0; group <= kPrizeKinds; ++group)
+	{
+		const auto first = onFront.begin() + std::ptrdiff_t(teams) * group;
+		const auto [fewest, mostFronts] = std::minmax_element(first, first + teams);
+		score.fronts += *mostFronts - *fewest;
+	}
 	return score;
 }
 
 struct Rope
 {
 	std::vector<int> prize; // the chosen sites, as tiles
+	std::vector<int> kind;  // what stands at each, a PrizeKind
 	RopeScore dealt, solved;
 	SolveReport run;
 	int candidates = 0;
@@ -1065,7 +1095,10 @@ struct RopeSearch
 		rope.prize[slot] = site;
 		return true;
 	}
-	double cost() const { return double(scoreRope(rope.prize, walkCosts, contestMargin(t)).total()); }
+	double cost() const
+	{
+		return double(scoreRope(rope.prize, rope.kind, walkCosts, contestMargin(t)).total());
+	}
 	void undo() { rope.prize[slot] = was; }
 	void remember() { best = rope.prize; }
 	void recall() { rope.prize = best; }
@@ -1082,7 +1115,8 @@ struct RopeSearch
 /// couples them again, so the greedy choice for an early prize routinely leaves no good site for a
 /// later one.
 Rope levelRope(const std::vector<int> &candidates, const std::vector<std::vector<int>> &cost,
-			   const Torus &t, int wanted, int gap, int levelling, GenerationContext &context)
+			   const Torus &t, int wanted, int mix, int gap, int levelling,
+			   GenerationContext &context)
 {
 	Rope rope;
 	rope.candidates = int(candidates.size());
@@ -1103,15 +1137,17 @@ Rope levelRope(const std::vector<int> &candidates, const std::vector<std::vector
 		if (chosen < 0)
 			break;
 		rope.prize.push_back(chosen);
+		// The kind belongs to the bead, not the site: the search moves a grove about as a grove.
+		rope.kind.push_back(mix ? mix - 1 : kPrizeMix[k % 4]);
 	}
-	rope.dealt = rope.solved = scoreRope(rope.prize, cost, contestMargin(t));
+	rope.dealt = rope.solved = scoreRope(rope.prize, rope.kind, cost, contestMargin(t));
 	// Levelling buys search: the slider is how many proposals the solver gets. At zero the rope stays
 	// where chance put it, which is the baseline the map's telemetry reports beside the solved figure.
 	const Anneal schedule{int(std::int64_t(kRopeMoves) * std::clamp(levelling, 0, 100) / 100),
 						  kRopeHeat[0], kRopeHeat[1], "marchland-rope"};
 	rope.run = anneal(schedule, context, state);
 	// Publish diagnostics for the restored arrangement, independently of the last proposal.
-	rope.solved = scoreRope(rope.prize, cost, contestMargin(t));
+	rope.solved = scoreRope(rope.prize, rope.kind, cost, contestMargin(t));
 	return rope;
 }
 
@@ -1128,7 +1164,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 {
 	context.stage = "marchland country";
 	const MarchlandOptions o(context.request);
-	const Layout L = design(context.request, context);
+	const Layout L = cachedDesign<Layout>(context.request, context, design);
 	if (!L.failure.empty())
 	{
 		context.detail = L.failure;
@@ -1277,7 +1313,8 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	// Keep that cap while lowering the minimum; std::clamp requires ordered bounds.
 	const int gap = std::clamp(int(side * kPrizeGapShare * kPrizeGapPrizes / std::max(2, o.prizes)),
 							   std::min(kLeastPrizeGap, side / 4), side / 4);
-	const Rope rope = levelRope(candidates, cost, t, o.prizes, gap, o.levelling, context);
+	const Rope rope =
+		levelRope(candidates, cost, t, o.prizes, o.prizeMix, gap, o.levelling, context);
 	if (rope.prize.empty())
 	{
 		context.detail = "The march has no room for a prize; use a bigger map, fewer colonies or a "
@@ -1333,46 +1370,74 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 			dry[i] = DIRT;
 			++sanded;
 		}
+	// An oasis is a pond, and a pond is terrain, so it goes in with the collar.
+	for (size_t p = 0; p < rope.prize.size(); ++p)
+	{
+		if (rope.kind[p] != kOasis)
+			continue;
+		const int sx = t.remainderX(rope.prize[p]), sy = rope.prize[p] / t.w;
+		const int reach = int(std::ceil(kOasisPond));
+		for (int dy = -reach; dy <= reach + 1; ++dy)
+			for (int dx = -reach; dx <= reach + 1; ++dx)
+				if ((dx - 0.5) * (dx - 0.5) + (dy - 0.5) * (dy - 0.5) <= kOasisPond * kOasisPond)
+					dry[t.at(sx + dx, sy + dy)] = WATER;
+	}
 	writeVertices(map, composeLooks(dry, looksOf(L, dry)));
 	context.telemetry.measure("marchland.march.collar-tiles", sanded);
 
-	// Every prize is the same prize: a grove of one fruit with a quarry beside it, on the one patch
-	// of living ground for a long way in any direction. Identical value is what leaves position as
-	// the only thing that distinguishes one prize from another, which is the thing the search just
-	// levelled.
-	for (const int site : rope.prize)
+	// The prizes. Each kind is the same wherever it stands, so within a kind position is the only
+	// thing that tells one prize from another, which is the thing the search just levelled.
+	int strung[kPrizeKinds] = {0, 0, 0};
+	for (size_t p = 0; p < rope.prize.size(); ++p)
 	{
-		// The grove is planted open, every other tile, not as a solid clump. Fruit can never be
-		// cleared, so a solid one would be a permanent wall standing exactly where the fighting is
-		// meant to happen - and worse than that, a wall whose two sides are not the same walk from
-		// everywhere, which quietly undoes the levelling the search just did. Planted solid at this
-		// radius it moved one colony 43 steps out of step on seed 21.
-		const int fruit = CHERRY + int(context.bounded("marchland-prizes", 3));
+		const int site = rope.prize[p];
 		const int sx = t.remainderX(site), sy = site / t.w;
-		// The grove answers to the fruit slider, like every other resource on the map answers to
-		// its own. The radius is scaled by area rather than directly, so the slider delivers the
-		// proportion of fruit it says; scaled directly, 300 per cent would ring each prize with a
-		// nine-times grove, and fruit cannot be cleared, so that is a permanent wall planted exactly
-		// where the fighting is supposed to happen.
-		const int groveRadius = scaledRadius(kGroveRadius, o.fruit);
-		for (int dy = -groveRadius; dy <= groveRadius; ++dy)
-			for (int dx = -groveRadius; dx <= groveRadius; ++dx)
-			{
-				const int i = t.at(sx + dx, sy + dy);
-				if (dx * dx + dy * dy <= groveRadius * groveRadius && (dx + dy) % 2 == 0 &&
-					clearGround(map, t.remainderX(i), i / t.w) &&
-					map.isResourceAllowed(t.remainderX(i), i / t.w, fruit))
-					map.setResourceByIndex(t.remainderX(i), i / t.w, fruit, 1);
-			}
-		const double angle = context.bounded("marchland-prizes", 360) * kPi / 180.0;
-		const int qx = t.x(t.remainderX(site) + int(std::lround(kQuarryOffset * std::cos(angle))));
-		const int qy = t.y(site / t.w + int(std::lround(kQuarryOffset * std::sin(angle))));
-		if (const int seed = seedNear(t, qx, qy, 4, [&](int i)
-									  { return clearGround(map, t.remainderX(i), i / t.w); });
-			seed >= 0)
-			placeResourceClump(map, context, MapGeneratorPoint(t.remainderX(seed), seed / t.w), STONE,
-							   scaledRadius(kQuarryRadius, o.stone));
+		++strung[rope.kind[p]];
+		if (rope.kind[p] == kGrove)
+		{
+			// The grove is planted open, every other tile, not as a solid clump. Fruit can never be
+			// cleared, so a solid one would be a permanent wall standing exactly where the fighting
+			// is meant to happen - and worse than that, a wall whose two sides are not the same walk
+			// from everywhere, which quietly undoes the levelling the search just did. Planted solid
+			// at this radius it moved one colony 43 steps out of step on seed 21.
+			const int fruit = CHERRY + int(context.bounded("marchland-prizes", 3));
+			// The radius is scaled by area rather than directly, so the slider delivers the
+			// proportion of fruit it says.
+			const int groveRadius = scaledRadius(kGroveRadius, o.fruit);
+			for (int dy = -groveRadius; dy <= groveRadius; ++dy)
+				for (int dx = -groveRadius; dx <= groveRadius; ++dx)
+				{
+					const int i = t.at(sx + dx, sy + dy);
+					if (dx * dx + dy * dy <= groveRadius * groveRadius && (dx + dy) % 2 == 0 &&
+						clearGround(map, t.remainderX(i), i / t.w) &&
+						map.isResourceAllowed(t.remainderX(i), i / t.w, fruit))
+						map.setResourceByIndex(t.remainderX(i), i / t.w, fruit, 1);
+				}
+		}
+		else if (rope.kind[p] == kQuarry)
+			placeResourceClump(map, context, MapGeneratorPoint(sx, sy), STONE,
+							   scaledRadius(kPrizeQuarryRadius, o.stone));
+		else
+		{
+			// Wheat round the pond, open-planted like a grove so the field is not a wall; the pond
+			// fills the gaps in over the game.
+			const int pond = int(std::ceil(kOasisPond)) + 1;
+			const int field = pond + scaledRadius(kOasisField, o.wheat);
+			for (int dy = -field; dy <= field; ++dy)
+				for (int dx = -field; dx <= field; ++dx)
+				{
+					const int i = t.at(sx + dx, sy + dy);
+					const int d2 = dx * dx + dy * dy;
+					if (d2 >= pond * pond && d2 <= field * field && (dx + dy) % 2 == 0 &&
+						clearGround(map, t.remainderX(i), i / t.w) &&
+						map.isResourceAllowed(t.remainderX(i), i / t.w, WHEAT))
+						map.setResourceByIndex(t.remainderX(i), i / t.w, WHEAT, 1);
+				}
+		}
 	}
+	for (int kind = 0; kind < kPrizeKinds; ++kind)
+		context.telemetry.measure(std::string("marchland.rope.strung.") + kPrizeNames[kind],
+								  strung[kind]);
 
 	// What the commons carries: enough crop and wood to be worth settling out into, thinner than a
 	// homeland's so that leaving home is a decision and not an obvious upgrade. This is the
@@ -1462,18 +1527,46 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 			return "Colony " + std::to_string(k) + " has no water near its homeland to grow on.";
 	}
 
-	std::vector<unsigned char> fruit(t.size(), 0);
+	// The prizes, read back off the finished map. Fruit grows nowhere but on the rope; stone in the
+	// march is a prize quarry, since a home's own quarry is on its homeland and a range carries
+	// none; and water in the march that the design did not draw is an oasis pond. Each connected
+	// patch of those is one prize, of the kind of what stands on it.
+	const MarchlandOptions o(context.request);
+	GenerationContext again(context.request, true);
+	const Layout L = cachedDesign<Layout>(context.request, again, design);
+	if (!L.failure.empty())
+		return L.failure;
+	std::vector<unsigned char> prizeTile(t.size(), 0);
+	std::vector<int> kindAt(t.size(), -1);
 	for (int i = 0; i < t.size(); ++i)
 	{
-		const int type = game.map.getResource(t.remainderX(i), i / t.w).type;
-		fruit[i] = type >= CHERRY && type < CHERRY + 3;
+		const int x = t.remainderX(i), y = i / t.w;
+		const int type = game.map.getResource(x, y).type;
+		if (type >= CHERRY && type < CHERRY + 3)
+			kindAt[i] = kGrove;
+		else if (type == STONE && L.ownerOf[i] < 0)
+			kindAt[i] = kQuarry;
+		else if (L.ownerOf[i] < 0 && L.terrain[i] != WATER && game.map.isWater(x, y) &&
+				 L.ground[i])
+			kindAt[i] = kOasis;
+		prizeTile[i] = kindAt[i] >= 0;
 	}
-	const std::vector<int> grove = connectedRegions(fruit, t.w, t.h, true, GridNeighbors::Eight);
+	const std::vector<int> grove = connectedRegions(prizeTile, t.w, t.h, true, GridNeighbors::Eight);
 	int groves = 0;
 	for (const int label : grove)
 		groves = std::max(groves, label + 1);
+	std::vector<int> kindOf(groves, -1);
+	int found[kPrizeKinds] = {0, 0, 0};
+	for (int i = 0; i < t.size(); ++i)
+		if (grove[i] >= 0 && kindOf[grove[i]] < 0)
+			++found[kindOf[grove[i]] = kindAt[i]];
 	if (groves == 0)
 		return "The march carries no prize.";
+	// The first bead of a mixed rope is a grove, and a rope of one kind is all that kind, so a map
+	// without that kind has lost what it was built round.
+	const int first = o.prizeMix ? o.prizeMix - 1 : int(kPrizeMix[0]);
+	if (found[first] == 0)
+		return std::string("The rope carries no ") + kPrizeNames[first] + ".";
 	// What the rope is held to depends on what was asked of it. Levelling at zero is a request for a
 	// rope dealt by chance, and a map that was never promised a level rope is not a broken one; the
 	// telemetry still reports what the rope came out at, so the difference is on the record either
@@ -1489,7 +1582,7 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 	const std::vector<std::vector<int>> cost = colonyCosts(game.map, t, teams);
 	// A worker harvests from beside a deposit, never from on it, so the walk that matters to a
 	// grove is the walk to the ground around it.
-	std::vector<int> contenders(teams, 0);
+	std::vector<int> contenders(size_t(teams) * (kPrizeKinds + 1), 0);
 	for (int g = 0; g < groves; ++g)
 	{
 		std::vector<int> reach(teams, -1);
@@ -1516,7 +1609,10 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		std::sort(order.begin(), order.end());
 		for (int k = 0; k < teams; ++k)
 			if (reach[k] - order[0] <= contestTolerance(t))
-				++contenders[k];
+			{
+				++contenders[size_t(k)];
+				++contenders[size_t(teams) * (1 + kindOf[g]) + k];
+			}
 		if (teams > 1 && order[1] - order[0] > contestTolerance(t))
 			return "A prize on the rope is not contested: colony " +
 				   std::to_string(std::find(reach.begin(), reach.end(), order[0]) - reach.begin()) +
@@ -1525,17 +1621,19 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 				   ").";
 	}
 	// And every colony is a contender for the same number of prizes: the stake each one has in the
-	// rope, which is the thing a tug of war has to share out.
-	int fewest = contenders[0], most = contenders[0];
-	for (int k = 0; k < teams; ++k)
+	// rope, which is the thing a tug of war has to share out - for the rope as a whole, and for each
+	// kind of prize on it.
+	for (int group = 0; group <= kPrizeKinds; ++group)
 	{
-		fewest = std::min(fewest, contenders[k]);
-		most = std::max(most, contenders[k]);
+		const auto firstOf = contenders.begin() + std::ptrdiff_t(teams) * group;
+		const auto [fewest, most] = std::minmax_element(firstOf, firstOf + teams);
+		if (*most - *fewest > kFrontTolerance)
+			return std::string("The rope is not shared out: one colony is a contender for ") +
+				   std::to_string(*most) + " of its " +
+				   (group ? std::string(kPrizeNames[group - 1]) + " prizes" : std::string("prizes")) +
+				   " and another for " + std::to_string(*fewest) + " (tolerance " +
+				   std::to_string(kFrontTolerance) + ").";
 	}
-	if (most - fewest > kFrontTolerance)
-		return "The rope is not shared out: one colony is a contender for " + std::to_string(most) +
-			   " of its prizes and another for " + std::to_string(fewest) + " (tolerance " +
-			   std::to_string(kFrontTolerance) + ").";
 	return "";
 }
 } // namespace
