@@ -7360,3 +7360,11 @@ Labirent bahçeleri
 Gezinti bahçeleri
 [Mosaic Gardens]
 Mozaik bahçeler
+[Rift Country]
+Rift Ülkesi
+[Plate size]
+Levha boyutu
+[Glacier width]
+Buzul genişliği
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Rift Ülkesi, kısa kenarı en az 256 kare olan bir harita gerektirir.

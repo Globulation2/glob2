@@ -7360,3 +7360,11 @@ Upotetut puutarhat
 Kävelypuutarhat
 [Mosaic Gardens]
 Mosaiikkipuutarhat
+[Rift Country]
+Repeämämaa
+[Plate size]
+Laatan koko
+[Glacier width]
+Jäätikön leveys
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Repeämämaa tarvitsee kartan, jonka lyhyempi sivu on vähintään 256 ruutua.

@@ -7360,3 +7360,11 @@ Senkgärten
 Promenadengärten
 [Mosaic Gardens]
 Mosaikgärten
+[Rift Country]
+Riftland
+[Plate size]
+Plattengröße
+[Glacier width]
+Gletscherbreite
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Das Riftland braucht eine Karte mit mindestens 256 Feldern an der kürzeren Seite.

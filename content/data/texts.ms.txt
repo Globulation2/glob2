@@ -7360,3 +7360,11 @@ Taman rendah
 Taman persiaran
 [Mosaic Gardens]
 Taman mozek
+[Rift Country]
+Negeri Rekahan
+[Plate size]
+Saiz plat
+[Glacier width]
+Lebar glasier
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Negeri Rekahan memerlukan peta dengan sisi terpendek sekurang-kurangnya 256 petak.

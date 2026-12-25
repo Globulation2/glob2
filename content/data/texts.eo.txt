@@ -7360,3 +7360,11 @@ Enprofundigitaj ĝardenoj
 Promenĝardenoj
 [Mosaic Gardens]
 Mozaikaj ĝardenoj
+[Rift Country]
+Rifta lando
+[Plate size]
+Grando de la plato
+[Glacier width]
+Larĝo de la glaĉero
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Rifta lando bezonas mapon kun almenaŭ 256 kaheloj sur la pli mallonga flanko.

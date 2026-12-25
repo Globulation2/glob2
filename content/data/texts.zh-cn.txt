@@ -7360,3 +7360,11 @@ AI
 步道花园
 [Mosaic Gardens]
 镶嵌花园
+[Rift Country]
+裂谷之地
+[Plate size]
+板块大小
+[Glacier width]
+冰川宽度
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+裂谷之地需要短边至少 256 格的地图。

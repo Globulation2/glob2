@@ -349,6 +349,7 @@ set(GLOB2_CLIENT_SOURCES
     src/map/generator/generators/TidalFlatsGenerator.cpp
     src/map/generator/generators/UniformGenerator.cpp
     src/map/generator/generators/WatershedGenerator.cpp
+    src/map/generator/generators/RiftCountryGenerator.cpp
     src/map/generator/generators/LastTreelineGenerator.cpp
     src/map/generator/generators/BastionKeysGenerator.cpp
     src/map/generator/generators/DrownedForestGenerator.cpp
@@ -772,6 +773,7 @@ set(GLOB2_STRICT_NUMERIC_SOURCES
     src/map/generator/generators/TidalFlatsGenerator.cpp
     src/map/generator/generators/UniformGenerator.cpp
     src/map/generator/generators/WatershedGenerator.cpp
+    src/map/generator/generators/RiftCountryGenerator.cpp
     src/map/generator/generators/LastTreelineGenerator.cpp
     src/map/generator/generators/BastionKeysGenerator.cpp
     src/map/generator/generators/DrownedForestGenerator.cpp
@@ -1397,6 +1399,7 @@ set(GLOB2_ANDROID_SOURCES
     src/map/generator/generators/TidalFlatsGenerator.cpp
     src/map/generator/generators/UniformGenerator.cpp
     src/map/generator/generators/WatershedGenerator.cpp
+    src/map/generator/generators/RiftCountryGenerator.cpp
     src/map/generator/generators/LastTreelineGenerator.cpp
     src/map/generator/generators/BastionKeysGenerator.cpp
     src/map/generator/generators/DrownedForestGenerator.cpp
@@ -2259,6 +2262,7 @@ set(GLOB2_IOS_SOURCES
     src/map/generator/generators/TidalFlatsGenerator.cpp
     src/map/generator/generators/UniformGenerator.cpp
     src/map/generator/generators/WatershedGenerator.cpp
+    src/map/generator/generators/RiftCountryGenerator.cpp
     src/map/generator/generators/LastTreelineGenerator.cpp
     src/map/generator/generators/BastionKeysGenerator.cpp
     src/map/generator/generators/DrownedForestGenerator.cpp
@@ -2815,6 +2819,7 @@ set(GLOB2_MOBILE_STRICT_NUMERIC_SOURCES
     src/map/generator/generators/TidalFlatsGenerator.cpp
     src/map/generator/generators/UniformGenerator.cpp
     src/map/generator/generators/WatershedGenerator.cpp
+    src/map/generator/generators/RiftCountryGenerator.cpp
     src/map/generator/generators/LastTreelineGenerator.cpp
     src/map/generator/generators/BastionKeysGenerator.cpp
     src/map/generator/generators/DrownedForestGenerator.cpp
@@ -3309,6 +3314,7 @@ set(GLOB2_WEB_SOURCES
     src/map/generator/generators/TidalFlatsGenerator.cpp
     src/map/generator/generators/UniformGenerator.cpp
     src/map/generator/generators/WatershedGenerator.cpp
+    src/map/generator/generators/RiftCountryGenerator.cpp
     src/map/generator/generators/LastTreelineGenerator.cpp
     src/map/generator/generators/BastionKeysGenerator.cpp
     src/map/generator/generators/DrownedForestGenerator.cpp
@@ -3825,6 +3831,7 @@ set(GLOB2_WEB_STRICT_NUMERIC_SOURCES
     src/map/generator/generators/TidalFlatsGenerator.cpp
     src/map/generator/generators/UniformGenerator.cpp
     src/map/generator/generators/WatershedGenerator.cpp
+    src/map/generator/generators/RiftCountryGenerator.cpp
     src/map/generator/generators/LastTreelineGenerator.cpp
     src/map/generator/generators/BastionKeysGenerator.cpp
     src/map/generator/generators/DrownedForestGenerator.cpp
@@ -4431,6 +4438,7 @@ set(GLOB2_CORE_EXCLUDED_SOURCES
     src/map/generator/generators/SymmetricArenaGenerator.cpp
     src/map/generator/generators/TidalFlatsGenerator.cpp
     src/map/generator/generators/WatershedGenerator.cpp
+    src/map/generator/generators/RiftCountryGenerator.cpp
     src/map/generator/generators/LastTreelineGenerator.cpp
     src/map/generator/generators/BastionKeysGenerator.cpp
     src/map/generator/generators/DrownedForestGenerator.cpp

@@ -7360,3 +7360,11 @@ Taman cekung
 Taman pejalan kaki
 [Mosaic Gardens]
 Taman mosaik
+[Rift Country]
+Negeri Retakan
+[Plate size]
+Ukuran lempeng
+[Glacier width]
+Lebar gletser
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Negeri Retakan membutuhkan peta dengan sisi terpendek minimal 256 petak.

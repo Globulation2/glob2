@@ -7360,3 +7360,11 @@ Bustani zilizodidimia
 Bustani za matembezi
 [Mosaic Gardens]
 Bustani za mosaiki
+[Rift Country]
+Nchi ya Bonde la Ufa
+[Plate size]
+Ukubwa wa bamba
+[Glacier width]
+Upana wa barafuto
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Nchi ya Bonde la Ufa inahitaji ramani yenye upande mfupi wa angalau vigae 256.

@@ -7360,3 +7360,11 @@ Jardins rebaixados
 Jardins de passeio
 [Mosaic Gardens]
 Jardins de mosaico
+[Rift Country]
+Terra do Rifte
+[Plate size]
+Tamanho da placa
+[Glacier width]
+Largura do glaciar
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+A Terra do Rifte precisa de um mapa com pelo menos 256 casas no lado mais curto.

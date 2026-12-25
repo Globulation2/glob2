@@ -7360,3 +7360,11 @@ AI
 遊歩庭園
 [Mosaic Gardens]
 モザイク庭園
+[Rift Country]
+地溝の国
+[Plate size]
+プレートの大きさ
+[Glacier width]
+氷河の幅
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+地溝の国には短い辺が256マス以上のマップが必要です。

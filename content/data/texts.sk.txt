@@ -7360,3 +7360,11 @@ Zapustené záhrady
 Promenádne záhrady
 [Mosaic Gardens]
 Mozaikové záhrady
+[Rift Country]
+Riftová krajina
+[Plate size]
+Veľkosť platne
+[Glacier width]
+Šírka ľadovca
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Riftová krajina potrebuje mapu s kratšou stranou aspoň 256 polí.

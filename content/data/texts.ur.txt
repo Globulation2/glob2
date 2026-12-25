@@ -7360,3 +7360,11 @@ MCP سرور چالو کریں
 سیرگاہیں
 [Mosaic Gardens]
 موزیک باغات
+[Rift Country]
+دراڑوں کا دیس
+[Plate size]
+پلیٹ کا سائز
+[Glacier width]
+گلیشیئر کی چوڑائی
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+دراڑوں کے دیس کے لیے ایسا نقشہ چاہیے جس کا چھوٹا ضلع کم از کم 256 خانے ہو۔

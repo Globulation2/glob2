@@ -7360,3 +7360,11 @@ MCP सर्व्हर सक्षम करा
 फेरफटक्याच्या बागा
 [Mosaic Gardens]
 मोझॅक बागा
+[Rift Country]
+भेगांचा प्रदेश
+[Plate size]
+भूपट्टाचा आकार
+[Glacier width]
+हिमनदीची रुंदी
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+भेगांच्या प्रदेशासाठी नकाशाची लहान बाजू किमान २५६ चौकटी असावी.

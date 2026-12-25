@@ -77,6 +77,7 @@
 #include "EncircledKingdomGenerator.h"
 #include "WhoAteTheMapGenerator.h"
 #include "HungryMarchesGenerator.h"
+#include "RiftCountryGenerator.h"
 #endif
 #include <algorithm>
 #include <set>
@@ -222,7 +223,7 @@ const GeneratorRegistry &GeneratorRegistry::builtins()
 											 OPTIONAL_GENERATOR(centralQuarryDefinition()) OPTIONAL_GENERATOR(hiddenOasisDefinition()) OPTIONAL_GENERATOR(drownedForestDefinition()) OPTIONAL_GENERATOR(portageLakesDefinition())
 											 OPTIONAL_GENERATOR(orchardCommonsDefinition()) OPTIONAL_GENERATOR(lastTreelineDefinition()) OPTIONAL_GENERATOR(gauntletDefinition()) OPTIONAL_GENERATOR(faultedCityDefinition()) OPTIONAL_GENERATOR(combDefinition()) OPTIONAL_GENERATOR(encircledKingdomDefinition()) OPTIONAL_GENERATOR(bastionKeysDefinition())
 											 evenGroundDefinition(), OPTIONAL_GENERATOR(marchlandDefinition())
-											 OPTIONAL_GENERATOR(whoAteTheMapDefinition()) OPTIONAL_GENERATOR(ruggedArchipelagoDefinition())
+											 OPTIONAL_GENERATOR(whoAteTheMapDefinition()) OPTIONAL_GENERATOR(riftCountryDefinition()) OPTIONAL_GENERATOR(ruggedArchipelagoDefinition())
 											 OPTIONAL_GENERATOR(hungryMarchesDefinition())
 											 OPTIONAL_GENERATOR(contestedCommonsDefinition())
 											 OPTIONAL_GENERATOR(rainShadowDefinition())

@@ -7360,3 +7360,11 @@ Poglobljeni vrtovi
 Sprehajalni vrtovi
 [Mosaic Gardens]
 Mozaični vrtovi
+[Rift Country]
+Riftna dežela
+[Plate size]
+Velikost plošče
+[Glacier width]
+Širina ledenika
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Riftna dežela potrebuje zemljevid s krajšo stranico vsaj 256 polj.

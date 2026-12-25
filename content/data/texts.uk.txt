@@ -7360,3 +7360,11 @@ Discord відкрито. Ви можете повернутися до гри �
 Прогулянкові сади
 [Mosaic Gardens]
 Мозаїчні сади
+[Rift Country]
+Рифтовий край
+[Plate size]
+Розмір плити
+[Glacier width]
+Ширина льодовика
+[Rift Country needs a map at least 256 tiles on its shorter side.]
+Рифтовому краю потрібна карта з коротшою стороною щонайменше 256 клітинок.
