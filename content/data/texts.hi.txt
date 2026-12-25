@@ -2810,6 +2810,16 @@ Globulation 2 का कर्सर दिखाएँ।
 सीमांत की चौड़ाई
 [Levelling]
 समतलीकरण
+[Landform]
+भू-आकृति
+[Lake chain]
+झीलों की शृंखला
+[Prize mix]
+पुरस्कारों का मिश्रण
+[Groves]
+उपवन
+[Quarries]
+खदानें
 [A march needs a country on each side; use at least two colonies.]
 सीमांत के दोनों ओर देश चाहिए; कम से कम दो बस्तियाँ रखें।
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

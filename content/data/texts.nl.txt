@@ -2832,6 +2832,16 @@ Prijzen aan het touw
 Breedte van het niemandsland
 [Levelling]
 Nivellering
+[Landform]
+Landschapsvorm
+[Lake chain]
+Merenketen
+[Prize mix]
+Prijzenmix
+[Groves]
+Bosjes
+[Quarries]
+Steengroeven
 [A march needs a country on each side; use at least two colonies.]
 Een niemandsland heeft aan beide kanten een land nodig; gebruik minstens twee kolonies.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

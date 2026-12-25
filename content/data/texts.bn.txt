@@ -2810,6 +2810,16 @@ HP ≤25/50/75%
 সীমান্তভূমির প্রস্থ
 [Levelling]
 সমতলকরণ
+[Landform]
+ভূমিরূপ
+[Lake chain]
+হ্রদের সারি
+[Prize mix]
+পুরস্কারের মিশ্রণ
+[Groves]
+উপবন
+[Quarries]
+খনি
 [A march needs a country on each side; use at least two colonies.]
 সীমান্তভূমির দুই পাশে একটি করে দেশ দরকার; অন্তত দুটি উপনিবেশ ব্যবহার করুন।
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

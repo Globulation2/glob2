@@ -2832,6 +2832,16 @@ Trofeje na lane
 Šírka pohraničia
 [Levelling]
 Vyrovnávanie
+[Landform]
+Tvar krajiny
+[Lake chain]
+Reťaz jazier
+[Prize mix]
+Skladba trofejí
+[Groves]
+Háje
+[Quarries]
+Lomy
 [A march needs a country on each side; use at least two colonies.]
 Pohraničie potrebuje krajinu na každej strane; použite aspoň dve kolónie.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

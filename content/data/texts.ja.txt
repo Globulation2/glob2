@@ -2832,6 +2832,16 @@ Globulation 2のカーソルを表示します。
 辺境の幅
 [Levelling]
 均等化
+[Landform]
+地形の特徴
+[Lake chain]
+連なる湖
+[Prize mix]
+賞品の構成
+[Groves]
+木立
+[Quarries]
+採石場
 [A march needs a country on each side; use at least two colonies.]
 辺境には両側に国が必要です。少なくとも2つのコロニーを使ってください。
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

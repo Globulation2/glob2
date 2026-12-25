@@ -2832,6 +2832,16 @@ Palkinnot köydessä
 Rajamaan leveys
 [Levelling]
 Tasoitus
+[Landform]
+Pinnanmuoto
+[Lake chain]
+Järviketju
+[Prize mix]
+Palkintojen jakauma
+[Groves]
+Lehdot
+[Quarries]
+Louhokset
 [A march needs a country on each side; use at least two colonies.]
 Rajamaa tarvitsee maan kummallekin puolelleen; käytä vähintään kahta siirtokuntaa.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

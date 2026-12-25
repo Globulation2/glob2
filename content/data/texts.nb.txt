@@ -2810,6 +2810,16 @@ Premier på tauet
 Grenselandets bredde
 [Levelling]
 Utjevning
+[Landform]
+Terrengform
+[Lake chain]
+Innsjøkjede
+[Prize mix]
+Premieblanding
+[Groves]
+Lunder
+[Quarries]
+Steinbrudd
 [A march needs a country on each side; use at least two colonies.]
 Et grenseland trenger et land på hver side. Bruk minst to kolonier.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

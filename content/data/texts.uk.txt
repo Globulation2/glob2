@@ -2832,6 +2832,16 @@ OpenGL недоступний у цій збірці.
 Ширина порубіжжя
 [Levelling]
 Вирівнювання
+[Landform]
+Форма рельєфу
+[Lake chain]
+Ланцюг озер
+[Prize mix]
+Склад нагород
+[Groves]
+Гаї
+[Quarries]
+Каменоломні
 [A march needs a country on each side; use at least two colonies.]
 Порубіжжю потрібна країна з кожного боку; використайте щонайменше дві колонії.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

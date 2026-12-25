@@ -2810,6 +2810,16 @@ HP ≤25/50/75%
 सीमाप्रदेशाची रुंदी
 [Levelling]
 समतलीकरण
+[Landform]
+भूरूप
+[Lake chain]
+तलावांची साखळी
+[Prize mix]
+बक्षिसांचे मिश्रण
+[Groves]
+झाडी
+[Quarries]
+खाणी
 [A march needs a country on each side; use at least two colonies.]
 सीमाप्रदेशाच्या दोन्ही बाजूंना एकेक प्रदेश हवा; किमान दोन वसाहती वापरा.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

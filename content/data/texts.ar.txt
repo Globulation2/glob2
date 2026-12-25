@@ -2832,6 +2832,16 @@ OpenGL غير متوفر في هذا الإصدار.
 عرض المنطقة الحدودية
 [Levelling]
 التسوية
+[Landform]
+شكل الأرض
+[Lake chain]
+سلسلة بحيرات
+[Prize mix]
+تشكيلة الجوائز
+[Groves]
+بساتين
+[Quarries]
+محاجر
 [A march needs a country on each side; use at least two colonies.]
 تحتاج المنطقة الحدودية إلى بلد على كل جانب؛ استخدم مستعمرتين على الأقل.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

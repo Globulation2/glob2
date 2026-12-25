@@ -995,8 +995,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	std::vector<int> sites = spreadSites(t, mainlandMask, teams, context);
 	if (int(sites.size()) < teams)
 	{
-		L.failure = "This map has no room to spread the colonies out; use a bigger map or fewer "
-					"colonies.";
+		L.failure = "Too many colonies for this map to give each a homeland; use a bigger map or "
+					"fewer colonies.";
 		return L;
 	}
 	dealStarts(context, sites, "marchland-homes-deal");
@@ -1828,7 +1828,7 @@ GeneratorDefinition marchlandDefinition()
 		 GeneratorControl{"lakes", "Lakes", 0, 40, 5, 10, ControlGroup::Terrain}.withSearchRange(
 			 5, 20),
 		 GeneratorControl::choice("landform", "Landform",
-								  {"Random", "River", "Mountain range", "Lake chain", "Forest belt"}, 0,
+								  {"Random", "River", "Mountain ranges", "Lake chain", "Woodland"}, 0,
 								  ControlGroup::Terrain)
 			 .withSearchValues({0}),
 		 GeneratorControl::choice("prize-mix", "Prize mix", {"Mixed", "Groves", "Quarries", "Oases"},

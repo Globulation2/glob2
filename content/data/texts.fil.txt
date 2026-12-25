@@ -2834,6 +2834,16 @@ Mga premyo sa lubid
 Lapad ng lupaing hangganan
 [Levelling]
 Pagpapatag
+[Landform]
+Anyong-lupa
+[Lake chain]
+Hanay ng mga lawa
+[Prize mix]
+Halo ng mga premyo
+[Groves]
+Mga kakahuyan
+[Quarries]
+Mga tibagan
 [A march needs a country on each side; use at least two colonies.]
 Kailangan ng lupaing hangganan ng teritoryo sa magkabilang panig; gumamit ng hindi bababa sa dalawang kolonya.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

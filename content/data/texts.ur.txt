@@ -2810,6 +2810,16 @@ HP ≤25/50/75%
 سرحدی پٹی کی چوڑائی
 [Levelling]
 برابر کرنا
+[Landform]
+زمینی ساخت
+[Lake chain]
+جھیلوں کا سلسلہ
+[Prize mix]
+انعامات کا امتزاج
+[Groves]
+درختوں کے جھنڈ
+[Quarries]
+کانیں
 [A march needs a country on each side; use at least two colonies.]
 سرحدی پٹی کے دونوں طرف ملک ہونا چاہیے؛ کم از کم دو بستیاں استعمال کریں۔
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

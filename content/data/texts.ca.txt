@@ -2832,6 +2832,16 @@ Premis a la corda
 Amplada de la terra de ningú
 [Levelling]
 Anivellament
+[Landform]
+Relleu
+[Lake chain]
+Cadena de llacs
+[Prize mix]
+Barreja de premis
+[Groves]
+Boscatges
+[Quarries]
+Pedreres
 [A march needs a country on each side; use at least two colonies.]
 Una terra de ningú necessita un país a cada costat; utilitza almenys dues colònies.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

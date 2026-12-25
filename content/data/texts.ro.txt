@@ -2832,6 +2832,16 @@ Premii pe funie
 Lățimea ținutului de graniță
 [Levelling]
 Nivelare
+[Landform]
+Formă de relief
+[Lake chain]
+Lanț de lacuri
+[Prize mix]
+Amestec de premii
+[Groves]
+Crânguri
+[Quarries]
+Cariere
 [A march needs a country on each side; use at least two colonies.]
 Un ținut de graniță are nevoie de câte o țară pe fiecare parte; folosiți cel puțin două colonii.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

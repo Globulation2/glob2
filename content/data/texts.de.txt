@@ -2832,6 +2832,16 @@ Trophäen am Seil
 Breite des Grenzlands
 [Levelling]
 Angleichung
+[Landform]
+Landschaftsform
+[Lake chain]
+Seenkette
+[Prize mix]
+Trophäenmischung
+[Groves]
+Haine
+[Quarries]
+Steinbrüche
 [A march needs a country on each side; use at least two colonies.]
 Ein Grenzland braucht auf jeder Seite ein Land; verwenden Sie mindestens zwei Kolonien.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

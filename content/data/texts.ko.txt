@@ -2832,6 +2832,16 @@ Globulation 2 커서를 표시합니다.
 변방 너비
 [Levelling]
 균등화
+[Landform]
+지형 특징
+[Lake chain]
+호수 사슬
+[Prize mix]
+상품 구성
+[Groves]
+과수 숲
+[Quarries]
+채석장
 [A march needs a country on each side; use at least two colonies.]
 변방에는 양쪽에 나라가 있어야 합니다. 식민지를 최소 두 개 사용하세요.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

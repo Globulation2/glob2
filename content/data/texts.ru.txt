@@ -2832,6 +2832,16 @@ OpenGL недоступен в этой сборке.
 Ширина пограничья
 [Levelling]
 Выравнивание
+[Landform]
+Форма рельефа
+[Lake chain]
+Цепь озёр
+[Prize mix]
+Состав наград
+[Groves]
+Рощи
+[Quarries]
+Каменоломни
 [A march needs a country on each side; use at least two colonies.]
 Пограничью нужна страна с каждой стороны; используйте не меньше двух колоний.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

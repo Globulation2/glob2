@@ -2832,6 +2832,16 @@ Premi sulla fune
 Larghezza della terra di nessuno
 [Levelling]
 Livellamento
+[Landform]
+Rilievo
+[Lake chain]
+Catena di laghi
+[Prize mix]
+Assortimento di premi
+[Groves]
+Boschetti
+[Quarries]
+Cave
 [A march needs a country on each side; use at least two colonies.]
 Una terra di nessuno richiede un paese su ciascun lato; usa almeno due colonie.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]
