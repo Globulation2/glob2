@@ -82,12 +82,16 @@ character's colour (dry grass for the yellow characters), inside a beach of the 
 The character's radius is 24% of the map's width. Round it lie, in shares of that radius, the
 lagoon (to 1.22), the lagoon's beach (to 1.25) and the ring road (at 1.34).
 
-**Homes** stand evenly round the ring with a random phase, each halfway between the road and the
-map's seam along its own ray. Every home is the same: grass 16 tiles round the swarm, a paved
-core of six, a pond ten tiles away, 48 wheat and 48 wood either side of the pond and stone
-beyond it. All homes of a map face the same way, because AIs scan along the map's axes and mixed
-facings made colonies grow unevenly on other landscapes. A paved spur joins each home to the
-ring road.
+**Homes** stand evenly round the ring at one distance from the middle. The map wraps, so a home
+far out along an axis is a short walk across the seam from the home opposite; in the first
+version, with homes halfway to the seam, four colonies had a neighbour 46 tiles away and the
+two seam neighbours fought each other out of every rotation. The phase and the distance are now
+the pair that keeps the nearest two homes farthest apart, across the seam as well as round the
+ring (about 120 tiles for four colonies at 256, 89 for eight; `emoji.homes.nearest-neighbour-tiles`).
+Every home is the same: grass 16 tiles round the swarm, a paved core of six, a pond ten tiles
+away, 48 wheat and 48 wood either side of the pond and stone beyond it. All homes of a map face
+the same way, because AIs scan along the map's axes and mixed facings made colonies grow
+unevenly on other landscapes. A paved spur joins each home to the ring road.
 
 **Bridges** are keyed to the homes. Every colony has one where its spur meets the ring, and the
 `crossings` setting adds the same number between each pair of neighbours. A bridge runs inward
@@ -100,9 +104,10 @@ as the lagoon is wide there and never closer than two and a half tiles to the ch
 bank. The clockwise islet holds a fruit grove and the other a stone heap. The islets make every
 character worth crossing to, whatever its own ground can hold.
 
-**The country** outside the ring has ambient wheat, wood, stone and fruit, and a pond between
-each pair of homes (at least four round the ring), so the hinterland is watered. Revision 13's
-country was dry, and Maxima starved on it.
+**The country** outside the ring has ambient wheat, wood, stone and fruit, and ponds on a ring of
+sites beyond the homes wherever one is clear of every home, so the hinterland is watered.
+Revision 13's country was dry, and Maxima starved on it. With eight colonies at 256 the homes
+fill the country and only their own ponds remain.
 
 ## Island
 

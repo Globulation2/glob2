@@ -211,32 +211,63 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			L.looks[i] = sandLook;
 		}
 	}
-	// Homes stand evenly round the ring, halfway between the road and the map's seam along their
-	// own ray, so the square's corners give the diagonal homes their extra depth.
-	const double phase = (context.bounded("emoji-homes", 16) + 0.5) / 16 * 2 * kPi / teams;
+	// Homes stand evenly round the ring at one distance from the middle. The map wraps, so a home
+	// far out along an axis is a short walk across the seam from the home opposite: seat rotations
+	// on the first version (homes halfway to the seam) had the two seam neighbours fight each
+	// other out of every game. The phase and the distance are the pair that keeps the nearest two
+	// homes farthest apart across the seam as well as round the ring; the seed picks among equals.
 	L.axis = context.bounded("emoji-facing", 4) * kPi / 2;
 	const double roadRadius = kRoad * radius;
+	const int firstPhase = int(context.bounded("emoji-homes", 16));
+	double phase = 0, homeRadius = 0, apart = -1;
+	for (int step = 0; step < 16; ++step)
+	{
+		const double candidate = ((firstPhase + step) % 16 + 0.5) / 16 * 2 * kPi / teams;
+		for (double rho = roadRadius + kHomeRadius + 4; rho <= t.w / 2.0 - 2; rho += 2)
+		{
+			// One colony has no neighbour: it takes the middle of the country.
+			double nearest = teams == 1 ? -std::abs(rho - (roadRadius + t.w / 2.0) / 2) : 1e9;
+			for (int j = 1; j < teams; ++j)
+			{
+				const ShapePoint first = polarPoint(cx, cy, rho, candidate),
+								 other = polarPoint(cx, cy, rho, candidate + 2 * kPi * j / teams);
+				const double dx = std::abs(first.x - other.x), dy = std::abs(first.y - other.y);
+				nearest = std::min(nearest, std::hypot(std::min(dx, t.w - dx), std::min(dy, t.h - dy)));
+			}
+			if (nearest > apart + 1e-9)
+			{
+				apart = nearest;
+				phase = candidate;
+				homeRadius = rho;
+			}
+		}
+	}
+	if (homeRadius == 0)
+	{
+		L.failure = "Emoji has no room for homes outside its ring road; use a larger map.";
+		return L;
+	}
+	if (teams > 1 && apart < 2 * kHomeRadius + 4)
+	{
+		L.failure = "Emoji cannot separate this many colonies; use fewer colonies or a larger map.";
+		return L;
+	}
 	std::vector<unsigned char> road(t.size(), 0), deck(t.size(), 0);
 	strokePath(road, t, arcPath(cx, cy, roadRadius, 0, 2 * kPi, 1.5), 1, true);
 	for (int k = 0; k < teams; ++k)
 	{
 		const double a = phase + 2 * kPi * k / teams;
-		const double seam = (t.w / 2.0) / std::max(std::abs(std::cos(a)), std::abs(std::sin(a)));
-		const ShapePoint site = polarPoint(cx, cy, (roadRadius + seam) / 2, a);
-		if ((roadRadius + seam) / 2 - kHomeRadius < roadRadius + 4)
-			L.failure = "Emoji has no room for homes outside its ring road; use a larger map.";
-		for (const auto &other : L.homes)
-			if (std::hypot(t.offsetX(int(other.x), int(site.x)), t.offsetY(int(other.y), int(site.y))) <
-				2 * kHomeRadius + 4)
-				L.failure = "Emoji cannot separate this many colonies; use fewer colonies or a larger map.";
+		const ShapePoint site = polarPoint(cx, cy, homeRadius, a);
 		L.homes.push_back(site);
 		L.ponds.push_back(polarPoint(site.x, site.y, kPondWalk, L.axis));
 		L.swarms.push_back(MapGeneratorPoint(int(std::lround(site.x)) - 2, int(std::lround(site.y)) - 2));
 		// A paved spur from the home's edge to the ring road.
-		const ShapePoint from = polarPoint(cx, cy, (roadRadius + seam) / 2 - kHomeCore, a),
+		const ShapePoint from = polarPoint(cx, cy, homeRadius - kHomeCore, a),
 						 to = polarPoint(cx, cy, roadRadius, a);
 		strokePath(road, t, {{from.x, from.y, 1.5}, {to.x, to.y, 1.5}});
 	}
+	context.telemetry.measure("emoji.homes.radius-tiles", homeRadius);
+	context.telemetry.measure("emoji.homes.nearest-neighbour-tiles", apart);
 	if (!L.failure.empty())
 		return L;
 	// Bridges are keyed to the homes: every colony has one at its own spur, and the crossings
@@ -340,20 +371,28 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			}
 		paveCore(L.mechanics, t, site.x, site.y, kHomeCore, [&](int i) { return L.homeOf[i] == k; });
 	}
-	// Wild ponds between the homes, at least four round the ring.
-	const int perGap = teams >= 4 ? 1 : teams == 3 ? 2 : 4 / teams;
+	// Wild ponds in the country: on a ring of sites beyond the homes, wherever one is clear of
+	// every home across the seam too, so the hinterland behind and between the homes is watered.
 	int wildPonds = 0;
-	for (int j = 0; j < teams * perGap; ++j)
+	std::vector<ShapePoint> wild;
+	for (int j = 0; j < 16; ++j)
 	{
-		const double a = phase + 2 * kPi * (j + 0.5) / (teams * perGap);
+		const double a = phase + 2 * kPi * (j + 0.5) / 16;
 		const double seam = (t.w / 2.0) / std::max(std::abs(std::cos(a)), std::abs(std::sin(a)));
-		const ShapePoint pond = polarPoint(cx, cy, (roadRadius + seam) / 2, a);
+		const ShapePoint pond = polarPoint(cx, cy, (roadRadius + kHomeRadius + seam) / 2, a);
+		const auto gap = [&](const ShapePoint &other)
+		{
+			const double dx = std::abs(pond.x - other.x), dy = std::abs(pond.y - other.y);
+			return std::hypot(std::min(dx, t.w - dx), std::min(dy, t.h - dy));
+		};
 		bool clear = true;
 		for (const auto &home : L.homes)
-			clear &= std::hypot(t.offsetX(int(home.x), int(pond.x)), t.offsetY(int(home.y), int(pond.y))) >=
-					 kHomeRadius + kWildPond + 4;
+			clear &= gap(home) >= kHomeRadius + kWildPond + 6;
+		for (const auto &other : wild)
+			clear &= gap(other) >= 5 * kWildPond;
 		if (!clear)
 			continue;
+		wild.push_back(pond);
 		++wildPonds;
 		for (int dy = -int(kWildPond) - 1; dy <= int(kWildPond) + 1; ++dy)
 			for (int dx = -int(kWildPond) - 1; dx <= int(kWildPond) + 1; ++dx)
