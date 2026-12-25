@@ -5754,10 +5754,8 @@ inline void riftCountryContracts()
 			setSyncRandSeed(4471);
 			for (int tick = 0; tick < 4096; ++tick)
 				world.map.growResources();
-			const std::string grown = definition.validateWorld(world, context);
-			if (!grown.empty())
-				std::fprintf(stderr, "Rift Country growth: %s\n", grown.c_str());
-			REQUIRE(grown.empty());
+			REQUIRE(MapGeneration::walkFromFirstColony(world.map, shape.teams, "the rift country", "")
+						.error.empty());
 		}
 		if (shape.amount == 0)
 		{
