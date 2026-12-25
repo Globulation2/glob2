@@ -1075,6 +1075,85 @@ TEST_SUITE("MapGeneratorDefaults")
         }
     }
 
+	TEST_CASE("Hilbert River promenades leave expansion room on narrow maps")
+	{
+		DefaultsFixture fixture;
+		// Sand across the only building strip stranded the first estate.
+		for (int teams : {6, 7})
+		{
+			GenerationRequest request;
+			request.setMethodDefaults(GeneratorRegistry::builtins().idOf("hilbert-river"));
+			request.wDec = 8;
+			request.hDec = 7;
+			request.nbTeams = teams;
+			request.seed = 1;
+			Game game(nullptr);
+			const auto result = GenerationService().generate(game, request);
+			INFO(result.diagnostic());
+			REQUIRE(result);
+		}
+		// Even a shallow bank panel used to crowd out the fourth home here.
+		GenerationRequest request;
+		request.setMethodDefaults(GeneratorRegistry::builtins().idOf("hilbert-river"));
+		request.wDec = 7;
+		request.hDec = 8;
+		request.nbTeams = 4;
+		request.nbWorkers = 5;
+		request.seed = 100332;
+		request.options["maximum-fold-depth"] = 2;
+		request.options["river-width"] = 5;
+		request.options["minimum-land-spacing"] = 26;
+		request.options["local-crossings"] = 1;
+		request.options["major-shortcuts"] = 3;
+		request.options["wheat-amount"] = 25;
+		request.options["wood-amount"] = 75;
+		request.options["stone-amount"] = 0;
+		request.options["fruit-amount"] = 225;
+		request.options["algae-amount"] = 300;
+		Game game(nullptr);
+		const auto result = GenerationService().generate(game, request);
+		INFO(result.diagnostic());
+		REQUIRE(result);
+	}
+
+	TEST_CASE("Hilbert River retains its gardens and open crossing at resource extremes")
+	{
+		DefaultsFixture fixture;
+		for (int amount : {0, 300})
+		{
+			GenerationRequest request;
+			request.setMethodDefaults(GeneratorRegistry::builtins().idOf("hilbert-river"));
+			request.wDec = request.hDec = 8;
+			request.nbTeams = 4;
+			request.seed = 20001;
+			request.options["local-crossings"] = request.options["major-shortcuts"] = 0;
+			for (const char *key :
+				 {"wheat-amount", "wood-amount", "stone-amount", "algae-amount", "fruit-amount"})
+				request.options[key] = amount;
+			Game game(nullptr);
+			const auto result = GenerationService().generate(game, request, true);
+			INFO(result.diagnostic());
+			REQUIRE(result);
+			const auto placed = [&](const char *key)
+			{
+				for (const auto &record : result.telemetry.records())
+					if (record.key == key)
+						return std::get<std::int64_t>(record.value);
+				return std::int64_t(-1);
+			};
+			CHECK(placed("fractal.crossings.mandatory") == 1);
+			CHECK(placed("hilbert.knot-gardens.placed") > 0);
+			CHECK(placed("hilbert.canal-borders.placed") > 0);
+			std::set<TerrainType> palette;
+			for (int y = 0; y < game.map.getH(); ++y)
+				for (int x = 0; x < game.map.getW(); ++x)
+					palette.insert(game.map.vertexTerrainAt(x, y));
+			const std::set<TerrainType> expected{WATER, LUSH_GRASS, PALE_SAND, SPRING_MEADOW,
+												 CLAY, MOONSTONE_LOZENGE};
+			CHECK(palette == expected);
+		}
+	}
+
 	TEST_CASE("toolkit geometry; raster; resource and home contracts")
 	{
 		DefaultsFixture fixture;

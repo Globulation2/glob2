@@ -48,12 +48,26 @@ games do not imply eligibility for online 2v2.
 Hilbert curve. Broad pockets between folds hold colonies. Walking around the river
 ends and across map seams remains possible; direct bank crossings shorten those
 routes, and swimming offers further alternatives. Orchards sit by the mandatory and
-regional crossing courts. Farms follow both banks of every segment, garden beds sit in
-the pockets the folds enclose, and square sand paths join them.
+regional crossing courts.
 
-![Hilbert River at 256×256 with four colonies](images/hilbert-river.png)
+Revision 11 gives the river the appearance of a **Grand Canal** through formal
+Royal Gardens. Pale sand and clay outline the water against lush lawns. Spring
+meadow highlights the planted beds, and moonstone paving marks the estates.
+The canal follows the same curve and crossing rules as before. Plantings,
+paths and the choice of which spare estate to leave empty can change for the same seed. Players harvest the
+gardens like any other crop, so the formal pattern can change during play.
 
-Engine map preview: seed 20001, default controls, 256×256, four colonies.
+![Hilbert River before Royal Gardens, with four colonies](images/hilbert-river.png)
+
+This earlier preview shows the underlying curve. To compare the Royal Gardens
+on the same seed, run the [map tools](cli.md) with the default controls.
+
+```sh
+"$GLOB2_BIN" map generate hilbert-river --seed 20001 --width 256 --height 256 \
+  --teams 4 --preview artifacts/hilbert-river.png --output artifacts/hilbert-river.map
+"$GLOB2_BIN" map render artifacts/hilbert-river.map.gz --output artifacts/royal-gardens.png \
+  --render-max-pixels 2048
+```
 
 Both maps favor establishing an economy before contesting expansion. Defaults
 are 256×256 and four colonies. Each axis supports 128–512 tiles, with 2–8
@@ -109,21 +123,22 @@ permanent lanes do not grow with abundance.
 
 #### Garden beds and the open land
 
-Four resource treatments fill the land between design features. None may touch a
-home module, crossing, objective court or existing plot:
+The generator reserves the estates, crossings and orchards first. It fits the
+remaining gardens on two grids that line up across the map seams.
 
-- **Bank plots** sit against the water, sharing the shore's own sand as their cap on
-  that side, because how fast a crop regrows depends on how much water is near it and
-  a plot laid a dozen tiles inland was not worth the walk. They slide along the bank
-  and retry two tiles smaller before reporting an omission, instead of refusing on the
-  first blocked box, and a site that would leave fewer than forty crop tiles is passed
-  over rather than stamped. Hilbert proposes one plot on each bank of every segment, large and square-ish,
-  since a plot's sand rim is set by its perimeter and many small plots cost a tenth of
-  the map in rim alone. Three banks in four carry food.
-- **Garden beds** are the home module at a quarter scale — a square pool, a ring of
-  crops it waters, a sand cap that contains them — dropped on a jittered lattice
-  through the open land, sized to the pockets between Hilbert's folds. They are the
-  water away from the one fractal channel, in the same square-on-a-grid language.
+- **Knot gardens** sit at avenue junctions every 64 tiles where space permits.
+  Each has an octagonal border, radiating walks and a central pool. The first
+  radius is half the minimum land spacing plus three. If that footprint is
+  occupied, the generator tries radii of 13, 10 and 7 at the same centre.
+  The smallest garden has a dry moonstone inlay. If even that would overlap
+  another feature, the junction stays open.
+- **Bank beds** repeat every 16 tiles, starting eight tiles from a bend or
+  segment boundary. Facing beds share an axis. Each side independently tries
+  a 13 × 11 bed and then a 13 × 7 bed, with clipped corners, a clay diamond,
+  wheat and timber. Beds leave four tiles clear beside home reservations for
+  expansion. A bed that does not fit leaves a gap in the pattern.
+- **Spring meadow** is fertile, buildable ground. It helps irrigate the beds.
+  Wheat and timber follow the resource controls and can be harvested normally.
 - **Ambient copses** are sparse: timber on one cell in eight of the same 8-lattice the
   objective courts use, scattered rather than gridded, and only on dry ground where the
   growth probe can never find water, so a copse stays the size it was planted — something
@@ -147,42 +162,18 @@ which read dry and fed its plot slowly, since regrowth depends on nearby water.
 
 #### Garden paths, causeways and shorelines
 
-`gardenPaths` joins every recorded feature — home modules, beds, bank plots, lakes and
-crossing landings — with a spanning tree built shortest edge first. Each edge is an L or a
-Z of straight horizontal and vertical legs, never a staircase or a diagonal, laid only over
-open grass, so a path can lead to a feature but never cross one. Paths are sand two corners
-wide, the same slim line a module's rim is drawn in, which also makes them permanent: no
-crop can grow over sand, so the ways between the gardens survive overgrowth. A crossing's
-two landings count as already joined; each landing is the last grass tile on the bridge's
-axis, and a path must arrive along that axis, centred on the bridge, so it runs straight on
-from the causeway rather than turning onto it.
-Hilbert leaves pockets cut off by a river fold unlinked when no bridge reaches them.
+Straight avenues follow the same 64-tile grid in both directions. Each has a
+three-vertex centre with two vertices of clay on either side. The centre is
+normally pale sand. Within six tiles of an estate reservation it becomes
+moonstone paving, so a walk through a narrow strip of lawn still leaves room
+for buildings. The four-bed estate leaves its flanks open for longer approaches.
 
-Grass never touches water. Both designs end with a full `layBeaches` pass once the last
-terrain is cut, because beds, plots and paths are all laid after the pass the home modules
-use. A bed lays four rows of grass round its pool so the beach can take the innermost and
-leave three rows of crops.
-
-Wheat grows along the river in 3×3 spots at least twenty tiles apart, clear of
-reserved features. Beaches and paths allow crops to spread along the bank while
-keeping routes open.
-
-Every path
-meets the sand or water of the feature it joins, not the edge of that feature's recorded box,
-which is larger than its visible rim, and it meets it flush: both of its tiles stop against
-the rim, so nothing juts past a join and no join is one tile wide. A path keeps a tile of
-grass between itself and anything it passes, so two paths or a path and a rim never merge
-into a wider smear; bends are full two-by-two corners. A route that cannot be drawn that way
-is not drawn. A crossing's two landings are joined to the tree separately, so every bridge is
-met by a path on both banks.
-
-Both generators contain growth through terrain. Generated maps cannot use
-the saved no-growth flag.
-
-The home module's rim is straight-edged, two corners of sand on every side, including
-beyond each water strip, so it is the same width as the paths that meet it. A
-formal, straight rim lets garden paths meet the home module flush and preserves the
-intended square geometry.
+Clay and moonstone both stop crops and allow construction. Moonstone uses the
+path rules, so units travel faster on paved sections and on the inlaid parts
+of the construction court. Bridge spans remain ordinary walkable, unbuildable
+sand. The last shoreline pass restores sand beside water before the terrain
+artwork is applied. Wheat can grow in 3 × 3 patches on unclaimed banks, at
+least twenty tiles apart.
 
 #### Home gardens
 
@@ -216,7 +207,7 @@ first.
 #### Home and start policy
 
 `generators/FractalMapSupport` contains Hilbert River’s economic policy; it is deliberately outside the neutral geometry toolkit. A home module
-occupies roughly 56×56 corners. It contains 24×24 pure-grass construction tiles, a
+occupies roughly 56×56 corners. It contains a 24×24 buildable construction court, a
 garden of wheat with a little timber in one of the designs above, harvesting aisles, a
 quarry, and access to outside building ground. Sand caps contain most crop edges.
 A grass service apron directly beside wheat fits feeding buildings. Wheat may grow onto the
