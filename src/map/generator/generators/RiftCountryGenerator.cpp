@@ -264,6 +264,10 @@ struct Layout
 	double homeRadius = 0;
 	int pitch = 0;
 	int joins = 0;                // seams turned into glaciers and causeways to join the land
+	int fjordShare = 0;           // fjord tiles in reach of the site every home was matched to
+	int droppedPromises = 0;      // plates over a causeway or glacier with no room for their promise
+	int missingTracks = 0;        // joins no track could make
+	int trackTiles = 0;
 	std::vector<int> sharedSides; // colonies whose home shares a side of another kind
 	bool cramped = false;         // the failure is a home without room: a calmer layout may fit
 	std::string failure;
@@ -938,7 +942,7 @@ void siteHomes(Layout &L, Workings &w, GenerationContext &context)
 		}
 		fjordShare = fjordShare < 0 ? most : std::min(fjordShare, most);
 	}
-	context.telemetry.measure("rift-country.home.fjord-share", fjordShare);
+	L.fjordShare = int(fjordShare);
 	for (int k = 0; k < w.teams; ++k)
 	{
 		const int c = L.homePlate[k];
@@ -1061,8 +1065,7 @@ void layCountry(Layout &L, Workings &w, GenerationContext &context)
 			continue;
 		const int at = w.roomiest[c], reach = at < 0 ? 0 : w.room[at];
 		if (promised[c] >= 0 && reach < (promised[c] == kHeath ? kFieldRoom : kSpringRoom))
-			context.telemetry.fallback("rift-country.promise.dropped",
-									   "The plate over a home's causeway or glacier has no room for what was promised");
+			++L.droppedPromises;
 		if (reach < kFieldRoom)
 			continue;
 		const ShapePoint centre{double(tileX(t, at)), double(tileY(t, at))};
@@ -1257,7 +1260,8 @@ int paveYard(const Layout &L, std::vector<unsigned char> &track, int k)
 }
 
 // Joins a neutral plate's doors one to the next round the plate. A ring of three or more leaves
-// out its longest leg, unless another leg found no way. Returns how many legs found none.
+// out its longest leg, unless another leg found no way. Returns how many joins the ring is left
+// short of: the legs that found no way, less the one a ring can spare.
 int paveRing(const Layout &L, std::vector<unsigned char> &track, int plate, std::vector<int> doors)
 {
 	const Torus &t = L.t;
@@ -1286,12 +1290,14 @@ int paveRing(const Layout &L, std::vector<unsigned char> &track, int plate, std:
 	for (size_t n = 0; n < legs; ++n)
 		if (n != longest || legs == 1)
 			missing += !paveTrack(L, track, doors[n], next(n));
-	if (missing && legs > 1)
-		missing += !paveTrack(L, track, doors[longest], next(longest)) - 1;
+	if (missing && legs > 1 && paveTrack(L, track, doors[longest], next(longest)))
+		--missing;
 	return missing;
 }
 
-void layTracks(Layout &L, const Workings &w, GenerationContext &context)
+// Lays the yards and the tracks. False, with the attempt failed, when they leave a colony
+// unjoined: a door pinched off its ice, or a border with no land to put a door on.
+bool layTracks(Layout &L, const Workings &w)
 {
 	const Torus &t = L.t;
 	const Tessellation &g = L.g;
@@ -1315,6 +1321,16 @@ void layTracks(Layout &L, const Workings &w, GenerationContext &context)
 		for (int d : doors)
 			missing += L.yard[k] < 0 || !paveTrack(L, track, L.yard[k], d);
 	}
+	// Every yard is reached from the first over paving, ice and bridges.
+	std::vector<unsigned char> bare(t.size()), firstYard(t.size(), 0);
+	for (int i = 0; i < t.size(); ++i)
+		bare[i] = track[i] || L.kindAt[i] == kGlacier || L.bridge[i];
+	if (L.yard[0] >= 0)
+		firstYard[L.yard[0]] = 1;
+	const std::vector<int> joined = stepsFrom(t, firstYard, bare);
+	for (int yard : L.yard)
+		if (yard < 0 || joined[yard] < 0)
+			return failCramped(L);
 	const std::vector<unsigned char> paved = tileCorners(t, track);
 	for (int i = 0; i < t.size(); ++i)
 	{
@@ -1323,9 +1339,9 @@ void layTracks(Layout &L, const Workings &w, GenerationContext &context)
 		if (track[i])
 			L.plot[i] = kNoPlot;
 	}
-	for (int n = 0; n < missing; ++n)
-		context.telemetry.fallback("rift-country.tracks.missing", "A track found no way between its ends");
-	context.telemetry.measure("rift-country.tracks", std::count(track.begin(), track.end(), 1));
+	L.missingTracks = missing;
+	L.trackTiles = int(std::count(track.begin(), track.end(), 1));
+	return true;
 }
 
 // Seams. What is crossed (ice, deep water, a bridge) takes every corner of its tiles; what blocks
@@ -1486,6 +1502,13 @@ void recordLayout(const Layout &L, const Workings &w, GenerationContext &context
 	for (int k : L.sharedSides)
 		context.telemetry.fallback("rift-country.home.shared-sides",
 								   "Neighbouring homes share a side of another kind", k);
+	context.telemetry.measure("rift-country.home.fjord-share", L.fjordShare);
+	for (int n = 0; n < L.droppedPromises; ++n)
+		context.telemetry.fallback("rift-country.promise.dropped",
+								   "The plate over a home's causeway or glacier has no room for what was promised");
+	for (int n = 0; n < L.missingTracks; ++n)
+		context.telemetry.fallback("rift-country.tracks.missing", "A track found no way between its ends");
+	context.telemetry.measure("rift-country.tracks", L.trackTiles);
 	context.telemetry.measure("rift-country.seams.joins", L.joins);
 	context.telemetry.measure("rift-country.seams.hidden", std::count(L.shown.begin(), L.shown.end(), 0));
 	context.telemetry.measure("rift-country.calm", w.calm);
@@ -1533,7 +1556,8 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 	siteHomes(L, w, context);
 	layCountry(L, w, context);
 	layAsh(L, context);
-	layTracks(L, w, context);
+	if (!layTracks(L, w))
+		return L;
 	stampSeams(L);
 	levelFertility(L, w, context);
 	recordLayout(L, w, context);
@@ -1837,8 +1861,12 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		firstYard[L.yard[0]] = 1;
 	const std::vector<int> paved = stepsFrom(t, firstYard, bare);
 	for (int k = 0; k < context.request.nbTeams; ++k)
-		if (L.yard[k] < 0 || paved[L.yard[k]] < 0)
+	{
+		if (L.yard[k] < 0)
+			return "Colony " + std::to_string(k) + " has no yard.";
+		if (paved[L.yard[k]] < 0)
 			return "Colony " + std::to_string(k) + " is not joined to the first by tracks, ice and bridges.";
+	}
 	return startingAccessFailure(map, context.request.nbTeams,
 								 {{MaterialId::Food, 24, "food"}, {MaterialId::Wood, 32, "wood"}});
 }

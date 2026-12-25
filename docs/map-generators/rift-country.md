@@ -99,7 +99,7 @@ bridge. So the ways through are paved with basalt, where nothing grows:
 - on a home plate a track runs from the swarm's *yard*, a paved disc of radius
   6 round the swarm on its own plate, to each door;
 - on a neutral plate the doors are joined one to the next round the plate; a
-  ring of three or more leaves out its longest leg.
+  ring of three or more leaves out its longest leg unless another finds no way.
 
 Tracks are two tiles wide, go round ponds, keep one tile off a fjord and prefer
 plain ground to a spring's meadow. Paving is the engine's path ground: units
@@ -108,9 +108,11 @@ each of its doors and can wall it.
 
 With the bridges and the ice, which carry no crops either, the tracks join the
 colonies for the whole game, and the yard keeps a swarm its building room. A
-track that finds no way between its ends is recorded as
-`rift-country.tracks.missing`; `validateWorld` refuses a map whose colonies are
-not joined over ground that bears no crop.
+join left unmade because no way was found is recorded as
+`rift-country.tracks.missing`. A layout whose yards are not all joined over
+paving, ice and bridges is drawn again calmer (about one request in a
+thousand), and `validateWorld` refuses a finished map whose colonies are not
+joined over ground that bears no crop.
 
 ## Homes
 
@@ -136,7 +138,7 @@ or under the 2,000 below which a start starves once its kit is cut, is given up
 to three *tarns*, pools of deep water on its own plate outside its
 garden, each sized to the shortfall, where the plate has room for one. A home
 that stays short is recorded as `rift-country.home.dry`; that is common, about
-half the homes of a four-colony map and two thirds with eight, since a tarn
+four in ten homes of a four-colony map and two thirds with eight, since a tarn
 needs clear ground outside the garden and three are not always enough. Over 40 maps with four colonies the
 spread in regrowth between the homes of a map is 0.69 of the mean before the
 tarns and 0.31 after; homes at the roomiest point of their plate with no
@@ -148,14 +150,9 @@ The spring has a meadow with wheat on one side and wood on the other of two
 sinter spokes, and two stone tiles beyond the pond. The home's 56 wheat tiles
 start on the meadow's wheat side nearest to where the swarm settled, and its 20
 wood tiles on the nearest open ground that is not the wheat side, so every
-colony's first walks are two or three tiles. The first wheat bank of the home's
+colony's first walks are about four tiles, from the rim of its yard. The first wheat bank of the home's
 fjord is planted on the shore nearest the home. These amounts are fixed; the
 amount controls scale the country, not the homes.
-
-Two smaller economies do not work: a 12-tile kit beside a small pond starves
-every AI (about 25 wheat harvested and a peak of 8 units in 30,000 ticks), and
-a meadow sealed in an ash rim caps the harvest at about 250 wheat and a peak of
-about 25 units and leaves the rest of the map bare.
 
 ### Start fairness
 
@@ -166,28 +163,16 @@ same results give when shuffled within each game:
 
 | Setup | Rift Country | Hedgerow Country | Even Ground |
 | --- | --- | --- | --- |
-| 256×256, 4 colonies, Nicowar | 1.45 | 1.05 | 1.46 |
-| 256×256, 8 colonies, Nicowar | 1.91 | 1.09 | 2.18 |
-| 256×256, 2 colonies, Nicowar | 1.06 | | |
-| 512×512, 8 colonies, Nicowar | 1.80 | | |
-| 256×256, 4 colonies, Cortex | 1.50 | | |
-
-The first row is measured on the design as it stands (96 games on 24 maps); the
-other Rift Country rows predate the tracks, which changed the first row from
-1.47 to 1.45.
+| 256×256, 4 colonies, Nicowar | 1.38 | 1.05 | 1.46 |
+| 256×256, 8 colonies, Nicowar | 1.74 | 1.09 | 2.18 |
+| 256×256, 2 colonies, Nicowar | 1.38 | | |
+| 256×256, 4 colonies, Cortex | 1.47 | | |
 
 Rift Country sits with the other asymmetric maps whose games are decisive
-(a little over one elimination per game at four colonies). No measured property of a
-start (distance to wheat, wood, rivals or the nearest spring, land, regrowth,
-growth potential within 24, 48 and 96 steps) correlates with how it fares
-beyond about 0.15 at four colonies, and the starts Cortex favoured were mostly
-not the ones Nicowar favoured on the same maps (correlation 0.19), so most of
-the spread is how an AI plays a position rather than a property of the
-position. With eight colonies the colonies farther from their rivals do better
-(correlation 0.36 over 40 starts).
-
-Growth potential within 24 steps of a swarm is 55 to 125 full-fertility tiles,
-against 15 to 24 on Hedgerow Country.
+(about one elimination per game at four colonies, two at eight). The rows are
+96, 40, 24 and 32 games; the two-colony row is 12 maps and its difference from
+chance is marginal (p 0.05). What makes one start better than another is not
+known.
 
 ## Controls
 
@@ -271,7 +256,7 @@ All keys begin `rift-country.`.
 | `home.rival-walk` (per colony) | Walking steps to the nearest rival's home over land, ice and bridges. |
 | `promise.dropped` (fallback) | A plate over a home's causeway or glacier had no room for what was promised. |
 | `tracks` | Tiles of paved track and yard. |
-| `tracks.missing` (fallback, one per track) | A track found no way between its ends. |
+| `tracks.missing` (fallback, one per join) | A track found no way between its ends, and on a neutral plate the spare leg did not make up for it. |
 | `springs`, `orchards`, `outcrops`, `seam-patches` | Neutral springs, orchards, stone outcrops (beyond springs and on ash fields) and deposits along seams. |
 
 ## Known limits
@@ -283,8 +268,8 @@ All keys begin `rift-country.`.
   the map.
 - Starts are not equal (see Start fairness), more so with eight colonies; the
   cause of what remains is not known.
-- Play tests cover 256×256 with 2, 4 and 8 colonies and 512×512 with 8; other
-  shapes generate and validate but have not been played.
+- Play tests cover 256×256 with 2, 4 and 8 colonies; other shapes generate
+  and validate but have not been played as the design stands.
 - A causeway whose bridge the wander closed is caught only by `validateWorld`,
   which refuses the map, and a join through a seam that does not show only when
   it parts two colonies; neither appeared in 4,000 random requests.
