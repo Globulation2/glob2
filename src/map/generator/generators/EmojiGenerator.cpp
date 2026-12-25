@@ -817,10 +817,12 @@ GeneratorDefinition emojiDefinition()
 									  ControlGroup::Terrain)
 				 .withSearchValues(characterValues),
 			 // Retired in revision 14 and read by nothing: both outline styles were pruned. It
-			 // stays registered because a saved request naming an unknown option is refused.
+			 // stays registered, hidden, because a saved request naming an unknown option is
+			 // refused.
 			 GeneratorControl::choice("outline", "Emoji style", {"Random", "Outline", "Filled"}, 0,
 									  ControlGroup::Terrain)
-				 .withSearchValues({0}),
+				 .withSearchValues({0})
+				 .asRetired(),
 			 // The mode keeps the id and the values of revision 13's terrain choice: Regular (the
 			 // character in water) became Monument, Inverse (the character as land) became Island.
 			 GeneratorControl::choice("inverse", "Emoji terrain", {"Random", "Monument", "Island"},

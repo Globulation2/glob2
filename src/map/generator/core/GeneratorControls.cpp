@@ -19,6 +19,12 @@ GeneratorControl GeneratorControl::withSearchValues(std::vector<int> values) con
 	c.searchAllowedValues = std::move(values);
 	return c;
 }
+GeneratorControl GeneratorControl::asRetired() const
+{
+	GeneratorControl c = *this;
+	c.retired = true;
+	return c;
+}
 std::vector<int> GeneratorControl::searchValues() const
 {
 	if (searchAllowedValues)
@@ -205,6 +211,8 @@ bool GenerationRequest::randomizeControls(std::uint32_t seed, int attempts,
 		GenerationRequest draft = *this;
 		for (const auto &c : definition.controls)
 		{
+			if (c.retired)
+				continue;
 			const std::vector<int> domain =
 				sampling == ParameterDomain::Search ? c.searchValues() : c.values();
 			const std::uint32_t bound = std::uint32_t(domain.size());

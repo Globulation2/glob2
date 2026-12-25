@@ -41,6 +41,12 @@ struct GeneratorControl
 	// Exactly one declaration is required, even when the search domain is the full domain.
 	std::optional<std::pair<int, int>> searchRange;
 	std::optional<std::vector<int>> searchAllowedValues;
+	// A control the generator no longer reads. It stays registered, validated, saved and sent,
+	// because a request that names an unknown option is refused and old requests name it; the
+	// lobby, the editor and the generator listing leave it out, and the randomizer leaves it at
+	// its stored value.
+	bool retired = false;
+	GeneratorControl asRetired() const;
 	GeneratorControl withSearchRange(int low, int high) const;
 	GeneratorControl withSearchValues(std::vector<int> values) const;
 	std::vector<int> searchValues() const;

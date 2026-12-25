@@ -38,7 +38,7 @@ the roads or the homes.
 | `character` | 0 Random; 1 Smiley; 2 Sad face; 3 Winking face; 4 Surprised face; 5 Heart eyes; 6 Sunglasses; 7 Heart; 8 Star; 9 Neutral face; 10 Sleeping face; 11 Grinning face; 12 Kissing face; 13 Angry face; 14 Tongue out; 15 Skull; 16 Flower; 17 Four-leaf clover; 18 Teardrop; 19 Cloud; 20 Gem; 21 Apple; 22 Speech bubble; 23 Shield; 24 Sun; 25 Crescent moon; 26 Fire; 27 Pumpkin; 28 Ghost; 29 Mushroom; 30 Snowman; 31 Watermelon |
 | `inverse` | The mode: 0 Random; 1 Monument; 2 Island. It keeps revision 13's id and values: Regular became Monument and Inverse became Island. |
 | `crossings` | Monument's bridges: 2, 4 (default), 6 or 8, rounded to a whole number per colony and never fewer than one each |
-| `outline` | Retired and read by nothing. It stays registered because a saved request that names an unknown option is refused. |
+| `outline` | Retired: read by nothing and shown nowhere. It stays registered because a saved request that names an unknown option is refused. |
 | resource amounts | Ambient wheat, wood, stone, algae and fruit; 100% is normal |
 
 An explicit `character` stores its position in the list, so new characters are appended.

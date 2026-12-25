@@ -1317,7 +1317,7 @@ Element CustomGameScreen::mapTab(const Presentation &p, bool narrow)
 			bool any = false;
 			for (const auto &c : g.definition().controls)
 			{
-				if (static_cast<int>(c.group) != section)
+				if (static_cast<int>(c.group) != section || c.retired)
 					continue;
 				any = true;
 				const std::string id = "generator/" + c.id;
