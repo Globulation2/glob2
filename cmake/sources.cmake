@@ -661,6 +661,8 @@ set(GLOB2_CLIENT_SOURCES
     src/unit/UnitDisplacement.cpp
     src/unit/UnitGeometry.cpp
     src/unit/UnitMedical.cpp
+    src/unit/UnitExploration.cpp
+    src/unit/UnitFlagPatrol.cpp
     src/unit/UnitMovement.cpp
     src/unit/UnitMaterialClaims.cpp
     src/unit/UnitSerialization.cpp
@@ -1707,6 +1709,8 @@ set(GLOB2_ANDROID_SOURCES
     src/unit/UnitDisplacement.cpp
     src/unit/UnitGeometry.cpp
     src/unit/UnitMedical.cpp
+    src/unit/UnitExploration.cpp
+    src/unit/UnitFlagPatrol.cpp
     src/unit/UnitMovement.cpp
     src/unit/UnitMaterialClaims.cpp
     src/unit/UnitSerialization.cpp
@@ -2567,6 +2571,8 @@ set(GLOB2_IOS_SOURCES
     src/unit/UnitDisplacement.cpp
     src/unit/UnitGeometry.cpp
     src/unit/UnitMedical.cpp
+    src/unit/UnitExploration.cpp
+    src/unit/UnitFlagPatrol.cpp
     src/unit/UnitMovement.cpp
     src/unit/UnitMaterialClaims.cpp
     src/unit/UnitSerialization.cpp
@@ -3615,6 +3621,8 @@ set(GLOB2_WEB_SOURCES
     src/unit/UnitDisplacement.cpp
     src/unit/UnitGeometry.cpp
     src/unit/UnitMedical.cpp
+    src/unit/UnitExploration.cpp
+    src/unit/UnitFlagPatrol.cpp
     src/unit/UnitMovement.cpp
     src/unit/UnitMaterialClaims.cpp
     src/unit/UnitSerialization.cpp
@@ -4342,6 +4350,8 @@ set(GLOB2_SIM_SOURCES
     src/unit/UnitDisplacement.cpp
     src/unit/UnitGeometry.cpp
     src/unit/UnitMedical.cpp
+    src/unit/UnitExploration.cpp
+    src/unit/UnitFlagPatrol.cpp
     src/unit/UnitMovement.cpp
     src/unit/UnitMaterialClaims.cpp
     src/unit/UnitSerialization.cpp

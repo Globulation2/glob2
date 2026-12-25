@@ -659,6 +659,8 @@ CLIENT_SOURCES = (
     'unit/UnitDisplacement.cpp',
     'unit/UnitGeometry.cpp',
     'unit/UnitMedical.cpp',
+    'unit/UnitExploration.cpp',
+    'unit/UnitFlagPatrol.cpp',
     'unit/UnitMovement.cpp',
     'unit/UnitMaterialClaims.cpp',
     'unit/UnitSerialization.cpp',

@@ -93,6 +93,7 @@ set(GLOB2_ENGINE_TESTS_0_SOURCES
     src/game/SharedWorkerLifecycleTest.cpp
     src/unit/TrappedUnitLifecycleTest.cpp
     src/unit/UnitContinuationHarness.cpp
+    src/unit/ExplorerHazardFlightTest.cpp
     test/SavegameSafetyHarness.cpp
     test/SaveStateFuzzHarness.cpp
     test/PortableGameHarness.cpp
@@ -1391,6 +1392,7 @@ set(GLOB2_ANDROID_ENGINE_TESTS_0_SOURCES
     src/game/SharedWorkerLifecycleTest.cpp
     src/unit/TrappedUnitLifecycleTest.cpp
     src/unit/UnitContinuationHarness.cpp
+    src/unit/ExplorerHazardFlightTest.cpp
     test/SavegameSafetyHarness.cpp
     test/SaveStateFuzzHarness.cpp
     test/PortableGameHarness.cpp

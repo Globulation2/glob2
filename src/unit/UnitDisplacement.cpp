@@ -60,6 +60,8 @@ void Unit::handleDisplacement(void)
 	{
 		case ACT_RANDOM:
 		{
+			// An exploring flier keeps the goal it committed to beside a hazard.
+			const bool keepGoal=performance[FLY] && displacement==DIS_REMOVING_BLACK_AROUND && validTarget();
 			if ((medical==MED_FREE)&&((displacement==DIS_RANDOM)||(displacement==DIS_REMOVING_BLACK_AROUND)||(displacement==DIS_ATTACKING_AROUND)))
 			{
 				if (hasCapability(UnitRuntimeTraits::LegacyPerformancePolicies) ? performance[FLY]>0 : hasCapability(UnitRuntimeTraits::ExploreIdle))
@@ -71,7 +73,7 @@ void Unit::handleDisplacement(void)
 			}
 			else
 				displacement=DIS_RANDOM;
-			setValidTarget(false);
+			if (!keepGoal || displacement!=DIS_REMOVING_BLACK_AROUND) setValidTarget(false);
 		}
 		break;
 
@@ -525,23 +527,37 @@ void Unit::handleDisplacement(void)
 		case ACT_FLAG:
 		{
 			assert(attachedBuilding);
+			// Where air travel is routed, an explorer patrols a ring that may be wider than the
+			// flag's range, and keeps its waypoint, on the way there too.
+			const int patrolRadius=jobPurpose==UnitJobPurpose::Explore ? routedPatrolRadius() : 0;
+			const int usr=std::max(int(attachedBuilding->unitStayRange),patrolRadius);
+			const int usr2=usr*usr;
+			const bool keepWaypoint=patrolRadius && validTarget()
+				&& (displacement==DIS_REMOVING_BLACK_AROUND || displacement==DIS_GOING_TO_FLAG)
+				&& owner->map->warpDistSquare(attachedBuilding->posX, attachedBuilding->posY, targetX, targetY)<=usr2;
+			// Its way to a waypoint may lead out of range, around a hazard or a wall.
+			const bool detour=keepWaypoint && displacement==DIS_REMOVING_BLACK_AROUND;
 			displacement=DIS_GOING_TO_FLAG;
-			targetX=attachedBuilding->posX;
-			targetY=attachedBuilding->posY;
+			if (!keepWaypoint)
+			{
+				targetX=attachedBuilding->posX;
+				targetY=attachedBuilding->posY;
+			}
 			setValidTarget(true);
-			int distance=owner->map->warpDistSquare(targetX, targetY, posX, posY);
-			int usr=attachedBuilding->unitStayRange;
-			int usr2=usr*usr;
+			const int distance=owner->map->warpDistSquare(attachedBuilding->posX, attachedBuilding->posY, posX, posY);
 			if (verbose)
 				printf("guid=(%d) ACT_FLAG distance=%d, usr2=%d\n", gid, distance, usr2);
 
-			if (distance<=usr2)
+			if (distance<=usr2 || detour)
 			{
 				setValidTarget(false);
 				if (jobPurpose==UnitJobPurpose::Clear)
 					displacement=DIS_CLEARING_RESOURCES;
 				else if (jobPurpose==UnitJobPurpose::Explore)
+				{
 					displacement=DIS_REMOVING_BLACK_AROUND;
+					setValidTarget(keepWaypoint);
+				}
 				else if (jobPurpose==UnitJobPurpose::Defend)
 					displacement=DIS_ATTACKING_AROUND;
 				else

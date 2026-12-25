@@ -111,6 +111,10 @@ public:
 	void subscriptionSuccess(Building* building, bool inside, bool attraction = false,
 		UnitJobPurpose purpose = UnitJobPurpose::None);
 	bool hasCapability(UnitRuntimeTraits::Flag flag) const { return (capabilityFlags & flag)!=0; }
+	//! How many tiles it sees in every direction.
+	int visionRadius() const;
+	//! How long a flight step onto terrain of this air speed takes, in ticks.
+	int flightStepTicks(int airSpeedQ8, bool diagonal) const;
 	const UnitRuntimeTraits& runtimeTraits() const;
 	int foodCapacity() const { return configuredFoodCapacity; }
 	void refreshEffectiveAbilities();
@@ -230,7 +234,17 @@ protected:
 	// original 555-line switch; keep helpers in lockstep with the dispatcher.
 	bool tryClaimClearingAreaForHarvesting();
 	void handleMovementRemovingBlackAround();
+	// Explorers where air travel is routed commit to goals. UnitExploration.cpp:
 	void steerExplorerAroundAirHazards();
+	void flyToWaypoint(int x, int y);
+	bool keepExplorationGoal() const;
+	struct ExplorationSearch;
+	ExplorationSearch searchExplorationGoal(bool mayCross, bool anyFaded) const;
+	bool chooseExplorationGoal();
+	// UnitFlagPatrol.cpp:
+	int routedPatrolRadius() const;
+	bool approachRoutedFlag();
+	bool patrolRoutedFlag();
 	void handleMovementAttackingAround();
 	void handleMovementClearingResources();
 	void handleMovementRandom();

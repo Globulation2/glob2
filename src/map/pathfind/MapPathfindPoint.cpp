@@ -27,7 +27,7 @@ int MapRouting::pointSearchClass(MovementAccess movementAccessValue, Uint32 team
 	return readerTeam >= 0 ? preparationCostClass(readerTeam, physical) : physical;
 }
 
-bool MapRouting::pathfindPointToPoint(int x, int y, int targetX, int targetY, int *dx, int *dy, MovementAccess movementAccessValue, Uint32 teamMask, int maximumLength)
+bool MapRouting::pathfindPointToPoint(int x, int y, int targetX, int targetY, int *dx, int *dy, MovementAccess movementAccessValue, Uint32 teamMask, int maximumLength, bool wary)
 {
 	const int swimClass = pointSearchClass(movementAccessValue, teamMask);
 	PERF_SCOPE_TIME(PathPoint);
@@ -54,7 +54,7 @@ bool MapRouting::pathfindPointToPoint(int x, int y, int targetX, int targetY, in
 		const bool blocked = !map.terrainPropertiesAt(i).flyable || map.resourceBlocksAir(i) ||
 							 map.getAirUnit(targetX, targetY) != NOGUID;
 		query.goalRadius = blocked ? 1 : 0;
-		const MapAStar::UnitDomain<true> domain{view, swimClass, teamMask};
+		const MapAStar::UnitDomain<true> domain{view, swimClass, teamMask, wary};
 		result = pointSearchWorkspace().search(domain, query);
 		if (astar::capture::enabled()) [[unlikely]]
 			astar::capture::point(domain, query, pointSearchWorkspace().windowSide());
