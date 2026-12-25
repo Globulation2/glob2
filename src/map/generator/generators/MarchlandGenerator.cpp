@@ -12,6 +12,8 @@
 #include "Planting.h"
 #include "Points.h"
 #include "Regions.h"
+#include "Relief.h"
+#include "Rock.h"
 #include "Resources.h"
 #include "Rivers.h"
 #include "Roads.h"
@@ -20,6 +22,7 @@
 #include "Sketch.h"
 #include "Territories.h"
 #include "Topology.h"
+#include "Walls.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -111,7 +114,7 @@ constexpr int kBorderWander = 4000;
 /// per seed. The rest of the country is commons: expansion ground, battlefield and the rope. At the
 /// low end the colonies are islands of farm in a wide shared country; at the high end they are
 /// neighbours with a march between them.
-constexpr double kHomelandLeast = 22, kHomelandMost = 68;
+constexpr double kHomelandLeast = 18, kHomelandMost = 58;
 /// How far either side of the march control's setting a seed may draw its homeland share.
 constexpr double kHomelandDraw = 6;
 /// The least gap left between two homelands whatever their share: room for a prize and its fight.
@@ -156,36 +159,47 @@ constexpr double kBankReach = 2.0;
 /// is this map's own rope check failing. The rope wants the march to stay one fighting ground, so
 /// the bed is crossed often enough to route a war rather than stop it.
 constexpr int kFordsPerColony = 2;
-/// What a bed is scored on. Flooding a homeland is the one thing a river here may not do - the
-/// whole map rests on every colony having the same water and the same farm - so it outweighs the
-/// rest together. Then the bed should lie in the commons, where it shapes the fight rather than
-/// somebody's fields, and should put the colonies on both of its banks rather than run round the
-/// outside of all of them.
-/// A bed through a town is not a tradeable cost but a ruined colony, so it is priced out of reach
-/// of the other terms rather than balanced against them: a candidate that touches one never wins.
-constexpr double kBedTownWeight = 1000;
-/// How much of a bed must lie in the commons for it to be cut at all.
+/// What a bed is scored on. The bed is chosen before the homelands are claimed, and the homelands
+/// then keep clear of it, so it lies in the commons by construction; all that is left to score is
+/// where it runs between the colonies. A bed that crowds a colony's site leaves that colony no
+/// country, which is not a tradeable cost, so it is priced out of reach of the other term: a
+/// candidate that crowds anyone never wins. After that the bed should pass as near one colony as
+/// another, so the water is nobody's in particular.
 ///
-/// This is the gate that decides whether a seed has a river, and it is a fact about the country
-/// rather than a preference. A bed crossing the map has to pass between the homelands, and there is
-/// only room for it to do that when the commons is wide enough to hold it: at 512x512 with four
-/// colonies the homelands are so large that the best of fourteen beds still ran 42% of its length
-/// through somebody's fields, which puts ambient water in one colony's larder and not another's -
-/// the exact inequality the water rule exists to prevent - and left one colony contesting five
-/// prizes to another's two. Wide country gets a river; crowded country does not. A landform is
-/// character, so a seed is allowed to have none.
-///
-/// Where the line sits is measured. Over 40 seeds at 256x256 with four colonies, 16 cut a river and
-/// none failed; the same sweep at 0.40 also passed, and the golden set - including the 512x512 case
-/// a walled march once broke - passes at both. So the floor is not set by validity but by what a
-/// river costs: with one, fairness averages 0.871 against 0.910 without. 0.45 buys a river on about
-/// four seeds in ten for four points of a static score, which is the trade this map wants.
-///
-/// An earlier 0.60 was calibrated against a polluted measurement - the bed then carried a spurious
-/// straight chord across the whole map (see riverWater in Rivers.h), whose tiles counted as commons
-/// and flattered every candidate's share.
-constexpr double kLeastCommonsShare = 0.45;
-constexpr double kBedHomelandWeight = 40, kBedCommonsWeight = 6;
+/// Revision 4 cut the river after the homelands and refused any bed less than 45% in the commons,
+/// which left a river on about three seeds in ten and none at all on crowded country.
+constexpr double kBedTownWeight = 1000, kBedEvenWeight = 40;
+/// How near a site a bed may pass, as a share of the radius of the homeland the seed asked for,
+/// and the grass a homeland keeps between itself and the bank.
+constexpr double kBedKeepOut = 0.55;
+constexpr int kRiverVerge = 5;
+/// A river that leaves the most crowded colony less than this share of the homeland it was
+/// promised is refused, and the seed takes another landform.
+constexpr double kRiverLeastHomeland = 0.75;
+/// Every landform but the river stands in the commons, this far beyond the collar of any homeland.
+constexpr int kLandformVerge = 3;
+/// The range: a band of the relief field's contour at `kRangeLevel` percent of the commons' height,
+/// wide enough to take `kRangeShare` percent of the commons, broken into separate ridges by a
+/// second field that opens `kRangeGaps` percent of it. wallRanges then drops what is too thin to be
+/// a wall and cuts a pass wherever ground would be closed off.
+constexpr int kRangeLevel = 55, kRangeShare = 13, kRangeGaps = 16, kRangeGapPeriod = 30;
+constexpr int kRangePassRadius = 2, kRangePocket = 120;
+/// The talus at the foot of the range: always the inner width in tiles, and out to the outer where
+/// the fray field passes the cut.
+constexpr int kTalusInner = 1, kTalusOuter = 2, kTalusCut = 36000;
+/// The least rock, in ten-thousandths of the map, for a seed to count as having a range.
+constexpr int kRangeLeastShare = 60;
+/// The lake chain: water along the fronts between homelands, where a field is high enough. The
+/// wettest `kChainWet` percent of the front floods, out to between `kChainLeast` and `kChainMost`
+/// tiles either side of the bisector, widest where the field is highest, so each lake tapers to the
+/// land neck that parts it from the next.
+constexpr int kChainWet = 55, kChainPeriod = 20, kChainSmallest = 40;
+constexpr double kChainLeast = 1.5, kChainMost = 7.0;
+constexpr int kChainLeastShare = 60;
+/// The forest belt: the fronts under wood, `kBeltReach` tiles either side of the bisector, with
+/// `100 - kBeltWooded` percent of it left as glades (by a field `kBeltPeriod` tiles coarse) and
+/// the wooded part planted to `kBeltCover` percent.
+constexpr int kBeltReach = 11, kBeltWooded = 62, kBeltPeriod = 14, kBeltCover = 88;
 /// The dry collar between a homeland and the commons. Thin on purpose: it is there to stop a farm
 /// creeping out into ground that should be taken rather than grown into, not to wall the map off.
 constexpr int kCollarWidth = 6;
@@ -256,6 +270,18 @@ constexpr int kFrontWeight = 30;
 constexpr int kRopeMoves = 24000;
 constexpr double kRopeHeat[2] = {12.0, 0.05};
 
+/// What the march is made of beyond open ground. Every seed draws one; the numbers are the
+/// landform control's values.
+enum Landform
+{
+	kNoLandform = 0,
+	kRiver = 1,
+	kRange = 2,
+	kLakeChain = 3,
+	kForestBelt = 4
+};
+constexpr const char *kLandformNames[] = {"none", "river", "range", "lake-chain", "forest-belt"};
+
 struct Layout
 {
 	Torus t{1, 1};
@@ -265,108 +291,73 @@ struct Layout
 	std::vector<unsigned char> ground; // the mainland: where everything happens
 	std::vector<RegionHome> homes;
 	double farmed = 0; // the share of a homeland under crops, drawn per seed
+	int landform = 0;         // which Landform the march carries, kNoLandform when none had room
 	bool hasRiver = false;
 	River river;              // the bed this seed drew, when it drew one
 	std::vector<int> fords;   // the centre-line points it is crossed at
+	std::vector<int> front;   // how much nearer a tile's nearest colony is than the next, 64 a tile
+	std::vector<unsigned char> rock;  // the range's rock, as vertices
+	std::vector<unsigned char> scree; // the talus at its foot, as tiles
+	std::vector<unsigned char> belt;  // the tiles the forest belt is planted over
 	std::string failure;
 };
 
-/// What this country thinks of a bed laid across it, as named terms so a seed's river can be read
-/// back as the brief it was chosen against (Objective, Solve.h).
-Objective rateBed(const Layout &L, const Torus &t, int teams,
-				  const std::vector<unsigned char> &towns, const std::vector<unsigned char> &bed)
+/// What the country thinks of a bed laid across it, before any of it is claimed, as named terms so
+/// a seed's river can be read back as the brief it was chosen against (Objective, Solve.h).
+Objective rateBed(const Torus &t, const std::vector<int> &sites, double keepOut,
+				  const std::vector<unsigned char> &bed)
 {
-	int bedTiles = 0, commonsTiles = 0, townTiles = 0;
-	std::vector<double> perColony(teams, 0.0);
+	std::vector<std::int64_t> nearest(sites.size(), std::numeric_limits<std::int64_t>::max());
 	for (int i = 0; i < t.size(); ++i)
 	{
 		if (!bed[i])
 			continue;
-		++bedTiles;
-		townTiles += towns[i];
-		if (L.ownerOf[i] < 0)
-			++commonsTiles;
-		else
-			perColony[L.ownerOf[i]] += 1.0;
+		for (size_t k = 0; k < sites.size(); ++k)
+			nearest[k] = std::min<std::int64_t>(
+				nearest[k], t.dist2(t.remainderX(sites[k]), sites[k] / t.w, t.remainderX(i), i / t.w));
+	}
+	int crowded = 0;
+	double least = 1e18, most = 0;
+	for (const std::int64_t d2 : nearest)
+	{
+		const double d = std::sqrt(double(d2));
+		crowded += d < keepOut;
+		least = std::min(least, d);
+		most = std::max(most, d);
 	}
 	Objective score;
-	if (bedTiles == 0)
-		return score.add("town", kBedTownWeight, 1.0).add("commons", 0.0, 1.0);
-
-	// There is no term here for which bank a colony ends up on, and there was one until it was
-	// measured. A river that leaves everybody on one side is a coastline rather than a front, so it
-	// looked worth scoring - but cutting a torus along a single loop that goes all the way round
-	// leaves it connected, the way slitting a bicycle tube along its circumference leaves a sheet.
-	// It takes two parallel cuts to part a torus. So every colony is always on one bank, the term
-	// was exactly 1.0 on all sixteen seeds that drew a river, and the flood fill per candidate that
-	// worked it out was fourteen passes a seed to recompute a constant.
-	//
-	// A bed that touches nobody's farm is the best case, not the worst. imbalance() reads all-zero
-	// shares as "every claimant has none of a thing it needs" and charges a whole point, which is
-	// right for wheat and exactly inverted for water somebody did not want: measured, it made every
-	// clean bed score 40 and handed the choice to the other terms. Only ask how evenly the water
-	// fell once some of it has fallen.
-	double touched = 0;
-	for (const double share : perColony)
-		touched += share;
-	score.add("town", kBedTownWeight, double(townTiles));
-	score.add("homeland", kBedHomelandWeight, touched > 0 ? imbalance(perColony) : 0.0);
-	score.add("commons", kBedCommonsWeight, 1.0 - double(commonsTiles) / double(bedTiles));
+	score.add("town", kBedTownWeight, double(crowded));
+	score.add("even", kBedEvenWeight, sites.empty() ? 0.0 : (most - least) / std::min(t.w, t.h));
 	return score;
 }
 
-/// This seed's river, if it drew one and the country has room for it.
-///
-/// The division of labour the whole map argues for, applied to scenery rather than to prizes. The
-/// bed is not something a solver could find - see the head of Rivers.h for why a target on where
-/// the water goes buys a blob or a ruled line and never a river - so it is drawn, closed and
-/// winding and the right width, for the cost of some trigonometry. What construction cannot settle
-/// is which bed to cut, because that depends on homelands and lakes already on the ground; that is
-/// a handful of discrete options, exactly measurable, so it is scored outright.
-///
-/// A country with no room simply gets no river. Cutting the best of a bad set anyway would put
-/// water through somebody's town or their fields, and a landform is character: a seed may have
-/// none, unlike the things that make the map playable at all.
-void cutRiver(Layout &L, const Torus &t, int teams, GenerationContext &context, const Brief &brief,
-			  std::vector<unsigned char> &water)
+/// A river for this country, chosen before anybody claims a homeland: the bed is not something a
+/// solver could find - see the head of Rivers.h for why a target on where the water goes buys a
+/// blob or a ruled line and never a river - so it is drawn, closed and winding and the right width.
+/// Which bed to cut is a handful of discrete options, exactly measurable, so it is scored outright.
+/// Returns false when every bed crowds some colony's site.
+bool chooseRiver(Layout &L, const std::vector<int> &sites, double keepOut,
+				 GenerationContext &context, std::vector<unsigned char> &bed)
 {
-	if (!brief.on("river"))
-		return;
-
-	std::vector<unsigned char> swarms(t.size(), 0);
-	for (const RegionHome &home : L.homes)
-		swarms[home.site] = 1;
-	const std::vector<unsigned char> towns = dilateRound(t, swarms, kTownRadius);
+	const Torus &t = L.t;
 	const RiverStyle style{kRiverHalfWidth, kRiverWander, kRiverSwell, kBedPointStep, kBedHarmonics};
-	const RiverChoice chosen = bestRiverAcross(
-		t, context, "marchland-river", context.bounded("marchland-river", 2) != 0, kRiverBeds, style,
-		[&](const River &, const std::vector<unsigned char> &bed)
-		{ return rateBed(L, t, teams, towns, bed); });
-
-	// The winner carries every measurement that chose it, so the two things a bed must clear are
-	// read back off its own score rather than tracked alongside the loop.
-	if (!chosen.found)
-		return;
-	const double commonsShare = 1.0 - chosen.score.residual("commons");
-	if (chosen.score.residual("town") != 0 || commonsShare < kLeastCommonsShare)
-	{
-		context.telemetry.measure("marchland.river.best-commons-share",
-								  commonsShare);
-		context.telemetry.fallback("marchland.river.no-room",
-								   "This country had no bed a river could take.");
-		return;
-	}
-	L.hasRiver = true;
+	// Both ways across, since which way the country lies open is not known until the beds are
+	// rated; the first way tried is the seed's, and wins a tie.
+	const bool vertical = context.bounded("marchland-river", 2) != 0;
+	const auto rate = [&](const River &, const std::vector<unsigned char> &water)
+	{ return rateBed(t, sites, keepOut, water); };
+	RiverChoice chosen =
+		bestRiverAcross(t, context, "marchland-river", vertical, kRiverBeds, style, rate);
+	RiverChoice other =
+		bestRiverAcross(t, context, "marchland-river", !vertical, kRiverBeds, style, rate);
+	if (other.found && (!chosen.found || other.score.total() < chosen.score.total()))
+		chosen = std::move(other);
+	if (!chosen.found || chosen.score.residual("town") != 0)
+		return false;
 	L.river = chosen.bed;
+	bed = chosen.water;
 	reportObjective(context.telemetry, "marchland.river.bed", chosen.score);
-	int bedTiles = 0;
-	for (int i = 0; i < t.size(); ++i)
-		if (chosen.water[i])
-		{
-			water[i] = 1;
-			++bedTiles;
-		}
-	context.telemetry.measure("marchland.river.tiles", bedTiles);
+	return true;
 }
 
 /// The homelands: every colony's own country, the same size for all of them, with a march left
@@ -379,45 +370,64 @@ void cutRiver(Layout &L, const Torus &t, int teams, GenerationContext &context, 
 /// they do not, the homeland ends at the size all of them share. Revision 4 grew territories by
 /// walking steps and trimmed each to a core ranked by the walk, which drew every homeland as the
 /// square of an eight-way flood and every shared border as a ruled line.
-Territories partitionHomelands(Layout &L, int teams, const std::vector<int> &sites,
-	double homelandShare, std::int64_t ragged, int marchWidth, std::mt19937 &rng)
+struct Reach
 {
-	const Torus &t = L.t;
-	const int n = t.size();
+	std::vector<std::vector<std::int64_t>> of; // per colony, per tile, 64 to the tile
+};
+
+Reach measureReach(const Torus &t, const std::vector<int> &sites, std::int64_t ragged,
+				   std::mt19937 &rng)
+{
+	const int n = t.size(), teams = int(sites.size());
 	const std::vector<int> fray = fractalNoise(t.w, t.h, kFrayPeriod, 3, rng);
 	const std::vector<int> lobes =
 		fractalNoise(t.w, t.h, std::max(12, std::min(t.w, t.h) / kHomelandLobePeriods), 2, rng);
-	std::vector<std::vector<std::int64_t>> reach(teams, std::vector<std::int64_t>(n));
+	Reach reach;
+	reach.of.assign(teams, std::vector<std::int64_t>(n));
 	for (int k = 0; k < teams; ++k)
 	{
 		const int sx = t.remainderX(sites[k]), sy = sites[k] / t.w;
 		for (int i = 0; i < n; ++i)
-			reach[k][i] =
+			reach.of[k][i] =
 				std::int64_t(std::sqrt(double(t.dist2(sx, sy, t.remainderX(i), i / t.w))) *
 							 (64 - kHomelandLobes / 2 + double(lobes[i]) * kHomelandLobes / 65535)) +
 				std::int64_t(fray[i]) * ragged / 65535;
 	}
+	return reach;
+}
+
+/// Claims the homelands. `barred` is ground nobody may claim (a river's bed and its banks), or
+/// null. Sets L.ownerOf and L.front, and returns what each colony could have claimed and, in
+/// `homeland`, the size they all got.
+Territories partitionHomelands(Layout &L, const Reach &reach, const std::vector<int> &sites,
+	double homelandShare, int marchWidth, const std::vector<unsigned char> *barred,
+	std::int64_t &homeland)
+{
+	const Torus &t = L.t;
+	const int n = t.size(), teams = int(sites.size());
 	// What each colony may claim: ground nearer to it than to anyone else by the march. A border
 	// moves one tile for 128 of the difference, so the march is 64 to the tile.
 	const std::int64_t clear = std::int64_t(marchWidth) * 64;
 	std::vector<std::vector<std::pair<std::int64_t, int>>> claim(teams);
+	L.front.assign(n, 0);
 	for (int i = 0; i < n; ++i)
 	{
 		int nearest = 0;
 		std::int64_t next = std::numeric_limits<std::int64_t>::max();
 		for (int k = 1; k < teams; ++k)
-			if (reach[k][i] < reach[nearest][i])
+			if (reach.of[k][i] < reach.of[nearest][i])
 				nearest = k;
 		for (int k = 0; k < teams; ++k)
 			if (k != nearest)
-				next = std::min(next, reach[k][i]);
-		if (next - reach[nearest][i] >= clear)
-			claim[nearest].push_back({reach[nearest][i], i});
+				next = std::min(next, reach.of[k][i]);
+		L.front[i] = int(std::min<std::int64_t>(next - reach.of[nearest][i], 1 << 30));
+		if (next - reach.of[nearest][i] >= clear && !(barred && (*barred)[i]))
+			claim[nearest].push_back({reach.of[nearest][i], i});
 	}
 	// The same size for everyone: the share asked for, or what the most crowded colony can claim.
 	Territories claimed;
 	claimed.labels.assign(n, -1);
-	std::int64_t homeland = std::int64_t(std::int64_t(n) * homelandShare) / (100 * teams);
+	homeland = std::int64_t(std::int64_t(n) * homelandShare) / (100 * teams);
 	for (int k = 0; k < teams; ++k)
 	{
 		claimed.areas.push_back(int(claim[k].size()));
@@ -430,8 +440,9 @@ Territories partitionHomelands(Layout &L, int teams, const std::vector<int> &sit
 		std::vector<unsigned char> own(n, 0);
 		for (std::int64_t c = 0; c < homeland; ++c)
 			own[claim[k][size_t(c)].second] = 1;
-		// A lobe the fray cut off from its site is not part of the country.
-		own[sites[k]] = 1;
+		// A lobe the fray or a river cut off from its site is not part of the country.
+		if (!(barred && (*barred)[sites[k]]))
+			own[sites[k]] = 1;
 		const std::vector<int> walk = stepsFrom(t, tileMask(t, {sites[k]}), own);
 		for (int i = 0; i < n; ++i)
 			if (own[i] && walk[i] >= 0)
@@ -526,7 +537,162 @@ void placeHomelandLakes(Layout &L, int teams, const std::vector<int> &relief,
 
 }
 
-void finishRiverTerrain(Layout &L, int teams, GenerationContext &context,
+/// The commons clear of every homeland's collar and of water: where a landform may stand.
+std::vector<unsigned char> innerCommons(const Layout &L, const std::vector<unsigned char> &water)
+{
+	const Torus &t = L.t;
+	std::vector<unsigned char> owned(t.size(), 0);
+	for (int i = 0; i < t.size(); ++i)
+		owned[i] = L.ownerOf[i] >= 0;
+	const std::vector<unsigned char> near = dilateRound(t, owned, kCollarWidth + kLandformVerge);
+	std::vector<unsigned char> inner(t.size(), 0);
+	for (int i = 0; i < t.size(); ++i)
+		inner[i] = !near[i] && !water[i];
+	return inner;
+}
+
+/// A range across the commons: ridges along a contour of the relief, with passes. Rock is drawn as
+/// Ridges, so a tower shoots over it and a column has to go round or through a pass. Returns false,
+/// and leaves the layout alone, when the commons has too little room for one.
+bool raiseRange(Layout &L, const std::vector<int> &relief, const std::vector<unsigned char> &water,
+				GenerationContext &context)
+{
+	const Torus &t = L.t;
+	const int n = t.size();
+	const std::vector<unsigned char> inner = innerCommons(L, water);
+	std::vector<int> heights;
+	for (int i = 0; i < n; ++i)
+		if (inner[i])
+			heights.push_back(relief[i]);
+	if (int(heights.size()) < n / 16)
+		return false;
+	const int level = percentile(heights, kRangeLevel);
+	std::vector<int> off;
+	for (int i = 0; i < n; ++i)
+		if (inner[i])
+			off.push_back(std::abs(relief[i] - level));
+	const int band = std::max(1, percentile(off, kRangeShare));
+	const std::vector<int> gap =
+		periodicNoise(t.w, t.h, kRangeGapPeriod, context.stream("marchland-range"));
+	std::vector<int> gaps;
+	for (int i = 0; i < n; ++i)
+		if (inner[i])
+			gaps.push_back(gap[i]);
+	const int open = percentile(gaps, 100 - kRangeGaps);
+	std::vector<unsigned char> crest(n, 0), ground(n, 0);
+	std::vector<int> height(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		const int from = std::abs(relief[i] - level);
+		crest[i] = inner[i] && from <= band && gap[i] < open;
+		ground[i] = !water[i];
+		// Highest along the contour itself, so a pass takes the thin end of a ridge.
+		height[i] = crest[i] ? 8 - std::min(8, from * 8 / band) : 0;
+	}
+	RangeWalls walls = wallRanges(t, crest, ground, height, kRangePassRadius, kRangePocket);
+	// wallRanges gives a pocket too small to matter to the wall wherever it lies; only the commons'
+	// own ridges are this map's range.
+	const std::vector<unsigned char> nearCrest = dilate(t, crest, 2);
+	int rockTiles = 0;
+	for (int i = 0; i < n; ++i)
+	{
+		walls.wall[i] = walls.wall[i] && nearCrest[i] && inner[i];
+		rockTiles += walls.wall[i];
+	}
+	if (std::int64_t(rockTiles) * 10000 < std::int64_t(n) * kRangeLeastShare)
+		return false;
+	// Every corner of a wall tile is rock, so the ridge is as wide as it was drawn and shows its
+	// peaks; rockVertices would keep only the corners four wall tiles share and leave a thin ridge
+	// mostly talus.
+	L.rock = tileCorners(t, walls.wall);
+	std::vector<unsigned char> foot(n, 0);
+	for (int i = 0; i < n; ++i)
+		foot[i] = inner[i] && !walls.wall[i] && !walls.pass[i];
+	const std::vector<int> fray =
+		periodicNoise(t.w, t.h, 5, context.stream("marchland-range"));
+	L.scree = talusApron(t, walls.wall, foot, fray, kTalusInner, kTalusOuter, kTalusCut);
+	context.telemetry.measure("marchland.range.rock-tiles", rockTiles);
+	context.telemetry.measure("marchland.range.passes", walls.passes);
+	return true;
+}
+
+/// A chain of lakes along the fronts between homelands, each parted from the next by a neck of
+/// land: the ways across are few and plain to see. Returns false, and leaves the water alone, when
+/// the fronts have too little room or the lakes would part the country.
+bool floodLakeChain(Layout &L, const std::vector<int> &sites, std::vector<unsigned char> &water,
+					GenerationContext &context)
+{
+	const Torus &t = L.t;
+	const int n = t.size();
+	const std::vector<unsigned char> inner = innerCommons(L, water);
+	const std::vector<int> field =
+		fractalNoise(t.w, t.h, kChainPeriod, 2, context.stream("marchland-chain"));
+	std::vector<int> along;
+	for (int i = 0; i < n; ++i)
+		if (inner[i] && L.front[i] < kChainMost * 128)
+			along.push_back(field[i]);
+	if (int(along.size()) < n / 64)
+		return false;
+	const int wet = percentile(along, 100 - kChainWet);
+	const int top = std::max(wet + 1, percentile(along, 99));
+	std::vector<unsigned char> lake(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		if (!inner[i] || field[i] < wet)
+			continue;
+		const double fill = std::min(1.0, double(field[i] - wet) / double(top - wet));
+		lake[i] = L.front[i] < (kChainLeast + (kChainMost - kChainLeast) * fill) * 128;
+	}
+	lake = dropSmallRegions(t, lake, kChainSmallest);
+	int lakeTiles = 0;
+	std::vector<unsigned char> land(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		lakeTiles += lake[i];
+		land[i] = !water[i] && !lake[i];
+	}
+	if (std::int64_t(lakeTiles) * 10000 < std::int64_t(n) * kChainLeastShare)
+		return false;
+	// Every colony must still be able to walk to every other; the necks are there for that.
+	const std::vector<int> parts = connectedRegions(land, t.w, t.h, true, GridNeighbors::Cardinal);
+	for (const int site : sites)
+		if (parts[site] < 0 || parts[site] != parts[sites[0]])
+			return false;
+	for (int i = 0; i < n; ++i)
+		water[i] = water[i] || lake[i];
+	context.telemetry.measure("marchland.chain.lake-tiles", lakeTiles);
+	return true;
+}
+
+/// A belt of forest along the fronts, with glades in it: a middle that is cut through over the game
+/// rather than crossed. The prizes stand in the glades. Returns false when there are no fronts wide
+/// enough to carry one.
+bool growForestBelt(Layout &L, const std::vector<unsigned char> &water, GenerationContext &context)
+{
+	const Torus &t = L.t;
+	const int n = t.size();
+	const std::vector<unsigned char> inner = innerCommons(L, water);
+	const std::vector<int> field =
+		periodicNoise(t.w, t.h, kBeltPeriod, context.stream("marchland-belt"));
+	std::vector<int> along;
+	for (int i = 0; i < n; ++i)
+		if (inner[i] && L.front[i] < kBeltReach * 128)
+			along.push_back(field[i]);
+	if (int(along.size()) < n / 64)
+		return false;
+	const int wooded = percentile(along, 100 - kBeltWooded);
+	L.belt.assign(n, 0);
+	int beltTiles = 0;
+	for (int i = 0; i < n; ++i)
+	{
+		L.belt[i] = inner[i] && L.front[i] < kBeltReach * 128 && field[i] >= wooded;
+		beltTiles += L.belt[i];
+	}
+	context.telemetry.measure("marchland.belt.tiles", beltTiles);
+	return true;
+}
+
+void finishTerrain(Layout &L, int teams, GenerationContext &context,
 	const std::vector<unsigned char> &water)
 {
 	const Torus &t = L.t;
@@ -562,14 +728,12 @@ void finishRiverTerrain(Layout &L, int teams, GenerationContext &context,
 		if (water[i])
 			L.terrain[i] = WATER;
 	layBeaches(L.terrain, t);
-	// Fords are sand laid over the bed's water, so they go on after the beaches, whose own sand they
-	// leave alone. The ground and the march are then re-read from the terrain, because a ford is
-	// walkable and the prizes may be strung along one.
+	// Fords go on after the beaches, whose own sand they leave alone, and are drawn as what they
+	// are: a paved causeway rather than a sand bar.
 	{
 		const TerrainSketch banks = L.terrain;
 		for (const int ford : L.fords)
 			layFord(L.terrain, t, L.river, ford, kFordHalfWidth, kFordReach);
-		// A ford is a crossing, so it is drawn as one: a paved causeway rather than a sand bar.
 		for (int i = 0; i < t.size(); ++i)
 			if (L.terrain[i] != banks[i])
 				L.terrain[i] = TRAIL;
@@ -578,13 +742,26 @@ void finishRiverTerrain(Layout &L, int teams, GenerationContext &context,
 	for (int k = 0; k < teams; ++k)
 		paveCore(L.terrain, t, L.homes[k].swarm.x + 2, L.homes[k].swarm.y + 2, kTownSquare,
 				 [&](int i) { return L.ownerOf[i] == k; });
-	if (L.hasRiver)
+	// The range, after the beaches so that no shore eats the rock. Every rock vertex is grown into
+	// a full block so the ridge draws its peaks, and the talus lies on the grass at its foot.
+	if (!L.rock.empty())
+	{
+		const std::vector<unsigned char> inner = innerCommons(L, water);
 		for (int i = 0; i < t.size(); ++i)
-		{
-			L.ground[i] = L.terrain[i] != WATER;
-			L.march[i] = L.ownerOf[i] < 0 && L.ground[i];
-		}
-
+			if (L.rock[i] && L.terrain[i] == GRASS)
+				L.terrain[i] = RIDGE_ROCK;
+		thickenRidges(L.terrain, t, [&](int i) { return L.terrain[i] == GRASS && inner[i]; });
+		const std::vector<unsigned char> talus = tileCorners(t, L.scree);
+		for (int i = 0; i < t.size(); ++i)
+			if (talus[i] && L.terrain[i] == GRASS && inner[i])
+				L.terrain[i] = SCREE;
+	}
+	// The ground and the march are read back from the terrain, because a ford is walkable and rock
+	// is not, and the prizes may be strung along either.
+	L.ground = walkableTiles(L.terrain, t);
+	L.march.assign(t.size(), 0);
+	for (int i = 0; i < t.size(); ++i)
+		L.march[i] = L.ownerOf[i] < 0 && L.ground[i];
 }
 
 /// The one look this map is painted in, over the mechanics every helper and check reads: a
@@ -620,7 +797,9 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	L.farmed = brief.target("farmed-share", kFarmedLeast, kFarmedMost);
 	const std::int64_t ragged =
 		std::int64_t(brief.target("ragged-steps", kRaggedLeast, kRaggedMost) * 64);
-	brief.choose({"river"}, 0, 1);
+	// One landform for the march, drawn per seed unless the lobby named it.
+	const int drawnLandform =
+		o.landform ? o.landform : 1 + int(context.bounded("marchland-landform", 4));
 
 	// The country's water, from a smooth field: the first thing that makes one seed's march
 	// different from the next's, and the reason the walk to a prize is never the straight line.
@@ -675,8 +854,30 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			site = moved;
 	}
 
-	const Territories shared =
-		partitionHomelands(L, teams, sites, homelandShare, ragged, kLeastMarch, rng);
+	const Reach reach = measureReach(t, sites, ragged, rng);
+	std::int64_t homeland = 0;
+	const std::int64_t promised = std::int64_t(std::int64_t(t.size()) * homelandShare) / (100 * teams);
+	Territories shared;
+	// A river is chosen before anybody claims ground, so the homelands keep clear of it and the bed
+	// lies in the commons by construction.
+	std::vector<unsigned char> bed;
+	if (drawnLandform == kRiver)
+	{
+		const double keepOut = kBedKeepOut * std::sqrt(double(promised) / kPi);
+		if (chooseRiver(L, sites, keepOut, context, bed))
+		{
+			const std::vector<unsigned char> banks = dilateRound(t, bed, kRiverVerge);
+			shared = partitionHomelands(L, reach, sites, homelandShare, kLeastMarch, &banks, homeland);
+			L.hasRiver = double(homeland) >= kRiverLeastHomeland * double(promised);
+		}
+		if (!L.hasRiver)
+			context.telemetry.fallback("marchland.river.no-room",
+									   "This country had no bed a river could take.");
+	}
+	if (!L.hasRiver)
+		shared = partitionHomelands(L, reach, sites, homelandShare, kLeastMarch, nullptr, homeland);
+	context.telemetry.measure("marchland.homeland.promised-tiles", promised);
+	context.telemetry.measure("marchland.homeland.claimed-tiles", homeland);
 
 	// Remove ambient homeland water before placing lakes against a common target.
 	for (int i = 0; i < t.size(); ++i)
@@ -691,9 +892,39 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 
 	placeHomelandLakes(L, teams, relief, context, water);
 
-	cutRiver(L, t, teams, context, brief, water);
+	// The landform. The seed's own draw first; where the country has no room for it, the next
+	// that fits, and the forest belt fits wherever there is a front at all.
+	if (L.hasRiver)
+	{
+		L.landform = kRiver;
+		int bedTiles = 0;
+		for (int i = 0; i < t.size(); ++i)
+			if (bed[i])
+			{
+				water[i] = 1;
+				++bedTiles;
+			}
+		context.telemetry.measure("marchland.river.tiles", bedTiles);
+	}
+	std::vector<int> homeSites;
+	for (const RegionHome &home : L.homes)
+		homeSites.push_back(home.site);
+	for (const int landform : {drawnLandform, int(kRange), int(kLakeChain), int(kForestBelt)})
+	{
+		if (L.landform != kNoLandform)
+			break;
+		if ((landform == kRange && raiseRange(L, relief, water, context)) ||
+			(landform == kLakeChain && floodLakeChain(L, homeSites, water, context)) ||
+			(landform == kForestBelt && growForestBelt(L, water, context)))
+			L.landform = landform;
+		else if (landform != kRiver)
+			context.telemetry.fallback(std::string("marchland.landform.no-room.") +
+										   kLandformNames[landform],
+									   "The commons had no room for this landform.");
+	}
+	context.telemetry.choice("marchland.landform", kLandformNames[L.landform]);
 
-	finishRiverTerrain(L, teams, context, water);
+	finishTerrain(L, teams, context, water);
 
 	context.telemetry.measure("marchland.ground.mainland-tiles", partSize[mainland]);
 	// Report territory allocation separately from the smaller, finished homelands.
@@ -976,6 +1207,22 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		plantCoverShare(map, t, ground, WOOD,
 						int(scaledCount(std::int64_t(L.farmed * kWoodOfFarmed), o.wood)),
 						[&](int i) { return woodGrain[i]; });
+	}
+
+	// The forest belt goes in before the rope is strung, so the walks the search levels are the
+	// walks through the trees, and the prizes land in its glades.
+	if (L.landform == kForestBelt)
+	{
+		std::vector<int> belt;
+		for (int i = 0; i < t.size(); ++i)
+			if (L.belt[i] && !reserved[i] && clearGround(map, t.remainderX(i), i / t.w) &&
+				map.terrainSupportsResourceAtByIndex(t.remainderX(i), i / t.w, WOOD))
+				belt.push_back(i);
+		context.telemetry.measure(
+			"marchland.belt.wood-tiles",
+			plantCoverShare(map, t, belt, WOOD,
+							std::min(100, int(scaledCount(kBeltCover, o.wood))),
+							[&](int i) { return woodGrain[i]; }));
 	}
 
 	context.stage = "marchland rope";
