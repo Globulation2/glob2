@@ -2876,6 +2876,18 @@ Selera makan
 Gigitan kecil
 [Hungry]
 Lapar
+[Flavour]
+Perisa
+[Biscuit]
+Biskut
+[Lava cake]
+Kek lava
+[Frosted bun]
+Ban beraising
+[Mint slice]
+Hirisan pudina
+[The starting positions are too unequal; try another seed.]
+Kedudukan permulaan terlalu tidak seimbang; cuba seed lain.
 [Portage Lakes]
 Tasik Portage
 [Lake elongation]

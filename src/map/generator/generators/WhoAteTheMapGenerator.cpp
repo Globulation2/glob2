@@ -77,7 +77,8 @@ enum Flavour
 	kMintSlice,
 	kFlavours
 };
-constexpr const char *kFlavourNames[kFlavours] = {"biscuit", "lava-cake", "frosted-bun", "mint-slice"};
+constexpr const char *kFlavourNames[kFlavours] = {"biscuit", "lava-cake", "frosted-bun",
+												  "mint-slice"};
 constexpr int kFlavourClimate[kFlavours] = {1, kVolcanicClimate, kPolarClimate, 0};
 // Cliffs reach this far from the bitten land into the water: three vertices, so they draw as a mass.
 constexpr double kCliffReach = 3.2;
@@ -91,10 +92,17 @@ constexpr double kCrumbMoat = 4;
 // Starts are meant to be uneven, within reason. Below kHelpBelow (fairness as StartQuality.h scores
 // it, on which wheat near home weighs most) the poorest colony is given a small field, a few times
 // over if need be; a map still under kMinimumFairness is turned away. Picking the evenest of several
-// start layouts from the bare terrain was tried first and did not move the finished score: which
+// start layouts by predicted wheat was tried first and did not move the finished score: which
 // colony is rich is decided by where individual wheat tiles land.
 constexpr double kHelpBelow = 0.72, kMinimumFairness = 0.55;
 constexpr int kHelpings = 8, kHelpingTiles = 14;
+constexpr int kStartLayouts = 4; // complete start layouts compared for elbow room
+constexpr int kTownRoom = 260;   // building sites within 24 steps that woodland may not take
+constexpr int kHomeGrove = 30;   // wood tiles every home keeps within 24 steps
+// The wheat each start should have within 24 steps, at the normal wheat setting. In rotated AI games
+// starts under about 180 stayed tiny whichever AI held them, and the score, which averages over the
+// colonies, hid a single lean start on a map of four.
+constexpr int kLeanWheat = 220, kLeanHelpings = 4;
 // A helping never takes a colony below this many building sites (the validator's floor is 40): on a
 // narrow spur the richest colony's outlying wild wheat is thinned instead.
 constexpr int kHelpingRoom = 90;
@@ -139,7 +147,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	L.flavour = flavourOf(request);
 	context.telemetry.choice("eaten.flavour", kFlavourNames[L.flavour]);
 	// The crimps keep their size in tiles, so a small biscuit has fewer of them, not finer ones.
-	const int crimps = std::max(10, int(std::lround(2 * kPi * 0.425 * side / (side == 128 ? 20 : 27))));
+	const int crimps =
+		std::max(10, int(std::lround(2 * kPi * 0.425 * side / (side == 128 ? 20 : 27))));
 	const double crimp = side == 128 ? 0.04 : side == 256 ? 0.03 : 0.018;
 	const double tilt = (phase2 / kPi - 1) * 0.12;
 	const auto radius = [&](double a)
@@ -149,7 +158,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		case kBiscuit: // rounded scallops meeting in cusps
 			return 0.415 * (1 + crimp * (2 * std::abs(std::cos(0.5 * crimps * a + phase)) - 1));
 		case kLavaCake: // broad square flutes, as a cake tin presses them
-			return 0.41 * (1 + 1.35 * crimp * std::tanh(3 * std::sin((crimps * 2 / 3) * a + phase)));
+			return 0.41 *
+				   (1 + 1.35 * crimp * std::tanh(3 * std::sin((crimps * 2 / 3) * a + phase)));
 		case kFrostedBun: // plump, hardly out of round
 			return 0.425 * (1 + 0.03 * std::sin(2 * a + phase) + 0.015 * std::cos(3 * a + phase2));
 		default: // a slab: a superellipse, slightly turned
@@ -353,9 +363,11 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 				const double dx = t.offsetX(t.remainderX(centre), t.remainderX(i)),
 							 dy = t.offsetY(centre / t.w, i / t.w), a = std::atan2(dy, dx);
 				// Icing drips in uneven lobes; the molten middle only wobbles.
-				const double lobe = L.flavour == kFrostedBun
-										? 0.70 + 0.22 * std::sqrt(std::abs(std::cos(0.5 * drips * a + turn))) + 0.08 * std::sin(3 * a - turn)
-										: 0.94 + 0.06 * std::sin(3 * a + turn);
+				const double lobe =
+					L.flavour == kFrostedBun
+						? 0.70 + 0.22 * std::sqrt(std::abs(std::cos(0.5 * drips * a + turn))) +
+							  0.08 * std::sin(3 * a - turn)
+						: 0.94 + 0.06 * std::sin(3 * a + turn);
 				if (std::hypot(dx, dy) > size * lobe)
 					continue;
 				L.terrain[i] = L.flavour == kLavaCake ? LAVA : ICE;
@@ -368,11 +380,13 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		// The filling runs the length of the slab, stopping short of its crust and the bites.
 		const double half = std::max(5.0, 0.042 * side);
 		const bool upright = context.bounded("eaten-centrepiece", 2);
-		const double a = tilt + (upright ? kPi / 2 : 0), sway = roll(context, "eaten-centrepiece") * 2 * kPi;
+		const double a = tilt + (upright ? kPi / 2 : 0),
+					 sway = roll(context, "eaten-centrepiece") * 2 * kPi;
 		for (int i = 0; i < t.size(); ++i)
 		{
 			const double dx = t.remainderX(i) - cx, dy = i / t.w - cy;
-			const double along = dx * std::cos(a) + dy * std::sin(a), across = dy * std::cos(a) - dx * std::sin(a);
+			const double along = dx * std::cos(a) + dy * std::sin(a),
+						 across = dy * std::cos(a) - dx * std::sin(a);
 			if (land[i] && fromSea[i] >= 6 * 6 &&
 				std::abs(across - 2.0 * std::sin(along * 2 * kPi / (0.45 * side) + sway)) <= half)
 			{
@@ -410,8 +424,9 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		if (shore[t.at(p.x, p.y)] > 13 && clearOfCentre(t.at(p.x, p.y), 10))
 		{
 			const double size = 3.5 + 2 * roll(context, "eaten-pond-shape");
-			const RadialShape pond(L.flavour == kBiscuit ? 4.5 : size, L.flavour == kBiscuit ? 0.03 : 0.22,
-								   context, "eaten-pond-shape");
+			const RadialShape pond(L.flavour == kBiscuit ? 4.5 : size,
+								   L.flavour == kBiscuit ? 0.03 : 0.22, context,
+								   "eaten-pond-shape");
 			forEachTileInShape(t, p.x, p.y, pond, 0,
 							   [&](int i, double, double)
 							   {
@@ -458,7 +473,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 				for (double stretch : {1.0, 1.35, 1.8})
 				{
 					const double a = way + bend * (turn % 2 ? 1 : -1) * ((turn + 1) / 2) * 0.25;
-					const double step = k ? (last + size + kCrumbMoat + 2) * stretch : (stretch - 1) * size;
+					const double step =
+						k ? (last + size + kCrumbMoat + 2) * stretch : (stretch - 1) * size;
 					const int px = t.x(int(std::lround(x + step * std::cos(a)))),
 							  py = t.y(int(std::lround(y + step * std::sin(a))));
 					const double need = size * 1.2 + kCrumbMoat;
@@ -509,7 +525,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		const auto fromMain = distanceSquaredTo(t, main);
 		std::vector<int> tip(t.size(), -1);
 		for (int i = 0; i < t.size(); ++i)
-			if (open[i] && !shored[labels[i]] && (tip[labels[i]] < 0 || fromMain[i] > fromMain[tip[labels[i]]]))
+			if (open[i] && !shored[labels[i]] &&
+				(tip[labels[i]] < 0 || fromMain[i] > fromMain[tip[labels[i]]]))
 				tip[labels[i]] = i;
 		for (const int at : tip)
 			if (at >= 0)
@@ -543,7 +560,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			v = WIND_SWEPT_SNOW;
 	context.telemetry.measure("eaten.centrepiece.vertices", centreTiles);
 	context.telemetry.measure("eaten.cliffs.vertices", cliffs);
-	context.telemetry.measure("eaten.landings.vertices", std::count(L.landings.begin(), L.landings.end(), 1));
+	context.telemetry.measure("eaten.landings.vertices",
+							  std::count(L.landings.begin(), L.landings.end(), 1));
 	context.telemetry.measure("eaten.spurs.opened", opened);
 	context.telemetry.measure("eaten.chips.placed", chips);
 	context.telemetry.measure("eaten.crumbs.placed", L.crumbs.size());
@@ -694,7 +712,8 @@ std::vector<int> chooseSites(const Layout &L, GenerationContext &context)
 						continue;
 					int direct = t.size();
 					for (int s : sites)
-						direct = std::min(direct, t.dist2(t.remainderX(i), i / t.w, t.remainderX(s), s / t.w));
+						direct = std::min(
+							direct, t.dist2(t.remainderX(i), i / t.w, t.remainderX(s), s / t.w));
 					if (direct < separation * separation)
 						continue;
 					const int d = std::min(distance[i], int(std::sqrt(double(direct))) * 2);
@@ -717,19 +736,44 @@ std::vector<int> chooseSites(const Layout &L, GenerationContext &context)
 		}
 		return sites;
 	};
-	std::vector<int> sites;
-	int trials = 0;
-	while (trials++ < 48)
+	// Of a few complete layouts, keep the one whose tightest start has the most grass within 48 steps:
+	// a colony on a thin spur stays small whoever plays it.
+	const auto tightest = [&](const std::vector<int> &sites)
 	{
-		sites = spread(context.bounded("eaten-starts", candidates.size()), trials <= 24 ? 24 : 20);
-		if (sites.size() == size_t(context.request.nbTeams))
-			break;
+		int least = std::numeric_limits<int>::max();
+		for (const int s : sites)
+		{
+			int ground = 0;
+			for (const int j : reachFrom(t, {s}, open, 48).tiles)
+				ground += grass[j];
+			least = std::min(least, ground);
+		}
+		return least;
+	};
+	std::vector<int> sites;
+	int trials = 0, layouts = 0, roomiest = -1;
+	bool crowded = false;
+	while (trials++ < 48 && layouts < kStartLayouts && !(trials > 24 && layouts))
+	{
+		const auto layout =
+			spread(context.bounded("eaten-starts", candidates.size()), trials <= 24 ? 24 : 20);
+		if (layout.size() != size_t(context.request.nbTeams))
+			continue;
+		++layouts;
+		crowded = trials > 24;
+		if (const int elbow = tightest(layout); elbow > roomiest)
+		{
+			roomiest = elbow;
+			sites = layout;
+		}
 	}
+	context.telemetry.measure("eaten.starts.layouts", layouts);
+	context.telemetry.measure("eaten.starts.tightest-grass", roomiest);
 	context.telemetry.measure("eaten.starts.trials", std::min(trials, 48));
 	if (sites.size() != size_t(context.request.nbTeams))
 		return {};
 
-	if (trials > 24 && sites.size() == size_t(context.request.nbTeams))
+	if (crowded)
 		context.telemetry.fallback(
 			"eaten.starts.crowded",
 			"Crescent needs twenty-tile spacing; farm and town capacity unchanged");
@@ -765,8 +809,8 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	for (int k = 0; k < context.request.nbTeams; ++k)
 		game.addTeam();
 	if (!settleColonies(
-			game, context, "eaten-settlement", [&](int) { return grass; },
-			[&](int k) { return MapGeneratorPoint(t.remainderX(sites[k]) - 2, sites[k] / t.w - 2); }))
+			game, context, "eaten-settlement", [&](int) { return grass; }, [&](int k)
+			{ return MapGeneratorPoint(t.remainderX(sites[k]) - 2, sites[k] / t.w - 2); }))
 		return false;
 	const auto bare = walkableTiles(map);
 	const auto labels = connectedRegions(bare, t.w, t.h, true, GridNeighbors::Eight);
@@ -790,18 +834,19 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		const auto walk = stepsFrom(t, tileMask(t, units[k]), bare);
 		for (int type : {WHEAT, WOOD})
 		{
-			const auto kit =
-				growPatchesNear(map, t, t.remainderX(s), s / t.w, 20, type, type == WHEAT ? 100 : 65,
-								[&](int i)
-								{
-									return !reserved[i] && walk[i] >= 0 && walk[i] <= 24 &&
-										   fertility.at(t.remainderX(i), i / t.w) > 0 &&
-										   clearGround(map, t.remainderX(i), i / t.w);
-								});
+			const auto kit = growPatchesNear(
+				map, t, t.remainderX(s), s / t.w, 20, type, type == WHEAT ? 100 : 65,
+				[&](int i)
+				{
+					return !reserved[i] && walk[i] >= 0 && walk[i] <= 24 &&
+						   fertility.at(t.remainderX(i), i / t.w) > 0 &&
+						   clearGround(map, t.remainderX(i), i / t.w);
+				});
 			context.telemetry.measure(type == WHEAT ? "eaten.home.wheat" : "eaten.home.wood",
 									  kit.tiles, k);
 		}
-		plantOpenHomeKit(map, t, context, {double(t.remainderX(s)), double(s / t.w)}, 0, 12, 0, 0, 1,
+		plantOpenHomeKit(map, t, context, {double(t.remainderX(s)), double(s / t.w)}, 0, 12, 0, 0,
+						 1,
 						 [&](int i)
 						 {
 							 return !reserved[i] && walk[i] >= 0 && walk[i] <= 24 &&
@@ -823,8 +868,8 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	for (int j = 0; j < woodBudget; ++j)
 		map.setResourceByIndex(t.remainderX(woodOrder[j]), woodOrder[j] / t.w, WOOD, 1);
 	furnishGround(
-		map, t, context, fertility,
-		[&](int i) { return ambient[i] && !reserved[i] && clearGround(map, t.remainderX(i), i / t.w); },
+		map, t, context, fertility, [&](int i)
+		{ return ambient[i] && !reserved[i] && clearGround(map, t.remainderX(i), i / t.w); },
 		[&](int i) { return float(split[i]); }, [&](int i) { return patch[i]; },
 		[&](int area)
 		{
@@ -856,19 +901,104 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 				faces.push_back({p.x, p.y, 14});
 		}
 		const int face = int(scaledCount(9, o.stone));
-		const int stone = face ? plantQuarryFaces(map, t, faces, face, quarryGround) : 0;
+		int stone = face ? plantQuarryFaces(map, t, faces, face, quarryGround) : 0;
+		// A small map's few faces can all miss, on reserved ground or under trees: fell the woodland at
+		// the first foot that will then hold one.
+		for (int i = 0; face && !stone && i < t.size(); ++i)
+			if (fromRock[i] >= 0 && fromRock[i] <= 3 && !reserved[i] && grass[i] &&
+				labels[i] >= 0 && (fromLanding[i] < 0 || fromLanding[i] > kLandingClearance))
+			{
+				const int x = t.remainderX(i), y = i / t.w;
+				if (map.getResource(x, y).type == WOOD)
+					map.setNoResource(x, y, 0);
+				stone = plantQuarryFaces(map, t, {{x, y, 3}}, face, quarryGround);
+			}
 		context.telemetry.measure("eaten.quarries.sites", faces.size());
 		context.telemetry.measure("eaten.quarries.stone", stone);
 	}
 	openCrampedStarts(game, context, 48, 24);
 	secureStartingCrops(game, context, t);
+	// The woods planted since the sites were chosen can box a home in. Fell enough for a town.
+	openCrampedStarts(game, context, kTownRoom, 24);
+	secureStartingCrops(game, context, t);
 	context.stage = "second helpings";
-	int helpings = 0, thinned = 0;
+	int helpings = 0, thinned = 0, leanHelpings = 0;
+	// Plants up to `tiles` of `crop` near colony k's home, unless that would cramp it. Returns the tiles planted.
+	const auto help = [&](int k, int tiles, int crop)
+	{
+		const auto roomNow = [&]
+		{
+			const auto anchors = buildAnchors(t, buildableTiles(map));
+			int room = 0;
+			for (const int i :
+				 floodFrom(t, tileMask(t, units[k]), groundUnitTiles(map), 24).visited)
+				room += anchors[i];
+			return room;
+		};
+		if (roomNow() < kHelpingRoom)
+			return 0;
+		const int s = sites[k];
+		const auto walk = stepsFrom(t, tileMask(t, units[k]), groundUnitTiles(map));
+		std::vector<unsigned char> sown(t.size(), 0);
+		for (int i = 0; i < t.size(); ++i)
+			sown[i] = map.getResource(t.remainderX(i), i / t.w).type == crop;
+		const int given = growPatchesNear(map, t, t.remainderX(s), s / t.w, 22, crop, tiles,
+										  [&](int i)
+										  {
+											  return !reserved[i] && grass[i] && walk[i] >= 0 &&
+													 walk[i] <= 22 &&
+													 fertility.at(t.remainderX(i), i / t.w) > 0 &&
+													 clearGround(map, t.remainderX(i), i / t.w);
+										  })
+							  .tiles;
+		// A field can close a narrow neck as well as cover a site: take it back if it did.
+		if (given && roomNow() < kHelpingRoom)
+		{
+			for (int i = 0; i < t.size(); ++i)
+				if (!sown[i] && map.getResource(t.remainderX(i), i / t.w).type == crop)
+					map.setNoResource(t.remainderX(i), i / t.w, 0);
+			return 0;
+		}
+		return given;
+	};
+	const int lean = int(scaledCount(kLeanWheat, std::min(o.wheat, 100)));
+	std::vector<unsigned char> served(context.request.nbTeams, 0);
+	for (int round = 0; round < kLeanHelpings; ++round)
+	{
+		const auto quality = scoreStarts(game, context.request.nbTeams);
+		if (!quality.measured)
+			break;
+		bool any = false;
+		for (int k = 0; k < context.request.nbTeams; ++k)
+		{
+			const int stored = quality.colonies[k].distanceBands[1].storedAmount[WHEAT];
+			if (served[k] || stored >= lean)
+				continue;
+			// A sown tile holds about two; a short last round is topped up by the next.
+			if (help(k, std::clamp((lean - stored) / 2, 6, 2 * kHelpingTiles), WHEAT))
+			{
+				any = true;
+				++leanHelpings;
+			}
+			else
+				served[k] = 1;
+		}
+		if (!any)
+			break;
+	}
+	context.telemetry.measure("eaten.starts.lean-helpings", leanHelpings);
+	// Felling for the town can take nearly all the wood by a home: leave it a grove.
+	if (const auto quality = scoreStarts(game, context.request.nbTeams); quality.measured)
+		for (int k = 0; k < context.request.nbTeams; ++k)
+			if (const int trees = quality.colonies[k].distanceBands[1].depositTiles[WOOD];
+				trees < kHomeGrove)
+				help(k, kHomeGrove - trees, WOOD);
 	for (; context.request.nbTeams > 1 && helpings < kHelpings; ++helpings)
 	{
 		const auto quality = scoreStarts(game, context.request.nbTeams);
 		if (!helpings)
-			context.telemetry.measure("eaten.starts.fairness-before-percent", 100 * quality.fairness);
+			context.telemetry.measure("eaten.starts.fairness-before-percent",
+									  100 * quality.fairness);
 		if (!quality.measured || quality.fairness >= kHelpBelow)
 			break;
 		int poorest = 0, richest = 0;
@@ -879,40 +1009,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 			if (quality.colonies[k].fitness > quality.colonies[richest].fitness)
 				richest = k;
 		}
-		const auto open = groundUnitTiles(map);
-		const auto roomNow = [&]
-		{
-			const auto anchors = buildAnchors(t, buildableTiles(map));
-			int room = 0;
-			for (const int i : floodFrom(t, tileMask(t, units[poorest]), groundUnitTiles(map), 24).visited)
-				room += anchors[i];
-			return room;
-		};
-		int given = 0;
-		if (roomNow() >= kHelpingRoom)
-		{
-			const int s = sites[poorest];
-			const auto walk = stepsFrom(t, tileMask(t, units[poorest]), open);
-			std::vector<unsigned char> sown(t.size(), 0);
-			for (int i = 0; i < t.size(); ++i)
-				sown[i] = map.getResource(t.remainderX(i), i / t.w).type == WHEAT;
-			given = growPatchesNear(map, t, t.remainderX(s), s / t.w, 22, WHEAT, kHelpingTiles,
-									[&](int i)
-									{
-										return !reserved[i] && grass[i] && walk[i] >= 0 && walk[i] <= 22 &&
-											   fertility.at(t.remainderX(i), i / t.w) > 0 &&
-											   clearGround(map, t.remainderX(i), i / t.w);
-									})
-						.tiles;
-			// A field can close a narrow neck as well as cover a site: take it back if it did.
-			if (given && roomNow() < kHelpingRoom)
-			{
-				for (int i = 0; i < t.size(); ++i)
-					if (!sown[i] && map.getResource(t.remainderX(i), i / t.w).type == WHEAT)
-						map.setNoResource(t.remainderX(i), i / t.w, 0);
-				given = 0;
-			}
-		}
+		const int given = help(poorest, kHelpingTiles, WHEAT);
 		if (!given)
 		{
 			// Outlying first: the opening field beside the swarm is never touched.
@@ -924,7 +1021,8 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 					field.push_back({-walk[i], i});
 			std::sort(field.begin(), field.end());
 			// The inner half counts most, so thin from the middle of the field's range inwards.
-			const size_t from = field.size() / 2, to = std::min(field.size(), from + 3 * kHelpingTiles);
+			const size_t from = field.size() / 2,
+						 to = std::min(field.size(), from + 3 * kHelpingTiles);
 			for (size_t j = from; j < to; ++j)
 				map.setNoResource(t.remainderX(field[j].second), field[j].second / t.w, 0);
 			if (from == to)
@@ -1014,18 +1112,21 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 				const int type =
 					game.map.getResource(t.x(t.remainderX(i) + d[0]), t.y(i / t.w + d[1])).type;
 				const int j = t.at(t.remainderX(i) + d[0], i / t.w + d[1]);
-				if (type == WHEAT && wheat.insert(j).second && fertility.at(t.remainderX(j), j / t.w) > 0)
+				if (type == WHEAT && wheat.insert(j).second &&
+					fertility.at(t.remainderX(j), j / t.w) > 0)
 					++fertileWheat;
-				if (type == WOOD && wood.insert(j).second && fertility.at(t.remainderX(j), j / t.w) > 0)
+				if (type == WOOD && wood.insert(j).second &&
+					fertility.at(t.remainderX(j), j / t.w) > 0)
 					++fertileWood;
 			}
 		}
 		if (room < 40 || wheat.size() < 12 || wood.size() < 8 || fertileWheat < 4 ||
 			fertileWood < 4)
-			return "Colony " + std::to_string(k) + " lacks accessible crops or construction room: " +
-				   std::to_string(room) + " building sites, " + std::to_string(wheat.size()) + " wheat (" +
-				   std::to_string(fertileWheat) + " fertile) and " + std::to_string(wood.size()) + " wood (" +
-				   std::to_string(fertileWood) + " fertile) within reach.";
+			return "Colony " + std::to_string(k) +
+				   " lacks accessible crops or construction room: " + std::to_string(room) +
+				   " building sites, " + std::to_string(wheat.size()) + " wheat (" +
+				   std::to_string(fertileWheat) + " fertile) and " + std::to_string(wood.size()) +
+				   " wood (" + std::to_string(fertileWood) + " fertile) within reach.";
 	}
 	// Crumbs are for swimmers, and rock or lava on the snack is walked round, never a border.
 	const auto bare = walkableTiles(L.terrain, t);
@@ -1052,14 +1153,32 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 			if (part[whole[i]] != islands.labels[i])
 				return "A rock or the molten centre parts the land.";
 		}
+	// The torn edge is where the stone is: some must still stand against a cliff or a chip.
+	if (context.request.option("stone-amount") >= 100)
+	{
+		std::vector<unsigned char> rock(t.size(), 0);
+		for (int i = 0; i < t.size(); ++i)
+			rock[i] = L.terrain[i] == CLIFFS || L.terrain[i] == RIDGE_ROCK;
+		const auto fromRock = stepsFrom(t, rock);
+		bool quarry = std::find(rock.begin(), rock.end(), 1) == rock.end();
+		for (int i = 0; i < t.size() && !quarry; ++i)
+			quarry = fromRock[i] >= 0 && fromRock[i] <= 3 &&
+					 game.map.getResource(t.remainderX(i), i / t.w).type == STONE;
+		if (!quarry)
+			return "No stone stands at the foot of the cliffs.";
+	}
 	// Every landing on a colony's land must lead somewhere.
 	const auto landingSets = connectedRegions(L.landings, t.w, t.h, true, GridNeighbors::Eight);
-	const auto walked = stepsFrom(t, tileMask(t, [&] {
-		std::vector<int> all;
-		for (const auto &team : units)
-			all.insert(all.end(), team.begin(), team.end());
-		return all;
-	}()), open);
+	const auto walked = stepsFrom(t,
+								  tileMask(t,
+										   [&]
+										   {
+											   std::vector<int> all;
+											   for (const auto &team : units)
+												   all.insert(all.end(), team.begin(), team.end());
+											   return all;
+										   }()),
+								  open);
 	std::set<int> settled, wanted, reached;
 	for (const auto &team : units)
 		settled.insert(islands.labels[team[0]]);
@@ -1100,8 +1219,9 @@ GeneratorDefinition whoAteTheMapDefinition()
 									  {"A Little Nibble", "Hungry", "Who Ate the Map?"}, 1)
 				 .withSearchValues({0, 1, 2}),
 			 // Random is appended last, so stored flavours keep their meaning.
-			 GeneratorControl::choice("flavour", "Flavour",
-									  {"Biscuit", "Lava cake", "Frosted bun", "Mint slice", "Random"}, kFlavours)
+			 GeneratorControl::choice(
+				 "flavour", "Flavour",
+				 {"Biscuit", "Lava cake", "Frosted bun", "Mint slice", "Random"}, kFlavours)
 				 .withSearchValues({0, 1, 2, 3}),
 			 GeneratorControl::percentage("wheat-amount", "Wheat amount"),
 			 GeneratorControl::percentage("wood-amount", "Wood amount"),
@@ -1113,5 +1233,5 @@ GeneratorDefinition whoAteTheMapDefinition()
 			validateRequest,
 			validateWorld,
 			{"terrain:novelty", "feature:novelty-shapes", "feature:forest", "feature:islands",
-			 "feature:lakes", "style:tight-building"}};
+			 "feature:lakes", "feature:ocean", "feature:stone-walls", "style:tight-building"}};
 }

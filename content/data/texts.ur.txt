@@ -2852,6 +2852,18 @@ HP ≤25/50/75%
 ذرا سا لقمہ
 [Hungry]
 بھوکا
+[Flavour]
+ذائقہ
+[Biscuit]
+بسکٹ
+[Lava cake]
+لاوا کیک
+[Frosted bun]
+آئسنگ والا بن
+[Mint slice]
+پودینے کی قاش
+[The starting positions are too unequal; try another seed.]
+ابتدائی مقامات بہت غیر مساوی ہیں؛ کوئی اور سیڈ آزمائیں۔
 [Portage Lakes]
 پورٹیج جھیلیں
 [Lake elongation]

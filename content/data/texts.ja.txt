@@ -2874,6 +2874,18 @@ Globulation 2のカーソルを表示します。
 ちょっとひとかじり
 [Hungry]
 腹ぺこ
+[Flavour]
+フレーバー
+[Biscuit]
+ビスケット
+[Lava cake]
+溶岩ケーキ
+[Frosted bun]
+アイシングパン
+[Mint slice]
+ミントスライス
+[The starting positions are too unequal; try another seed.]
+開始位置の差が大きすぎます。別のシードを試してください。
 [Portage Lakes]
 湖と森の抜け道
 [Lake elongation]

@@ -2874,6 +2874,18 @@ Poftă de mâncare
 O mușcătură mică
 [Hungry]
 Flămând
+[Flavour]
+Aromă
+[Biscuit]
+Biscuite
+[Lava cake]
+Prăjitură cu lavă
+[Frosted bun]
+Chiflă glazurată
+[Mint slice]
+Felie de mentă
+[The starting positions are too unequal; try another seed.]
+Pozițiile de start sunt prea inegale; încearcă altă sămânță.
 [Portage Lakes]
 Lacuri și treceri împădurite
 [Lake elongation]

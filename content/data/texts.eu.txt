@@ -2874,6 +2874,18 @@ Jateko gogoa
 Hozkada txiki bat
 [Hungry]
 Gose
+[Flavour]
+Zaporea
+[Biscuit]
+Gaileta
+[Lava cake]
+Laba-tarta
+[Frosted bun]
+Opil izoztua
+[Mint slice]
+Menda-zatia
+[The starting positions are too unequal; try another seed.]
+Hasierako kokapenak desorekatuegiak dira; probatu beste hazi bat.
 [Portage Lakes]
 Aintzirak eta basoko pasabideak
 [Lake elongation]

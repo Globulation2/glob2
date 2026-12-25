@@ -2874,6 +2874,18 @@ Eetlust
 Een klein hapje
 [Hungry]
 Hongerig
+[Flavour]
+Smaak
+[Biscuit]
+Koekje
+[Lava cake]
+Lavacake
+[Frosted bun]
+Geglazuurd broodje
+[Mint slice]
+Muntplak
+[The starting positions are too unequal; try another seed.]
+De startposities zijn te ongelijk; probeer een andere seed.
 [Portage Lakes]
 Meren en bospassages
 [Lake elongation]

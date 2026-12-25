@@ -2874,6 +2874,18 @@ Sức ăn
 Cắn một miếng nhỏ
 [Hungry]
 Đói bụng
+[Flavour]
+Hương vị
+[Biscuit]
+Bánh quy
+[Lava cake]
+Bánh dung nham
+[Frosted bun]
+Bánh mì phủ đường
+[Mint slice]
+Lát bạc hà
+[The starting positions are too unequal; try another seed.]
+Các vị trí xuất phát quá chênh lệch; hãy thử hạt giống khác.
 [Portage Lakes]
 Hồ và lối xuyên rừng
 [Lake elongation]

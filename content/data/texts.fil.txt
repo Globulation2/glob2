@@ -2876,6 +2876,18 @@ Gana
 Kaunting Kagat
 [Hungry]
 Gutom
+[Flavour]
+Lasa
+[Biscuit]
+Biskwit
+[Lava cake]
+Keyk na lava
+[Frosted bun]
+Tinapay na may icing
+[Mint slice]
+Hiwa ng menta
+[The starting positions are too unequal; try another seed.]
+Masyadong hindi pantay ang mga panimulang posisyon; sumubok ng ibang seed.
 [Portage Lakes]
 Mga Lawa ng Portage
 [Lake elongation]

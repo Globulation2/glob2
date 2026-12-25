@@ -2874,6 +2874,18 @@ OpenGL 在此版本中不可用。
 咬一小口
 [Hungry]
 饿了
+[Flavour]
+口味
+[Biscuit]
+饼干
+[Lava cake]
+熔岩蛋糕
+[Frosted bun]
+糖霜面包
+[Mint slice]
+薄荷切片
+[The starting positions are too unequal; try another seed.]
+起始位置过于不均衡，请尝试其他种子。
 [Portage Lakes]
 湖泊与林间通道
 [Lake elongation]

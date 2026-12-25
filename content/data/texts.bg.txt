@@ -2852,6 +2852,18 @@ HP ≤25/50/75%
 Малко хапване
 [Hungry]
 Гладен
+[Flavour]
+Вкус
+[Biscuit]
+Бисквита
+[Lava cake]
+Лава кейк
+[Frosted bun]
+Глазирана кифла
+[Mint slice]
+Ментов резен
+[The starting positions are too unequal; try another seed.]
+Началните позиции са твърде неравностойни; опитайте друго начално число.
 [Portage Lakes]
 Езера с преноси
 [Lake elongation]

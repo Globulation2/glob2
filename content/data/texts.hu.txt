@@ -2874,6 +2874,18 @@ Ki ette meg a térképet?
 Egy kis harapás
 [Hungry]
 Éhes
+[Flavour]
+Íz
+[Biscuit]
+Keksz
+[Lava cake]
+Lávasüti
+[Frosted bun]
+Cukormázas zsemle
+[Mint slice]
+Mentaszelet
+[The starting positions are too unequal; try another seed.]
+A kezdőhelyek túl egyenlőtlenek; próbálj másik magot.
 [Portage Lakes]
 Tavak és erdei átjárók
 [Lake elongation]

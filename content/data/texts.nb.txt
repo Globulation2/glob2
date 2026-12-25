@@ -2852,6 +2852,18 @@ Appetitt
 En liten bit
 [Hungry]
 Sulten
+[Flavour]
+Smak
+[Biscuit]
+Kjeks
+[Lava cake]
+Lavakake
+[Frosted bun]
+Bolle med glasur
+[Mint slice]
+Mynteskive
+[The starting positions are too unequal; try another seed.]
+Startposisjonene er for ulike; prøv et annet frø.
 [Portage Lakes]
 Sjøer og bærestier
 [Lake elongation]

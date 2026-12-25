@@ -2874,6 +2874,18 @@ OpenGL недоступний у цій збірці.
 Маленький шматочок
 [Hungry]
 Голодний
+[Flavour]
+Смак
+[Biscuit]
+Печиво
+[Lava cake]
+Лавовий кекс
+[Frosted bun]
+Булочка з глазур’ю
+[Mint slice]
+М’ятна скибочка
+[The starting positions are too unequal; try another seed.]
+Стартові позиції надто нерівні; спробуйте інше зерно.
 [Portage Lakes]
 Озера й лісові волоки
 [Lake elongation]
