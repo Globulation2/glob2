@@ -2394,6 +2394,22 @@ Quả táo
 Bong bóng thoại
 [Shield]
 Khiên
+[Sun]
+Mặt trời
+[Crescent moon]
+Trăng lưỡi liềm
+[Fire]
+Lửa
+[Pumpkin]
+Bí ngô
+[Ghost]
+Con ma
+[Mushroom]
+Nấm
+[Snowman]
+Người tuyết
+[Watermelon]
+Dưa hấu
 [Emoji style]
 Kiểu biểu cảm
 [Outline]
@@ -2402,10 +2418,10 @@ Kiểu biểu cảm
 Tô kín
 [Emoji terrain]
 Địa hình biểu cảm
-[Regular]
-Thông thường
-[Inverse]
-Đảo ngược
+[Monument]
+Tượng đài
+[Island]
+Hòn đảo
 [Crossings]
 Lối qua
 [Forts]

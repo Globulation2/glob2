@@ -2394,6 +2394,22 @@ OpenGL није доступан у овој верзији.
 Облачић говора
 [Shield]
 Штит
+[Sun]
+Сунце
+[Crescent moon]
+Полумесец
+[Fire]
+Ватра
+[Pumpkin]
+Бундева
+[Ghost]
+Дух
+[Mushroom]
+Печурка
+[Snowman]
+Снешко
+[Watermelon]
+Лубеница
 [Emoji style]
 Стил емоџија
 [Outline]
@@ -2402,10 +2418,10 @@ OpenGL није доступан у овој верзији.
 Попуњено
 [Emoji terrain]
 Терен емоџија
-[Regular]
-Обично
-[Inverse]
-Обрнуто
+[Monument]
+Споменик
+[Island]
+Острво
 [Crossings]
 Прелази
 [Forts]

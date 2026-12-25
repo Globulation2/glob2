@@ -2372,6 +2372,22 @@ Eple
 Snakkeboble
 [Shield]
 Skjold
+[Sun]
+Sol
+[Crescent moon]
+Halvmåne
+[Fire]
+Ild
+[Pumpkin]
+Gresskar
+[Ghost]
+Spøkelse
+[Mushroom]
+Sopp
+[Snowman]
+Snømann
+[Watermelon]
+Vannmelon
 [Emoji style]
 Emoji-stil
 [Outline]
@@ -2380,10 +2396,10 @@ Omriss
 Fylt
 [Emoji terrain]
 Emoji-terreng
-[Regular]
-Vanlig
-[Inverse]
-Invers
+[Monument]
+Minnesmerke
+[Island]
+Øy
 [Crossings]
 Kryssinger
 [Forts]

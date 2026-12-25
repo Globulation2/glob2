@@ -2372,6 +2372,22 @@ Tofaa
 Kiputo cha mazungumzo
 [Shield]
 Ngao
+[Sun]
+Jua
+[Crescent moon]
+Mwezi mwandamo
+[Fire]
+Moto
+[Pumpkin]
+Boga
+[Ghost]
+Mzimu
+[Mushroom]
+Uyoga
+[Snowman]
+Mtu wa theluji
+[Watermelon]
+Tikiti maji
 [Emoji style]
 Mtindo wa emoji
 [Outline]
@@ -2380,10 +2396,10 @@ Mstari wa nje
 Iliyojazwa
 [Emoji terrain]
 Ardhi ya emoji
-[Regular]
-Ya kawaida
-[Inverse]
-Iliyogeuzwa
+[Monument]
+Mnara
+[Island]
+Kisiwa
 [Crossings]
 Vivuko
 [Forts]

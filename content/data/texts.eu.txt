@@ -2394,6 +2394,22 @@ Sagarra
 Hitz-puxika
 [Shield]
 Ezkutua
+[Sun]
+Eguzkia
+[Crescent moon]
+Ilargi erdia
+[Fire]
+Sua
+[Pumpkin]
+Kalabaza
+[Ghost]
+Mamua
+[Mushroom]
+Perretxikoa
+[Snowman]
+Elur-panpina
+[Watermelon]
+Angurria
 [Emoji style]
 Emoji estiloa
 [Outline]
@@ -2402,10 +2418,10 @@ Ingurua
 Betea
 [Emoji terrain]
 Emoji lurra
-[Regular]
-Arrunta
-[Inverse]
-Alderantzizkoa
+[Monument]
+Monumentua
+[Island]
+Uhartea
 [Crossings]
 Pasabideak
 [Forts]

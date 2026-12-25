@@ -2396,6 +2396,22 @@ Epal
 Gelembung pertuturan
 [Shield]
 Perisai
+[Sun]
+Matahari
+[Crescent moon]
+Bulan sabit
+[Fire]
+Api
+[Pumpkin]
+Labu
+[Ghost]
+Hantu
+[Mushroom]
+Cendawan
+[Snowman]
+Orang salji
+[Watermelon]
+Tembikai
 [Emoji style]
 Gaya emoji
 [Outline]
@@ -2404,10 +2420,10 @@ Garis luar
 Diisi
 [Emoji terrain]
 Rupa bumi emoji
-[Regular]
-Biasa
-[Inverse]
-Songsang
+[Monument]
+Monumen
+[Island]
+Pulau
 [Crossings]
 Lintasan
 [Forts]

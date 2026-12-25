@@ -2396,6 +2396,22 @@ Mansanas
 Bula ng pagsasalita
 [Shield]
 Panangga
+[Sun]
+Araw
+[Crescent moon]
+Gasuklay na buwan
+[Fire]
+Apoy
+[Pumpkin]
+Kalabasa
+[Ghost]
+Multo
+[Mushroom]
+Kabute
+[Snowman]
+Taong-niyebe
+[Watermelon]
+Pakwan
 [Emoji style]
 Istilo ng emoji
 [Outline]
@@ -2404,10 +2420,10 @@ Balangkas
 Solid
 [Emoji terrain]
 Lupain ng emoji
-[Regular]
-Regular
-[Inverse]
-Kabaligtaran
+[Monument]
+Monumento
+[Island]
+Isla
 [Crossings]
 Mga tawiran
 [Forts]

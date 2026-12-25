@@ -2394,6 +2394,22 @@ Omena
 Puhekupla
 [Shield]
 Kilpi
+[Sun]
+Aurinko
+[Crescent moon]
+Kuunsirppi
+[Fire]
+Tuli
+[Pumpkin]
+Kurpitsa
+[Ghost]
+Kummitus
+[Mushroom]
+Sieni
+[Snowman]
+Lumiukko
+[Watermelon]
+Vesimeloni
 [Emoji style]
 Emojin tyyli
 [Outline]
@@ -2402,10 +2418,10 @@ Emojin tyyli
 Täytetty
 [Emoji terrain]
 Emojin maasto
-[Regular]
-Tavallinen
-[Inverse]
-Käänteinen
+[Monument]
+Muistomerkki
+[Island]
+Saari
 [Crossings]
 Ylitykset
 [Forts]

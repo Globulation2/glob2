@@ -2394,6 +2394,22 @@ Mela
 Fumetto
 [Shield]
 Scudo
+[Sun]
+Sole
+[Crescent moon]
+Luna crescente
+[Fire]
+Fuoco
+[Pumpkin]
+Zucca
+[Ghost]
+Fantasma
+[Mushroom]
+Fungo
+[Snowman]
+Pupazzo di neve
+[Watermelon]
+Anguria
 [Emoji style]
 Stile emoji
 [Outline]
@@ -2402,10 +2418,10 @@ Contorno
 Pieno
 [Emoji terrain]
 Terreno emoji
-[Regular]
-Normale
-[Inverse]
-Invertito
+[Monument]
+Monumento
+[Island]
+Isola
 [Crossings]
 Passaggi
 [Forts]

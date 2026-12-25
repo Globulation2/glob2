@@ -2394,6 +2394,22 @@ Apfel
 Sprechblase
 [Shield]
 Schild
+[Sun]
+Sonne
+[Crescent moon]
+Mondsichel
+[Fire]
+Feuer
+[Pumpkin]
+Kürbis
+[Ghost]
+Geist
+[Mushroom]
+Pilz
+[Snowman]
+Schneemann
+[Watermelon]
+Wassermelone
 [Emoji style]
 Emoji-Stil
 [Outline]
@@ -2402,10 +2418,10 @@ Umriss
 Gefüllt
 [Emoji terrain]
 Emoji-Gelände
-[Regular]
-Normal
-[Inverse]
-Umgekehrt
+[Monument]
+Denkmal
+[Island]
+Insel
 [Crossings]
 Übergänge
 [Forts]

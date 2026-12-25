@@ -175,7 +175,8 @@ Element NewMapScreen::build(const Presentation &p)
 				control(editorSizeControl(c));
 		if (!blank)
 			for (const auto &c : registry.at(descriptor.method).controls)
-				control(c);
+				if (!c.retired)
+					control(c);
 	}
 	if (!error.empty())
 		fields.push_back(fe::paragraph(validationError(error), {fe::FontRole::Support}));

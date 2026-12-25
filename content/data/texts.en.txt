@@ -2372,6 +2372,22 @@ Apple
 Speech bubble
 [Shield]
 Shield
+[Sun]
+Sun
+[Crescent moon]
+Crescent moon
+[Fire]
+Fire
+[Pumpkin]
+Pumpkin
+[Ghost]
+Ghost
+[Mushroom]
+Mushroom
+[Snowman]
+Snowman
+[Watermelon]
+Watermelon
 [Emoji style]
 Emoji style
 [Outline]
@@ -2380,10 +2396,10 @@ Outline
 Filled
 [Emoji terrain]
 Emoji terrain
-[Regular]
-Regular
-[Inverse]
-Inverse
+[Monument]
+Monument
+[Island]
+Island
 [Crossings]
 Crossings
 [Forts]

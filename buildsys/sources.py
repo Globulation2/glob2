@@ -366,6 +366,7 @@ CLIENT_SOURCES = (
     'map/generator/generators/KarstTowersGenerator.cpp',
     'map/generator/generators/HoneycombIsleGenerator.cpp',
     'map/generator/generators/EmojiGenerator.cpp',
+    'map/generator/generators/EmojiGlyphs.cpp',
     'map/generator/generators/BraidedRiverGenerator.cpp',
     'map/generator/generators/FortsGenerator.cpp',
     'map/generator/generators/BraidedDeltaGenerator.cpp',

@@ -2394,6 +2394,22 @@ Globulation 2のカーソルを表示します。
 吹き出し
 [Shield]
 盾
+[Sun]
+太陽
+[Crescent moon]
+三日月
+[Fire]
+炎
+[Pumpkin]
+かぼちゃ
+[Ghost]
+おばけ
+[Mushroom]
+きのこ
+[Snowman]
+雪だるま
+[Watermelon]
+スイカ
 [Emoji style]
 絵文字の描画
 [Outline]
@@ -2402,10 +2418,10 @@ Globulation 2のカーソルを表示します。
 塗りつぶし
 [Emoji terrain]
 絵文字の地形
-[Regular]
-通常
-[Inverse]
-反転
+[Monument]
+モニュメント
+[Island]
+島
 [Crossings]
 通路
 [Forts]

@@ -2394,6 +2394,22 @@ Manzana
 Bocadillo
 [Shield]
 Escudo
+[Sun]
+Sol
+[Crescent moon]
+Luna creciente
+[Fire]
+Fuego
+[Pumpkin]
+Calabaza
+[Ghost]
+Fantasma
+[Mushroom]
+Seta
+[Snowman]
+Muñeco de nieve
+[Watermelon]
+Sandía
 [Emoji style]
 Estilo de emoji
 [Outline]
@@ -2402,10 +2418,10 @@ Contorno
 Relleno
 [Emoji terrain]
 Terreno de emoji
-[Regular]
-Normal
-[Inverse]
-Invertido
+[Monument]
+Monumento
+[Island]
+Isla
 [Crossings]
 Pasos
 [Forts]

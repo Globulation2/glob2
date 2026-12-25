@@ -2372,6 +2372,22 @@ Globulation 2 का कर्सर दिखाएँ।
 बातचीत का बुलबुला
 [Shield]
 ढाल
+[Sun]
+सूरज
+[Crescent moon]
+अर्धचंद्र
+[Fire]
+आग
+[Pumpkin]
+कद्दू
+[Ghost]
+भूत
+[Mushroom]
+मशरूम
+[Snowman]
+हिममानव
+[Watermelon]
+तरबूज
 [Emoji style]
 इमोजी की शैली
 [Outline]
@@ -2380,10 +2396,10 @@ Globulation 2 का कर्सर दिखाएँ।
 भरा हुआ
 [Emoji terrain]
 इमोजी भूभाग
-[Regular]
-सामान्य
-[Inverse]
-उलटा
+[Monument]
+स्मारक
+[Island]
+द्वीप
 [Crossings]
 पार करने के रास्ते
 [Forts]

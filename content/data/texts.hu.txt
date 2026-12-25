@@ -2394,6 +2394,22 @@ Alma
 Szövegbuborék
 [Shield]
 Pajzs
+[Sun]
+Nap
+[Crescent moon]
+Holdsarló
+[Fire]
+Tűz
+[Pumpkin]
+Tök
+[Ghost]
+Szellem
+[Mushroom]
+Gomba
+[Snowman]
+Hóember
+[Watermelon]
+Görögdinnye
 [Emoji style]
 Emodzsi stílusa
 [Outline]
@@ -2402,10 +2418,10 @@ Körvonal
 Kitöltött
 [Emoji terrain]
 Emodzsi terepe
-[Regular]
-Normál
-[Inverse]
-Fordított
+[Monument]
+Emlékmű
+[Island]
+Sziget
 [Crossings]
 Átkelők
 [Forts]

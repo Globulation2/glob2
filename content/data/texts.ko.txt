@@ -2394,6 +2394,22 @@ Globulation 2 커서를 표시합니다.
 말풍선
 [Shield]
 방패
+[Sun]
+태양
+[Crescent moon]
+초승달
+[Fire]
+불
+[Pumpkin]
+호박
+[Ghost]
+유령
+[Mushroom]
+버섯
+[Snowman]
+눈사람
+[Watermelon]
+수박
 [Emoji style]
 이모지 스타일
 [Outline]
@@ -2402,10 +2418,10 @@ Globulation 2 커서를 표시합니다.
 채우기
 [Emoji terrain]
 이모지 지형
-[Regular]
-일반
-[Inverse]
-반전
+[Monument]
+기념물
+[Island]
+섬
 [Crossings]
 통로
 [Forts]

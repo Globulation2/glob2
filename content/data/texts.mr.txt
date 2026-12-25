@@ -2372,6 +2372,22 @@ HP ≤25/50/75%
 संवाद फुगा
 [Shield]
 ढाल
+[Sun]
+सूर्य
+[Crescent moon]
+चंद्रकोर
+[Fire]
+आग
+[Pumpkin]
+भोपळा
+[Ghost]
+भूत
+[Mushroom]
+मशरूम
+[Snowman]
+हिममानव
+[Watermelon]
+कलिंगड
 [Emoji style]
 इमोजी शैली
 [Outline]
@@ -2380,10 +2396,10 @@ HP ≤25/50/75%
 भरलेले
 [Emoji terrain]
 इमोजी भूप्रदेश
-[Regular]
-नियमित
-[Inverse]
-उलटे
+[Monument]
+स्मारक
+[Island]
+बेट
 [Crossings]
 ओलांडण्याचे मार्ग
 [Forts]

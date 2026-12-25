@@ -2372,6 +2372,22 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 பேச்சுக் குமிழி
 [Shield]
 கேடயம்
+[Sun]
+சூரியன்
+[Crescent moon]
+பிறை நிலா
+[Fire]
+நெருப்பு
+[Pumpkin]
+பூசணி
+[Ghost]
+பேய்
+[Mushroom]
+காளான்
+[Snowman]
+பனிமனிதன்
+[Watermelon]
+தர்பூசணி
 [Emoji style]
 எமோஜி பாணி
 [Outline]
@@ -2380,10 +2396,10 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 நிரப்பப்பட்ட
 [Emoji terrain]
 எமோஜி நிலப்பரப்பு
-[Regular]
-வழக்கமான
-[Inverse]
-நிலம்/நீர் மாற்றம்
+[Monument]
+நினைவுச்சின்னம்
+[Island]
+தீவு
 [Crossings]
 கடப்புப் பாதைகள்
 [Forts]

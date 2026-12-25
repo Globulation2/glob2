@@ -2394,6 +2394,22 @@ Emoji
 Συννεφάκι διαλόγου
 [Shield]
 Ασπίδα
+[Sun]
+Ήλιος
+[Crescent moon]
+Ημισέληνος
+[Fire]
+Φωτιά
+[Pumpkin]
+Κολοκύθα
+[Ghost]
+Φάντασμα
+[Mushroom]
+Μανιτάρι
+[Snowman]
+Χιονάνθρωπος
+[Watermelon]
+Καρπούζι
 [Emoji style]
 Στυλ emoji
 [Outline]
@@ -2402,10 +2418,10 @@ Emoji
 Γεμάτο
 [Emoji terrain]
 Έδαφος emoji
-[Regular]
-Κανονικό
-[Inverse]
-Αντίστροφο
+[Monument]
+Μνημείο
+[Island]
+Νησί
 [Crossings]
 Περάσματα
 [Forts]

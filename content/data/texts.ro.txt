@@ -2394,6 +2394,22 @@ Măr
 Bulă de dialog
 [Shield]
 Scut
+[Sun]
+Soare
+[Crescent moon]
+Semilună
+[Fire]
+Foc
+[Pumpkin]
+Dovleac
+[Ghost]
+Fantomă
+[Mushroom]
+Ciupercă
+[Snowman]
+Om de zăpadă
+[Watermelon]
+Pepene verde
 [Emoji style]
 Stil emoji
 [Outline]
@@ -2402,10 +2418,10 @@ Contur
 Umplut
 [Emoji terrain]
 Teren emoji
-[Regular]
-Normal
-[Inverse]
-Inversat
+[Monument]
+Monument
+[Island]
+Insulă
 [Crossings]
 Treceri
 [Forts]

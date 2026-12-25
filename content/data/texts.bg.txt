@@ -2372,6 +2372,22 @@ HP ≤25/50/75%
 Балонче за реплика
 [Shield]
 Щит
+[Sun]
+Слънце
+[Crescent moon]
+Полумесец
+[Fire]
+Огън
+[Pumpkin]
+Тиква
+[Ghost]
+Призрак
+[Mushroom]
+Гъба
+[Snowman]
+Снежен човек
+[Watermelon]
+Диня
 [Emoji style]
 Стил на емоджи
 [Outline]
@@ -2380,10 +2396,10 @@ HP ≤25/50/75%
 Запълнено
 [Emoji terrain]
 Емоджи терен
-[Regular]
-Обикновен
-[Inverse]
-Обратно
+[Monument]
+Монумент
+[Island]
+Остров
 [Crossings]
 Прелези
 [Forts]

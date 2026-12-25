@@ -2394,6 +2394,22 @@ Poma
 Bafarada
 [Shield]
 Escut
+[Sun]
+Sol
+[Crescent moon]
+Lluna creixent
+[Fire]
+Foc
+[Pumpkin]
+Carbassa
+[Ghost]
+Fantasma
+[Mushroom]
+Bolet
+[Snowman]
+Ninot de neu
+[Watermelon]
+Síndria
 [Emoji style]
 Estil de l'emoji
 [Outline]
@@ -2402,10 +2418,10 @@ Contorn
 Ple
 [Emoji terrain]
 Terreny de l'emoji
-[Regular]
-Normal
-[Inverse]
-Invertit
+[Monument]
+Monument
+[Island]
+Illa
 [Crossings]
 Passos
 [Forts]
