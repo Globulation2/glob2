@@ -4,6 +4,7 @@
 #include "GenerationWorld.h"
 #include "GenerationContext.h"
 #include "Grid.h"
+#include "Climates.h"
 #include "Homes.h"
 #include "LatticeNoise.h"
 #include "Morphology.h"
@@ -87,6 +88,8 @@ constexpr int kFieldGrain = 12;
 // whatever happened to fall in a seven-tile ring. Wood then varied between colonies by more than it
 // varied between generators.
 constexpr double kTownRadius = 14;
+/// The paved square at the middle of that town, as a radius in vertices round the swarm.
+constexpr double kTownSquare = 4.5;
 constexpr int kKitWheat = 22, kKitWood = 18, kKitQuarry = 2;
 // How far from its kit a colony's own quarry may be sought before the colony is given up on, and
 // how near its swarm the home lake must end up.
@@ -108,7 +111,15 @@ constexpr int kBorderWander = 4000;
 /// per seed. The rest of the country is commons: expansion ground, battlefield and the rope. At the
 /// low end the colonies are islands of farm in a wide shared country; at the high end they are
 /// neighbours with a march between them.
-constexpr double kHomelandLeast = 24, kHomelandMost = 66;
+constexpr double kHomelandLeast = 22, kHomelandMost = 68;
+/// How far either side of the march control's setting a seed may draw its homeland share.
+constexpr double kHomelandDraw = 6;
+/// The least gap left between two homelands whatever their share: room for a prize and its fight.
+constexpr int kLeastMarch = 16;
+/// How far the coarse field stretches a homeland's reach, in 64ths of the distance (so 48 lets the
+/// far side of a lobe lie about twice as far out as the back of a bay), and how many of its
+/// periods cross the map's short side.
+constexpr int kHomelandLobes = 48, kHomelandLobePeriods = 7;
 /// How densely a homeland is farmed, drawn per seed. This is also what tells a homeland apart from
 /// the commons at a glance: the commons is planted to a fixed light share, so the further this is
 /// drawn above it the more sharply a colony's own country reads against the open ground.
@@ -358,57 +369,75 @@ void cutRiver(Layout &L, const Torus &t, int teams, GenerationContext &context, 
 	context.telemetry.measure("marchland.river.tiles", bedTiles);
 }
 
-/// The country: lakes, homelands shared out equally, and a march opened between them. Every step of
-/// this is a shared primitive doing the job it was written for; none of it is searched.
+/// The homelands: every colony's own country, the same size for all of them, with a march left
+/// between any two. None of it is searched.
+///
+/// A tile's distance from a site is the straight line stretched by a coarse field and frayed by a
+/// fine one, so a homeland has lobes and bays and a ragged edge. A colony claims the ground that is
+/// nearer to it, by that measure, than to any other colony by at least the march; where two
+/// homelands meet, the border is therefore the wavy bisector of that stretched distance, and where
+/// they do not, the homeland ends at the size all of them share. Revision 4 grew territories by
+/// walking steps and trimmed each to a core ranked by the walk, which drew every homeland as the
+/// square of an eight-way flood and every shared border as a ruled line.
 Territories partitionHomelands(Layout &L, int teams, const std::vector<int> &sites,
-	const std::vector<int> &relief, double homelandShare, std::int64_t ragged,
-	int marchWidth, std::mt19937 &rng)
+	double homelandShare, std::int64_t ragged, int marchWidth, std::mt19937 &rng)
 {
 	const Torus &t = L.t;
-	// Allocate territories over the torus, including water that the homeland stage may remove.
-	const std::vector<unsigned char> everywhere(t.size(), 1);
-	// Border noise spans several walking steps so it can bend, rather than only break ties.
-	const auto wander = [&](int i) { return std::int64_t(relief[i]) * kBorderWander / 65535; };
-	const auto share = [&](const std::vector<int> &at)
-	{
-		std::vector<std::vector<int>> seeds;
-		for (const int site : at)
-			seeds.push_back({site});
-		return growTerritories(t, everywhere, seeds, wander);
-	};
-	const Territories shared = share(sites);
-	L.ownerOf = shared.labels;
-	// Keep the irregular grown borders; smoothing would undo their intended shape.
-
-	// Retain a bounded core of each territory and leave the remainder as expandable commons.
-	const std::int64_t homeland = std::int64_t(std::int64_t(t.size()) * homelandShare) / (100 * teams);
-	// Use finer noise for homeland edges than for the overall landscape.
+	const int n = t.size();
 	const std::vector<int> fray = fractalNoise(t.w, t.h, kFrayPeriod, 3, rng);
+	const std::vector<int> lobes =
+		fractalNoise(t.w, t.h, std::max(12, std::min(t.w, t.h) / kHomelandLobePeriods), 2, rng);
+	std::vector<std::vector<std::int64_t>> reach(teams, std::vector<std::int64_t>(n));
 	for (int k = 0; k < teams; ++k)
 	{
-		std::vector<unsigned char> own(t.size(), 0);
-		for (int i = 0; i < t.size(); ++i)
-			own[i] = L.ownerOf[i] == k;
-		const std::vector<int> walk = stepsFrom(t, tileMask(t, {sites[k]}), own);
-		// Rank reachable tiles by walk plus local noise to avoid square Chebyshev contours.
-		std::vector<std::pair<std::int64_t, int>> byWalk;
-		for (int i = 0; i < t.size(); ++i)
-			if (own[i] && walk[i] >= 0)
-				byWalk.push_back(
-					{std::int64_t(walk[i]) * 64 + std::int64_t(fray[i]) * ragged / 65535, i});
-		std::sort(byWalk.begin(), byWalk.end());
-		for (size_t n = size_t(homeland); n < byWalk.size(); ++n)
-			L.ownerOf[byWalk[n].second] = -1;
-		// Ground the walk could not reach is not part of the homeland either.
-		for (int i = 0; i < t.size(); ++i)
-			if (own[i] && walk[i] < 0)
-				L.ownerOf[i] = -1;
+		const int sx = t.remainderX(sites[k]), sy = sites[k] / t.w;
+		for (int i = 0; i < n; ++i)
+			reach[k][i] =
+				std::int64_t(std::sqrt(double(t.dist2(sx, sy, t.remainderX(i), i / t.w))) *
+							 (64 - kHomelandLobes / 2 + double(lobes[i]) * kHomelandLobes / 65535)) +
+				std::int64_t(fray[i]) * ragged / 65535;
 	}
-
-	// Separate after bounding the cores: separating first can remove crowded seed sites.
-	separateTerritories(t, L.ownerOf, std::max(4, marchWidth));
-
-	return shared;
+	// What each colony may claim: ground nearer to it than to anyone else by the march. A border
+	// moves one tile for 128 of the difference, so the march is 64 to the tile.
+	const std::int64_t clear = std::int64_t(marchWidth) * 64;
+	std::vector<std::vector<std::pair<std::int64_t, int>>> claim(teams);
+	for (int i = 0; i < n; ++i)
+	{
+		int nearest = 0;
+		std::int64_t next = std::numeric_limits<std::int64_t>::max();
+		for (int k = 1; k < teams; ++k)
+			if (reach[k][i] < reach[nearest][i])
+				nearest = k;
+		for (int k = 0; k < teams; ++k)
+			if (k != nearest)
+				next = std::min(next, reach[k][i]);
+		if (next - reach[nearest][i] >= clear)
+			claim[nearest].push_back({reach[nearest][i], i});
+	}
+	// The same size for everyone: the share asked for, or what the most crowded colony can claim.
+	Territories claimed;
+	claimed.labels.assign(n, -1);
+	std::int64_t homeland = std::int64_t(std::int64_t(n) * homelandShare) / (100 * teams);
+	for (int k = 0; k < teams; ++k)
+	{
+		claimed.areas.push_back(int(claim[k].size()));
+		homeland = std::min<std::int64_t>(homeland, std::int64_t(claim[k].size()));
+		std::sort(claim[k].begin(), claim[k].end());
+	}
+	L.ownerOf.assign(n, -1);
+	for (int k = 0; k < teams; ++k)
+	{
+		std::vector<unsigned char> own(n, 0);
+		for (std::int64_t c = 0; c < homeland; ++c)
+			own[claim[k][size_t(c)].second] = 1;
+		// A lobe the fray cut off from its site is not part of the country.
+		own[sites[k]] = 1;
+		const std::vector<int> walk = stepsFrom(t, tileMask(t, {sites[k]}), own);
+		for (int i = 0; i < n; ++i)
+			if (own[i] && walk[i] >= 0)
+				L.ownerOf[i] = claimed.labels[i] = k;
+	}
+	return claimed;
 }
 
 bool placeHomelandHomes(Layout &L, int teams)
@@ -536,8 +565,19 @@ void finishRiverTerrain(Layout &L, int teams, GenerationContext &context,
 	// Fords are sand laid over the bed's water, so they go on after the beaches, whose own sand they
 	// leave alone. The ground and the march are then re-read from the terrain, because a ford is
 	// walkable and the prizes may be strung along one.
-	for (const int ford : L.fords)
-		layFord(L.terrain, t, L.river, ford, kFordHalfWidth, kFordReach);
+	{
+		const TerrainSketch banks = L.terrain;
+		for (const int ford : L.fords)
+			layFord(L.terrain, t, L.river, ford, kFordHalfWidth, kFordReach);
+		// A ford is a crossing, so it is drawn as one: a paved causeway rather than a sand bar.
+		for (int i = 0; i < t.size(); ++i)
+			if (L.terrain[i] != banks[i])
+				L.terrain[i] = TRAIL;
+	}
+	// A paved square round every swarm: the town reads as a town, and nothing overgrows it.
+	for (int k = 0; k < teams; ++k)
+		paveCore(L.terrain, t, L.homes[k].swarm.x + 2, L.homes[k].swarm.y + 2, kTownSquare,
+				 [&](int i) { return L.ownerOf[i] == k; });
 	if (L.hasRiver)
 		for (int i = 0; i < t.size(); ++i)
 		{
@@ -545,6 +585,18 @@ void finishRiverTerrain(Layout &L, int teams, GenerationContext &context,
 			L.march[i] = L.ownerOf[i] < 0 && L.ground[i];
 		}
 
+}
+
+/// The one look this map is painted in, over the mechanics every helper and check reads: a
+/// homeland's own ground is lush and the commons is plain grass, so whose country a field stands in
+/// shows without reading the collar.
+TerrainSketch looksOf(const Layout &L, const TerrainSketch &mechanics)
+{
+	TerrainSketch looks(mechanics.size(), 0);
+	for (size_t i = 0; i < mechanics.size(); ++i)
+		if (mechanics[i] == GRASS && L.ownerOf[i] >= 0)
+			looks[i] = LUSH_GRASS;
+	return looks;
 }
 
 Layout design(const GenerationRequest &request, GenerationContext &context)
@@ -557,7 +609,14 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 
 	// Draw all per-seed character before construction; names and order are part of map identity.
 	Brief brief(context, "marchland");
-	const double homelandShare = brief.target("homeland-share", kHomelandLeast, kHomelandMost);
+	// The march control is how much of the country is commons. It sets the middle of the range the
+	// seed draws its homeland share from, so the slider moves the map and two seeds at one setting
+	// still differ.
+	const double homelandMiddle =
+		kHomelandMost - kHomelandDraw -
+		(kHomelandMost - kHomelandLeast - 2 * kHomelandDraw) * (std::clamp(o.march, 8, 40) - 8) / 32.0;
+	const double homelandShare =
+		brief.target("homeland-share", homelandMiddle - kHomelandDraw, homelandMiddle + kHomelandDraw);
 	L.farmed = brief.target("farmed-share", kFarmedLeast, kFarmedMost);
 	const std::int64_t ragged =
 		std::int64_t(brief.target("ragged-steps", kRaggedLeast, kRaggedMost) * 64);
@@ -616,8 +675,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			site = moved;
 	}
 
-	const Territories shared = partitionHomelands(
-		L, teams, sites, relief, homelandShare, ragged, o.march, rng);
+	const Territories shared =
+		partitionHomelands(L, teams, sites, homelandShare, ragged, kLeastMarch, rng);
 
 	// Remove ambient homeland water before placing lakes against a common target.
 	for (int i = 0; i < t.size(); ++i)
@@ -851,7 +910,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		game.addTeam();
 
 	context.stage = "marchland terrain";
-	writeVertices(map, L.terrain);
+	writeVertices(map, composeLooks(L.terrain, looksOf(L, L.terrain)));
 
 	context.stage = "marchland colonies";
 	const auto homeMask = [&](int team)
@@ -1024,12 +1083,11 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	for (int i = 0; i < t.size(); ++i)
 		if (L.march[i] && collar[i] && !clearing[i] && dry[i] == GRASS)
 		{
-			dry[i] = SAND;
+			dry[i] = DIRT;
 			++sanded;
 		}
-	layBeaches(dry, t);
-	writeVertices(map, dry);
-	context.telemetry.measure("marchland.march.sand-tiles", sanded);
+	writeVertices(map, composeLooks(dry, looksOf(L, dry)));
+	context.telemetry.measure("marchland.march.collar-tiles", sanded);
 
 	// Every prize is the same prize: a grove of one fruit with a quarry beside it, on the one patch
 	// of living ground for a long way in any direction. Identical value is what leaves position as
@@ -1237,7 +1295,8 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 
 MarchlandOptions::MarchlandOptions(const GenerationRequest &r)
 	: prizes(r.option("prizes")), march(r.option("march")), levelling(r.option("levelling")),
-	  lakes(r.option("lakes")), wheat(r.option("wheat-amount")), wood(r.option("wood-amount")),
+	  lakes(r.option("lakes")), landform(r.option("landform")), prizeMix(r.option("prize-mix")),
+	  wheat(r.option("wheat-amount")), wood(r.option("wood-amount")),
 	  stone(r.option("stone-amount")), fruit(r.option("fruit-amount"))
 {
 }
@@ -1248,7 +1307,7 @@ GeneratorDefinition marchlandDefinition()
 		"marchland",
 		61,
 		"Marchland",
-		4,
+		5,
 		false,
 		// Levelling controls the search for contested, evenly shared prizes. Zero keeps
 		// the initial random selection; telemetry records the result at every setting.
@@ -1260,6 +1319,13 @@ GeneratorDefinition marchlandDefinition()
 			 .withSearchRange(70, 100),
 		 GeneratorControl{"lakes", "Lakes", 0, 40, 5, 10, ControlGroup::Terrain}.withSearchRange(
 			 5, 20),
+		 GeneratorControl::choice("landform", "Landform",
+								  {"Random", "River", "Mountain range", "Lake chain", "Forest belt"}, 0,
+								  ControlGroup::Terrain)
+			 .withSearchValues({0}),
+		 GeneratorControl::choice("prize-mix", "Prize mix", {"Mixed", "Groves", "Quarries", "Oases"},
+								  0, ControlGroup::Layout)
+			 .withSearchValues({0}),
 		 GeneratorControl::percentage("wheat-amount", "Wheat amount"),
 		 GeneratorControl::percentage("wood-amount", "Wood amount"),
 		 GeneratorControl::percentage("stone-amount", "Stone amount"),
