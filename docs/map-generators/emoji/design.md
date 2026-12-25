@@ -143,8 +143,8 @@ Known limits:
 - Monument's homes are identical, but the character is not symmetric. A colony facing a hollow
   or a point has a longer bridge than one facing a broad side.
 - Island seats are searched, not constructed. Opening crops are equal; expansion land is not.
-- A long thin body seats Island colonies in a chain. On the crescent moon with four colonies the
-  two end seats took 13 of 14 wins in 16 rotation games and one middle seat was eliminated in 13.
+- A long thin body seats Island colonies in a chain. On the crescent moon with four colonies one
+  middle seat, 65 tiles from its neighbour, was eliminated in 13 of 16 rotation games and won none.
   Prefer Monument, or fewer colonies, for a fair game on the moon.
 - Cortex and Cabino overgrow a small island and collapse late on Island (final populations of a
   few dozen on the moon and the clover). Revision 13 showed the same collapse; it is an AI
@@ -169,8 +169,8 @@ went out in 9 of 16 on the smiley (11 on revision 13) and 6 on the clover (12 on
 with mean peak populations about 70% higher than revision 13's.
 
 - Island seats are searched, not constructed. Opening crops are equal; expansion land is not.
-- A long thin body seats Island colonies in a chain. On the crescent moon with four colonies the
-  two end seats took 13 of 14 wins in 16 rotation games and one middle seat was eliminated in 13.
+- A long thin body seats Island colonies in a chain. On the crescent moon with four colonies one
+  middle seat, 65 tiles from its neighbour, was eliminated in 13 of 16 rotation games and won none.
   Prefer Monument, or fewer colonies, for a fair game on the moon.
 - Cortex and Cabino overgrow a small island and collapse late on Island (final populations of a
   few dozen on the moon and the clover). Revision 13 showed the same collapse; it is an AI
