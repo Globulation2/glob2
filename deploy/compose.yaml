@@ -205,7 +205,8 @@ services:
       - blobs:/var/lib/glob2/blobs
       - crash-symbols:/var/cache/glob2-crash-symbols
       - *instance-config
-    networks: [backend]
+    # GitHub issue creation needs outbound HTTPS.
+    networks: [backend, egress]
     tmpfs: ['/tmp:size=256m,mode=1777']
     mem_limit: 4g
     cpus: 1
