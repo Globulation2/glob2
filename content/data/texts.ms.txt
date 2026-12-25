@@ -2462,12 +2462,8 @@ Pelana berhutan
 Landskap pagar pokok
 [Field size]
 Saiz petak
-[Hedge thickness]
-Ketebalan pagar pokok
 [Existing gateways]
 Gerbang sedia ada
-[Wooded boundary share]
-Bahagian sempadan berhutan
 [The Glacis]
 Glacis
 [Allotments]

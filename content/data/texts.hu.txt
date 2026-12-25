@@ -2460,12 +2460,8 @@ Erdős nyergek
 Sövényes vidék
 [Field size]
 Mezőméret
-[Hedge thickness]
-Sövényvastagság
 [Existing gateways]
 Meglévő átjárók
-[Wooded boundary share]
-Fás határok aránya
 [The Glacis]
 A Glacis
 [Allotments]

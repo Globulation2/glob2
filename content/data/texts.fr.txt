@@ -2460,12 +2460,8 @@ Cols boisés
 Bocage
 [Field size]
 Taille des champs
-[Hedge thickness]
-Épaisseur des haies
 [Existing gateways]
 Passages existants
-[Wooded boundary share]
-Part des limites boisées
 [The Glacis]
 Le Glacis
 [Allotments]

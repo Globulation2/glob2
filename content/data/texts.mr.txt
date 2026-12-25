@@ -2438,12 +2438,8 @@ HP ≤25/50/75%
 झाडांच्या कुंपणांचा प्रदेश
 [Field size]
 शेताचा आकार
-[Hedge thickness]
-कुंपणाची जाडी
 [Existing gateways]
 विद्यमान प्रवेशद्वार
-[Wooded boundary share]
-झाडीयुक्त सीमेचा हिस्सा
 [The Glacis]
 ग्लासिस
 [Allotments]

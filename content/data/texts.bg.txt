@@ -2438,12 +2438,8 @@ HP ≤25/50/75%
 Страна на живия плет
 [Field size]
 Размер на полето
-[Hedge thickness]
-Дебелина на жив плет
 [Existing gateways]
 Съществуващи проходи
-[Wooded boundary share]
-Дял на залесените граници
 [The Glacis]
 Гласис
 [Allotments]

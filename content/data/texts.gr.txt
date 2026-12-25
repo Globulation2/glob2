@@ -2460,12 +2460,8 @@ Emoji
 Ύπαιθρος με φράχτες
 [Field size]
 Μέγεθος χωραφιών
-[Hedge thickness]
-Πάχος φραχτών
 [Existing gateways]
 Υπάρχοντα περάσματα
-[Wooded boundary share]
-Ποσοστό δασωμένων ορίων
 [The Glacis]
 Το Γκλασί
 [Allotments]

@@ -89,7 +89,7 @@ has terrain of its own.
 
 - **Food.** Water fell from about 12% of the map to about 2%. Food within 24 steps of each swarm is
   about 56% of revision 16's (growth potential, seeds 1 to 6, four colonies on 256x256), and within
-  48 steps about 71%. That is still about twice Hedgerow Country's. The economy is less food-rich
+  48 steps about 71%. That was still about twice Hedgerow Country's before that generator's 2.0 rebuild. The economy is less food-rich
   than the original maze's, by design: gardens and fountains are the food worth contesting.
 - **Stone** comes from home quarries and breach rubble, no longer from every wall.
 - **Travel.** Paved roads double walking speed down the passages.

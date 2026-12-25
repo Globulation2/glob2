@@ -2460,12 +2460,8 @@ Zalesněná sedla
 Krajina živých plotů
 [Field size]
 Velikost polí
-[Hedge thickness]
-Tloušťka živých plotů
 [Existing gateways]
 Existující průchody
-[Wooded boundary share]
-Podíl zalesněných hranic
 [The Glacis]
 Předpolí
 [Allotments]

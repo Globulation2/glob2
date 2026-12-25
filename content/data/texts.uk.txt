@@ -2460,12 +2460,8 @@ OpenGL недоступний у цій збірці.
 Край живоплотів
 [Field size]
 Розмір полів
-[Hedge thickness]
-Товщина живоплотів
 [Existing gateways]
 Наявні проходи
-[Wooded boundary share]
-Частка лісистих меж
 [The Glacis]
 Гласис
 [Allotments]

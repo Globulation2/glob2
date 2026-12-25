@@ -2438,12 +2438,8 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 வேலிப் புதர் நாடு
 [Field size]
 வயல் அளவு
-[Hedge thickness]
-புதர்வேலி தடிமன்
 [Existing gateways]
 தற்போதுள்ள நுழைவாயில்கள்
-[Wooded boundary share]
-மரங்கள் நிறைந்த எல்லைப் பங்கு
 [The Glacis]
 அரண்முன் வெளி
 [Allotments]

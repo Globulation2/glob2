@@ -2438,12 +2438,8 @@ HP ≤25/50/75%
 বেড়াঘেরা ক্ষেতের দেশ
 [Field size]
 খেতের আকার
-[Hedge thickness]
-ঝোপের বেড়ার পুরুত্ব
 [Existing gateways]
 আগে থেকে থাকা প্রবেশপথ
-[Wooded boundary share]
-বনঢাকা সীমানার অংশ
 [The Glacis]
 ঢালু প্রতিরক্ষাভূমি
 [Allotments]

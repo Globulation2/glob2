@@ -2460,12 +2460,8 @@ OpenGL није доступан у овој верзији.
 Предео живих ограда
 [Field size]
 Величина поља
-[Hedge thickness]
-Дебљина живих ограда
 [Existing gateways]
 Постојећи пролази
-[Wooded boundary share]
-Удео шумовитих граница
 [The Glacis]
 Гласис
 [Allotments]

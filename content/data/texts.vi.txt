@@ -2460,12 +2460,8 @@ Cao nguyên có thể mở lối
 Miền quê hàng rào cây
 [Field size]
 Kích thước cánh đồng
-[Hedge thickness]
-Độ dày hàng rào cây
 [Existing gateways]
 Lối đi có sẵn
-[Wooded boundary share]
-Tỷ lệ ranh giới có cây
 [The Glacis]
 Dốc thành
 [Allotments]

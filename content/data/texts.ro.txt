@@ -2460,12 +2460,8 @@ Trecători deschise suplimentare
 Ținutul gardurilor vii
 [Field size]
 Dimensiunea câmpurilor
-[Hedge thickness]
-Grosimea gardurilor vii
 [Existing gateways]
 Treceri existente
-[Wooded boundary share]
-Proporția hotarelor împădurite
 [The Glacis]
 Glacisul
 [Allotments]

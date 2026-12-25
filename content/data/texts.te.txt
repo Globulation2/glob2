@@ -2438,12 +2438,8 @@ HP ≤ 25/50/75 %
 హెడ్జెరో కంట్రీ
 [Field size]
 క్షేత్ర పరిమాణం
-[Hedge thickness]
-హెడ్జ్ మందం
 [Existing gateways]
 ప్రస్తుత గేట్‌వేలు
-[Wooded boundary share]
-చెట్ల సరిహద్దు వాటా
 [The Glacis]
 ది గ్లాసిస్
 [Allotments]

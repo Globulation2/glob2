@@ -2438,12 +2438,8 @@ HP ≤25/50/75%
 ดินแดน​แห่ง​รั้ว​ต้นไม้
 [Field size]
 ขนาด​แปลง
-[Hedge thickness]
-ความ​หนา​ของ​พุ่มไม้
 [Existing gateways]
 ช่อง​ผ่าน​ที่​มี​อยู่
-[Wooded boundary share]
-สัดส่วน​แนวเขต​ที่​มี​ไม้
 [The Glacis]
 ลาด​หน้า​ป้อม
 [Allotments]

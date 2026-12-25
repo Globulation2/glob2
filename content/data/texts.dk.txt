@@ -2460,12 +2460,8 @@ Skovklædte pas
 Hegnelandskab
 [Field size]
 Markstørrelse
-[Hedge thickness]
-Hegntykkelse
 [Existing gateways]
 Eksisterende åbninger
-[Wooded boundary share]
-Andel skovbevoksede grænser
 [The Glacis]
 Glaciset
 [Allotments]
