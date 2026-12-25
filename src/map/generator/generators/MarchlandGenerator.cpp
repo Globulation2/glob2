@@ -247,7 +247,7 @@ constexpr int kLeastHomelandTiles = 2000;
 constexpr int kHomeLakeTiles = 110, kLakeGap = 3, kLakeFromSwarm = 7, kLakeReach = 22;
 /// A small homeland's lake: a tile of lake for this many of homeland, never fewer than the least,
 /// sought within a share of the homeland's radius, and the pond stamped when no lake will grow.
-constexpr int kHomelandPerLakeTile = 45, kLeastHomeLakeTiles = 36, kLeastLakeReach = 11;
+constexpr int kHomelandPerLakeTile = 22, kLeastHomeLakeTiles = 36, kLeastLakeReach = 11;
 constexpr double kLakeReachShare = 0.65;
 constexpr int kPondRadius = 3;
 // How far from a swarm the march's own lakes are pushed back, so the private lake is the only water
