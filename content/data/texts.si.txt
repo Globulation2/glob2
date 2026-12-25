@@ -2874,6 +2874,18 @@ Tek
 Majhen grižljaj
 [Hungry]
 Lačen
+[Flavour]
+Okus
+[Biscuit]
+Piškot
+[Lava cake]
+Lavina torta
+[Frosted bun]
+Žemljica z glazuro
+[Mint slice]
+Metina rezina
+[The starting positions are too unequal; try another seed.]
+Začetni položaji so preveč neenaki; poskusite drugo seme.
 [Portage Lakes]
 Jezera in gozdni prehodi
 [Lake elongation]

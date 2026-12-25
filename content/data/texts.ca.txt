@@ -2874,6 +2874,18 @@ Gana
 Una mossegadeta
 [Hungry]
 Afamat
+[Flavour]
+Gust
+[Biscuit]
+Galeta
+[Lava cake]
+Pastís de lava
+[Frosted bun]
+Brioix glacejat
+[Mint slice]
+Porció de menta
+[The starting positions are too unequal; try another seed.]
+Les posicions inicials són massa desiguals; prova una altra llavor.
 [Portage Lakes]
 Llacs i passos boscosos
 [Lake elongation]

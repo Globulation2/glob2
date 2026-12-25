@@ -2874,6 +2874,18 @@ Chuť do jedla
 Malé sústo
 [Hungry]
 Hladný
+[Flavour]
+Príchuť
+[Biscuit]
+Sušienka
+[Lava cake]
+Lávový koláč
+[Frosted bun]
+Žemľa s polevou
+[Mint slice]
+Mätový rez
+[The starting positions are too unequal; try another seed.]
+Štartovacie pozície sú príliš nerovné; skúste iné semienko.
 [Portage Lakes]
 Jazerá a lesné priechody
 [Lake elongation]

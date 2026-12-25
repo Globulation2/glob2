@@ -2852,6 +2852,18 @@ HP ≤25/50/75%
 एक छोटासा घास
 [Hungry]
 भुकेलेला
+[Flavour]
+चव
+[Biscuit]
+बिस्किट
+[Lava cake]
+लाव्हा केक
+[Frosted bun]
+आयसिंग केलेला बन
+[Mint slice]
+पुदिना स्लाइस
+[The starting positions are too unequal; try another seed.]
+सुरुवातीची ठिकाणे फार असमान आहेत; दुसरे सीड वापरून पहा.
 [Portage Lakes]
 पोर्टेज तलाव
 [Lake elongation]

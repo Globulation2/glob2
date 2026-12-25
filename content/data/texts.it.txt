@@ -2874,6 +2874,18 @@ Appetito
 Un piccolo morso
 [Hungry]
 Affamato
+[Flavour]
+Gusto
+[Biscuit]
+Biscotto
+[Lava cake]
+Tortino di lava
+[Frosted bun]
+Panino glassato
+[Mint slice]
+Fetta alla menta
+[The starting positions are too unequal; try another seed.]
+Le posizioni iniziali sono troppo diseguali; prova un altro seme.
 [Portage Lakes]
 Laghi e passaggi boscosi
 [Lake elongation]

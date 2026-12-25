@@ -2874,6 +2874,18 @@ Appétit
 Une petite bouchée
 [Hungry]
 Affamé
+[Flavour]
+Saveur
+[Biscuit]
+Petit gâteau sec
+[Lava cake]
+Fondant de lave
+[Frosted bun]
+Brioche glacée
+[Mint slice]
+Tranche à la menthe
+[The starting positions are too unequal; try another seed.]
+Les positions de départ sont trop inégales ; essayez une autre graine.
 [Portage Lakes]
 Lacs et passages
 [Lake elongation]

@@ -2874,6 +2874,18 @@ Apetito
 Eta mordeto
 [Hungry]
 Malsata
+[Flavour]
+Gusto
+[Biscuit]
+Biskvito
+[Lava cake]
+Lafa kuko
+[Frosted bun]
+Glazurita bulko
+[Mint slice]
+Menta tranĉo
+[The starting positions are too unequal; try another seed.]
+La komencaj pozicioj estas tro malegalaj; provu alian semon.
 [Portage Lakes]
 Lagoj kaj arbaraj pasejoj
 [Lake elongation]

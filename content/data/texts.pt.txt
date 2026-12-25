@@ -2874,6 +2874,18 @@ Apetite
 Uma dentadinha
 [Hungry]
 Com fome
+[Flavour]
+Sabor
+[Biscuit]
+Bolacha
+[Lava cake]
+Bolo de lava
+[Frosted bun]
+Pãozinho com cobertura
+[Mint slice]
+Fatia de menta
+[The starting positions are too unequal; try another seed.]
+As posições iniciais são demasiado desiguais; experimente outra semente.
 [Portage Lakes]
 Lagos e passagens florestais
 [Lake elongation]

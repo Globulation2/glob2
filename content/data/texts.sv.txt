@@ -2874,6 +2874,18 @@ Aptit
 En liten tugga
 [Hungry]
 Hungrig
+[Flavour]
+Smak
+[Biscuit]
+Kex
+[Lava cake]
+Lavakaka
+[Frosted bun]
+Glaserad bulle
+[Mint slice]
+Mintbit
+[The starting positions are too unequal; try another seed.]
+Startpositionerna är för ojämna; prova ett annat frö.
 [Portage Lakes]
 Sjöar och skogspassager
 [Lake elongation]

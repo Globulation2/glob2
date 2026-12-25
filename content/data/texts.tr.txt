@@ -2874,6 +2874,18 @@ Haritayı kim yedi?
 Küçük bir ısırık
 [Hungry]
 Aç
+[Flavour]
+Lezzet
+[Biscuit]
+Bisküvi
+[Lava cake]
+Lavlı kek
+[Frosted bun]
+Kremalı çörek
+[Mint slice]
+Nane dilimi
+[The starting positions are too unequal; try another seed.]
+Başlangıç konumları çok eşitsiz; başka bir tohum deneyin.
 [Portage Lakes]
 Göller ve orman geçitleri
 [Lake elongation]

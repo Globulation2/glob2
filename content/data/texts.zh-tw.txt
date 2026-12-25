@@ -2874,6 +2874,18 @@ Emoji
 咬一小口
 [Hungry]
 餓了
+[Flavour]
+口味
+[Biscuit]
+餅乾
+[Lava cake]
+熔岩蛋糕
+[Frosted bun]
+糖霜麵包
+[Mint slice]
+薄荷切片
+[The starting positions are too unequal; try another seed.]
+起始位置過於不均，請嘗試其他種子。
 [Portage Lakes]
 湖泊與林間通道
 [Lake elongation]

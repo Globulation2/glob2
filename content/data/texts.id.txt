@@ -2874,6 +2874,18 @@ Nafsu makan
 Gigitan kecil
 [Hungry]
 Lapar
+[Flavour]
+Rasa
+[Biscuit]
+Biskuit
+[Lava cake]
+Kue lava
+[Frosted bun]
+Roti berlapis gula
+[Mint slice]
+Irisan mint
+[The starting positions are too unequal; try another seed.]
+Posisi awal terlalu timpang; coba seed lain.
 [Portage Lakes]
 Danau dan lintasan hutan
 [Lake elongation]

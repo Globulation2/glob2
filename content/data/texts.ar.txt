@@ -2874,6 +2874,18 @@ OpenGL غير متوفر في هذا الإصدار.
 قضمة صغيرة
 [Hungry]
 جائع
+[Flavour]
+النكهة
+[Biscuit]
+بسكويت
+[Lava cake]
+كعكة الحمم
+[Frosted bun]
+كعكة مثلّجة
+[Mint slice]
+شريحة نعناع
+[The starting positions are too unequal; try another seed.]
+مواقع البداية غير متكافئة إلى حد كبير؛ جرّب بذرة أخرى.
 [Portage Lakes]
 بحيرات وممرات الغابة
 [Lake elongation]

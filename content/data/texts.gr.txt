@@ -2874,6 +2874,18 @@ Emoji
 Μια μικρή μπουκιά
 [Hungry]
 Πεινασμένος
+[Flavour]
+Γεύση
+[Biscuit]
+Μπισκότο
+[Lava cake]
+Κέικ λάβας
+[Frosted bun]
+Ψωμάκι με γλάσο
+[Mint slice]
+Φέτα μέντας
+[The starting positions are too unequal; try another seed.]
+Οι αρχικές θέσεις είναι πολύ άνισες· δοκιμάστε άλλον σπόρο.
 [Portage Lakes]
 Λίμνες και δασικά περάσματα
 [Lake elongation]

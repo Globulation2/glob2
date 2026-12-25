@@ -2852,6 +2852,18 @@ HP ≤25/50/75%
 ชิม​นิดหน่อย
 [Hungry]
 หิว
+[Flavour]
+รสชาติ
+[Biscuit]
+บิสกิต
+[Lava cake]
+เค้กลาวา
+[Frosted bun]
+ขนมปังหน้าไอซิ่ง
+[Mint slice]
+มินต์สไลซ์
+[The starting positions are too unequal; try another seed.]
+ตำแหน่งเริ่มต้นไม่เท่าเทียมกันเกินไป ลองใช้ซีดอื่น
 [Portage Lakes]
 ทะเลสาบ​พอร์เทจ
 [Lake elongation]

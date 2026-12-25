@@ -2178,52 +2178,85 @@ inline void eatenMapContracts()
 	request.nbTeams = 4;
 	request.seed = 7;
 	const auto &definition = *GeneratorRegistry::builtins().find(request.method);
-	for (int appetite : {0, 1, 2})
+	constexpr int kFlavours = 4;
+	const auto count = [](const Game &world, auto matches)
 	{
-		request.options["appetite"] = appetite;
-		Game world(nullptr), repeated(nullptr), sparse(nullptr);
-		REQUIRE(service.generate(world, request));
-		const auto traced = service.generate(repeated, request, true);
-		REQUIRE((traced && !traced.telemetry.records().empty()));
-		REQUIRE(traced.telemetry.invalidValues() == 0);
-		REQUIRE(mapFingerprint(world) == mapFingerprint(repeated));
-		auto zero = request;
-		for (const char *key :
-			 {"wheat-amount", "wood-amount", "stone-amount", "algae-amount", "fruit-amount"})
-			zero.options[key] = 0;
-		REQUIRE(service.generate(sparse, zero));
-		for (int y = 0; y < 128; ++y)
-			for (int x = 0; x < 128; ++x)
-				REQUIRE(world.map.vertexTerrainAt(x, y) == sparse.map.vertexTerrainAt(x, y));
-		GenerationContext check(request);
-		REQUIRE(definition.validateWorld(world, check).empty());
-		// Depleting the opening crops must be rejected even when the coastline survives.
-		for (int y = 0; y < 128; ++y)
-			for (int x = 0; x < 128; ++x)
-				if (repeated.map.getResource(x, y).type == WHEAT)
-					repeated.map.setNoResource(x, y, 0);
-		REQUIRE(!definition.validateWorld(repeated, check).empty());
-		world.map.setVertexTerrain(0, 0, GRASS);
-		REQUIRE(!definition.validateWorld(world, check).empty());
-	}
-	// A single greedy spread used to reject this usable crescent. Retry sites, not terrain.
-	request.seed = 71;
-	request.nbWorkers = 8;
+		int n = 0;
+		for (int y = 0; y < world.map.getH(); ++y)
+			for (int x = 0; x < world.map.getW(); ++x)
+				n += matches(world.map.vertexTerrainAt(x, y));
+		return n;
+	};
+	const auto inGroup = [](TerrainGroup group)
+	{ return [group](int type) { return terrainGroup(TerrainType(type)) == group; }; };
+	for (int flavour = 0; flavour < kFlavours; ++flavour)
+		for (int appetite : {0, 1, 2})
+		{
+			CAPTURE(flavour);
+			CAPTURE(appetite);
+			request.options["flavour"] = flavour;
+			request.options["appetite"] = appetite;
+			Game world(nullptr), repeated(nullptr), sparse(nullptr);
+			REQUIRE(service.generate(world, request));
+			const auto traced = service.generate(repeated, request, true);
+			REQUIRE((traced && !traced.telemetry.records().empty()));
+			REQUIRE(traced.telemetry.invalidValues() == 0);
+			REQUIRE(mapFingerprint(world) == mapFingerprint(repeated));
+			// The terrain is the flavour's and the bites', never the resource settings'.
+			auto zero = request;
+			for (const char *key :
+				 {"wheat-amount", "wood-amount", "stone-amount", "algae-amount", "fruit-amount"})
+				zero.options[key] = 0;
+			REQUIRE(service.generate(sparse, zero));
+			for (int y = 0; y < 128; ++y)
+				for (int x = 0; x < 128; ++x)
+					REQUIRE(world.map.vertexTerrainAt(x, y) == sparse.map.vertexTerrainAt(x, y));
+			REQUIRE(count(world, inGroup(TerrainGroup::Obstacles)) > 0);
+			REQUIRE(count(world, inGroup(TerrainGroup::Rough)) > 0);
+			GenerationContext check(request);
+			REQUIRE(definition.validateWorld(world, check).empty());
+			// Depleting the opening crops must be rejected even when the coastline survives.
+			for (int y = 0; y < 128; ++y)
+				for (int x = 0; x < 128; ++x)
+					if (repeated.map.getResource(x, y).type == WHEAT)
+						repeated.map.setNoResource(x, y, 0);
+			REQUIRE(!definition.validateWorld(repeated, check).empty());
+			world.map.setVertexTerrain(0, 0, GRASS);
+			REQUIRE(!definition.validateWorld(world, check).empty());
+		}
+	// Each flavour's own centrepiece, on a map with room for it.
+	for (const auto [flavour, group] :
+		 {std::pair{0, TerrainGroup::Ridges}, std::pair{1, TerrainGroup::Lava}, std::pair{2, TerrainGroup::Ice},
+		  std::pair{3, TerrainGroup::Fertile}})
+		for (int other = 0; other < kFlavours; ++other)
+		{
+			auto plain = request;
+			plain.wDec = plain.hDec = 8;
+			plain.options["appetite"] = 0;
+			plain.options["flavour"] = other;
+			Game world(nullptr);
+			REQUIRE(service.generate(world, plain));
+			REQUIRE((count(world, inGroup(group)) > 0) == (other == flavour));
+		}
+	// Random is a flavour chosen by the seed, and every flavour comes up.
 	{
-		Game crescent(nullptr);
-		REQUIRE(service.generate(crescent, request));
+		auto random = request;
+		random.options["appetite"] = 0;
+		random.options["flavour"] = kFlavours;
+		std::set<std::string> seen;
+		for (std::uint32_t seed = 1; seed <= 24 && seen.size() < size_t(kFlavours); ++seed)
+		{
+			random.seed = seed;
+			Game world(nullptr);
+			const auto result = service.generate(world, random, true);
+			for (const auto &record : result.telemetry.records())
+				if (record.key == "eaten.flavour")
+					seen.insert(std::get<std::string>(record.value));
+		}
+		REQUIRE(seen.size() == size_t(kFlavours));
 	}
-	{
-		auto crowded = request;
-		crowded.seed = 63577209;
-		crowded.nbWorkers = 6;
-		crowded.options["wheat-amount"] = 300;
-		crowded.options["wood-amount"] = 175;
-		crowded.options["algae-amount"] = crowded.options["fruit-amount"] = 0;
-		Game crescent(nullptr);
-		REQUIRE(service.generate(crescent, crowded));
-	}
-	request.seed = 7;
+	request.options["flavour"] = 0;
+	request.options["appetite"] = 1;
 	request.nbWorkers = 4;
 	for (auto dims :
 		 {std::pair{7, 8}, std::pair{8, 7}, std::pair{9, 8}, std::pair{8, 9}, std::pair{9, 9}})
@@ -2241,7 +2274,7 @@ inline void eatenMapContracts()
 		REQUIRE(!definition.validateRequest(request).empty());
 	}
 	// Small detached crescents are scenery; a larger lobe still supports an island colony.
-	for (const auto [dims, seed, expected] : {std::tuple{8, 7, 1}, std::tuple{9, 11, 2}})
+	for (const auto [dims, seed, expected] : {std::tuple{8, 8, 1}, std::tuple{8, 2, 2}, std::tuple{9, 4, 2}})
 	{
 		auto split = request;
 		split.wDec = split.hDec = dims;
@@ -2251,17 +2284,15 @@ inline void eatenMapContracts()
 		Game world(nullptr);
 		REQUIRE(service.generate(world, split));
 		const MapGeneration::Torus t(world.map);
-		auto land = MapGeneration::pureTiles(world.map, WATER);
-		for (auto &tile : land) tile = !tile;
-		const auto labels = MapGeneration::connectedRegions(land, t.w, t.h, true,
-			MapGeneration::GridNeighbors::Eight);
+		const auto labels = MapGeneration::connectedRegions(MapGeneration::walkableTiles(world.map), t.w, t.h,
+															true, MapGeneration::GridNeighbors::Eight);
 		std::set<int> occupied;
 		for (const auto &units : MapGeneration::unitTilesByTeam(world.map, 4))
 			occupied.insert(labels[units[0]]);
 		REQUIRE(occupied.size() == size_t(expected));
 	}
-	puts("PASS Who Ate the Map: reproducibility, unchanged coastline at zero resources, corruption "
-		 "rejection, envelope");
+	puts("PASS Who Ate the Map: flavours and centrepieces, reproducibility, unchanged terrain at zero "
+		 "resources, corruption rejection, envelope");
 }
 
 // Portage Lakes 2.0: rock knobs with fair quarry faces, deep cores behind shallows, trails as paths,

@@ -2874,6 +2874,18 @@ Apetite
 Uma mordidinha
 [Hungry]
 Com fome
+[Flavour]
+Sabor
+[Biscuit]
+Biscoito
+[Lava cake]
+Bolo de lava
+[Frosted bun]
+Pãozinho com cobertura
+[Mint slice]
+Fatia de menta
+[The starting positions are too unequal; try another seed.]
+As posições iniciais estão desiguais demais; tente outra semente.
 [Portage Lakes]
 Lagos e trilhas
 [Lake elongation]

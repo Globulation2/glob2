@@ -2874,6 +2874,18 @@ OpenGL није доступан у овој верзији.
 Мали залогај
 [Hungry]
 Гладан
+[Flavour]
+Укус
+[Biscuit]
+Бисквит
+[Lava cake]
+Лава колач
+[Frosted bun]
+Земичка са глазуром
+[Mint slice]
+Парче од нане
+[The starting positions are too unequal; try another seed.]
+Почетни положаји су превише неједнаки; пробајте друго семе.
 [Portage Lakes]
 Језера и шумски пролази
 [Lake elongation]

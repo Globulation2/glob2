@@ -2874,6 +2874,18 @@ Appetit
 En lille bid
 [Hungry]
 Sulten
+[Flavour]
+Smag
+[Biscuit]
+Småkage
+[Lava cake]
+Lavakage
+[Frosted bun]
+Bolle med glasur
+[Mint slice]
+Mynteskive
+[The starting positions are too unequal; try another seed.]
+Startpositionerne er for ulige; prøv et andet seed.
 [Portage Lakes]
 Søer og skovpassager
 [Lake elongation]

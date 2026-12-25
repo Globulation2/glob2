@@ -2874,6 +2874,18 @@ Appetit
 Ein kleiner Bissen
 [Hungry]
 Hungrig
+[Flavour]
+Geschmack
+[Biscuit]
+Keks
+[Lava cake]
+Lavakuchen
+[Frosted bun]
+Glasiertes Brötchen
+[Mint slice]
+Minzschnitte
+[The starting positions are too unequal; try another seed.]
+Die Startpositionen sind zu ungleich; versuche einen anderen Startwert.
 [Portage Lakes]
 Seen und Waldpassagen
 [Lake elongation]

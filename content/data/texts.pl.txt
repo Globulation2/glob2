@@ -2874,6 +2874,18 @@ Apetyt
 Mały kęs
 [Hungry]
 Głodny
+[Flavour]
+Smak
+[Biscuit]
+Herbatnik
+[Lava cake]
+Ciastko z lawą
+[Frosted bun]
+Lukrowana bułeczka
+[Mint slice]
+Miętowy kawałek
+[The starting positions are too unequal; try another seed.]
+Pozycje startowe są zbyt nierówne; spróbuj innego ziarna.
 [Portage Lakes]
 Jeziora i leśne przejścia
 [Lake elongation]
