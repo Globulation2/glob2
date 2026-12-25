@@ -227,9 +227,8 @@ refused when they try to join one.
 
 ### Default map pool
 
-The default pool contains every generator registered with a `fairness:` tag, at
-128×128 (`width`/`height` 7) with five candidate rolls. These are generators whose
-homes are fair by construction ([adding a generator](../map-generators/adding-a-generator.md)):
+The default pool uses 128×128 maps (`width`/`height` 7) with five candidate rolls.
+The selected configurations give players equivalent homes by construction ([adding a generator](../map-generators/adding-a-generator.md)):
 
 - **Exact symmetry:** Symmetric Arena, Sierpiński Gardens.
 - **Solved fairness:** Even Ground (catchment), Marchland (rope).
@@ -244,9 +243,12 @@ Emoji (a novelty) and The Gauntlet are left out. The AI rating tournament's
 compatible pool also excludes them.
 
 Every entry was generated at 128×128 with the registry's current revisions. Seven of
-them refuse four colonies at that size, so the 2v2 pool omits them: Sierpiński
-Gardens, Lava Shield, Breachable Highlands, Caravanserai, Glacis, Hills and Rice
-Terraces. Rice Terraces needs `slant: 0` even for two colonies.
+them stay out of the 2v2 pool. Sierpiński Gardens revision 11 fits four colonies
+at that size, but competitive team play still needs validation. The duel checks
+the symmetry of the occupied estates. Other colony counts can leave unmatched
+vacancies, so the generator has no unconditional fairness tag. Lava Shield,
+Breachable Highlands, Caravanserai, Glacis, Hills and Rice Terraces lack room
+for four colonies. Rice Terraces needs `slant: 0` even for two colonies.
 
 Revisions are part of each entry. If a generator's revision changes, update the
 pool, or engine agents of the new sim version will refuse the old revision.

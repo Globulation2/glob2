@@ -32,8 +32,7 @@ export const RATED_AIS: readonly Exclude<AiId, 'none'>[] = [
 ];
 
 /**
- * 128x128 generators whose homes are fair by construction (the `fairness:` tag
- * in each generator's registration; see docs/map-generators/adding-a-generator.md):
+ * 128x128 configurations whose homes are fair by construction:
  * exact symmetry (Symmetric Arena, Sierpinski Gardens), solved fairness (Even
  * Ground's catchments, Marchland's rope), and the repeated-wedge and
  * stamped-lattice sets. Emoji (a novelty) and The Gauntlet are left out, as
@@ -41,9 +40,8 @@ export const RATED_AIS: readonly Exclude<AiId, 'none'>[] = [
  * current registry's; a pool entry whose revision an engine agent does not
  * serve fails generation for that sim version.
  *
- * `twoSide` lists generators verified to generate 128x128 with 2 colonies and
- * `fourSide` those that also fit 4 colonies (several lattice and wedge maps
- * refuse four homes at this size). Rice Terraces needs `slant: 0` at 128x128.
+ * `fourColonies` marks eligibility for 2v2. Gardens supports four colonies
+ * in custom games but remains duel-only here. Rice Terraces needs `slant: 0` at 128x128.
  */
 const FAIR_GENERATORS: readonly {
   id: string;
