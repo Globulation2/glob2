@@ -33,7 +33,7 @@ the sea as one plain water.
 | Parapets | Ridges | Both sides of every causeway's deck | Walls the deck in; the gate's towers shoot over them along it |
 | Causeway deck | Paths | Every causeway, paved between its parapets from end to end | Quick to cross; nothing grows on it, and a gate can be built in like any road |
 | Town | Paths | Round every swarm, from just inside the gate to a few tiles beyond the swarm and out to the side streets | Buildable, crops never grow into it, and it holds back no field beside it, as sand did |
-| Streets and roads | Paths | Each home's main and side streets, the commons' roads from every landing to the heart and its ring road | As the town; one rule with it, so a street leaves no unbuildable seam through the town |
+| Streets and roads | Paths | Each home's main and side streets, the commons' roads from every landing to the heart and its ring road | As the town; one rule with it |
 | Bridges | Paths | Every ford: the Riverside creek, the island heart, the delta | Land on all four corners of every ford tile |
 | Home ground | Grass | Every home outside its town and streets: round its lakes, in its wings and at the foot of its cliffs | Open ground where wheat and wood grow and regrow; quarry faces stand at the cliffs' foot |
 | Islet plots | Barren | The ring round every islet's 10x4 building plot | Keeps the islet's wheat off the plot |

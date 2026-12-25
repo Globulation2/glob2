@@ -82,8 +82,8 @@ very last step with `paintClimate` ([Climates.h](../../../../src/map/generator/s
 
 ## Walls on vertices
 
-A tile is blocked once two of its four corners are, and a tile whose corners mix two rule profiles is
-never buildable. A stone wall was one tile thick. Drawn naively on vertices, the same wall blocks a
+A tile is blocked once two of its four corners are, and a tile with any unbuildable corner is
+unbuildable. A stone wall was one tile thick. Drawn naively on vertices, the same wall blocks a
 row on each side, and every tile beside it becomes an unbuildable seam. Use
 `wallVertices(tiles, &keepOpen, &strict)` from [Walls.h](../../../../src/map/generator/shared/Walls.h):
 
@@ -167,8 +167,7 @@ The first answer, barren bases, overshot.
   of the variants for a player's home base are paved over end to end... I wanted the paved section
   to be in the center, and for the wings to have farmable areas for wheat and wood"). Draw a home as
   grass with a paved centre (`paveCore`), give its wings water of their own (a pond each side) and
-  seed fields there, and keep scrub off the town district: a scrub patch beside the swarm leaves an
-  unbuildable seam that pushes the swarm off its anchor.
+  seed fields there, and keep scrub off the town district.
 - **Bases whose food grows on farms** (Carousel, Switchbacks, Gauntlet) are still the climate's
   barren ground with a paved square round the swarm: their farms are dedicated, walled areas.
 - **A themed fertile home** can read well: Maze's keeps are spring meadow throughout.

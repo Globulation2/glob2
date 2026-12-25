@@ -167,7 +167,7 @@ Map
   that building's footprint with its top-left at x, y (explored, buildable terrain on every
   corner, no resource or known building), or a flag on that tile. reason names the first
   tile in the way and why: unexplored, one of your buildings, another team's building, a
-  pending placement, a resource, mixed terrain or unbuildable terrain.
+  pending placement, a resource or unbuildable terrain.
 - ctx.game.map.findPlacement(name, {x, y, radius}) -> {x, y} or null: the nearest such
   top-left, searching rings out to radius (default 12, at most 64), as game_place near does.
   The game still decides when the order arrives.

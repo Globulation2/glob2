@@ -129,8 +129,8 @@ export interface Tile {
   // Unexplored tiles have only the four fields above.
   observedTick?: number;
   /** Terrain IDs of the four corners (top-left, top-right, bottom-left,
-   * bottom-right); index terrainTypes(). IDs differ between maps. A tile whose
-   * corners differ is never buildable. */
+   * bottom-right); index terrainTypes(). IDs differ between maps. A tile is
+   * buildable only when all four corners are. */
   corners?: [number, number, number, number];
   resource?: TileResource;
   /** Visible tiles only: bare occupant IDs, or 65535 for empty/hidden.
@@ -177,7 +177,7 @@ export interface MapRead {
     {x: number; y: number; width: number; height: number; [field: string]: number[] | number};
   /** Local Hive: whether the colony can see room for that building or flag at top-left x, y;
    * reason names the first tile in the way and why (unexplored, a building, a pending
-   * placement, a resource, mixed or unbuildable terrain). */
+   * placement, a resource or unbuildable terrain). */
   canPlace?(name: string, x: number, y: number): {ok: boolean; reason?: string};
   /** Local Hive: the nearest such top-left within radius (default 12, at most 64), or null.
    * An unknown name throws, listing the names. */

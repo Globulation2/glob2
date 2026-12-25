@@ -235,15 +235,15 @@ bottom-left, bottom-right. Index the immutable definitions returned by
 `ctx.game.terrainTypes()` with these IDs (each has `id`, `name`, `buildable`,
 `groundSpeedQ8` and other gameplay properties); IDs differ between maps, so never
 hard-code them. When all four agree, the tile has that terrain's rules exactly.
-Mixed tiles are never buildable; for movement, two or more blocked corners prevent
+A tile is buildable only when all four corners are; for movement, two or more blocked corners prevent
 walking. There is no single per-tile terrain field. Buildability is a terrain
 capability: occupancy, resources and space still matter, and the game decides.
 
 ```javascript
 const terrain = ctx.game.terrainTypes();
 function buildable(tile) {
-  return tile.explored && tile.corners.every(c => c === tile.corners[0]) &&
-    terrain[tile.corners[0]].buildable && tile.resource.type === 65535;
+  return tile.explored && tile.corners.every(c => terrain[c].buildable) &&
+    tile.resource.type === 65535;
 }
 ```
 

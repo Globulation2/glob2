@@ -191,8 +191,7 @@ constexpr int kQuarryRadius = 2;
 // home, and the tower-building AIs mined 30-55% less without it (paired games, 2026-11-07).
 constexpr int kQuarryFace = 12;
 // The town district round each swarm: paved ground (buildable, crops never grow onto it, and
-// unlike barren ground it does not hold back the fields beside it; one profile with the streets,
-// so no street leaves an unbuildable seam through the town) from
+// unlike barren ground it does not hold back the fields beside it; one profile with the streets) from
 // this far inside the gate to this far beyond the swarm, out to the side streets plus this margin.
 constexpr double kTownFromGate = 2.0, kTownBeyondSwarm = 4.0, kTownSideMargin = 2.0;
 constexpr double kQuarryFaceIn = 6.0, kQuarryFaceAcross = 0.45;
@@ -593,9 +592,8 @@ static Features rollFeatures(const GenerationRequest &request, GenerationContext
 		const double s0 = (context.bounded("city-sand", 2001) / 1000.0 - 1) * 0.75 * g.arcHalf(r0);
 		RadialShape shape(3.0 + context.bounded("city-sand", 1000) / 1000.0 * 4.0, 0.5, context,
 						  "city-sand");
-		// Scrub stays off the town (planTown's district, with the streets' gap to spare): a patch
-		// there leaves a seam of mixed ground round the swarm that nothing can be built on, and the
-		// swarm is pushed off its anchor, further from the gate than its rivals'.
+		// Scrub stays off the town (planTown's district, with the streets' gap to spare): the
+		// district is paved ground, and scrub would break it up round the swarm.
 		const double reach = shape.maximumRadius();
 		if (r0 - reach - kRoadSandGap - 2 < townFar && std::abs(s0) - reach - kRoadSandGap - 2 < townSide)
 			continue;

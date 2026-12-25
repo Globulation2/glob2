@@ -136,8 +136,8 @@ examples of tuning after play, not proof that their current defaults solve every
 
 Measure pure grass footprints on the final map, not disc radii or nominal land area. Terrain
 takes each tile's rules from its four corner vertices, so beaches consume more usable room than their painted
-outline suggests. The same holds for catalogue terrain: a tile whose corners mix two rule
-profiles is never buildable, so a wall drawn naively on vertices leaves an unbuildable seam
+outline suggests. The same holds for catalogue terrain: a tile with any unbuildable
+corner is unbuildable, so a wall drawn naively on vertices leaves an unbuildable seam
 beside it (`wallVertices` leans walls away from open ground;
 [walls on vertices](terrain-catalogue.md#walls-on-vertices)). A thin pond can become almost all beach; a narrow island can keep walkable
 sand but lose its building strip. Tidal flats sizes oasis ponds down with small oases; Coral

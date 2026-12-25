@@ -290,13 +290,14 @@ def main():
         assert grass['start_position_euclidean_distances'] == [[0,1],[1,0]]
         assert grass['movement']['walking']['colonies'][0]['resources']['wood']['nearest_gather_cost'] == 5
         # Terrain composition counts vertices. Walking/buildability come from the
-        # cell rules; each lone vertex makes four mixed, unbuildable cells.
+        # cell rules; each lone vertex makes four mixed cells, buildable only when
+        # all four corners are. Trail is buildable; ice, sand and water are not.
         materials=fixtures['materials']
         assert materials['terrain']['grass']['tiles']==4092
         for name in ('ice','road','sand','water'):
             assert materials['terrain'][name]['tiles']==1
         assert 'grass_sand_border' not in materials['terrain']
-        assert materials['space']['buildable']['tiles']==4076
+        assert materials['space']['buildable']['tiles']==4080
         assert materials['space']['growth_disabled']['tiles']==0
         assert materials['space']['land_regions']['passable']['tiles']==4096
         legacy=json.loads(json.dumps(grass))
