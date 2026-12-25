@@ -93,6 +93,10 @@ constexpr int kLeastPrizeGap = 20;
 constexpr int kPrizeRoom = 4;
 // How far in from the march a swarm sits, and the slack the search for that site is allowed.
 constexpr int kHomeDepth = 16, kHomeDepthSpread = 28, kHomeRoom = 5;
+/// On a small homeland the depth is this share of its radius instead, never less than the least,
+/// and the swarm settles for less room when it must.
+constexpr double kHomeDepthShare = 0.45;
+constexpr int kLeastHomeDepth = 6, kLeastHomeRoom = 3;
 // The nominal home radius the shared kit layout is scaled from (Homes.h); a territory is not round,
 // so this is only the reach the kit's seeds are spread over.
 constexpr double kKitRadius = 18;
@@ -118,15 +122,18 @@ constexpr int kPondReach = 30;
 // Every colony's private lake: its size in tiles, how clear of the homeland's edge and its swarm it
 // keeps, and how far out from the swarm it may be sought. The size is the same for everyone, which
 // is the whole point of it.
-/// How far a colony is jostled off the spread that chose it, as a share of the shorter side.
+/// How far a colony is jostled off the spread that chose it, as a share of the spacing between
+/// colonies (the side of a colony's equal share of the map). As a share of the map's own side it
+/// threw crowded colonies into each other, and the most crowded colony sets everyone's homeland.
 ///
 /// There is deliberately no recentreSites pass here, though the toolkit has one and most maps want
 /// it: walking a site to the middle of its own ground is the exact opposite of this jostle, and it
 /// puts back the regular lattice the jostle exists to break.
-constexpr double kSiteJostle = 0.11;
-// How far a homeland border may bend to follow cheap ground, in growTerritories' units of a
-// thousand to the step: four steps' worth.
-constexpr int kBorderWander = 4000;
+constexpr double kSiteJostle = 0.2;
+/// How near another colony's site a jostle may bring one, as a share of that spacing, and how
+/// many spreads are tried.
+constexpr double kSiteApart = 0.7;
+constexpr int kSpreadTrials = 6;
 /// How much of its fair share of the map a colony keeps as its own homeland, as a percentage, drawn
 /// per seed. The rest of the country is commons: expansion ground, battlefield and the rope. At the
 /// low end the colonies are islands of farm in a wide shared country; at the high end they are
@@ -232,11 +239,17 @@ constexpr int kCommonsWheat = 9, kCommonsWood = 8;
 // with no water beside it to regrow a crop from. At 3276 (128x128 with 5, 128x256 with 10) it is
 // eight to twelve in twelve, which is the ordinary rate the lobby's retries already cover. So the
 // floor sits between them rather than at the bottom of the range that technically fits.
-constexpr int kLeastHomelandTiles = 3000;
-// How long a map may be before it needs a ring of colonies rather than a line of them.
-constexpr int kSquarishAspect = 2;
-constexpr int kLeastColoniesOnALongMap = 6;
+//
+// Revision 5 measured the cliff again once homelands were sized to the map: 2048 tiles a colony
+// (64x64 with two, 128x64 with four, 128x128 with eight) made a valid map on every seed of 12 to
+// 36, and 1820 (128x128 with nine) on eight of twelve, short of water again.
+constexpr int kLeastHomelandTiles = 2000;
 constexpr int kHomeLakeTiles = 110, kLakeGap = 3, kLakeFromSwarm = 7, kLakeReach = 22;
+/// A small homeland's lake: a tile of lake for this many of homeland, never fewer than the least,
+/// sought within a share of the homeland's radius, and the pond stamped when no lake will grow.
+constexpr int kHomelandPerLakeTile = 45, kLeastHomeLakeTiles = 36, kLeastLakeReach = 11;
+constexpr double kLakeReachShare = 0.65;
+constexpr int kPondRadius = 3;
 // How far from a swarm the march's own lakes are pushed back, so the private lake is the only water
 // a colony farms beside.
 constexpr double kHomeDryMargin = 26;
@@ -265,6 +278,9 @@ constexpr StepCosts kWalk{1, 3, -1, -1, -1};
 // ground at all to hang a rope on.
 constexpr int kLeastContestMargin = 14;
 constexpr int kFrontTolerance = 2;
+/// What a step past one short of that tolerance costs the search, in fronts, when the contenders
+/// are counted in the validator's band: the search keeps a step clear of what would refuse the map.
+constexpr int kWideFrontWeight = 4;
 // The margin a candidate site must already meet before the search will even consider it, chosen
 // well inside the tolerance above so that the drift between the cost field the search used and the
 // finished map's cannot carry a chosen site past it.
@@ -308,6 +324,7 @@ struct Layout
 	std::vector<unsigned char> ground; // the mainland: where everything happens
 	std::vector<RegionHome> homes;
 	double farmed = 0; // the share of a homeland under crops, drawn per seed
+	std::int64_t homeland = 0; // the tiles every colony's homeland was given
 	int landform = 0;         // which Landform the march carries, kNoLandform when none had room
 	bool hasRiver = false;
 	River river;              // the bed this seed drew, when it drew one
@@ -500,7 +517,13 @@ bool placeHomelandHomes(Layout &L, int teams)
 						"narrower march.";
 			return false;
 		}
-		const RegionHome home_ = regionHome(t, home, door, kHomeDepth, kHomeDepthSpread, kHomeRoom);
+		// As deep as the homeland can afford: a small country keeps its swarm nearer its edge and
+		// in less room rather than having no swarm at all.
+		const int depth = std::clamp(
+			int(kHomeDepthShare * std::sqrt(double(L.homeland) / kPi)), kLeastHomeDepth, kHomeDepth);
+		RegionHome home_;
+		for (int room = kHomeRoom; room >= kLeastHomeRoom && home_.site < 0; --room)
+			home_ = regionHome(t, home, door, depth, kHomeDepthSpread, room);
 		if (home_.site < 0)
 		{
 			L.failure = "A colony's homeland has no room for a swarm; use a bigger map, fewer "
@@ -526,7 +549,12 @@ void placeHomelandLakes(Layout &L, int teams, const std::vector<int> &relief,
 		if (dry[i])
 			water[i] = 0;
 
-	// Use a common lake-size target. A constrained homeland may receive less; record that fallback.
+	// Use a common lake-size target, scaled down with a small homeland. A constrained homeland may
+	// receive less; record that fallback.
+	const int lakeTiles =
+		std::clamp(int(L.homeland / kHomelandPerLakeTile), kLeastHomeLakeTiles, kHomeLakeTiles);
+	const int lakeReach = std::clamp(
+		int(kLakeReachShare * std::sqrt(double(L.homeland) / kPi)), kLeastLakeReach, kLakeReach);
 	std::vector<int> queued(t.size(), 0);
 	for (int k = 0; k < teams; ++k)
 	{
@@ -543,15 +571,95 @@ void placeHomelandLakes(Layout &L, int teams, const std::vector<int> &relief,
 		const std::vector<int> depth = stepsFrom(t, tileMask(t, {L.homes[k].site}), home);
 		const std::vector<int> room = stepsFrom(t, blocked);
 		const int side = context.bounded("marchland-lakes", 2) ? 1 : -1;
-		const int grown = growLakeBeside(
-			t, water, depth, room, kLakeGap, kHomeLakeTiles, L.homes[k].site, L.homes[k].axis, side,
-			kLakeFromSwarm, kLakeReach, [&](int i) { return relief[i] / 65535.0; }, queued, k + 1);
+		int grown = 0;
+		// Either flank will do, and then a narrower gap round the lake: a colony with a small lake
+		// in a tight corner still regrows its crops, and one with none does not.
+		for (int gap = kLakeGap; gap >= 1 && grown == 0; --gap)
+			for (const int flank : {side, -side})
+				if (grown == 0)
+					grown = growLakeBeside(
+						t, water, depth, room, gap, lakeTiles, L.homes[k].site, L.homes[k].axis,
+						flank, kLakeFromSwarm, lakeReach, [&](int i) { return relief[i] / 65535.0; },
+						queued, k + 1);
+		if (grown == 0)
+		{
+			// The last resort is a pond stamped on the roomiest of the colony's own ground near
+			// its swarm, whatever side that is.
+			int best = -1;
+			for (int i = 0; i < t.size(); ++i)
+				if (home[i] && depth[i] >= kLakeFromSwarm && depth[i] <= lakeReach &&
+					(best < 0 || room[i] > room[best]))
+					best = i;
+			if (best >= 0 && room[best] >= 2)
+			{
+				const int radius = std::min(room[best] - 1, kPondRadius);
+				for (int dy = -radius; dy <= radius; ++dy)
+					for (int dx = -radius; dx <= radius; ++dx)
+						if (dx * dx + dy * dy <= radius * radius)
+						{
+							const int i = t.at(t.remainderX(best) + dx, best / t.w + dy);
+							grown += !water[i];
+							water[i] = 1;
+						}
+				context.telemetry.fallback("marchland.home.lake-pond",
+										   "A homeland took a stamped pond for its lake.", k);
+			}
+		}
 		context.telemetry.measure("marchland.home.lake-tiles", grown, k);
-		if (grown < kHomeLakeTiles)
+		if (grown < lakeTiles)
 			context.telemetry.fallback("marchland.home.lake-short",
 									   "A homeland had no room for its whole lake.", k);
 	}
 
+}
+
+/// The colonies' sites, spread over the mainland by the straight line, the short way round: each
+/// in turn the candidate farthest from every site so far. A few spreads are run from different
+/// first sites and the one whose closest pair is farthest apart is kept.
+///
+/// The homelands are claimed by straight-line reach, so the spread has to be by the straight line
+/// too. Revision 4 spread by the walk, which is right for territories grown by the walk; under a
+/// straight-line claim it put two colonies a lake's width apart on either shore, and the one
+/// crowded colony cut every homeland on the map to nothing.
+std::vector<int> spreadSites(const Torus &t, const std::vector<unsigned char> &candidates, int count,
+							 GenerationContext &context)
+{
+	std::vector<int> pool;
+	for (int y = 0; y < t.h; y += 2)
+		for (int x = 0; x < t.w; x += 2)
+			if (candidates[t.at(x, y)])
+				pool.push_back(t.at(x, y));
+	std::vector<int> best;
+	std::int64_t bestApart = -1;
+	if (int(pool.size()) < count)
+		return best;
+	for (int trial = 0; trial < kSpreadTrials; ++trial)
+	{
+		std::vector<int> sites{pool[context.bounded("marchland-homes", std::uint32_t(pool.size()))]};
+		std::vector<std::int64_t> nearest(pool.size(), std::numeric_limits<std::int64_t>::max());
+		std::int64_t closest = std::numeric_limits<std::int64_t>::max();
+		while (int(sites.size()) < count)
+		{
+			const int last = sites.back();
+			size_t far = 0;
+			for (size_t c = 0; c < pool.size(); ++c)
+			{
+				nearest[c] = std::min<std::int64_t>(
+					nearest[c], t.dist2(t.remainderX(last), last / t.w, t.remainderX(pool[c]),
+										pool[c] / t.w));
+				if (nearest[c] > nearest[far])
+					far = c;
+			}
+			closest = std::min(closest, nearest[far]);
+			sites.push_back(pool[far]);
+		}
+		if (closest > bestApart)
+		{
+			bestApart = closest;
+			best = sites;
+		}
+	}
+	return best;
 }
 
 /// The commons clear of every homeland's collar and of water: where a landform may stand.
@@ -851,8 +959,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 
 	// The homes, as far apart as the mainland's own walking distances allow, then dealt to the
 	// colonies so a team number never lands on the same ground map after map.
-	std::vector<int> sites =
-		farthestSites(t, mainlandMask, mainlandMask, teams, context, "marchland-homes");
+	std::vector<int> sites = spreadSites(t, mainlandMask, teams, context);
 	if (int(sites.size()) < teams)
 	{
 		L.failure = "This map has no room to spread the colonies out; use a bigger map or fewer "
@@ -860,14 +967,22 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		return L;
 	}
 	dealStarts(context, sites, "marchland-homes-deal");
-	// Jostle the spread seeds within the mainland to avoid a rigid lattice of territories.
-	const int jostle = std::max(4, int(std::min(t.w, t.h) * kSiteJostle));
+	// Jostle the spread within the mainland to avoid a rigid lattice of territories, but never into
+	// a neighbour: the most crowded colony sets the size of everybody's homeland.
+	const double spacing = std::sqrt(double(t.size()) / teams);
+	const int jostle = std::max(2, int(spacing * kSiteJostle));
+	const std::int64_t apart = std::int64_t(spacing * kSiteApart * spacing * kSiteApart);
 	for (int &site : sites)
 	{
 		const int dx = int(context.bounded("marchland-homes", 2 * jostle + 1)) - jostle;
 		const int dy = int(context.bounded("marchland-homes", 2 * jostle + 1)) - jostle;
 		const int moved = t.at(t.remainderX(site) + dx, site / t.w + dy);
-		if (mainlandMask[moved])
+		bool clear = mainlandMask[moved] != 0;
+		for (const int other : sites)
+			clear = clear && (&other == &site ||
+							  t.dist2(t.remainderX(moved), moved / t.w, t.remainderX(other),
+									  other / t.w) >= apart);
+		if (clear)
 			site = moved;
 	}
 
@@ -893,6 +1008,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	}
 	if (!L.hasRiver)
 		shared = partitionHomelands(L, reach, sites, homelandShare, kLeastMarch, nullptr, homeland);
+	L.homeland = homeland;
 	context.telemetry.measure("marchland.homeland.promised-tiles", promised);
 	context.telemetry.measure("marchland.homeland.claimed-tiles", homeland);
 
@@ -1008,7 +1124,11 @@ RopeScore scoreRope(const std::vector<int> &prize, const std::vector<int> &kind,
 		return score;
 	std::vector<std::int64_t> share(teams, 0);
 	// Contenders per colony, for the whole rope and for each kind of prize on it.
+	// The same again within the validator's wider band. Where colonies are crowded a prize has
+	// more of them within twice the margin than within the margin, and a rope level by the one
+	// count was refused by the other on a quarter of the seeds with eight colonies on 128x128.
 	std::vector<int> onFront(size_t(teams) * (kPrizeKinds + 1), 0), walk(teams);
+	std::vector<int> inReach(onFront.size(), 0);
 	std::int64_t contest = 0;
 	for (int p = 0; p < prizes; ++p)
 	{
@@ -1034,11 +1154,18 @@ RopeScore scoreRope(const std::vector<int> &prize, const std::vector<int> &kind,
 		// measurement to the next. A band is stable, and it is also the truer question: can this
 		// colony fight for this prize on equal terms?
 		for (int k = 0; k < teams; ++k)
+		{
 			if (walk[k] - nearest <= margin)
 			{
 				++onFront[size_t(k)];
 				++onFront[size_t(teams) * (1 + kind[p]) + k];
 			}
+			if (walk[k] - nearest <= 2 * margin)
+			{
+				++inReach[size_t(k)];
+				++inReach[size_t(teams) * (1 + kind[p]) + k];
+			}
+		}
 	}
 	const auto [least, most] = std::minmax_element(share.begin(), share.end());
 	score.contest = int(contest / prizes);
@@ -1050,6 +1177,9 @@ RopeScore scoreRope(const std::vector<int> &prize, const std::vector<int> &kind,
 		const auto first = onFront.begin() + std::ptrdiff_t(teams) * group;
 		const auto [fewest, mostFronts] = std::minmax_element(first, first + teams);
 		score.fronts += *mostFronts - *fewest;
+		const auto wide = inReach.begin() + std::ptrdiff_t(teams) * group;
+		const auto [fewestWide, mostWide] = std::minmax_element(wide, wide + teams);
+		score.fronts += kWideFrontWeight * std::max(0, *mostWide - *fewestWide - (kFrontTolerance - 1));
 	}
 	return score;
 }
@@ -1224,9 +1354,23 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		// with no stone at all cannot build a tower. Seed 7 left one colony quarryless that way.
 		plantOpenHomeKit(map, t, context, L.homes[k].kitCentre, L.homes[k].axis, kKitRadius,
 						 kKitWheat, kKitWood, -1, ownGround);
+		// The whole quarry stays on the homeland. On a crowded map a homeland is small enough for
+		// a clump seeded near its edge to spill into the march, where stone is a prize: one that
+		// only its owner can reach first, which is exactly what the rope forbids.
+		const auto quarryGround = [&](int i)
+		{
+			if (!ownGround(i))
+				return false;
+			const int x = t.remainderX(i), y = i / t.w, r = kKitQuarry + 1;
+			for (int dy = -r; dy <= r; ++dy)
+				for (int dx = -r; dx <= r; ++dx)
+					if (L.ownerOf[t.at(x + dx, y + dy)] != k)
+						return false;
+			return true;
+		};
 		if (const int quarry = seedNear(t, int(std::lround(L.homes[k].kitCentre.x)),
 										int(std::lround(L.homes[k].kitCentre.y)), kQuarryReach,
-										ownGround);
+										quarryGround);
 			quarry >= 0)
 			placeResourceClump(map, context, MapGeneratorPoint(t.remainderX(quarry), quarry / t.w), STONE,
 							   kKitQuarry);
@@ -1481,15 +1625,10 @@ std::string requestFailure(const GenerationRequest &request)
 	if (width * height / request.nbTeams < kLeastHomelandTiles)
 		return "Too many colonies for this map to give each a homeland; use a bigger map or fewer "
 			   "colonies.";
-	// A long map needs enough colonies to ring it. With only a few, the homelands string out along
-	// the length and the fronts between them come out lopsided: some prizes end up with one obvious
-	// owner and the rope cannot be shared out however the search places it. Three, four and five
-	// colonies on a 4:1 map failed the finished-world check on every seed tried; six and more are
-	// fine, and so is any count once the map is squarer than 2:1.
-	const std::int64_t longer = std::max(width, height), shorter = std::min(width, height);
-	if (longer > kSquarishAspect * shorter && request.nbTeams < kLeastColoniesOnALongMap)
-		return "A map this long needs more colonies to ring it; use a squarer map or at least six "
-			   "colonies.";
+	// Long maps are not refused. Revision 4 needed six colonies on anything longer than 2:1,
+	// because homelands grown by the walk strung out along the length; claimed by the straight
+	// line they do not, and 512x128, 128x512, 256x64 and 64x512 with two to four colonies each
+	// made a valid map on twelve seeds of twelve.
 	return "";
 }
 
@@ -1614,7 +1753,10 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 				++contenders[size_t(teams) * (1 + kindOf[g]) + k];
 			}
 		if (teams > 1 && order[1] - order[0] > contestTolerance(t))
-			return "A prize on the rope is not contested: colony " +
+			return std::string("A ") + kPrizeNames[kindOf[g]] + " on the rope at " +
+				   std::to_string(t.remainderX(int(std::find(grove.begin(), grove.end(), g) - grove.begin()))) + "," +
+				   std::to_string(int(std::find(grove.begin(), grove.end(), g) - grove.begin()) / t.w) +
+				   " is not contested: colony " +
 				   std::to_string(std::find(reach.begin(), reach.end(), order[0]) - reach.begin()) +
 				   " reaches it " + std::to_string(order[1] - order[0]) +
 				   " steps before anyone else (tolerance " + std::to_string(contestTolerance(t)) +
