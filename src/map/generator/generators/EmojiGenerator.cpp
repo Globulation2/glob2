@@ -35,7 +35,14 @@ constexpr int kMinimumBuildingOrigins = 32;
 constexpr int kHomeWheat = 48, kHomeWood = 48;
 // Shares of the map's width and of the character's radius. The lagoon leaves about ten tiles of
 // water beyond a full-radius silhouette at 256; the bank is the lagoon's beach; the road rings both.
-constexpr double kGlyphShare = 0.24, kLagoon = 1.17, kBank = 1.20, kRoad = 1.30;
+constexpr double kGlyphShare = 0.24, kLagoon = 1.22, kBank = 1.25, kRoad = 1.34;
+// Prize islets: grass beside every bridge, fruit on its clockwise side and stone on the other, so
+// every character is worth crossing to whatever its own ground can hold (barren, paved, sand and
+// ice ground take no deposit). At least kIsletWater tiles of lagoon stay either side of an islet.
+constexpr double kIsletLeast = 3, kIsletMost = 6, kIsletWater = 2.5;
+constexpr int kIsletStone = 5;
+// Wild ponds in the country between the homes, so the hinterland is not dry.
+constexpr double kWildPond = 6;
 // A home: open grass this far round the swarm, a paved core for the town, and a pond a short walk
 // along the map's one facing, with the kit planted round it.
 constexpr double kHomeRadius = 16, kHomeCore = 6, kHomePond = 4.5, kPondWalk = 10.5;
@@ -78,6 +85,9 @@ struct Layout
 	std::vector<int> homeOf;
 	std::vector<ShapePoint> homes, ponds;
 	std::vector<MapGeneratorPoint> swarms;
+	/// Prize islets: their middles, and each tile's islet (index + 1; 0 for none). Even are fruit.
+	std::vector<ShapePoint> islets;
+	std::vector<int> isletOf;
 	double axis = 0;
 	std::string failure;
 };
@@ -113,6 +123,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	L.mechanics.assign(t.size(), GRASS);
 	L.looks.assign(t.size(), 0);
 	L.homeOf.assign(t.size(), -1);
+	L.isletOf.assign(t.size(), 0);
 	for (int i = 0; i < t.size(); ++i)
 	{
 		const double d = std::hypot(t.remainderX(i) - cx, i / t.w - cy);
@@ -180,6 +191,50 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		const ShapePoint from = polarPoint(cx, cy, roadRadius, a),
 						 to = polarPoint(cx, cy, landing - 1, a);
 		strokePath(deck, t, {{from.x, from.y, 2}, {to.x, to.y, 2}});
+		// An islet either side, as big as the lagoon is wide there, touching the deck.
+		for (int side : {1, -1})
+		{
+			double reach = kIsletMost, middle = 0;
+			ShapePoint centre{};
+			// The islet's ray depends on its size and its size on the water along its ray: settle
+			// both in a few rounds.
+			for (int round = 0; round < 3; ++round)
+			{
+				middle = (kLagoon * radius + landing) / 2;
+				const double b = a + side * (reach + 2) / middle;
+				double inner = 0.15 * radius;
+				for (double r = kLagoon * radius; r >= inner; r -= 0.5)
+				{
+					const ShapePoint p = polarPoint(cx, cy, r, b);
+					if (layers[t.at(int(std::lround(p.x)), int(std::lround(p.y)))] !=
+						Emoji::GlyphLayer::None)
+						inner = r;
+				}
+				middle = (kLagoon * radius + inner) / 2;
+				reach = std::min(kIsletMost, (kLagoon * radius - inner) / 2 - kIsletWater);
+				centre = polarPoint(cx, cy, middle, a + side * (reach + 2) / middle);
+			}
+			if (reach < kIsletLeast)
+				continue;
+			L.islets.push_back(centre);
+			// Odd entries are the stone side: keep the pairing when one side has no room.
+			if (side < 0 && L.islets.size() % 2)
+				L.islets.push_back(centre);
+			for (int dy = -int(reach) - 1; dy <= int(reach) + 1; ++dy)
+				for (int dx = -int(reach) - 1; dx <= int(reach) + 1; ++dx)
+				{
+					const int x = int(std::lround(centre.x)) + dx, y = int(std::lround(centre.y)) + dy,
+							  i = t.at(x, y);
+					if (std::hypot(x - centre.x, y - centre.y) <= reach && L.mechanics[i] == WATER)
+					{
+						L.mechanics[i] = GRASS;
+						L.isletOf[i] = int(L.islets.size());
+					}
+				}
+		}
+		// Keep fruit on even entries when the stone side had no room.
+		if (L.islets.size() % 2)
+			L.islets.push_back(L.islets.back());
 	}
 	for (int i = 0; i < t.size(); ++i)
 	{
@@ -209,6 +264,29 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			}
 		paveCore(L.mechanics, t, site.x, site.y, kHomeCore, [&](int i) { return L.homeOf[i] == k; });
 	}
+	// Wild ponds between the homes, at least four round the ring.
+	const int perGap = teams >= 4 ? 1 : teams == 3 ? 2 : 4 / teams;
+	int wildPonds = 0;
+	for (int j = 0; j < teams * perGap; ++j)
+	{
+		const double a = phase + 2 * kPi * (j + 0.5) / (teams * perGap);
+		const double seam = (t.w / 2.0) / std::max(std::abs(std::cos(a)), std::abs(std::sin(a)));
+		const ShapePoint pond = polarPoint(cx, cy, (roadRadius + seam) / 2, a);
+		bool clear = true;
+		for (const auto &home : L.homes)
+			clear &= std::hypot(t.offsetX(int(home.x), int(pond.x)), t.offsetY(int(home.y), int(pond.y))) >=
+					 kHomeRadius + kWildPond + 4;
+		if (!clear)
+			continue;
+		++wildPonds;
+		for (int dy = -int(kWildPond) - 1; dy <= int(kWildPond) + 1; ++dy)
+			for (int dx = -int(kWildPond) - 1; dx <= int(kWildPond) + 1; ++dx)
+			{
+				const int x = int(std::lround(pond.x)) + dx, y = int(std::lround(pond.y)) + dy, i = t.at(x, y);
+				if (std::hypot(x - pond.x, y - pond.y) <= kWildPond && L.mechanics[i] == GRASS)
+					L.mechanics[i] = WATER;
+			}
+	}
 	for (int i = 0; i < t.size(); ++i)
 		if (!L.looks[i])
 			L.looks[i] = L.mechanics[i] == TRAIL   ? roadLook
@@ -219,6 +297,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	context.telemetry.measure("emoji.radius-tiles", radius);
 	context.telemetry.measure("emoji.crossings.requested", o.crossings);
 	context.telemetry.measure("emoji.crossings.placed", placed);
+	context.telemetry.measure("emoji.islets.placed", L.islets.size());
+	context.telemetry.measure("emoji.country.ponds", wildPonds);
 	context.telemetry.measure("emoji.homes.phase-radians", phase);
 	context.telemetry.measure("emoji.homes.facing-radians", L.axis);
 	return L;
@@ -269,7 +349,8 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	const auto split = periodicNoise(t.w, t.h, 6, context.stream("emoji-crops"));
 	furnishGround(
 		map, t, context, fertility,
-		[&](int i) { return L.homeOf[i] < 0 && clearGround(map, t.remainderX(i), i / t.w); },
+		[&](int i)
+		{ return L.homeOf[i] < 0 && !L.isletOf[i] && clearGround(map, t.remainderX(i), i / t.w); },
 		[&](int i) { return float(patch[i]); }, [&](int i) { return split[i]; },
 		[&](int area)
 		{
@@ -278,6 +359,24 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 				int(scaledCount(area / 900, o.stone)), int(scaledCount(area / 1100, o.fruit))};
 		},
 		"emoji-quarries", "emoji-orchards");
+	// The prizes: a fruit grove on each bridge's clockwise islet, a stone heap on the other.
+	int groves = 0, heaps = 0;
+	for (int k = 0; k < int(L.islets.size()); ++k)
+	{
+		const int x = int(std::lround(L.islets[k].x)), y = int(std::lround(L.islets[k].y));
+		const auto onIslet = [&](int i)
+		{ return L.isletOf[i] == k + 1 && clearGround(map, t.remainderX(i), i / t.w); };
+		const int seed = seedNear(t, x, y, int(kIsletMost), onIslet);
+		if (seed < 0)
+			continue;
+		if (k % 2 == 0 && scaledCount(1, o.fruit) > 0)
+			groves += placeResourceClump(map, context, {t.remainderX(seed), seed / t.w},
+										 CHERRY + (k / 2) % 3, 1) > 0;
+		if (k % 2 == 1 && scaledCount(1, o.stone) > 0)
+			heaps += growPatch(map, t, seed, STONE, kIsletStone, onIslet) > 0;
+	}
+	context.telemetry.measure("emoji.islets.groves", groves);
+	context.telemetry.measure("emoji.islets.stone-heaps", heaps);
 	seedAlgae(map, context, t, "emoji-algae", o.algae, AlgaeBand::shallows(1, 6, 60));
 	const auto units = unitTilesByTeam(map, teams);
 	// Only deposits may be cleared. openRoad cannot paint a ford or edit any terrain corner.
