@@ -53,7 +53,7 @@ const FAIR_GENERATORS: readonly {
   { id: 'symmetric-arena', revision: 3, fourColonies: true },
   { id: 'sierpinski-gardens', revision: 11, fourColonies: false },
   { id: 'even-ground', revision: 5, fourColonies: true },
-  { id: 'marchland', revision: 4, fourColonies: true },
+  { id: 'marchland', revision: 5, fourColonies: true },
   // repeated wedge
   { id: 'amphitheatre', revision: 11, fourColonies: true },
   { id: 'carousel', revision: 10, fourColonies: true },

@@ -2832,6 +2832,16 @@ Nagrade na vrvi
 Širina obmejnega pasu
 [Levelling]
 Izenačevanje
+[Landform]
+Oblika površja
+[Lake chain]
+Veriga jezer
+[Prize mix]
+Sestava nagrad
+[Groves]
+Gaji
+[Quarries]
+Kamnolomi
 [A march needs a country on each side; use at least two colonies.]
 Obmejni pas potrebuje deželo na vsaki strani; uporabite vsaj dve koloniji.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

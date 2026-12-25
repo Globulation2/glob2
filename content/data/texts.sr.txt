@@ -2832,6 +2832,16 @@ OpenGL није доступан у овој верзији.
 Ширина пограничја
 [Levelling]
 Изједначавање
+[Landform]
+Облик рељефа
+[Lake chain]
+Ланац језера
+[Prize mix]
+Састав награда
+[Groves]
+Гајеви
+[Quarries]
+Каменоломи
 [A march needs a country on each side; use at least two colonies.]
 Пограничју је потребна земља са сваке стране; користите бар две колоније.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

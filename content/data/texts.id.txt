@@ -2832,6 +2832,16 @@ Hadiah pada tali
 Lebar perbatasan
 [Levelling]
 Penyetaraan
+[Landform]
+Bentang alam
+[Lake chain]
+Rangkaian danau
+[Prize mix]
+Campuran hadiah
+[Groves]
+Rumpun pohon
+[Quarries]
+Tambang batu
 [A march needs a country on each side; use at least two colonies.]
 Perbatasan memerlukan sebuah negeri di kedua sisinya; gunakan setidaknya dua koloni.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

@@ -2832,6 +2832,16 @@ Trophées sur la corde
 Largeur de la marche
 [Levelling]
 Égalisation
+[Landform]
+Relief
+[Lake chain]
+Chapelet de lacs
+[Prize mix]
+Assortiment de trophées
+[Groves]
+Bosquets
+[Quarries]
+Carrières
 [A march needs a country on each side; use at least two colonies.]
 Une marche a besoin d'un pays de chaque côté ; utilisez au moins deux colonies.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

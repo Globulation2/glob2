@@ -2810,6 +2810,16 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 எல்லைப்புற அகலம்
 [Levelling]
 சமன்படுத்தல்
+[Landform]
+நில அமைப்பு
+[Lake chain]
+ஏரிச் சங்கிலி
+[Prize mix]
+பரிசுக் கலவை
+[Groves]
+தோப்புகள்
+[Quarries]
+கற்குவாரிகள்
 [A march needs a country on each side; use at least two colonies.]
 எல்லைப்புற நிலத்தின் இருபுறமும் ஒரு நாடு தேவை; குறைந்தது இரண்டு குடியிருப்புகளைப் பயன்படுத்தவும்.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

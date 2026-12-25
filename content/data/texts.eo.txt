@@ -2832,6 +2832,16 @@ Premioj sur la ŝnuro
 Larĝo de la limregiono
 [Levelling]
 Egaligo
+[Landform]
+Terformo
+[Lake chain]
+Lagoĉeno
+[Prize mix]
+Miksaĵo de premioj
+[Groves]
+Boskoj
+[Quarries]
+Ŝtonminejoj
 [A march needs a country on each side; use at least two colonies.]
 Limregiono bezonas landon ĉe ĉiu flanko; uzu almenaŭ du koloniojn.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

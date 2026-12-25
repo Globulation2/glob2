@@ -2832,6 +2832,16 @@ Emoji
 邊疆寬度
 [Levelling]
 均等化
+[Landform]
+地貌
+[Lake chain]
+湖鏈
+[Prize mix]
+獎品組合
+[Groves]
+果林
+[Quarries]
+採石場
 [A march needs a country on each side; use at least two colonies.]
 邊疆需要兩側各有一個國度；請至少使用兩個殖民地。
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

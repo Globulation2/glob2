@@ -2832,6 +2832,16 @@ OpenGL 在此版本中不可用。
 边疆宽度
 [Levelling]
 均等化
+[Landform]
+地貌
+[Lake chain]
+湖链
+[Prize mix]
+奖品组合
+[Groves]
+果林
+[Quarries]
+采石场
 [A march needs a country on each side; use at least two colonies.]
 边疆需要两侧各有一个国度；请至少使用两个殖民地。
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

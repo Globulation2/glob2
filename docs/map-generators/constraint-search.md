@@ -95,7 +95,7 @@ integer random draws do not guarantee cross-platform identity of `exp`, `pow` or
 `drawRiver` constructs a periodic centre line; `riverWater` rasterizes its closed seam.
 `bestRiverAcross` compares candidate placements using the caller's `Objective`. Check
 `RiverChoice::found` before reading the winning score. Validate hard placement limits
-separately, as Marchland does for town overlap and commons share.
+separately, as Marchland does for town overlap and the homeland the bed leaves each colony.
 
 `fordSites` reports bank component pairs. `fordsToRejoin` returns a `FordConnections`:
 selected site indices plus the number of remaining components. `connected()` reports

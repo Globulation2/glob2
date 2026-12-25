@@ -2832,6 +2832,16 @@ Emoji
 پهنای سرزمین مرزی
 [Levelling]
 همسان‌سازی
+[Landform]
+شکل زمین
+[Lake chain]
+زنجیره دریاچه‌ها
+[Prize mix]
+ترکیب جایزه‌ها
+[Groves]
+بیشه‌ها
+[Quarries]
+معدن‌های سنگ
 [A march needs a country on each side; use at least two colonies.]
 سرزمین مرزی به یک کشور در هر سو نیاز دارد؛ دست‌کم از دو مستعمره استفاده کنید.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

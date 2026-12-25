@@ -8,16 +8,21 @@
 - [Envelope](#envelope)
 - [What the controls do](#what-the-controls-do)
 - [Cost and limits](#cost-and-limits)
+- [Play test against revision 4](#play-test-against-revision-4)
 - [What has not been done](#what-has-not-been-done)
 - [Implementation source](#implementation-source)
 
 ## The play contract
 
-Your homeland supplies the opening economy. A thin sand collar contains its crops; beyond it,
-the commons has grass, sparse wheat and wood, and room to expand. The fruit groves and quarries
-give colonies reasons to cross that collar. The search places each prize near a front between
-two colonies and limits the difference in how many prizes each colony can contest. These walking
-cost checks do not establish equal starting economies or equal chances of winning.
+Your homeland supplies the opening economy. A collar of barren ground contains its crops; beyond
+it, the commons has grass, sparse wheat and wood, room to expand and one landform that shapes how
+it is crossed. The prizes on the rope give colonies reasons to cross that collar: fruit groves,
+stone quarries and oases. The search places each prize near a front between two colonies and limits
+the difference in how many prizes, and how many of each kind, each colony can contest. These
+walking cost checks do not establish equal starting economies or equal chances of winning.
+
+Revision 5 ("Marchland 2.0") rebuilt the homelands, the look, the middle and the envelope and kept
+the idea: drawn country, solved rope. Saved revision-4 seeds make different maps.
 
 ## What is drawn and what is solved
 
@@ -27,171 +32,201 @@ which solves its terrain outright.
 **Drawn, entirely from the shared toolkit** — because construction reaches these, and a search would
 be a worse way to get any of them:
 
-| Property | Primitive |
+| Property | How |
 |---|---|
-| Similar homeland-area budgets | `growTerritories` over the whole torus |
-| A march between homelands | `separateTerritories` |
-| Spread-out homes, seated inside their own ground | `farthestSites`, then `regionHome`; sites are not recentered |
-| A swarm at a target depth inside each homeland | `Homes.h`'s `regionHome` |
-| A private lake for each colony, with a common size target | `growLakeBeside`; shortages are recorded, and the final check requires nearby water |
-| Ambient fields that leave a clear town to build in | `plantCoverShare` outside a `dilateRound` town |
+| Spread-out homes | Farthest-point spread by straight-line distance over the mainland, jostled without closing on a neighbour |
+| Equal homeland areas with irregular borders | Each colony claims the ground nearer to it than to any other by a margin, measured through a lobed distance field; every homeland is then cut to the same tile count |
+| A march between homelands | The margin of that claim, so two homelands never share a border |
+| A swarm at a depth inside each homeland | `regionHome`, the depth in proportion to the homeland |
+| A private lake for each colony | `growLakeBeside`, sized to the homeland; a stamped pond when no lake will grow; the final check requires nearby water |
+| Ambient fields that leave a clear town to build in | `plantCoverShare` outside a paved town core |
+| One landform in the commons | See below |
 
 **Solved** — one decision, because it is the only one construction cannot reach: *which candidate
 sites in the march become the prizes.* That is a constraint over an N-colony by K-prize matrix of
-walking costs on asymmetric ground with lakes and borders in the way. It is scored with the engine's
-own cost model (`Contact.h`) on the finished map, and it is cheap: each colony's cost field is
-flooded once, so a move is a table lookup and the whole search costs microseconds.
+walking costs on asymmetric ground with lakes, rock and borders in the way. It is scored with the
+engine's own cost model (`Contact.h`) on the finished map, and it is cheap: each colony's cost field
+is flooded once, so a move is a table lookup.
 
 The `levelling` slider is how many moves that search gets, so its worth is measurable rather than
 asserted.
 
-### The river: a third category
+### The look
 
-Marchland uses a third approach for rivers: construct each candidate's shape, then score its
-placement. The attempted positional water targets also accepted blobs or ruled lines. A binary
-"connected channel" objective offered little guidance to those local moves; this is a limitation
-of that formulation, not proof that river topology cannot be optimized.
+Mechanics are drawn in the catalogue's canonical types and looks are composed last, so one upgraded
+look serves every seed: lush grass on the homelands, a barren collar (buildable, and it stops crops
+spreading as sand did), paths on fords, paved town cores, ridge rock with a scree skirt on ranges.
+Lakes stay shallow throughout: deep water slows swimmers and nothing here wants that.
 
-So the bed is **drawn** (a closed wandering loop across the torus, joined up and the right width by
-construction), and only its **placement is scored**: fourteen candidate beds, each rated on whether
-it keeps out of the towns, how evenly it touches the homelands, and how much of it lies in the commons. Fourteen candidates is an exhaustive loop, not an
-annealing run — reaching for a search there would be the same mistake in the other direction.
+### One landform a seed
 
-Which crossings exist splits the same way. That the country stays in one piece is an *invariant*, so
-`fordsToRejoin` guarantees it by construction; how many more fords there are beyond that minimum is
-*character*, and is what keeps the bed a landform instead of a wall.
+Each seed draws one landform for the commons, and the `landform` control pins it. A landform that
+finds no room falls through to the next in the order range, lake chain, woodland, and the fallback is
+recorded (`marchland.landform.no-room.*`).
 
-Over 120 seeds at 256×256 with four colonies, 34 cut a river and 86 did not, and none failed.
+| Landform | Construction | What it does to the middle |
+|---|---|---|
+| River | A closed wandering bed, chosen before the homelands are claimed and barred from them; both orientations and fourteen beds are rated on keeping out of the towns and touching the colonies evenly. `fordsToRejoin` keeps the country in one piece and extra fords are spread along it | A wall with crossings |
+| Mountain ranges | A contour band of the relief field in the inner commons, broken by gaps, through `wallRanges`; passes are cut at the lowest saddles and every ridge wears a scree apron | Rock to go round or through a pass; towers shoot over it |
+| Lake chain | Lakes strung along the fronts between homelands, parted by necks of land | Few, plain ways across |
+| Woodland | A belt of dense wood along the fronts | A middle that is cleared over the game rather than crossed |
 
-A seed is allowed to have no river: crowded country has nowhere to put one, and beds lying less than
-`kLeastCommonsShare` (0.45) in the commons are refused rather than run through somebody's fields,
-which would be ambient water in one larder and not another's — the inequality the water rule exists
-to prevent.
+Over 120 seeds each, every seed got a landform and none failed:
 
-**A river was thought to cost fairness. It does not, and the earlier figure was measuring a bug.**
+| 120 seeds | River | Mountain ranges | Lake chain | Woodland |
+|---|---|---|---|---|
+| 256×256, 4 colonies | 27 | 40 | 24 | 29 |
+| 128×128, 2 colonies | 32 | 35 | 24 | 29 |
+| 128×128, 4 colonies | 22 | 44 | 25 | 29 |
 
-| 120 seeds, 256×256, 4 colonies | Fairness | Worst start | Lowest seed |
-|---|---|---|---|
-| With a river (34) | 0.895 | −0.074 | 0.789 |
-| Without (86) | 0.892 | −0.104 | 0.748 |
+The draw is even, so the surplus of ranges is the river's refusals: a river is refused when barring
+its bed would cut a homeland below three quarters of its promised size.
 
-This table replaces one that read 0.871 with a river against 0.910 without, over 40 seeds, and was
-used here to argue that varied country was worth a few points of fairness. That measurement was
-taken while `strokePath` was still being asked to close the bed's loop, which drew — and scored — a
-ruler-straight reach clear across the map alongside the meander. A straight chord through the
-contested ground really is terrain one colony is nearer to than another; the meander that replaced
-it is not. Re-measured on the fixed bed over three times the seeds, a river is worth about nothing
-either way, and if anything slightly helps the worst start.
+The country stays one walkable piece under every landform, and the rope's candidates and the final
+check are measured on the finished ground, so a landform cannot leave a prize uncontested without
+the map being refused.
 
-Two things follow. The map is not trading fairness for character here, so that argument is gone.
-And a figure that justified a design decision outlived the code it was measured on, which is the
-reason these tables carry their seed counts and their date in the history.
+### Three kinds of prize
 
-Not every seed that wants a river gets one: over 40 seeds the brief asked for a river on 17 and 12
-were cut, the other 5 refused for want of room. That is the `marchland.river.no-room` fallback firing on
-just under a third of the seeds that ask, which is worth knowing when reading the split above — the
-"without a river" column is not all seeds that were never offered one.
+A mixed rope strings groves, quarries and oases in the proportion 2 : 1 : 1, starting with a grove;
+`prize-mix` pins one kind.
+
+- **Grove**: fruit, planted on every other tile so it is not a wall. Fruit grows nowhere else.
+- **Quarry**: a face of stone about twice a home's own.
+- **Oasis**: a pond in the dry march with wheat round it, which the pond keeps regrowing.
+
+The search scores how evenly the colonies contend for the whole rope and for each kind, so a colony
+that fights for as many prizes as its neighbour but for none of the groves counts as short. The
+final check reads the prizes back off the finished map (fruit, stone on unowned ground, water the
+design did not draw) and holds each kind to the same tolerance.
 
 ## What the search buys
 
-Median of 16 seeds at 256×256 with four colonies, in walking steps. *Contest* is how much nearer the
-closest colony is to a prize than the next one along — how far a prize is from being a fair fight.
-*Share* is how unevenly the colonies' walks to the whole rope come out.
+Median of 16 seeds, in walking steps. *Contest* is how much nearer the closest colony is to a prize
+than the next one along. *Share* is how unevenly the colonies' walks to the whole rope come out.
+Each cell is dealt → solved.
 
-| levelling | contest | share |
-|---|---|---|
-| 0 (dealt at random) | 32 → 32 | 18 → 18 |
-| 20 | 32 → 5 | 18 → 1 |
-| 50 | 32 → 4 | 18 → 1 |
-| 100 (default) | 32 → 3 | 18 → 1 |
+| levelling | 256×256, 4: contest | share | 128×128, 4: contest | share | 128×128, 2: contest | share |
+|---|---|---|---|---|---|---|
+| 0 (dealt at random) | 8 → 8 | 15.5 → 15.5 | 8 → 8 | 8.5 → 8.5 | 8 → 8 | 3 → 3 |
+| 20 | 8 → 6 | 15.5 → 0 | 8 → 3 | 8.5 → 0 | 8 → 1 | 3 → 0 |
+| 50 | 8 → 5 | 15.5 → 0 | 8 → 3 | 8.5 → 0 | 8 → 0 | 3 → 0 |
+| 100 (default) | 8 → 3 | 15.5 → 0 | 8 → 2 | 8.5 → 0 | 8 → 0 | 3 → 0 |
 
-A rope dealt and left alone missed the contest bar on **16 seeds out of 16**. The search is not
-polish on this map; it is what makes the map possible. Both figures are recorded in the telemetry of
-every map the generator makes, so any seed carries its own before-and-after.
+The dealt contest is lower than revision 4's 32 because only contested ground is a candidate at all;
+what the search now buys is mostly the share: who gets to fight for how much.
 
-Canonical start quality is 0.856 fairness / 0.006 worst-colony fitness, against Savannah's
-0.940/0.392 and Watershed's 0.824/0.155. That model measures advantage in the *starting economy*,
-and Marchland deliberately moves the map's contested value out of the homelands and onto the rope, which
-the model does not weigh. The homelands target similar ground and lake budgets with the same opening kit, but their
-finished economies can differ. A historical map gave its four colonies 209–388 wheat, 100–275 wood and 839–1067
-building sites each.
+The search counts contenders twice, within the contest margin and within the final check's wider
+tolerance. Counting only the first, a rope it called level was refused by the check on a quarter of
+seeds with eight colonies on 128×128.
+
+The homelands have equal area, a lake sized alike and the same opening kit, but their finished
+economies can differ. Growth potential within 48 steps of a swarm (`growth_potential.c`, 8 seeds)
+is level with revision 4: 108 against 112 at 256×256 with four colonies, 153 against 142 at 128×128
+with two, 123 against 130 at 128×128 with four. Within 24 steps it is 39 against 46, 44 against 46
+and 34 against 31: a little lower where the paved town core takes the nearest ground.
 
 ## Envelope
 
-Swept over seven shapes (64² to 512², plus 64×256, 512×128 and 128×512) against 2–8 colonies, four
-seeds a cell: every one of the 196 attempts either produced a valid map or was **refused up front
-with a reason**. No combination generates a map and then fails its own validator. Refused up front:
+Swept over seven shapes (64², 128², 256², 512², 64×256, 512×128, 128×512) against 2–8 colonies, four
+seeds a cell: of 196 attempts 171 made a valid map, 24 were refused up front and one failed late
+(64×256 with three colonies, one seed, the rope not shared out). Refused up front:
 
 - fewer than two colonies (a march needs a country on each side);
-- fewer than 3000 tiles of map per colony;
-- maps longer than 2:1 with fewer than six colonies — too few to ring a long map, so the fronts come
-  out lopsided and no arrangement of prizes shares the rope out. Every seed tried failed, so it is
-  refused rather than retried.
+- fewer than 2000 tiles of map per colony.
 
-That floor was 2600 and was too low, which the sweep caught: 128×128 with six colonies (2730 tiles
-each) passed the check and then failed late on two thirds of seeds, almost always a homeland with no
-water beside it to regrow a crop from. Measured per cell at ten to twelve seeds, the late-failure
-rate runs about two thirds at 2730 tiles a colony and four fifths at 2978, against nought to a third
-at 3276 — so the floor now sits between them, and the cells above it are back to the ordinary rate
-the lobby's retries cover.
+Revision 4 needed 3000 tiles a colony and refused maps longer than 2:1 with fewer than six colonies.
+What moved the floor, each found by a failing sweep:
+
+- **Homes spread by the distance the homelands are claimed by.** Spread by the walk, two colonies
+  could land a lake's width apart; one crowded colony's claim then set every homeland's size (66
+  tiles against a promised 3343 on one seed with eight colonies).
+- **Home quarries kept wholly on the homeland.** A clump seeded at the edge of a small homeland
+  spilled into the march, where stone is a prize only its owner reaches first.
+- **Home lakes and swarm depths in proportion to the homeland**, with a stamped pond as the last
+  resort.
+
+Measured at 12 to 36 seeds a cell, 2048 tiles a colony (64×64 with two, 128×64 with four, 128×128
+with eight) made a valid map on every seed; 1820 (128×128 with nine) on eight of twelve, short of
+water again. Long maps with two to four colonies (512×128, 128×512, 256×64, 64×512) passed twelve
+seeds of twelve.
 
 ## What the controls do
 
 Every value of every control, eight seeds each at 256×256 with four colonies, plus both extremes on
-a small, a large and a rectangular map — 833 maps. Each control was given a claim to answer, and the
-claim checked as a rank correlation against the value:
+a small, a large and a rectangular map: 925 maps, 923 valid. The two failures were 512×512 with six
+colonies at `prizes` 12 and at `wood-amount` 300, the rope not shared out. Each control was given a
+claim to answer, checked as a rank correlation against the value:
 
 | Control | What it should move | ρ | Range |
 | --- | --- | --- | --- |
 | `prizes` | prizes strung on the rope | +1.00 | 2 → 12 |
-| `march` | tiles of no-man's land | +1.00 | 30,865 → 34,527 |
-| `march` | largest finished homeland | −1.00 | 7,805 → 7,416 |
-| `levelling` | how unevenly the rope's walks are shared | −0.80 | 15.9 → 0.0 |
-| `lakes` | water share | +1.00 | 1.0% → 19.9% |
-| `wheat-amount` | wheat tiles | +1.00 | 88 → 31,361 |
-| `wood-amount` | wood tiles | +1.00 | 72 → 18,447 |
-| `stone-amount` | stone tiles | +0.86 | 49 → 106 |
-| `fruit-amount` | fruit tiles | +0.97 | 1.6 → 59.4 |
+| `march` | tiles of no-man's land | +0.90 | 27,472 → 43,119 |
+| `march` | largest finished homeland | −0.93 | 8,279 → 3,692 |
+| `levelling` | how unevenly the rope's walks are shared | −0.63 | 16.5 → 0.0 |
+| `lakes` | water share | +0.94 | 2.7% → 26.2% |
+| `wheat-amount` | wheat tiles | +0.94 | 88 → 27,265 |
+| `wood-amount` | wood tiles | +0.89 | 72 → 18,273 |
+| `stone-amount` | stone tiles | +1.00 | 45 → 187 |
+| `fruit-amount` | fruit tiles | +1.00 | 3 → 135 |
 
 ![What each Marchland control does](images/constraint-solved/marchland-controls.png)
 
-Two honest caveats on that picture. `march` and `prizes` are near-invisible in a 256-pixel preview
-even though the table shows both moving — the march widens by about 12 per cent across its whole
-range, since the control sets a *minimum* gap that territory growth has usually already exceeded.
-And `stone` and `fruit` scale a small radius, so a thirteen-step slider lands on four or five
-distinct groves; they move, but in steps rather than smoothly. `lakes` and `levelling` are the two
-that change what the map is.
+`march` sets the middle of the range a seed draws its homeland share from, so it is the size of the
+commons rather than a minimum gap: the no-man's land grows by 57 per cent across the slider, against
+12 per cent in revision 4. Prizes are planted by count rather than to a radius, so every step of
+`stone-amount` and `fruit-amount` is a different map; in revision 4 thirteen steps landed on four
+or five. The resource controls preserve the opening kit, and at zero a prize keeps one deposit
+rather than vanishing.
 
-The resource controls preserve the opening kit. At zero, the prize grove and quarry radii
-shrink to a single-cell footprint rather than removing the prizes. Small integer radii make
-intermediate percentage steps approximate.
+`levelling` at 0 turns the rope search off outright, and the finished-world check is relaxed to
+match, because a map that was never promised a level rope is not a broken one.
 
-`levelling` at 0 turns the rope search off outright: the search makes no proposals, the rope's cost
-stays at 131 against 8.2 at full levelling, and the finished-world check is relaxed to match,
-because a map that was never promised a level rope is not a broken one.
+![Marchland landforms and seeds](images/constraint-solved/marchland-seeds.png)
 
 ## Cost and limits
 
-- About 1 s at 256×256 with four colonies; the rope search itself is a negligible part of that.
+- About 0.1 s at 256×256 with four colonies and 0.5 s at 512×512 with eight, on a perf build.
 - **Not promised**: equal expansion room, equal defensibility, or equal starting economy beyond the
-  equal ground, lake and kit each colony is built with.
-- Two colonies on a 2:1 map occasionally find too little contested ground for a full rope; the map
-  then strings a shorter one, and on rare seeds refuses. The lobby's retries cover it.
+  equal area, lake and kit each colony is built with.
+- Small crowded maps draw fewer rivers: a bed has to clear every homeland.
+- A lake chain follows the fronts between homelands, and on a small map with four colonies the
+  fronts are short and straight, so the chain can read as ruled.
+
+## Play test against revision 4
+
+Revision 5 against the revision-4 build, each on its own six maps (seeds 2001 to 2006) at 128×128,
+with `tools.tournaments`: Nicowar, Cortex, Cabino and Maxima, every duel pairing from both starts and
+both team slots (144 games a revision), and four-way games in four seatings on each of four
+rotations (96 a revision). Games stop at a 95 per cent win probability; scores are the adjusted
+win-probability trajectory score. *Start bias* is how far a start's mean score, over games that give
+every AI that start equally, lies from an even share; the interval resamples maps.
+
+| | Revision 4 | Revision 5 |
+|---|---|---|
+| Duels: start bias (even share 0.50) | 0.076 [0.050, 0.098] | 0.082 [0.068, 0.097] |
+| Duels: swapped pairs won by the same AI / by the same start | 55 / 14 | 57 / 13 |
+| Duels: median length, ticks | 27,650 | 24,866 |
+| Duels: units and buildings a colony at the end | 120 / 24 | 120 / 24 |
+| Four-way: start bias (even share 0.25) | 0.026 [0.015, 0.039] | 0.034 [0.021, 0.052] |
+| Four-way: median length, ticks | 46,082 | 39,938 |
+| Four-way: games reaching the 90,000-tick cap | 10 of 96 | 17 of 96 |
+| Four-way: units and buildings a colony at the end | 82 / 19 | 85 / 20 |
+
+The two revisions are not told apart by this: every interval overlaps, the AIs rank the same on
+both (Maxima far ahead) and they build the same economy. So the new middle costs the AIs nothing
+measurable in fairness or economy, and it is not shown to help them either. Six maps a revision is
+a small sample, the AIs do not play for prizes or passes as a person would, and whether prizes
+change hands is not something the results record.
 
 ## What has not been done
 
-- The tournament above is AI-only (`nicowar` in every slot), 128×128, four colonies, 6 maps. It is
-  not enough to certify fairness, and says nothing about other AIs or other sizes.
-- The river's effect on play is entirely unmeasured. It is a wall with fords across the middle of
-  the contested ground, which is exactly the kind of change that reads fine statically and alters
-  how a game actually goes; whether two fords per colony is the right number is a guess constrained
-  only by the rope check, not by anyone playing across one.
-- The fairness cost above is static scoring only; whether a river makes a game *better* is exactly
-  the question no measurement here answers.
-- No human play, so whether the rope actually produces back-and-forth — the thing the map is named
-  for — is untested.
-- Map fingerprints checked on macos-arm64 only; this generator uses floating-point scoring throughout
-  and cross-platform identity is not promised.
+- No human play, so whether the rope produces back-and-forth, and whether each landform makes a
+  better middle, is untested beyond the AI games above.
+- The number of passes and fords is constrained only by the rope check, not by anyone playing
+  across them.
+- Map fingerprints checked on macos-arm64 only; this generator uses floating-point scoring
+  throughout and cross-platform identity is not promised.
 
 ## Implementation source
 

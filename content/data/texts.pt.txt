@@ -2832,6 +2832,16 @@ Prémios na corda
 Largura da terra de ninguém
 [Levelling]
 Nivelamento
+[Landform]
+Relevo
+[Lake chain]
+Cadeia de lagos
+[Prize mix]
+Mistura de prémios
+[Groves]
+Bosques
+[Quarries]
+Pedreiras
 [A march needs a country on each side; use at least two colonies.]
 Uma terra de ninguém precisa de um país de cada lado; use pelo menos duas colónias.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

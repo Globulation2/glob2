@@ -2832,6 +2832,16 @@ Præmier på tovet
 Grænselandets bredde
 [Levelling]
 Udjævning
+[Landform]
+Landskabsform
+[Lake chain]
+Søkæde
+[Prize mix]
+Præmieblanding
+[Groves]
+Lunde
+[Quarries]
+Stenbrud
 [A march needs a country on each side; use at least two colonies.]
 Et grænseland kræver et land på hver side; brug mindst to kolonier.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

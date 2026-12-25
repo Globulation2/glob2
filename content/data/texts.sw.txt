@@ -2810,6 +2810,16 @@ Zawadi kwenye mpaka
 Upana wa ukanda wa mpaka
 [Levelling]
 Kusawazisha
+[Landform]
+Umbo la ardhi
+[Lake chain]
+Mfululizo wa maziwa
+[Prize mix]
+Mchanganyiko wa zawadi
+[Groves]
+Vijisitu
+[Quarries]
+Machimbo
 [A march needs a country on each side; use at least two colonies.]
 Ukanda wa mpaka unahitaji nchi kila upande; tumia angalau makazi mawili.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

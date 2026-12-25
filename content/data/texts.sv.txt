@@ -2832,6 +2832,16 @@ Priser på repet
 Gränslandets bredd
 [Levelling]
 Utjämning
+[Landform]
+Terrängform
+[Lake chain]
+Sjökedja
+[Prize mix]
+Prisblandning
+[Groves]
+Dungar
+[Quarries]
+Stenbrott
 [A march needs a country on each side; use at least two colonies.]
 Ett gränsland behöver ett land på var sida; använd minst två kolonier.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

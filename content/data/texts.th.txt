@@ -2810,6 +2810,16 @@ HP ≤25/50/75%
 ความ​กว้าง​แนว​ชายแดน
 [Levelling]
 การ​ปรับระดับ
+[Landform]
+ลักษณะ​ภูมิประเทศ
+[Lake chain]
+แนว​ทะเลสาบ
+[Prize mix]
+ส่วนผสม​ของ​รางวัล
+[Groves]
+สวน​ผลไม้
+[Quarries]
+เหมือง​หิน
 [A march needs a country on each side; use at least two colonies.]
 แนว​ชายแดน​ต้อง​มี​ดินแดน​อยู่​ทั้งสอง​ฝั่ง ใช้​อาณานิคม​อย่าง​น้อย​สอง​แห่ง
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

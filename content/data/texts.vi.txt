@@ -2832,6 +2832,16 @@ Phần thưởng trên dây
 Độ rộng vùng biên
 [Levelling]
 San đều
+[Landform]
+Dạng địa hình
+[Lake chain]
+Chuỗi hồ
+[Prize mix]
+Cơ cấu phần thưởng
+[Groves]
+Lùm cây
+[Quarries]
+Mỏ đá
 [A march needs a country on each side; use at least two colonies.]
 Vùng biên cần một xứ sở ở mỗi bên; hãy dùng ít nhất hai thuộc địa.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

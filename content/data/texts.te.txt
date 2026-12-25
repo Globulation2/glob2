@@ -2810,6 +2810,16 @@ HP ≤ 25/50/75 %
 సరిహద్దు ప్రాంతం వెడల్పు
 [Levelling]
 సమతలం చేయడం
+[Landform]
+భూస్వరూపం
+[Lake chain]
+సరస్సుల గొలుసు
+[Prize mix]
+బహుమతుల మిశ్రమం
+[Groves]
+తోటలు
+[Quarries]
+క్వారీలు
 [A march needs a country on each side; use at least two colonies.]
 సరిహద్దు ప్రాంతానికి ఇరువైపులా ఒక్కో దేశం అవసరం; కనీసం రెండు కాలనీలను ఎంచుకోండి.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

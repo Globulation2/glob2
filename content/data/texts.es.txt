@@ -2832,6 +2832,16 @@ Premios en la cuerda
 Anchura de la tierra de nadie
 [Levelling]
 Nivelación
+[Landform]
+Relieve
+[Lake chain]
+Cadena de lagos
+[Prize mix]
+Mezcla de premios
+[Groves]
+Arboledas
+[Quarries]
+Canteras
 [A march needs a country on each side; use at least two colonies.]
 Una tierra de nadie necesita un país a cada lado; usa al menos dos colonias.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

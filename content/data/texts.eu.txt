@@ -2832,6 +2832,16 @@ Sariak sokan
 Mugaldearen zabalera
 [Levelling]
 Berdintzea
+[Landform]
+Erliebea
+[Lake chain]
+Aintzira-katea
+[Prize mix]
+Sarien nahasketa
+[Groves]
+Baso txikiak
+[Quarries]
+Harrobiak
 [A march needs a country on each side; use at least two colonies.]
 Mugaldeak alde bakoitzean herrialde bat behar du; erabili gutxienez bi kolonia.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

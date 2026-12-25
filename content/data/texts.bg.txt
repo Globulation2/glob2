@@ -2810,6 +2810,16 @@ HP ≤25/50/75%
 Ширина на пограничната зона
 [Levelling]
 Изравняване
+[Landform]
+Форма на релефа
+[Lake chain]
+Верига от езера
+[Prize mix]
+Състав на наградите
+[Groves]
+Горички
+[Quarries]
+Кариери
 [A march needs a country on each side; use at least two colonies.]
 Пограничната зона изисква земя от всяка страна; използвайте поне две колонии.
 [Too many colonies for this map to give each a homeland; use a bigger map or fewer colonies.]

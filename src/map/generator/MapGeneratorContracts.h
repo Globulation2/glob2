@@ -1818,7 +1818,7 @@ inline void marchlandContracts()
 {
 	const auto &definition =
 		GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("marchland"));
-	REQUIRE((definition.legacyId == 61 && definition.revision == 4));
+	REQUIRE((definition.legacyId == 61 && definition.revision == 5));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("prizes") == 6 && request.option("march") == 16 &&
@@ -1850,39 +1850,73 @@ inline void marchlandContracts()
 		Game g(nullptr);
 		REQUIRE(service.generate(g, make(dimensions.first, dimensions.second, 6, 31001)));
 	}
-	// A long map needs a ring of colonies rather than a line of them, and gets one.
+	// Long maps, with a ring of colonies or with a line of them: revision 4 refused the line.
 	for (auto dimensions : {std::pair{7, 9}, std::pair{9, 7}})
-		for (int teams : {8, 12})
+		for (int teams : {2, 4, 8, 12})
 		{
 			Game g(nullptr);
 			REQUIRE(service.generate(g, make(dimensions.first, dimensions.second, teams, 31001)));
 		}
+	// The small ranked sizes, and the most colonies the smallest of them takes.
+	for (int teams : {2, 4, 8})
+		for (std::uint32_t seed : {31001u, 31002u})
+		{
+			Game g(nullptr);
+			REQUIRE(service.generate(g, make(7, 7, teams, seed)));
+		}
 	{
-		// A rope needs two ends, a homeland needs room, and a long map needs enough colonies to
-		// ring it: all three are refused up front rather than failing seed after seed.
+		Game small(nullptr);
+		REQUIRE(service.generate(small, make(6, 6, 2, 31001)));
+	}
+	{
+		// A rope needs two ends and a homeland needs room: both are refused up front rather than
+		// failing seed after seed.
 		Game solo(nullptr);
 		REQUIRE(service.generate(solo, make(8, 8, 1, 7)).error == GenerationError::InvalidRequest);
 		REQUIRE(solo.teamsCount() == 0);
 		Game crowded(nullptr);
 		REQUIRE(service.generate(crowded, make(7, 7, 12, 7)).error ==
 			   GenerationError::InvalidRequest);
-		Game strung(nullptr);
-		REQUIRE(service.generate(strung, make(7, 9, 4, 7)).error ==
-			   GenerationError::InvalidRequest);
 	}
-	// A river is character, not structure: some seeds cut one and some do not, and a seed that does
-	// is still a country every colony can cross. The bed is drawn and only its placement scored, so
-	// what is checked here is the placement's two promises - that it keeps out of every town, and
-	// that it is forded more often than bare connectivity would need. Crossed only where it must
-	// be, the bed walls the march off and the rope stops being contestable, which is the failure
-	// this map's own rope check caught at 512x512.
+	const auto landformOf = [](const auto &result)
 	{
-		int withRiver = 0, without = 0;
+		std::string landform;
+		for (const auto &record : result.telemetry.records())
+			if (record.key == "marchland.landform")
+				landform = std::get<std::string>(record.value);
+		return landform;
+	};
+	// One landform a seed, drawn from four, and the draw is genuinely a draw: several of them turn
+	// up over a handful of seeds. A river is still a country every colony can cross. The bed is
+	// drawn and only its placement scored, so what is checked is the placement's two promises -
+	// that it keeps out of every town, and that it is forded more often than bare connectivity
+	// would need. Crossed only where it must be, the bed walls the march off and the rope stops
+	// being contestable, which is the failure this map's own rope check caught at 512x512.
+	{
+		std::set<std::string> seen;
 		for (std::uint32_t seed : {9002u, 9009u, 9013u, 9016u, 9024u, 9001u, 9006u, 9012u})
 		{
 			Game g(nullptr);
 			const auto result = service.generate(g, make(8, 8, 4, seed), true);
 			REQUIRE(result);
+			seen.insert(landformOf(result));
+		}
+		REQUIRE((seen.size() >= 3 && !seen.count("")));
+	}
+	// Pinned, each landform is the one the map gets where there is room for it, and a pinned river
+	// keeps its promises.
+	{
+		const char *names[] = {"", "river", "range", "lake-chain", "forest-belt"};
+		for (int landform = 1; landform <= 4; ++landform)
+		{
+			D r = make(8, 8, 4, 9002);
+			r.options["landform"] = landform;
+			Game g(nullptr);
+			const auto result = service.generate(g, r, true);
+			REQUIRE(result);
+			REQUIRE(landformOf(result) == names[landform]);
+			if (landform != 1)
+				continue;
 			// Counts are recorded as integers and residuals as doubles, so read either.
 			const auto number = [](const auto &record)
 			{
@@ -1900,17 +1934,35 @@ inline void marchlandContracts()
 				if (record.key == "marchland.river.bed.town.residual")
 					town = number(record);
 			}
-			if (tiles < 0)
-			{
-				++without;
-				REQUIRE(fords < 0); // nothing is forded where nothing was cut
-				continue;
-			}
-			++withRiver;
 			REQUIRE((tiles > 0 && town == 0 && fords >= 4));
 		}
-		// Both outcomes happen, so the emphasis is genuinely a draw and not a constant.
-		REQUIRE((withRiver > 0 && without > 0));
+	}
+	// The rope carries three kinds of prize when mixed, and one kind when the lobby pins it.
+	{
+		const auto strung = [&](int mix)
+		{
+			D r = make(8, 8, 4, 401);
+			r.options["prize-mix"] = mix;
+			Game g(nullptr);
+			const auto result = service.generate(g, r, true);
+			REQUIRE(result);
+			std::array<int, 3> count{0, 0, 0};
+			const char *keys[] = {"marchland.rope.strung.grove", "marchland.rope.strung.quarry",
+								  "marchland.rope.strung.oasis"};
+			for (const auto &record : result.telemetry.records())
+				for (int kind = 0; kind < 3; ++kind)
+					if (record.key == keys[kind])
+						count[kind] = int(std::get<std::int64_t>(record.value));
+			return count;
+		};
+		const auto mixed = strung(0);
+		REQUIRE((mixed[0] > 0 && mixed[1] > 0 && mixed[2] > 0));
+		for (int kind = 0; kind < 3; ++kind)
+		{
+			const auto pinned = strung(kind + 1);
+			REQUIRE(pinned[kind] > 0);
+			REQUIRE(pinned[(kind + 1) % 3] + pinned[(kind + 2) % 3] == 0);
+		}
 	}
 	// Fruit grows on the rope and nowhere else, which is what makes the rope worth pulling, and
 	// every colony's own quarry and lake are guaranteed whatever the sliders say.
@@ -1965,8 +2017,8 @@ inline void marchlandContracts()
 	REQUIRE(unsolved.second == unsolved.first); // no moves: the rope is where chance left it
 	REQUIRE(solved.second * 4 < solved.first);  // searched: a fraction of the spread it started with
 	puts("PASS Marchland: envelope and refusals, fruit only on the rope, guaranteed home lake and quarry, "
-		 "levelling measurably shares the rope out, rivers drawn on some seeds and forded on all "
-		 "of them");
+		 "levelling measurably shares the rope out, one landform a seed, a pinned river forded, "
+		 "three kinds of prize on the rope");
 }
 
 inline void combContracts()
