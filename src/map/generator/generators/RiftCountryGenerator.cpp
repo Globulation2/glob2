@@ -3,6 +3,7 @@
 #include "Drawing.h"
 #include "GenerationContext.h"
 #include "GenerationWorld.h"
+#include "Growth.h"
 #include "Geometry.h"
 #include "Grid.h"
 #include "Homes.h"
@@ -18,6 +19,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <iterator>
 #include <numeric>
 #include <string>
 #include <vector>
@@ -86,10 +88,19 @@ double homeMeadow(double homeRadius) { return std::max(kHomeMeadow * homeRadius,
 constexpr int kHomeWheat = 56, kHomeWood = 20, kHomeStone = 2;
 // How far a tile is read from itself, so seams wander: tiles at the reference plate size.
 constexpr double kWander = 14.0;
+constexpr double kBend = 12.0;
 constexpr double kFray = 3.0;
 constexpr int kSmallestPitch = 40;
 constexpr int kPlatesPerColony = 3;
 constexpr int kSmallestHome = 12;
+// How many times the homes and seams are dealt, to keep the most even deal.
+constexpr int kDeals = 24;
+// Tarns for the drier homes: how far round a home its crops' regrowth is measured, the
+// widest a tarn is dug, and how many a home may be given.
+constexpr int kFertilityReach = 28;
+constexpr double kWidestTarn = 8.0;
+constexpr double kFertilityPerTile = 20.0; // what a tile of deep water adds to that measure
+constexpr int kTarnsPerHome = 3;
 
 bool walkable(Kind k) { return k == kOpen || k == kGlacier || k == kCauseway; }
 bool isBlocked(Kind k) { return k == kColumns || k == kLava || k == kFissure || k == kCauseway; }
@@ -257,9 +268,22 @@ bool dealSeams(Layout &L, GenerationContext &context)
 	// The rest by weight.
 	constexpr Kind kRest[] = {kGlacier, kGlacier, kGlacier, kColumns, kColumns, kColumns, kFjord,
 							  kFjord,   kFjord,   kLava,    kLava,    kOpen,    kOpen,    kOpen};
+	// A fjord waters the crops for a long way round it, so a second one beside a home would
+	// hand that colony twice its rivals' harvest: the seams that meet a home plate's corners
+	// are never fjords of the neutral country's own.
+	std::vector<unsigned char> besideHome(g.corners.size(), 0);
+	for (int home : L.homePlate)
+		for (int e : g.cells[home].edges)
+			for (int c : g.edges[e].corners)
+				besideHome[c] = 1;
 	for (int e = 0; e < edges; ++e)
 		if (L.kindOfEdge[e] == kNone)
+		{
 			L.kindOfEdge[e] = kRest[context.bounded("rift-country-seams", std::size(kRest))];
+			if (L.kindOfEdge[e] == kFjord &&
+				(besideHome[g.edges[e].corners[0]] || besideHome[g.edges[e].corners[1]]))
+				L.kindOfEdge[e] = kOpen;
+		}
 	// Every plate can be walked to: join the walking graph's pieces through neutral seams, a
 	// fissure by bridging it and anything else by freezing it.
 	std::vector<int> parent(g.cellCount());
@@ -291,8 +315,17 @@ bool dealSeams(Layout &L, GenerationContext &context)
 	return true;
 }
 
-// One layout at a given calm: 0 warps the plates and their seams in full, 1 by half and 2 leaves
-// the plates regular, which gives every home the most room a plate of this pitch can.
+template <typename Passes>
+bool crosses(const Layout &L, int e, std::vector<int> &stamp, int mark, Passes passes);
+
+// One layout at a given calm. 0 warps the plates and their seams in full. Each step after it
+// straightens the seams further, twice over at each strength because every attempt draws afresh,
+// and keeps the plates irregular; only the last two calm the plates too, and the very last leaves
+// them regular, which gives every home the most room a plate of this pitch can.
+constexpr double kEase[] = {1.0, 0.6, 0.6, 0.35, 0.35, 0.2, 0.2, 0.1, 0.0};
+// How far the plates' corners move at each calm.
+constexpr double kWarp[] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 0.0};
+constexpr int kCalmest = int(std::size(kEase)) - 1;
 Layout attempt(const GenerationRequest &request, GenerationContext &context, int calm)
 {
 	const RiftCountryOptions o(request);
@@ -326,39 +359,102 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 	Tessellation &g = L.g;
 	L.pitch = t.w / g.columns;
 	const double scale = std::clamp((L.pitch - 16) / 48.0, 0.5, 1.1);
-	const double ease = calm == 0 ? 1.0 : calm == 1 ? 0.5 : 0.0;
+	const double ease = kEase[calm];
 	const std::vector<unsigned char> allEdges(g.edges.size(), 1);
-	if (calm < 2)
-		warpCorners(g, warpLimit(g), allEdges, 2 * int(kFissureHalf) + 4, L.pitch / (calm ? 10 : 5),
+	if (calm < kCalmest)
+		warpCorners(g, int(warpLimit(g) * kWarp[calm]), allEdges, 2 * int(kFissureHalf) + 4, L.pitch / 5,
 					context, "rift-country-warp");
 
-	// Homes: plates spread as far apart as the tiling allows, then dealt to the colonies.
+	// Homes: plates spread as far apart as the tiling allows, then dealt to the colonies, and the
+	// seams dealt round them. A colony that stands nearer its rivals than they stand to each
+	// other is the one they all reach first, so the deal is drawn many times and the one kept in
+	// which every colony's walk to its rivals, plate to plate over the seams that can be walked,
+	// is most alike.
 	{
-		std::vector<int> chosen{int(context.bounded("rift-country-homes", std::uint32_t(g.cellCount())))};
-		while (int(chosen.size()) < teams)
+		const auto spacing = [&]()
 		{
-			int best = -1;
-			long long bestGap = -1;
-			for (int c = 0; c < g.cellCount(); ++c)
+			const int cells = g.cellCount();
+			std::vector<double> means, nears;
+			for (int home : L.homePlate)
 			{
-				long long gap = -1;
-				for (int h : chosen)
-					gap = gap < 0 ? g.distance2(c, h) : std::min(gap, g.distance2(c, h));
-				if (gap > bestGap)
+				std::vector<double> far(cells, 1e18);
+				far[home] = 0;
+				for (bool moved = true; moved;)
 				{
-					bestGap = gap;
-					best = c;
+					moved = false;
+					for (size_t e = 0; e < g.edges.size(); ++e)
+					{
+						if (!walkable(Kind(L.kindOfEdge[e])))
+							continue;
+						const int a = g.edges[e].cells[0], b = g.edges[e].cells[1];
+						const double step = std::sqrt(double(g.distance2(a, b)));
+						if (far[a] + step < far[b])
+							far[b] = far[a] + step, moved = true;
+						if (far[b] + step < far[a])
+							far[a] = far[b] + step, moved = true;
+					}
 				}
+				double sum = 0, near = 1e18;
+				for (int rival : L.homePlate)
+					if (rival != home)
+						sum += far[rival], near = std::min(near, far[rival]);
+				means.push_back(sum);
+				nears.push_back(near);
 			}
-			chosen.push_back(best);
+			const auto spread = [](const std::vector<double> &v)
+			{
+				const auto [low, high] = std::minmax_element(v.begin(), v.end());
+				return *high > 0 ? (*high - *low) / *high : 0.0;
+			};
+			return spread(means) + 0.5 * spread(nears);
+		};
+		Layout best;
+		double bestSpacing = -1;
+		for (int draw = 0; draw < kDeals; ++draw)
+		{
+			std::vector<int> chosen{int(context.bounded("rift-country-homes", std::uint32_t(g.cellCount())))};
+			while (int(chosen.size()) < teams)
+			{
+				int pick = -1;
+				long long pickGap = -1;
+				for (int c = 0; c < g.cellCount(); ++c)
+				{
+					long long gap = -1;
+					for (int h : chosen)
+						gap = gap < 0 ? g.distance2(c, h) : std::min(gap, g.distance2(c, h));
+					if (gap > pickGap)
+					{
+						pickGap = gap;
+						pick = c;
+					}
+				}
+				chosen.push_back(pick);
+			}
+			L.homePlate = chosen;
+			dealStarts(context, L.homePlate, "rift-country-deal");
+			L.sharedSides.clear();
+			L.joins = 0;
+			if (!dealSeams(L, context))
+				continue;
+			const double found = teams > 1 ? spacing() : 0;
+			if (bestSpacing < 0 || found < bestSpacing)
+			{
+				bestSpacing = found;
+				best.homePlate = L.homePlate;
+				best.kindOfEdge = L.kindOfEdge;
+				best.sharedSides = L.sharedSides;
+				best.joins = L.joins;
+			}
 		}
-		L.homePlate = chosen;
-		dealStarts(context, L.homePlate, "rift-country-deal");
-	}
-	if (!dealSeams(L, context))
-	{
-		L.failure = "Too many colonies for this map; use a bigger map or fewer colonies.";
-		return L;
+		if (bestSpacing < 0)
+		{
+			L.failure = "Too many colonies for this map; use a bigger map or fewer colonies.";
+			return L;
+		}
+		L.homePlate = best.homePlate;
+		L.kindOfEdge = best.kindOfEdge;
+		L.sharedSides = best.sharedSides;
+		L.joins = best.joins;
 	}
 
 	// Rasterize. Every tile is read at a gently warped copy of itself, so seams wander instead of
@@ -372,13 +468,16 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 		for (const SubtilePoint &p : g.outline(c))
 			outlines[c].push_back(tilePoint(p));
 	}
-	// Two scales: a long drift that bends whole borders and a short one that frays them.
+	// Three scales: a long drift that bows whole borders, a middle one that bends them along their
+	// length, and a short one that frays them.
+	const std::vector<int> bendX = periodicNoise(t.w, t.h, 36, context.stream("rift-country-bend"));
+	const std::vector<int> bendY = periodicNoise(t.w, t.h, 36, context.stream("rift-country-bend"));
 	const std::vector<int> driftX = periodicNoise(t.w, t.h, 96, context.stream("rift-country-wander"));
 	const std::vector<int> driftY = periodicNoise(t.w, t.h, 96, context.stream("rift-country-wander"));
 	const std::vector<int> frayX = periodicNoise(t.w, t.h, 32, context.stream("rift-country-wander"));
 	const std::vector<int> frayY = periodicNoise(t.w, t.h, 32, context.stream("rift-country-wander"));
-	const std::vector<int> breath = periodicNoise(t.w, t.h, 20, context.stream("rift-country-breath"));
-	const double wander = kWander * scale * ease, fray = kFray * scale * (0.5 + 0.5 * ease);
+	const std::vector<int> breath = periodicNoise(t.w, t.h, 36, context.stream("rift-country-breath"));
+	const double wander = kWander * scale * ease, bend = kBend * scale * ease, fray = kFray * scale * (0.5 + 0.5 * ease);
 	const double glacierHalf = 0.5 * o.glacierWidth * scale;
 	const auto halfWidth = [&](Kind k)
 	{
@@ -407,8 +506,10 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 		{
 			const int i = t.at(x, y);
 			const double qx = x + 0.5 + wander * (driftX[i] / 32767.5 - 1) +
+							  bend * (bendX[i] / 32767.5 - 1) +
 							  fray * (frayX[i] / 32767.5 - 1);
 			const double qy = y + 0.5 + wander * (driftY[i] / 32767.5 - 1) +
+							  bend * (bendY[i] / 32767.5 - 1) +
 							  fray * (frayY[i] / 32767.5 - 1);
 			const int c = labels[t.at(int(std::floor(qx)), int(std::floor(qy)))];
 			L.plateOf[i] = c;
@@ -418,14 +519,15 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 			py -= t.h * std::round(py / t.h);
 			px += centres[c].x;
 			py += centres[c].y;
-			const double swell = 0.85 + 0.3 * breath[i] / 65535.0;
+			const double swell = 0.65 + 0.7 * breath[i] / 65535.0;
 			const auto &outline = outlines[c];
 			const auto &sides = g.cells[c].edges;
 			for (size_t s = 0; s < sides.size(); ++s)
 			{
 				const Kind kind = Kind(L.kindOfEdge[sides[s]]);
 				const ShapePoint a = outline[s], b = outline[(s + 1) % outline.size()];
-				const double reach = halfWidth(kind) * (kind == kColumns ? 1.0 : swell);
+				// Columns keep a tower's reach and fjords an even share of water: neither breathes.
+				const double reach = halfWidth(kind) * (kind == kColumns || kind == kFjord ? 1.0 : swell);
 				if (pointToSegment(px, py, a.x, a.y, b.x, b.y) < reach && kind > L.kindAt[i])
 				{
 					L.kindAt[i] = kind;
@@ -452,13 +554,14 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 		}
 
 	// The wander can pinch a seam thin, and a seam that blocks is drawn only where whole 2x2 blocks
-	// of it stand: every blocking tile takes the open land touching it, so a seam is three tiles
-	// through at its narrowest and never parts.
+	// of it stand: every blocking tile takes the passable tiles touching it, so a seam is three tiles
+	// through at its narrowest and never parts. It takes ice and water the same way, where it ends
+	// against a glacier or a fjord.
 	{
 		std::vector<int> grown, source(t.size(), -1);
 		for (int i = 0; i < t.size(); ++i)
 		{
-			if (L.kindAt[i] != kNone)
+			if (isBlocked(Kind(L.kindAt[i])) || L.bridge[i])
 				continue;
 			int from = -1;
 			for (int dy = -1; dy <= 1; ++dy)
@@ -508,8 +611,20 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 				}
 		}
 		L.shown.assign(g.edges.size(), 0);
+		// The two meetings must be one stretch of the seam: a border cut in two by a wider seam,
+		// with one plate on each piece, is crossed nowhere. Nor is one pinched against a fissure,
+		// whose void spreads a tile into whatever it touches.
+		std::vector<unsigned char> clear(t.size(), 1);
+		for (int i = 0; i < t.size(); ++i)
+			if ((L.kindAt[i] == kFissure || L.kindAt[i] == kCauseway) && !L.bridge[i])
+				for (int dy = -1; dy <= 1; ++dy)
+					for (int dx = -1; dx <= 1; ++dx)
+						clear[t.at(t.remainderX(i) + dx, i / t.w + dy)] = 0;
+		std::vector<int> stamp(t.size(), 0);
 		for (size_t e = 0; e < g.edges.size(); ++e)
-			L.shown[e] = meets[2 * e] && meets[2 * e + 1];
+			L.shown[e] = meets[2 * e] && meets[2 * e + 1] &&
+						 (L.kindOfEdge[e] == kFissure || L.kindOfEdge[e] == kCauseway ||
+						  crosses(L, int(e), stamp, int(e) + 1, [&](int i) { return clear[i] != 0; }));
 		for (int c : L.homePlate)
 			for (int e : g.cells[c].edges)
 				if (!L.shown[e])
@@ -559,6 +674,30 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 	const RadialShape home(L.homeRadius, 0.2, context, "rift-country-home");
 	const double homePond = std::clamp(0.22 * L.homeRadius, 3.0, 5.0);
 	const RadialShape pond(homePond, 0.3, context, "rift-country-pond");
+	// How much fjord lies within a colony's reach decides how fast its crops come back, and the
+	// fjords are whatever length their borders happened to be. So every home takes the site on
+	// its plate that has as much fjord in reach as the poorest home's best site has: the colonies
+	// start with the same water, and the richer plates keep theirs for later.
+	// Every eighth tile is tried: the roomy ground is a broad patch, not a point.
+	std::vector<std::vector<std::pair<int, int>>> sites(teams);
+	int fjordShare = -1;
+	for (int k = 0; k < teams; ++k)
+	{
+		int most = 0;
+		for (int i = 0; i < t.size(); ++i)
+		{
+			if (L.plateOf[i] != L.homePlate[k] || !land[i] || room[i] < L.homeRadius + 1 ||
+				(t.remainderX(i) + 3 * (i / t.w)) % 8)
+				continue;
+			int water = 0;
+			for (int dy = -kFertilityReach; dy <= kFertilityReach; ++dy)
+				for (int dx = -kFertilityReach; dx <= kFertilityReach; ++dx)
+					water += L.kindAt[t.at(t.remainderX(i) + dx, i / t.w + dy)] == kFjord;
+			sites[k].emplace_back(i, water);
+			most = std::max(most, water);
+		}
+		fjordShare = fjordShare < 0 ? most : std::min(fjordShare, most);
+	}
 	for (int k = 0; k < teams; ++k)
 	{
 		const int c = L.homePlate[k];
@@ -590,16 +729,17 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 		};
 		if (!shore.empty())
 		{
+			// Of the sites with as much fjord in reach as the poorest home can have, the one
+			// nearest the shore.
 			long long nearest = -1;
-			// Every eighth tile is tried: the roomy ground is a broad patch, not a point.
-			for (int i = 0; i < t.size(); ++i)
+			int miss = -1;
+			for (const auto &[i, water] : sites[k])
 			{
-				if (L.plateOf[i] != c || !land[i] || room[i] < L.homeRadius + 1 ||
-					(t.remainderX(i) + 3 * (i / t.w)) % 8)
-					continue;
+				const int off = std::abs(water - fjordShare);
 				const long long d = toShore(i).first;
-				if (nearest < 0 || d < nearest)
+				if (miss < 0 || off < miss || (off == miss && d < nearest))
 				{
+					miss = off;
 					nearest = d;
 					at = i;
 				}
@@ -769,6 +909,90 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 		if (paved[i])
 			L.terrain[i] = BASALT_CAUSEWAY;
 
+	// Crops regrow by the water near them, less the ice, lava and ash that hold them back, and a
+	// home's share of all that is whatever its plate's seams happened to be. A colony whose
+	// ground regrows slower than its rivals' falls behind for the whole game, so the drier homes
+	// get tarns on their own plate, outside the garden, until every home is within a tenth of
+	// the best watered.
+	{
+		const auto measure = [&]()
+		{
+			const Fertility::Field field = cropGrowthField(L.terrain, t);
+			std::vector<std::uint32_t> found;
+			for (int k = 0; k < teams; ++k)
+				found.push_back(meanFertilityAround(
+					field, t, t.at(int(L.homes[k].x), int(L.homes[k].y)), kFertilityReach));
+			return found;
+		};
+		std::vector<std::uint32_t> found = measure();
+		const std::vector<std::uint32_t> before = found;
+		std::vector<int> dug(teams, 0);
+		for (int round = 0; round < kTarnsPerHome; ++round)
+		{
+			const std::uint32_t floor = *std::max_element(found.begin(), found.end()) / 10 * 9;
+			bool any = false;
+			for (int k = 0; k < teams; ++k)
+			{
+				if (found[k] >= floor)
+					continue;
+				// A tarn as wide as the shortfall asks, on the nearest ground to the home with
+				// plain grass all round it; a narrower one where the plate has no such room.
+				const int hx = int(L.homes[k].x), hy = int(L.homes[k].y);
+				double radius =
+					std::clamp(std::sqrt((floor - found[k]) / (kPi * kFertilityPerTile)), 3.0, kWidestTarn);
+				int at = -1;
+				for (; at < 0 && radius >= 3.0; radius -= 1.0)
+				{
+					const int margin = int(radius) + 3;
+					const double inner = L.homeRadius + radius + 4, outer = inner + 20;
+					long long nearest = -1;
+					for (int i = 0; i < t.size(); ++i)
+					{
+						if (L.plateOf[i] != L.homePlate[k])
+							continue;
+						const long long d = t.dist2(t.remainderX(i), i / t.w, hx, hy);
+						if (d < inner * inner || d > outer * outer || (at >= 0 && d >= nearest))
+							continue;
+						bool clear = true;
+						for (int dy = -margin; dy <= margin && clear; ++dy)
+							for (int dx = -margin; dx <= margin && clear; ++dx)
+							{
+								const int n = t.at(t.remainderX(i) + dx, i / t.w + dy);
+								clear = L.terrain[n] == GRASS && L.homeOf[n] < 0 && L.kindAt[n] == kNone &&
+										!L.plot[n];
+							}
+						if (clear)
+						{
+							at = i;
+							nearest = d;
+						}
+					}
+					if (at >= 0)
+						break;
+				}
+				if (at < 0)
+					continue;
+				const RadialShape tarn(radius, 0.3, context, "rift-country-tarns");
+				std::vector<unsigned char> pond(t.size(), 0);
+				fillShape(pond, t, t.remainderX(at), at / t.w, tarn, 0);
+				for (int i = 0; i < t.size(); ++i)
+					if (pond[i])
+						L.terrain[i] = DEEP_WATER;
+				++dug[k];
+				any = true;
+			}
+			if (!any)
+				break;
+			found = measure();
+		}
+		for (int k = 0; k < teams; ++k)
+		{
+			context.telemetry.measure("rift-country.home.fertility-before", before[k], k);
+			context.telemetry.measure("rift-country.home.fertility", found[k], k);
+			context.telemetry.measure("rift-country.home.tarns", dug[k], k);
+		}
+	}
+
 	if (context.telemetry.enabled())
 	{
 		std::array<int, kKinds> counts{};
@@ -796,6 +1020,25 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 	context.telemetry.measure("rift-country.plate.pitch", L.pitch);
 	context.telemetry.measure("rift-country.home.radius", L.homeRadius);
 	context.telemetry.measure("rift-country.springs", L.springs.size());
+	if (context.telemetry.enabled())
+	{
+		// How far each colony walks to its nearest rival: over open land, ice and bridges.
+		std::vector<unsigned char> open(t.size(), 0);
+		for (int i = 0; i < t.size(); ++i)
+			open[i] = L.kindAt[i] == kNone || L.kindAt[i] == kGlacier || L.bridge[i];
+		for (int k = 0; k < teams; ++k)
+		{
+			std::vector<unsigned char> source(t.size(), 0);
+			source[t.at(int(L.homes[k].x), int(L.homes[k].y))] = 1;
+			const std::vector<int> steps = stepsFrom(t, source, open);
+			int nearest = -1;
+			for (int j = 0; j < teams; ++j)
+				if (const int d = steps[t.at(int(L.homes[j].x), int(L.homes[j].y))];
+					j != k && d >= 0 && (nearest < 0 || d < nearest))
+					nearest = d;
+			context.telemetry.measure("rift-country.home.rival-walk", nearest, k);
+		}
+	}
 	return L;
 }
 
@@ -805,9 +1048,60 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 Layout design(const GenerationRequest &request, GenerationContext &context)
 {
 	Layout L = attempt(request, context, 0);
-	for (int calm = 1; calm <= 2 && L.cramped; ++calm)
+	for (int calm = 1; calm <= kCalmest && L.cramped; ++calm)
 		L = attempt(request, context, calm);
 	return L;
+}
+
+// Crops block walking, and where a plate narrows a copse or an orchard can plug the only way
+// through. While a colony cannot walk to the first, the shortest way to it over walkable ground
+// is cleared of deposits, two tiles wide.
+void openWalks(GenerationMap &map, const Torus &t, int teams)
+{
+	for (int round = 0; round < teams; ++round)
+	{
+		const ColonyWalk walk = walkFromFirstColony(map, teams, "the rift country", "");
+		if (walk.error.empty())
+			return;
+		std::vector<unsigned char> goal(t.size(), 0);
+		for (int k = 1; k < teams; ++k)
+			for (int i : walk.workers[k])
+				if (walk.steps[i] < 0)
+					goal[i] = 1;
+		std::vector<int> parent(t.size(), -2), queue;
+		for (int i = 0; i < t.size(); ++i)
+			if (walk.steps[i] >= 0)
+			{
+				parent[i] = -1;
+				queue.push_back(i);
+			}
+		int found = -1;
+		for (size_t head = 0; head < queue.size() && found < 0; ++head)
+		{
+			const int i = queue[head], x = t.remainderX(i), y = i / t.w;
+			for (const auto &[dx, dy] : {std::pair{1, 0}, std::pair{-1, 0}, std::pair{0, 1}, std::pair{0, -1}})
+			{
+				const int n = t.at(x + dx, y + dy);
+				if (parent[n] != -2 || !map.terrainPropertiesAt(size_t(n)).walkable)
+					continue;
+				parent[n] = i;
+				queue.push_back(n);
+				if (goal[n])
+				{
+					found = n;
+					break;
+				}
+			}
+		}
+		if (found < 0)
+			return;
+		std::vector<unsigned char> way(t.size(), 0);
+		for (int i = found; i >= 0; i = parent[i])
+			for (int dy = 0; dy <= 1; ++dy)
+				for (int dx = 0; dx <= 1; ++dx)
+					way[t.at(t.remainderX(i) + dx, i / t.w + dy)] = 1;
+		clearDeposits(map, t, way);
+	}
 }
 
 bool generate(GenerationWorld &game, GenerationContext &context)
@@ -851,6 +1145,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	const std::vector<unsigned char> reserved = swarmSurroundings(t, context);
 	// A home's kit round its own spring: wheat on the meadow to one side, a copse on the other and
 	// a little stone beyond the water. Fixed amounts; the controls scale the country, not the homes.
+	const std::vector<std::vector<int>> settled = unitTilesByTeam(map, teams);
 	for (int k = 0; k < teams; ++k)
 	{
 		const double ax = std::cos(L.homeAxis[k]), ay = std::sin(L.homeAxis[k]);
@@ -860,12 +1155,17 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 			{
 				const int x = t.remainderX(i), y = i / t.w;
 				return L.plateOf[i] == L.homePlate[k] && L.kindAt[i] == kNone && !reserved[i] &&
-					   (type == STONE ? L.plot[i] == 0 : L.plot[i] == (type == WHEAT ? 1 : 2)) &&
+					   (type == WHEAT ? L.plot[i] == 1 : type == WOOD ? L.plot[i] != 1 : L.plot[i] == 0) &&
 					   clearGround(map, x, y) && map.isResourceAllowed(x, y, type);
 			};
-			const int x = int(std::lround(L.kits[k].x + along * ax - across * ay));
-			const int y = int(std::lround(L.kits[k].y + along * ay + across * ax));
-			const int seed = seedNear(t, x, y, 8, eligible);
+			// Wheat and wood start on the meadow's nearest ground to the swarm, wherever the swarm
+			// settled, so every colony's first walks are as short as its neighbours'.
+			const bool crop = type != STONE && !settled[k].empty();
+			const int x = crop ? t.remainderX(settled[k][0])
+							   : int(std::lround(L.kits[k].x + along * ax - across * ay));
+			const int y = crop ? settled[k][0] / t.w
+							   : int(std::lround(L.kits[k].y + along * ay + across * ax));
+			const int seed = seedNear(t, x, y, crop ? 2 * int(L.homeRadius) : 8, eligible);
 			if (seed >= 0)
 				growPatch(map, t, seed, type, count, eligible);
 		};
@@ -993,7 +1293,10 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	context.telemetry.measure("rift-country.outcrops", outcrops);
 	seedAlgae(map, context, t, "rift-country-algae", o.algae, AlgaeBand::anyWater(25));
 	secureStartingCrops(game, context, t);
-	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit});
+	// On a crowded map a home's kit and its fjord's wheat bank can leave the swarm no room for a
+	// first base even at the default amounts, so the relief is not kept for scaled amounts.
+	openStartsBuriedByResources(game, context);
+	openWalks(map, t, teams);
 	return true;
 }
 
