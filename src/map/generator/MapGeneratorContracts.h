@@ -5748,14 +5748,17 @@ inline void riftCountryContracts()
 		REQUIRE(seams >= 6 * shape.teams);
 		GenerationContext context(request);
 		REQUIRE(definition.validateWorld(world, context).empty());
-		if (shape.amount == 300)
+		if (shape.amount >= 100)
 		{
-			// Crops left to grow with nobody harvesting must not close the walk between colonies.
+			// Crops left to grow with nobody harvesting close neither the walk between colonies
+			// nor a swarm's building room: the tracks and the yards are paved.
 			setSyncRandSeed(4471);
 			for (int tick = 0; tick < 4096; ++tick)
 				world.map.growResources();
-			REQUIRE(MapGeneration::walkFromFirstColony(world.map, shape.teams, "the rift country", "")
-						.error.empty());
+			const std::string grown = definition.validateWorld(world, context);
+			if (!grown.empty())
+				std::fprintf(stderr, "Rift Country growth: %s\n", grown.c_str());
+			REQUIRE(grown.empty());
 		}
 		if (shape.amount == 0)
 		{

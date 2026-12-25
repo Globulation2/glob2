@@ -64,6 +64,7 @@ guide is warranted.
 | [Portage Lakes](portage-lakes.md) | `portage-lakes` | 65 |
 | [Rain shadow](rain-shadow.md) | `rain-shadow` | 27 |
 | [Rice terraces](rice-terraces.md) | `rice-terraces` | 52 |
+| [Rift Country](rift-country.md) | `rift-country` | 71 |
 | [Ring world](ring-world.md) | `ring-world` | 16 |
 | [River](river.md) | `river` | 2 |
 | [Savannah](savannah.md) | `savannah` | 45 |
@@ -79,7 +80,6 @@ guide is warranted.
 | [The Glacis](the-glacis.md) | `glacis` | 39 |
 | [The Hungry Marches](hungry-marches.md) | `hungry-marches` | 69 |
 | [The Last Treeline](last-treeline.md) | `last-treeline` | 70 |
-| [Rift Country](rift-country.md) | `rift-country` | 71 |
 | [Tidal flats](tidal-flats.md) | `tidal-flats` | 18 |
 | [uniform terrain](../../src/map/generator/generators/UniformGenerator.cpp) | `uniform` | 0 |
 | [Watershed](watershed.md) | `watershed` | 13 |
