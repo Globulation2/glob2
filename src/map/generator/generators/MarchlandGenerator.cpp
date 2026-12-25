@@ -54,12 +54,12 @@ using namespace MapGeneration;
 namespace
 {
 
-// The march's prizes: a fruit grove with a quarry beside it, the same at every prize, so the only
-// thing that distinguishes one from another is where it is - which is the thing being solved. Both
-// radii are what the resource sliders ask for at 100 per cent, scaled by area from there.
-constexpr int kGroveRadius = 3;
-/// A quarry prize: a face of permanent stone several times a home's own.
-constexpr int kPrizeQuarryRadius = 2;
+// A grove prize: this many fruit trees at 100 per cent of the fruit slider, planted every other
+// tile.
+constexpr int kGroveFruit = 15;
+/// A quarry prize: a face of permanent stone, this many tiles at 100 per cent of the stone slider,
+/// about twice a home's own quarry.
+constexpr int kQuarryStone = 24;
 /// An oasis prize: a pond in the march, this many vertices across its radius, with wheat round it
 /// out to the field's radius in tiles. The pond keeps the wheat growing back, so it is food that
 /// does not run out, in country that otherwise grows little.
@@ -207,7 +207,7 @@ constexpr int kLandformVerge = 3;
 /// second field that opens `kRangeGaps` percent of it. wallRanges then drops what is too thin to be
 /// a wall and cuts a pass wherever ground would be closed off.
 constexpr int kRangeLevel = 55, kRangeShare = 13, kRangeGaps = 16, kRangeGapPeriod = 30;
-constexpr int kRangePassRadius = 2, kRangePocket = 120;
+constexpr int kRangePassRadius = 2, kRangePocket = 120, kRangePocketShare = 400, kRangeLeastPocket = 30;
 /// The talus at the foot of the range: always the inner width in tiles, and out to the outer where
 /// the fray field passes the cut.
 constexpr int kTalusInner = 1, kTalusOuter = 2, kTalusCut = 36000;
@@ -662,6 +662,33 @@ std::vector<int> spreadSites(const Torus &t, const std::vector<unsigned char> &c
 	return best;
 }
 
+/// A prize's deposits: the `count` placeable tiles nearest the site, every other tile of them when
+/// `open`, and never fewer than one. Counted rather than drawn to a radius, because a radius has
+/// four or five sizes between nothing and three times the default and the amount sliders landed
+/// on the same map at neighbouring steps; a count has one size for every step.
+void plantPrize(GenerationMap &map, const Torus &t, int sx, int sy, int type, int count, bool open)
+{
+	std::vector<std::pair<int, int>> order;
+	const int reach = kPrizeClearing - 1;
+	for (int dy = -reach; dy <= reach; ++dy)
+		for (int dx = -reach; dx <= reach; ++dx)
+			if (dx * dx + dy * dy <= reach * reach && (!open || (dx + dy) % 2 == 0))
+				order.push_back({dx * dx + dy * dy, (dy + reach) * (2 * reach + 1) + dx + reach});
+	std::sort(order.begin(), order.end());
+	int left = std::max(1, count);
+	for (const auto &[d2, offset] : order)
+	{
+		if (left == 0)
+			break;
+		const int i = t.at(sx + offset % (2 * reach + 1) - reach, sy + offset / (2 * reach + 1) - reach);
+		const int x = t.remainderX(i), y = i / t.w;
+		if (!clearGround(map, x, y) || !map.isResourceAllowed(x, y, type))
+			continue;
+		map.setResourceByIndex(x, y, type, 1);
+		--left;
+	}
+}
+
 /// The commons clear of every homeland's collar and of water: where a landform may stand.
 std::vector<unsigned char> innerCommons(const Layout &L, const std::vector<unsigned char> &water)
 {
@@ -696,7 +723,10 @@ bool raiseRange(Layout &L, const std::vector<int> &relief, const std::vector<uns
 	for (int i = 0; i < n; ++i)
 		if (inner[i])
 			off.push_back(std::abs(relief[i] - level));
-	const int band = std::max(1, percentile(off, kRangeShare));
+	// A contour band a set share of the commons is a ridge five tiles wide on 256x256 and two on
+	// 128x128, which is no wall at all, so a smaller map gives the range a larger share.
+	const int share = std::clamp(int(kRangeShare * std::sqrt(65536.0 / n)), kRangeShare, 2 * kRangeShare);
+	const int band = std::max(1, percentile(off, share));
 	const std::vector<int> gap =
 		periodicNoise(t.w, t.h, kRangeGapPeriod, context.stream("marchland-range"));
 	std::vector<int> gaps;
@@ -714,7 +744,10 @@ bool raiseRange(Layout &L, const std::vector<int> &relief, const std::vector<uns
 		// Highest along the contour itself, so a pass takes the thin end of a ridge.
 		height[i] = crest[i] ? 8 - std::min(8, from * 8 / band) : 0;
 	}
-	RangeWalls walls = wallRanges(t, crest, ground, height, kRangePassRadius, kRangePocket);
+	// A ridge counts from a size that goes with the map: what is a stub on 256x256 is a range on
+	// 128x128, where a fixed size left the range undrawn on every seed with four colonies.
+	const int pocket = std::clamp(n / kRangePocketShare, kRangeLeastPocket, kRangePocket);
+	RangeWalls walls = wallRanges(t, crest, ground, height, kRangePassRadius, pocket);
 	// wallRanges gives a pocket too small to matter to the wall wherever it lies; only the commons'
 	// own ridges are this map's range.
 	const std::vector<unsigned char> nearCrest = dilate(t, crest, 2);
@@ -1545,22 +1578,10 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 			// from everywhere, which quietly undoes the levelling the search just did. Planted solid
 			// at this radius it moved one colony 43 steps out of step on seed 21.
 			const int fruit = CHERRY + int(context.bounded("marchland-prizes", 3));
-			// The radius is scaled by area rather than directly, so the slider delivers the
-			// proportion of fruit it says.
-			const int groveRadius = scaledRadius(kGroveRadius, o.fruit);
-			for (int dy = -groveRadius; dy <= groveRadius; ++dy)
-				for (int dx = -groveRadius; dx <= groveRadius; ++dx)
-				{
-					const int i = t.at(sx + dx, sy + dy);
-					if (dx * dx + dy * dy <= groveRadius * groveRadius && (dx + dy) % 2 == 0 &&
-						clearGround(map, t.remainderX(i), i / t.w) &&
-						map.isResourceAllowed(t.remainderX(i), i / t.w, fruit))
-						map.setResourceByIndex(t.remainderX(i), i / t.w, fruit, 1);
-				}
+			plantPrize(map, t, sx, sy, fruit, int(scaledCount(kGroveFruit, o.fruit)), true);
 		}
 		else if (rope.kind[p] == kQuarry)
-			placeResourceClump(map, context, MapGeneratorPoint(sx, sy), STONE,
-							   scaledRadius(kPrizeQuarryRadius, o.stone));
+			plantPrize(map, t, sx, sy, STONE, int(scaledCount(kQuarryStone, o.stone)), false);
 		else
 		{
 			// Wheat round the pond, open-planted like a grove so the field is not a wall; the pond
