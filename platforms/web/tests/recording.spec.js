@@ -93,19 +93,56 @@ test(`${variant} OPFS unavailable reports a recording error`,async({page})=>{
 }
 for(const variant of ['serial','threaded']) {
  test(`${variant} interrupted recording recovers committed fragments`,async({page},info)=>{
-  // Reproduce the first exclusive open racing the previous WebKit worker.
+  // WebKit only lets the worker read a capture while its synchronous writer is open.
+  // Use the real storage flush to signal when reloading can leave a recoverable fragment.
+  await page.addInitScript(() => {
+   const checkpoints = new BroadcastChannel('recording-test-checkpoint');
+   checkpoints.onmessage = ({data}) => { window.recordingCheckpoint = data; };
+  });
   await page.route('**/recording-storage.js', async route => {
    const response = await route.fetch();
    await route.fulfill({response, body: await response.text() + `
+    const captureSuffix = '.recording/capture.mp4';
+    const flushCapture = recordingStorage.flush;
+    let captureReported = false;
+    recordingStorage.flush = function(id) {
+      const result = flushCapture.call(this, id);
+      if (result || captureReported) return result;
+      const file = this.descriptors.get(id)?.file;
+      const path = file && decodeURIComponent(file.handle.name);
+      if (!path?.endsWith(captureSuffix)) return result;
+
+      const header = new DataView(new ArrayBuffer(8));
+      const length = file.sync.getSize();
+      let fragment = false;
+      for (let offset = 0; offset + header.byteLength <= length;) {
+        if (file.sync.read(header, {at: offset}) !== header.byteLength) break;
+        const size = header.getUint32(0), type = header.getUint32(4);
+        if (size < header.byteLength || offset + size > length) break;
+        if (type === 0x6d6f6f66) fragment = true; // moof
+        if (fragment && type === 0x6d646174 && size > header.byteLength) { // mdat
+          const channel = new BroadcastChannel('recording-test-checkpoint');
+          channel.postMessage(path.slice(0, -captureSuffix.length));
+          channel.close();
+          captureReported = true;
+          break;
+        }
+        offset += size;
+      }
+      return result;
+    };
+
+    // Reproduce the first exclusive open racing the previous WebKit worker.
     const prepareRecovery = recordingStorage.prepareRecovery;
     recordingStorage.prepareRecovery = async function(path) {
-      let release;
-      const held = new Promise(resolve => { release = resolve; });
-      await new Promise(resolve => navigator.locks.request('glob2-recording:' + path, async () => {
-        resolve();
-        await held;
-      }));
-      setTimeout(release, 100);
+      // If the original worker still owns the lock, let recovery wait for it
+      // with its own deadline. Otherwise simulate a short-lived owner.
+      await new Promise((resolve, reject) => {
+        navigator.locks.request('glob2-recording:' + path, {ifAvailable: true}, async lock => {
+          resolve();
+          if (lock) await new Promise(release => setTimeout(release, 100));
+        }).catch(reject);
+      });
       const open = FileSystemFileHandle.prototype.createSyncAccessHandle;
       FileSystemFileHandle.prototype.createSyncAccessHandle = async function() {
         FileSystemFileHandle.prototype.createSyncAccessHandle = open;
@@ -116,23 +153,21 @@ for(const variant of ['serial','threaded']) {
   });
   const url=new URL(gameURL(),'http://localhost');url.searchParams.set('threads',variant);
   await page.goto(url.pathname+url.search);await screen(page,'MainMenuScreen');
-  const manifests=()=>page.evaluate(async()=>{
-   const root=await(await navigator.storage.getDirectory()).getDirectoryHandle('glob2-recordings',{create:true});const names=[];
-   for await(const [name]of root.entries())if(decodeURIComponent(name).endsWith('.recording/manifest.json'))names.push(name);return names;
-  });
-  const existing=new Set(await manifests());
   await clickControl(page,'recording/toggle');
   await expect.poll(()=>page.evaluate(()=>glob2Diagnostics.snapshot().controls['recording/toggle']?.label)).toMatch(/Stop recording/i);
-  await page.waitForTimeout(3500);
+  await expect.poll(()=>page.evaluate(()=>window.recordingCheckpoint ?? ''), {
+   timeout:30000, message:'recording should flush a complete MP4 fragment before reloading',
+  }).toMatch(/\.mp4$/);
+  const path=await page.evaluate(()=>window.recordingCheckpoint);
   await page.reload();await screen(page,'MainMenuScreen');
-  const interrupted=(await manifests()).find(name=>!existing.has(name));expect(interrupted).toBeTruthy();
-  const path=decodeURIComponent(interrupted).slice(0,-24);
   await clickControl(page,'recording/files');await screen(page,'RecordingFilesScreen');
   await clickControl(page,'recover/'+path);
   await expect.poll(()=>page.evaluate(async path=>{
+   const {error}=Module.glob2RecordingFilesUI.status();
+   if (error) return error;
    const root=await(await navigator.storage.getDirectory()).getDirectoryHandle('glob2-recordings');
    try{return(await(await root.getFileHandle(encodeURIComponent(path+'.complete'))).getFile()).size;}catch(_){return 0;}
-  },path),{timeout:60000}).toBe(1);
+  },path),{timeout:60000,message:'recovery should publish the completion marker'}).toBe(1);
   const download=page.waitForEvent('download');await clickControl(page,'export/'+path);
   const video=await download,file=info.outputPath('recovered.mp4');await video.saveAs(file);
   expect(fs.statSync(file).size).toBeGreaterThan(1000);await info.attach('recovered video',{path:file,contentType:'video/mp4'});
