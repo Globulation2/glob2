@@ -385,6 +385,22 @@ checksum adapter remains available for diagnostic fixtures.
   neighbors. A unit waits if traffic blocks every descending step. Flyers use their
   separate air damage rate. These rules are preferences for travel, not
   guarantees against lethal crossings or overrides of explicit local combat moves.
+- On maps with air routing constraints, exploring flyers commit to goals
+  (`src/unit/UnitExploration.cpp`), because memoryless exploration steps undo routed
+  and detour steps. Explorers at any exploration flag there first look at the ground in
+  its range that has faded, from the nearest safe tile, going round outside the range
+  if need be. They cross a hazard only for ground that no reachable safe tile overlooks,
+  to the viewpoint that shows the most of it for the price, and only if going there and
+  back leaves them above their medical threshold. Exploring flyers count a hazard's
+  surcharge four times (`waryRouteCost`), so they take long detours before they burn.
+  Travel to a flag has no such health limit: a flag behind a hazard too wide to survive
+  still draws explorers to their death. Then they tour the largest safe ground,
+  longest unseen first, circling a flag whose range is all fresh and turning back at a
+  hazard. If the range holds too little connected safe ground, the patrol widens by up
+  to 16 tiles; ranges above 32 are patrolled at 32. A free explorer whose step would
+  enter damaging or impassable terrain heads for the nearest unseen safe tile, crossing
+  only when no ground reachable without damage is worth another look. Goals live in the
+  saved target fields. Unconstrained maps are unchanged.
 - Flyers use movement class 8 in the same material, building, guard, clearing and
   forbidden gradients as ground units. Legacy ground IDs 0–7 remain readable;
   live ground lookups use access IDs 0, 3 and 7;

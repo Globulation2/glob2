@@ -466,7 +466,7 @@ TEST_SUITE("UnitContinuation")
 	}
 }
 
-TEST_CASE("an explorer orbits its flag around lava instead of through it" * doctest::test_suite("UnitContinuation"))
+TEST_CASE("an explorer patrols beside lava and enters it only to see the rest of its flag's range" * doctest::test_suite("UnitContinuation"))
 {
     glob2test::HeadlessGlobals globals;
     glob2test::HeadlessGame world({.wDec=6,.hDec=6,.clearImmobile=true,.header=true,.seed=4921});
@@ -479,12 +479,14 @@ TEST_CASE("an explorer orbits its flag around lava instead of through it" * doct
     unit->subscriptionSuccess(flag,false,true,UnitJobPurpose::Explore);
     const int fullHp=unit->hp;
     const int range2=int(flag->unitStayRange)*flag->unitStayRange;
-    int orbitTicks=0, minX=64, maxY=0, minY=64;
-    for (int tick=0; tick<2400; ++tick)
+    int orbitTicks=0, minX=64, maxY=0, minY=64, burnt=0, lateBurnt=0;
+    for (int tick=0; tick<4800; ++tick)
     {
         world.step(1);
         REQUIRE(unit->activity==Unit::ACT_FLAG);
-        REQUIRE(world.game.map.terrainPropertiesAt(unit->posX,unit->posY).airHealthQ8>=0);
+        unit->hungry=unit->HUNGRY_MAX;
+        const bool burning=world.game.map.terrainPropertiesAt(unit->posX,unit->posY).airHealthQ8<0;
+        burnt+=burning; lateBurnt+=burning && tick>=2400;
         if (unit->displacement==Unit::DIS_REMOVING_BLACK_AROUND)
         {
             ++orbitTicks;
@@ -492,10 +494,17 @@ TEST_CASE("an explorer orbits its flag around lava instead of through it" * doct
             minX=std::min(minX,int(unit->posX)); minY=std::min(minY,int(unit->posY)); maxY=std::max(maxY,int(unit->posY));
         }
     }
-    CHECK(unit->hp==fullHp);
+    // The far part of the range is seen once, in a trip that leaves the explorer fit
+    // for duty; then it stays on the safe side.
+    int unseen=0;
+    for (int y=-flag->unitStayRange; y<=flag->unitStayRange; ++y) for (int x=-flag->unitStayRange; x<=flag->unitStayRange; ++x)
+        unseen+=x*x+y*y<=range2 && world.game.map.getExplored(32+x,32+y,0)==0;
+    CHECK(unseen<=32); // A tenth of the range: the deepest lava is not worth a trip to heal.
+    CHECK(burnt>0); CHECK(burnt<=200); CHECK(lateBurnt==0);
+    CHECK(unit->hp>=fullHp/3);
     CHECK(unit->medical==Unit::MED_FREE);
     // Most of the time is spent orbiting, and the loop still circles the flag on
     // its safe side: the lava edge, four cells east, bounds it.
-    CHECK(orbitTicks>1600);
+    CHECK(orbitTicks>3200);
     CHECK(minX<=28); CHECK(minY<=29); CHECK(maxY>=36);
 }

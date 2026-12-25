@@ -180,6 +180,7 @@ ENGINE_TESTS = [
     ('#src/game/ChecksumSchemeTest.cpp', dict(cxxflags=['-fno-access-control'])),
     '#src/unit/TrappedUnitLifecycleTest.cpp',
     '#src/unit/UnitContinuationHarness.cpp',
+    '#src/unit/ExplorerHazardFlightTest.cpp',
     'SavegameSafetyHarness.cpp',
     'SaveStateFuzzHarness.cpp',
     ('UntrustedFilesTest.cpp', dict(require={'ai:cabino'}, cxxflags=['-fno-access-control'])),

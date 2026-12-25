@@ -5,6 +5,7 @@
 // every engine snapshot expose alike, and answers one cell at a time: the
 // search samples a cell when it first touches it.
 #include "MapStateView.h"
+#include "field/TerrainHazardCost.h"
 #include "field/TerrainMovementCosts.h"
 #include "field/astar/AStar.h"
 
@@ -29,6 +30,7 @@ template <bool Air> struct UnitDomain
 	const MapState::View &view;
 	int movement;
 	Uint32 teamMask;
+	bool wary = false; // Fliers only: avoid hazards at gradient_kernel::waryRouteCost.
 
 	unsigned entry(std::uint32_t i, bool goal) const
 	{
@@ -39,6 +41,11 @@ template <bool Air> struct UnitDomain
 		{
 			if (!p.flyable || MapState::resourceBlocksAir(view, i) || tile.airUnit != 0xffff)
 				return 0;
+			if (wary)
+			{
+				const unsigned cardinal = gradient_kernel::waryRouteCost(rule.airCost, rule.airRouteCost);
+				return cardinal | (cardinal * 14 / 10) << 8;
+			}
 		}
 		else
 		{

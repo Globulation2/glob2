@@ -107,11 +107,17 @@ void Unit::handleActionRandomFly()
 void Unit::handleActionGoingTarget()
 {
 	clearOccupiedMapSlot();
+	// An explorer on patrol, on its way to one, or heading for an exploration goal.
+	const bool exploring = performance[FLY] && (displacement == DIS_REMOVING_BLACK_AROUND
+		|| (displacement == DIS_GOING_TO_FLAG && jobPurpose == UnitJobPurpose::Explore));
     if (performance[FLY] && !owner->map->hasAirRoutingConstraints())
         flyToTarget();
     else
-        findDisplacement([&](int* pathDx, int* pathDy) { return owner->map->routing().pathfindPointToPoint(posX, posY, targetX, targetY, pathDx, pathDy, movementAccess(), owner->me, performance[FLY] ? Map::GRADIENT_COST_LIMIT/GRADIENT_STEP : GOING_TARGET_MAX_PATH_LENGTH); });
+        findDisplacement([&](int* pathDx, int* pathDy) { return owner->map->routing().pathfindPointToPoint(posX, posY, targetX, targetY, pathDx, pathDy, movementAccess(), owner->me, performance[FLY] ? Map::GRADIENT_COST_LIMIT/GRADIENT_STEP : GOING_TARGET_MAX_PATH_LENGTH, exploring); });
 	directionFromDxDy();
+	// An explorer that cannot advance on its goal chooses again next time.
+	if (dx == 0 && dy == 0 && exploring)
+		setValidTarget(false);
 	wrapPosition();
 
 	if(dx == 0 && dy == 0)

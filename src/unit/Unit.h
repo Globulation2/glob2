@@ -231,6 +231,12 @@ protected:
 	bool tryClaimClearingAreaForHarvesting();
 	void handleMovementRemovingBlackAround();
 	void steerExplorerAroundAirHazards();
+	// Committed goals where air travel is routed: UnitExploration.cpp.
+	int routedPatrolRadius() const;
+	bool patrolRoutedFlag();
+	bool approachRoutedFlag(bool anyDistance);
+	bool keepExplorationGoal() const;
+	bool chooseExplorationGoal();
 	void handleMovementAttackingAround();
 	void handleMovementClearingResources();
 	void handleMovementRandom();

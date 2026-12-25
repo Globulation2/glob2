@@ -20,4 +20,11 @@ constexpr unsigned hazardRouteCost(unsigned travelCost, int healthQ8)
         (256u + TERRAIN_DAMAGE_TICKS_PER_HP * damage) + 128u) / 256u;
     return unsigned(std::min<std::uint64_t>(MAX_TERRAIN_ROUTE_CARDINAL, weighted));
 }
+// A flier with time to spare values its health above speed: it goes a long way
+// round before it burns. The surcharge of a hazard counts four times.
+constexpr unsigned waryRouteCost(unsigned travelCost, unsigned routeCost)
+{
+    return routeCost <= travelCost ? routeCost
+        : std::min(MAX_TERRAIN_ROUTE_CARDINAL, travelCost + 4 * (routeCost - travelCost));
+}
 }
