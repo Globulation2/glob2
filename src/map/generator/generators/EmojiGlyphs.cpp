@@ -252,25 +252,26 @@ void shieldInk(GlyphCanvas &c)
 // emoji yellow in the catalogue and is unbuildable; weathered sandstone is the nearest buildable
 // look. Pumice is the walkable black.
 constexpr double kFaceRim = 0.22;
-constexpr Palette kFace{WEATHERED_SANDSTONE, PUMICE, WEATHERED_SANDSTONE, SAND, kFaceRim};
+// On an island the face is dry grass, the nearest grass to yellow, inside a yellow beach.
+constexpr Palette kFace{WEATHERED_SANDSTONE, PUMICE, WEATHERED_SANDSTONE, SAND, kFaceRim, DRY_GRASS};
 constexpr Glyph kGlyphs[] = {
 	{"smile", "Smiley", nullptr, smileInk, kFace},
 	{"sad", "Sad face", nullptr, sadInk, kFace},
 	{"wink", "Winking face", nullptr, winkInk, kFace},
 	{"surprised", "Surprised face", nullptr, surprisedInk, kFace},
-	{"heart-eyes", "Heart eyes", nullptr, heartEyesInk, {WEATHERED_SANDSTONE, PUMICE, MOLTEN_LAVA_POOL, SAND, kFaceRim}},
+	{"heart-eyes", "Heart eyes", nullptr, heartEyesInk, {WEATHERED_SANDSTONE, PUMICE, MOLTEN_LAVA_POOL, SAND, kFaceRim, DRY_GRASS}},
 	{"sunglasses", "Sunglasses", nullptr, sunglassesInk, kFace},
 	{"heart", "Heart", heartBody, nullptr, {LATERITE, PUMICE, MOLTEN_LAVA_POOL, LATERITE, 0}},
-	{"star", "Star", starBody, nullptr, {WEATHERED_SANDSTONE, PUMICE, WEATHERED_SANDSTONE, SAND, 0.12}},
+	{"star", "Star", starBody, nullptr, {WEATHERED_SANDSTONE, PUMICE, WEATHERED_SANDSTONE, SAND, 0.12, DRY_GRASS}},
 	{"neutral", "Neutral face", nullptr, neutralInk, kFace},
 	{"sleeping", "Sleeping face", nullptr, sleepingInk, kFace},
 	{"grin", "Grinning face", nullptr, grinInk, kFace},
 	{"kissing", "Kissing face", nullptr, kissingInk, kFace},
 	{"angry", "Angry face", nullptr, angryInk, {LATERITE, PUMICE, LATERITE, DUNE_SAND, kFaceRim}},
-	{"tongue-out", "Tongue out", nullptr, tongueOutInk, {WEATHERED_SANDSTONE, PUMICE, BRICK_PATH, SAND, kFaceRim}},
+	{"tongue-out", "Tongue out", nullptr, tongueOutInk, {WEATHERED_SANDSTONE, PUMICE, BRICK_PATH, SAND, kFaceRim, DRY_GRASS}},
 	{"skull", "Skull", skullBody, skullInk, {MOONSTONE_LOZENGE, PUMICE, MOONSTONE_LOZENGE, MOONSTONE_LOZENGE, 0}},
 	{"flower", "Flower", flowerBody, flowerInk, {CLAY, PUMICE, SAND, CLAY, 0}},
-	{"clover", "Four-leaf clover", cloverBody, nullptr, {SPRING_MEADOW, PUMICE, LUSH_GRASS, SPRING_MEADOW, 0}},
+	{"clover", "Four-leaf clover", cloverBody, nullptr, {SPRING_MEADOW, PUMICE, LUSH_GRASS, SPRING_MEADOW, 0, LUSH_GRASS}},
 	{"teardrop", "Teardrop", teardropBody, nullptr, {GLACIER_ICE, PUMICE, GLACIER_ICE, GLACIER_ICE, 0}},
 	{"cloud", "Cloud", cloudBody, nullptr, {MOONSTONE_LOZENGE, PUMICE, MOONSTONE_LOZENGE, MOONSTONE_LOZENGE, 0}},
 	{"gem", "Gem", gemBody, gemInk, {GLACIER_ICE, RIME_ASHLAR, GLACIER_ICE, GLACIER_ICE, 0}},
@@ -375,6 +376,16 @@ std::vector<GlyphLayer> glyphLayers(const Torus &t, int character, double radius
 					: width > 0 && double(toEdge[i]) <= width * width     ? GlyphLayer::Rim
 																		  : GlyphLayer::Body;
 	return layers;
+}
+
+std::vector<unsigned char> glyphBody(const Torus &t, int character, double radius)
+{
+	GlyphCanvas c(t, radius);
+	if (glyph(character).drawBody)
+		glyph(character).drawBody(c);
+	else
+		c.disc();
+	return c.body;
 }
 
 bool paletteIsOneLookPerGroup(const Palette &p)

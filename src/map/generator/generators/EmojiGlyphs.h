@@ -48,6 +48,8 @@ struct Palette
 	/// A band of `rim` this share of the radius wide round the body's edge; 0 for none.
 	TerrainType rim;
 	double rimWidth;
+	/// Island mode's body: the grass colonies live on, in the look nearest the character's colour.
+	TerrainType islandGrass = GRASS;
 };
 
 struct Glyph
@@ -78,6 +80,9 @@ const Glyph &glyph(int character);
 /// The character in its layers: ink over accent over rim over body. Features and accents may
 /// reach outside the silhouette (an apple's stem and leaf).
 std::vector<GlyphLayer> glyphLayers(const Torus &, int character, double radius);
+
+/// The silhouette alone: island mode tells a lake (a feature inside it) from a stem outside it.
+std::vector<unsigned char> glyphBody(const Torus &, int character, double radius);
 
 /// Whether no two layers of the palette take different looks of one rule group.
 bool paletteIsOneLookPerGroup(const Palette &);
