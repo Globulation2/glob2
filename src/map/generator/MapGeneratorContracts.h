@@ -5714,7 +5714,7 @@ inline void riftCountryContracts()
 		int wDec, hDec, teams, amount, glacier;
 	};
 	for (const Shape &shape : {Shape{8, 8, 2, 100, 20}, Shape{8, 8, 4, 0, 8}, Shape{8, 8, 4, 300, 32},
-							   Shape{8, 9, 6, 100, 20}, Shape{9, 9, 12, 100, 20}})
+							   Shape{8, 8, 8, 300, 20}, Shape{8, 9, 6, 100, 20}, Shape{9, 9, 12, 100, 20}})
 	{
 		request.wDec = shape.wDec;
 		request.hDec = shape.hDec;
@@ -5752,9 +5752,19 @@ inline void riftCountryContracts()
 		{
 			// Crops left to grow with nobody harvesting close neither the walk between colonies
 			// nor a swarm's building room: the tracks and the yards are paved.
+			const auto deposits = [&]
+			{
+				int count = 0;
+				for (int y = 0; y < world.map.getH(); ++y)
+					for (int x = 0; x < world.map.getW(); ++x)
+						count += world.map.getResource(x, y).type != NO_RES_TYPE;
+				return count;
+			};
+			const int planted = deposits();
 			setSyncRandSeed(4471);
 			for (int tick = 0; tick < 4096; ++tick)
 				world.map.growResources();
+			REQUIRE(deposits() > planted);
 			const std::string grown = definition.validateWorld(world, context);
 			if (!grown.empty())
 				std::fprintf(stderr, "Rift Country growth: %s\n", grown.c_str());

@@ -12,6 +12,7 @@
 #include "Pipeline.h"
 #include "Planting.h"
 #include "Resources.h"
+#include "Roads.h"
 #include "Rock.h"
 #include "Settlements.h"
 #include "Sketch.h"
@@ -144,11 +145,15 @@ constexpr std::uint32_t kFertilityFloor = 2000;
 // grass round it.
 constexpr int kTarnGap = 4, kTarnBand = 20, kTarnMargin = 3;
 
-// Tracks: the radius of the paved yard a swarm stands on, and how far round the straight line
-// between its ends a track may stray.
+// Tracks. A swarm stands on a paved yard of this radius.
 constexpr int kYard = 6;
+// A track strays no farther than an ellipse round its two ends: this many times the straight
+// distance between them, and this many tiles more.
 constexpr double kTrackSlack = 1.5;
 constexpr int kTrackMargin = 24;
+// A straight step, a diagonal one, and how many times dearer a step onto a spring's meadow is, so
+// tracks go round the fields where they can.
+constexpr int kStraightStep = 2, kDiagonalStep = 3, kMeadowToll = 3;
 
 // Neutral plates: the least room for anything at all, for a heath's tarn and for a spring.
 constexpr int kFieldRoom = 6, kHeathTarnRoom = 7, kSpringRoom = 9;
@@ -249,7 +254,7 @@ struct Layout
 	std::vector<unsigned char> kindAt;   // per tile, that seam's kind (kNone on open land)
 	std::vector<unsigned char> bridge;   // per tile, a causeway's paved crossing
 	std::vector<unsigned char> plot;     // per tile, which side of a spring's meadow (Plot)
-	std::vector<unsigned char> track;    // per tile, a paved track or a home's yard
+	std::vector<int> yard;               // per colony, the paved tile nearest its swarm, or -1
 	std::vector<int> homePlate;          // per colony
 	std::vector<int> homeOf;             // per tile, the colony whose garden it is, or -1
 	std::vector<ShapePoint> homes, kits; // per colony: the garden's middle and its spring
@@ -353,7 +358,7 @@ bool crosses(const Layout &L, int e, std::vector<int> &stamp, int mark, Passes p
 }
 
 // What the stages of a deal share.
-struct Deal
+struct SeamDeal
 {
 	std::vector<unsigned char> fixed;            // per edge: a home's side, never changed afterwards
 	std::vector<std::vector<int>> edgesAtCorner; // per corner of the tiling
@@ -361,7 +366,7 @@ struct Deal
 
 // A crack walks from a corner along edges not yet dealt, up to `steps` of them, and makes each a
 // fissure.
-void crack(Layout &L, const Deal &deal, GenerationContext &context, int corner, int from, int steps)
+void crack(Layout &L, const SeamDeal &deal, GenerationContext &context, int corner, int from, int steps)
 {
 	const Tessellation &g = L.g;
 	for (int n = 0; n < steps; ++n)
@@ -382,7 +387,7 @@ void crack(Layout &L, const Deal &deal, GenerationContext &context, int corner, 
 // The six kinds go round each home from a drawn turn and handedness; where a neighbouring home
 // has already fixed a side, the turn that clashes with the fewest is taken instead. A crack runs
 // on from both free ends of the home's causeway and blind fissure.
-void dealHomeSides(Layout &L, Deal &deal, GenerationContext &context)
+void dealHomeSides(Layout &L, SeamDeal &deal, GenerationContext &context)
 {
 	const Tessellation &g = L.g;
 	for (size_t k = 0; k < L.homePlate.size(); ++k)
@@ -431,7 +436,7 @@ void dealHomeSides(Layout &L, Deal &deal, GenerationContext &context)
 
 // The neutral country's seams: cracks of its own until a quarter of them are fissures, then the
 // rest by weight.
-void dealNeutralSeams(Layout &L, const Deal &deal, GenerationContext &context)
+void dealNeutralSeams(Layout &L, const SeamDeal &deal, GenerationContext &context)
 {
 	const Tessellation &g = L.g;
 	const int edges = int(g.edges.size());
@@ -442,8 +447,8 @@ void dealNeutralSeams(Layout &L, const Deal &deal, GenerationContext &context)
 			count += !deal.fixed[e] && (!fissuresOnly || L.kindOfEdge[e] == kFissure);
 		return count;
 	};
-	const int open = neutral(false);
-	for (int tries = 0; tries < 4 * edges && neutral(true) * 4 < open; ++tries)
+	const int neutralSeams = neutral(false);
+	for (int tries = 0; tries < 4 * edges && neutral(true) * 4 < neutralSeams; ++tries)
 	{
 		const int e = int(context.bounded("rift-country-crack-seeds", std::uint32_t(edges)));
 		if (L.kindOfEdge[e] != kNone)
@@ -472,7 +477,7 @@ void dealNeutralSeams(Layout &L, const Deal &deal, GenerationContext &context)
 // Every plate can be walked to: the pieces of the walking graph are joined through neutral seams,
 // a fissure by bridging it and anything else by freezing it. False when a piece is cut off by
 // homes' sides alone.
-bool joinPlates(Layout &L, const Deal &deal, GenerationContext &context)
+bool joinPlates(Layout &L, const SeamDeal &deal, GenerationContext &context)
 {
 	const Tessellation &g = L.g;
 	const int edges = int(g.edges.size());
@@ -515,7 +520,7 @@ bool dealSeams(Layout &L, GenerationContext &context)
 	L.kindOfEdge.assign(edges, kNone);
 	L.sharedSides.clear();
 	L.joins = 0;
-	Deal deal{std::vector<unsigned char>(edges, 0), std::vector<std::vector<int>>(g.corners.size())};
+	SeamDeal deal{std::vector<unsigned char>(edges, 0), std::vector<std::vector<int>>(g.corners.size())};
 	for (int e = 0; e < edges; ++e)
 		for (int c : g.edges[e].corners)
 			deal.edgesAtCorner[c].push_back(e);
@@ -1129,37 +1134,49 @@ void layAsh(Layout &L, GenerationContext &context)
 
 // Crops block walking, and left to themselves they close every gap they can reach: a stand of
 // birch along a glacier's lip, a wheat bank across the neck beside a bridge. So the ways through
-// are paved, and nothing grows on paving. Every walkable border has a door on each side of it, the
-// land tile nearest the border's middle; on a home plate a track runs from the swarm's yard to
-// each door, and on a neutral plate the doors are joined one to the next round the plate. With
-// the bridges and the ice, which carry no crops either, the tracks join every colony to every
-// other for good. The yard is paved too, so a swarm always has room for a first base.
-void layTracks(Layout &L, const Workings &w, GenerationContext &context)
+// are paved, and nothing grows on paving. Every walkable border has a door on each side of it; on
+// a home plate a track runs from the swarm's yard to each door, and on a neutral plate the doors
+// are joined one to the next round the plate. With the bridges and the ice, which carry no crops
+// either, the tracks join the colonies for good, and validateWorld refuses a map where they do
+// not. The yard is paved too, so a swarm keeps room for a first base. Paving is the engine's
+// path ground: units walk it at double speed and it can be built on.
+
+// A tile a track may take: land with no pond at a corner and no fjord beside it, whose water
+// would be stamped over the paving.
+bool pavable(const Layout &L, int i)
+{
+	const Torus &t = L.t;
+	const int x = tileX(t, i), y = tileY(t, i);
+	if (L.kindAt[i] != kNone || L.terrain[i] == WATER || L.terrain[t.at(x + 1, y)] == WATER ||
+		L.terrain[t.at(x, y + 1)] == WATER || L.terrain[t.at(x + 1, y + 1)] == WATER)
+		return false;
+	bool dry = true;
+	forEachAround(t, i, [&](int n) { dry = dry && L.kindAt[n] != kFjord; });
+	return dry;
+}
+
+int apart(const Torus &t, int a, int b) { return t.dist2(tileX(t, a), tileY(t, a), tileX(t, b), tileY(t, b)); }
+
+// The doors, at 2 * edge + side (side 1 is the edge's second plate), or -1: on each side of a
+// walkable border, the pavable tile of that plate touching the way across (the ice, the bridge or
+// the other plate's land) that is nearest the middle of the border.
+std::vector<int> findDoors(const Layout &L)
 {
 	const Torus &t = L.t;
 	const Tessellation &g = L.g;
-	// A tile a track may take: land none of whose corners is a pond.
-	const auto open = [&](int i)
-	{
-		const int x = tileX(t, i), y = tileY(t, i);
-		return L.kindAt[i] == kNone && L.terrain[i] != WATER && L.terrain[t.at(x + 1, y)] != WATER &&
-			   L.terrain[t.at(x, y + 1)] != WATER && L.terrain[t.at(x + 1, y + 1)] != WATER;
-	};
-	const auto apart = [&](int a, int b) { return t.dist2(tileX(t, a), tileY(t, a), tileX(t, b), tileY(t, b)); };
-
-	// Doors, per edge and side: the open tile of that side's plate that touches the way across
-	// (the ice, the bridge or the other plate's land) nearest the middle of the border.
 	std::vector<int> middle(g.edges.size());
 	for (size_t e = 0; e < g.edges.size(); ++e)
 	{
-		const ShapePoint a = tilePoint(g.corners[g.edges[e].corners[0]]),
-						 b = tilePoint(g.corners[g.edges[e].corners[1]]);
+		// The ends as they lie beside the edge's first plate, not wherever a corner shared
+		// across the wrap is stored.
+		const auto [first, second] = g.edgeEnds(int(e), g.edges[e].cells[0]);
+		const ShapePoint a = tilePoint(first), b = tilePoint(second);
 		middle[e] = t.at(int(std::floor((a.x + b.x) / 2)), int(std::floor((a.y + b.y) / 2)));
 	}
 	std::vector<int> door(2 * g.edges.size(), -1);
 	for (int i = 0; i < t.size(); ++i)
 	{
-		if (!open(i))
+		if (!pavable(L, i))
 			continue;
 		const int c = L.plateOf[i];
 		forEachAround(t, i, [&](int n)
@@ -1167,7 +1184,7 @@ void layTracks(Layout &L, const Workings &w, GenerationContext &context)
 			int e = -1;
 			if (L.kindAt[n] == kGlacier || L.bridge[n])
 				e = L.edgeAt[n];
-			else if (L.kindAt[n] == kNone && L.plateOf[n] != c && open(n))
+			else if (L.kindAt[n] == kNone && L.plateOf[n] != c && pavable(L, n))
 				for (int side : g.cells[c].edges)
 					if (L.kindOfEdge[side] == kOpen &&
 						(g.edges[side].cells[0] == L.plateOf[n] || g.edges[side].cells[1] == L.plateOf[n]))
@@ -1176,147 +1193,139 @@ void layTracks(Layout &L, const Workings &w, GenerationContext &context)
 				(g.edges[e].cells[0] != c && g.edges[e].cells[1] != c))
 				return;
 			int &best = door[2 * e + (g.edges[e].cells[1] == c)];
-			if (best < 0 || apart(i, middle[e]) < apart(best, middle[e]))
+			if (best < 0 || apart(t, i, middle[e]) < apart(t, best, middle[e]))
 				best = i;
 		});
 	}
-	// An open border has no ice or bridge between its doors, so they must touch: the second is
-	// the first one's neighbour.
+	// An open border has nothing between its doors, so they must touch: the second is a
+	// neighbour of the first.
 	for (size_t e = 0; e < g.edges.size(); ++e)
 		if (L.kindOfEdge[e] == kOpen && door[2 * e] >= 0)
 		{
 			door[2 * e + 1] = -1;
 			forEachAround(t, door[2 * e], [&](int n)
 			{
-				if (door[2 * e + 1] < 0 && open(n) && L.plateOf[n] == g.edges[e].cells[1])
+				if (door[2 * e + 1] < 0 && pavable(L, n) && L.plateOf[n] == g.edges[e].cells[1])
 					door[2 * e + 1] = n;
 			});
 		}
+	return door;
+}
 
-	// The shortest way from one tile to another over open tiles, straight steps costing 2 and
-	// diagonal ones 3, searched within a margin of the straight line. Empty when there is none.
-	std::vector<int> cost(t.size(), -1), from(t.size(), -1), visited;
-	const auto route = [&](int start, int goal)
+// Paves the cheapest way between two tiles, two tiles wide so a unit passes whatever stands on
+// the verge. False when there is no way.
+bool paveTrack(const Layout &L, std::vector<unsigned char> &track, int start, int goal)
+{
+	const Torus &t = L.t;
+	const double reach = kTrackSlack * std::sqrt(double(apart(t, start, goal))) + kTrackMargin;
+	std::vector<unsigned char> isGoal(t.size(), 0);
+	isGoal[goal] = 1;
+	const std::vector<int> way = cheapestWalk(t, GridNeighbors::Eight, {start}, isGoal, [&](int, int to, int dx, int dy)
 	{
-		const double reach = kTrackSlack * std::sqrt(double(apart(start, goal))) + kTrackMargin;
-		for (int i : visited)
-			cost[i] = from[i] = -1;
-		visited.assign(1, start);
-		cost[start] = 0;
-		std::vector<std::vector<int>> due(1, std::vector<int>{start}); // tiles by cost
-		std::vector<int> way;
-		for (size_t now = 0; now < due.size() && way.empty(); ++now)
-			for (size_t head = 0; head < due[now].size(); ++head)
-			{
-				const int i = due[now][head];
-				if (cost[i] != int(now))
-					continue;
-				if (i == goal)
-				{
-					for (int at = goal; at >= 0; at = from[at])
-						way.push_back(at);
-					break;
-				}
-				const int x = tileX(t, i), y = tileY(t, i);
-				for (int dy = -1; dy <= 1; ++dy)
-					for (int dx = -1; dx <= 1; ++dx)
-					{
-						const int n = t.at(x + dx, y + dy);
-						const int step = int(now) + (dx && dy ? 3 : 2);
-						if (n == i || !open(n) || (cost[n] >= 0 && cost[n] <= step) ||
-							std::sqrt(double(apart(n, start))) + std::sqrt(double(apart(n, goal))) > reach)
-							continue;
-						if (cost[n] < 0)
-							visited.push_back(n);
-						cost[n] = step;
-						from[n] = i;
-						if (due.size() <= size_t(step))
-							due.resize(step + 1);
-						due[step].push_back(n);
-					}
-			}
-		return way;
-	};
+		if (!pavable(L, to) ||
+			std::sqrt(double(apart(t, to, start))) + std::sqrt(double(apart(t, to, goal))) > reach)
+			return -1;
+		return (dx && dy ? kDiagonalStep : kStraightStep) * (L.plot[to] == kNoPlot ? 1 : kMeadowToll);
+	});
+	for (int i : way)
+		for (int dy = 0; dy <= 1; ++dy)
+			for (int dx = 0; dx <= 1; ++dx)
+				if (const int n = t.at(tileX(t, i) + dx, tileY(t, i) + dy); pavable(L, n))
+					track[n] = 1;
+	return !way.empty();
+}
 
-	L.track.assign(t.size(), 0);
+// Paves colony `k`'s yard, the disc round its swarm on its own plate, and returns the paved tile
+// nearest the swarm, or -1 when none could be paved.
+int paveYard(const Layout &L, std::vector<unsigned char> &track, int k)
+{
+	const Torus &t = L.t;
+	const ShapePoint swarm = swarmPoint(L, k);
+	const int centre = t.at(int(std::lround(swarm.x)), int(std::lround(swarm.y)));
+	int nearest = -1;
+	for (int dy = -kYard; dy <= kYard; ++dy)
+		for (int dx = -kYard; dx <= kYard; ++dx)
+		{
+			const int i = t.at(tileX(t, centre) + dx, tileY(t, centre) + dy);
+			if (dx * dx + dy * dy > kYard * kYard || !pavable(L, i) || L.plateOf[i] != L.homePlate[k])
+				continue;
+			track[i] = 1;
+			if (nearest < 0 || apart(t, i, centre) < apart(t, nearest, centre))
+				nearest = i;
+		}
+	return nearest;
+}
+
+// Joins a neutral plate's doors one to the next round the plate. A ring of three or more leaves
+// out its longest leg, unless another leg found no way. Returns how many legs found none.
+int paveRing(const Layout &L, std::vector<unsigned char> &track, int plate, std::vector<int> doors)
+{
+	const Torus &t = L.t;
+	if (doors.size() < 2)
+		return 0;
+	const ShapePoint centre = tilePoint(L.g.cells[plate].centre);
+	const auto bearing = [&](int i)
+	{
+		double dx = tileX(t, i) - centre.x, dy = tileY(t, i) - centre.y;
+		dx -= t.w * std::round(dx / t.w);
+		dy -= t.h * std::round(dy / t.h);
+		return std::atan2(dy, dx);
+	};
+	std::sort(doors.begin(), doors.end(), [&](int a, int b)
+	{
+		const double ba = bearing(a), bb = bearing(b);
+		return ba != bb ? ba < bb : a < b;
+	});
+	const size_t legs = doors.size() == 2 ? 1 : doors.size();
+	const auto next = [&](size_t n) { return doors[(n + 1) % doors.size()]; };
+	size_t longest = 0;
+	for (size_t n = 1; n < legs; ++n)
+		if (apart(t, doors[n], next(n)) > apart(t, doors[longest], next(longest)))
+			longest = n;
 	int missing = 0;
-	const auto pave = [&](int start, int goal)
-	{
-		const std::vector<int> way = route(start, goal);
-		missing += way.empty();
-		// Two tiles wide, so a unit passes whatever stands on the verge.
-		for (int i : way)
-			for (int dy = 0; dy <= 1; ++dy)
-				for (int dx = 0; dx <= 1; ++dx)
-					if (const int n = t.at(tileX(t, i) + dx, tileY(t, i) + dy); open(n))
-						L.track[n] = 1;
-	};
+	for (size_t n = 0; n < legs; ++n)
+		if (n != longest || legs == 1)
+			missing += !paveTrack(L, track, doors[n], next(n));
+	if (missing && legs > 1)
+		missing += !paveTrack(L, track, doors[longest], next(longest)) - 1;
+	return missing;
+}
+
+void layTracks(Layout &L, const Workings &w, GenerationContext &context)
+{
+	const Torus &t = L.t;
+	const Tessellation &g = L.g;
+	const std::vector<int> door = findDoors(L);
+	std::vector<unsigned char> track(t.size(), 0);
+	L.yard.assign(w.teams, -1);
+	int missing = 0;
 	for (int c = 0; c < g.cellCount(); ++c)
 	{
 		std::vector<int> doors;
 		for (int e : g.cells[c].edges)
 			if (const int d = door[2 * e + (g.edges[e].cells[1] == c)]; d >= 0)
 				doors.push_back(d);
-		if (const int k = w.colonyOf[c]; k >= 0)
+		const int k = w.colonyOf[c];
+		if (k < 0)
 		{
-			// The yard, and a track from it to every door.
-			const ShapePoint swarm = swarmPoint(L, k);
-			const int sx = int(std::lround(swarm.x)), sy = int(std::lround(swarm.y));
-			int hub = -1;
-			for (int dy = -kYard; dy <= kYard; ++dy)
-				for (int dx = -kYard; dx <= kYard; ++dx)
-				{
-					const int i = t.at(sx + dx, sy + dy);
-					if (dx * dx + dy * dy > kYard * kYard || !open(i) || L.homeOf[i] != k)
-						continue;
-					L.track[i] = 1;
-					if (hub < 0 || apart(i, t.at(sx, sy)) < apart(hub, t.at(sx, sy)))
-						hub = i;
-				}
-			for (int d : doors)
-				if (hub >= 0)
-					pave(hub, d);
+			missing += paveRing(L, track, c, doors);
 			continue;
 		}
-		if (doors.size() < 2)
-			continue;
-		// Round the plate from door to door, leaving out the longest leg.
-		const ShapePoint centre = tilePoint(g.cells[c].centre);
-		const auto bearing = [&](int i)
-		{
-			double dx = tileX(t, i) - centre.x, dy = tileY(t, i) - centre.y;
-			dx -= t.w * std::round(dx / t.w);
-			dy -= t.h * std::round(dy / t.h);
-			return std::atan2(dy, dx);
-		};
-		std::sort(doors.begin(), doors.end(), [&](int a, int b)
-		{
-			const double ba = bearing(a), bb = bearing(b);
-			return ba != bb ? ba < bb : a < b;
-		});
-		size_t longest = 0;
-		for (size_t n = 1; n < doors.size(); ++n)
-			if (apart(doors[n], doors[(n + 1) % doors.size()]) > apart(doors[longest], doors[(longest + 1) % doors.size()]))
-				longest = n;
-		for (size_t n = 0; n < doors.size(); ++n)
-			if (n != longest || doors.size() == 2)
-			{
-				if (doors.size() == 2 && n == 1)
-					break;
-				pave(doors[n], doors[(n + 1) % doors.size()]);
-			}
+		L.yard[k] = paveYard(L, track, k);
+		for (int d : doors)
+			missing += L.yard[k] < 0 || !paveTrack(L, track, L.yard[k], d);
 	}
-	const std::vector<unsigned char> paved = tileCorners(t, L.track);
+	const std::vector<unsigned char> paved = tileCorners(t, track);
 	for (int i = 0; i < t.size(); ++i)
 	{
 		if (paved[i])
 			L.terrain[i] = BASALT_CAUSEWAY;
-		if (L.track[i])
+		if (track[i])
 			L.plot[i] = kNoPlot;
 	}
-	if (missing)
+	for (int n = 0; n < missing; ++n)
 		context.telemetry.fallback("rift-country.tracks.missing", "A track found no way between its ends");
-	context.telemetry.measure("rift-country.tracks", std::count(L.track.begin(), L.track.end(), 1));
+	context.telemetry.measure("rift-country.tracks", std::count(track.begin(), track.end(), 1));
 }
 
 // Seams. What is crossed (ice, deep water, a bridge) takes every corner of its tiles; what blocks
@@ -1816,6 +1825,20 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 			walkFromFirstColony(map, context.request.nbTeams, "the rift country", "").error;
 		!error.empty())
 		return error;
+	// The colonies stay joined whatever grows: over ground that is walked and bears no crop.
+	std::vector<unsigned char> bare(t.size());
+	for (int i = 0; i < t.size(); ++i)
+	{
+		const auto &p = map.terrainPropertiesAt(size_t(i));
+		bare[i] = p.walkable && !p.resourcesGrow;
+	}
+	std::vector<unsigned char> firstYard(t.size(), 0);
+	if (L.yard[0] >= 0)
+		firstYard[L.yard[0]] = 1;
+	const std::vector<int> paved = stepsFrom(t, firstYard, bare);
+	for (int k = 0; k < context.request.nbTeams; ++k)
+		if (L.yard[k] < 0 || paved[L.yard[k]] < 0)
+			return "Colony " + std::to_string(k) + " is not joined to the first by tracks, ice and bridges.";
 	return startingAccessFailure(map, context.request.nbTeams,
 								 {{MaterialId::Food, 24, "food"}, {MaterialId::Wood, 32, "wood"}});
 }

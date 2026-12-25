@@ -69,8 +69,8 @@ The plate across each home's causeway is spring country and the plate across
 its glacier a heath, so what a colony walks to first is the same kind of ground
 for every colony. Three things break that: a plate without the room for what
 was promised gets the next smaller thing or nothing
-(`rift-country.promise.dropped`: a spring needs 9 clear tiles round its centre,
-a heath's wood 6 and its tarn 7); a plate across one home's causeway and
+(`rift-country.promise.dropped`: a spring needs 9 clear tiles round its centre
+and a heath 6; a heath with fewer than 7 has its wood but no tarn); a plate across one home's causeway and
 another's glacier is spring country; and a plate that is another colony's home
 stays a home.
 
@@ -94,26 +94,32 @@ birch stand along a glacier's lip, a wheat bank across the neck beside a
 bridge. So the ways through are paved with basalt, where nothing grows:
 
 - every border that can be walked (a causeway, a glacier, an open border) has a
-  *door* on each side, the land tile nearest the middle of the border;
+  *door* on each side: the land tile touching the bridge, the ice or the other
+  plate's land that is nearest the middle of the border;
 - on a home plate a track runs from the swarm's *yard*, a paved disc of radius
-  6 under the swarm, to each door;
-- on a neutral plate the doors are joined one to the next round the plate,
-  leaving out the longest leg.
+  6 round the swarm on its own plate, to each door;
+- on a neutral plate the doors are joined one to the next round the plate; a
+  ring of three or more leaves out its longest leg.
 
-Tracks are two tiles wide and go round ponds. With the bridges and the ice,
-which carry no crops either, they join every colony to every other for the
-whole game, and the yard keeps a swarm its building room. A track that finds no
-way between its ends is recorded as `rift-country.tracks.missing`.
+Tracks are two tiles wide, go round ponds, keep one tile off a fjord and prefer
+plain ground to a spring's meadow. Paving is the engine's path ground: units
+walk it at double speed and it can be built on, so a colony has a fast road to
+each of its doors and can wall it.
+
+With the bridges and the ice, which carry no crops either, the tracks join the
+colonies for the whole game, and the yard keeps a swarm its building room. A
+track that finds no way between its ends is recorded as
+`rift-country.tracks.missing`; `validateWorld` refuses a map whose colonies are
+not joined over ground that bears no crop.
 
 ## Homes
 
 Homes and seams are dealt 24 times and the deal is kept in which every colony's
 walk to its rivals, plate to plate over the seams that can be walked, is most
-alike. A single farthest-first deal left the mean walking distance from a
-colony to its rivals differing by 36% between the colonies of a map; the kept
-deal leaves 14% (60 maps, 256×256, four colonies). In rotation games the
-colony nearest its rivals was the one eliminated first, and that relation
-disappeared with the even deal.
+alike. The mean walking distance from a colony to its rivals then differs by
+14% between the colonies of a map (60 maps, 256×256, four colonies) where a
+single farthest-first deal leaves 36%, and a colony markedly nearer its rivals
+than the others is the one eliminated first.
 
 How fast crops regrow round a colony is set almost entirely by how much fjord
 lies within about 28 tiles of it (correlation 0.97 over 160 homes; a pond's
@@ -122,7 +128,8 @@ has as much fjord in reach as the poorest home's best site has
 (`rift-country.home.fjord-share`), and of those the one nearest its own
 fjord's shore, with its back to the water: the swarm on the shore side, its own
 spring behind. A home without a fjord stands where its plate is roomiest, and a
-home with two (its own and a neighbouring home's) faces the second.
+home with two (its own and a neighbouring home's) stands with its back to
+whichever comes last round its plate.
 
 A home whose regrowth still falls more than a tenth short of the best home's,
 or under the 2,000 below which a start starves once its kit is cut, is given up
@@ -130,10 +137,10 @@ to three *tarns*, pools of deep water on its own plate outside its
 garden, each sized to the shortfall, where the plate has room for one. A home
 that stays short is recorded as `rift-country.home.dry`; that is common, about
 half the homes of a four-colony map and two thirds with eight, since a tarn
-needs clear ground outside the garden. Over 40 maps with four colonies the
+needs clear ground outside the garden and three are not always enough. Over 40 maps with four colonies the
 spread in regrowth between the homes of a map is 0.69 of the mean before the
-tarns and 0.31 after; with homes at the roomiest point of their plate and no
-tarns it was 0.91. With eight colonies tarns seldom fit and the spread barely
+tarns and 0.31 after; homes at the roomiest point of their plate with no
+tarns give 0.91. With eight colonies tarns seldom fit and the spread barely
 moves. The cost is that homes are levelled to the poorest: richer
 plates keep their extra shore farther from the swarm.
 
@@ -145,13 +152,10 @@ colony's first walks are two or three tiles. The first wheat bank of the home's
 fjord is planted on the shore nearest the home. These amounts are fixed; the
 amount controls scale the country, not the homes.
 
-Two earlier economies failed and are recorded here so they are not tried again:
-
-- A 12-tile kit beside a small pond starved every AI (about 25 wheat harvested
-  and a peak of 8 units in 30,000 ticks).
-- A meadow sealed in an ash rim kept wheat and wood apart but capped the
-  harvest at about 250 wheat and a peak of about 25 units, and left the rest of
-  the map bare.
+Two smaller economies do not work: a 12-tile kit beside a small pond starves
+every AI (about 25 wheat harvested and a peak of 8 units in 30,000 ticks), and
+a meadow sealed in an ash rim caps the harvest at about 250 wheat and a peak of
+about 25 units and leaves the rest of the map bare.
 
 ### Start fairness
 
@@ -190,7 +194,7 @@ against 15 to 24 on Hedgerow Country.
 | Control | Range | Default | Effect |
 | --- | --- | --- | --- |
 | Plate size | 48–80, step 16 | 64 | Pitch of the plates. Shrinks automatically until every colony has three plates; the steps are the ones that change the plate count on a 256-tile map. |
-| Glacier width | 8–32, step 2 | 20 | Width of glacier tongues at the reference plate size. |
+| Glacier width | 8–32, step 2 | 20 | Width of glacier tongues at the reference plate size. The widest leave a crowded map (eight colonies on 256×256) too little land, and most such requests are refused. |
 | Home size | 12–22, step 2 | 18 | Radius of a home; limited by the most cramped home plate, and equal for all colonies. |
 | Wheat, wood, stone, algae, fruit amount | percent | 100 | Scale the neutral country's deposits. |
 
@@ -236,12 +240,14 @@ drawn with six to eight colonies fell back to hexagons.
   flown); what a seam stops is checked wherever it lies, what it lets across
   only where it shows;
 - every colony can walk to every other, and each start reaches food within 24
-  steps and wood within 32, with room for a first base.
+  steps and wood within 32, with room for a first base;
+- every colony's yard is joined to the first's over ground that is walked and
+  bears no crop.
 
 The contracts in `MapGeneratorContracts.h` (`GLOB2_CONTRACTS=rift-country`)
 cover the envelope, the six seam kinds round every home, the whole of
 `validateWorld` again after 4,096 growth passes with nobody harvesting (at the
-default amounts and at 300%), and refusal of a world whose fissure was filled,
+default amounts and at 300%, with eight colonies too), and refusal of a world whose fissure was filled,
 glacier thawed or bridge removed.
 
 ## Telemetry
@@ -260,19 +266,19 @@ All keys begin `rift-country.`.
 | `home.shared-sides` (fallback, per colony) | Neighbouring homes share a side of another kind. |
 | `home.fjord-share` | Fjord tiles within 28 of the home site every colony was matched to. |
 | `home.fertility-before`, `home.fertility`, `home.tarns` (per colony) | Mean crop regrowth round the home before and after tarns, and tarns dug. |
-| `home.dry` (fallback, per colony) | The home is still short of the regrowth it was meant to have: its plate had no room for the tarns. |
+| `home.dry` (fallback, per colony) | The home is still short of the regrowth it was meant to have: its plate had no room for the tarns, or three were not enough. |
 | `home.axis` (per colony) | Bearing from the home's centre to its spring, in degrees. |
 | `home.rival-walk` (per colony) | Walking steps to the nearest rival's home over land, ice and bridges. |
 | `promise.dropped` (fallback) | A plate over a home's causeway or glacier had no room for what was promised. |
 | `tracks` | Tiles of paved track and yard. |
-| `tracks.missing` (fallback) | A track found no way between its ends. |
+| `tracks.missing` (fallback, one per track) | A track found no way between its ends. |
 | `springs`, `orchards`, `outcrops`, `seam-patches` | Neutral springs, orchards, stone outcrops (beyond springs and on ash fields) and deposits along seams. |
 
 ## Known limits
 
 - Play testing is AI games only (Nicowar and Cortex). Workers and warriors
-  learned to swim and towers fired in mirror games on an early build, but
-  swimming raids across a fjord and explorer losses over lava could not be told
+  learn to swim and towers fire, but
+  swimming raids across a fjord and explorer losses over lava cannot be told
   apart from other fights and deaths in the counters, and no human has played
   the map.
 - Starts are not equal (see Start fairness), more so with eight colonies; the
