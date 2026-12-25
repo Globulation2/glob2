@@ -66,6 +66,15 @@ under the columns. Deep water waters its shores strongly, so fjord banks grow
 into long fields over a game; they are the map's main renewable food and lie on
 contested borders by construction.
 
+A short border can disappear under the wider seams that end beside it. A seam
+*shows* when it meets open land of both its plates. Only a seam that shows
+promises its crossing; a seam that does not show still has to stop what its
+kind stops. Every side of a home must show, or the layout is retried and then
+refused. Before this rule about one random request in 200 was refused for a
+crossing that no player could have seen; with it, 4,000 random requests
+produced no refusal other than the two documented ones (map too small, too many
+colonies).
+
 ## Homes
 
 Every home stands as close to its own fjord as a home of its size allows, with
@@ -94,9 +103,9 @@ Two earlier economies failed and are recorded here so they are not tried again:
 
 | Control | Range | Default | Effect |
 | --- | --- | --- | --- |
-| Plate size | 44–88 | 64 | Pitch of the plates. Shrinks automatically until every colony has three plates. |
+| Plate size | 48–80, step 16 | 64 | Pitch of the plates. Shrinks automatically until every colony has three plates; the steps are the ones that change the plate count on a 256-tile map. |
 | Glacier width | 8–32 | 20 | Width of glacier tongues at the reference plate size. |
-| Home size | 12–26 | 20 | Radius of a home; limited by the most cramped home plate, and equal for all colonies. |
+| Home size | 12–22, step 2 | 18 | Radius of a home; limited by the most cramped home plate, and equal for all colonies. |
 | Wheat, wood, stone, algae, fruit amount | percent | 100 | Scale the neutral country's deposits. |
 
 Seam widths other than the glacier's are fixed at the reference plate size

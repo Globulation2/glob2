@@ -134,6 +134,7 @@ struct Layout
 	TerrainSketch terrain;
 	Tessellation g;
 	std::vector<unsigned char> kindOfEdge;
+	std::vector<unsigned char> shown;    // per edge: its seam meets open land of both its plates
 	std::vector<int> plateOf;            // per tile, the plate it lies on
 	std::vector<int> edgeAt;             // per tile, the seam it belongs to, or -1 on open land
 	std::vector<unsigned char> kindAt;   // per tile, that seam's kind (kNone on open land)
@@ -479,6 +480,46 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 			L.kindAt[i] = L.kindAt[source[i]];
 	}
 
+	// A short border can vanish under the seams that end beside it. A seam shows when it meets
+	// open land of both its plates (an open border, when the two plates' land meets); only a seam
+	// that shows promises a crossing, and every side of a home must show.
+	{
+		std::vector<unsigned char> meets(2 * g.edges.size(), 0);
+		for (int i = 0; i < t.size(); ++i)
+		{
+			if (L.kindAt[i] != kNone)
+				continue;
+			const int c = L.plateOf[i];
+			for (int dy = -1; dy <= 1; ++dy)
+				for (int dx = -1; dx <= 1; ++dx)
+				{
+					const int n = t.at(t.remainderX(i) + dx, i / t.w + dy);
+					if (L.kindAt[n] != kNone && L.edgeAt[n] >= 0)
+					{
+						const int e = L.edgeAt[n];
+						if (g.edges[e].cells[0] == c || g.edges[e].cells[1] == c)
+							meets[2 * e + (g.edges[e].cells[1] == c)] = 1;
+					}
+					else if (L.kindAt[n] == kNone && L.plateOf[n] != c)
+						for (int e : g.cells[c].edges)
+							if (L.kindOfEdge[e] == kOpen &&
+								(g.edges[e].cells[0] == L.plateOf[n] || g.edges[e].cells[1] == L.plateOf[n]))
+								meets[2 * e] = meets[2 * e + 1] = 1;
+				}
+		}
+		L.shown.assign(g.edges.size(), 0);
+		for (size_t e = 0; e < g.edges.size(); ++e)
+			L.shown[e] = meets[2 * e] && meets[2 * e + 1];
+		for (int c : L.homePlate)
+			for (int e : g.cells[c].edges)
+				if (!L.shown[e])
+				{
+					L.failure = "Too many colonies for this map; use a bigger map or fewer colonies.";
+					L.cramped = true;
+					return L;
+				}
+	}
+
 	// Where each plate has the most room: its home or its spring goes there.
 	std::vector<unsigned char> land(t.size(), 0);
 	for (int i = 0; i < t.size(); ++i)
@@ -748,6 +789,8 @@ Layout attempt(const GenerationRequest &request, GenerationContext &context, int
 		context.telemetry.fallback("rift-country.home.shared-sides",
 								   "Neighbouring homes share a side of another kind", k);
 	context.telemetry.measure("rift-country.seams.joins", L.joins);
+	context.telemetry.measure("rift-country.seams.hidden",
+							  std::count(L.shown.begin(), L.shown.end(), 0));
 	context.telemetry.measure("rift-country.calm", calm);
 	context.telemetry.measure("rift-country.plates", g.cellCount());
 	context.telemetry.measure("rift-country.plate.pitch", L.pitch);
@@ -963,8 +1006,10 @@ bool crosses(const Layout &L, int e, std::vector<int> &stamp, int mark, Passes p
 	const int a = L.g.edges[e].cells[0], b = L.g.edges[e].cells[1];
 	const auto inside = [&](int i)
 	{
-		return (L.plateOf[i] == a || L.plateOf[i] == b) && (L.edgeAt[i] < 0 || L.edgeAt[i] == e) &&
-			   passes(i);
+		// A wide seam can take tiles from a neighbour of its own kind where they meet at a corner;
+		// those are the same ice or water, and belong to the crossing.
+		return (L.plateOf[i] == a || L.plateOf[i] == b) &&
+			   (L.edgeAt[i] < 0 || L.edgeAt[i] == e || L.kindAt[i] == L.kindOfEdge[e]) && passes(i);
 	};
 	std::vector<int> queue;
 	for (int i = 0; i < t.size(); ++i)
@@ -1017,12 +1062,25 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		const Kind kind = Kind(L.kindOfEdge[e]);
 		const std::string name =
 			std::string("A ") + kKindNames[kind] + " seam (" + std::to_string(e) + ") ";
-		if (crosses(L, e, stamp, ++mark, walks) != walkable(kind))
-			return name + (walkable(kind) ? "cannot be walked across." : "can be walked across.");
-		if (kind == kFjord && !crosses(L, e, stamp, ++mark, swims))
+		// What a seam stops, it stops wherever it lies; what it lets across, it lets across
+		// where it shows.
+		const bool shown = L.shown[e];
+		if (const bool walked = crosses(L, e, stamp, ++mark, walks); walked != walkable(kind))
+		{
+			if (walked)
+				return name + "can be walked across.";
+			if (shown)
+				return name + "cannot be walked across.";
+		}
+		if (kind == kFjord && shown && !crosses(L, e, stamp, ++mark, swims))
 			return name + "cannot be swum across.";
-		if (crosses(L, e, stamp, ++mark, flies) != (kind != kFissure))
-			return name + (kind == kFissure ? "can be flown across." : "cannot be flown across.");
+		if (const bool flown = crosses(L, e, stamp, ++mark, flies); flown != (kind != kFissure))
+		{
+			if (flown)
+				return name + "can be flown across.";
+			if (shown)
+				return name + "cannot be flown across.";
+		}
 	}
 	if (const std::string error =
 			walkFromFirstColony(map, context.request.nbTeams, "the rift country", "").error;
@@ -1047,12 +1105,12 @@ GeneratorDefinition riftCountryDefinition()
 			"Rift Country",
 			1,
 			false,
-			{GeneratorControl{"plate-size", "Plate size", 44, 88, 4, 64, ControlGroup::Layout}
-				 .withSearchRange(56, 76),
+			{GeneratorControl{"plate-size", "Plate size", 48, 80, 16, 64, ControlGroup::Layout}
+				 .withSearchRange(48, 80),
 			 GeneratorControl{"glacier-width", "Glacier width", 8, 32, 2, 20, ControlGroup::Terrain}
 				 .withSearchRange(14, 26),
-			 GeneratorControl{"home-size", "Home size", 12, 26, 1, 20, ControlGroup::Layout}
-				 .withSearchRange(16, 22),
+			 GeneratorControl{"home-size", "Home size", 12, 22, 2, 18, ControlGroup::Layout}
+				 .withSearchRange(14, 18),
 			 GeneratorControl::percentage("wheat-amount", "Wheat amount"),
 			 GeneratorControl::percentage("wood-amount", "Wood amount"),
 			 GeneratorControl::percentage("stone-amount", "Stone amount"),
