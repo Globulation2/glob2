@@ -11,7 +11,7 @@ docstring and [ground shadows](../../../docs/assets/lighting.md#ground-shadows).
   intact frame's model, cut down to the damaged sprite), else from a TRELLIS model of
   the sprite (construction frames), with its record `mesh/<frame>.json` (model, seed, mesh and input hashes, camera, gate
   metrics, shadow length). `length` is screen px of throw per px of height,
-  0.6 for every hand-made model; `mesh` can name another frame whose mask to borrow. Changing a length needs `mesh_shadows.py` again
+  1.0 for every hand-made model; `mesh` can name another frame whose mask to borrow. Changing a length needs `mesh_shadows.py` again
   (casting only, no new meshes; hand-made models need no `--meshes`); `cast_shadows.py` refuses a mask cast at
   another length.
 - `block` (building sites, wheat, rocks, and buildings whose meshes fail the
@@ -23,7 +23,7 @@ docstring and [ground shadows](../../../docs/assets/lighting.md#ground-shadows).
   building's own floor, as a prism under a roof slab. `tower/` holds its masks
   (`body`: the whole silhouette; `roof`: the slab) and the HD and classic bases
   without its shadow (`base`, `classic`); `height` is screen px from the floor
-  to the roof, `length` its own throw per px, `stands` the floor's height above
+  to the roof, `length` its throw per px, `stands` the floor's height above
   the ground. `cast_shadows.py` paints the shadow on the floor into the base
   art and adds the rest to the shadow layer.
 - `inpaint/` records old shadows that were painted opaque into the art and

@@ -78,7 +78,22 @@ class MeshTests(unittest.TestCase):
         hs = tool.heights(points, (0, 0, math.log(200), 0, 0), math.radians(60), ground=level)
         self.assertAlmostEqual(hs.max(), 0.5 / 2 * 200 * math.cos(math.radians(60)), delta=0.5)  # 2 tiles are 1 unit
         self.assertTrue((hs[points[:, 2] <= level] == 0).all())
-        self.assertIsNone(tool.grass_level(self.box("hut", (1.0, 0.4, 0.7))))
+        hut = self.box("hut", (1.0, 0.4, 0.7))
+        self.assertAlmostEqual(tool.grass_level(hut), tool.load_points(hut, count=20000)[:, 2].min(), places=6)
+
+    def test_a_true_projection_leaves_the_ground_under_an_overhang_lit(self):
+        shadow = tool.project_shadow(np.array([50.0, 60.0]), np.array([40.0, 300.0]), np.array([240.0, 0.0]),
+                                     (600, 400), length=1.0)
+        # The raised point lands once, uncapped; the point on the ground casts nothing.
+        self.assertEqual([tuple(p) for p in np.argwhere(shadow)], [(40 + 240 + 192, 50 + 144)])
+
+    def test_snapping_puts_a_misfitting_outline_on_the_sprites(self):
+        yy, xx = np.mgrid[:200, :200]
+        sprite = ((xx - 100) / 60) ** 2 + ((yy - 100) / 45) ** 2 <= 1
+        ys, xs = np.nonzero(((xx - 107) / 66) ** 2 + ((yy - 96) / 41) ** 2 <= 1)
+        model = np.stack([xs, ys], 1).astype(float)
+        self.assertLess(tool.iou(tool.splat(model, sprite.shape), sprite), 0.86)
+        self.assertGreater(tool.iou(tool.splat(tool.snap(model, sprite), sprite.shape), sprite), 0.97)
 
     def test_throws_are_capped(self):
         shadow = tool.cast(np.array([10.0]), np.array([10.0]), np.array([600.0]), (1000, 1000), length=1.1)
@@ -163,6 +178,28 @@ class MeshTests(unittest.TestCase):
 
 
 class AuthoredModelTests(unittest.TestCase):
+    def test_no_shadow_falls_where_nothing_in_the_sprite_can_cast_it(self):
+        """A point H above the ground lands (0.6 H, 1.8 H) from its own pixel at length 1:
+        every shadow pixel has some sprite pixel up and to the left along that line."""
+        specs = cast_shadows.load_specs()
+        sprites = tool.ROOT / cast_shadows.PACK
+        for frame in tool.modelled_frames(specs):
+            length = specs[frame]["length"]
+            self.assertEqual(length, 1.0, frame)
+            base = cast_shadows.strip(tool.load_rgba(sprites / f"{frame}.png"))
+            team = sprites / f"{frame}r.png"
+            body = tool.silhouette(base, tool.load_rgba(team) if team.is_file() else None)
+            shadow = tool.load_rgba(tool.ROOT / tool.OUTPUT / f"{frame}s.png")[..., 3] >= 128
+            ys, xs = np.nonzero(shadow)
+            reach = tool.ndimage.binary_dilation(body, iterations=2)
+            lit = np.ones(len(ys), bool)
+            for height in range(300):
+                x = xs - round(length * height * cast_shadows.SHADOW[0])
+                y = ys - round(height + length * height * cast_shadows.SHADOW[1])
+                ok = (x >= 0) & (y >= 0) & (x < body.shape[1]) & (y < body.shape[0])
+                lit[ok] &= ~reach[y[ok], x[ok]]
+            self.assertEqual(int(lit.sum()), 0, frame)
+
     def test_committed_shadows_come_from_the_committed_models(self):
         frames = tool.modelled_frames(cast_shadows.load_specs())
         self.assertGreater(len(frames), 30)

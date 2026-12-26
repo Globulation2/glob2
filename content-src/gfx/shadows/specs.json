@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "Ground shadow specs for tools/artwork/cast_shadows.py (see its docstring and docs/assets/lighting.md). Buildings: method mesh casts content-src/gfx/shadows/mesh/<frame>s.png (tools/artwork/mesh_shadows.py); length = screen px of throw per px of height (default 0.6, used by every building with a hand-made model, whose heights are true). Each building keeps its block geometry as the fallback: boxes are HD pixels of the frame, blocks [x0, y0, x1, y1, height], spires [x0, y0, x1, y1, base_y, base_height]. Damaged variants share their building's spec.",
+  "about": "Ground shadow specs for tools/artwork/cast_shadows.py (see its docstring and docs/assets/lighting.md). Buildings: method mesh casts content-src/gfx/shadows/mesh/<frame>s.png (tools/artwork/mesh_shadows.py); length = screen px of throw per px of height (default 1.0, used by every building with a hand-made model, whose heights are true). Each building keeps its block geometry as the fallback: boxes are HD pixels of the frame, blocks [x0, y0, x1, y1, height], spires [x0, y0, x1, y1, base_y, base_height]. Damaged variants share their building's spec.",
   "defaults": {"ratio": 1.1, "cap": 180, "blur": 2.0, "body_alpha": 200, "team_alpha": 20, "strip": true},
   "families": [
     {"note": "approved: hospital level 1", "frames": ["hosp0b0"], "method": "mesh", "height": 35},
@@ -28,8 +28,8 @@
     {"note": "low-rise: pool level 2 rim", "frames": ["pool1b0"], "method": "mesh", "height": 12},
     {"note": "draft: pool level 3 rim tubes and the spiral tower", "frames": ["pool2b0"], "method": "mesh", "height": 14,
      "spires": [[495, 15, 610, 240, 240, 25]]},
-    {"note": "low-rise: barracks level 1; its old shadows, painted opaque into the art, were inpainted away (content-src/gfx/shadows/inpaint/barracks0b0.json). The tower also casts on the sand disc, as a prism under a roof slab 155 px tall, with its own length: that shadow is painted into the art", "frames": ["barracks0b0"], "method": "mesh", "height": 35,
-     "tower": {"body": "barracks0b0_body.png", "roof": "barracks0b0_roof.png", "base": "barracks0b0_base.png", "classic": "barracks0b0_classic.png", "height": 155, "length": 0.8, "stands": 15}},
+    {"note": "low-rise: barracks level 1; its old shadows, painted opaque into the art, were inpainted away (content-src/gfx/shadows/inpaint/barracks0b0.json). The tower also casts on the sand disc, as a prism under a roof slab 155 px tall: that shadow is painted into the art", "frames": ["barracks0b0"], "method": "mesh", "height": 35,
+     "tower": {"body": "barracks0b0_body.png", "roof": "barracks0b0_roof.png", "base": "barracks0b0_base.png", "classic": "barracks0b0_classic.png", "height": 155, "length": 1.0, "stands": 15}},
     {"note": "approved: barracks level 2, the blade (team layer, translucent) and the gate as spires", "frames": ["barracks1b0"], "method": "mesh", "height": 40,
      "spires": [[380, 10, 460, 302, 302, 0], [190, 75, 380, 122, 125, 30]]},
     {"note": "draft: barracks level 3, the scorpion tail and the left watchtower as spires", "frames": ["barracks2b0"], "method": "mesh", "height": 40,

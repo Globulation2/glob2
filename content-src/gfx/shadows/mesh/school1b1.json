@@ -18,12 +18,13 @@
   "up": "glb +y"
  },
  "metrics": {
-  "silhouette_fit": 0.9993,
-  "silhouette_iou": 0.9545,
+  "silhouette_fit": 0.9988,
+  "silhouette_iou": 0.9736,
+  "aligned_iou": 0.927,
   "depth_ratio": 0.841,
-  "max_height_unclamped_hd": 161.3,
-  "max_height_hd": 161.3,
-  "p95_height_hd": 138.9,
+  "max_height_unclamped_hd": 161.7,
+  "max_height_hd": 161.7,
+  "p95_height_hd": 140.9,
   "sprite_height_hd": 247
  },
  "gate": {
@@ -31,15 +32,15 @@
   "reasons": []
  },
  "shadow": {
-  "length": 0.6,
-  "cap_hd": 180,
+  "length": 1.0,
+  "cap_hd": null,
   "blur_hd": 2.0,
   "sun": [
    0.6,
    0.8
   ]
  },
- "tool_sha256": "542ff1d31d7c16b5c2a2667783ff5844d21572d616d66dc00b68f424d8eb4fd8",
+ "tool_sha256": "bc8ba6ca840ad27fc79beef19643a529367ce7b26483f833026bcbc0855b7f4b",
  "packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",

@@ -98,10 +98,10 @@ SHADOW, FLIGHT_HEIGHT = _sunlight()
 GROUND_SHADOW_OPACITY = float(re.search(r"groundShadowOpacity\s*=\s*([\d.]+)f",
                                         (ROOT / "src/render/Sunlight.h").read_text()).group(1))
 TOWER = Path("content-src/gfx/shadows/tower")  # tower masks and the bases before their painted shadow
-# Building shadow length: screen px of throw per screen px of height. Specs set
-# it per building as art direction (`length`), so small buildings read as low
-# and towers as tall; see docs/assets/lighting.md for the sun elevations.
-SHADOW_LENGTH = 0.6
+# Building shadow length: screen px of throw per screen px of height, one for every
+# hand-made model. Construction frames, on rougher meshes, set their own `length`
+# in the specs; see docs/assets/lighting.md for the sun elevations.
+SHADOW_LENGTH = 1.0
 MESH = Path("content-src/gfx/shadows/mesh")  # mesh_shadows.py masks and records
 DEFAULTS = {
     "ratio": 1.1,          # block and contact throw per unit of height (boulders in terrain_decor use 1.15)
@@ -759,6 +759,12 @@ def write(results, specs, root=ROOT):
         for source in frame.get("sources", []):
             if source["path"] in renamed:
                 source["sha256"] = file_sha(root / source["path"])
+    for frame_id in results:  # a base with a painted tower shadow comes from this tool and the specs
+        if specs[frame_id]["tower"]:
+            for source in frames[frame_id].get("sources", []):
+                if source["path"] in ("tools/artwork/cast_shadows.py", str(SPECS)):
+                    path = Path(__file__).resolve() if source["path"].endswith(".py") else root / SPECS
+                    source["sha256"] = file_sha(path)
 
     tool = {"path": "tools/artwork/cast_shadows.py", "sha256": file_sha(Path(__file__).resolve())}
     for frame_id, layers in results.items():
