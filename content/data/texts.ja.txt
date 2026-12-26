@@ -2976,6 +2976,8 @@ Globulation 2のカーソルを表示します。
 初期食糧
 [Central concentration]
 中央への集中度
+[Outlying meadows]
+外れの湿草地
 [The Last Treeline]
 最後の森林帯
 [Woodland depth]

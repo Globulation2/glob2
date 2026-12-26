@@ -2976,6 +2976,8 @@ Les Marches affamées
 Ration de départ
 [Central concentration]
 Concentration centrale
+[Outlying meadows]
+Prairies écartées
 [The Last Treeline]
 La dernière bande boisée
 [Woodland depth]

@@ -2976,6 +2976,8 @@ Emoji
 Αρχικό σιτηρέσιο
 [Central concentration]
 Συγκέντρωση στο κέντρο
+[Outlying meadows]
+Απόμερα λιβάδια
 [The Last Treeline]
 Η τελευταία δασική ζώνη
 [Woodland depth]

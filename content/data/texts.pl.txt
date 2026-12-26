@@ -2976,6 +2976,8 @@ Głodne Pogranicze
 Początkowy przydział
 [Central concentration]
 Koncentracja w centrum
+[Outlying meadows]
+Odległe łąki
 [The Last Treeline]
 Ostatni pas lasu
 [Woodland depth]

@@ -2976,6 +2976,8 @@ OpenGL 在此版本中不可用。
 起始口粮
 [Central concentration]
 中央集中度
+[Outlying meadows]
+外围草甸
 [The Last Treeline]
 最后的林带
 [Woodland depth]

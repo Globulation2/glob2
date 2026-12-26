@@ -2976,6 +2976,8 @@ Die hungrigen Grenzlande
 Anfangsration
 [Central concentration]
 Konzentration im Zentrum
+[Outlying meadows]
+Abgelegene Wiesen
 [The Last Treeline]
 Der letzte Waldstreifen
 [Woodland depth]

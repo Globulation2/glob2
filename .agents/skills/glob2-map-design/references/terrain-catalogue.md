@@ -50,6 +50,11 @@ bare). Two consequences:
 - **Order.** `layBeaches` reacts only to `WATER` and turns every other land vertex beside it into
   sand, including paths, cliffs and lava. If you do keep it, run it before any catalogue terrain is
   drawn, and draw walls, decks and bridges after it.
+- **Food.** A beach and a sand ford both held growth back; bare banks and path fords do not. Dropping
+  them on Hungry Marches raised its fields' summed growth potential by 30 to 90% with the rules
+  unchanged (2026-12-25). Measure before and after, and when the old level is the design, take the
+  wettest ground out of cultivation instead of putting sand back: a muddy shore (Rough, in the dark
+  mud look; the pale mudflat reads as a beach) of uneven width between water and crop returned it.
 
 ## Design on mechanics, paint the climate last
 

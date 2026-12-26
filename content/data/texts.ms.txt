@@ -2978,6 +2978,8 @@ Wilayah sempadan kelaparan
 Catuan pembukaan
 [Central concentration]
 Kepekatan pusat
+[Outlying meadows]
+Padang rumput terpencil
 [The Last Treeline]
 Garisan Pokok Terakhir
 [Woodland depth]

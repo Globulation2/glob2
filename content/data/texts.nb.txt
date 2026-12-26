@@ -2954,6 +2954,8 @@ De sultne grenselandene
 Åpningsrasjon
 [Central concentration]
 Sentral konsentrasjon
+[Outlying meadows]
+Avsidesliggende enger
 [The Last Treeline]
 Den siste tregrensen
 [Woodland depth]

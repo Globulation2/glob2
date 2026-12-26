@@ -2976,6 +2976,8 @@ De sultne grænseegne
 Startration
 [Central concentration]
 Koncentration i midten
+[Outlying meadows]
+Afsides enge
 [The Last Treeline]
 Det sidste skovbælte
 [Woodland depth]

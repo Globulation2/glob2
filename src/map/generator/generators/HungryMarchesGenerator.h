@@ -4,7 +4,7 @@
 #include "GeneratorDefinition.h"
 struct HungryMarchesOptions
 {
-	int ration, concentration, wheat, wood, stone, algae;
+	int ration, concentration, wheat, wood, stone, algae, meadows;
 	explicit HungryMarchesOptions(const GenerationRequest &);
 };
 GeneratorDefinition hungryMarchesDefinition();

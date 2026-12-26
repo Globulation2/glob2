@@ -2954,6 +2954,8 @@ HP ≤25/50/75%
 सुरुवातीचा अन्नवाटा
 [Central concentration]
 मध्यवर्ती एकवटणे
+[Outlying meadows]
+दूरवरची कुरणे
 [The Last Treeline]
 शेवटची वृक्षरेषा
 [Woodland depth]

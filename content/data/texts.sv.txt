@@ -2976,6 +2976,8 @@ De hungriga gränsmarkerna
 Startranson
 [Central concentration]
 Koncentration i mitten
+[Outlying meadows]
+Avsides ängar
 [The Last Treeline]
 Det sista skogsbältet
 [Woodland depth]

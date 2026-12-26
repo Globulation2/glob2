@@ -2976,6 +2976,8 @@ Le Marche Affamate
 Razione iniziale
 [Central concentration]
 Concentrazione centrale
+[Outlying meadows]
+Prati periferici
 [The Last Treeline]
 L’ultima fascia boschiva
 [Woodland depth]

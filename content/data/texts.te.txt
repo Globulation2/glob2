@@ -2954,6 +2954,8 @@ HP ≤ 25/50/75 %
 ప్రారంభ ఆహార కేటాయింపు
 [Central concentration]
 కేంద్ర సాంద్రత
+[Outlying meadows]
+దూరపు పచ్చికబయళ్ళు
 [The Last Treeline]
 చివరి చెట్ల వరుస
 [Woodland depth]

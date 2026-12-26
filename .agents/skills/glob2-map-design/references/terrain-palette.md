@@ -201,6 +201,17 @@ stream to the walk cost (Caravanserai: up to 24 on a step of 14, cells 40 tiles 
 reads right for fords and causeways across wet ground (Everglades, Swamp). Keep a road off every
 corner of a stamped home, or homes stop matching by rules.
 
+Three things a wandering road needs (Hungry Marches 2.0, 2026-12-25):
+- **Cost the noise by distance, not by step.** Noise added per step makes a diagonal step cheaper
+  per tile than a cardinal one, and the walk comes out as ruled diagonals whatever the noise.
+- **Give the cost contrast and more than one scale.** A fractal field's values crowd the middle, so
+  a linear cost barely bends the walk: raise it to a power (the fourth, there) over broad and fine
+  octaves together, then smooth the laid tiles lightly (a moving average two tiles either side).
+  Heavy smoothing irons the wander back into straight legs.
+- **Keep roads clear of other homes.** A road that must avoid a home's square skirts it, several of
+  them close a ring, and that home's wood kit then fills the strip between dooryard and road: the
+  colony is sealed in by its own timber. Block roads 15 tiles from every home but their own.
+
 ## Post-passes over a legacy generator
 
 River, Swamp, Crater lakes and Shattered coast keep their old draws and add a pass. Repaint only

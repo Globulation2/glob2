@@ -2954,6 +2954,8 @@ HP ≤25/50/75%
 শুরুর রসদ
 [Central concentration]
 কেন্দ্রীয় ঘনত্ব
+[Outlying meadows]
+দূরবর্তী তৃণভূমি
 [The Last Treeline]
 শেষ বৃক্ষরেখা
 [Woodland depth]

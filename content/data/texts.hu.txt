@@ -2976,6 +2976,8 @@ Az éhező határvidék
 Kezdő élelemkészlet
 [Central concentration]
 Központi koncentráció
+[Outlying meadows]
+Távoli rétek
 [The Last Treeline]
 Az utolsó erdősáv
 [Woodland depth]

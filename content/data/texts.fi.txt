@@ -2976,6 +2976,8 @@ Nälkäiset rajamaat
 Aloitusannos
 [Central concentration]
 Keskustan painotus
+[Outlying meadows]
+Syrjäiset niityt
 [The Last Treeline]
 Viimeinen metsävyöhyke
 [Woodland depth]

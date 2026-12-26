@@ -2976,6 +2976,8 @@ Hladné pohraničie
 Počiatočný prídel
 [Central concentration]
 Sústredenie v strede
+[Outlying meadows]
+Odľahlé lúky
 [The Last Treeline]
 Posledný pás lesa
 [Woodland depth]
