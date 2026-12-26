@@ -2982,6 +2982,12 @@ Prados afastados
 A última faixa de floresta
 [Woodland depth]
 Largura dos bosques
+[Lake level]
+Nível do lago
+[Low]
+Baixo
+[High]
+Alto
 [Fertility]
 Fertilidade
 [Deposits]

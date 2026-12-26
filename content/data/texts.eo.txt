@@ -2982,6 +2982,12 @@ Foraj herbejoj
 La lasta arbara strio
 [Woodland depth]
 Larĝo de la arbaretoj
+[Lake level]
+Lagonivelo
+[Low]
+Malalta
+[High]
+Alta
 [Fertility]
 Fekundeco
 [Deposits]

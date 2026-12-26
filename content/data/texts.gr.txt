@@ -2982,6 +2982,12 @@ Emoji
 Η τελευταία δασική ζώνη
 [Woodland depth]
 Πλάτος των αλσυλλίων
+[Lake level]
+Στάθμη λίμνης
+[Low]
+Χαμηλή
+[High]
+Υψηλή
 [Fertility]
 Γονιμότητα
 [Deposits]

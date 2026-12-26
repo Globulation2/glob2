@@ -2982,6 +2982,12 @@ Pajiști îndepărtate
 Ultima fâșie de pădure
 [Woodland depth]
 Lățimea pâlcurilor de copaci
+[Lake level]
+Nivelul lacului
+[Low]
+Scăzut
+[High]
+Ridicat
 [Fertility]
 Fertilitate
 [Deposits]

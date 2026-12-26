@@ -2982,6 +2982,12 @@ Emoji
 最後的林帶
 [Woodland depth]
 樹林寬度
+[Lake level]
+湖面水位
+[Low]
+低
+[High]
+高
 [Fertility]
 肥沃度
 [Deposits]

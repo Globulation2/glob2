@@ -2982,6 +2982,12 @@ Afsides enge
 Det sidste skovbælte
 [Woodland depth]
 Lundenes bredde
+[Lake level]
+Søens vandstand
+[Low]
+Lav
+[High]
+Høj
 [Fertility]
 Frugtbarhed
 [Deposits]

@@ -2982,6 +2982,12 @@ Padang rumput terpencil
 Sabuk hutan terakhir
 [Woodland depth]
 Lebar hutan
+[Lake level]
+Tinggi air danau
+[Low]
+Rendah
+[High]
+Tinggi
 [Fertility]
 Kesuburan
 [Deposits]

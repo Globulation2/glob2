@@ -2982,6 +2982,12 @@ Syrjäiset niityt
 Viimeinen metsävyöhyke
 [Woodland depth]
 Metsiköiden leveys
+[Lake level]
+Järven vedenkorkeus
+[Low]
+Matala
+[High]
+Korkea
 [Fertility]
 Hedelmällisyys
 [Deposits]

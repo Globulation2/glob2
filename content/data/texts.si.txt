@@ -2982,6 +2982,12 @@ Odmaknjeni travniki
 Zadnji gozdni pas
 [Woodland depth]
 Širina gozdičkov
+[Lake level]
+Gladina jezera
+[Low]
+Nizka
+[High]
+Visoka
 [Fertility]
 Rodovitnost
 [Deposits]

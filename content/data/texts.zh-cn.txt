@@ -2982,6 +2982,12 @@ OpenGL 在此版本中不可用。
 最后的林带
 [Woodland depth]
 树林宽度
+[Lake level]
+湖面水位
+[Low]
+低
+[High]
+高
 [Fertility]
 肥沃度
 [Deposits]

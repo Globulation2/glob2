@@ -2960,6 +2960,12 @@ HP ≤25/50/75%
 Последната линия на дърветата
 [Woodland depth]
 Дълбочина на гората
+[Lake level]
+Ниво на езерото
+[Low]
+Ниско
+[High]
+Високо
 [AI strategy]
 Стратегия на ИИ
 [AIMaxima-Summary]

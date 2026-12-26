@@ -2984,6 +2984,12 @@ Padang rumput terpencil
 Garisan Pokok Terakhir
 [Woodland depth]
 Kedalaman hutan
+[Lake level]
+Paras tasik
+[Low]
+Rendah
+[High]
+Tinggi
 [AI strategy]
 Strategi AI
 [AIMaxima-Summary]

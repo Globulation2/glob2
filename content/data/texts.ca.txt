@@ -2982,6 +2982,12 @@ Prats allunyats
 L'última franja de bosc
 [Woodland depth]
 Amplada dels bosquets
+[Lake level]
+Nivell del llac
+[Low]
+Baix
+[High]
+Alt
 [Fertility]
 Fertilitat
 [Deposits]

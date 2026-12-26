@@ -2982,6 +2982,12 @@ Afgelegen weiden
 De laatste bosstrook
 [Woodland depth]
 Breedte van de bosjes
+[Lake level]
+Waterpeil van het meer
+[Low]
+Laag
+[High]
+Hoog
 [Fertility]
 Vruchtbaarheid
 [Deposits]

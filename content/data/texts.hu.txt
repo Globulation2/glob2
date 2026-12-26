@@ -2982,6 +2982,12 @@ Távoli rétek
 Az utolsó erdősáv
 [Woodland depth]
 Ligetek szélessége
+[Lake level]
+A tó vízszintje
+[Low]
+Alacsony
+[High]
+Magas
 [Fertility]
 Termékenység
 [Deposits]

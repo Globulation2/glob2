@@ -2982,6 +2982,12 @@ Globulation 2 커서를 표시합니다.
 마지막 산림 지대
 [Woodland depth]
 숲의 너비
+[Lake level]
+호수 수위
+[Low]
+낮음
+[High]
+높음
 [Fertility]
 비옥도
 [Deposits]

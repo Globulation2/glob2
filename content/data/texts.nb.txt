@@ -2960,6 +2960,12 @@ Avsidesliggende enger
 Den siste tregrensen
 [Woodland depth]
 Skogsdybde
+[Lake level]
+Vannstand i innsjøen
+[Low]
+Lav
+[High]
+Høy
 [AI strategy]
 KI-strategi
 [AIMaxima-Summary]

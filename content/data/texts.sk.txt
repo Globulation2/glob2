@@ -2982,6 +2982,12 @@ Odľahlé lúky
 Posledný pás lesa
 [Woodland depth]
 Šírka hájov
+[Lake level]
+Hladina jazera
+[Low]
+Nízka
+[High]
+Vysoká
 [Fertility]
 Úrodnosť
 [Deposits]

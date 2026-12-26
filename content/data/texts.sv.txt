@@ -2982,6 +2982,12 @@ Avsides ängar
 Det sista skogsbältet
 [Woodland depth]
 Skogsdungarnas bredd
+[Lake level]
+Sjöns vattennivå
+[Low]
+Låg
+[High]
+Hög
 [Fertility]
 Bördighet
 [Deposits]

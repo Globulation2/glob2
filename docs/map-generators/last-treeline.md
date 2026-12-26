@@ -12,50 +12,77 @@ There are no protected seed trees, invisible growth restrictions, or extra resou
 
 ## Geography and opening
 
-Two to eight colonies occupy the outer shore. One productive grove lies between
-each neighbouring pair of home guides. The shoreline bends by seed, and its
-remnant pools bite into woodland interiors. Sand separates crops from towns,
-keeps wheat apart from trees, and leaves the lakebed open even after groves fill.
-Two construction shoulders stand outside each woodland's sand margin.
+One remnant lake lies in a wide bed of cracked clay, with dark mud on the exposed
+shore. The lake has drawn back farthest in front of each town and holds out in arms
+between them; how far it has retreated differs from town to town and the basin is
+oval by seed. Clay shoals reach into the water from the shore; on a large lake some
+join into a crossing, on a small one there are none.
 
-Each home receives 48 finite wood tiles on verified zero-growth ground and a
-pond-fed wheat crescent with a larger opening seed reserve. Its broad bank stays
-close to the opening colony.
-No extra timber is scattered across the outer country.
-The 48 harvests are an opening budget, not 48 mature-tree stock multiples:
-wood is nongranular, so collecting it clears the tile irrespective of tree size.
+Colonies stand evenly round the old shoreline, each on a paved square. One grove
+stands at the tip of each arm, between each neighbouring pair of colonies, so every
+colony has two groves and shares each with a neighbour. Tracks run from each town to
+the near end of both. One of three grove forms is drawn per map: a plain bank, a bank
+with a backwater behind it, or two lobes.
 
-The generator accepts 256 and 512 tile sides, including rectangles, and 2–8
-colonies. Larger maps retain compact first contact and add outer land for
-flanking and construction among irregular wetlands with grassy inland approaches.
-The central dry lakebed remains. Broken dry terraces add contrast farther inland,
-but every water body keeps a broad grassy apron: new terrace corners stay at least
-22 tiles from pure water and outside the home buffers. This preserves buildable
-lake approaches instead of trading them for decoration. Clean wheat sections meet the existing wetland shores and provide renewable
-expansion food, with inn openings and verified fertility. No extra timber is planted there: wood remains the reason to contest the shoreline. Starting sites are randomly dealt to colony indices.
-Alliances are a game/lobby choice; the generator request does not carry alliances
-and does not automatically group allied starts. Duels, FFA and team games use the
-same resource geography.
+**Wood is the only bounded resource.** A grove is sealed by water, mud and clay, none
+of which a tree can spread onto, so it never joins another grove or reaches the towns.
+Each grove begins with at least 40 trees, seeded at both ends. Richer groves lose their
+ends to the shore until every grove on the map has about the same growth potential,
+and a bank too thin to keep a wood alive takes the damp mud behind it. Each home also
+has 48 finite trees on a dry shelf no water reaches, in the same place in every
+home's frame: of four places, the one where the worst-off town has most dry ground. Those are an opening budget in
+harvests, not stock multiples: wood is nongranular, so collecting it clears the tile.
+No timber is planted anywhere else.
+
+**Wheat is plentiful and free.** Each home has a pond on one shoulder with wheat on
+the open grass round it, and every pond in the outer country carries grain. No ring or
+sealed plot holds any of it in; it spreads over whatever watered grass it reaches. The
+paved square and the tracks keep the town and both grove approaches open once it has.
+Every town opens with the same number of wheat tiles within a dozen steps (56 where
+the ground allows, otherwise what the worst-off town has), all on its own side of the
+ring. The home quarry lies behind the town beside the copse and the fruit stands apart
+from it, since fruit never runs out and would wall the stone in.
+
+The lakebed in front of the towns is clay: buildable, so an outpost or towers can
+stand on the approach to a grove, but nothing grows on it. Mud lies along the water
+and behind every grove, where clay would hold the trees' growth back as sand does: it
+is slow, unbuildable and bare, and keeps a grove's gathering edges clear. The tracks
+cross it to the trees. Where there is room beyond the old shore, the country has small
+ponds with grain, clay terraces at least 22 tiles from water, and broken rock
+strandlines with stone at their feet. A 128-tile map has no outer country: the ring
+fills it, each home has a smaller round pond, and home stone is the only stone.
+
+The generator accepts 128, 256 and 512 tile sides, including rectangles, with two to
+four colonies on a 128 short side, up to eight on 256 and up to twelve on 512. The
+ring is sized by how far apart neighbours can stand and still contest a grove, so a
+large map with few colonies is a small basin in a wide outer country of food and
+stone. Starting sites are randomly dealt to colony indices. Starts are equal by
+construction and by validated walking bands, not by symmetry: every colony reaches
+two grove fronts within 72 steps (84 on maps wider than 256), first access differs by
+at most 24 steps across colonies, and no colony's pair of groves has more than 1.35
+times another's growth potential (the worst measured is 1.28). Alliances are a lobby choice; the generator does
+not group allied starts.
 
 ## Controls
 
-- **Woodland depth:** 12, 14 (default), 16. These control levels map to bank scales
-  14, 15 and 16; they are not literal measured widths. Enlarges the contained woodland
-  around each remnant pool, changing growing room and clearing effort.
-- **Wood amount:** scales the neutral groves' initial tree population. Each keeps
-  40 initial renewable tree tiles at zero. The 48 finite home trees are unscaled.
-- **Wheat amount:** scales additional home seeds; each home retains 96 renewable
-  wheat tiles at zero, with 192 requested at the default. Unplanted grass reserves
-  growth room. The same control scales the open countryside grain, which disappears
-  at zero and does not contribute renewable capacity.
-- **Stone amount:** each home retains four quarry tiles, plus scaled deposits.
-- **Fruit amount:** scales home fruit, with no guaranteed minimum. Fruit is not
-  concentrated on the contested timber shoreline.
-- **Algae amount:** scales algae in the pools, with no guaranteed minimum.
+- **Woodland depth:** 12, 14 (default) or 16 tiles from the water to the back of a
+  grove, capped where the bed is narrow. A deeper grove holds more trees and takes
+  longer to clear.
+- **Lake level:** Low, Medium (default) or High. A lower lake leaves a wider bed (32,
+  28 or 24 tiles where the ring has room, three tiles a step on a small ring) and a
+  longer walk across it.
+- **Wood amount:** scales each grove's opening trees above the 40 it always has. The
+  48 finite home trees are unscaled. This is opening stock only: a grove left alone
+  grows to fill its ground, so woodland depth is the lasting lever on wood.
+- **Wheat amount:** scales home wheat above the 96 tiles each home always has (256 at
+  the default) and the grain round the outer ponds.
+- **Stone amount:** each home keeps four quarry tiles, plus scaled deposits at home
+  and along the strandlines.
+- **Fruit amount:** scales home fruit, with no guaranteed minimum.
+- **Algae amount:** scales algae in the lake and ponds, with no guaranteed minimum.
 
 Resource amounts use the standard 0–300%, 25-point-step controls, default 100%.
-Productive capacity caps the number of deposits; the amount controls do not
-change the terrain or the rate at which individual trees grow.
+The amount controls do not change the terrain or how fast a tree grows.
 
 ## Verification
 

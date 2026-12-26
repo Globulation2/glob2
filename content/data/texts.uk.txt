@@ -2982,6 +2982,12 @@ OpenGL недоступний у цій збірці.
 Остання лісосмуга
 [Woodland depth]
 Ширина гаїв
+[Lake level]
+Рівень озера
+[Low]
+Низький
+[High]
+Високий
 [Fertility]
 Родючість
 [Deposits]

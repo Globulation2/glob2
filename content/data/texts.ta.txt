@@ -2960,6 +2960,12 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 கடைசி மர வரிசை
 [Woodland depth]
 வனப்பகுதி ஆழம்
+[Lake level]
+ஏரியின் நீர்மட்டம்
+[Low]
+குறைவு
+[High]
+அதிகம்
 [AI strategy]
 செயற்கை நுண்ணறிவு உத்தி
 [AIMaxima-Summary]
