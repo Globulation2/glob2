@@ -46,8 +46,9 @@ namespace GAGCore
 		CursorType currentType;
 		//! next cursor type
 		CursorType nextType;
-		//! the current frame of cursor sprite.
-		int currentFrame;
+		//! Start of the current animation in SDL ticks
+		Uint64 animationStart;
+		int animationFrame(Uint64 now, int frameCount);
 		//! one native cursor per (type, frame), built on first use and owned by us
 		std::vector<std::vector<SDL_Cursor *> > nativeCursors;
 		//! the scale the cached cursors were built at
