@@ -76,7 +76,7 @@ school1b2s 64 78 4 school1b2s.png -
 school1c0 59 70 4 school1c0.png school1c0r.png
 school1c0s 63 74 4 school1c0s.png -
 school2b0 64 64 4 school2b0.png school2b0r.png
-school2b0s 68 68 4 school2b0s.png -
+school2b0s 68 64 4 school2b0s.png -
 defencetower0b0 68 59 4 defencetower0b0.png defencetower0b0r.png
 defencetower0b0s 68 63 4 defencetower0b0s.png -
 defencetower1b0 64 108 4 defencetower1b0.png defencetower1b0r.png

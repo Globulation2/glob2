@@ -103,10 +103,32 @@ class MeshTests(unittest.TestCase):
         (self.dir / "hut.json").write_text(json.dumps(dict(model="m", endpoint="e", mesh_sha256="a" * 64,
                                                            input_sha256="b" * 64, sources={})))
         result = tool.evaluate(("hut", 1, mesh, self.dir / "hut.png", None, tool.ELEVATION_DEG, 0.45, ()))
-        entry = tool.record(result, self.dir, self.dir / "hut.png", None, 0.45)
+        entry = tool.record(result, self.dir / "hut.png", None, 0.45)
         self.assertEqual(entry["shadow"]["length"], 0.45)
         self.assertEqual(entry["camera"]["elevation_deg"], tool.ELEVATION_DEG)
         self.assertEqual(entry["mesh_sha256"], "a" * 64)
+
+    def test_a_hand_made_model_replaces_the_staged_seeds(self):
+        staged = self.dir / "staged" / "hut"
+        staged.mkdir(parents=True)
+        (staged / "seed1.glb").write_bytes(b"")
+        self.assertEqual(tool.candidates(self.dir / "staged", "hut", self.dir), [staged / "seed1.glb"])
+        self.assertEqual(tool.candidates(None, "hut", self.dir), [])
+        (self.dir / tool.AUTHORED).mkdir(parents=True)
+        model = self.box("hut", (1.0, 0.5, 0.9)).rename(self.dir / tool.AUTHORED / "hut.glb")
+        self.assertEqual(tool.candidates(self.dir / "staged", "hut", self.dir), [model])
+        self.assertIsNone(tool.seed_of(model))
+        source = tool.mesh_source({"mesh": str(model), "seed": None}, self.dir)
+        self.assertEqual(source, {"model": "hand-made", "mesh": (tool.AUTHORED / "hut.glb").as_posix(),
+                                  "mesh_sha256": tool.sha(model)})
+
+
+class AuthoredModelTests(unittest.TestCase):
+    def test_committed_shadows_come_from_the_committed_models(self):
+        for model in sorted((tool.ROOT / tool.AUTHORED).glob("*.glb")):
+            entry = json.loads((tool.ROOT / tool.OUTPUT / f"{model.stem}.json").read_text())
+            self.assertEqual(entry["mesh"], model.relative_to(tool.ROOT).as_posix())
+            self.assertEqual(entry["mesh_sha256"], tool.sha(model), f"{model.stem}: rerun mesh_shadows.py")
 
 
 if __name__ == "__main__":

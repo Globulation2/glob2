@@ -14,6 +14,8 @@ originals/
   ui/                 Controls, arrows and headset artwork
   cursors/            Blender cursor models
   overlays/           Guard, harvest and forbidden-area sources
+authored/             New hand-made sources: area-marker and icon SVGs, skins
+  buildings/          Hand-made 3D building models and their scripts
 concept-art/
   buildings/          Original design drawings and concept paintings
 reference-exports/    Historical PNG exports; preserve separately from sources

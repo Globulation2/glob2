@@ -69,14 +69,16 @@ it. See [rendering](../architecture/rendering.md#ground-shadow-pass).
 
 | Method | Used for | How |
 | --- | --- | --- |
-| `mesh` | buildings and their construction frames | the mask `tools/artwork/mesh_shadows.py` cast from a TRELLIS 3D model of the sprite (`content-src/gfx/shadows/mesh/<frame>s.png`, with its record `<frame>.json`) |
+| `mesh` | buildings and their construction frames | the mask `tools/artwork/mesh_shadows.py` cast from a 3D model of the sprite, hand-made or by TRELLIS (`content-src/gfx/shadows/mesh/<frame>s.png`, with its record `<frame>.json`) |
 | `block` with a height | building sites, wheat and rocks (8–10 HD px contact shadows), and buildings whose meshes fail the gate | the footprint is the silhouette (base alpha ≥ 200 or team alpha ≥ 20) eroded upward by the height, swept `ratio` × the height along the sun |
 | `block` with `blocks` and `spires` | fallback geometry kept on every building entry | each box of the silhouette gets its own height; a spire pixel's height is its row above `base_y` plus `base_h` |
 | `canopy` | trees and fruit trees | each canopy pixel lands 0.5 × its height above the trunk along the sun, blurred 7 HD px, plus a trunk contact shadow |
 
 The swarm keeps the shadow drawn into its art and has no spec.
 
-**Building meshes.** `tools/artwork/ai/trellis_meshes.py` sends each building
+**Building meshes.** A hand-made model in `content-src/gfx/authored/buildings/`
+([how to change one](../../content-src/gfx/authored/buildings/README.md)) is used
+when the frame has one (school level 3). For the rest, `tools/artwork/ai/trellis_meshes.py` sends each building
 sprite (de-shadowed, team layer composited, 2×) to the TRELLIS image-to-3D
 model (MIT weights, hosted by fal.ai) and stages the meshes outside the
 repository; they are not committed. `mesh_shadows.py` aligns each mesh to the
