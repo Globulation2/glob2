@@ -2764,12 +2764,12 @@
     {
       "runtime": "manifest.json",
       "source": "pack-metadata/manifest.json",
-      "sha256": "79480b28610c0293637094bea4601fac5b1ae1a55bb6f8f0a2504d1c5e4d2b45"
+      "sha256": "de6c7e68921fc56d2e78a19282f6b0d2e1460ba63b7f426b61f10e29b74854e0"
     },
     {
       "runtime": "frames.txt",
       "source": "pack-metadata/frames.txt",
-      "sha256": "ed8816e05910d3a69e9fc7d45260ec2aaec352f4bc6b789e91b433c7870d550d"
+      "sha256": "0797bca78afb3eedce7c15887a19351a503e69fd08f82ba475fb3c1516159493"
     },
     {
       "runtime": "README.md",
@@ -163924,7 +163924,7 @@
     {
       "runtime": "school2b0s.png",
       "source": "shadows/school2b0s.png",
-      "sha256": "77586c4acc4785d1af1e03a7247041350074c41f5ebaea2e7babf7a311f68388"
+      "sha256": "abaec18740f91fdd9a94af80c518778aff7af0827d54d4f835627cef598db51d"
     },
     {
       "runtime": "school1b0s.png",

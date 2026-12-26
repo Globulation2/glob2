@@ -15,7 +15,7 @@
      "blocks": [[0, 40, 95, 150, 35], [140, 0, 256, 115, 40], [125, 175, 256, 276, 30], [0, 180, 120, 276, 22]],
      "spires": [[170, 0, 205, 60, 60, 35]]},
     {"note": "low-rise: inn level 1 ring", "frames": ["inn0b0", "inn0b1"], "method": "mesh", "length": 0.3, "height": 18},
-    {"note": "approved: school level 3", "frames": ["school2b0"], "method": "mesh", "length": 0.3, "height": 25},
+    {"note": "school level 3, cast from its hand-made model (length was 0.3 on a TRELLIS mesh modelled too tall)", "frames": ["school2b0"], "method": "mesh", "length": 0.6, "height": 25},
     {"note": "draft: school level 2, a tall dome with a finial", "frames": ["school1b0", "school1b2"], "method": "mesh", "length": 0.45, "height": 55,
      "spires": [[110, 0, 150, 45, 45, 55]]},
     {"note": "draft: school level 2, a tall dome with a finial; shares school1b0's mask (same silhouette)", "frames": ["school1b1"], "method": "mesh", "length": 0.45, "mesh": "school1b0", "height": 55,

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Cast building ground shadows from TRELLIS meshes, under the canonical sun.
+"""Cast building ground shadows from 3D meshes, under the canonical sun.
 
-Offline: no network. For each building frame, from the meshes that
-`tools/artwork/ai/trellis_meshes.py` staged (one per seed) and the HD sprite,
+Offline: no network. For each building frame, from the HD sprite and its meshes
+(the committed hand-made model `content-src/gfx/authored/buildings/<frame>.glb` when
+there is one, else those `tools/artwork/ai/trellis_meshes.py` staged, one per seed),
 
 1. **align** each mesh to the sprite with an orthographic camera at the one
    shared 3/4-view elevation `ELEVATION_DEG`: the mesh's up axis is the GLB +y;
@@ -35,6 +36,7 @@ offline. A review sheet per frame shows the fit and the shadow.
     python tools/artwork/mesh_shadows.py --meshes /tmp/glob2-meshes --sprites content/data/highres/v1 \\
         --out content-src/gfx/shadows/mesh [--frames a b] [--review DIR]
     python tools/artwork/mesh_shadows.py --meshes DIR --sprites DIR --fit-elevation   # refit the shared elevation
+    python tools/artwork/mesh_shadows.py --out content-src/gfx/shadows/mesh           # every hand-made model
 
 Review sheets show the fit, the height map, the shadow at the frame's length and
 at the neighbouring candidate lengths (`REVIEW_LENGTHS`), the classic result and,
@@ -73,6 +75,7 @@ MIN_DEPTH = 0.5
 POINTS = 400_000
 MARGIN = 256
 OUTPUT = Path("content-src/gfx/shadows/mesh")
+AUTHORED = Path("content-src/gfx/authored/buildings")  # hand-made models, <frame>.glb
 
 
 def sha(path):
@@ -414,9 +417,24 @@ def evaluate(job):
     }
 
 
-def candidates(meshes, frame):
+def candidates(meshes, frame, root=ROOT):
+    """A frame's meshes: its hand-made model alone, or else every staged seed."""
+    model = root / AUTHORED / f"{frame}.glb"
+    if model.is_file():
+        return [model]
+    if meshes is None:
+        return []
     directory = Path(meshes) / frame
     return sorted(directory.glob("seed*.glb"), key=lambda p: int(p.stem[4:])) if directory.is_dir() else []
+
+
+def seed_of(mesh):
+    """The seed in a staged mesh's name; None for a hand-made model."""
+    return int(mesh.stem[4:]) if mesh.stem.startswith("seed") else None
+
+
+def label(result):
+    return "hand-made model" if result["seed"] is None else f"seed {result['seed']}"
 
 
 SIBLING_RATIO = 2.5  # a mesh this much taller or flatter than its variants' is an outlier
@@ -459,17 +477,25 @@ def outlier(result, sibling_height):
     return bool(sibling_height) and not (1 / SIBLING_RATIO <= p95 / sibling_height <= SIBLING_RATIO)
 
 
-def record(result, meshes, base_path, team_path, length):
+def mesh_source(result, root=ROOT):
+    """Where a mask's mesh came from: the committed model, or the TRELLIS request."""
+    path = Path(result["mesh"])
+    if result["seed"] is None:
+        return {"model": "hand-made", "mesh": path.relative_to(root).as_posix(), "mesh_sha256": sha(path)}
+    staged = json.loads(path.with_suffix(".json").read_text())
+    return {"model": staged["model"], "endpoint": staged["endpoint"],
+            "seed": result["seed"], "request_id": staged.get("request_id"),
+            "mesh_sha256": staged["mesh_sha256"], "input_sha256": staged["input_sha256"],
+            "input_sources": staged["sources"]}
+
+
+def record(result, base_path, team_path, length, root=ROOT):
     """The committed JSON beside a mask."""
-    staged = json.loads(Path(result["mesh"]).with_suffix(".json").read_text())
     versions = {}
     for module in ("numpy", "scipy", "PIL", "trimesh"):
         versions[module] = __import__(module).__version__
     return {
-        "frame": result["frame"], "model": staged["model"], "endpoint": staged["endpoint"],
-        "seed": result["seed"], "request_id": staged.get("request_id"),
-        "mesh_sha256": staged["mesh_sha256"], "input_sha256": staged["input_sha256"],
-        "input_sources": staged["sources"],
+        "frame": result["frame"], **mesh_source(result, root),
         "sprite": {"base_sha256": sha(base_path), "team_sha256": sha(team_path) if team_path else None},
         "camera": result["camera"], "metrics": result["metrics"],
         "gate": {"passed": result["passed"], "reasons": result["reasons"]},
@@ -516,7 +542,7 @@ def review_sheet(result, base, team, path, alternative=None, classic=None):
     x = 0
     for image, text in panels:
         sheet.paste(image.convert("RGB"), (x, 18))
-        draw.text((x + 3, 3), text if x else f"{result['frame']} seed {result['seed']}: {text}",
+        draw.text((x + 3, 3), text if x else f"{result['frame']} {label(result)}: {text}",
                   fill=(235, 235, 235))
         x += image.width + 6
     sheet.save(path)
@@ -563,10 +589,11 @@ def length_strip(result, base, team, path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--meshes", type=Path, required=True, help="trellis_meshes.py staging directory")
+    parser.add_argument("--meshes", type=Path, help="trellis_meshes.py staging directory; without it, "
+                        "only hand-made models are cast")
     parser.add_argument("--sprites", type=Path, nargs="+", default=[ROOT / cast_shadows.PACK],
                         help="HD sprite directories, searched in order")
-    parser.add_argument("--frames", nargs="*", help="default: every staged frame")
+    parser.add_argument("--frames", nargs="*", help="default: every staged frame, or every hand-made model")
     parser.add_argument("--out", type=Path, help=f"mask and record directory (committed: {OUTPUT})")
     parser.add_argument("--review", type=Path, help="write a review sheet per frame here")
     parser.add_argument("--fit-elevation", action="store_true", help="refit the shared elevation and exit")
@@ -579,7 +606,13 @@ def main(argv=None):
                         "the gate (recorded as failed)")
     parser.add_argument("--jobs", type=int, default=os.cpu_count())
     args = parser.parse_args(argv)
-    frames = args.frames or sorted(p.name for p in args.meshes.iterdir() if p.is_dir() and "." not in p.name)
+    if args.meshes:
+        frames = args.frames or sorted(p.name for p in args.meshes.iterdir() if p.is_dir() and "." not in p.name)
+    else:
+        frames = args.frames or sorted(p.stem for p in (ROOT / AUTHORED).glob("*.glb"))
+        missing = [f for f in frames if not candidates(None, f)]
+        if missing:  # --out would drop the committed masks of frames without a mesh
+            parser.error(f"no hand-made model for {missing}: pass --meshes")
     specs = cast_shadows.load_specs(path=args.specs) if (args.specs or (ROOT / cast_shadows.SPECS).exists()) else {}
     review = REVIEW_LENGTHS if (args.review or args.lengths) else ()
 
@@ -596,7 +629,7 @@ def main(argv=None):
         if base_path is None:
             raise SystemExit(f"{frame}: no HD base in {args.sprites}")
         for mesh in candidates(args.meshes, frame):
-            jobs.append((frame, int(mesh.stem[4:]), mesh, base_path, team_path, ELEVATION_DEG, length_of(frame),
+            jobs.append((frame, seed_of(mesh), mesh, base_path, team_path, ELEVATION_DEG, length_of(frame),
                          review, specs.get(frame, {"strip": True})))
     context = multiprocessing.get_context("spawn")
     if args.fit_elevation:
@@ -634,9 +667,9 @@ def main(argv=None):
         summary[frame] = {"chosen_seed": chosen["seed"] if chosen else None, "sibling_height": sibling,
                           "seeds": {r["seed"]: dict(r["metrics"], passed=r["passed"], reasons=r["reasons"])
                                     for r in tried}}
-        print(f"{frame}: " + (f"seed {chosen['seed']} fit {chosen['metrics']['silhouette_fit']:.3f}" if chosen
-                              else "no seed passes the gate") + "; " +
-              ", ".join(f"seed {r['seed']} fit {r['metrics']['silhouette_fit']:.2f} iou {r['metrics']['silhouette_iou']:.2f} depth {r['metrics']['depth_ratio']:.2f}"
+        print(f"{frame}: " + (f"{label(chosen)} fit {chosen['metrics']['silhouette_fit']:.3f}" if chosen
+                              else "no mesh passes the gate") + "; " +
+              ", ".join(f"{label(r)} fit {r['metrics']['silhouette_fit']:.2f} iou {r['metrics']['silhouette_iou']:.2f} depth {r['metrics']['depth_ratio']:.2f}"
                         f"{'' if r['passed'] else ' (' + '; '.join(r['reasons']) + ')'}" for r in tried))
         base_path, team_path = sprite(f"{frame}.png"), sprite(f"{frame}r.png")
         if args.review and tried:
@@ -660,7 +693,7 @@ def main(argv=None):
                 stale.unlink(missing_ok=True)
         if args.out and chosen:
             cast_shadows.shadow_image(chosen["mask"]).save(args.out / f"{frame}s.png", optimize=False)
-            entry = record(chosen, args.meshes, base_path, team_path, chosen["length"])
+            entry = record(chosen, base_path, team_path, chosen["length"])
             (args.out / f"{frame}.json").write_text(json.dumps(entry, indent=1) + "\n")
     if args.review:  # merged with earlier runs' frames
         gate_path = args.review / "gate.json"
