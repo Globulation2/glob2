@@ -40,7 +40,7 @@ class ShadowMask
 public:
 	static constexpr int ChunkTiles = 8;
 	//! Tiles around a chunk searched for shadows reaching into it: the widest
-	//! sprite overhang plus the longest shadow (about 20 native pixels).
+	//! sprite overhang plus the longest shadow (about 45 native pixels past it).
 	static constexpr int ReachTiles = 3;
 
 	ShadowMask();

@@ -259,7 +259,7 @@
     {
       "runtime": "barracks0b0.png",
       "source": "ai-upscaled/barracks0b0.png",
-      "sha256": "6ab3c8371a5fd3a3c20e59e0875ce806a75696c7229b06a8f9b0eaa167ffc36b"
+      "sha256": "25f8f5ac8d98c886d3c20237180371dc626c9c6956ef0ff4fda7bea1e9e630da"
     },
     {
       "runtime": "barracks0b0r.png",
@@ -2764,12 +2764,12 @@
     {
       "runtime": "manifest.json",
       "source": "pack-metadata/manifest.json",
-      "sha256": "de6c7e68921fc56d2e78a19282f6b0d2e1460ba63b7f426b61f10e29b74854e0"
+      "sha256": "71cbb95393d137f513932eba87eb2a4aa6a95004addf600d517b7096a5bd423c"
     },
     {
       "runtime": "frames.txt",
       "source": "pack-metadata/frames.txt",
-      "sha256": "0797bca78afb3eedce7c15887a19351a503e69fd08f82ba475fb3c1516159493"
+      "sha256": "dd9964b46ba472a17cb4121b6ae54f3e8422748004d950b50e4634e7be5a644a"
     },
     {
       "runtime": "README.md",
@@ -163879,177 +163879,177 @@
     {
       "runtime": "hosp0b0s.png",
       "source": "shadows/hosp0b0s.png",
-      "sha256": "ce4183cf4e1425a528036ea01ff56baf9a1decb3d77886e6b40b6fc371df3432"
+      "sha256": "aa0b86e23d2cbc0107f9da9c68da0b3e54159b4202721dd705cd4f8f3a671b85"
     },
     {
       "runtime": "hosp0b1s.png",
       "source": "shadows/hosp0b1s.png",
-      "sha256": "a716d35e75ada304b27470b026e826af22ffa7d956afa8f6147f72e4f3f0577b"
+      "sha256": "9f626c9548e7697841767a6b72cb2acf8daf185f9902dded75a489363b3a0330"
     },
     {
       "runtime": "hosp1b0s.png",
       "source": "shadows/hosp1b0s.png",
-      "sha256": "6e52576338bd24c8c4a0e9e7c6892ec59fb5ab0d1e36837ce40baf0d4df55d9e"
+      "sha256": "26269900712c92d762e6e6d0c93f23a70484ed2eaef5be88bdcf568b34348850"
     },
     {
       "runtime": "hosp2b0s.png",
       "source": "shadows/hosp2b0s.png",
-      "sha256": "2d2743a0e639b4a6a0723fda2511eea2baf08ed092ceaa628b8b770d03e50a74"
+      "sha256": "8216886109bde241b7c5337dc4eba66e71c02fbcc1839db62e1ce2fb82e147b6"
     },
     {
       "runtime": "inn2b0s.png",
       "source": "shadows/inn2b0s.png",
-      "sha256": "69bcb34ef77a94e59a1677e288e98da8392eb1bdaa7816888ed44e347f99a4c1"
+      "sha256": "4a4fb009196d644753419af75215fb6af5abfb11aa6b516201fdfe385b11bbca"
     },
     {
       "runtime": "inn1b0s.png",
       "source": "shadows/inn1b0s.png",
-      "sha256": "13fcc96abc6b15b191256a21c340ae0a92842a2a3cb7564fa6f7e7555cbe25f5"
+      "sha256": "74640e45f9a6bd7a761ebc4a33dcdc931c0f413e2b3125add3d38e8871bca00f"
     },
     {
       "runtime": "inn1b1s.png",
       "source": "shadows/inn1b1s.png",
-      "sha256": "5600906c4d9033a7df1bbf63fdfcd65606b97b847433a45322e5bf40be4ce46b"
+      "sha256": "5b9ec0c074f5841c7ba2c7c921b208e4721a1050bcc79c89b3a67f1f44c99615"
     },
     {
       "runtime": "inn0b0s.png",
       "source": "shadows/inn0b0s.png",
-      "sha256": "55ed157aa155fbd3cdc76e4646d4f59473c235e3579896cb8a7138af88933b24"
+      "sha256": "842b65ea2c3955c7c02c507f77ffa86f554404f01e75fe7b120576be72514bbc"
     },
     {
       "runtime": "inn0b1s.png",
       "source": "shadows/inn0b1s.png",
-      "sha256": "755bfe4cac3bbc63bc5f714af949888dce977fde20cb66cb1544e27bf85cb8a3"
+      "sha256": "12546267a4e05ce7be69e69711dd3d71b05740fb9bb1f441de62bf79286b4180"
     },
     {
       "runtime": "school2b0s.png",
       "source": "shadows/school2b0s.png",
-      "sha256": "abaec18740f91fdd9a94af80c518778aff7af0827d54d4f835627cef598db51d"
+      "sha256": "ea03117c842f296925c6307f12804ed9c43763c576fd290fab88c3b66525311c"
     },
     {
       "runtime": "school1b0s.png",
       "source": "shadows/school1b0s.png",
-      "sha256": "56aa1e1968b2bf10f2b884abf4ada910db1c660c38bc8fc49f628998559bca50"
+      "sha256": "67b563ac0880848919a2808fc31bc996e99842b5a6c6cd9c246c9aa07b1513b2"
     },
     {
       "runtime": "school1b1s.png",
       "source": "shadows/school1b1s.png",
-      "sha256": "56aa1e1968b2bf10f2b884abf4ada910db1c660c38bc8fc49f628998559bca50"
+      "sha256": "75956652f65ff05e86c166da7e4ce04ca62fa59316a15ace544020c20371b222"
     },
     {
       "runtime": "school1b2s.png",
       "source": "shadows/school1b2s.png",
-      "sha256": "8dba644787ac7a4ff5de4e7f78230af1cc599d0455170e7a8c8169d80473707a"
+      "sha256": "7358b964bf8503c72fca70085f78e81079aea47dfa693239bd7f8c1d31e0212f"
     },
     {
       "runtime": "school0b0s.png",
       "source": "shadows/school0b0s.png",
-      "sha256": "ff3d0d4826e8d018e8efe1bce68661f04131cfce216f37d0c4e0b86c5c8051a4"
+      "sha256": "55de68599ccd0e27a1dd2366cc00d925048c0382d3a56c153dff4c78b5f21266"
     },
     {
       "runtime": "school0b1s.png",
       "source": "shadows/school0b1s.png",
-      "sha256": "5b88af06d8e01d391135f3509c685454d261abc973c240a5a8417d0b086451d8"
+      "sha256": "0a142aef5832abac14d66b696166699ed1f49690e0691d23680d8cca1384666b"
     },
     {
       "runtime": "market0b0s.png",
       "source": "shadows/market0b0s.png",
-      "sha256": "4b2a167f1c24ab7cbfdc56b6ca8cc4f4017e2ff22b7ebae1bd1e11f163210314"
+      "sha256": "6240da773f71b4e21c5d7df956f4c12e4e81ef0d7d891c7be2d876b587eee843"
     },
     {
       "runtime": "pool0b0s.png",
       "source": "shadows/pool0b0s.png",
-      "sha256": "237869a2e2c6a79d309e0fd2d84fd93dfc7af5e9dee9f6a011a9bb5dd9c4ed49"
+      "sha256": "0714f8bc2e71868e352054c0616baf06b4b70942ad17b254cefba267877f3cb7"
     },
     {
       "runtime": "pool0b1s.png",
       "source": "shadows/pool0b1s.png",
-      "sha256": "237869a2e2c6a79d309e0fd2d84fd93dfc7af5e9dee9f6a011a9bb5dd9c4ed49"
+      "sha256": "0714f8bc2e71868e352054c0616baf06b4b70942ad17b254cefba267877f3cb7"
     },
     {
       "runtime": "pool1b0s.png",
       "source": "shadows/pool1b0s.png",
-      "sha256": "973c37072a85ab2089f550e6686fd2f9a7125489505ca61da01a9edbc5ae9dc2"
+      "sha256": "69a98376b3b1a3115043e1e965a1ef8f911a4771e5205726af8fb5b16457ad01"
     },
     {
       "runtime": "pool2b0s.png",
       "source": "shadows/pool2b0s.png",
-      "sha256": "61aa227a637cc868e5ce446008a330301238a68f7468577e9bcfcd7639dfdca8"
+      "sha256": "c77109f8751c335c52e0326ae51fed50c5db9191d263af7182298e7cdbd715b5"
     },
     {
       "runtime": "barracks0b0s.png",
       "source": "shadows/barracks0b0s.png",
-      "sha256": "12e8410e5a2110e2b8625ba5260eb2637319da467ac5ced9e4575c38ae658332"
+      "sha256": "8bb6c620348b6e9251dca8ea9c19a274465a7b9e684976b0a769eb46a5943608"
     },
     {
       "runtime": "barracks1b0s.png",
       "source": "shadows/barracks1b0s.png",
-      "sha256": "462bbee7108bf6af3df75e751801239533f8c127152bff0e17256b7a6468d6f3"
+      "sha256": "09ea59983b409d6ba7cf0ca1961b8df6b0d223ad90ede25d4057b2b9dc9df985"
     },
     {
       "runtime": "barracks2b0s.png",
       "source": "shadows/barracks2b0s.png",
-      "sha256": "fa2dcdadfdfc07a465a5256461d43d2cd1e51dd30550c03846244f0ffa3c5f0a"
+      "sha256": "ee5e0954d0421a4656d3d353f544e2626abf7a6e6456a8bde31f4cad9503a798"
     },
     {
       "runtime": "defencetower0b0s.png",
       "source": "shadows/defencetower0b0s.png",
-      "sha256": "b28e4ba32e484b21199d184c15fdde6b4c409599d064fd3f77343f76ffbbab40"
+      "sha256": "1424cfa894fbf35f3634e36f1a3fa3ecf93a9a209380b77c4dddf258afc26ad5"
     },
     {
       "runtime": "defencetower1b0s.png",
       "source": "shadows/defencetower1b0s.png",
-      "sha256": "f28e7a27a93b086d703b94dcbac6858994f3926c6f02a2e324d03f3606901133"
+      "sha256": "e383f52d67aaee0ad1db116cb66ae39a8b00d842d82ad6a43f420fc0299879a2"
     },
     {
       "runtime": "defencetower1b1s.png",
       "source": "shadows/defencetower1b1s.png",
-      "sha256": "0599cb5b96fa794540c36cf1ae7fa9708ce365e3f5f7866b2fc1e7231e6647a9"
+      "sha256": "e383f52d67aaee0ad1db116cb66ae39a8b00d842d82ad6a43f420fc0299879a2"
     },
     {
       "runtime": "defencetower1b2s.png",
       "source": "shadows/defencetower1b2s.png",
-      "sha256": "8188f3d87263fe91f9188341a3f7095a12721f654d70a1e40a78fa76042e4f11"
+      "sha256": "55cca965e4ed2034b750228321f5f7e2f7f14236cca098aee88126fab5750e88"
     },
     {
       "runtime": "defencetower2b0s.png",
       "source": "shadows/defencetower2b0s.png",
-      "sha256": "8b2e3a0abe40b00120281a43d2eae4773d599c6d156a6b4d80a8091f9c15a09b"
+      "sha256": "11dd8d59a1c65f15f00f310081f2e9bac14871d633c098a9cf2bf04beabe9eb4"
     },
     {
       "runtime": "racetrack0b0s.png",
       "source": "shadows/racetrack0b0s.png",
-      "sha256": "ac6b72fb5645168f2256790d1c58a48978267d84256c6b659a3778781308946d"
+      "sha256": "bbe49c2390978d6888aa3cc92650bdc502e32e120626181cd8e0b59d07f7e37a"
     },
     {
       "runtime": "racetrack0b1s.png",
       "source": "shadows/racetrack0b1s.png",
-      "sha256": "ac6b72fb5645168f2256790d1c58a48978267d84256c6b659a3778781308946d"
+      "sha256": "529b2ff28e68b6f94decd76d419236a434a8a977757dcf9bef00ce58d2470fe8"
     },
     {
       "runtime": "racetrack0b2s.png",
       "source": "shadows/racetrack0b2s.png",
-      "sha256": "850a44d9a2ae0145940f52a44512534607530ba1b8b355f1ef440d307f0bed1d"
+      "sha256": "d568266416138e38718f18f67fff5b012678b6baad3e617520349db8196f92cd"
     },
     {
       "runtime": "racetrack1b0s.png",
       "source": "shadows/racetrack1b0s.png",
-      "sha256": "379c0b2a9b9b4392c7505ac7c3a8dfbe2ff8b784664f808214719d5a77b2fd1d"
+      "sha256": "538b05e34ff46b3e5c957de0484c5ee0ad49265377061fc055a946d245069acf"
     },
     {
       "runtime": "racetrack1b1s.png",
       "source": "shadows/racetrack1b1s.png",
-      "sha256": "22aa4ffdd3c18c7823c09888adbbd0473d60dfe7f61fc7c4bcb9706ccdbadff8"
+      "sha256": "5698ad378bb153ddb44bcb5d5fb28737a4fe62522b94e5c1439481d4b33e0720"
     },
     {
       "runtime": "racetrack1b2s.png",
       "source": "shadows/racetrack1b2s.png",
-      "sha256": "0dc7a49655d5e4ad8b2ce4a85a04417a7334ace273ea086b51138704bef4e5f2"
+      "sha256": "ccf1156233785ee01d605beae8bb6aee5d3d15567d4a2bb2d459b9f1960d0ebd"
     },
     {
       "runtime": "racetrack2b0s.png",
       "source": "shadows/racetrack2b0s.png",
-      "sha256": "e1266289822ed301f6f72685fe50064a7b5606cc6587b9a570593ed47e3e3981"
+      "sha256": "08a7daac54ae31f0fd6991edb4494ee2f8f4785305235078a9273a3a67eabd11"
     },
     {
       "runtime": "hosp0c0s.png",
@@ -164354,7 +164354,7 @@
     {
       "runtime": "minibarracks0b0.png",
       "source": "building-icons/minibarracks0b0.png",
-      "sha256": "580f7db3c73e04e39b54851d3eaeb675c9c286275b89d66c302bc11fe25c1680"
+      "sha256": "d92ac9be6e53e6717f9e5727d57ac705c3628d8fea4f33bb4b6df34c9b415d06"
     },
     {
       "runtime": "minibarracks0b0r.png",

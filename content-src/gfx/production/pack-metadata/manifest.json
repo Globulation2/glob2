@@ -135,29 +135,29 @@
     },
     {
       "id": "inn0b0s",
-      "width": 64,
-      "height": 68,
+      "width": 68,
+      "height": 72,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "inn0b0s.png",
           "role": "base",
-          "sha256": "55ed157aa155fbd3cdc76e4646d4f59473c235e3579896cb8a7138af88933b24",
-          "source_sha256": "55ed157aa155fbd3cdc76e4646d4f59473c235e3579896cb8a7138af88933b24",
-          "logical_width": 64,
-          "logical_height": 68,
-          "original_sha256": "bd2383c1f54540e73f367e78a97070fe392870d5edc825ff2b907babf0037289"
+          "sha256": "842b65ea2c3955c7c02c507f77ffa86f554404f01e75fe7b120576be72514bbc",
+          "source_sha256": "842b65ea2c3955c7c02c507f77ffa86f554404f01e75fe7b120576be72514bbc",
+          "logical_width": 68,
+          "logical_height": 72,
+          "original_sha256": "2a45fc9f25266ec5adf2a1a979ad23d333c6007358df67c7108e5d2ad2c8144d"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/inn0b0.png",
@@ -165,11 +165,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn0b0s.png",
-          "sha256": "22f06f58effee30ebfbbb7446b8689bc22f2ea43ede4e7bda13aaae350dc6375"
+          "sha256": "04aff994809f1bb4d588becd7acbafcd9220f9964fc930f1c3055f369c16ac25"
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn0b0.json",
-          "sha256": "7224381756de24d087378f39d8413e154e41e0e3700fdd4a68fdee72c1f58d68"
+          "sha256": "7077f34ea742346a596c71f789a810e55d9813a2c6c7c4c0d0d4f7450091f343"
         },
         {
           "path": "content/data/highres/v1/inn0b0r.png",
@@ -231,29 +231,29 @@
     },
     {
       "id": "inn0b1s",
-      "width": 64,
-      "height": 68,
+      "width": 68,
+      "height": 72,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "inn0b1s.png",
           "role": "base",
-          "sha256": "755bfe4cac3bbc63bc5f714af949888dce977fde20cb66cb1544e27bf85cb8a3",
-          "source_sha256": "755bfe4cac3bbc63bc5f714af949888dce977fde20cb66cb1544e27bf85cb8a3",
-          "logical_width": 64,
-          "logical_height": 68,
-          "original_sha256": "c1ef5610ac4039a507cc2c11d125158a5bf59a63caf419a5267f36932b0bd981"
+          "sha256": "12546267a4e05ce7be69e69711dd3d71b05740fb9bb1f441de62bf79286b4180",
+          "source_sha256": "12546267a4e05ce7be69e69711dd3d71b05740fb9bb1f441de62bf79286b4180",
+          "logical_width": 68,
+          "logical_height": 72,
+          "original_sha256": "56150bbb2439270954829aa70f4f230b73039930fdd7615fe3eb2147c180d73e"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/inn0b1.png",
@@ -261,11 +261,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn0b1s.png",
-          "sha256": "fb6f69692047b35d942238de58d1c0dd213f45a95779952ba1f213ccea8d4288"
+          "sha256": "f52c5cec04a1fd2bb16b78e2c2b360085d693a1cd6c995508aa05754d3548ad4"
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn0b1.json",
-          "sha256": "288ed518bb41d5ee4c04f24b4fefbcddaf4fa4788b68ebea9cb6ad8c2e8837b5"
+          "sha256": "9e19edcc2349d2a49159fcd6a27e17cce9850f5e5de739a09f185f1dc9a9bc08"
         },
         {
           "path": "content/data/gfx/inn0b1.png",
@@ -341,11 +341,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/inn0c0.png",
@@ -424,7 +424,7 @@
     },
     {
       "id": "inn1b0s",
-      "width": 68,
+      "width": 80,
       "height": 73,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
@@ -432,21 +432,21 @@
         {
           "file": "inn1b0s.png",
           "role": "base",
-          "sha256": "13fcc96abc6b15b191256a21c340ae0a92842a2a3cb7564fa6f7e7555cbe25f5",
-          "source_sha256": "13fcc96abc6b15b191256a21c340ae0a92842a2a3cb7564fa6f7e7555cbe25f5",
-          "logical_width": 68,
+          "sha256": "74640e45f9a6bd7a761ebc4a33dcdc931c0f413e2b3125add3d38e8871bca00f",
+          "source_sha256": "74640e45f9a6bd7a761ebc4a33dcdc931c0f413e2b3125add3d38e8871bca00f",
+          "logical_width": 80,
           "logical_height": 73,
-          "original_sha256": "0e208950eb5168dc5f9f08fe52410ae10c5bcc265766c5d3ad8f47e376fd2bff"
+          "original_sha256": "803373ad151792e1e6e3434541ce38f0c950d71ab26c5b9df18f6557b383add2"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/inn1b0.png",
@@ -454,11 +454,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn1b0s.png",
-          "sha256": "417243e787d92503104f7dbf9aa3ea218816b14119a913071e0a02dea6c55276"
+          "sha256": "a11f131289da07911b64693f99cec76526f7d69566cf393c547891dfc508a3f8"
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn1b0.json",
-          "sha256": "0b3b8dda8ec219cc408af7ccfd0cb6d0653c970f7db72dc860117f17df9fdcb4"
+          "sha256": "844e99934f47a54b49f3029129e1767eeb2dd3d9d007b4d3ef39b1503628ea05"
         },
         {
           "path": "content/data/highres/v1/inn1b0r.png",
@@ -529,29 +529,29 @@
     },
     {
       "id": "inn1b1s",
-      "width": 72,
-      "height": 77,
+      "width": 80,
+      "height": 73,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "inn1b1s.png",
           "role": "base",
-          "sha256": "5600906c4d9033a7df1bbf63fdfcd65606b97b847433a45322e5bf40be4ce46b",
-          "source_sha256": "5600906c4d9033a7df1bbf63fdfcd65606b97b847433a45322e5bf40be4ce46b",
-          "logical_width": 72,
-          "logical_height": 77,
-          "original_sha256": "e237ca444e12f272b15eef23d890f635797f2fcf1f63cb7df458f86ccfeed76f"
+          "sha256": "5b9ec0c074f5841c7ba2c7c921b208e4721a1050bcc79c89b3a67f1f44c99615",
+          "source_sha256": "5b9ec0c074f5841c7ba2c7c921b208e4721a1050bcc79c89b3a67f1f44c99615",
+          "logical_width": 80,
+          "logical_height": 73,
+          "original_sha256": "2597be963e35e2f226ed2bc2ae7d0adcbb0fcd69309772b5fdb64200edab88f6"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/inn1b1.png",
@@ -559,11 +559,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn1b1s.png",
-          "sha256": "489f1d5a53fb33abae114c31a2d4e1c912aba5915e13093dcc5efab43e4389f3"
+          "sha256": "e71bff5438111302ac3da01925a1ba4b00f2a2ae2c1a7a3fd7b2f853d4104589"
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn1b1.json",
-          "sha256": "a43cf34b68dded7698e6f7fc2d3a7781847847ad24726e17c34a4f8276552590"
+          "sha256": "faf2603f70b4e0198ca41c4c52d166522cfdd48f7bcf708cfe87d350007fce0d"
         },
         {
           "path": "content/data/highres/v1/inn1b1r.png",
@@ -643,11 +643,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/inn1c0.png",
@@ -726,29 +726,29 @@
     },
     {
       "id": "inn2b0s",
-      "width": 100,
-      "height": 108,
+      "width": 108,
+      "height": 100,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "inn2b0s.png",
           "role": "base",
-          "sha256": "69bcb34ef77a94e59a1677e288e98da8392eb1bdaa7816888ed44e347f99a4c1",
-          "source_sha256": "69bcb34ef77a94e59a1677e288e98da8392eb1bdaa7816888ed44e347f99a4c1",
-          "logical_width": 100,
-          "logical_height": 108,
-          "original_sha256": "193fc6948e4f10e331bc3f40e0388efff89cc5fbd4b2b52ce5bd9d156e1bf99e"
+          "sha256": "4a4fb009196d644753419af75215fb6af5abfb11aa6b516201fdfe385b11bbca",
+          "source_sha256": "4a4fb009196d644753419af75215fb6af5abfb11aa6b516201fdfe385b11bbca",
+          "logical_width": 108,
+          "logical_height": 100,
+          "original_sha256": "98d66397d4aac60d9d1cbe6072cd299e8fc15cac64b7d95b863713f69714039d"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/inn2b0.png",
@@ -756,11 +756,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn2b0s.png",
-          "sha256": "f2c96b4a718fa01cb7d5f530b3e5fcf5f3276f8f36ebdfb0f8df17035ae0e5bf"
+          "sha256": "b92b93f78aaba60974d9c75d9a94bc031c969e48ede2f63c24f8d2d97ff2b1c3"
         },
         {
           "path": "content-src/gfx/shadows/mesh/inn2b0.json",
-          "sha256": "9929fe792ffe00220b7730563ada8646b29d877f72030e11fd839469609eb78e"
+          "sha256": "a978099a464b288226291b9caa70b7b4715a0376a32ea7db2113fddaa919aafc"
         },
         {
           "path": "content/data/highres/v1/inn2b0r.png",
@@ -840,11 +840,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/inn2c0.png",
@@ -923,41 +923,41 @@
     },
     {
       "id": "hosp0b0s",
-      "width": 76,
-      "height": 80,
+      "width": 64,
+      "height": 64,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "hosp0b0s.png",
           "role": "base",
-          "sha256": "ce4183cf4e1425a528036ea01ff56baf9a1decb3d77886e6b40b6fc371df3432",
-          "source_sha256": "ce4183cf4e1425a528036ea01ff56baf9a1decb3d77886e6b40b6fc371df3432",
-          "logical_width": 76,
-          "logical_height": 80,
-          "original_sha256": "5beac5522a79a445f3cc6c19275b4b589d00ae22d00576b6700e8e8dba89c7b6"
+          "sha256": "aa0b86e23d2cbc0107f9da9c68da0b3e54159b4202721dd705cd4f8f3a671b85",
+          "source_sha256": "aa0b86e23d2cbc0107f9da9c68da0b3e54159b4202721dd705cd4f8f3a671b85",
+          "logical_width": 64,
+          "logical_height": 64,
+          "original_sha256": "1b0fa7fe1a7d60ea98fb981c5c2962aba9dd89753d96632725b89f8872f0be88"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/hosp0b0.png",
           "sha256": "68e17c60ab5801442b7b84360a71475eda1e4eb1d5ffe19f81f0f67b74bc7ca2"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/hosp2b0s.png",
-          "sha256": "195f423804b8da3ff18a92b4ce0bc2688c191d2ce3f0863f6322fe54ed77d666"
+          "path": "content-src/gfx/shadows/mesh/hosp0b0s.png",
+          "sha256": "aa0b86e23d2cbc0107f9da9c68da0b3e54159b4202721dd705cd4f8f3a671b85"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/hosp2b0.json",
-          "sha256": "e715a8caddeb37927bdfceee3de8de17da4b2553772fd287c051590bc3a21dc9"
+          "path": "content-src/gfx/shadows/mesh/hosp0b0.json",
+          "sha256": "fd2ce49c510ffcf9b67988c01be4ae2609db91a0053de6d31c785abb330f3fbb"
         },
         {
           "path": "content/data/highres/v1/hosp0b0r.png",
@@ -1019,41 +1019,41 @@
     },
     {
       "id": "hosp0b1s",
-      "width": 76,
-      "height": 80,
+      "width": 64,
+      "height": 64,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "hosp0b1s.png",
           "role": "base",
-          "sha256": "a716d35e75ada304b27470b026e826af22ffa7d956afa8f6147f72e4f3f0577b",
-          "source_sha256": "a716d35e75ada304b27470b026e826af22ffa7d956afa8f6147f72e4f3f0577b",
-          "logical_width": 76,
-          "logical_height": 80,
-          "original_sha256": "e98cbc1b3e72f0e2baaa101a2794f653f9f53c8e5d50129ae6332c7a6c262ff0"
+          "sha256": "9f626c9548e7697841767a6b72cb2acf8daf185f9902dded75a489363b3a0330",
+          "source_sha256": "9f626c9548e7697841767a6b72cb2acf8daf185f9902dded75a489363b3a0330",
+          "logical_width": 64,
+          "logical_height": 64,
+          "original_sha256": "19aa78fa78ecd84fb6935d9d23373bd314537c09a9244dbd467b332b1cad926d"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/hosp0b1.png",
           "sha256": "6285bca7967d70f17c756093d6a668934369783f6a0bbdcd9b5b85218f4a5253"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/hosp2b0s.png",
-          "sha256": "195f423804b8da3ff18a92b4ce0bc2688c191d2ce3f0863f6322fe54ed77d666"
+          "path": "content-src/gfx/shadows/mesh/hosp0b1s.png",
+          "sha256": "9f626c9548e7697841767a6b72cb2acf8daf185f9902dded75a489363b3a0330"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/hosp2b0.json",
-          "sha256": "e715a8caddeb37927bdfceee3de8de17da4b2553772fd287c051590bc3a21dc9"
+          "path": "content-src/gfx/shadows/mesh/hosp0b1.json",
+          "sha256": "2ece6afca54858f3f90c5b82a771435a735be927f7927266c0084f614b013160"
         },
         {
           "path": "content/data/gfx/hosp0b1.png",
@@ -1129,11 +1129,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/hosp0c0.png",
@@ -1213,28 +1213,28 @@
     {
       "id": "hosp1b0s",
       "width": 68,
-      "height": 88,
+      "height": 84,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "hosp1b0s.png",
           "role": "base",
-          "sha256": "6e52576338bd24c8c4a0e9e7c6892ec59fb5ab0d1e36837ce40baf0d4df55d9e",
-          "source_sha256": "6e52576338bd24c8c4a0e9e7c6892ec59fb5ab0d1e36837ce40baf0d4df55d9e",
+          "sha256": "26269900712c92d762e6e6d0c93f23a70484ed2eaef5be88bdcf568b34348850",
+          "source_sha256": "26269900712c92d762e6e6d0c93f23a70484ed2eaef5be88bdcf568b34348850",
           "logical_width": 68,
-          "logical_height": 88,
-          "original_sha256": "ac8e34c2e112d94234d60dfeba20db00f3b362455139a62794f57e3b96e12c90"
+          "logical_height": 84,
+          "original_sha256": "d386904b8b1ac55ca4d07e5742695d914c8adb15da5bf10454bd14d79dd35ca3"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/hosp1b0.png",
@@ -1242,11 +1242,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/hosp1b0s.png",
-          "sha256": "4f22e73d895d940e92c0708bd756c8b035dae56d771181098019eddb892f85b0"
+          "sha256": "c6a0d65bb7c5aaff8b5ccb8fab388aff5f284af8490eb965771a4087b25a52cb"
         },
         {
           "path": "content-src/gfx/shadows/mesh/hosp1b0.json",
-          "sha256": "7d95e629ca854211d2d2ce45a7f3e0e2f71a0cfe535192cce2e82cb6a9c0188d"
+          "sha256": "87d3f63dde05daf273a2b40e94b18475b59802c299f83dbc948ff816b3a480ee"
         },
         {
           "path": "content/data/highres/v1/hosp1b0r.png",
@@ -1326,11 +1326,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/hosp1c0.png",
@@ -1409,29 +1409,29 @@
     },
     {
       "id": "hosp2b0s",
-      "width": 76,
-      "height": 93,
+      "width": 80,
+      "height": 97,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "hosp2b0s.png",
           "role": "base",
-          "sha256": "2d2743a0e639b4a6a0723fda2511eea2baf08ed092ceaa628b8b770d03e50a74",
-          "source_sha256": "2d2743a0e639b4a6a0723fda2511eea2baf08ed092ceaa628b8b770d03e50a74",
-          "logical_width": 76,
-          "logical_height": 93,
-          "original_sha256": "17cfc69b8bf5b342b6d45bf5e1432e6702b9f26103d2a240aa036eca3a8c9cd0"
+          "sha256": "8216886109bde241b7c5337dc4eba66e71c02fbcc1839db62e1ce2fb82e147b6",
+          "source_sha256": "8216886109bde241b7c5337dc4eba66e71c02fbcc1839db62e1ce2fb82e147b6",
+          "logical_width": 80,
+          "logical_height": 97,
+          "original_sha256": "15b240574f3097f83866ee38681f9b62c5374e1858b33097be68d2c0457746d2"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/hosp2b0.png",
@@ -1439,11 +1439,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/hosp2b0s.png",
-          "sha256": "195f423804b8da3ff18a92b4ce0bc2688c191d2ce3f0863f6322fe54ed77d666"
+          "sha256": "12d07f646ea3c907c91c50338cba371569becfdf522e686ccd0bf48f6256f435"
         },
         {
           "path": "content-src/gfx/shadows/mesh/hosp2b0.json",
-          "sha256": "e715a8caddeb37927bdfceee3de8de17da4b2553772fd287c051590bc3a21dc9"
+          "sha256": "d8c2f351b1f972e6a3995b92f0d8940e2ae56bd0e0eaf6ecf1a7ce8ec9f171b0"
         },
         {
           "path": "content/data/highres/v1/hosp2b0r.png",
@@ -1523,11 +1523,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/hosp2c0.png",
@@ -1659,33 +1659,33 @@
         {
           "file": "racetrack0b0s.png",
           "role": "base",
-          "sha256": "ac6b72fb5645168f2256790d1c58a48978267d84256c6b659a3778781308946d",
-          "source_sha256": "ac6b72fb5645168f2256790d1c58a48978267d84256c6b659a3778781308946d",
+          "sha256": "bbe49c2390978d6888aa3cc92650bdc502e32e120626181cd8e0b59d07f7e37a",
+          "source_sha256": "bbe49c2390978d6888aa3cc92650bdc502e32e120626181cd8e0b59d07f7e37a",
           "logical_width": 132,
           "logical_height": 132,
-          "original_sha256": "17a40b3ba9556b29ca3fbb78f40d139a7fab60af3f9428c664d04eaf43faf1ff"
+          "original_sha256": "533a47f93233046fe0410e7f1e184b6c1d52ddddfcb19732249fe0410b1325d5"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/racetrack0b0.png",
           "sha256": "3e18026d1809adf2b3ad66fb66b9637dbc1afebc454aa6952cff984ade8f997d"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/racetrack0b1s.png",
-          "sha256": "8880b7aba888fc4723cf17e6790b16cc6ea50d01ed5c49ddb95178e08850c8a1"
+          "path": "content-src/gfx/shadows/mesh/racetrack0b0s.png",
+          "sha256": "d7abd5ca17dd07047904a807fcdeaa11ecf9231f0fbc1d106c2b239e3a15cfc2"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/racetrack0b1.json",
-          "sha256": "a53d29da40eff5e028a4895cc71cd17e43276888b34ec7e48ed85b760e977126"
+          "path": "content-src/gfx/shadows/mesh/racetrack0b0.json",
+          "sha256": "68b8278651363893e07a9a12e294a0730dc9af9f359e0a9cbf9e15dcff3cf2ef"
         },
         {
           "path": "content/data/highres/v1/racetrack0b0r.png",
@@ -1764,21 +1764,21 @@
         {
           "file": "racetrack0b1s.png",
           "role": "base",
-          "sha256": "ac6b72fb5645168f2256790d1c58a48978267d84256c6b659a3778781308946d",
-          "source_sha256": "ac6b72fb5645168f2256790d1c58a48978267d84256c6b659a3778781308946d",
+          "sha256": "529b2ff28e68b6f94decd76d419236a434a8a977757dcf9bef00ce58d2470fe8",
+          "source_sha256": "529b2ff28e68b6f94decd76d419236a434a8a977757dcf9bef00ce58d2470fe8",
           "logical_width": 132,
           "logical_height": 132,
-          "original_sha256": "17a40b3ba9556b29ca3fbb78f40d139a7fab60af3f9428c664d04eaf43faf1ff"
+          "original_sha256": "f49a3eaeb2e136329d6ac548469574d6fec2a6d16cf7ad226cb0acb1389c6ef4"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/racetrack0b1.png",
@@ -1786,11 +1786,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack0b1s.png",
-          "sha256": "8880b7aba888fc4723cf17e6790b16cc6ea50d01ed5c49ddb95178e08850c8a1"
+          "sha256": "91174c8a33b8ca8182c0bdd53d58148bcabc2887730e110b3fdf719431da2f16"
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack0b1.json",
-          "sha256": "a53d29da40eff5e028a4895cc71cd17e43276888b34ec7e48ed85b760e977126"
+          "sha256": "3934cd135cd848d04a638f39a61411fa0d048216b46b9fa2d181bb5883ee4a4f"
         },
         {
           "path": "content/data/highres/v1/racetrack0b1r.png",
@@ -1869,21 +1869,21 @@
         {
           "file": "racetrack0b2s.png",
           "role": "base",
-          "sha256": "850a44d9a2ae0145940f52a44512534607530ba1b8b355f1ef440d307f0bed1d",
-          "source_sha256": "850a44d9a2ae0145940f52a44512534607530ba1b8b355f1ef440d307f0bed1d",
+          "sha256": "d568266416138e38718f18f67fff5b012678b6baad3e617520349db8196f92cd",
+          "source_sha256": "d568266416138e38718f18f67fff5b012678b6baad3e617520349db8196f92cd",
           "logical_width": 132,
           "logical_height": 132,
-          "original_sha256": "ee52a05e2ea7b54df6d686dd4d47a170f85b476a2b1e132724629c71b84a5086"
+          "original_sha256": "b7b0fbd3d19c39344cf8f411d008d91943adb61d811b6b0ef8fb367909183eb8"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/racetrack0b2.png",
@@ -1891,11 +1891,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack0b2s.png",
-          "sha256": "0e8e9c8cdc5148ba8b8c33fde1dcf8082b65dfba649213575cfd84a696f4108f"
+          "sha256": "0bd07f3ff8062092c93f5299e106970f774fbe38fe9218526e7faabe0d5f9866"
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack0b2.json",
-          "sha256": "a7e3afc4f7e9901ec6c88e9b1bba1db5bb9167b04e92249c3a3f262993c31ce2"
+          "sha256": "6cb342b5d6bae598bc3a5abb9c5110874bb3965f3e0e9e9ae2c28a70df204832"
         },
         {
           "path": "content/data/highres/v1/racetrack0b2r.png",
@@ -1984,11 +1984,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/racetrack0c0.png",
@@ -2126,29 +2126,29 @@
     },
     {
       "id": "racetrack1b0s",
-      "width": 196,
-      "height": 204,
+      "width": 208,
+      "height": 200,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "racetrack1b0s.png",
           "role": "base",
-          "sha256": "379c0b2a9b9b4392c7505ac7c3a8dfbe2ff8b784664f808214719d5a77b2fd1d",
-          "source_sha256": "379c0b2a9b9b4392c7505ac7c3a8dfbe2ff8b784664f808214719d5a77b2fd1d",
-          "logical_width": 196,
-          "logical_height": 204,
-          "original_sha256": "446b6ce6a2d9cc865bfb02fd310a493e0ae61309e68c956f7dc771c1426859bc"
+          "sha256": "538b05e34ff46b3e5c957de0484c5ee0ad49265377061fc055a946d245069acf",
+          "source_sha256": "538b05e34ff46b3e5c957de0484c5ee0ad49265377061fc055a946d245069acf",
+          "logical_width": 208,
+          "logical_height": 200,
+          "original_sha256": "df701b1344461c891c3f872821053802109d3c8a73e1e59dc207c231bf8517eb"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/racetrack1b0.png",
@@ -2156,11 +2156,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack1b0s.png",
-          "sha256": "0d78afa4e253704e5f2cc02aa18cd75dd333ab4728af67a19faa921fc3b4780b"
+          "sha256": "678cf5dbbb9a8c84bbdc0c76901942a0204c9a47f2cfd73bda4e64ff7e4dbbe2"
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack1b0.json",
-          "sha256": "e48b199a8b19a96b8f880789d603ca76989bba1982cbb6cc8829861a6dddfecd"
+          "sha256": "8aeb10d26526795e92bcc04df2d902bedb98c708e967959f6595a84aaa34ccdb"
         },
         {
           "path": "content/data/highres/v1/racetrack1b0r.png",
@@ -2231,29 +2231,29 @@
     },
     {
       "id": "racetrack1b1s",
-      "width": 204,
-      "height": 208,
+      "width": 208,
+      "height": 200,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "racetrack1b1s.png",
           "role": "base",
-          "sha256": "22aa4ffdd3c18c7823c09888adbbd0473d60dfe7f61fc7c4bcb9706ccdbadff8",
-          "source_sha256": "22aa4ffdd3c18c7823c09888adbbd0473d60dfe7f61fc7c4bcb9706ccdbadff8",
-          "logical_width": 204,
-          "logical_height": 208,
-          "original_sha256": "650b457c23b7d67dce3e5324b44793a554f04c0a55198dc1bbd14d3c56242d1d"
+          "sha256": "5698ad378bb153ddb44bcb5d5fb28737a4fe62522b94e5c1439481d4b33e0720",
+          "source_sha256": "5698ad378bb153ddb44bcb5d5fb28737a4fe62522b94e5c1439481d4b33e0720",
+          "logical_width": 208,
+          "logical_height": 200,
+          "original_sha256": "7dfa3e78461715c0d4ce0228a8f0aa83a68c3d23cacc4459c433ee0c07464432"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/racetrack1b1.png",
@@ -2261,11 +2261,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack1b1s.png",
-          "sha256": "c1f172f8bf1d6971fa5b4f30093c705099dd26382e8a0a943c0cc10f62fb5112"
+          "sha256": "af3dfbb913b1a7c821f0d6ce655f80c28c68a5da6c113baff79f178ba6b175e3"
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack1b1.json",
-          "sha256": "c421a5637fe3057995bb2f05fd352b5a3544226459d9103938f7e3980569b6df"
+          "sha256": "86687a490f8f04da9919a9ee531af1475f54f6ba1e22b81d210c8239b601634a"
         },
         {
           "path": "content/data/highres/v1/racetrack1b1r.png",
@@ -2336,29 +2336,29 @@
     },
     {
       "id": "racetrack1b2s",
-      "width": 204,
-      "height": 208,
+      "width": 208,
+      "height": 200,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "racetrack1b2s.png",
           "role": "base",
-          "sha256": "0dc7a49655d5e4ad8b2ce4a85a04417a7334ace273ea086b51138704bef4e5f2",
-          "source_sha256": "0dc7a49655d5e4ad8b2ce4a85a04417a7334ace273ea086b51138704bef4e5f2",
-          "logical_width": 204,
-          "logical_height": 208,
-          "original_sha256": "3feabf5d9e0190e592d5ee8c1cc6aab05d47046c0dae21f7f004a7a763020490"
+          "sha256": "ccf1156233785ee01d605beae8bb6aee5d3d15567d4a2bb2d459b9f1960d0ebd",
+          "source_sha256": "ccf1156233785ee01d605beae8bb6aee5d3d15567d4a2bb2d459b9f1960d0ebd",
+          "logical_width": 208,
+          "logical_height": 200,
+          "original_sha256": "088a283a0494a8f8d7041ef77400242e7f491e1b85e5bd3860d2bab6507c6a1b"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/racetrack1b2.png",
@@ -2366,11 +2366,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack1b2s.png",
-          "sha256": "5ec597cd10de303112544b3817580b26a4aa23047ca9b1836b10db551eb6041b"
+          "sha256": "9e2c44460c7a539e3532d5df67842330fb6d3804c89b17e83002712e7d9c1e75"
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack1b2.json",
-          "sha256": "3b7d310a4e75d862c7acfdd482b895aecfa1f07b007f33c9eb24d50cb7fa968b"
+          "sha256": "a8b8d38af0b53692d567f6017a53a5f5faeec8866fc04c69053228cc30b621a4"
         },
         {
           "path": "content/data/highres/v1/racetrack1b2r.png",
@@ -2442,28 +2442,28 @@
     {
       "id": "racetrack2b0s",
       "width": 192,
-      "height": 196,
+      "height": 208,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "racetrack2b0s.png",
           "role": "base",
-          "sha256": "e1266289822ed301f6f72685fe50064a7b5606cc6587b9a570593ed47e3e3981",
-          "source_sha256": "e1266289822ed301f6f72685fe50064a7b5606cc6587b9a570593ed47e3e3981",
+          "sha256": "08a7daac54ae31f0fd6991edb4494ee2f8f4785305235078a9273a3a67eabd11",
+          "source_sha256": "08a7daac54ae31f0fd6991edb4494ee2f8f4785305235078a9273a3a67eabd11",
           "logical_width": 192,
-          "logical_height": 196,
-          "original_sha256": "e7e303ebda064a28edff22d7eb739457b22dd20840a254d79ba20eeeedfeb765"
+          "logical_height": 208,
+          "original_sha256": "708e1706f9a777b2ecfe1f1c5d414122d099feed7643774ffb55850298e5cc58"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/racetrack2b0.png",
@@ -2471,11 +2471,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack2b0s.png",
-          "sha256": "c4f0d9ce948bf9e63063935cde6afe864277b3d0bbccdc46a1894d0fea33fb84"
+          "sha256": "015e221b9669817ba49fb538f4be3fa620849181b8863a55a808469f328221be"
         },
         {
           "path": "content-src/gfx/shadows/mesh/racetrack2b0.json",
-          "sha256": "cf1f2d51fd749e2a7826631c2ad9f1f4ce14a7bf913260f4f6e5013324ef4ec1"
+          "sha256": "359312632da1d5ae330e3d20146b34d5d4408dcd66daa113a614137f533c7180"
         },
         {
           "path": "content/data/highres/v1/racetrack2b0r.png",
@@ -2547,28 +2547,28 @@
     {
       "id": "pool0b0s",
       "width": 128,
-      "height": 132,
+      "height": 136,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "pool0b0s.png",
           "role": "base",
-          "sha256": "237869a2e2c6a79d309e0fd2d84fd93dfc7af5e9dee9f6a011a9bb5dd9c4ed49",
-          "source_sha256": "237869a2e2c6a79d309e0fd2d84fd93dfc7af5e9dee9f6a011a9bb5dd9c4ed49",
+          "sha256": "0714f8bc2e71868e352054c0616baf06b4b70942ad17b254cefba267877f3cb7",
+          "source_sha256": "0714f8bc2e71868e352054c0616baf06b4b70942ad17b254cefba267877f3cb7",
           "logical_width": 128,
-          "logical_height": 132,
-          "original_sha256": "99ac4531e08be6470f64505108044429cb64de2cfc79d4e56ea51445c54f0347"
+          "logical_height": 136,
+          "original_sha256": "54df66c917f9e603e4ac2e379ee577ab1cf404516e34a84d8150d38a4ad01ff0"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/pool0b0.png",
@@ -2576,11 +2576,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/pool0b0s.png",
-          "sha256": "838465f6a96f6d4e90f279b815226386566fd3042a0c27f28153e16d27ef23b1"
+          "sha256": "e0fff24a015b8a593a1b56f5648770ded8bb80572d69f8b72e0780e360f24766"
         },
         {
           "path": "content-src/gfx/shadows/mesh/pool0b0.json",
-          "sha256": "3cdd1711b96fca3f6c99edd3e79c4e749ea30e775a2dc3aa079b0968a3688664"
+          "sha256": "e668d42d4f52685fe90245a2cc1bc6b11f0cf2c5ba8f10c56393845aaf23e787"
         },
         {
           "path": "content/data/highres/v1/pool0b0r.png",
@@ -2652,40 +2652,40 @@
     {
       "id": "pool0b1s",
       "width": 128,
-      "height": 132,
+      "height": 136,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "pool0b1s.png",
           "role": "base",
-          "sha256": "237869a2e2c6a79d309e0fd2d84fd93dfc7af5e9dee9f6a011a9bb5dd9c4ed49",
-          "source_sha256": "237869a2e2c6a79d309e0fd2d84fd93dfc7af5e9dee9f6a011a9bb5dd9c4ed49",
+          "sha256": "0714f8bc2e71868e352054c0616baf06b4b70942ad17b254cefba267877f3cb7",
+          "source_sha256": "0714f8bc2e71868e352054c0616baf06b4b70942ad17b254cefba267877f3cb7",
           "logical_width": 128,
-          "logical_height": 132,
-          "original_sha256": "99ac4531e08be6470f64505108044429cb64de2cfc79d4e56ea51445c54f0347"
+          "logical_height": 136,
+          "original_sha256": "54df66c917f9e603e4ac2e379ee577ab1cf404516e34a84d8150d38a4ad01ff0"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/pool0b1.png",
           "sha256": "efbf4abd5ce9173752471f46a4ef192047f3d29dd681925498f579d5bfcb5a8b"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/pool0b0s.png",
-          "sha256": "838465f6a96f6d4e90f279b815226386566fd3042a0c27f28153e16d27ef23b1"
+          "path": "content-src/gfx/shadows/mesh/pool0b1s.png",
+          "sha256": "e0fff24a015b8a593a1b56f5648770ded8bb80572d69f8b72e0780e360f24766"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/pool0b0.json",
-          "sha256": "3cdd1711b96fca3f6c99edd3e79c4e749ea30e775a2dc3aa079b0968a3688664"
+          "path": "content-src/gfx/shadows/mesh/pool0b1.json",
+          "sha256": "8c20283cc3d100353f37189baacfb18086a18172270a3798ca197bcd98aa316f"
         },
         {
           "path": "content/data/highres/v1/pool0b1r.png",
@@ -2765,11 +2765,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/pool0c0.png",
@@ -2849,28 +2849,28 @@
     {
       "id": "pool1b0s",
       "width": 192,
-      "height": 182,
+      "height": 174,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "pool1b0s.png",
           "role": "base",
-          "sha256": "973c37072a85ab2089f550e6686fd2f9a7125489505ca61da01a9edbc5ae9dc2",
-          "source_sha256": "973c37072a85ab2089f550e6686fd2f9a7125489505ca61da01a9edbc5ae9dc2",
+          "sha256": "69a98376b3b1a3115043e1e965a1ef8f911a4771e5205726af8fb5b16457ad01",
+          "source_sha256": "69a98376b3b1a3115043e1e965a1ef8f911a4771e5205726af8fb5b16457ad01",
           "logical_width": 192,
-          "logical_height": 182,
-          "original_sha256": "9910b50f4b510ef8b9f8b3534a8bb0f62705d9b191c53e084cc2f5af5905def7"
+          "logical_height": 174,
+          "original_sha256": "aa6b1eb9401942f0871c392677e53a9dc3223213e787e1ecfb3749b1b0cb06fa"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/pool1b0.png",
@@ -2878,11 +2878,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/pool1b0s.png",
-          "sha256": "2eadb9aa1fe308788b67017f00464bee0439533cbdf2267866bf4af049f5e917"
+          "sha256": "69a98376b3b1a3115043e1e965a1ef8f911a4771e5205726af8fb5b16457ad01"
         },
         {
           "path": "content-src/gfx/shadows/mesh/pool1b0.json",
-          "sha256": "0a976798c13e3680cd35347d4f3f9af8b4d9ed6f6db5209561ac0d2abab520a3"
+          "sha256": "1ef0184f15c48a28d280447f5d74df06c2cafb3d248a77f49f0426dfdd3804c5"
         },
         {
           "path": "content/data/highres/v1/pool1b0r.png",
@@ -2961,21 +2961,21 @@
         {
           "file": "pool2b0s.png",
           "role": "base",
-          "sha256": "61aa227a637cc868e5ce446008a330301238a68f7468577e9bcfcd7639dfdca8",
-          "source_sha256": "61aa227a637cc868e5ce446008a330301238a68f7468577e9bcfcd7639dfdca8",
+          "sha256": "c77109f8751c335c52e0326ae51fed50c5db9191d263af7182298e7cdbd715b5",
+          "source_sha256": "c77109f8751c335c52e0326ae51fed50c5db9191d263af7182298e7cdbd715b5",
           "logical_width": 192,
           "logical_height": 203,
-          "original_sha256": "8198562cf85a50110cbd9505ba4c87d6f0ff59dd5b93d5b80f6ad216250c02a8"
+          "original_sha256": "12307577cb9010fb635d285ddcc365f6226c750abe67e60692eaea53bfe8d3db"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/pool2b0.png",
@@ -2983,11 +2983,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/pool2b0s.png",
-          "sha256": "61aa227a637cc868e5ce446008a330301238a68f7468577e9bcfcd7639dfdca8"
+          "sha256": "c77109f8751c335c52e0326ae51fed50c5db9191d263af7182298e7cdbd715b5"
         },
         {
           "path": "content-src/gfx/shadows/mesh/pool2b0.json",
-          "sha256": "ff642960de0e43e13738339aabeebd7763e4588ad9ca556fa8fed23e123cdc31"
+          "sha256": "2d879cf0672177ed5ef76db619d1d4020663e25980bced58c9c863e7512cc233"
         },
         {
           "path": "content/data/highres/v1/pool2b0r.png",
@@ -3009,7 +3009,7 @@
         {
           "file": "barracks0b0.png",
           "role": "base",
-          "sha256": "6ab3c8371a5fd3a3c20e59e0875ce806a75696c7229b06a8f9b0eaa167ffc36b",
+          "sha256": "25f8f5ac8d98c886d3c20237180371dc626c9c6956ef0ff4fda7bea1e9e630da",
           "source_sha256": "abdaafae9018a61c10fc3a99f214f409e24bcc1ea6d4d8cfb0d4acbe8694f847",
           "logical_width": 128,
           "logical_height": 128,
@@ -3064,11 +3064,11 @@
         },
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "6168687172ca92a7e759aa86e1b8693293a3722fbe8b7fe37411e7d5d2be4ba5"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         }
       ],
       "models": [
@@ -3117,40 +3117,40 @@
     {
       "id": "barracks0b0s",
       "width": 132,
-      "height": 136,
+      "height": 144,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "barracks0b0s.png",
           "role": "base",
-          "sha256": "12e8410e5a2110e2b8625ba5260eb2637319da467ac5ced9e4575c38ae658332",
-          "source_sha256": "12e8410e5a2110e2b8625ba5260eb2637319da467ac5ced9e4575c38ae658332",
+          "sha256": "8bb6c620348b6e9251dca8ea9c19a274465a7b9e684976b0a769eb46a5943608",
+          "source_sha256": "8bb6c620348b6e9251dca8ea9c19a274465a7b9e684976b0a769eb46a5943608",
           "logical_width": 132,
-          "logical_height": 136,
-          "original_sha256": "32c74ffb6c17d75d5aacb89484ac2bd376e5f5aff226a5545933e328f95f68a3"
+          "logical_height": 144,
+          "original_sha256": "8542ea2e58d09521e8f08e1ca0c6432b87c480fc83915cec4cc970ebc9d6f51c"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/barracks0b0.png",
-          "sha256": "6ab3c8371a5fd3a3c20e59e0875ce806a75696c7229b06a8f9b0eaa167ffc36b"
+          "sha256": "25f8f5ac8d98c886d3c20237180371dc626c9c6956ef0ff4fda7bea1e9e630da"
         },
         {
           "path": "content-src/gfx/shadows/mesh/barracks0b0s.png",
-          "sha256": "e1bbad368f32d638bdc91f26436d41ee0e8a7999cab1e11b396875875ac9e9f1"
+          "sha256": "de26b74b839e4149b53b274c8a5fbd8e9f1dadde36c75ad6b3b01a561faa0e26"
         },
         {
           "path": "content-src/gfx/shadows/mesh/barracks0b0.json",
-          "sha256": "ed7965bf2f72550fc1ee632e43b07b79aba6d7955409bd2ce215ff7b5537a333"
+          "sha256": "65a495204837d2ee58cafa66570ab434543ae08bd0769a06170da161c6e30904"
         },
         {
           "path": "content-src/gfx/shadows/tower/barracks0b0_body.png",
@@ -3174,7 +3174,7 @@
         },
         {
           "path": "content/data/gfx/barracks0b0.png",
-          "sha256": "4fc93e0f3efd633292360cc4ac25ec27e5173161a80f10a12e4ae4093ff0d683"
+          "sha256": "bf663e036e2b3c87d229bb27e931f63cd59936f6799865b390a70f5db66565ab"
         }
       ]
     },
@@ -3237,29 +3237,29 @@
     },
     {
       "id": "barracks1b0s",
-      "width": 128,
-      "height": 146,
+      "width": 136,
+      "height": 142,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "barracks1b0s.png",
           "role": "base",
-          "sha256": "462bbee7108bf6af3df75e751801239533f8c127152bff0e17256b7a6468d6f3",
-          "source_sha256": "462bbee7108bf6af3df75e751801239533f8c127152bff0e17256b7a6468d6f3",
-          "logical_width": 128,
-          "logical_height": 146,
-          "original_sha256": "19bfd974394edc01491f9f2b1d0abef0b7576ac3c2cb6988a9da2c10d13a9bc1"
+          "sha256": "09ea59983b409d6ba7cf0ca1961b8df6b0d223ad90ede25d4057b2b9dc9df985",
+          "source_sha256": "09ea59983b409d6ba7cf0ca1961b8df6b0d223ad90ede25d4057b2b9dc9df985",
+          "logical_width": 136,
+          "logical_height": 142,
+          "original_sha256": "bb12751a8b0bde6f7737155727b0573d7f190cbcf83620e747227e558fdcd7af"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/barracks1b0.png",
@@ -3267,11 +3267,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/barracks1b0s.png",
-          "sha256": "ca39f871f0068f28a270da2c1339ca833f0046aecb3af4f6581405522fb93502"
+          "sha256": "2d68104eeea03897d57232c1f685a4c701c6e0ff7f9541055e8af1dd3c39dac1"
         },
         {
           "path": "content-src/gfx/shadows/mesh/barracks1b0.json",
-          "sha256": "1fd76c1b02a54bd56144177f7b9dcb20706eadd343e867ace704798f521592f5"
+          "sha256": "66c8da20f0df3c12de317f36819fc23489e32ae30949c5add1c8b49b454759cd"
         },
         {
           "path": "content/data/highres/v1/barracks1b0r.png",
@@ -3342,29 +3342,29 @@
     },
     {
       "id": "barracks2b0s",
-      "width": 136,
-      "height": 148,
+      "width": 132,
+      "height": 132,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "barracks2b0s.png",
           "role": "base",
-          "sha256": "fa2dcdadfdfc07a465a5256461d43d2cd1e51dd30550c03846244f0ffa3c5f0a",
-          "source_sha256": "fa2dcdadfdfc07a465a5256461d43d2cd1e51dd30550c03846244f0ffa3c5f0a",
-          "logical_width": 136,
-          "logical_height": 148,
-          "original_sha256": "a7cd40e925e389a96641bff5aa4c45e0bfedd5de6b965cadde57292e664d4ae9"
+          "sha256": "ee5e0954d0421a4656d3d353f544e2626abf7a6e6456a8bde31f4cad9503a798",
+          "source_sha256": "ee5e0954d0421a4656d3d353f544e2626abf7a6e6456a8bde31f4cad9503a798",
+          "logical_width": 132,
+          "logical_height": 132,
+          "original_sha256": "29f8245ecd6a2c5019af9143cacba6637034780fe2057a14b4da033306eb9af9"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/barracks2b0.png",
@@ -3372,11 +3372,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/barracks2b0s.png",
-          "sha256": "6f9be9fd51448d9c94db7c49eb83b8935dba8267c9ab798013d97f7ad10187b1"
+          "sha256": "b9a0ae36cd7f58aec895b4311b5db47a052621ecd1cea5fe74a2973d54cec023"
         },
         {
           "path": "content-src/gfx/shadows/mesh/barracks2b0.json",
-          "sha256": "646ea00e3fc2230d1732f3a0bc4fde1cd6630341a3b6eacf5cc902bade38311b"
+          "sha256": "e9dfd0b3bf2861cc2d342436577f9196546cb3b7f620f2beefa19b7f68857f7a"
         },
         {
           "path": "content/data/highres/v1/barracks2b0r.png",
@@ -3446,21 +3446,21 @@
         {
           "file": "school0b0s.png",
           "role": "base",
-          "sha256": "ff3d0d4826e8d018e8efe1bce68661f04131cfce216f37d0c4e0b86c5c8051a4",
-          "source_sha256": "ff3d0d4826e8d018e8efe1bce68661f04131cfce216f37d0c4e0b86c5c8051a4",
+          "sha256": "55de68599ccd0e27a1dd2366cc00d925048c0382d3a56c153dff4c78b5f21266",
+          "source_sha256": "55de68599ccd0e27a1dd2366cc00d925048c0382d3a56c153dff4c78b5f21266",
           "logical_width": 68,
           "logical_height": 68,
-          "original_sha256": "110bfa73f34fc0dccf780797331d0bd2a37e7d726482a17636a4c649c80a2fcc"
+          "original_sha256": "ca299fe63c0385182904c5399579abc13c61a467a741b00022167c29e57473c2"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/school0b0.png",
@@ -3468,11 +3468,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/school0b0s.png",
-          "sha256": "f236a17ded865ed04213e8ad26af30007bb03d822ebe0b492d1387531c213054"
+          "sha256": "232174ea0d0af6c3cad01399a101f410b37ac1be4f31fe250724465b10625142"
         },
         {
           "path": "content-src/gfx/shadows/mesh/school0b0.json",
-          "sha256": "1e641c4e7231f49e711209589594a312dfe24696c32e87074c556aceba70771f"
+          "sha256": "53ec355e41784b35f2ce1b37ea10057e4695859dee52aa3d763204c17a28b7bc"
         },
         {
           "path": "content/data/gfx/school0b0.png",
@@ -3538,21 +3538,21 @@
         {
           "file": "school0b1s.png",
           "role": "base",
-          "sha256": "5b88af06d8e01d391135f3509c685454d261abc973c240a5a8417d0b086451d8",
-          "source_sha256": "5b88af06d8e01d391135f3509c685454d261abc973c240a5a8417d0b086451d8",
+          "sha256": "0a142aef5832abac14d66b696166699ed1f49690e0691d23680d8cca1384666b",
+          "source_sha256": "0a142aef5832abac14d66b696166699ed1f49690e0691d23680d8cca1384666b",
           "logical_width": 68,
           "logical_height": 68,
-          "original_sha256": "33af5e5ad101bb3b3335f0ad7bcd8f007db174501ab079bd5449c186a124b3b4"
+          "original_sha256": "4f3ca3c0c08bc7eb3e1c27a7d43062b4ec22ce1479c0c140a430ad9065aca3cb"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/school0b1.png",
@@ -3560,11 +3560,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/school0b1s.png",
-          "sha256": "67e93afee7b144a60fca3e4106e457bfbad2704067297e2b97474d96f03910bd"
+          "sha256": "b370677f589433d3682ec9f7a5bdab743bf3f01a8b4e6aab7790a8f8f15cd853"
         },
         {
           "path": "content-src/gfx/shadows/mesh/school0b1.json",
-          "sha256": "010c0af3a71d38859a8ed74179138c897aec4bacb80da582a08170f49dd79eed"
+          "sha256": "35d2320035fbe148314b37dcfc5668a5009f60c02045cdad9140e4655973fc12"
         },
         {
           "path": "content/data/gfx/school0b1.png",
@@ -3763,29 +3763,29 @@
     },
     {
       "id": "school1b0s",
-      "width": 64,
-      "height": 82,
+      "width": 68,
+      "height": 90,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "school1b0s.png",
           "role": "base",
-          "sha256": "56aa1e1968b2bf10f2b884abf4ada910db1c660c38bc8fc49f628998559bca50",
-          "source_sha256": "56aa1e1968b2bf10f2b884abf4ada910db1c660c38bc8fc49f628998559bca50",
-          "logical_width": 64,
-          "logical_height": 82,
-          "original_sha256": "a582a55241b071b62c9e58f3c6bd49f2bf0fdc544ab02f3bf4625dcc646322c7"
+          "sha256": "67b563ac0880848919a2808fc31bc996e99842b5a6c6cd9c246c9aa07b1513b2",
+          "source_sha256": "67b563ac0880848919a2808fc31bc996e99842b5a6c6cd9c246c9aa07b1513b2",
+          "logical_width": 68,
+          "logical_height": 90,
+          "original_sha256": "6ec7f5ed28dfa8a319a45c579f7325551bdc9bc0803c5065ccb5971234225100"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/school1b0.png",
@@ -3793,11 +3793,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/school1b0s.png",
-          "sha256": "3757d3eac05333bd14d9d81d977c91aeba14cbebcf81051acf0675271f15a802"
+          "sha256": "7ec1b926f7918e6bcb0780c816d26cf8eac86cc08faac0a7c4a291f7ffeb4aed"
         },
         {
           "path": "content-src/gfx/shadows/mesh/school1b0.json",
-          "sha256": "252823b65a951f8a0e05669be142255e451b6295a92f3004bbba79eb3ae596ca"
+          "sha256": "cca56bda0827a895c6d0d8d5c7e183b29f569143492d7a7aade706af9e71b415"
         },
         {
           "path": "content/data/highres/v1/school1b0r.png",
@@ -3868,41 +3868,41 @@
     },
     {
       "id": "school1b1s",
-      "width": 64,
-      "height": 82,
+      "width": 68,
+      "height": 90,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "school1b1s.png",
           "role": "base",
-          "sha256": "56aa1e1968b2bf10f2b884abf4ada910db1c660c38bc8fc49f628998559bca50",
-          "source_sha256": "56aa1e1968b2bf10f2b884abf4ada910db1c660c38bc8fc49f628998559bca50",
-          "logical_width": 64,
-          "logical_height": 82,
-          "original_sha256": "a582a55241b071b62c9e58f3c6bd49f2bf0fdc544ab02f3bf4625dcc646322c7"
+          "sha256": "75956652f65ff05e86c166da7e4ce04ca62fa59316a15ace544020c20371b222",
+          "source_sha256": "75956652f65ff05e86c166da7e4ce04ca62fa59316a15ace544020c20371b222",
+          "logical_width": 68,
+          "logical_height": 90,
+          "original_sha256": "63e5bbc1cbad0bbf1ea3a7009f6eeaa9b2c4382058907316d2f3452bd11b02fb"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/school1b1.png",
           "sha256": "dd07b8a74ec6b1069f85cf660a820fe92b91833ed086938fb4a927429cbe906d"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/school1b0s.png",
-          "sha256": "3757d3eac05333bd14d9d81d977c91aeba14cbebcf81051acf0675271f15a802"
+          "path": "content-src/gfx/shadows/mesh/school1b1s.png",
+          "sha256": "d14abe40b62441041f2cd6b62bca6807bfffc913ea63812d72ae30bf5cbde738"
         },
         {
-          "path": "content-src/gfx/shadows/mesh/school1b0.json",
-          "sha256": "252823b65a951f8a0e05669be142255e451b6295a92f3004bbba79eb3ae596ca"
+          "path": "content-src/gfx/shadows/mesh/school1b1.json",
+          "sha256": "753942122f8a39dd4b52597663b40d1f97271e92ce748acfdf23f6d92e50d42a"
         },
         {
           "path": "content/data/highres/v1/school1b1r.png",
@@ -3973,29 +3973,29 @@
     },
     {
       "id": "school1b2s",
-      "width": 64,
-      "height": 78,
+      "width": 68,
+      "height": 90,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "school1b2s.png",
           "role": "base",
-          "sha256": "8dba644787ac7a4ff5de4e7f78230af1cc599d0455170e7a8c8169d80473707a",
-          "source_sha256": "8dba644787ac7a4ff5de4e7f78230af1cc599d0455170e7a8c8169d80473707a",
-          "logical_width": 64,
-          "logical_height": 78,
-          "original_sha256": "52d5544c680370b36438430815d06794749af959fa3e19955af4cd951aa1b04f"
+          "sha256": "7358b964bf8503c72fca70085f78e81079aea47dfa693239bd7f8c1d31e0212f",
+          "source_sha256": "7358b964bf8503c72fca70085f78e81079aea47dfa693239bd7f8c1d31e0212f",
+          "logical_width": 68,
+          "logical_height": 90,
+          "original_sha256": "006b8205f34b0ec095c415b2de72f7a9f298c40e8f94b3c7a1ba3f0a01a43086"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/school1b2.png",
@@ -4003,11 +4003,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/school1b2s.png",
-          "sha256": "e0d0af583406672dc4b7dea60da00780505d3b17b2247a1b1d87f9c88755977f"
+          "sha256": "e41c0199338bcd35382fa624315e0ca1adfedbcc916e1d5b81b2935a88a91af9"
         },
         {
           "path": "content-src/gfx/shadows/mesh/school1b2.json",
-          "sha256": "504905812fcec1f0df42a2613c1100ffa4b6ba5b02bf9573f4219802a038d1f8"
+          "sha256": "ef44d8b432976c01529649d6c61243c70f1489b05e6109684475e2fdccb890b3"
         },
         {
           "path": "content/data/highres/v1/school1b2r.png",
@@ -4096,11 +4096,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/school1c0.png",
@@ -4184,28 +4184,28 @@
     {
       "id": "school2b0s",
       "width": 68,
-      "height": 64,
+      "height": 68,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "school2b0s.png",
           "role": "base",
-          "sha256": "abaec18740f91fdd9a94af80c518778aff7af0827d54d4f835627cef598db51d",
-          "source_sha256": "abaec18740f91fdd9a94af80c518778aff7af0827d54d4f835627cef598db51d",
+          "sha256": "ea03117c842f296925c6307f12804ed9c43763c576fd290fab88c3b66525311c",
+          "source_sha256": "ea03117c842f296925c6307f12804ed9c43763c576fd290fab88c3b66525311c",
           "logical_width": 68,
-          "logical_height": 64,
-          "original_sha256": "39dc09663496819f956f0cb34332758329ce6ae6a6360a5cf18dc487d119531f"
+          "logical_height": 68,
+          "original_sha256": "cb6905b29da0e42f3c5021ed2633de6bc5706a17c60941b1c3d9571bfb111117"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/school2b0.png",
@@ -4213,11 +4213,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/school2b0s.png",
-          "sha256": "f197c934a72b3921b424fe76bd3f618071881b75da4cbd240e4396911175b18d"
+          "sha256": "629e64f6b198df3d70e694ff2f9e0f1258058b4fa553348e626d0b508ad5fe94"
         },
         {
           "path": "content-src/gfx/shadows/mesh/school2b0.json",
-          "sha256": "33d9064f86091347b45d58ae5a2c31b588ad5656cd29f853004455e919b9ecdc"
+          "sha256": "11631933fc48f9977b0bdac899436a3e78f5fc89e6301184ac234d2c7535c518"
         },
         {
           "path": "content/data/highres/v1/school2b0r.png",
@@ -4288,29 +4288,29 @@
     },
     {
       "id": "defencetower0b0s",
-      "width": 68,
-      "height": 63,
+      "width": 72,
+      "height": 59,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "defencetower0b0s.png",
           "role": "base",
-          "sha256": "b28e4ba32e484b21199d184c15fdde6b4c409599d064fd3f77343f76ffbbab40",
-          "source_sha256": "b28e4ba32e484b21199d184c15fdde6b4c409599d064fd3f77343f76ffbbab40",
-          "logical_width": 68,
-          "logical_height": 63,
-          "original_sha256": "abfca6e503fabc04e84575545beb72f8bf3c46fb8eb3305263bb2f38a8a2d8f8"
+          "sha256": "1424cfa894fbf35f3634e36f1a3fa3ecf93a9a209380b77c4dddf258afc26ad5",
+          "source_sha256": "1424cfa894fbf35f3634e36f1a3fa3ecf93a9a209380b77c4dddf258afc26ad5",
+          "logical_width": 72,
+          "logical_height": 59,
+          "original_sha256": "7768edd220969f387bbf1e29c77901b276b53addeee03c3f51a40195bb989ebb"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/defencetower0b0.png",
@@ -4318,11 +4318,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/defencetower0b0s.png",
-          "sha256": "55f898bfb2eba11fc9203214cdc0b6d7cf288ed60eb95846270449d26023393b"
+          "sha256": "b4225d1657438a1623b213d1e8747bbfa077689bcf60c795780dc530e4beaf1b"
         },
         {
           "path": "content-src/gfx/shadows/mesh/defencetower0b0.json",
-          "sha256": "1615eef11e3d7d94b2816a0dafd2191b003b43ed4ae575631a29b6e031d172d7"
+          "sha256": "22350d46dfb451661888c50e89442fd11bb0afb25a4bf21f5afb588355c21d6e"
         },
         {
           "path": "content/data/highres/v1/defencetower0b0r.png",
@@ -4393,33 +4393,41 @@
     },
     {
       "id": "defencetower1b0s",
-      "width": 92,
-      "height": 132,
+      "width": 100,
+      "height": 152,
       "scale": 4,
-      "recipe": "cast ground shadow v1: proxy",
+      "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "defencetower1b0s.png",
           "role": "base",
-          "sha256": "f28e7a27a93b086d703b94dcbac6858994f3926c6f02a2e324d03f3606901133",
-          "source_sha256": "f28e7a27a93b086d703b94dcbac6858994f3926c6f02a2e324d03f3606901133",
-          "logical_width": 92,
-          "logical_height": 132,
-          "original_sha256": "afe075467ccb17187f1ac62a198b5d10af7c8f30456d9299312c958c380ecedf"
+          "sha256": "e383f52d67aaee0ad1db116cb66ae39a8b00d842d82ad6a43f420fc0299879a2",
+          "source_sha256": "e383f52d67aaee0ad1db116cb66ae39a8b00d842d82ad6a43f420fc0299879a2",
+          "logical_width": 100,
+          "logical_height": 152,
+          "original_sha256": "bc62fe1abf774842399af5002ecd7981df5c0871529fc6769b065a1e92a3098f"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/defencetower1b0.png",
           "sha256": "3c5c32d983c842609a91ae6c355b0e5a72aabd0733b5fd4e10b2431473ac03de"
+        },
+        {
+          "path": "content-src/gfx/shadows/mesh/defencetower1b0s.png",
+          "sha256": "3f5545954ca5d3aa501e4b506260ec70aee43f1e109a842aac89b98b5d827fb9"
+        },
+        {
+          "path": "content-src/gfx/shadows/mesh/defencetower1b0.json",
+          "sha256": "00a47ebc8cbaa9dcaf924e785a198ea123aba6dc82a1ee9a04ff7fea8ae2ea95"
         },
         {
           "path": "content/data/highres/v1/defencetower1b0r.png",
@@ -4490,33 +4498,41 @@
     },
     {
       "id": "defencetower1b1s",
-      "width": 92,
-      "height": 132,
+      "width": 100,
+      "height": 152,
       "scale": 4,
-      "recipe": "cast ground shadow v1: proxy",
+      "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "defencetower1b1s.png",
           "role": "base",
-          "sha256": "0599cb5b96fa794540c36cf1ae7fa9708ce365e3f5f7866b2fc1e7231e6647a9",
-          "source_sha256": "0599cb5b96fa794540c36cf1ae7fa9708ce365e3f5f7866b2fc1e7231e6647a9",
-          "logical_width": 92,
-          "logical_height": 132,
-          "original_sha256": "72a14f9e873e011590d1f6a3b0fae0624f307f42be4c5e3ebe111b1ccd2d25f3"
+          "sha256": "e383f52d67aaee0ad1db116cb66ae39a8b00d842d82ad6a43f420fc0299879a2",
+          "source_sha256": "e383f52d67aaee0ad1db116cb66ae39a8b00d842d82ad6a43f420fc0299879a2",
+          "logical_width": 100,
+          "logical_height": 152,
+          "original_sha256": "bc62fe1abf774842399af5002ecd7981df5c0871529fc6769b065a1e92a3098f"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/defencetower1b1.png",
           "sha256": "50e5c01a6462527542ec2cf9f6e49135593dcca49fa589d7411372e98868eefc"
+        },
+        {
+          "path": "content-src/gfx/shadows/mesh/defencetower1b1s.png",
+          "sha256": "3f5545954ca5d3aa501e4b506260ec70aee43f1e109a842aac89b98b5d827fb9"
+        },
+        {
+          "path": "content-src/gfx/shadows/mesh/defencetower1b1.json",
+          "sha256": "ee0b137f87c43e21802c9f3ec18f70395c3b2d07ae46fdf72495c9c6cab8105a"
         },
         {
           "path": "content/data/highres/v1/defencetower1b1r.png",
@@ -4587,33 +4603,41 @@
     },
     {
       "id": "defencetower1b2s",
-      "width": 92,
-      "height": 128,
+      "width": 100,
+      "height": 152,
       "scale": 4,
-      "recipe": "cast ground shadow v1: proxy",
+      "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "defencetower1b2s.png",
           "role": "base",
-          "sha256": "8188f3d87263fe91f9188341a3f7095a12721f654d70a1e40a78fa76042e4f11",
-          "source_sha256": "8188f3d87263fe91f9188341a3f7095a12721f654d70a1e40a78fa76042e4f11",
-          "logical_width": 92,
-          "logical_height": 128,
-          "original_sha256": "14ead67f63905c798578c2fe3721ce0f38088ced1075b57eba5bb9effcafc70e"
+          "sha256": "55cca965e4ed2034b750228321f5f7e2f7f14236cca098aee88126fab5750e88",
+          "source_sha256": "55cca965e4ed2034b750228321f5f7e2f7f14236cca098aee88126fab5750e88",
+          "logical_width": 100,
+          "logical_height": 152,
+          "original_sha256": "95962c024d94faf1cdeca1d56462d33e9dbc5a5013d5a8b19f9381b6a045e302"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/defencetower1b2.png",
           "sha256": "a1db00d91926454f85a185ef0530be9cf60bd2ec0290627d7f742ff032a7e7d6"
+        },
+        {
+          "path": "content-src/gfx/shadows/mesh/defencetower1b2s.png",
+          "sha256": "c198bab4b94345060db73b689108840519fe33336150b105251ae3d935eddd12"
+        },
+        {
+          "path": "content-src/gfx/shadows/mesh/defencetower1b2.json",
+          "sha256": "55a1b98aeb316942a342e4fae1689fd416a18bad46550353ab89fa2c6bb24b02"
         },
         {
           "path": "content/data/highres/v1/defencetower1b2r.png",
@@ -4684,29 +4708,29 @@
     },
     {
       "id": "defencetower2b0s",
-      "width": 72,
-      "height": 88,
+      "width": 68,
+      "height": 72,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "defencetower2b0s.png",
           "role": "base",
-          "sha256": "8b2e3a0abe40b00120281a43d2eae4773d599c6d156a6b4d80a8091f9c15a09b",
-          "source_sha256": "8b2e3a0abe40b00120281a43d2eae4773d599c6d156a6b4d80a8091f9c15a09b",
-          "logical_width": 72,
-          "logical_height": 88,
-          "original_sha256": "f7afa279806ce307d9be72fed540753e969be68dcb86d9551e9ad1c12b7399de"
+          "sha256": "11dd8d59a1c65f15f00f310081f2e9bac14871d633c098a9cf2bf04beabe9eb4",
+          "source_sha256": "11dd8d59a1c65f15f00f310081f2e9bac14871d633c098a9cf2bf04beabe9eb4",
+          "logical_width": 68,
+          "logical_height": 72,
+          "original_sha256": "22c9971ebd7573506119beecad672a67329f5da5163f98fb2db1f9d391baa52c"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/defencetower2b0.png",
@@ -4714,11 +4738,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/defencetower2b0s.png",
-          "sha256": "27449f374717d6c548db54126464909d33768e4c49c8968e26016733ef105983"
+          "sha256": "b372ee827a7ff14afbb697cc52c55c978ec55e3a5b847a7b00d43d84805eda33"
         },
         {
           "path": "content-src/gfx/shadows/mesh/defencetower2b0.json",
-          "sha256": "fd0a32746f991cdf34fe186fae0e9e846ab123618c1acf1627d3114d0327d8bf"
+          "sha256": "bc452c3dab24dd251694999ad269b602de63f0a842afd4f9241f98a91c799f1a"
         },
         {
           "path": "content/data/highres/v1/defencetower2b0r.png",
@@ -4789,29 +4813,29 @@
     },
     {
       "id": "market0b0s",
-      "width": 108,
-      "height": 123,
+      "width": 116,
+      "height": 135,
       "scale": 4,
       "recipe": "cast ground shadow v1: mesh",
       "layers": [
         {
           "file": "market0b0s.png",
           "role": "base",
-          "sha256": "4b2a167f1c24ab7cbfdc56b6ca8cc4f4017e2ff22b7ebae1bd1e11f163210314",
-          "source_sha256": "4b2a167f1c24ab7cbfdc56b6ca8cc4f4017e2ff22b7ebae1bd1e11f163210314",
-          "logical_width": 108,
-          "logical_height": 123,
-          "original_sha256": "09a476b3351da9c6a035e3b3a5654f1378c9eadeb645157dc4b52bbc89aa4cc0"
+          "sha256": "6240da773f71b4e21c5d7df956f4c12e4e81ef0d7d891c7be2d876b587eee843",
+          "source_sha256": "6240da773f71b4e21c5d7df956f4c12e4e81ef0d7d891c7be2d876b587eee843",
+          "logical_width": 116,
+          "logical_height": 135,
+          "original_sha256": "b5a7d8b32d2614c2e645311d905c5a6970ad3fddcdbb1b156f8c251db7eb928d"
         }
       ],
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/market0b0.png",
@@ -4819,11 +4843,11 @@
         },
         {
           "path": "content-src/gfx/shadows/mesh/market0b0s.png",
-          "sha256": "a353eaa46f81c0f98f2bb7f71a7895dc2ada9d4f72e4c58afb3b4e4ff1d22353"
+          "sha256": "b56088397fd9eea6303c8d9a6af73b998ff9a601379bd11816a7a555f0e79c0c"
         },
         {
           "path": "content-src/gfx/shadows/mesh/market0b0.json",
-          "sha256": "fe49ce7acb8a01056b09e42521a9777ba182bb91356df6aad2b9ce038bbe48d3"
+          "sha256": "d55a07972ce067cf6310638cf1eb33f30f94480a1f3e12408ce3f0511706230e"
         },
         {
           "path": "content/data/highres/v1/market0b0r.png",
@@ -5440,11 +5464,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/buildingsite0.png",
@@ -5512,11 +5536,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/buildingsite4.png",
@@ -5584,11 +5608,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/buildingsite1.png",
@@ -5656,11 +5680,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/buildingsite2.png",
@@ -5728,11 +5752,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/buildingsite3.png",
@@ -5800,11 +5824,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/buildingsite5.png",
@@ -17338,11 +17362,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource0.png",
@@ -17445,11 +17469,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource1.png",
@@ -17552,11 +17576,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource2.png",
@@ -17659,11 +17683,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource3.png",
@@ -17766,11 +17790,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource4.png",
@@ -17851,11 +17875,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource5.png",
@@ -17958,11 +17982,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource6.png",
@@ -18065,11 +18089,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource7.png",
@@ -18172,11 +18196,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource8.png",
@@ -18279,11 +18303,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource9.png",
@@ -18375,11 +18399,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource10.png",
@@ -18482,11 +18506,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource11.png",
@@ -18589,11 +18613,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource12.png",
@@ -18696,11 +18720,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource13.png",
@@ -18772,11 +18796,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource14.png",
@@ -18868,11 +18892,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource15.png",
@@ -18975,11 +18999,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource16.png",
@@ -19082,11 +19106,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource17.png",
@@ -19189,11 +19213,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource18.png",
@@ -19265,11 +19289,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource19.png",
@@ -19915,11 +19939,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource30.png",
@@ -19975,11 +19999,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource31.png",
@@ -20035,11 +20059,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource32.png",
@@ -20095,11 +20119,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource33.png",
@@ -20155,11 +20179,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource34.png",
@@ -20215,11 +20239,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource35.png",
@@ -20275,11 +20299,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource36.png",
@@ -20335,11 +20359,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource37.png",
@@ -20395,11 +20419,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource38.png",
@@ -20455,11 +20479,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource39.png",
@@ -20755,11 +20779,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource50.png",
@@ -20815,11 +20839,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource51.png",
@@ -20875,11 +20899,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource52.png",
@@ -20935,11 +20959,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource53.png",
@@ -20995,11 +21019,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource54.png",
@@ -21055,11 +21079,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource55.png",
@@ -21115,11 +21139,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource56.png",
@@ -21175,11 +21199,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource57.png",
@@ -21235,11 +21259,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource58.png",
@@ -21295,11 +21319,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource59.png",
@@ -21355,11 +21379,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource60.png",
@@ -21415,11 +21439,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource61.png",
@@ -21475,11 +21499,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource62.png",
@@ -21535,11 +21559,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource63.png",
@@ -21595,11 +21619,11 @@
       "sources": [
         {
           "path": "tools/artwork/cast_shadows.py",
-          "sha256": "28104bade8a5e0d61c6f109b052a66697325f43bb1c2e86acef6056b11ba4374"
+          "sha256": "a119060b6d9e62089a763ac3a861d52ad2b65acfab18ca1db9d62bcfe1f9a299"
         },
         {
           "path": "content-src/gfx/shadows/specs.json",
-          "sha256": "8ecfbea965da1b1c7b2fbb7490aec6af97d8a8f1f00b6a807aa5f9302cf54331"
+          "sha256": "0570039825385eff2cb42a528c645068faace6907811279be29842fcc0011cfe"
         },
         {
           "path": "content/data/highres/v1/ressource64.png",
@@ -1071917,11 +1071941,11 @@
         {
           "file": "minibarracks0b0.png",
           "role": "base",
-          "sha256": "580f7db3c73e04e39b54851d3eaeb675c9c286275b89d66c302bc11fe25c1680",
-          "source_sha256": "580f7db3c73e04e39b54851d3eaeb675c9c286275b89d66c302bc11fe25c1680",
+          "sha256": "d92ac9be6e53e6717f9e5727d57ac705c3628d8fea4f33bb4b6df34c9b415d06",
+          "source_sha256": "d92ac9be6e53e6717f9e5727d57ac705c3628d8fea4f33bb4b6df34c9b415d06",
           "logical_width": 40,
           "logical_height": 40,
-          "original_sha256": "6345cd95a32eb771f72497ba06df6015c236397b3efa1a8393443e9dea048d7d"
+          "original_sha256": "ce19921e174c7db65525d5b40eaac414d0c067a54abe381f3c259e6440cb5b52"
         },
         {
           "file": "minibarracks0b0r.png",
@@ -1071940,7 +1071964,7 @@
         },
         {
           "path": "content/data/highres/v1/barracks0b0.png",
-          "sha256": "6ab3c8371a5fd3a3c20e59e0875ce806a75696c7229b06a8f9b0eaa167ffc36b"
+          "sha256": "25f8f5ac8d98c886d3c20237180371dc626c9c6956ef0ff4fda7bea1e9e630da"
         },
         {
           "path": "content/data/highres/v1/barracks0b0r.png",

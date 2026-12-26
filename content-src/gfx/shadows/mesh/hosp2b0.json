@@ -1,36 +1,30 @@
 {
  "frame": "hosp2b0",
- "model": "TRELLIS (microsoft/TRELLIS-image-large, MIT) via fal.ai",
- "endpoint": "fal-ai/trellis",
- "seed": 1,
- "request_id": "01a21f11-77bf-7e60-a359-3e8c221f691c",
- "mesh_sha256": "8ed32ac70cea02fed1ad0e2b40189abfbc9cade08819b1baefbad0c901afa77d",
- "input_sha256": "ac83cf81d11932c83119c4d74a60cb28ba74f1650e4da05534e1180ed6dda1e4",
- "input_sources": {
-  "base_sha256": "201718b486b0698b1f36b0b956a002c52b0bc6df4c08e2cc37d2cd40f979c10d",
-  "team_sha256": "95105291bb16246dc13acb1011d4baf04ba20163a5bdb78f54e8a59a419aae10"
- },
+ "model": "hand-made",
+ "mesh": "content-src/gfx/authored/buildings/hosp2b0.glb",
+ "mesh_sha256": "d82f9620fe1decb7458415d9a93eaaae70fe422c900eba1980a14efcdd052d81",
  "sprite": {
   "base_sha256": "959d8fb3c92f8a1a705fed7a296343de85e8208fd4bf2286660a25cddd819bc5",
   "team_sha256": "95105291bb16246dc13acb1011d4baf04ba20163a5bdb78f54e8a59a419aae10"
  },
  "camera": {
   "elevation_deg": 59.6,
-  "yaw_deg": 274.67,
-  "roll_deg": -0.85,
-  "scale_px": 258.641,
-  "tx": 122.81,
-  "ty": 152.2,
+  "yaw_deg": 2.49,
+  "roll_deg": -1.11,
+  "scale_px": 261.842,
+  "tx": 127.87,
+  "ty": 144.89,
   "mirrored": false,
   "up": "glb +y"
  },
  "metrics": {
-  "silhouette_fit": 0.9905,
-  "silhouette_iou": 0.9319,
-  "depth_ratio": 1.03,
-  "max_height_unclamped_hd": 101.5,
-  "max_height_hd": 101.5,
-  "p95_height_hd": 89.9,
+  "silhouette_fit": 1.0,
+  "silhouette_iou": 0.9934,
+  "aligned_iou": 0.9429,
+  "depth_ratio": 0.873,
+  "max_height_unclamped_hd": 132.5,
+  "max_height_hd": 132.5,
+  "p95_height_hd": 115.8,
   "sprite_height_hd": 289
  },
  "gate": {
@@ -38,15 +32,15 @@
   "reasons": []
  },
  "shadow": {
-  "length": 1.1,
-  "cap_hd": 180,
+  "length": 1.0,
+  "cap_hd": null,
   "blur_hd": 2.0,
   "sun": [
    0.6,
    0.8
   ]
  },
- "tool_sha256": "ef7085947059783d0a5b9eb561363b51d1ca253eb58d76750c9564a7d42242a0",
+ "tool_sha256": "bc8ba6ca840ad27fc79beef19643a529367ce7b26483f833026bcbc0855b7f4b",
  "packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",

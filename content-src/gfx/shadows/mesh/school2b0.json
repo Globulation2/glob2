@@ -9,21 +9,22 @@
  },
  "camera": {
   "elevation_deg": 59.6,
-  "yaw_deg": 358.54,
-  "roll_deg": 0.2,
-  "scale_px": 245.222,
-  "tx": 133.37,
-  "ty": 128.41,
+  "yaw_deg": 0.15,
+  "roll_deg": -0.02,
+  "scale_px": 247.196,
+  "tx": 133.22,
+  "ty": 128.84,
   "mirrored": false,
   "up": "glb +y"
  },
  "metrics": {
-  "silhouette_fit": 0.9748,
-  "silhouette_iou": 0.8617,
-  "depth_ratio": 0.715,
-  "max_height_unclamped_hd": 58.8,
-  "max_height_hd": 58.8,
-  "p95_height_hd": 46.7,
+  "silhouette_fit": 0.9998,
+  "silhouette_iou": 0.9691,
+  "aligned_iou": 0.8604,
+  "depth_ratio": 0.721,
+  "max_height_unclamped_hd": 59.9,
+  "max_height_hd": 59.9,
+  "p95_height_hd": 48.2,
   "sprite_height_hd": 217
  },
  "gate": {
@@ -31,15 +32,15 @@
   "reasons": []
  },
  "shadow": {
-  "length": 0.6,
-  "cap_hd": 180,
+  "length": 1.0,
+  "cap_hd": null,
   "blur_hd": 2.0,
   "sun": [
    0.6,
    0.8
   ]
  },
- "tool_sha256": "44a4928128fc15f37017eca9972f845075a0a6b8e9e5b9630f01b2b941b9fbea",
+ "tool_sha256": "bc8ba6ca840ad27fc79beef19643a529367ce7b26483f833026bcbc0855b7f4b",
  "packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",

@@ -28,7 +28,8 @@ CREASE = math.cos(math.radians(40))  # smooth shading stops at sharper edges
 
 
 class SpriteView:
-    """Turns a pixel of a square sprite, at a chosen height, into a world point."""
+    """Turns a sprite pixel, at a chosen height, into a world point. `size` is the traced
+    image's width in pixels and `tiles` its width in map tiles (HD sprites: 128 px a tile)."""
 
     def __init__(self, size, tiles):
         self.size, self.tiles = size, tiles
@@ -72,12 +73,61 @@ def ring_faces(rings, around, wrap=False):
     return faces
 
 
+def surface(field, low, high, step):
+    """Where `field(x, y, z)` crosses zero (negative inside), as a smooth mesh facing out.
+    One vertex per grid cell the surface passes through, joined across the crossed edges."""
+    axes = [np.arange(a, b + step, step) for a, b in zip(low, high)]
+    value = field(*np.meshgrid(*axes, indexing="ij", sparse=True))
+    inside, shape = value < 0, np.array(value.shape) - 1
+    total, crossings = np.zeros((*shape, 3)), np.zeros(shape)
+    cell = np.stack(np.meshgrid(*map(np.arange, shape), indexing="ij"), -1).astype(float)
+    corner = [np.s_[:-1], np.s_[1:]]
+    for axis in range(3):
+        for i, j in ((0, 0), (0, 1), (1, 0), (1, 1)):
+            place = np.insert([i, j], axis, 0)
+            start, end = (tuple(corner[p] for p in place + (np.arange(3) == axis) * k) for k in (0, 1))
+            hit = inside[start] != inside[end]
+            point = cell + place
+            with np.errstate(divide="ignore", invalid="ignore"):
+                point[..., axis] += value[start] / (value[start] - value[end])
+            total[hit] += point[hit]
+            crossings += hit
+    used = crossings > 0
+    index = np.full(shape, -1)
+    index[used] = np.arange(used.sum())
+    vertices = total[used] / crossings[used][:, None] * step + [a[0] for a in axes]
+    faces = []
+    for axis in range(3):
+        u, v = (axis + 1) % 3, (axis + 2) % 3
+        here = np.moveaxis(inside, (axis, u, v), (0, 1, 2))
+        cells = np.moveaxis(index, (axis, u, v), (0, 1, 2))
+        for flip in (False, True):
+            a, b, c = np.nonzero((here[:-1] != here[1:]) & (here[:-1] == (not flip)))
+            keep = (b > 0) & (c > 0) & (b < cells.shape[1]) & (c < cells.shape[2])
+            a, b, c = a[keep], b[keep], c[keep]
+            quad = np.stack([cells[a, b - 1, c - 1], cells[a, b, c - 1], cells[a, b, c], cells[a, b - 1, c]], 1)
+            quad = quad[:, ::-1] if flip else quad
+            faces += [quad[:, [0, 1, 2]], quad[:, [0, 2, 3]]]
+    return vertices, np.concatenate(faces)
+
+
+def vertex_normals(vertices, faces):
+    """Smooth normals of an indexed mesh."""
+    a, b, c = np.moveaxis(np.asarray(vertices)[faces], 1, 0)
+    cross = np.cross(b - a, c - a)
+    normal = np.zeros_like(vertices)
+    for k in range(3):
+        np.add.at(normal, faces[:, k], cross)
+    return unit(normal)
+
+
 class Model:
     """Named, coloured parts. `materials`: {name: (sRGB colour 0-255, roughness)}."""
 
     def __init__(self, name, materials):
         self.name, self.materials = name, materials
         self.parts = {}  # (name, material): [(triangles, normals)]
+        self.opening = None  # outline of a `pit`
 
     def add(self, name, material, vertices, faces, smooth=True):
         """A surface whose faces already point outward (counter-clockwise)."""
@@ -170,11 +220,68 @@ class Model:
             faces.append((a, b, c) if outward else (a, c, b))
         self.add(name, material, points, faces, smooth=False)
 
+    def paint(self, name, vertices, faces, layers, rest):
+        """Add a smooth surface in several colours: each (material, value per vertex) in turn takes
+        what is left where its value is positive, cut cleanly along the zero line."""
+        left = np.concatenate([vertices, vertex_normals(vertices, faces), np.stack([v for _, v in layers], 1)], 1)[faces]
+        for k, (material, _) in enumerate(layers):
+            positive = left[:, :, 6 + k] > 0
+            count = positive.sum(1)
+            taken, kept = [left[count == 3]], [left[count == 0]]
+            for lone, one, two in ((1, taken, kept), (2, kept, taken)):
+                mixed, sign = left[count == lone], positive[count == lone] == (lone == 1)
+                first = sign.argmax(1)
+                a, b, c = (mixed[np.arange(len(mixed)), (first + i) % 3] for i in range(3))
+                ab, ac = (a + (p - a) * (a[:, 6 + k] / (a[:, 6 + k] - p[:, 6 + k]))[:, None] for p in (b, c))
+                one.append(np.stack([a, ab, ac], 1))
+                two += [np.stack([ab, b, c], 1), np.stack([ab, c, ac], 1)]
+            left = np.concatenate(kept)
+            self._put(name, material, np.concatenate(taken))
+        self._put(name, rest, left)
+
+    def _put(self, name, material, triangles):
+        a, b, c = np.moveaxis(triangles[:, :, :3], 1, 0)
+        triangles = triangles[np.linalg.norm(np.cross(b - a, c - a), axis=1) > 1e-9]
+        if len(triangles):
+            self.parts.setdefault((name, material), []).append((triangles[:, :, :3], unit(triangles[:, :, 3:6])))
+
+    def pit(self, name, outline, depth, narrow, bands, floor, lip=0.05):
+        """A hole in the ground. `outline` is its edge on the grass (y = 0). Lower down it is seen
+        `narrow` times as large (at the bottom) against its near edge, so nothing of it shows outside
+        the opening. `bands` are the wall's (material, share of the depth it ends at), `floor` the
+        bottom's material. Returns place(turn, share): a point on the wall, `turn` 0 to 1 round it."""
+        outline = np.asarray(outline, float) * [1, 0, 1]
+        middle, count = outline.mean(0), len(outline)
+        tilt = 1 / math.tan(math.radians(ELEVATION_DEG))  # how far back a unit lower shows at the same pixel
+
+        def ring(share, edge):
+            near = np.array([middle[0], 0, edge[:, 2].max()])
+            return near + (edge - near) * (1 - (1 - narrow) * share) - np.array([0, 1, tilt]) * depth * share
+
+        inside = middle + (outline - middle) * (1 - lip / np.ptp(outline[:, 0]) * 2)
+        top = 0.0
+        for material, end in bands:
+            self.solid(name, material, np.concatenate([ring(top, inside), ring(end, inside), ring(end, outline),
+                                                       ring(top, outline)]), ring_faces(4, count, wrap=True))
+            top = end
+        base = ring(1, inside)
+        heart = np.tile(base.mean(0), (count, 1))
+        down = np.array([0, 0.03, 0])
+        self.solid(name + "_floor", floor, np.concatenate([heart, base, base - down, heart - down]),
+                   ring_faces(4, count), smooth=False)
+        self.opening = outline
+        return lambda turn, share: ring(share, inside)[int(turn * count) % count]
+
     def save(self, path):
-        """Write a GLB, its footprint centred on the origin and its base at y = 0."""
+        """Write a GLB, its footprint centred on the origin and its base at y = 0. A model with a
+        `pit` keeps the grass at y = 0 and records the opening's outline in the asset's extras."""
         corners = np.concatenate([t.reshape(-1, 3) for pieces in self.parts.values() for t, _ in pieces])
         low, high = corners.min(0), corners.max(0)
         shift = np.array([-(low[0] + high[0]) / 2, -low[1], -(low[2] + high[2]) / 2])
+        asset = {"version": "2.0", "generator": "glob2 tools/artwork/building_mesh.py"}
+        if self.opening is not None:
+            shift[1] = 0
+            asset["extras"] = {"opening": (self.opening + shift)[:, [0, 2]].round(4).tolist()}
         data, views, accessors, meshes, count = b"", [], [], [], 0
         names = list(self.materials)
 
@@ -206,7 +313,7 @@ class Model:
             materials.append({"name": name, "pbrMetallicRoughness": {
                 "baseColorFactor": [*map(float, linear), 1.0], "metallicFactor": 0, "roughnessFactor": roughness}})
         document = json.dumps({
-            "asset": {"version": "2.0", "generator": "glob2 tools/artwork/building_mesh.py"}, "scene": 0,
+            "asset": asset, "scene": 0,
             "scenes": [{"nodes": [len(nodes) - 1]}], "nodes": nodes, "meshes": meshes, "materials": materials,
             "accessors": accessors, "bufferViews": views, "buffers": [{"byteLength": len(data)}]}).encode()
         document += b" " * (-len(document) % 4)
@@ -222,8 +329,26 @@ GRASS = np.array([0.27, 0.43, 0.24])
 SUN = unit(np.array([-0.5, 0.85, 0.42]))
 
 
+def opening(path):
+    """The outline of a model's pit on the grass, as (x, z) points, or None."""
+    data = Path(path).read_bytes()
+    size = struct.unpack("<I", data[12:16])[0]
+    outline = json.loads(data[20:20 + size])["asset"].get("extras", {}).get("opening")
+    return None if outline is None else np.array(outline)
+
+
+def lawn(hole):
+    """Triangles of the grass, with a hole for a pit."""
+    if hole is None:
+        return np.array([[[-40, 0, -40], [-40, 0, 40], [40, 0, 40]], [[-40, 0, -40], [40, 0, 40], [40, 0, -40]]], float)
+    edge = np.insert(hole, 1, 0.0, axis=1)
+    away = edge - edge.mean(0)
+    vertices = np.concatenate([edge, edge.mean(0) + away * 40 / np.linalg.norm(away, axis=1)[:, None]])
+    return vertices[np.array(ring_faces(2, len(edge)))]
+
+
 def load(path):
-    """(triangles, corner normals, linear face colours) of a GLB saved by Model."""
+    """(triangles, corner normals, linear face colours, pit outline) of a GLB saved by Model."""
     import trimesh
     scene = trimesh.load(path)
     triangles, normals, colours = [], [], []
@@ -235,7 +360,7 @@ def load(path):
         normals.append(mesh.vertex_normals[mesh.faces])
         colour = np.array(mesh.visual.material.baseColorFactor[:3], float) / 255
         colours.append(np.tile(colour, (len(mesh.faces), 1)))
-    return np.concatenate(triangles), np.concatenate(normals), np.concatenate(colours)
+    return np.concatenate(triangles), np.concatenate(normals), np.concatenate(colours), opening(path)
 
 
 def rasterize(triangles, size):
@@ -268,27 +393,31 @@ def looking(direction):
 
 def render(mesh, yaw_deg, elevation_deg, size=640):
     """A sunlit view with cast shadows, on grass."""
-    triangles, normals, colours = mesh
+    triangles, normals, colours, hole = mesh
     yaw, elevation = math.radians(yaw_deg), math.radians(elevation_deg)
     toward = np.array([math.sin(yaw) * math.cos(elevation), math.sin(elevation), math.cos(yaw) * math.cos(elevation)])
-    ground = np.array([[[-9, 0, -9], [-9, 0, 9], [9, 0, 9]], [[-9, 0, -9], [9, 0, 9], [9, 0, -9]]], float)
+    ground = lawn(hole)
     every = np.concatenate([triangles, ground])
-    every_normal = np.concatenate([normals, np.tile([0.0, 1, 0], (2, 3, 1))])
-    every_colour = np.concatenate([colours, np.tile(GRASS**2.2, (2, 1))])
+    every_normal = np.concatenate([normals, np.tile([0.0, 1, 0], (len(ground), 3, 1))])
+    every_colour = np.concatenate([colours, np.tile(GRASS**2.2, (len(ground), 1))])
+
+    low, high = triangles.min((0, 1)), triangles.max((0, 1))
+    middle = (low + high) / 2
+    reach = np.linalg.norm(high - low)  # the whole model fits every view at one scale
 
     def project(points, rows, pixels, zoom):
-        view = (points - [0, 0.32, 0]) @ rows.T
-        view[..., :2] = view[..., :2] * zoom * pixels + pixels / 2
+        view = (points - middle) @ rows.T
+        view[..., :2] = view[..., :2] * zoom / reach * pixels + pixels / 2
         return view
 
     fine, light_size = size * 2, 1000
-    _, owner, weights = rasterize(project(every, looking(toward), fine, 0.47), fine)
-    light, _, _ = rasterize(project(triangles, looking(SUN), light_size, 0.42), light_size)
+    _, owner, weights = rasterize(project(every, looking(toward), fine, 1.1), fine)
+    light, _, _ = rasterize(project(triangles, looking(SUN), light_size, 0.98), light_size)
     points = np.einsum("hwk,hwkc->hwc", weights, every[owner])
     normal = unit(np.einsum("hwk,hwkc->hwc", weights, every_normal[owner]))
-    seen = project(points, looking(SUN), light_size, 0.42)
+    seen = project(points, looking(SUN), light_size, 0.98)
     x, y = (np.nan_to_num(seen[..., k]).astype(int) for k in (0, 1))
-    lit = np.mean([seen[..., 2] > light[np.clip(y + j, 0, light_size - 1), np.clip(x + i, 0, light_size - 1)] - 0.014
+    lit = np.mean([seen[..., 2] > light[np.clip(y + j, 0, light_size - 1), np.clip(x + i, 0, light_size - 1)] - 0.005 * reach
                    for i in (-2, 0, 2) for j in (-2, 0, 2)], 0)
     shade = 0.30 + 0.18 * normal[..., 1] + 0.85 * lit * np.clip(normal @ SUN, 0, 1)
     image = np.where((owner >= 0)[..., None], np.clip(every_colour[owner] * shade[..., None], 0, 1) ** (1 / 2.2), GRASS)
@@ -300,16 +429,21 @@ def main(argv=None):
     parser.add_argument("model", type=Path)
     parser.add_argument("preview", type=Path)
     parser.add_argument("--sprite", type=Path, nargs="+", default=[], help="HD layers to show first: base, then team")
+    parser.add_argument("--jobs", type=int, default=5, help="views drawn in parallel")
     args = parser.parse_args(argv)
     mesh = load(args.model)
-    with ProcessPoolExecutor(5) as pool:
+    with ProcessPoolExecutor(args.jobs) as pool:
         images = list(pool.map(render, [mesh] * 5, (0, 35, -35, 180, 0), (ELEVATION_DEG, 30, 25, 35, 12)))
     if args.sprite:
         layers = [Image.open(path).convert("RGBA") for path in args.sprite]
         sprite = Image.new("RGBA", layers[0].size, tuple((GRASS * 255).astype(int)) + (255,))
         for layer in layers:
             sprite.alpha_composite(layer)
-        images.insert(0, sprite.convert("RGB").resize((640, 640), Image.Resampling.BICUBIC))
+        scale = 640 / max(sprite.size)
+        sprite = sprite.convert("RGB").resize([round(v * scale) for v in sprite.size], Image.Resampling.BICUBIC)
+        square = Image.new("RGB", (640, 640), tuple((GRASS * 255).astype(int)))
+        square.paste(sprite, ((640 - sprite.width) // 2, (640 - sprite.height) // 2))
+        images.insert(0, square)
     sheet = Image.new("RGB", (1920, 1280))
     for i, image in enumerate(images):
         sheet.paste(image, (i % 3 * 640, i // 3 * 640))

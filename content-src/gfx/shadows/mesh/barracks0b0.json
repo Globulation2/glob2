@@ -1,36 +1,30 @@
 {
  "frame": "barracks0b0",
- "model": "TRELLIS (microsoft/TRELLIS-image-large, MIT) via fal.ai",
- "endpoint": "fal-ai/trellis",
- "seed": 1,
- "request_id": "01a21f44-c7ec-7181-804b-83ef2f6fa468",
- "mesh_sha256": "ac5105f92be457fe2c6ad1ebd5b24aa156e4060e80148781d5622777ebd8546c",
- "input_sha256": "b205ac5dce51d1ceca47941dcee924ba9f5fa468fe9f39c85960cb71c61bde53",
- "input_sources": {
-  "base_sha256": "730209470dbe05017a37c0c091ba9dcce70ec5abdc8706da17293261da18d231",
-  "team_sha256": "3ac254fb211104cef8619a8aa791d5baff4b729122a5bac3757320dda905ffe6"
- },
+ "model": "hand-made",
+ "mesh": "content-src/gfx/authored/buildings/barracks0b0.glb",
+ "mesh_sha256": "16a77d2d00d41f52406d16b7139ad1865ef1339acaa0deb5511b9e9d3746cefe",
  "sprite": {
-  "base_sha256": "730209470dbe05017a37c0c091ba9dcce70ec5abdc8706da17293261da18d231",
+  "base_sha256": "6ab3c8371a5fd3a3c20e59e0875ce806a75696c7229b06a8f9b0eaa167ffc36b",
   "team_sha256": "3ac254fb211104cef8619a8aa791d5baff4b729122a5bac3757320dda905ffe6"
  },
  "camera": {
   "elevation_deg": 59.6,
-  "yaw_deg": 121.64,
-  "roll_deg": -0.75,
-  "scale_px": 491.785,
-  "tx": 263.36,
-  "ty": 196.28,
+  "yaw_deg": 357.67,
+  "roll_deg": 2.76,
+  "scale_px": 565.621,
+  "tx": 254.74,
+  "ty": 176.04,
   "mirrored": false,
   "up": "glb +y"
  },
  "metrics": {
-  "silhouette_fit": 0.9894,
-  "silhouette_iou": 0.9087,
-  "depth_ratio": 0.978,
-  "max_height_unclamped_hd": 140.5,
-  "max_height_hd": 128.0,
-  "p95_height_hd": 120.8,
+  "silhouette_fit": 1.0,
+  "silhouette_iou": 0.9948,
+  "aligned_iou": 0.958,
+  "depth_ratio": 1.13,
+  "max_height_unclamped_hd": 168.2,
+  "max_height_hd": 168.2,
+  "p95_height_hd": 167.3,
   "sprite_height_hd": 489
  },
  "gate": {
@@ -38,15 +32,15 @@
   "reasons": []
  },
  "shadow": {
-  "length": 0.3,
-  "cap_hd": 180,
+  "length": 1.0,
+  "cap_hd": null,
   "blur_hd": 2.0,
   "sun": [
    0.6,
    0.8
   ]
  },
- "tool_sha256": "ef7085947059783d0a5b9eb561363b51d1ca253eb58d76750c9564a7d42242a0",
+ "tool_sha256": "bc8ba6ca840ad27fc79beef19643a529367ce7b26483f833026bcbc0855b7f4b",
  "packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",

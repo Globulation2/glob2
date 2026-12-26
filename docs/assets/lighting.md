@@ -76,36 +76,41 @@ it. See [rendering](../architecture/rendering.md#ground-shadow-pass).
 
 The swarm keeps the shadow drawn into its art and has no spec.
 
-**Building meshes.** A hand-made model in `content-src/gfx/authored/buildings/`
-([how to change one](../../content-src/gfx/authored/buildings/README.md)) is used
-when the frame has one (school level 3). For the rest, `tools/artwork/ai/trellis_meshes.py` sends each building
-sprite (de-shadowed, team layer composited, 2×) to the TRELLIS image-to-3D
-model (MIT weights, hosted by fal.ai) and stages the meshes outside the
-repository; they are not committed. `mesh_shadows.py` aligns each mesh to the
-sprite with an orthographic camera at the sprites' one shared view, 59.6° below
-the horizontal (yaw over the full turn, mirrored or not; roll, scale and
-translation refined), gates it (tolerant silhouette fit ≥ 0.80, a solid
-footprint rather than a relief, no taller than the sprite; up to four seeds,
-the best passing one kept, preferring the height closest to the building's
-other variants; variants with the same silhouette share one mask), and casts it: a visible surface point H screen px
-above the mesh's ground stands at (x, y + H) and throws `length` × H, at most
-45 native px, along (0.6, 0.8), blurred 2 HD px. A world height h shows as
-h × cos 59.6° on screen. A point's ground stays on its own piece of the sprite,
-no lower than that piece's base in its column, so a mesh seated too low casts no
-slab below the building and separate pieces cast separately; shadow parts not
-touching the sprite are dropped. A spec can override this per building: `mesh` names another frame whose mask this one borrows, aligned at the
-bottom-right corner as buildings are drawn and clipped to what this frame's
-silhouette can throw along the sun; `mesh_scale` scales the mask about the
-building's base, and `mesh_smooth` opens it with a disc of that radius to
-remove thin parts poking out (hospital level 1 borrows level 3's shape at
-0.65, smoothed by 14 HD px). Buildings
-whose meshes fail the gate keep a `block` spec at their reviewed length. Where
-TRELLIS models a building badly, a `proxy` spec describes a stand-in by hand
-in the sprite's HD pixels (defence tower level 2: a tapered cylinder, `frustum`,
-from its rim and ground ellipses, and three `banners`, each a box of team-layer
-pixels with the ground row they stand on), and `cast_shadows.py` throws every
-point from its true height, so the banners held up on the rim cast apart from
-the base. barracks0b0's old shadows were painted
+**Building meshes.** Every finished building has a hand-made model in
+`content-src/gfx/authored/buildings/`
+([how to change one](../../content-src/gfx/authored/buildings/README.md)).
+`mesh_shadows.py` aligns it to the sprite with an orthographic camera at the
+sprites' one shared view, 59.6° below the horizontal (yaw over the full turn,
+mirrored or not; roll, scale and translation refined), gates it (tolerant
+silhouette fit ≥ 0.80, a solid footprint rather than a relief, no taller than
+the sprite), and snaps it: a smooth warp of a few pixels in the picture plane
+that puts its outline on the sprite's and leaves its heights alone. A point H
+screen px above the model's ground (y = 0) then stands over the ground at
+(x, y + H) and lands `length` × H from there along (0.6, 0.8), blurred 2 HD px.
+A world height h shows as h × cos 59.6° on screen. This is the true projection:
+an overhanging cup or banner casts apart from what stands under it, no throw is
+cut short, and whatever lies outside the sprite casts nothing, so no shadow can
+appear above or to the left of its building. A damaged variant
+(`inn0b1`) uses its intact frame's model (`inn0b0`), fitted to the intact
+sprite and cut down to what the damaged sprite still shows, so a broken wall
+lets the light through.
+
+Construction frames have no hand-made model. `tools/artwork/ai/trellis_meshes.py`
+sent their sprites (de-shadowed, team layer composited, 2×) to the TRELLIS
+image-to-3D model (MIT weights, hosted by fal.ai) and staged the meshes outside
+the repository; they are not committed. Of up to four seeds the best passing
+one is kept. These surfaces are rough, so every point casts its whole column
+and shadow parts not touching the sprite are dropped. A point of these meshes stays on its own piece of the sprite, no
+lower than that piece's base in its column, so a mesh seated too low casts no
+slab below the building. Frames whose meshes fail the gate keep a `block` spec
+at their reviewed length.
+
+Specs can also borrow or stand in for a mesh, which no committed frame needs
+now: `mesh` names another frame whose mask this one borrows (`mesh_scale` and
+`mesh_smooth` scale and smooth it), and a `proxy` describes a tapered cylinder
+with banners in the sprite's HD pixels.
+
+barracks0b0's old shadows were painted
 opaque into its art; masked FLUX.1 Fill [pro] passes (fal.ai) repainted them
 as sand (two for the crescent around the arena before the mesh was made, a
 third for the tower's streak up and to the right), recorded with their masks,
@@ -116,10 +121,10 @@ as for every frame.
 
 A `tower` in a spec adds a tower that stands on the building's own floor, which
 no shadow layer can show: the layer draws under the whole sprite. barracks0b0's
-mesh casts its sand disc, but TRELLIS made the tower on it about half as tall as
-drawn and its overhanging roof a solid lump. The tower is instead a prism under
+model casts its shadow on the ground, and its tower's shadow on the sand disc
+comes from a prism under
 a flat roof slab, from two committed masks in `content-src/gfx/shadows/tower/`
-(its silhouette and its roof), its `height` on screen, its own `length`, and
+(its silhouette and its roof), its `height` on screen, its `length`, and
 `stands`, the height of the floor above the ground. `cast_shadows.py` paints
 what falls on the floor onto the base art, from the committed bases without it
 in the same folder, at `Sunlight::groundShadowOpacity` so it continues the
@@ -129,27 +134,29 @@ again; `validate_runtime.py` fails until it has.
 A mesh record's `sprite` hashes name the base the mesh was aligned to, before
 that strip; rerun `mesh_shadows.py` whenever a frame's opaque art changes.
 
-**Shadow length is art direction.** One sun direction serves everything, but
-each building's `length` (screen px of throw per screen px of height, default
-`SHADOW_LENGTH` 0.6) is set in specs.json so small buildings read as low and
-towers as tall (from 0.2 for pools and the barracks' sunken arena to 1.1 for
-the level 3 hospital). Reviewers compare a building at every candidate length
+**Shadow length.** One sun direction serves everything, and so does one
+`length` (screen px of throw per screen px of height, `SHADOW_LENGTH` 1.0) for
+every building with a hand-made model: their heights are true, so low buildings
+read as low and towers as tall by themselves. A test holds them all to 1.0.
+Only the construction frames set their own `length` in specs.json (0.2 to 0.45,
+on TRELLIS meshes of uneven height). Reviewers compare a building at every candidate length
 with `mesh_shadows.py --lengths DIR`; where two reviewers differed, the shorter
 length was taken. In ground terms, with the camera at 59.6°, a
 screen length r is a ground shadow of 0.56 r per unit of height
 (r cos 59.6° √(0.6² + 0.8²/sin² 59.6°)), so the sun stands at
 atan(1 / 0.56 r):
 
-| length | 0.2 | 0.3 | 0.45 | 0.6 | 0.8 | 1.1 |
-| --- | --- | --- | --- | --- | --- | --- |
-| true sun elevation | 84° | 80° | 76° | 71° | 66° | 58° |
+| length | 0.2 | 0.3 | 0.45 | 0.6 | 0.8 | 1.0 | 1.1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| true sun elevation | 84° | 80° | 76° | 71° | 66° | 61° | 58° |
 
 (Reading a screen length r as the ground shadow, as this page once did with
 "42°" for 1.1, ignores the view's foreshortening.) On the ground the shadows
 fall at 57° south of east; on screen at 53°, along (0.6, 0.8).
 
-Throws are capped at 45 native pixels, under the explorers' `flightHeight` of
-52, so flying units still read as above everything. The classic layer is the HD
+Hand-made models' throws are not capped: the tallest tips, on defence tower
+level 2 and racetrack level 3, land 63 native pixels away, a little past the
+explorers' `flightHeight` of 52. Every other method stops at 45. The classic layer is the HD
 layer area-averaged, so classic and HD shadows match. Damaged variants share
 their building's mask where their geometry matches. The tool also removes the
 shadows the old art baked in: only near-black, semi-transparent base pixels

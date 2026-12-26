@@ -4,7 +4,9 @@
 
 Offline: no network. For each building frame, from the HD sprite and its meshes
 (the committed hand-made model `content-src/gfx/authored/buildings/<frame>.glb` when
-there is one, else those `tools/artwork/ai/trellis_meshes.py` staged, one per seed),
+there is one, else those `tools/artwork/ai/trellis_meshes.py` staged, one per seed;
+a damaged variant uses its intact frame's model, <building>b0.glb, aligned to the
+intact sprite and cut down to what the damaged sprite still shows),
 
 1. **align** each mesh to the sprite with an orthographic camera at the one
    shared 3/4-view elevation `ELEVATION_DEG`: the mesh's up axis is the GLB +y;
@@ -17,14 +19,21 @@ there is one, else those `tools/artwork/ai/trellis_meshes.py` staged, one per se
    wider one, and its tallest point stands no higher on screen than the sprite
    is tall. The best-fitting seed that passes is kept; a frame none pass keeps
    its block spec in `content-src/gfx/shadows/specs.json`;
-3. **cast** it: every visible surface point H screen px above the mesh's ground
-   plane (a world height h shows as h * cos(elevation) on screen) at sprite
-   pixel (x, y) stands on the ground at (x, y + H) and throws its shadow
-   `length` * H (at most `cast_shadows` CAP, 180 HD px) along the sun
-   (`Sunlight.h`), blurred 2 px. The length is the frame's `length` in
-   specs.json (default `cast_shadows.SHADOW_LENGTH`), art direction per building:
-   low buildings short, towers long. Sprite pixels the mesh misses cast at the
-   nearest visible height.
+3. **cast** it: a surface point H screen px above the mesh's ground plane (a
+   world height h shows as h * cos(elevation) on screen) at sprite pixel (x, y)
+   stands over the ground at (x, y + H). The length is the frame's `length` in
+   specs.json (default `cast_shadows.SHADOW_LENGTH`, 1.0), the throw per px of
+   height along the sun (`Sunlight.h`), blurred 2 px.
+   * A hand-made model is first snapped (`snap`): warped a few px in the picture
+     plane until its outline is the sprite's, its heights unchanged. Each point
+     then casts one point, length * H from its ground point, uncapped
+     (`project_shadow`): the true projection. Parts below y = 0 (a pit) and
+     whatever still lies outside the sprite cast nothing, so no shadow can show
+     up or left of the building.
+   * A TRELLIS mesh has rough surfaces: every point casts its whole column, at
+     most `cast_shadows` CAP (180 HD px), sprite pixels it misses cast at the
+     nearest visible height, and points stay on the sprite's own ground
+     (`ground_clamp`).
 
 It writes, per frame, `<frame>s.png` (HD, black, alpha = coverage, the sprite's
 top-left corner, extended right and bottom as far as the shadow reaches) and
@@ -36,7 +45,7 @@ offline. A review sheet per frame shows the fit and the shadow.
     python tools/artwork/mesh_shadows.py --meshes /tmp/glob2-meshes --sprites content/data/highres/v1 \\
         --out content-src/gfx/shadows/mesh [--frames a b] [--review DIR]
     python tools/artwork/mesh_shadows.py --meshes DIR --sprites DIR --fit-elevation   # refit the shared elevation
-    python tools/artwork/mesh_shadows.py --out content-src/gfx/shadows/mesh           # every hand-made model
+    python tools/artwork/mesh_shadows.py --out content-src/gfx/shadows/mesh           # every building with a hand-made model
 
 Review sheets show the fit, the height map, the shadow at the frame's length and
 at the neighbouring candidate lengths (`REVIEW_LENGTHS`), the classic result and,
@@ -68,11 +77,12 @@ ELEVATION_DEG = 59.6
 SHADOW_LENGTH = cast_shadows.SHADOW_LENGTH  # screen px of throw per screen px of height
 CAP = cast_shadows.DEFAULTS["cap"]
 BLUR = cast_shadows.DEFAULTS["blur"]
-REVIEW_LENGTHS = (0.2, 0.3, 0.45, 0.6, 0.8, 1.1)
+REVIEW_LENGTHS = (0.2, 0.3, 0.45, 0.6, 0.8, 1.0, 1.1)
 MIN_FIT = 0.80    # tolerant silhouette F-score (tolerant_fit)
 TOLERANCE = 0.015  # of the sprite's larger side
 MIN_DEPTH = 0.5
 POINTS = 400_000
+AUTHORED_POINTS = 2_000_000  # hand-made models have inner surfaces, and the largest frames are 768 px
 MARGIN = 256
 OUTPUT = Path("content-src/gfx/shadows/mesh")
 AUTHORED = Path("content-src/gfx/authored/buildings")  # hand-made models, <frame>.glb
@@ -127,6 +137,13 @@ def load_points(path, count=POINTS, seed=0):
     return np.stack([points[:, 0], -points[:, 2], points[:, 1]], 1)  # y up -> z up, right-handed
 
 
+def grass_level(path):
+    """The height of a hand-made model's ground, y = 0, in `load_points` units."""
+    import trimesh
+    low, high = trimesh.load(path, force="mesh", process=False).bounds
+    return float(-(low[1] + high[1]) / 2 / (high - low).max())
+
+
 def camera(yaw, elevation, roll):
     """World (z up) to camera rows: screen right, screen up, toward the viewer."""
     cy, sy = math.cos(yaw), math.sin(yaw)
@@ -173,17 +190,18 @@ def box_fit(xy, target):
             (ys.max() + ys.min()) / 2 - (xy[:, 1].max() + xy[:, 1].min()) / 2 * scale)
 
 
-def align(points, target, elevation):
-    """(params (yaw, roll, log scale, tx, ty) in full-size pixels, mirrored, IoU)."""
+def align(points, target, elevation, traced=False):
+    """(params (yaw, roll, log scale, tx, ty) in full-size pixels, mirrored, IoU). A model
+    `traced` from the sprite already faces the viewer: it is neither turned round nor mirrored."""
     rng = np.random.default_rng(1)
     h, w = target.shape
     coarse_k = 96 / max(h, w)
     coarse = resize_mask(target, coarse_k)
     few = points[rng.choice(len(points), min(len(points), 12000), replace=False)]
     candidates = []
-    for mirrored in (False, True):
+    for mirrored in (False,) if traced else (False, True):
         sample = few * (-1, 1, 1) if mirrored else few
-        for yaw in np.radians(np.arange(0, 360, 10)):
+        for yaw in np.radians((0, 10, 350) if traced else np.arange(0, 360, 10)):
             xy, _ = project(sample, (yaw, 0, 0, 0, 0), elevation)
             params = (yaw, 0.0) + box_fit(xy, coarse)
             xy, _ = project(sample, params, elevation)
@@ -236,6 +254,41 @@ def align(points, target, elevation):
     return q, mirrored, iou(splat(xy, target.shape), target)
 
 
+def edge(mask):
+    return mask & ~ndimage.binary_erosion(mask, border_value=0)
+
+
+def snap(xy, target, reach=24.0, widths=(40, 40, 24, 24, 14, 14, 8, 8, 5, 5)):
+    """Screen points moved so that their outline lies on the target's: a smooth warp
+    of the picture plane, wide moves first. Each outline pixel of either silhouette
+    pulls toward the nearest one of the other, if within `reach` px. Heights above
+    the ground are untouched, so a model a few px off its sprite still casts true."""
+    pad = int(reach) + 8
+    body = np.pad(target, pad)
+    body_edge = edge(body)
+    to_body, body_at = ndimage.distance_transform_edt(~body_edge, return_indices=True)
+    xy = xy + pad
+    for width in widths:
+        mesh_edge = edge(splat(xy, body.shape))
+        to_mesh, mesh_at = ndimage.distance_transform_edt(~mesh_edge, return_indices=True)
+        weight, move = np.zeros(body.shape), np.zeros((2,) + body.shape)
+        ys, xs = np.nonzero(mesh_edge & (to_body <= reach))
+        weight[ys, xs] += 1
+        for axis, at in enumerate((ys, xs)):
+            move[axis, ys, xs] += body_at[axis][ys, xs] - at
+        ys, xs = np.nonzero(body_edge & (to_mesh <= reach))
+        fy, fx = mesh_at[0][ys, xs], mesh_at[1][ys, xs]
+        np.add.at(weight, (fy, fx), 1)
+        np.add.at(move[0], (fy, fx), ys - fy)
+        np.add.at(move[1], (fy, fx), xs - fx)
+        spread = ndimage.gaussian_filter(weight, width)
+        near = spread / (spread + 0.02 / width)  # fades out far from any outline
+        dy, dx = (ndimage.gaussian_filter(m, width) / np.maximum(spread, 1e-12) * near for m in move)
+        at = np.clip(np.rint(xy).astype(int), 0, (body.shape[1] - 1, body.shape[0] - 1))
+        xy = xy + np.stack([dx[at[:, 1], at[:, 0]], dy[at[:, 1], at[:, 0]]], 1)
+    return xy - pad
+
+
 def free_elevation(points, target):
     """Best elevation for one frame (for --fit-elevation): coarse search, then refine."""
     best = max(((align(points[::8], target, math.radians(e))[2], e) for e in range(40, 81, 5)))
@@ -247,10 +300,11 @@ def free_elevation(points, target):
 
 # --- heights and casting ------------------------------------------------------------
 
-def heights(points, params, elevation, ground_percentile=0.5):
-    """Screen px height of each point above the mesh's ground plane."""
+def heights(points, params, elevation, ground_percentile=0.5, ground=None):
+    """Screen px height of each point above the mesh's ground plane: `ground`, or its lowest points."""
     up = points[:, 2]
-    return np.clip(up - np.percentile(up, ground_percentile), 0, None) * math.exp(params[2]) * math.cos(elevation)
+    ground = np.percentile(up, ground_percentile) if ground is None else ground
+    return np.clip(up - ground, 0, None) * math.exp(params[2]) * math.cos(elevation)
 
 
 def visible_heights(xy, depth, values, body):
@@ -294,6 +348,16 @@ def cast(xs, ys, hs, shape, length=SHADOW_LENGTH, cap=CAP, bin_width=3.0):
         throw = min((b + 0.5) * bin_width * length, cap)
         out |= sweep(ground, np.array(cast_shadows.SHADOW) * throw)
     return ndimage.binary_closing(out) | out
+
+
+def project_shadow(xs, ys, hs, shape, length=SHADOW_LENGTH):
+    """The true shadow of a closed surface: each point H above the ground lands
+    length * H along the sun from the ground below it, (x, y + H). Nothing else
+    darkens, so what overhangs casts apart from what stands under it."""
+    keep = hs > 0
+    xs, ys, hs = xs[keep], ys[keep], hs[keep]
+    sun = cast_shadows.SHADOW
+    return splat(np.stack([xs + length * hs * sun[0], ys + hs + length * hs * sun[1]], 1), shape)
 
 
 GROUND_MARGIN = 4  # HD px a ground point may land below its piece's lowest pixel
@@ -350,16 +414,26 @@ def evaluate(job):
     """Align, gate and cast one (frame, seed) mesh."""
     frame, seed, mesh_path, base_path, team_path, elevation_deg, length, review = job[:8]
     spec = job[8] if len(job) > 8 else {"strip": True}
-    base = cast_shadows.deshadow(load_rgba(base_path), None, spec)[0]
-    team = load_rgba(team_path) if team_path else None
-    body = silhouette(base, team)
+    intact = job[9] if len(job) > 9 else None  # (base, team) of the frame the model was built from
+
+    def body_of(base, team):
+        return silhouette(cast_shadows.deshadow(load_rgba(base), None, spec)[0], load_rgba(team) if team else None)
+
+    body = body_of(base_path, team_path)
+    whole = body_of(*intact) if intact else body
+    if whole.shape != body.shape:
+        raise ValueError(f"{frame}: not the size of its intact frame")
     elevation = math.radians(elevation_deg)
-    points = load_points(mesh_path)
-    params, mirrored, fit = align(points, body, elevation)
+    points = load_points(mesh_path, AUTHORED_POINTS if seed is None else POINTS)
+    params, mirrored, fit = align(points, whole, elevation, traced=seed is None)
     if mirrored:
         points = points * (-1, 1, 1)
     xy, depth = project(points, params, elevation)
-    hs = heights(points, params, elevation)
+    aligned = iou(splat(xy, whole.shape), whole)
+    if seed is None:
+        xy = snap(xy, whole)
+        fit = iou(splat(xy, whole.shape), whole)
+    hs = heights(points, params, elevation, ground=grass_level(mesh_path) if seed is None else None)
     # A relief stands up facing the camera: seen from above along the view, its
     # ground depth is small against its width. A real footprint is about square.
     # Measured on the foundation (the lowest fifth of the mesh), so banners and
@@ -371,6 +445,13 @@ def evaluate(job):
     along = base[:, 0] * math.sin(yaw) + base[:, 1] * math.cos(yaw)
     depth_ratio = float(np.ptp(along) / max(np.ptp(across), 1e-9))
     h0, w0 = body.shape
+    if seed is None:  # what the sprite does not show, or the damage took away, casts nothing
+        kept = ndimage.binary_dilation(body)
+        at = np.rint(xy).astype(int)
+        keep = (at[:, 0] >= 0) & (at[:, 0] < w0) & (at[:, 1] >= 0) & (at[:, 1] < h0)
+        keep[keep] = kept[at[keep, 1], at[keep, 0]]
+        xy, depth, hs = xy[keep], depth[keep], hs[keep]
+        fit = iou(splat(xy, body.shape), body)
     grid = visible_heights(xy, depth, hs, body)
     near = ndimage.binary_dilation(body, iterations=2)
     ix, iy = np.rint(xy[:, 0]).astype(int), np.rint(xy[:, 1]).astype(int)
@@ -380,7 +461,8 @@ def evaluate(job):
     cx, cy = np.concatenate([xy[inside, 0], bx]), np.concatenate([xy[inside, 1], by])
     raw = np.concatenate([hs[inside], grid[by, bx]])
     clamped, _ = ground_clamp(cx, cy, raw, body)
-    casters = (cx, cy, clamped)
+    if seed is None:  # a hand-made model is seated right and has its overhangs: every point casts from its true height
+        clamped = raw
     ys = np.nonzero(body.any(1))[0]
     sprite_height = int(ys.max() - ys.min() + 1) if len(ys) else 0
     clamped_grid = np.where(body, np.nan, np.nan)
@@ -399,8 +481,13 @@ def evaluate(job):
     shape = (h0 + MARGIN, w0 + MARGIN)
     padded = np.zeros(shape, bool)
     padded[:h0, :w0] = body
-    masks = {value: mask_image(attached(cast(*casters, shape, value), padded), h0, w0)
-             for value in set(review) | {length}}
+
+    def shadow(value):
+        if seed is None:
+            return project_shadow(xy[:, 0], xy[:, 1], hs, shape, value)
+        return attached(cast(cx, cy, clamped, shape, value), padded)
+
+    masks = {value: mask_image(shadow(value), h0, w0) for value in set(review) | {length}}
     return {
         "frame": frame, "seed": seed, "mesh": str(mesh_path), "mirrored": bool(mirrored),
         "camera": {"elevation_deg": elevation_deg, "yaw_deg": round(math.degrees(params[0]) % 360, 2),
@@ -408,6 +495,7 @@ def evaluate(job):
                    "tx": round(float(params[3]), 2), "ty": round(float(params[4]), 2), "mirrored": bool(mirrored),
                    "up": "glb +y"},
         "metrics": {"silhouette_fit": round(tolerant, 4), "silhouette_iou": round(fit, 4),
+                    "aligned_iou": round(aligned, 4),
                     "depth_ratio": round(depth_ratio, 3), "max_height_unclamped_hd": round(unclamped, 1),
                     "max_height_hd": round(tallest, 1),
                     "p95_height_hd": round(float(np.nanpercentile(clamped_grid[body], 95)), 1) if body.any() else 0.0,
@@ -418,10 +506,12 @@ def evaluate(job):
 
 
 def candidates(meshes, frame, root=ROOT):
-    """A frame's meshes: its hand-made model alone, or else every staged seed."""
-    model = root / AUTHORED / f"{frame}.glb"
-    if model.is_file():
-        return [model]
+    """A frame's meshes: its hand-made model (or its intact frame's) alone, or else
+    every staged seed."""
+    for name in (frame, intact_frame(frame)):
+        model = root / AUTHORED / f"{name}.glb"
+        if model.is_file():
+            return [model]
     if meshes is None:
         return []
     directory = Path(meshes) / frame
@@ -443,6 +533,17 @@ SIBLING_RATIO = 2.5  # a mesh this much taller or flatter than its variants' is 
 def family(frame):
     """Variants of one building: hosp0b0 and hosp0b1, not the construction site hosp0c0."""
     return frame.rstrip("0123456789")
+
+
+def intact_frame(frame):
+    """The undamaged frame of a building: hosp0b0 for hosp0b1."""
+    return family(frame) + "0"
+
+
+def modelled_frames(specs, root=ROOT):
+    """The frames whose committed mask is cast from a hand-made model."""
+    return sorted(f for f, spec in specs.items()
+                  if spec["method"] == "mesh" and spec["mesh"] == f and candidates(None, f, root))
 
 
 def choose(results, sibling_height=None):
@@ -499,7 +600,7 @@ def record(result, base_path, team_path, length, root=ROOT):
         "sprite": {"base_sha256": sha(base_path), "team_sha256": sha(team_path) if team_path else None},
         "camera": result["camera"], "metrics": result["metrics"],
         "gate": {"passed": result["passed"], "reasons": result["reasons"]},
-        "shadow": {"length": length, "cap_hd": CAP, "blur_hd": BLUR, "sun": list(cast_shadows.SHADOW)},
+        "shadow": {"length": length, "cap_hd": None if result["seed"] is None else CAP, "blur_hd": BLUR, "sun": list(cast_shadows.SHADOW)},
         "tool_sha256": sha(Path(__file__).resolve()), "packages": versions,
     }
 
@@ -593,7 +694,7 @@ def main(argv=None):
                         "only hand-made models are cast")
     parser.add_argument("--sprites", type=Path, nargs="+", default=[ROOT / cast_shadows.PACK],
                         help="HD sprite directories, searched in order")
-    parser.add_argument("--frames", nargs="*", help="default: every staged frame, or every hand-made model")
+    parser.add_argument("--frames", nargs="*", help="default: every staged frame, or every frame cast from a hand-made model")
     parser.add_argument("--out", type=Path, help=f"mask and record directory (committed: {OUTPUT})")
     parser.add_argument("--review", type=Path, help="write a review sheet per frame here")
     parser.add_argument("--fit-elevation", action="store_true", help="refit the shared elevation and exit")
@@ -606,14 +707,14 @@ def main(argv=None):
                         "the gate (recorded as failed)")
     parser.add_argument("--jobs", type=int, default=os.cpu_count())
     args = parser.parse_args(argv)
+    specs = cast_shadows.load_specs(path=args.specs) if (args.specs or (ROOT / cast_shadows.SPECS).exists()) else {}
     if args.meshes:
         frames = args.frames or sorted(p.name for p in args.meshes.iterdir() if p.is_dir() and "." not in p.name)
     else:
-        frames = args.frames or sorted(p.stem for p in (ROOT / AUTHORED).glob("*.glb"))
+        frames = args.frames or modelled_frames(specs)
         missing = [f for f in frames if not candidates(None, f)]
         if missing:  # --out would drop the committed masks of frames without a mesh
             parser.error(f"no hand-made model for {missing}: pass --meshes")
-    specs = cast_shadows.load_specs(path=args.specs) if (args.specs or (ROOT / cast_shadows.SPECS).exists()) else {}
     review = REVIEW_LENGTHS if (args.review or args.lengths) else ()
 
     def length_of(frame):
@@ -629,8 +730,11 @@ def main(argv=None):
         if base_path is None:
             raise SystemExit(f"{frame}: no HD base in {args.sprites}")
         for mesh in candidates(args.meshes, frame):
+            intact = None
+            if seed_of(mesh) is None and mesh.stem != frame:
+                intact = sprite(f"{mesh.stem}.png"), sprite(f"{mesh.stem}r.png")
             jobs.append((frame, seed_of(mesh), mesh, base_path, team_path, ELEVATION_DEG, length_of(frame),
-                         review, specs.get(frame, {"strip": True})))
+                         review, specs.get(frame, {"strip": True}), intact))
     context = multiprocessing.get_context("spawn")
     if args.fit_elevation:
         with context.Pool(args.jobs) as pool:

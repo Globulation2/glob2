@@ -1,0 +1,50 @@
+{
+ "frame": "defencetower1b0",
+ "model": "hand-made",
+ "mesh": "content-src/gfx/authored/buildings/defencetower1b0.glb",
+ "mesh_sha256": "f60e274f8e160196bec4acde61a7ff33add556631b6afd699b756a2dfe3601c6",
+ "sprite": {
+  "base_sha256": "3c5c32d983c842609a91ae6c355b0e5a72aabd0733b5fd4e10b2431473ac03de",
+  "team_sha256": "9a7ccb96fe10768a86de3efca5562fe3479b5373bd614c76ee2b4de57b7c5f99"
+ },
+ "camera": {
+  "elevation_deg": 59.6,
+  "yaw_deg": 359.86,
+  "roll_deg": 0.17,
+  "scale_px": 495.148,
+  "tx": 130.04,
+  "ty": 191.29,
+  "mirrored": false,
+  "up": "glb +y"
+ },
+ "metrics": {
+  "silhouette_fit": 1.0,
+  "silhouette_iou": 0.9966,
+  "aligned_iou": 0.9669,
+  "depth_ratio": 1.019,
+  "max_height_unclamped_hd": 250.5,
+  "max_height_hd": 250.5,
+  "p95_height_hd": 219.8,
+  "sprite_height_hd": 363
+ },
+ "gate": {
+  "passed": true,
+  "reasons": []
+ },
+ "shadow": {
+  "length": 1.0,
+  "cap_hd": null,
+  "blur_hd": 2.0,
+  "sun": [
+   0.6,
+   0.8
+  ]
+ },
+ "tool_sha256": "bc8ba6ca840ad27fc79beef19643a529367ce7b26483f833026bcbc0855b7f4b",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "PIL": "13.0.0",
+  "trimesh": "5.2.2"
+ }
+}
