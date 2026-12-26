@@ -60,9 +60,9 @@ pool2b0s 192 203 4 pool2b0s.png -
 barracks0b0 128 128 4 barracks0b0.png barracks0b0r.png
 barracks0b0s 132 136 4 barracks0b0s.png -
 barracks1b0 128 138 4 barracks1b0.png barracks1b0r.png
-barracks1b0s 136 138 4 barracks1b0s.png -
+barracks1b0s 128 138 4 barracks1b0s.png -
 barracks2b0 128 128 4 barracks2b0.png barracks2b0r.png
-barracks2b0s 128 144 4 barracks2b0s.png -
+barracks2b0s 128 128 4 barracks2b0s.png -
 school0b0 64 64 4 school0b0.png -
 school0b0s 68 68 4 school0b0s.png -
 school0b1 64 64 4 school0b1.png -

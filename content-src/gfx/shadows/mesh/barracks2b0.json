@@ -2,28 +2,28 @@
  "frame": "barracks2b0",
  "model": "hand-made",
  "mesh": "content-src/gfx/authored/buildings/barracks2b0.glb",
- "mesh_sha256": "da8af07b6972ad05af8c22b1d9ca4a2f3d776da1ed2dd6e7838ec6ea85739f42",
+ "mesh_sha256": "5c02c5973fe62d282fb62354a921819c6a70f269be8177d37ee829b7d34141c5",
  "sprite": {
   "base_sha256": "61c7377a07ac95004e16500906b0c6289b55c747c197270b38a8e117082912e5",
   "team_sha256": "acbc4ede85725ba2f88c955965763f12bd013ca5ebf99f8182e81221335d1804"
  },
  "camera": {
   "elevation_deg": 59.6,
-  "yaw_deg": 359.92,
-  "roll_deg": -0.06,
-  "scale_px": 480.659,
-  "tx": 254.83,
-  "ty": 242.73,
+  "yaw_deg": 359.74,
+  "roll_deg": -0.12,
+  "scale_px": 493.673,
+  "tx": 255.12,
+  "ty": 288.18,
   "mirrored": false,
   "up": "glb +y"
  },
  "metrics": {
-  "silhouette_fit": 0.9998,
-  "silhouette_iou": 0.9668,
-  "depth_ratio": 0.835,
-  "max_height_unclamped_hd": 187.8,
-  "max_height_hd": 187.8,
-  "p95_height_hd": 137.6,
+  "silhouette_fit": 0.9977,
+  "silhouette_iou": 0.9519,
+  "depth_ratio": 0.836,
+  "max_height_unclamped_hd": 155.7,
+  "max_height_hd": 155.7,
+  "p95_height_hd": 86.8,
   "sprite_height_hd": 499
  },
  "gate": {
@@ -39,7 +39,7 @@
    0.8
   ]
  },
- "tool_sha256": "86d40f544eba32350b5eef710434c23a9ab3aabade13ec63ba9905fd1a56ecc0",
+ "tool_sha256": "542ff1d31d7c16b5c2a2667783ff5844d21572d616d66dc00b68f424d8eb4fd8",
  "packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",

@@ -6,18 +6,21 @@
 height in map tiles, so a part moves by pointing at a new place in the art. The back
 is invented: the sprite does not show it. README.md beside this file has the steps.
 
-The rock tower is barracks level 1's (barracks0b0.py), sunk lower and in grey; round it
-stand an armoured rim, a scorpion tail, a watchtower on legs and two clawed machines.
+The rock tower is barracks level 1's (barracks0b0.py), in grey, in a pit: its roof is about level
+with the rim. Round it stand an armoured rim, a scorpion tail, a watchtower clinging to the pit's
+wall and two machines on the rim, whose claws reach over the roof. The grass is y = 0.
 
     python content-src/gfx/authored/buildings/barracks2b0.py    # rewrites barracks2b0.glb
 """
 import numpy as np
 
-from barracks0b0 import HERE, ROOF, UP, Model, at, ink, plate, ring_faces, stack, tower, unit
+from barracks0b0 import HERE, ROOF, UP, Model, ring_faces, stack, tower, unit
+from barracks0b0 import at as view
 from building_mesh import spline
 
 model = Model("barracks_level_3", {
     "earth": ((142, 119, 91), 0.95),
+    "earth_low": ((104, 86, 66), 1.0),
     "earth_dark": ((62, 50, 38), 1.0),
     "earth_ink": ((104, 84, 62), 0.95),
     "pit": ((26, 23, 21), 1.0),
@@ -36,10 +39,20 @@ model = Model("barracks_level_3", {
     "roof_ink": ((76, 63, 55), 0.9),
     "team": ((60, 205, 85), 0.35),
 })
-FLOOR = 0.20     # the arena's earth floor
+PIT = 1.42       # depth of the pit
 RIM = 0.36       # the armoured rim
-TOWER_TOP = 2.04  # the rock tower's roof
+TOWER_TOP = 0.44  # the rock tower's roof
 LIFT = 194.3     # sprite rows that one tile of height covers
+
+
+sunk = 0.0  # tiles that whatever is being built stands lower than its heights say, at the same sprite pixels
+
+
+def at(x, y, height=0.0):
+    return view(x, y, height - sunk)
+
+
+at.sin, at.cos = view.sin, view.cos
 
 
 def curve(points, steps=8):
@@ -86,34 +99,25 @@ def trace(name, material, on, points, width, lift=0.0, sides=6):
     model.tube(name, material, path, width, sides)
 
 
-# --- arena floor -----------------------------------------------------------------------------
+# --- pit -----------------------------------------------------------------------------
 FLOOR_EDGE = [
     (62, 1000), (70, 900), (108, 815), (170, 728), (250, 655), (350, 592), (460, 530), (600, 498), (800, 478), (960, 485),
     (1120, 525), (1250, 605), (1350, 695), (1425, 795), (1462, 900), (1462, 1040), (1435, 1140), (1370, 1225), (1285, 1300),
     (1180, 1365), (1080, 1422), (1010, 1450), (930, 1474), (830, 1488), (740, 1486), (680, 1490), (600, 1480), (530, 1460),
     (440, 1424), (330, 1352), (220, 1285), (135, 1200), (80, 1105)]
-edge = np.array([at(x, y, FLOOR) for x, y in FLOOR_EDGE])
-stack(model, "floor_side", "earth_dark", [edge * [1, 0, 1], edge - UP * 0.03], FLOOR_EDGE)
-plate(model, "floor", "earth", FLOOR_EDGE, FLOOR, FLOOR - 0.05)
-front = FLOOR_EDGE[FLOOR_EDGE.index((1180, 1365)):FLOOR_EDGE.index((330, 1352)) + 1]
-plate(model, "floor_shade", "earth_dark", [(338, 1135), (470, 1205), (520, 1270), (600, 1330), (1050, 1330), (1130, 1290),
-                                           (1190, 1305),
-                                           *((x, y + 2) for x, y in front), (325, 1220)], FLOOR + 0.006, FLOOR - 0.055)
-plate(model, "floor_shade", "pit", [(585, 1330), (1060, 1330), (1130, 1296), (1186, 1310), (1188, 1352), (1080, 1408),
-                                    (930, 1458),
-                                    (830, 1472), (600, 1464), (560, 1405)], FLOOR + 0.012, FLOOR)
-plate(model, "floor_step", "earth", [(880, 535), (765, 622), (775, 662), (880, 595)], FLOOR + 0.05, FLOOR - 0.01)
+edge = spline([at(x, y) for x, y in FLOOR_EDGE], 3)
+model.pit("pit", edge, PIT, 0.70, [("earth", 0.55), ("earth_low", 0.80), ("earth_dark", 1.0)], "pit")
 for line in ([(540, 520), (562, 680)], [(205, 760), (235, 840)], [(120, 900), (150, 1040)], [(180, 900), (215, 1060)],
              [(1212, 705), (1200, 860)],
              [(1225, 790), (1222, 850)], [(1130, 640), (1118, 680)], [(490, 740), (488, 650), (515, 642), (545, 690)],
              [(250, 940), (235, 960), (262, 1030)],
              [(400, 1010), (430, 1060), (425, 1110)], [(650, 505), (655, 580), (620, 640)], [(1335, 850), (1340, 890)],
              [(700, 560), (760, 575), (800, 540)]):
-    ink(model, "floor_crack", "earth_ink", line, FLOOR, 0.010)
+    trace("pit_crack", "earth_ink", ["pit", "pit_floor"], line, 0.012)
 
 # --- the rock tower ------------------------------------------------------------------------------
 shift = at(37, 405, TOWER_TOP) - at(0, 0, ROOF)
-tower(model, shift, FLOOR - 0.01 - shift[1])
+tower(model, shift, -PIT - shift[1])
 
 # --- armoured rim, open at the front -----------------------------------------------------------------
 
@@ -167,10 +171,11 @@ inlay([(1348, 1162), (1372, 1140), (1410, 1124), (1434, 1122), (1438, 1145), (14
       0.44, thick=0.09)
 
 # --- scorpion tail ------------------------------------------------------------------------------------
-TAIL = 604   # ground row under the trunk's middle
+sunk = 0.5   # it grips the rim and hangs a little into the pit
+TAIL = 604   # row under the trunk's middle
 FACE = 672   # and under its front
 GRIP = [(868, 588), (955, 640), (1035, 688), (1076, 660), (1105, 598), (1070, 520), (985, 480), (900, 490), (862, 530)]
-low = np.array([at(x, y, FLOOR) for x, y in GRIP]) - UP * 0.02
+low = np.array([at(x, y, 0.2) for x, y in GRIP]) - UP * 0.02
 hub = at(972, TAIL)
 waist = hub + (low * [1, 0, 1] - hub) * [0.80, 0, 0.62] + UP * 0.62
 neck = hub + (low * [1, 0, 1] - hub) * [0.72, 0, 0.46] + UP * 0.92
@@ -212,24 +217,26 @@ turn = np.linspace(0, 2 * np.pi, 32, endpoint=False)
 orb = at(962, 397, (FACE + 34 - 397) / LIFT)
 model.tube("orb_seat", "metal_dark", orb + np.stack([0.155 * np.cos(turn), 0.155 * np.sin(turn), 0 * turn - 0.05], 1),
            0.035, 6, closed=True)
+sunk = 0.0
 # Roots running from the trunk into the rim, and the ribbed vents at its foot.
-bar("tail_root", "metal", [(1010, 420, 0.95), (1070, 500, 0.62), (1135, 558, 0.42), (1215, 610, 0.30)],
+bar("tail_root", "metal", [(1010, 420, 0.45), (1070, 500, 0.34), (1135, 558, 0.36), (1215, 610, 0.28)],
     [0.14, 0.12, 0.115, 0.10], 8, smooth=False)
-bar("tail_root", "metal_dark", [(1035, 480, 0.80), (1085, 560, 0.50), (1150, 612, 0.30), (1205, 640, 0.22)],
+bar("tail_root", "metal_dark", [(1035, 480, 0.30), (1085, 560, 0.10), (1150, 612, 0.02), (1205, 640, 0.02)],
     [0.10, 0.10, 0.08, 0.04], 8, smooth=False)
-bar("tail_root", "metal", [(920, 415, 0.95), (872, 448, 0.65), (825, 465, 0.45), (775, 474, 0.32)],
+bar("tail_root", "metal", [(920, 415, 0.45), (872, 448, 0.36), (825, 465, 0.34), (775, 474, 0.30)],
     [0.12, 0.10, 0.09, 0.08], 8, smooth=False)
-bar("tail_root", "metal_dark", [(900, 470, 0.72), (870, 510, 0.42), (815, 505, 0.28)], [0.08, 0.07, 0.03], 7, smooth=False)
+bar("tail_root", "metal_dark", [(900, 470, 0.22), (870, 510, 0.10), (815, 505, 0.14)], [0.08, 0.07, 0.03], 7, smooth=False)
 for top, foot, wide, material in (((935, 480), (902, 585), 0.035, "metal_light"), ((966, 480), (942, 620), 0.04, "metal"),
                                   ((1015, 545), (985, 632), 0.055, "metal_light"),
                                   ((1045, 550), (1020, 655), 0.05, "metal_light"),
                                   ((1078, 565), (1050, 665), 0.04, "metal")):
-    down = at(*foot, FLOOR) + [0, 0, 0.02]
-    model.tube("tail_vent", material, [down, at(top[0], top[1], 0.78) * [1, 1, 0] + [0, 0, hub[2] + 0.17]],
+    down = at(*foot, 0.2 - 0.5) + [0, 0, 0.02]
+    model.tube("tail_vent", material, [down, at(top[0], top[1], 0.28) * [1, 1, 0] + [0, 0, hub[2] + 0.17]],
                [wide * 1.2, wide * 0.7], 4, smooth=False)
 
 # --- watchtower on three legs ---------------------------------------------------------------------------
-WATCH = 865  # ground row under its middle
+sunk = 1.1   # its shoulders are level with the rim, its feet on the pit's wall
+WATCH = 865  # row under its middle
 post = at(405, WATCH)
 
 
@@ -273,19 +280,30 @@ bar("watch_leg", "metal", [(415, 700, 0.78), (445, 730, 0.5), (490, 772, 0.20)],
 bar("watch_claw", "metal", [(300, 855, 0.29), (258, 850, 0.30), (228, 898, 0.21)], [0.05, 0.04, 0.008], 6, smooth=False)
 bar("watch_claw", "metal", [(298, 850, 0.29), (300, 872, 0.25), (280, 908, 0.21)], [0.05, 0.045, 0.008], 6, smooth=False)
 
+sunk = 0.0
+
+
+def lying(rows, traced, heights):
+    """Lowers (column, row, height) points traced as if a machine stood upright, by what brings its
+    middle line from the heights `traced` to `heights` at each sprite row; the pixels stay."""
+    return lambda points: [(x, y, h + np.interp(y, rows, np.subtract(heights, traced))) for x, y, h in points]
+
+
 # --- left machine: a tusked hull rising to a claw over the roof -----------------------------------------------
-bar("hull", "metal", [(395, 1445, 0.08), (320, 1375, 0.30), (262, 1290, 0.58), (258, 1180, 1.01), (300, 1085, 1.46),
-                      (365, 995, 1.81), (420, 930, 2.08)],
+left = lying([880, 930, 995, 1085, 1180, 1290, 1375, 1445], [2.25, 2.08, 1.81, 1.46, 1.01, 0.58, 0.30, 0.08],
+             [0.72, 0.68, 0.64, 0.58, 0.50, 0.38, 0.26, 0.08])
+bar("hull", "metal", left([(395, 1445, 0.08), (320, 1375, 0.30), (262, 1290, 0.58), (258, 1180, 1.01), (300, 1085, 1.46),
+                      (365, 995, 1.81), (420, 930, 2.08)]),
     [0.08, 0.20, 0.25, 0.25, 0.19, 0.13, 0.05], 14)
-bar("hull", "metal", [(105, 1110, 0.30), (165, 1165, 0.44), (240, 1200, 0.67)], [0.14, 0.24, 0.25], 14)
-bar("hull", "metal_dark", [(208, 1265, 0.22), (262, 1322, 0.20), (340, 1380, 0.15), (440, 1450, 0.10)],
+bar("hull", "metal", left([(105, 1110, 0.30), (165, 1165, 0.44), (240, 1200, 0.67)]), [0.14, 0.24, 0.25], 14)
+bar("hull", "metal_dark", left([(208, 1265, 0.22), (262, 1322, 0.20), (340, 1380, 0.15), (440, 1450, 0.10)]),
     [0.18, 0.19, 0.16, 0.06], 12, smooth=False)
-bar("hull_crest", "white", [(290, 1070, 1.55), (300, 1005, 1.84), (350, 955, 2.00), (425, 920, 2.16)],
+bar("hull_crest", "white", left([(290, 1070, 1.55), (300, 1005, 1.84), (350, 955, 2.00), (425, 920, 2.16)]),
     [0.035, 0.085, 0.075, 0.035], 9)
-bar("hull_claw", "metal_dark", [(415, 915, 2.10), (465, 885, 2.23), (535, 880, 2.25)], [0.05, 0.075, 0.068], 9)
-bar("hull_claw", "white", [(533, 880, 2.25), (580, 885, 2.24), (634, 906, 2.16)], [0.066, 0.045, 0.002], 9)
-bar("hull_tusk", "white", [(100, 1095, 0.44), (78, 1055, 0.56), (76, 1012, 0.63)], [0.12, 0.085, 0.015], 9)
-bar("hull_tusk", "white", [(85, 1225, 0.46), (125, 1185, 0.70), (190, 1138, 0.98)], [0.045, 0.072, 0.004], 9)
+bar("hull_claw", "metal_dark", left([(415, 915, 2.10), (465, 885, 2.23), (535, 880, 2.25)]), [0.05, 0.075, 0.068], 9)
+bar("hull_claw", "white", left([(533, 880, 2.25), (580, 885, 2.24), (634, 906, 2.16)]), [0.066, 0.045, 0.002], 9)
+bar("hull_tusk", "white", left([(100, 1095, 0.44), (78, 1055, 0.56), (76, 1012, 0.63)]), [0.12, 0.085, 0.015], 9)
+bar("hull_tusk", "white", left([(85, 1225, 0.46), (125, 1185, 0.70), (190, 1138, 0.98)]), [0.045, 0.072, 0.004], 9)
 HULL = ["hull"]
 trace("hull_ridge", "metal_light", HULL, [(318, 1285), (300, 1190), (318, 1100), (372, 1010)], [0.015, 0.05, 0.045, 0.01])
 for y in (1308, 1345, 1385):  # bands round the lower hull
@@ -299,18 +317,20 @@ for a, b in (((312, 1355), (362, 1328)), ((335, 1388), (382, 1348)), ((365, 1415
     trace("hull_strap", "white", HULL, [a, b], [0.03, 0.04], 0.02)
 
 # --- right machine: a beetle with spines, claws over the roof and legs outside the arena --------------------------
-bar("beetle", "metal", [(1100, 890, 2.10), (1155, 965, 1.89), (1215, 1065, 1.48), (1270, 1165, 1.03), (1268, 1265, 0.56),
-                        (1235, 1345, 0.20)],
+right = lying([890, 965, 1065, 1165, 1265, 1345], [2.10, 1.89, 1.48, 1.03, 0.56, 0.20], [0.70, 0.66, 0.60, 0.50, 0.38, 0.20])
+bar("beetle", "metal", right([(1100, 890, 2.10), (1155, 965, 1.89), (1215, 1065, 1.48), (1270, 1165, 1.03), (1268, 1265, 0.56),
+                        (1235, 1345, 0.20)]),
     [0.10, 0.155, 0.19, 0.225, 0.22, 0.10], 14)
-bar("beetle_shell", "metal_dark", [(1240, 965, 1.68), (1290, 1070, 1.27), (1320, 1190, 0.82), (1300, 1280, 0.39)],
+bar("beetle_shell", "metal_dark", right([(1240, 965, 1.68), (1290, 1070, 1.27), (1320, 1190, 0.82), (1300, 1280, 0.39)]),
     [0.05, 0.10, 0.15, 0.08], 12)
 bar("beetle_shell", "metal", [(1405, 1165, 0.30), (1370, 1230, 0.27), (1310, 1300, 0.20)], [0.09, 0.14, 0.09], 10,
     smooth=False)
-model.ellipsoid("beetle_head", "metal_light", at(1112, 902, 2.16), (0.115, 0.08, 0.10), 10)
-bar("beetle_claw", "metal_dark", [(1085, 890, 2.14), (1020, 883, 2.20), (945, 893, 2.16)], [0.075, 0.05, 0.002], 9)
-bar("beetle_claw", "metal_dark", [(1095, 935, 2.05), (1060, 970, 2.08), (998, 978, 2.10)], [0.065, 0.045, 0.002], 9)
+model.ellipsoid("beetle_head", "metal_light", at(*right([(1112, 902, 2.16)])[0]), (0.115, 0.08, 0.10), 10)
+bar("beetle_claw", "metal_dark", right([(1085, 890, 2.14), (1020, 883, 2.20), (945, 893, 2.16)]), [0.075, 0.05, 0.002], 9)
+bar("beetle_claw", "metal_dark", right([(1095, 935, 2.05), (1060, 970, 2.08), (998, 978, 2.10)]), [0.065, 0.045, 0.002], 9)
 for base, bend, tip, h in (((1192, 975), (1222, 935), (1226, 858), 1.93), ((1242, 1042), (1278, 1015), (1302, 946), 1.58),
                            ((1275, 1128), (1318, 1100), (1360, 1048), 1.27)):
+    h = right([(*base, h)])[0][2]
     model.ellipsoid("beetle_socket", "white", at(*base, h), (0.055, 0.055, 0.06), 8)
     bar("beetle_spine", "white", [(*base, h), (*bend, h + 0.10), (*tip, h + 0.24)], [0.05, 0.045, 0.002], 9)
 BEETLE = ["beetle"]

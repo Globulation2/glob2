@@ -23,8 +23,8 @@ game does not load these files.
 | `racetrack1b0` | Racetrack level 2 | The upper track is read as a ramp up to the tower |
 | `racetrack2b0` | Racetrack level 3 | The raised tube's slope is a guess |
 | `barracks0b0` | Barracks level 1 | `cast_shadows.py` adds its tower's shadow on the sand |
-| `barracks1b0` | Barracks level 2 | Uses `barracks0b0.py`'s helpers; how far the blade leans is a guess |
-| `barracks2b0` | Barracks level 3 | Reuses `barracks0b0.py`'s rock tower |
+| `barracks1b0` | Barracks level 2 | A pit; uses `barracks0b0.py`'s helpers. Its depth (`SINK`) and how far the blade leans are guesses |
+| `barracks2b0` | Barracks level 3 | A pit; reuses `barracks0b0.py`'s rock tower. Its depth (`PIT`) is a guess |
 | `defencetower0b0` | Defence tower level 1 |  |
 | `defencetower1b0` | Defence tower level 2 | Banners held up on the rim |
 | `defencetower2b0` | Defence tower level 3 |  |
@@ -36,7 +36,8 @@ invented. Damaged variants (`inn0b1`) share the intact frame's model, and
 construction frames have none.
 
 One unit is one map tile, Y is up, +Z faces the viewer, and the base stands at
-y = 0. The `team` material marks the team-coloured parts.
+y = 0. A building in a hole (`Model.pit`) keeps the grass at y = 0 and goes below it;
+only what rises above the grass casts a shadow. The `team` material marks the team-coloured parts.
 
 ## Changing a model
 

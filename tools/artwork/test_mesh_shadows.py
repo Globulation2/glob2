@@ -66,6 +66,20 @@ class MeshTests(unittest.TestCase):
             self.assertAlmostEqual(xs.max(), 50 + round(throw * cast_shadows.SHADOW[0]), delta=1)
             self.assertAlmostEqual(ys.max(), 100 + round(throw * cast_shadows.SHADOW[1]), delta=1)
 
+    def test_a_pit_casts_only_what_rises_above_the_grass(self):
+        pit = trimesh.creation.box(extents=(2, 1, 2))
+        pit.apply_translation((0, -0.5, 0))
+        post = trimesh.creation.box(extents=(0.2, 1.5, 0.2))
+        post.apply_translation((0, -0.25, 0))  # from the pit's floor to half a tile above the grass
+        path = self.dir / "pit.glb"
+        trimesh.util.concatenate([pit, post]).export(path)
+        points = tool.load_points(path, count=20000)
+        level = tool.grass_level(path)
+        hs = tool.heights(points, (0, 0, math.log(200), 0, 0), math.radians(60), ground=level)
+        self.assertAlmostEqual(hs.max(), 0.5 / 2 * 200 * math.cos(math.radians(60)), delta=0.5)  # 2 tiles are 1 unit
+        self.assertTrue((hs[points[:, 2] <= level] == 0).all())
+        self.assertIsNone(tool.grass_level(self.box("hut", (1.0, 0.4, 0.7))))
+
     def test_throws_are_capped(self):
         shadow = tool.cast(np.array([10.0]), np.array([10.0]), np.array([600.0]), (1000, 1000), length=1.1)
         ys, _ = np.nonzero(shadow)

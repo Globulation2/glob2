@@ -27,7 +27,8 @@ intact sprite and cut down to what the damaged sprite still shows),
    specs.json (default `cast_shadows.SHADOW_LENGTH`), one length for every
    hand-made model, as their heights are true. Sprite pixels a TRELLIS mesh misses cast at
    the nearest visible height, and its points stay on the sprite's own ground
-   (`ground_clamp`); a hand-made model casts exactly as built.
+   (`ground_clamp`); a hand-made model casts exactly as built, and the parts
+   of one below y = 0 (a pit) cast nothing.
 
 It writes, per frame, `<frame>s.png` (HD, black, alpha = coverage, the sprite's
 top-left corner, extended right and bottom as far as the shadow reaches) and
@@ -131,6 +132,14 @@ def load_points(path, count=POINTS, seed=0):
     return np.stack([points[:, 0], -points[:, 2], points[:, 1]], 1)  # y up -> z up, right-handed
 
 
+def grass_level(path):
+    """The height of y = 0 in `load_points` units for a model with parts below the
+    ground (a pit), else None: its lowest points are the ground."""
+    import trimesh
+    low, high = trimesh.load(path, force="mesh", process=False).bounds
+    return float(-(low[1] + high[1]) / 2 / (high - low).max()) if low[1] < -0.01 else None
+
+
 def camera(yaw, elevation, roll):
     """World (z up) to camera rows: screen right, screen up, toward the viewer."""
     cy, sy = math.cos(yaw), math.sin(yaw)
@@ -177,17 +186,18 @@ def box_fit(xy, target):
             (ys.max() + ys.min()) / 2 - (xy[:, 1].max() + xy[:, 1].min()) / 2 * scale)
 
 
-def align(points, target, elevation):
-    """(params (yaw, roll, log scale, tx, ty) in full-size pixels, mirrored, IoU)."""
+def align(points, target, elevation, traced=False):
+    """(params (yaw, roll, log scale, tx, ty) in full-size pixels, mirrored, IoU). A model
+    `traced` from the sprite already faces the viewer: it is neither turned round nor mirrored."""
     rng = np.random.default_rng(1)
     h, w = target.shape
     coarse_k = 96 / max(h, w)
     coarse = resize_mask(target, coarse_k)
     few = points[rng.choice(len(points), min(len(points), 12000), replace=False)]
     candidates = []
-    for mirrored in (False, True):
+    for mirrored in (False,) if traced else (False, True):
         sample = few * (-1, 1, 1) if mirrored else few
-        for yaw in np.radians(np.arange(0, 360, 10)):
+        for yaw in np.radians((0, 10, 350) if traced else np.arange(0, 360, 10)):
             xy, _ = project(sample, (yaw, 0, 0, 0, 0), elevation)
             params = (yaw, 0.0) + box_fit(xy, coarse)
             xy, _ = project(sample, params, elevation)
@@ -251,10 +261,11 @@ def free_elevation(points, target):
 
 # --- heights and casting ------------------------------------------------------------
 
-def heights(points, params, elevation, ground_percentile=0.5):
-    """Screen px height of each point above the mesh's ground plane."""
+def heights(points, params, elevation, ground_percentile=0.5, ground=None):
+    """Screen px height of each point above the mesh's ground plane: `ground`, or its lowest points."""
     up = points[:, 2]
-    return np.clip(up - np.percentile(up, ground_percentile), 0, None) * math.exp(params[2]) * math.cos(elevation)
+    ground = np.percentile(up, ground_percentile) if ground is None else ground
+    return np.clip(up - ground, 0, None) * math.exp(params[2]) * math.cos(elevation)
 
 
 def visible_heights(xy, depth, values, body):
@@ -365,11 +376,11 @@ def evaluate(job):
         raise ValueError(f"{frame}: not the size of its intact frame")
     elevation = math.radians(elevation_deg)
     points = load_points(mesh_path, AUTHORED_POINTS if seed is None else POINTS)
-    params, mirrored, fit = align(points, whole, elevation)
+    params, mirrored, fit = align(points, whole, elevation, traced=seed is None)
     if mirrored:
         points = points * (-1, 1, 1)
     xy, depth = project(points, params, elevation)
-    hs = heights(points, params, elevation)
+    hs = heights(points, params, elevation, ground=grass_level(mesh_path) if seed is None else None)
     # A relief stands up facing the camera: seen from above along the view, its
     # ground depth is small against its width. A real footprint is about square.
     # Measured on the foundation (the lowest fifth of the mesh), so banners and

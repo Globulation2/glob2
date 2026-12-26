@@ -2764,12 +2764,12 @@
     {
       "runtime": "manifest.json",
       "source": "pack-metadata/manifest.json",
-      "sha256": "1bca01371fbefc9fb5aa1a6891ac22b46a010de3c342a5836e2e5f69121326e1"
+      "sha256": "a8031df73287ff5a8bd0ca6d3029cb683f7f179ea0c0918a61629b88e2687d25"
     },
     {
       "runtime": "frames.txt",
       "source": "pack-metadata/frames.txt",
-      "sha256": "06d5918e99f5748df89c6d1795b385bb45c52d7002ae3035b9701f13866c31ee"
+      "sha256": "87d0ef066da3abf7bfebde432dd13284d66fa614e08a9e9eb1b562a0da274d58"
     },
     {
       "runtime": "README.md",
@@ -163984,12 +163984,12 @@
     {
       "runtime": "barracks1b0s.png",
       "source": "shadows/barracks1b0s.png",
-      "sha256": "13e135e88044ee1c60e20ade4542d5dcbe6ff02157ce994bffca71ba07102bbd"
+      "sha256": "0f0fdb2dc2178a198efd8342349ed654ccde68ab392c9b26985b15d24708d0ba"
     },
     {
       "runtime": "barracks2b0s.png",
       "source": "shadows/barracks2b0s.png",
-      "sha256": "ad0f828cd58ff0c097e04b96f6d2eda2ed4d107349fb21b90ffc6a8070a6d10a"
+      "sha256": "0467a803498634103d10457fff2d75f52a68dd2a36973309f45677b35411895c"
     },
     {
       "runtime": "defencetower0b0s.png",

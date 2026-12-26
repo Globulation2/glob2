@@ -127,6 +127,7 @@ class Model:
     def __init__(self, name, materials):
         self.name, self.materials = name, materials
         self.parts = {}  # (name, material): [(triangles, normals)]
+        self.opening = None  # outline of a `pit`
 
     def add(self, name, material, vertices, faces, smooth=True):
         """A surface whose faces already point outward (counter-clockwise)."""
@@ -244,11 +245,43 @@ class Model:
         if len(triangles):
             self.parts.setdefault((name, material), []).append((triangles[:, :, :3], unit(triangles[:, :, 3:6])))
 
+    def pit(self, name, outline, depth, narrow, bands, floor, lip=0.05):
+        """A hole in the ground. `outline` is its edge on the grass (y = 0). Lower down it is seen
+        `narrow` times as large (at the bottom) against its near edge, so nothing of it shows outside
+        the opening. `bands` are the wall's (material, share of the depth it ends at), `floor` the
+        bottom's material. Returns place(turn, share): a point on the wall, `turn` 0 to 1 round it."""
+        outline = np.asarray(outline, float) * [1, 0, 1]
+        middle, count = outline.mean(0), len(outline)
+        tilt = 1 / math.tan(math.radians(ELEVATION_DEG))  # how far back a unit lower shows at the same pixel
+
+        def ring(share, edge):
+            near = np.array([middle[0], 0, edge[:, 2].max()])
+            return near + (edge - near) * (1 - (1 - narrow) * share) - np.array([0, 1, tilt]) * depth * share
+
+        inside = middle + (outline - middle) * (1 - lip / np.ptp(outline[:, 0]) * 2)
+        top = 0.0
+        for material, end in bands:
+            self.solid(name, material, np.concatenate([ring(top, inside), ring(end, inside), ring(end, outline),
+                                                       ring(top, outline)]), ring_faces(4, count, wrap=True))
+            top = end
+        base = ring(1, inside)
+        heart = np.tile(base.mean(0), (count, 1))
+        down = np.array([0, 0.03, 0])
+        self.solid(name + "_floor", floor, np.concatenate([heart, base, base - down, heart - down]),
+                   ring_faces(4, count), smooth=False)
+        self.opening = outline
+        return lambda turn, share: ring(share, inside)[int(turn * count) % count]
+
     def save(self, path):
-        """Write a GLB, its footprint centred on the origin and its base at y = 0."""
+        """Write a GLB, its footprint centred on the origin and its base at y = 0. A model with a
+        `pit` keeps the grass at y = 0 and records the opening's outline in the asset's extras."""
         corners = np.concatenate([t.reshape(-1, 3) for pieces in self.parts.values() for t, _ in pieces])
         low, high = corners.min(0), corners.max(0)
         shift = np.array([-(low[0] + high[0]) / 2, -low[1], -(low[2] + high[2]) / 2])
+        asset = {"version": "2.0", "generator": "glob2 tools/artwork/building_mesh.py"}
+        if self.opening is not None:
+            shift[1] = 0
+            asset["extras"] = {"opening": (self.opening + shift)[:, [0, 2]].round(4).tolist()}
         data, views, accessors, meshes, count = b"", [], [], [], 0
         names = list(self.materials)
 
@@ -280,7 +313,7 @@ class Model:
             materials.append({"name": name, "pbrMetallicRoughness": {
                 "baseColorFactor": [*map(float, linear), 1.0], "metallicFactor": 0, "roughnessFactor": roughness}})
         document = json.dumps({
-            "asset": {"version": "2.0", "generator": "glob2 tools/artwork/building_mesh.py"}, "scene": 0,
+            "asset": asset, "scene": 0,
             "scenes": [{"nodes": [len(nodes) - 1]}], "nodes": nodes, "meshes": meshes, "materials": materials,
             "accessors": accessors, "bufferViews": views, "buffers": [{"byteLength": len(data)}]}).encode()
         document += b" " * (-len(document) % 4)
@@ -296,8 +329,26 @@ GRASS = np.array([0.27, 0.43, 0.24])
 SUN = unit(np.array([-0.5, 0.85, 0.42]))
 
 
+def opening(path):
+    """The outline of a model's pit on the grass, as (x, z) points, or None."""
+    data = Path(path).read_bytes()
+    size = struct.unpack("<I", data[12:16])[0]
+    outline = json.loads(data[20:20 + size])["asset"].get("extras", {}).get("opening")
+    return None if outline is None else np.array(outline)
+
+
+def lawn(hole):
+    """Triangles of the grass, with a hole for a pit."""
+    if hole is None:
+        return np.array([[[-40, 0, -40], [-40, 0, 40], [40, 0, 40]], [[-40, 0, -40], [40, 0, 40], [40, 0, -40]]], float)
+    edge = np.insert(hole, 1, 0.0, axis=1)
+    away = edge - edge.mean(0)
+    vertices = np.concatenate([edge, edge.mean(0) + away * 40 / np.linalg.norm(away, axis=1)[:, None]])
+    return vertices[np.array(ring_faces(2, len(edge)))]
+
+
 def load(path):
-    """(triangles, corner normals, linear face colours) of a GLB saved by Model."""
+    """(triangles, corner normals, linear face colours, pit outline) of a GLB saved by Model."""
     import trimesh
     scene = trimesh.load(path)
     triangles, normals, colours = [], [], []
@@ -309,7 +360,7 @@ def load(path):
         normals.append(mesh.vertex_normals[mesh.faces])
         colour = np.array(mesh.visual.material.baseColorFactor[:3], float) / 255
         colours.append(np.tile(colour, (len(mesh.faces), 1)))
-    return np.concatenate(triangles), np.concatenate(normals), np.concatenate(colours)
+    return np.concatenate(triangles), np.concatenate(normals), np.concatenate(colours), opening(path)
 
 
 def rasterize(triangles, size):
@@ -342,13 +393,13 @@ def looking(direction):
 
 def render(mesh, yaw_deg, elevation_deg, size=640):
     """A sunlit view with cast shadows, on grass."""
-    triangles, normals, colours = mesh
+    triangles, normals, colours, hole = mesh
     yaw, elevation = math.radians(yaw_deg), math.radians(elevation_deg)
     toward = np.array([math.sin(yaw) * math.cos(elevation), math.sin(elevation), math.cos(yaw) * math.cos(elevation)])
-    ground = np.array([[[-9, 0, -9], [-9, 0, 9], [9, 0, 9]], [[-9, 0, -9], [9, 0, 9], [9, 0, -9]]], float)
+    ground = lawn(hole)
     every = np.concatenate([triangles, ground])
-    every_normal = np.concatenate([normals, np.tile([0.0, 1, 0], (2, 3, 1))])
-    every_colour = np.concatenate([colours, np.tile(GRASS**2.2, (2, 1))])
+    every_normal = np.concatenate([normals, np.tile([0.0, 1, 0], (len(ground), 3, 1))])
+    every_colour = np.concatenate([colours, np.tile(GRASS**2.2, (len(ground), 1))])
 
     low, high = triangles.min((0, 1)), triangles.max((0, 1))
     middle = (low + high) / 2

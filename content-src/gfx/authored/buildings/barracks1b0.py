@@ -6,8 +6,9 @@
 wide, and a height in map tiles, so a part moves by pointing at a new place in the art.
 The back is invented: the sprite does not show it. README.md beside this file has the steps.
 
-A drum stands in a ring-shaped wall of bone, over a pit of soil; three arms tie them
-together and the team-coloured blade is planted between them.
+A drum stands in a round pit with a wall of bone about its edge; three arms bridge the gap
+to the drum and the team-coloured blade is planted in the pit. The grass is y = 0; the pit and
+the drum were traced standing on it and `sunk` moves them down their line of sight.
 
     python content-src/gfx/authored/buildings/barracks1b0.py    # rewrites barracks1b0.glb
 """
@@ -24,15 +25,35 @@ model = Model("barracks_level_2", {
     "vein": ((200, 66, 38), 0.6),
     "plate": ((136, 128, 119), 0.9),
     "soil": ((136, 88, 42), 1.0),
+    "soil_low": ((112, 72, 34), 1.0),
     "soil_dark": ((92, 58, 30), 1.0),
     "team": ((60, 205, 85), 0.2),
     "team_line": ((28, 120, 48), 0.3),
 })
-PIT = 0.05   # floor between the ring and the drum
+SINK = 1.12  # how far down the pit's floor lies
+PIT = 0.05   # floor between the ring and the drum, before it is sunk
 RING = 0.34  # height of the ring wall at the back; it is lower in front
 DECK = 1.48  # floor of the drum's top
 RIM = 1.55   # height of the rim round it
 SOUTH = np.array([0.0, 0, 1])
+DOWN = at(0, 0) - at(0, 0, 1)  # one tile lower, at the same sprite pixel
+
+
+def sunk(first, share=None):
+    """Move the parts made since `first` = len-per-part snapshot `made()` down the line of sight, all the
+    way or by share(columns, rows) of it."""
+    for key, pieces in model.parts.items():
+        for i in range(first.get(key, 0), len(pieces)):
+            triangles, normals = pieces[i]
+            part = 1.0
+            if share is not None:
+                part = share((triangles[..., 0] / 4 + 0.5) * 1536,
+                             (triangles[..., 2] * at.sin - triangles[..., 1] * at.cos) * 384 + 768)[..., None]
+            pieces[i] = triangles + DOWN * SINK * part, normals
+
+
+def made():
+    return {key: len(pieces) for key, pieces in model.parts.items()}
 
 
 def curve(points, steps=8):
@@ -90,18 +111,13 @@ low = np.repeat([ring_height(y) / RING for _, y in RING_LINE], 10)  # each point
 low = np.mean([np.roll(low, k) for k in range(-6, 7)], 0)
 heart = ring.mean(0)
 SAMPLES = len(ring)
-model.solid("pit", "soil", np.vstack([ring, ring + UP * PIT, np.tile(heart + UP * PIT, (SAMPLES, 1))]),
-            ring_faces(3, SAMPLES))
+wall = model.pit("pit", ring[::2], SINK - PIT, 0.74, [("soil", 0.5), ("soil_low", 0.8), ("soil_dark", 1.0)], "soil_dark")
 rng = np.random.default_rng(5)
-drum_middle = at(780, 1200)
-for i in range(130):  # clods
-    turn = rng.uniform(0, 2 * np.pi)
-    spot = heart + (ring[int(turn / (2 * np.pi) * SAMPLES)] - heart) * rng.uniform(0.5, 0.9)
-    if np.linalg.norm((spot - drum_middle)[[0, 2]]) < 0.78:
-        continue
-    size = rng.uniform(0.07, 0.17)
-    model.boulder("clod", "soil" if i % 3 else "soil_dark", spot + UP * (PIT - size * 0.25),
-                  (size, size * 0.55, size * 0.9), seed=100 + i)
+for i in range(150):  # clods in the wall
+    size = rng.uniform(0.06, 0.15)
+    share = rng.uniform(0.05, 0.9)
+    model.boulder("clod", "soil" if share < 0.5 else "soil_low" if share < 0.8 else "soil_dark", wall(rng.uniform(), share),
+                  (size, size * 0.8, size * 0.6), seed=100 + i)
 
 # --- ring wall -----------------------------------------------------------------------------
 JOINTS = 26
@@ -128,6 +144,7 @@ for half, low, high, front, material in ((0.12, 0, 0.25, 0.015, "bone_mid"), (0.
     model.loft("gate_block", material, foot, head)
 
 # --- drum --------------------------------------------------------------------------------------
+drum_parts = made()
 drum = Wall([(PIT, 482, 1080, 980, 1455), (0.4, 465, 1092, 955, 1462), (0.9, 430, 1125, 915, 1468),
              (1.25, 398, 1158, 885, 1470),
              (RIM - 0.09, 380, 1176, 872, 1474)], power=2.25)
@@ -199,8 +216,10 @@ for line in ([(400, 1000), (540, 960), (600, 900), (740, 845)], [(740, 845), (65
              [(1000, 1070), (1075, 1062)],
              [(860, 1050), (870, 1090), (830, 1150)], [(740, 1090), (745, 1140), (790, 1180)], [(1000, 690), (1060, 680)]):
     ink(model, "deck_vein", "vein", line, DECK, 0.017)
+sunk(drum_parts)
 
 # --- upper left knob, its post and its arm to the drum -------------------------------------------
+knob_parts = made()
 KNOB = 0.72
 foot = at(528, 440, RING) * [1, 0, 1]
 model.lathe("knob_post", "bone_mid", foot, [(0, 0), (0.22, 0), (0.20, 0.2), (0.16, 0.40), (0.16, 0.55), (0, 0.62)], 14)
@@ -216,8 +235,10 @@ for dx, material in ((-22, "bone"), (20, "bone")):
 bar("arm_vein", "vein", [(502, 585, 1.32), (530, 570, 1.36), (565, 548, 1.32)], [0.014, 0.014, 0.01], 6)
 bar("knob_vein", "vein", [(425, 392, 0.72), (480, 425, 0.80), (560, 420, 0.84), (610, 415, 0.75), (632, 380, 0.7)],
     [0.012] * 5, 6)
+sunk(knob_parts, lambda x, y: np.clip((y - 440) / 190, 0, 1))
 
 # --- leaf-shaped arm, back right --------------------------------------------------------------------
+leaf_parts = made()
 bar("leaf", "bone_mid", [(1042, 425, 0.52), (1048, 480, 0.80), (1045, 540, 1.08), (1040, 595, 1.32), (1040, 640, 1.48)],
     [0.02, 0.085, 0.125, 0.095, 0.10], 6)
 bar("leaf_edge", "bone", [(1012, 452, 0.60), (1030, 432, 0.62), (1048, 445, 0.70), (1072, 500, 0.98), (1068, 560, 1.22),
@@ -227,8 +248,10 @@ bar("leaf_edge", "bone", [(988, 522, 1.02), (1015, 505, 1.0), (1018, 560, 1.24),
     [0.004, 0.022, 0.03, 0.03], 6)
 bar("leaf_vein", "vein", [(990, 520, 1.04), (1030, 495, 1.05), (1066, 480, 0.95)], [0.008, 0.012, 0.01], 6)
 bar("leaf_brace", "bone_grey", [(1042, 425, 0.52), (1042, 400, 0.30)], [0.03, 0.06], 6)
+sunk(leaf_parts, lambda x, y: np.clip((y - 425) / 205, 0, 1))
 
 # --- left arm: a spiked elbow between the ring and the drum --------------------------------------------
+arm_parts = made()
 bar("arm", "bone_mid", [(170, 1090, 0.30), (250, 1100, 0.62), (320, 1080, 0.98), (400, 1040, 1.34)],
     [0.10, 0.12, 0.12, 0.10], 8)
 model.ellipsoid("elbow", "bone", at(300, 1090, 0.88), (0.14, 0.11, 0.12), 6, smooth=False)
@@ -242,6 +265,7 @@ bar("spike", "bone_grey", [(200, 1045, 0.4), (260, 1062, 0.6), (300, 1050, 0.8)]
 bar("arm_vein", "vein", [(262, 1070, 0.98), (315, 1065, 1.12), (370, 1088, 1.28), (440, 1062, 1.50)],
     [0.012, 0.016, 0.016, 0.014], 6)
 bar("arm_vein", "vein", [(318, 1000, 1.30), (375, 998, 1.44), (440, 982, 1.52)], [0.008, 0.014, 0.014], 6)
+sunk(arm_parts, lambda x, y: np.clip((x - 190) / 210, 0, 1))
 
 # --- machinery along the left of the ring ------------------------------------------------------------------
 for low, high, scale in ((0.0, 0.34, 1.0), (0.34, 0.52, 0.8)):  # upper left block with its window
@@ -306,6 +330,7 @@ bar("crest_vein", "vein", [(620, 335, 0.42), (720, 322, 0.56), (800, 308, 0.62),
     [0.01, 0.016, 0.014, 0.01], 6)
 
 # --- round turret, front right ---------------------------------------------------------------------------------
+turret_parts = made()
 TURRET = 0.95
 turret = Wall([(0, 1170, 1345, 1208, 1392), (0.35, 1172, 1352, 1212, 1390), (0.7, 1160, 1378, 1210, 1375),
                (TURRET, 1155, 1386, 1212, 1366)], power=2.2)
@@ -329,6 +354,7 @@ ink(model, "turret_vein", "vein", [(1215, 1062), (1250, 1075), (1262, 1095)], TU
 model.ellipsoid("turret_foot", "bone_mid", at(1262, 1385, 0.09), (0.14, 0.11, 0.10), 6, smooth=False)
 bar("turret_vein", "vein", [(1385, 1185, 0.55), (1350, 1210, 0.62), (1295, 1240, 0.64)], [0.022, 0.024, 0.008], 6)
 bar("turret_vein", "vein", [(1178, 1180, 0.90), (1205, 1215, 0.72), (1230, 1265, 0.48)], [0.012, 0.014, 0.012], 6)
+sunk(turret_parts, lambda x, y: np.full(x.shape, 0.6))
 
 # --- horn beside the blade ---------------------------------------------------------------------------------------
 bar("horn", "bone_mid", [(1248, 925, 0.05), (1262, 850, 0.22), (1272, 740, 0.36), (1290, 660, 0.40), (1335, 620, 0.32)],
@@ -336,6 +362,7 @@ bar("horn", "bone_mid", [(1248, 925, 0.05), (1262, 850, 0.22), (1272, 740, 0.36)
 model.ellipsoid("ring_shoulder", "bone", at(1330, 590, 0.36), (0.10, 0.07, 0.14), 10)
 
 # --- blade: a tall translucent slab, planted by its point and leaning a little back -------------------------------------
+blade_parts = made()
 LEAN = np.radians(10)
 planted = at(1240, 884, PIT)
 climb = np.array([0, np.cos(LEAN), -np.sin(LEAN)])
@@ -357,5 +384,6 @@ faces = [np.array([on_blade(*(middle + (np.array(p) - middle) * grow), front) fo
 stack(model, "blade", "team", faces, BLADE)
 model.tube("blade_line", "team_line", [on_blade(*p, 0.05) for p in ((1262, 75), (1184, 282), (1186, 480), (1200, 760))],
            0.006, 5)
+sunk(blade_parts)
 
 model.save(HERE / "barracks1b0.glb")
