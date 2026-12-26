@@ -41,6 +41,8 @@ constexpr double fordHalfWidth = 1.2;
 constexpr double shoreMud = .30;
 // The growth potential above which a district between two homes is trimmed by a wider shore.
 constexpr double richestOuterDistrict = 26;
+// The growth potential below which one is given a narrower shore instead.
+constexpr double poorestOuterDistrict = 17;
 struct Site
 {
 	int x, y;
@@ -687,8 +689,9 @@ Layout designAfresh(const GenerationRequest &r, GenerationContext &c)
 				L.terrain[i] = RIDGE_ROCK;
 	};
 	draw();
-	// No district between two homes may be far richer than the rest: a start beside one breaks
-	// away from its rivals. Measure each on the sketch and give the rich ones a wider shore.
+	// No district between two homes may be far richer or poorer than the rest: a start beside
+	// a rich one breaks away from its rivals. Measure each on the sketch and give the rich
+	// ones a wider shore and the poor ones a narrower.
 	{
 		const auto fertility = cropGrowthField(L.terrain, t);
 		const auto pure = pureTiles(L.terrain, t, GRASS);
@@ -699,10 +702,18 @@ Layout designAfresh(const GenerationRequest &r, GenerationContext &c)
 		bool widened = false;
 		for (int p = 0; p < innerPools; ++p)
 		{
-			const double rich = double(potential[p]) / Fertility::kScale / richestOuterDistrict;
-			if (!L.pools[p].central && rich > 1)
+			const double held = double(potential[p]) / Fertility::kScale;
+			if (L.pools[p].central)
+				continue;
+			if (held > richestOuterDistrict)
 			{
-				L.pools[p].shore = std::min(3.5, std::pow(rich, 1.6));
+				L.pools[p].shore = std::min(3.5, std::pow(held / richestOuterDistrict, 1.6));
+				widened = true;
+			}
+			else if (held < poorestOuterDistrict * (compact ? .5 : 1.))
+			{
+				// And a poor one a narrower shore, down to none.
+				L.pools[p].shore = std::pow(held / (poorestOuterDistrict * (compact ? .5 : 1.)), 2.5);
 				widened = true;
 			}
 		}

@@ -103,11 +103,14 @@ The fen's renewable food is held at revision 3's. Bare banks and boardwalk fords
 no longer hold growth back as beaches and sand fords did, which alone raised it
 by 30 to 90%. The muddy shore takes the wettest ground out of cultivation (timber
 banks keep their shore), and districts are sized by colony count, to bring the
-summed growth potential of the fen's districts back within about 6% of revision 3
-at most sizes and colony counts (ten seeds each; three colonies on 256x256 are
-19% above and sixteen on 512x512 11% above). A district between two homes that
-would hold far more than its neighbours is given a wider shore, so that no start
-sits beside a runaway harvest. Meadows are extra: about a third more food on
+summed growth potential of the fen's districts back near revision 3's: within
+about 6% on 256x256 with two, four or eight colonies and on 512x512 with four or
+eight, and above it with three colonies on 256x256 (21%), on 128x128 (13% with
+four) and with sixteen on 512x512 (17%); ten seeds each. A district between two
+homes that would hold far more than its neighbours is given a wider shore and a
+poor one a narrower, so that no start sits beside a runaway harvest or a token
+one: over forty seeds the poorest such district on a map holds 0.63 of the
+richest on average, against 0.58 on revision 3. Meadows are extra: about a third more food on
 256x256 with four colonies, a fifth with eight, and more on roomy 512x512 maps
 where the far meadows are.
 
