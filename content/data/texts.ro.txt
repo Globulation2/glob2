@@ -2976,6 +2976,8 @@ Insule periferice
 Rație inițială
 [Central concentration]
 Concentrare în centru
+[Outlying meadows]
+Pajiști îndepărtate
 [The Last Treeline]
 Ultima fâșie de pădure
 [Woodland depth]

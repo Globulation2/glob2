@@ -2976,6 +2976,8 @@ Aç Sınır Toprakları
 Başlangıç erzağı
 [Central concentration]
 Merkezde yoğunlaşma
+[Outlying meadows]
+Uzak çayırlar
 [The Last Treeline]
 Son orman kuşağı
 [Woodland depth]

@@ -2976,6 +2976,8 @@ Lačno obmejno ozemlje
 Začetna zaloga hrane
 [Central concentration]
 Zgoščenost v središču
+[Outlying meadows]
+Odmaknjeni travniki
 [The Last Treeline]
 Zadnji gozdni pas
 [Woodland depth]

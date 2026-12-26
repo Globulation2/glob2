@@ -2954,6 +2954,8 @@ Mipaka yenye njaa
 Mgao wa mwanzo
 [Central concentration]
 Mkusanyiko wa kati
+[Outlying meadows]
+Malisho ya mbali
 [The Last Treeline]
 Mstari wa mwisho wa miti
 [Woodland depth]

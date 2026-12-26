@@ -2954,6 +2954,8 @@ HP ≤25/50/75%
 Начална дажба
 [Central concentration]
 Централна концентрация
+[Outlying meadows]
+Далечни ливади
 [The Last Treeline]
 Последната линия на дърветата
 [Woodland depth]

@@ -2954,6 +2954,8 @@ Globulation 2 का कर्सर दिखाएँ।
 शुरुआती राशन
 [Central concentration]
 केंद्र में जमाव
+[Outlying meadows]
+दूरस्थ चरागाह
 [The Last Treeline]
 पेड़ों की आखिरी पंक्ति
 [Woodland depth]

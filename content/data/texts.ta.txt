@@ -2954,6 +2954,8 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 தொடக்க உணவு ஒதுக்கீடு
 [Central concentration]
 மையக் குவிப்பு
+[Outlying meadows]
+தொலைதூரப் புல்வெளிகள்
 [The Last Treeline]
 கடைசி மர வரிசை
 [Woodland depth]

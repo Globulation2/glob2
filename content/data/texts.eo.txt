@@ -2976,6 +2976,8 @@ La Malsataj Limlandoj
 Komenca porcio
 [Central concentration]
 Koncentriĝo en la centro
+[Outlying meadows]
+Foraj herbejoj
 [The Last Treeline]
 La lasta arbara strio
 [Woodland depth]

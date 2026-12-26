@@ -2976,6 +2976,8 @@ Miền biên ải đói kém
 Khẩu phần ban đầu
 [Central concentration]
 Mức tập trung ở trung tâm
+[Outlying meadows]
+Đồng cỏ xa
 [The Last Treeline]
 Dải rừng cuối cùng
 [Woodland depth]

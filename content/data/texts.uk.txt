@@ -2976,6 +2976,8 @@ OpenGL недоступний у цій збірці.
 Початковий пайок
 [Central concentration]
 Зосередження в центрі
+[Outlying meadows]
+Віддалені луки
 [The Last Treeline]
 Остання лісосмуга
 [Woodland depth]

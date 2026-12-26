@@ -2976,6 +2976,8 @@ Las Marcas Hambrientas
 Ración inicial
 [Central concentration]
 Concentración central
+[Outlying meadows]
+Prados apartados
 [The Last Treeline]
 La última franja de bosque
 [Woodland depth]

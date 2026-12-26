@@ -2976,6 +2976,8 @@ Emoji
 起始口糧
 [Central concentration]
 中央集中度
+[Outlying meadows]
+外圍草甸
 [The Last Treeline]
 最後的林帶
 [Woodland depth]

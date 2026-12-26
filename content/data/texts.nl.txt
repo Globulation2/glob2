@@ -2976,6 +2976,8 @@ De hongerige grenslanden
 Beginrantsoen
 [Central concentration]
 Concentratie in het midden
+[Outlying meadows]
+Afgelegen weiden
 [The Last Treeline]
 De laatste bosstrook
 [Woodland depth]

@@ -2954,6 +2954,8 @@ HP ≤25/50/75%
 เสบียง​เริ่มต้น
 [Central concentration]
 การ​รวม​ศูนย์
+[Outlying meadows]
+ทุ่งหญ้ารอบนอก
 [The Last Treeline]
 แนว​ต้นไม้​สุดท้าย
 [Woodland depth]

@@ -2976,6 +2976,8 @@ OpenGL غير متوفر في هذا الإصدار.
 المؤونة الأولية
 [Central concentration]
 تركيز الغذاء في الوسط
+[Outlying meadows]
+المروج البعيدة
 [The Last Treeline]
 الحزام الشجري الأخير
 [Woodland depth]

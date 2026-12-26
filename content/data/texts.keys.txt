@@ -1476,6 +1476,7 @@
 [The Hungry Marches]
 [Opening ration]
 [Central concentration]
+[Outlying meadows]
 [The Last Treeline]
 [Woodland depth]
 [AI strategy]

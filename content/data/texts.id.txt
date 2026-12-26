@@ -2976,6 +2976,8 @@ Perbatasan Kelaparan
 Jatah awal
 [Central concentration]
 Pemusatan di tengah
+[Outlying meadows]
+Padang rumput terpencil
 [The Last Treeline]
 Sabuk hutan terakhir
 [Woodland depth]

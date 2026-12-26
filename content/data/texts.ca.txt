@@ -2976,6 +2976,8 @@ Les Marques Famolenques
 Ració inicial
 [Central concentration]
 Concentració central
+[Outlying meadows]
+Prats allunyats
 [The Last Treeline]
 L'última franja de bosc
 [Woodland depth]

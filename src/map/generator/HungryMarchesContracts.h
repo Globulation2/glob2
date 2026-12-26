@@ -7,6 +7,7 @@
 #include "MapGeneratorContracts.h"
 #include <algorithm>
 #include <utility>
+#include <vector>
 #include <tuple>
 #include <cstdint>
 #include <map>
@@ -29,6 +30,7 @@ inline void hungryMarchesContracts()
 		REQUIRE((result && !result.telemetry.records().empty()));
 		REQUIRE(mapFingerprint(plain) == mapFingerprint(observed));
 		std::map<int, long long> reported, actual;
+		int meadows = 0, boardwalk = 0;
 		for (const auto &record : result.telemetry.records())
 		{
 			int type = -1;
@@ -36,11 +38,15 @@ inline void hungryMarchesContracts()
 				record.key == "hungry-marches.field.wheat")
 				type = WHEAT;
 			if (record.key == "hungry-marches.home.wood" ||
+				record.key == "hungry-marches.home.copse" ||
 				record.key == "hungry-marches.renewable-timber" ||
 				record.key == "hungry-marches.dry-scrub")
 				type = WOOD;
-			if (record.key == "hungry-marches.home.stone")
+			if (record.key == "hungry-marches.home.stone" ||
+				record.key == "hungry-marches.crag-stone")
 				type = STONE;
+			if (record.key == "hungry-marches.meadows")
+				meadows = int(std::get<std::int64_t>(record.value));
 			if (type >= 0)
 				reported[type] += std::get<std::int64_t>(record.value);
 		}
@@ -50,7 +56,12 @@ inline void hungryMarchesContracts()
 				const int type = observed.map.getResource(x, y).type;
 				if (type == WOOD || type == WHEAT || type == STONE)
 					++actual[type];
+				// The catalogue redraw: sand stands in for nothing, and fords are boardwalk.
+				REQUIRE(observed.map.vertexTerrainAt(x, y) != SAND);
+				boardwalk += observed.map.vertexTerrainAt(x, y) == BOARDWALK;
 			}
+		REQUIRE(meadows >= 2);
+		REQUIRE(boardwalk > 0);
 		for (int type : {WOOD, WHEAT, STONE})
 			REQUIRE(reported[type] == actual[type]);
 	}
@@ -127,7 +138,42 @@ inline void hungryMarchesContracts()
 		GenerationContext check(r);
 		REQUIRE(!definition.validateWorld(world, check).empty());
 	}
+	// Outlying meadows are optional: none still makes a valid map, and the inner fen is unchanged.
+	{
+		auto request = r;
+		request.options["outlying-meadows"] = 0;
+		Game without(nullptr), with(nullptr);
+		const auto bare = service.generate(without, request, true);
+		REQUIRE(bare);
+		for (const auto &record : bare.telemetry.records())
+			if (record.key == "hungry-marches.meadows")
+				REQUIRE(std::get<std::int64_t>(record.value) == 0);
+		const auto full = service.generate(with, r, true);
+		REQUIRE(full);
+		REQUIRE(mapFingerprint(with) != mapFingerprint(without));
+		// The fen itself is drawn the same with and without them: the same districts in the
+		// same order, holding the same growing potential or slightly less.
+		const auto fen = [](const GenerationTelemetry &telemetry)
+		{
+			std::vector<double> potential, kind;
+			for (const auto &record : telemetry.records())
+				if (record.key == "hungry-marches.field.growth-potential")
+					potential.push_back(std::get<double>(record.value));
+				else if (record.key == "hungry-marches.field.outlying")
+					kind.push_back(double(std::get<std::int64_t>(record.value)));
+			std::vector<double> inner;
+			for (size_t k = 0; k < potential.size() && k < kind.size(); ++k)
+				if (kind[k] == 0)
+					inner.push_back(potential[k]);
+			return inner;
+		};
+		const auto alone = fen(bare.telemetry), beside = fen(full.telemetry);
+		REQUIRE((!alone.empty() && alone.size() == beside.size()));
+		// A meadow's heath rim can hold back growth on a fen bank that faces it, a little.
+		for (size_t k = 0; k < alone.size(); ++k)
+			REQUIRE((beside[k] <= alone[k] && beside[k] >= alone[k] * .8));
+	}
 	puts("PASS Hungry Marches: supported shapes, refusal, telemetry identity, resource extremes, "
-		 "late growth, finite-ration and shared-food corruption");
+		 "late growth, finite-ration and shared-food corruption, catalogue terrain, meadows");
 }
 } // namespace GeneratorContracts

@@ -2976,6 +2976,8 @@ OpenGL недоступен в этой сборке.
 Начальный паёк
 [Central concentration]
 Сосредоточение в центре
+[Outlying meadows]
+Дальние луга
 [The Last Treeline]
 Последняя лесополоса
 [Woodland depth]
