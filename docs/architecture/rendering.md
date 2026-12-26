@@ -144,7 +144,10 @@ way (`GraphicContext::drawSurface`): left to the driver, it took the upper
 texel in some frames (the resource sheet's algae, some trees) where the devices
 take the lower. Team-coloured building frames stay unbiased there
 (`nearestTiesUnbiased`), since the driver already resolves their ties as the
-devices do, at half zoom and at others such as 0.9. Lines, circles
+devices do, at half zoom and at others such as 0.9. SDL's software renderer
+gets no bias (`RenderBackend::truncatesQuads`): it already takes the lower
+texel, and truncates a biased far edge, which drops the last row and column of
+the image, such as the tails of g and p in small labels. Lines, circles
 and rectangle outlines are one logical unit wide on every accelerated
 renderer: a quad along the line, circles of such segments, and outlines of
 the rectangle's own edge pixels.

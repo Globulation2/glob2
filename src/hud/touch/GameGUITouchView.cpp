@@ -209,12 +209,11 @@ void GameGUITouch::drawControls()
 				drawCard(r, style, done ? labels[i] : "", .9);
 				if (!done)
 				{
-					// The zone's own colour as a swatch beside its name.
-					const double dot = bar ? 6 : 9, lead = bar ? 16 : 24;
-					const auto &edge = InGameTouchTheme::zonePreviewEdge[std::clamp(i, 0, 3)];
-					dialPainter.circle({r.x + lead * u, r.y + r.h / 2}, dot * u, Color(edge.r, edge.g, edge.b, 255));
+					// The zone as it looks on the map, beside its name.
+					const double icon = bar ? 18 : 28, inset = bar ? 5 : 9;
+					drawZoneIcon({r.x + inset * u, r.y + (r.h - icon * u) / 2, icon * u, icon * u}, i);
 					labelInk = TouchCard::ink(style.tone);
-					drawPointLabel({r.x + (lead + dot + 2) * u, r.y, r.w - (lead + dot + 4) * u, r.h}, labels[i], .85);
+					drawFittedLabel({r.x + (inset + icon + 1) * u, r.y, r.w - (inset + icon + 3) * u, r.h}, labels[i], .85);
 					labelInk.reset();
 				}
 			}
@@ -246,6 +245,8 @@ void GameGUITouch::drawControls()
 		return;
 	auto *gfx = globalContainer->gfx;
 	auto rect = controls();
+	if (usesHUD() && !layout().tablet)
+		drawPlacementName();
 	if (placement && placement->dragging)
 	{
 		gfx->drawFilledRect(int(rect.x), int(rect.y), int(rect.w), int(rect.h),
@@ -312,6 +313,27 @@ void GameGUITouch::drawControls()
 						 height, label);
 	}
 	gfx->setClipRect();
+}
+
+void GameGUITouch::drawPlacementName()
+{
+	const auto name = gui.toolManager.getBuildingName();
+	if (name.empty())
+		return;
+	auto *gfx = globalContainer->gfx;
+	const double u = gfx->logicalUnitsPerPoint();
+	const auto text = choiceName(name);
+	const auto bar = controls();
+	const double height = 36 * InGameTouchTheme::textGrowth() * u;
+	double width = 0;
+	{
+		InGameTouchTheme::TextStyle style(globalContainer->standardFont);
+		width = std::min(bar.w - 16 * u, (globalContainer->standardFont->getStringWidth(text) + 32) * gfx->textUnitsPerPoint());
+	}
+	const ViewRect pill{bar.x + (bar.w - width) / 2, bar.y - height - 8 * u, width, height};
+	gfx->setClipRect();
+	paintCard(pill, {TouchCard::Tone::Surface, 16});
+	drawFittedLabel(pill, text, 1.0);
 }
 
 void GameGUITouch::drawPanel()

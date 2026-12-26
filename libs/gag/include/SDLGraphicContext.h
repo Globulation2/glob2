@@ -864,6 +864,9 @@ namespace GAGCore
 		int getW() override { return nativeDesktop && desktopLogicalW ? desktopLogicalW : DrawableSurface::getW(); }
 		int getH() override { return nativeDesktop && desktopLogicalH ? desktopLogicalH : DrawableSurface::getH(); }
 		bool isNativeDesktop() const { return nativeDesktop; }
+		//! Logical size at which a w x h image, sized for textRenderScale(), covers its
+		//! own whole number of pixels on a renderer that truncates drawn sizes.
+		std::pair<float, float> wholePixelSize(std::pair<float, float> size);
 		// UI-thread interface. Buffers are independently owned and may be encoded on a worker.
 		using CaptureCompletion =
 			std::function<void(std::shared_ptr<SDL_Surface>, std::uint64_t, std::string)>;

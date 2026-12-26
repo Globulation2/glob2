@@ -23,6 +23,8 @@ const GAGCore::Color &erasePreview();
 // guard, clearing, farm): tinted like the zone they add, dark when erasing.
 inline const GAGCore::Color zonePreview[4] = {{235, 80, 70, 110}, {80, 130, 255, 120}, {245, 225, 90, 110}, {110, 240, 120, 110}};
 inline const GAGCore::Color zonePreviewEdge[4] = {{255, 150, 140}, {160, 190, 255}, {255, 240, 150}, {190, 255, 190}};
+// The ground beneath a zone's icon: grass, darkened so all four patterns show.
+inline const GAGCore::Color zoneIconGround{24, 70, 28};
 inline constexpr double textScale = 1.0;
 inline constexpr double target = 48;
 // Reach of a flag's forgiving hit zone, for selecting and for touch grabs: the
@@ -54,11 +56,19 @@ inline constexpr double gap = 4;
 // and its distance from the thumb-side edge, which keeps drags out of the
 // system back-gesture strip.
 inline constexpr int railColumnsPortrait = 2;
-inline constexpr int railColumnsLandscape = 4;
+inline constexpr int railColumnsLandscape = 5;
 inline constexpr int railMaximumRows = 6;
 inline constexpr double railInset = 12;
-// Tablets keep the phone's thumb-corner rail but have room to name each
-// building: a larger cell with the label beneath the icon.
+// Phone choices are named too. Buildings carry the name under a smaller icon;
+// the portrait flag column has room for it beside the icon. The name's height
+// follows the player's text size. At normal size all five rows of buildings fit
+// a 320 x 568 phone without scrolling; larger text takes room from the icon first.
+inline constexpr double phonePaletteCell = 88;
+inline constexpr double phonePaletteIcon = 42;
+inline constexpr double phonePaletteMinimumIcon = 30;
+inline constexpr double phonePaletteLabel = 24;
+inline constexpr double phoneFlagCell = 136;
+// Tablets keep the phone's thumb-corner rail with a larger icon above the name.
 inline constexpr double tabletPaletteCell = 84;
 inline constexpr double tabletPaletteLabel = 22;
 // Tablets show a minimap large enough to aim at, once the screen is this tall.

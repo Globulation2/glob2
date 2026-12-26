@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "GameGUITouch.h"
 #include "InGameTouchTheme.h"
+#include "MobileSafeArea.h"
 #include "ThumbSide.h"
 #include "GameGUI.h"
 #include "GameGUIInternal.h"
@@ -43,9 +44,66 @@ bool GameGUITouch::paletteRail(const MobileLayout &ui) const
 {
 	return usesHUD() && !ui.persistentPanel;
 }
-double GameGUITouch::paletteCellPoints(const MobileLayout &ui) const
+GameGUITouch::PaletteCell GameGUITouch::paletteCell(const MobileLayout &ui) const
 {
-	return ui.tablet && paletteRail(ui) ? InGameTouchTheme::tabletPaletteCell : InGameTouchTheme::paletteCell;
+	using namespace InGameTouchTheme;
+	if (!paletteRail(ui))
+		return {InGameTouchTheme::paletteCell, InGameTouchTheme::paletteCell, 0};
+	if (ui.tablet)
+		return {tabletPaletteCell, tabletPaletteCell, tabletPaletteLabel};
+	const double label = phonePaletteLabel * textGrowth(),
+				 height = std::max(phonePaletteIcon + phonePaletteLabel, phonePaletteMinimumIcon + label);
+	if (gui.displayMode != GameGUI::FLAG_VIEW)
+		return {phonePaletteCell, height, label};
+	if (ui.safe.w <= ui.safe.h)
+		return {phoneFlagCell, InGameTouchTheme::paletteCell, 0, true};
+	// Flags and zones share one landscape row, narrowed to fit. layout() asks in
+	// points and drawing in drawable units, so measure the window itself.
+	auto *gfx = globalContainer->gfx;
+	const auto insets = presentationSafeInsets(gfx);
+	const double width = gfx->getW() / gfx->logicalUnitsPerPoint() - insets.left - insets.right - railInset;
+	const double count = std::max<size_t>(1, paletteItems().size());
+	return {std::min(phonePaletteCell, (width - gap) / count - gap), height, label};
+}
+std::string GameGUITouch::choiceName(const std::string &name)
+{
+	auto *strings = Toolkit::getStringTable();
+	if (name.starts_with("zone:"))
+	{
+		const char *zones[] = {"[Forbid]", "[Guard]", "[Clear]", "[Farm]"};
+		return strings->getString(zones[std::clamp(name.back() - '0', 0, 3)]);
+	}
+	return strings->getString("[" + name.substr(0, name.find('.')) + "]");
+}
+void GameGUITouch::drawFittedLabel(ViewRect rect, const std::string &text, double textScale)
+{
+	auto *font = globalContainer->standardFont;
+	const double units = globalContainer->gfx->textUnitsPerPoint();
+	const auto fits = [&](double scale)
+	{
+		InGameTouchTheme::TextStyle style(font);
+		if (pointLines(text, rect.w, scale).size() * font->getStringHeight("Ag") * scale * units > rect.h)
+			return false;
+		// Wrapping splits a word only when it is wider than the line.
+		for (size_t at = 0; at < text.size();)
+		{
+			const auto end = std::min(text.find(' ', at), text.size());
+			if (font->getStringWidth(text.substr(at, end - at)) > rect.w / (scale * units) - 8)
+				return false;
+			at = end + 1;
+		}
+		return true;
+	};
+	// One slightly smaller line reads better than two cramped ones.
+	{
+		InGameTouchTheme::TextStyle style(font);
+		const double single = (rect.w - units) / ((font->getStringWidth(text) + 8) * units);
+		if (single < textScale && single >= textScale * .84 && font->getStringHeight("Ag") * single * units <= rect.h)
+			textScale = single;
+	}
+	while (textScale > .5 && !fits(textScale))
+		textScale -= .04;
+	drawPointLabel(rect, text, textScale);
 }
 int GameGUITouch::paletteColumns(const MobileLayout &ui) const
 {
@@ -73,15 +131,13 @@ ViewRect GameGUITouch::paletteItemRect(size_t index) const
 	if (paletteRail(ui))
 	{
 		// Row-major from the toolbox corner, opposite the selected thumb.
-		const double side = paletteCellPoints(ui);
-		const double cell = side * unit,
-					 stride = (side + InGameTouchTheme::gap) * unit,
-					 gap = InGameTouchTheme::gap * unit;
+		const auto size = paletteCell(ui);
+		const double gap = InGameTouchTheme::gap * unit, w = size.w * unit, h = size.h * unit;
 		const int row = int(index) / columns, column = int(index) % columns;
-		const double x = ThumbSide::toolboxLeft() ? content.x + gap + column * stride
-										   : content.x + content.w - gap - cell - column * stride;
-		const double y = content.y + content.h - gap - cell - row * stride + panelScroll * unit;
-		return {x, y, cell, cell};
+		const double x = ThumbSide::toolboxLeft() ? content.x + gap + column * (w + gap)
+										   : content.x + content.w - gap - w - column * (w + gap);
+		const double y = content.y + content.h - gap - h - row * (h + gap) + panelScroll * unit;
+		return {x, y, w, h};
 	}
 	const bool flags = gui.displayMode == GameGUI::FLAG_VIEW;
 	const double cell =
@@ -103,6 +159,27 @@ std::optional<GameGUITouch::PaletteItem> GameGUITouch::paletteItemAt(ViewPoint p
 			return items[i];
 	return {};
 }
+void GameGUITouch::drawZoneIcon(ViewRect box, int zone, const SDL_Rect *clip)
+{
+	auto *gfx = globalContainer->gfx;
+	zone = std::clamp(zone, 0, 3);
+	Sprite *const patterns[] = {globalContainer->areaForbidden, globalContainer->areaGuard,
+								globalContainer->areaClearing, globalContainer->areaFarm};
+	auto *pattern = patterns[zone];
+	int side = int(std::min(box.w, box.h));
+	int x = int(box.x + (box.w - side) / 2), y = int(box.y + (box.h - side) / 2);
+	const int border = std::max(1, int(std::lround(1.5 * gfx->logicalUnitsPerPoint())));
+	gfx->drawFilledRect(x, y, side, side, InGameTouchTheme::zonePreviewEdge[zone]);
+	x += border, y += border, side -= 2 * border;
+	gfx->drawFilledRect(x, y, side, side, InGameTouchTheme::zoneIconGround);
+	gfx->drawFilledRect(x, y, side, side, InGameTouchTheme::zonePreview[zone]);
+	const double factor = double(side) / pattern->getW(0);
+	gfx->setUITransform(factor, x, y, clip);
+	gfx->drawSprite(0, 0, pattern, 0);
+	gfx->setUITransform();
+	if (clip)
+		gfx->setClipRect(clip->x, clip->y, clip->w, clip->h);
+}
 void GameGUITouch::drawBuildPalette()
 {
 	auto *gfx = globalContainer->gfx;
@@ -110,9 +187,9 @@ void GameGUITouch::drawBuildPalette()
 	const auto content = panelContent();
 	const auto items = paletteItems();
 	const auto ui = layout();
-	// Tablets name each building beneath its icon; phones show the icon alone.
-	const bool labelled = ui.tablet && paletteRail(ui);
-	const double labelHeight = labelled ? InGameTouchTheme::tabletPaletteLabel * unit : 0;
+	const auto size = paletteCell(ui);
+	const bool labelled = paletteRail(ui);
+	const double labelHeight = size.label * unit;
 	SDL_Rect clip{int(content.x), int(content.y), int(content.w), int(content.h)};
 	const auto previousLabelClip = labelClip;
 	labelClip = content;
@@ -135,14 +212,26 @@ void GameGUITouch::drawBuildPalette()
             const int zone=items[i].name.back()-'0';
             const int anchor=zone==0 ? GameGUI::HighlightForbiddenZoneOnPanel : zone==1 ? GameGUI::HighlightGuardZoneOnPanel : GameGUI::HighlightClearingZoneOnPanel;
             if(gui.highlights.count(anchor)) gfx->drawRect(int(rect.x+2),int(rect.y+2),int(rect.w-4),int(rect.h-4),Color(255,220,80));
-			const std::string zones[] = {Toolkit::getStringTable()->getString("[Forbid]"),
-										 Toolkit::getStringTable()->getString("[Guard]"),
-										 Toolkit::getStringTable()->getString("[Clear]"),
-										 Toolkit::getStringTable()->getString("[Farm]")};
-			drawPointLabel(rect, zones[items[i].name.back() - '0'], labelled ? .85 : .75);
+			// Icon and name sit where a flag's do; the unnamed grid stacks them in its square.
+			const auto name = choiceName(items[i].name);
+			if (size.beside)
+			{
+				const double icon = InGameTouchTheme::paletteCell * unit;
+				drawZoneIcon({cell.x + 10 * unit, cell.y + 10 * unit, icon - 20 * unit, cell.h - 20 * unit}, zone, &clip);
+				drawFittedLabel({cell.x + icon, cell.y + 4 * unit, cell.w - icon - 4 * unit, cell.h - 8 * unit}, name, .85);
+			}
+			else
+			{
+				const double label = labelled ? labelHeight : 20 * unit, icon = cell.h - label;
+				drawZoneIcon({cell.x, cell.y + 7 * unit, cell.w, icon - 10 * unit}, zone, &clip);
+				drawFittedLabel({cell.x + 1 * unit, cell.y + icon - 3 * unit, cell.w - 2 * unit, label}, name,
+								labelled && !ui.tablet ? .8 : .72);
+			}
 			continue;
 		}
 		rect.h -= labelHeight;
+		if (size.beside)
+			rect.w = InGameTouchTheme::paletteCell * unit;
 		auto *type = BuildingCatalogView(*gui.drawnScene().buildingTypes).getByType(items[i].name.c_str(), 0, false);
 		if (type)
 		{
@@ -160,8 +249,12 @@ void GameGUITouch::drawBuildPalette()
 		if (labelled)
 		{
 			gfx->setClipRect(clip.x, clip.y, clip.w, clip.h);
-			drawPointLabel({cell.x + 1 * unit, rect.y + rect.h - 2 * unit, cell.w - 2 * unit, labelHeight},
-						   Toolkit::getStringTable()->getString("[" + items[i].name.substr(0, items[i].name.find('.')) + "]"), .72);
+			const auto name = choiceName(items[i].name);
+			if (size.beside)
+				drawFittedLabel({rect.x + rect.w, cell.y + 4 * unit, cell.w - rect.w - 4 * unit, cell.h - 8 * unit}, name, .85);
+			else
+				drawFittedLabel({cell.x + 1 * unit, rect.y + rect.h - 3 * unit, cell.w - 2 * unit, labelHeight}, name,
+								ui.tablet ? .72 : .8);
 		}
         if(type && gui.highlights.count(int(GameGUI::HighlightBuildingOnPanel)+type->shortTypeNum))
             gfx->drawRect(int(cell.x+2),int(cell.y+2),int(cell.w-4),int(cell.h-4),Color(255,220,80));
@@ -174,7 +267,7 @@ void GameGUITouch::drawBuildPalette()
 							48 * unit};
 		gfx->drawFilledRect(int(help.x), int(help.y), int(help.w), int(help.h),
 							InGameTouchTheme::paper());
-		drawPointLabel(help, Toolkit::getStringTable()->getString("[" + placement->building + "]"),
+		drawPointLabel(help, choiceName(placement->building),
 					   .9);
 	}
 }

@@ -159,8 +159,23 @@ class GameGUITouch
 	// Compact phones show the palette as a rail rising from the thumb corner;
 	// the persistent (Spacious) panel keeps its top-down grid.
 	bool paletteRail(const GAGCore::MobileLayout &ui) const;
-	// Rail cell side in points: tablets name each building beneath its icon.
-	double paletteCellPoints(const GAGCore::MobileLayout &ui) const;
+	// One choice's size in points, including its name (`ui` may be in any unit).
+	struct PaletteCell
+	{
+		double w, h;
+		double label;		// Height of the name beneath the icon; 0 when beside it.
+		bool beside = false; // The name sits to the icon's right.
+	};
+	PaletteCell paletteCell(const GAGCore::MobileLayout &ui) const;
+	// The translated name of a palette choice ("inn", "warflag.0.finished", "zone:1").
+	static std::string choiceName(const std::string &name);
+	// A name kept inside its rectangle: smaller text before clipped or split words.
+	void drawFittedLabel(GAGCore::ViewRect rect, const std::string &text, double textScale);
+	// A square patch of ground marked as the zone looks on the map, centred in `box`.
+	// `zone` is a GameGUIToolManager::ZoneType; a clip keeps scrolled choices in their panel.
+	void drawZoneIcon(GAGCore::ViewRect box, int zone, const SDL_Rect *clip = nullptr);
+	// Phones: the building or flag being placed, named above the OK/Cancel bar.
+	void drawPlacementName();
 	int paletteColumns(const GAGCore::MobileLayout &ui) const;
 	double paletteScrollSign() const;
 	std::optional<PaletteItem> paletteItemAt(GAGCore::ViewPoint point) const;
@@ -294,7 +309,7 @@ class GameGUITouch
 	struct DialLayout
 	{
 		TouchDial::Geometry geometry;
-		GAGCore::ViewRect header, chips, destroy, bounds;
+		GAGCore::ViewRect header, chips, destroy, destroyLabel, bounds;
 		bool portrait = true;
 	};
 	struct DialRegion

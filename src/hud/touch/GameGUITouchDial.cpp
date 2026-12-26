@@ -117,6 +117,10 @@ GameGUITouch::DialLayout GameGUITouch::dialLayout(const MobileLayout &ui) const
 	const double diameter = InGameTouchTheme::target;
 	out.destroy = scaled({left ? safe.x + margin : safe.x + safe.w - margin - diameter,
 		bottom - margin - diameter, diameter, diameter});
+	// Named above the circle, inside the innermost ring's hollow.
+	const double caption = 64;
+	out.destroyLabel = scaled({left ? safe.x + margin : safe.x + safe.w - margin - caption,
+		bottom - margin - diameter - 20, caption, 18});
 	out.header = scaled(head);
 	out.chips = scaled(chips);
 	out.bounds = scaled({x0, y0, x1 - x0, y1 - y0});
@@ -333,7 +337,8 @@ std::optional<GameGUITouch::DialRegion> GameGUITouch::dialRegionAt(ViewPoint poi
 	const auto regions = dialRegions();
 	if (regions.empty())
 		return std::nullopt;
-	const auto g = dialLayout(layout()).geometry;
+	const auto dial = dialLayout(layout());
+	const auto &g = dial.geometry;
 	const auto polar = TouchDial::polar(g, point);
 	std::optional<DialRegion> nearest;
 	double nearestDistance = InGameTouchTheme::target;
@@ -341,6 +346,7 @@ std::optional<GameGUITouch::DialRegion> GameGUITouch::dialRegionAt(ViewPoint poi
 	{
 		if (region.part == DialRegion::Destroy)
 		{
+			if (dial.destroyLabel.contains(point)) return region;
 			if (std::hypot(point.x - region.box.x - region.box.w / 2,
 				point.y - region.box.y - region.box.h / 2) <= region.box.w / 2) return region;
 			continue;
@@ -483,6 +489,8 @@ void GameGUITouch::drawDial()
 			const auto &box = region.box;
 			dialPainter.circle({box.x + box.w / 2, box.y + box.h / 2}, box.w / 2,
 				InGameTouchTheme::destroy(), &InGameTouchTheme::ink());
+			paintCard(dial.destroyLabel, {TouchCard::Tone::Surface, 8, false});
+			drawFittedLabel(dial.destroyLabel, Toolkit::getStringTable()->getString("[destroy]"), .8);
 			continue;
 		}
 		if (region.part == DialRegion::Chip)
@@ -503,11 +511,21 @@ void GameGUITouch::drawDial()
 			const int type = row.value;
 			dialPainter.fill(g, ring.inner, ring.outer, region.from + seam, region.to - seam, colors[type]);
 			const auto number = std::to_string(ratios[type]);
+			// Name the unit wherever its sector is long enough; the shortest
+			// sectors keep the icon and weight.
+			auto *font = globalContainer->standardFont;
+			const double textScale = .85 * gfx->textUnitsPerPoint();
+			const std::string unitName = getUnitName(type);
+			const auto roomFor = [&](const std::string &text, bool icon) {
+				return TouchDial::Painter::fits(g, ring, region.from + seam, region.to - seam, text, font, textScale, icon);
+			};
+			const std::string full = unitName + " " + number;
+			const bool named = roomFor(full, true), bare = !named && roomFor(full, false);
 			// Colored ratio sectors are bright, so use dark ink for their numbers.
 			const auto teamColor = presentationColor(b->owner().color);
-			dialPainter.label(g, ring, region.from + seam, region.to - seam, ratios[type] == 0 ? std::string{} : number,
-				globalContainer->standardFont, .85 * gfx->textUnitsPerPoint(), Color(32, 25, 35),
-				globalContainer->unitmini, type, &teamColor);
+			dialPainter.label(g, ring, region.from + seam, region.to - seam, named || bare ? full : ratios[type] == 0 ? std::string{} : number,
+				font, textScale, Color(32, 25, 35),
+				bare ? nullptr : globalContainer->unitmini, type, &teamColor);
 
 			continue;
 		}
@@ -521,7 +539,19 @@ void GameGUITouch::drawDial()
 					InGameTouchTheme::dialFill());
 			const bool level = row.kind == 2 || row.kind == 12;
 			const auto teamColor = presentationColor(b->owner().color);
-			dialPainter.label(g, ring, region.from + seam, region.to - seam, row.label,
+			auto *strings = Toolkit::getStringTable();
+			std::string text = row.label;
+			// Say what a bare number or Low/Normal/High is about when it fits.
+			std::string worded;
+			if (level)
+				worded = GAGCore::FormattableString(strings->getString("[Level %0]")).arg(row.value + 1);
+			else if (row.kind == 7 && row.selected)
+				worded = std::string(strings->getString("[priority]")) + ": " +
+					(row.value == 0 ? std::string(strings->getString("[Normal]")) : row.label);
+			if (!worded.empty() && TouchDial::Painter::fits(g, ring, region.from + seam, region.to - seam, worded,
+					globalContainer->standardFont, .95 * gfx->textUnitsPerPoint(), level))
+				text = worded;
+			dialPainter.label(g, ring, region.from + seam, region.to - seam, text,
 				globalContainer->standardFont, .95 * gfx->textUnitsPerPoint(),
 				row.selected ? Color(32, 25, 35) : InGameTouchTheme::ink(),
 				level ? globalContainer->unitmini : nullptr, row.kind == 2 ? WARRIOR : WORKER,
@@ -557,7 +587,10 @@ void GameGUITouch::drawDial()
 		{
 			const auto teamColor = presentationColor(b->owner().color);
 			const auto counts = std::to_string(b->state().working.count) + " / " + std::to_string(current);
-			dialPainter.label(g, ring, region.from + seam, region.to - seam, counts,
+			const auto worded = std::string(Toolkit::getStringTable()->getString("[stat band workers]")) + " " + counts;
+			const bool fits = TouchDial::Painter::fits(g, ring, region.from + seam, region.to - seam, worded,
+				globalContainer->standardFont, gfx->textUnitsPerPoint(), true);
+			dialPainter.label(g, ring, region.from + seam, region.to - seam, fits ? worded : counts,
 				globalContainer->standardFont, 1.0 * gfx->textUnitsPerPoint(), Color(255, 239, 204),
 				globalContainer->unitmini, WORKER, &teamColor);
 			continue;

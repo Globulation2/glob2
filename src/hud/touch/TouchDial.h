@@ -63,6 +63,9 @@ public:
 	//! Smooth circular button, with the same display-density cache as sectors.
 	void circle(GAGCore::ViewPoint center, double radius, const GAGCore::Color &color,
 		const GAGCore::Color *trashInk = nullptr);
+	//! Whether label() would draw this at no less than `readable` of its text scale.
+	static bool fits(const Geometry &geometry, const Ring &ring, double from, double to,
+		const std::string &text, GAGCore::Font *font, double textScale, bool icon = false, double readable = .8);
 	//! Curved, upright text and icons fitted inside an annular button.
 	void label(const Geometry &geometry, const Ring &ring, double from, double to,
 		const std::string &text, GAGCore::Font *font, double textScale, const GAGCore::Color &color,

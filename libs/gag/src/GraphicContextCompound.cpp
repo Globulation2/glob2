@@ -568,7 +568,10 @@ SpriteDrawBatch::~SpriteDrawBatch() noexcept(false)
             // that leaves it, which drew the far edge's texels along the near
             // edge. A clamped end keeps the bias for every interior tie.
             const bool portable = renderer == portableRenderer.get();
-            const float tie = portable && !nearestTiesUnbiased ? -0.00141421356f : 0.f;
+            // SDL's software renderer needs no bias, as it already takes the lower
+            // texel, and would truncate a biased far edge: the last row and column
+            // of every image went missing, such as the tails of g and p.
+            const float tie = portable && !nearestTiesUnbiased && !renderer->truncatesQuads() ? -0.00141421356f : 0.f;
             const auto coordinate = [tie](int texel, int size)
             { return std::clamp((float(texel) + tie) / size, 0.f, 1.f); };
             const float u0 = coordinate(sx, pixels->w), v0 = coordinate(sy, pixels->h);

@@ -834,11 +834,12 @@ void TrueTypeFont::drawString(DrawableSurface *surface, int x, int y, int w, con
 	if (data == NULL)
 		return;
 	DrawableSurface *s = data->s;
-	const auto [dw, dh] = glyphDrawSize(data->drawW, data->drawH, renderScale, scaled,
+	const auto glyphSize = glyphDrawSize(data->drawW, data->drawH, renderScale, scaled,
 		scaled ? _gc->textRenderScale() : 1.f,
 		scaled && _gc->isNativeDesktop() ? float(_gc->getDrawableW()) / _gc->getW() : 1.f,
 		scaled && _gc->isNativeDesktop() ? float(_gc->getDrawableH()) / _gc->getH() : 1.f,
 		data->authoredDrawWidth ? data->w : -1);
+	const auto [dw, dh] = scaled ? _gc->wholePixelSize(glyphSize) : glyphSize;
 
 	// render
 	if (w)
@@ -871,11 +872,12 @@ void TrueTypeFont::drawString(DrawableSurface *surface, float x, float y, float 
 	if (data == NULL)
 		return;
 	DrawableSurface *s = data->s;
-	const auto [dw, dh] = glyphDrawSize(data->drawW, data->drawH, renderScale, scaled,
+	const auto glyphSize = glyphDrawSize(data->drawW, data->drawH, renderScale, scaled,
 		scaled ? _gc->textRenderScale() : 1.f,
 		scaled && _gc->isNativeDesktop() ? float(_gc->getDrawableW()) / _gc->getW() : 1.f,
 		scaled && _gc->isNativeDesktop() ? float(_gc->getDrawableH()) / _gc->getH() : 1.f,
 		data->authoredDrawWidth ? data->w : -1);
+	const auto [dw, dh] = scaled ? _gc->wholePixelSize(glyphSize) : glyphSize;
 
 	// render
 	if (w != 0.0f)
