@@ -221,9 +221,17 @@ void main() {
     ivec4 self = seamGeometry[dominant], adjacent = seamGeometry[neighbor];
     ivec4 fringe = seamFringe[neighbor];
     int margin = int(coverage.w), shade = 256, tintAmount = 0;
-    if (neighbor != dominant) {
+    if (neighbor != dominant && surfShape[dominant].x > 0 && sunken[neighbor].x != 0) {
+        // A liquid beside a pit is held in by a rim of the pit's rock
+        // (retained, rimColor and the Rim constants in TerrainCompositor.cpp).
+        if (margin < 2304) shade = 256 - 120 * (2304 - margin) / 2304;
+        if (margin < 1536) tintAmount = margin < 1152 ? 256 : 256 * (1536 - margin) / 384;
+        int wall = sunken[neighbor].w;
+        fringe.yzw = min(ivec3(255), ivec3((wall >> 16) & 255, (wall >> 8) & 255, wall & 255) * 5 / 4);
+    } else if (neighbor != dominant) {
         if (adjacent.y != 0 && adjacent.x > self.x && margin < adjacent.z)
             shade = 256 - adjacent.y * (adjacent.z - margin) / adjacent.z;
+        // Two sunken materials share one pit: no lip runs between them.
         if (adjacent.w != 0 && margin < fringe.x && !(sunken[dominant].x != 0 && sunken[neighbor].x != 0))
             tintAmount = adjacent.w * (fringe.x - margin) / fringe.x;
     }
@@ -233,7 +241,8 @@ void main() {
     // legacy fringe overflow may carry into neighboring channels or alpha.
     value += (uvec3(fringe.yzw) - value) * uint(tintAmount) / 256u;
     bool surfSelf = surfShape[dominant].x > 0, surfOther = surfShape[neighbor].x > 0;
-    if (surfSelf != surfOther) {
+    // No surf at a pit's edge (surfReaches).
+    if (surfSelf != surfOther && sunken[dominant].x == 0 && sunken[neighbor].x == 0) {
         // Q8 world pixels of the sample centre, as the coverage samples it.
         int size = int(params.x);
         ivec2 world = surfPlace.xy + (2 * pixel + 1) * 4096 / size;

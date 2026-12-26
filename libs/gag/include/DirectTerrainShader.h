@@ -323,9 +323,16 @@ vec3 contact(vec4 indices, vec3 edge, vec3 color) {
     int neighbor = int(edge.z);
     if (dominant == neighbor)
         return color;
+    float margin = edge.x;
+    // A liquid beside a pit is held in by a rim of the pit's rock (retained,
+    // rimColor and the Rim constants in TerrainCompositor.cpp).
+    if (variantRecord(indices[dominant], 1.0).x > 0.0 && variantRecord(indices[neighbor], 8.0).x > 0.0) {
+        if (margin < 2304.0) color *= 1.0 - 120.0 * (2304.0 - margin) / (256.0 * 2304.0);
+        vec3 rim = min(variantRecord(indices[neighbor], 9.0).rgb * 1.25, vec3(255.0)) / 255.0;
+        return mix(color, rim, clamp((1536.0 - margin) / 384.0, 0.0, 1.0));
+    }
     vec4 adjacent = variantRecord(indices[neighbor], 5.0);
     float selfHeight = variantRecord(indices[dominant], 5.0).x;
-    float margin = edge.x;
     if (adjacent.x > selfHeight && margin < adjacent.z)
         color *= 1.0 - adjacent.y * (adjacent.z - margin) / (256.0 * adjacent.z);
     vec4 fringe = variantRecord(indices[neighbor], 6.0);
@@ -365,6 +372,9 @@ vec3 surf(vec4 indices, vec2 uv, vec3 edge, vec3 color) {
     vec4 other = variantRecord(indices[neighbor], 1.0);
     bool liquidSide = shape.x > 0.0;
     if (liquidSide == (other.x > 0.0))
+        return color;
+    // No surf at a pit's edge (surfReaches in TerrainCompositor.cpp).
+    if (variantRecord(indices[dominant], 8.0).x > 0.0 || variantRecord(indices[neighbor], 8.0).x > 0.0)
         return color;
     float index = liquidSide ? indices[dominant] : indices[neighbor];
     if (!liquidSide)

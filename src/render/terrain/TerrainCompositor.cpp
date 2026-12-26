@@ -2313,12 +2313,38 @@ struct SampleWeights
 		weight[largest] = rest;
 	}
 };
-// The seam shade and fringe tint of a sample (see composePixels).
+// A liquid beside a pit is held in by a rim of the pit's rock: without one it
+// would read as spilling over the edge.
+bool retained(const Material &dominant, const Material &neighbor)
+{
+	return dominant.surf.period > 0 && neighbor.seam.wall > 0;
+}
+// The retaining rim, in Q8 pixels from the pit's edge: solid rock to RimCore,
+// fading into the liquid by RimWidth, and shading the liquid to RimShadow.
+constexpr int RimCore = 1152, RimWidth = 1536, RimShadow = 2304, RimShade = 120;
+// The rim's colour: the lit top of the pit's wall rock.
+std::array<unsigned char, 3> rimColor(const Seam &pit)
+{
+	std::array<unsigned char, 3> color;
+	for (int k = 0; k < 3; ++k)
+		color[k] = static_cast<unsigned char>(std::min(255, pit.wallColor[k] * 5 / 4));
+	return color;
+}
+// The seam shade and tint of a sample (see composePixels). The tint is toward
+// the neighbour's fringe colour, or toward rimColor where the sample is retained.
 std::pair<int, int> seamTone(const Material &dominant, const Material &neighbor, int margin)
 {
 	const auto &self = dominant.seam;
 	const auto &other = neighbor.seam;
 	int shade = 256, tint = 0;
+	if (retained(dominant, neighbor))
+	{
+		if (margin < RimShadow)
+			shade = 256 - RimShade * (RimShadow - margin) / RimShadow;
+		if (margin < RimWidth)
+			tint = margin < RimCore ? 256 : 256 * (RimWidth - margin) / (RimWidth - RimCore);
+		return {shade, tint};
+	}
 	// Connected canopies supply their own raised edge and contact shadow.
 	// Casting again from the rough undergrowth contour makes teeth and
 	// hairlines protrude beyond the foliage.
@@ -2436,10 +2462,12 @@ void sunkenTone(const Seam &seam, int up, int left, int x, int margin, unsigned 
 	for (int k = 0; k < 3; ++k)
 		rgb[k] = rgb[k] * unsigned(tone) >> 8;
 }
+// A liquid washes onto level ground only: at a pit's edge it has no beach to
+// break on and simply ends.
 bool surfReaches(const Material &dominant, const Material &neighbor, int margin)
 {
 	const bool surfSide = dominant.surf.period > 0;
-	return surfSide != (neighbor.surf.period > 0) &&
+	return surfSide != (neighbor.surf.period > 0) && !dominant.seam.wall && !neighbor.seam.wall &&
 		margin < surfReach(surfSide ? dominant.surf : neighbor.surf, surfSide);
 }
 // animatedSamples entries: the sample index, then flags.
@@ -2669,7 +2697,8 @@ void Compositor::composePixels(const Catalog &definitions, const StoneMaps &ston
 		int shade = 256, tint = 0;
 		if (dominantSlot != neighborSlot)
 			std::tie(shade, tint) = seamTone(dominantMaterial, neighborMaterial, margin);
-		const auto &fringe = neighborMaterial.seam.fringeColor;
+		const auto fringe = retained(dominantMaterial, neighborMaterial) ? rimColor(neighborMaterial.seam)
+			: neighborMaterial.seam.fringeColor;
 		unsigned value[3];
 		for (int k = 0; k < 3; ++k)
 		{

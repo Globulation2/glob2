@@ -420,7 +420,10 @@ one-tile fissure reads as a slot instead of a strip of rock. Two sunken
 materials share one pit: no wall, fringe or overhang shade runs between them.
 Give a sunken material a pale `fringe` instead of a cast, about five pixels
 wide and well over half strength, so the grass gives way to a worn earth edge
-before the drop.
+before the drop. A liquid beside a pit gets neither the lip nor surf (it has
+no beach to break on): it is held in by a rim of the pit's wall rock about six
+pixels wide, with a soft shade on the liquid inside it (`retained` and
+`rimColor` in `TerrainCompositor.cpp`, mirrored in both shaders).
 
 Each cell corner carries its depth below the rim straight above and its
 distance from the rim to its left (`Recipe::drop` and `Recipe::reach`, from

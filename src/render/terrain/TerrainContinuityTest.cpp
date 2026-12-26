@@ -317,6 +317,7 @@ TEST_SUITE("TerrainContinuity")
 		fill(3, 20, 12, 20, CHASM);      // a slot one vertex tall,
 		fill(18, 4, 21, 12, VOID_HOLE);  // and a hole beside a chasm.
 		fill(22, 4, 25, 12, CHASM);
+		fill(5, 15, 8, 17, WATER);       // Water against the wide pit's near rim.
 		for (int x = 16; x <= 27; ++x)   // A rim climbing a row every two columns.
 			fill(x, 22 + (27 - x) / 2, x, 30, CHASM);
 		SceneMap scene;
@@ -415,6 +416,37 @@ TEST_SUITE("TerrainContinuity")
 			}
 		CAPTURE(across); CAPTURE(within);
 		CHECK(across <= within * 1.5 + 100);
+		// Water beside the pit (its edge is at y = 464) is held in by a rim of
+		// the pit's rock, redder than it is blue, with no foam or beach.
+		const auto channel = [&](int x, int y, int shift)
+		{
+			const auto pixel = reinterpret_cast<const std::uint32_t *>(
+				static_cast<const std::uint8_t *>(surface->pixels) + std::size_t(y) * surface->pitch)[x];
+			return int(pixel >> shift & 255);
+		};
+		int rimRows = 0, brightestRim = 0;
+		for (int y = 456; y < 480; ++y)
+		{
+			int red = 0, blue = 0;
+			for (int x = 180; x < 240; ++x)
+			{
+				red += channel(x, y, 16);
+				blue += channel(x, y, 0);
+				brightestRim = std::max(brightestRim, luma(x, y));
+			}
+			rimRows += red > blue && red > 60 * 60;
+		}
+		CAPTURE(rimRows); CAPTURE(brightestRim);
+		CHECK(rimRows >= 3);
+		CHECK(rimRows <= 9);
+		CHECK(brightestRim < 170);
+		int waterRed = 0, waterBlue = 0;
+		for (int x = 180; x < 240; ++x)
+		{
+			waterRed += channel(x, 505, 16);
+			waterBlue += channel(x, 505, 0);
+		}
+		CHECK(waterBlue > waterRed + 60 * 40);
 		// Under the stepped rim the wall's foot is a straight line: it rises 16
 		// pixels a column, and no pixel column strays far from that line.
 		const auto foot = [&](int x)
