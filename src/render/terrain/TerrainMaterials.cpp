@@ -432,7 +432,7 @@ Catalog Catalog::parse(const nlohmann::json &j)
 				integerInRange(s.value("fringe_width_q8", nlohmann::json(0)), 0, 2048);
 			if (s.contains("fringe"))
 				v.seam.fringeColor = rgbColor(s.at("fringe"));
-			v.seam.wall = integerInRange(s.value("wall_q8", nlohmann::json(0)), 0, (DropCap - 1) * 8192);
+			v.seam.wall = integerInRange(s.value("wall_q8", nlohmann::json(0)), 0, MaxWall);
 			v.seam.abyss = integerInRange(s.value("abyss_q8", nlohmann::json(256)), 0, 256);
 			if (s.contains("wall"))
 				v.seam.wallColor = rgbColor(s.at("wall"));

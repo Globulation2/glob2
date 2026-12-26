@@ -88,6 +88,8 @@ struct WeightedComposeData
     std::uint32_t shoreCalm=0;
     // Drop of the cell's sunken corners (Recipe::drop), packed the same way.
     std::uint32_t drop=0;
+    // Their distances from the rim to the left (Recipe::reach).
+    std::uint32_t reach=0;
     std::uint32_t paletteCount=0,compositionSize=32,reductionDivisor=1;
     std::shared_ptr<const CoverageData> coverage;
     SDL_Rect targetRect{}; // Target pixels, top-left origin.
@@ -112,7 +114,7 @@ inline std::array<std::int32_t,56> surfUniforms(const WeightedComposeData &data)
     return values;
 }
 // Sunken uniforms in manifest order: sunken[4], one ivec4 per palette slot
-// (wall, abyss, wall luma, packed wall colour), then sunkenDrop.
+// (wall, abyss, wall luma, packed wall colour), then sunkenDrop (drop, reach).
 inline std::array<std::int32_t,20> sunkenUniforms(const WeightedComposeData &data)
 {
     std::array<std::int32_t,20> values{};
@@ -121,7 +123,7 @@ inline std::array<std::int32_t,20> sunkenUniforms(const WeightedComposeData &dat
         values[slot*4]=seam.wall;values[slot*4+1]=seam.abyss;values[slot*4+2]=seam.wallLuma;
         values[slot*4+3]=std::int32_t(seam.wallColor[0])<<16|std::int32_t(seam.wallColor[1])<<8|seam.wallColor[2];
     }
-    values[16]=std::int32_t(data.drop);
+    values[16]=std::int32_t(data.drop);values[17]=std::int32_t(data.reach);
     return values;
 }
 // An RGBA8 device texture its owner writes in place, with no CPU copy of its

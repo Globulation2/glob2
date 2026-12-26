@@ -20,7 +20,7 @@ from terrain_core import (
 
 
 @recipe(name="chasm", group="void", label="Chasm", profile="crisp", border_class="cut",
-        seam={"height": 8, "fringe": [150, 128, 96], "fringe_q8": 108, "fringe_width_q8": 820,
+        seam={"height": 8, "fringe": [172, 150, 112], "fringe_q8": 184, "fringe_width_q8": 1408,
               "wall_q8": 11264, "abyss_q8": 14},
         palette={"dark": (26, 20, 24), "mid": (46, 38, 42), "light": (74, 64, 66), "floor": (6, 4, 8)},
         style=Style(luma=40, std=9, grain_max=8), periodic=True, grid=8, blocks=4,

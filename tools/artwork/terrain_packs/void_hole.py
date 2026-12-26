@@ -8,8 +8,8 @@ from terrain_core import RECIPES, Style, blend_fields, fbm, normalize_like, ramp
 
 
 @recipe(name="void_hole", group="void", label="Hole", profile="crisp", border_class="cut",
-        seam={"height": 8, "fringe": [150, 128, 96], "fringe_q8": 108, "fringe_width_q8": 820,
-              "wall_q8": 11264, "wall_luma": 10, "abyss_q8": 256},
+        seam={"height": 8, "fringe": [172, 150, 112], "fringe_q8": 184, "fringe_width_q8": 1408,
+              "wall_q8": 11264, "wall_luma": 10, "wall": [86, 82, 98], "abyss_q8": 256},
         palette={"dark": (6, 6, 10), "mid": (10, 10, 14), "light": (14, 14, 20)},
         style=Style(luma=10, std=2, grain_max=3), periodic=True, grid=8, blocks=4,
         preview=(28, 24, 36), minimap=(16, 14, 22))

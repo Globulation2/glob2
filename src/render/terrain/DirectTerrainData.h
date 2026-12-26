@@ -41,8 +41,9 @@ struct DirectTerrainData
     // margin in the low 12 bits and two palette selectors in the high bits.
     std::vector<Uint16> edges;
     std::vector<Record> variants;
-    // Per cell, one byte a corner: shore calm in the high five bits and the
-    // corner's drop (Recipe::drop) as a code in the low three.
+    // Per cell, one byte a corner: its shore calm halved, or for a sunken
+    // corner 128, 64 when calmed, then its drop in four bits and its reach
+    // in two (Recipe::drop, Recipe::reach).
     std::vector<Pixel> calm;
     static Pixel packCalm(const TerrainVisual::Recipe &);
     int artHeight, coverageHeight, variantHeight;

@@ -317,6 +317,8 @@ TEST_SUITE("TerrainContinuity")
 		fill(3, 20, 12, 20, CHASM);      // a slot one vertex tall,
 		fill(18, 4, 21, 12, VOID_HOLE);  // and a hole beside a chasm.
 		fill(22, 4, 25, 12, CHASM);
+		for (int x = 16; x <= 27; ++x)   // A rim climbing a row every two columns.
+			fill(x, 22 + (27 - x) / 2, x, 30, CHASM);
 		SceneMap scene;
 		glob2test::observeMap(map, scene);
 		constexpr int n = 32;
@@ -335,6 +337,26 @@ TEST_SUITE("TerrainContinuity")
 				compositor.compose(recipe, surface, x * n, y * n, 1);
 			}
 		CHECK(sunkenCells > 150);
+		// Corner depths and reaches in eighths (Recipe::drop, Recipe::reach),
+		// for the cell's vertices in row-major order.
+		using Corners = std::array<std::uint8_t, 4>;
+		// A straight rim: half a row down, then a row more each row, alike in
+		// the pit's outermost column and its interior.
+		CHECK(compositor.describe(scene, 3, 5).drop == Corners{12, 12, 20, 20});
+		CHECK(compositor.describe(scene, 7, 5).drop == Corners{12, 12, 20, 20});
+		CHECK(compositor.describe(scene, 7, 7).drop == Corners{28, 28, 28, 28});
+		CHECK(compositor.describe(scene, 3, 5).reach == Corners{4, 12, 4, 12});
+		CHECK(compositor.describe(scene, 7, 5).reach == Corners{28, 28, 28, 28});
+		// Under the island the depth starts again; the columns beside it keep theirs.
+		CHECK(compositor.describe(scene, 9, 10).drop == Corners{4, 28, 12, 28});
+		CHECK(compositor.describe(scene, 9, 10).reach == Corners{28, 28, 28, 28});
+		CHECK(compositor.describe(scene, 10, 9).reach == Corners{4, 12, 28, 28});
+		// A slot one vertex tall is stretched to a row and a half.
+		CHECK(compositor.describe(scene, 5, 20).drop == Corners{12, 12, 0, 0});
+		// Under the stepped rim each depth is the mean of its column and the
+		// two beside it (20 and 12 unsmoothed here).
+		CHECK(compositor.describe(scene, 21, 26).drop[0] == 14);
+		CHECK(compositor.describe(scene, 21, 26).drop[1] == 18);
 		// Cell (x, y) spans the vertices x..x+1, so vertex v sits at pixel 32 v.
 		const auto luma = [&](int x, int y)
 		{
@@ -393,5 +415,25 @@ TEST_SUITE("TerrainContinuity")
 			}
 		CAPTURE(across); CAPTURE(within);
 		CHECK(across <= within * 1.5 + 100);
+		// Under the stepped rim the wall's foot is a straight line: it rises 16
+		// pixels a column, and no pixel column strays far from that line.
+		const auto foot = [&](int x)
+		{
+			int y = 30 * 32;
+			while (y > 20 * 32 && luma(x, y) < 14)
+				--y;
+			return y;
+		};
+		int low = 1 << 20, high = -(1 << 20);
+		for (int x = 19 * 32; x < 25 * 32; ++x)
+		{
+			const int offset = 2 * foot(x) + x; // Constant along a foot of slope one half.
+			low = std::min(low, offset);
+			high = std::max(high, offset);
+		}
+		CAPTURE(low); CAPTURE(high);
+		CHECK(foot(22 * 32) > 22 * 32);
+		CHECK(foot(22 * 32) < 28 * 32);
+		CHECK(high - low <= 20); // Ten pixels; a foot stepping with the rim strays 32.
 	}
 }

@@ -221,6 +221,7 @@ class GpuTerrainPageCache
             data->surfOriginX=recipe.x*8192;data->surfOriginY=recipe.y*8192;data->surfTime=compositor.surfTime();
             for(unsigned k=0;k<4;++k)data->shoreCalm|=std::uint32_t(recipe.calm[k])<<(8*k);
             for(unsigned k=0;k<4;++k)data->drop|=std::uint32_t(recipe.drop[k])<<(8*k);
+            for(unsigned k=0;k<4;++k)data->reach|=std::uint32_t(recipe.reach[k])<<(8*k);
             DrawPacket packet;packet.kind=DrawPacket::Kind::WeightedCompose;packet.blend=DrawPacket::Blend::Opaque;
             packet.weightedCompose=std::move(data);packets.push_back(std::move(packet));
         }

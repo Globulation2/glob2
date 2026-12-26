@@ -80,9 +80,16 @@ struct Seam
 	std::array<unsigned char, 3> wallColor{100, 76, 72};
 	int wallLuma = 40;
 };
-// Rows a sunken corner may lie below its rim before it counts as open depth
-// (Recipe::drop). Bounds the wall height to (DropCap - 1) cells.
+// Vertices a sunken corner is followed toward its rim before it counts as open
+// depth, and the deepest Recipe::drop that gives, in eighths of a row: the
+// corner lies half a row past the rim's vertex. Recipe::drop and
+// Recipe::reach pack into bit fields this wide (DirectTerrainData::packCalm).
 constexpr int DropCap = 4;
+constexpr int MaxDrop = 8 * DropCap - 4;
+// The tallest wall (Seam::wall), a row and a half in Q8 pixels: it must end
+// above the deepest corner for the floor beyond it to reach its full tone,
+// and the depths of shallow pits (Compositor::describeDrop) are set for it.
+constexpr int MaxWall = 12288;
 // Animated shoreline where a liquid ("surf") material meets any material
 // without surf: lighter shallows on the liquid side, a darker wet band on the
 // land side, and a foam line that washes up the land and back. Widths and reach
@@ -373,11 +380,17 @@ struct Recipe
 	// Q8 shore calm of each corner (see shoreCalm), zero away from land.
 	std::array<std::uint8_t, 4> calm{};
 	bool calmed() const { return calm != std::array<std::uint8_t, 4>{}; }
-	// Sunken corners (Seam::wall): vertex rows up to the first level vertex
-	// straight above, 1..DropCap; zero for a level corner. Interpolated per
-	// sample (dropAt), it places the wall's foot alike in neighbouring cells.
+	// Depth of each sunken corner (Seam::wall) below the rim straight above,
+	// in eighths of a row: an even number from 4 to MaxDrop, which also stands
+	// for anything deeper; zero for a level corner (Compositor::describeDrop).
+	// Interpolated per sample (dropAt), it places the wall's foot alike in
+	// neighbouring cells.
 	std::array<std::uint8_t, 4> drop{};
 	bool sunken() const { return drop != std::array<std::uint8_t, 4>{}; }
+	// Distance of each sunken corner from the rim straight to its left, in
+	// eighths of a column (4, 12, 20 or 28), zero for level corners: the left
+	// rim's shadow falls that far into the pit.
+	std::array<std::uint8_t, 4> reach{};
 	// Whole-stone path edges (see TerrainStones.h). Each layer is one laid
 	// stone path whose stones reach this cell: ground is the land a dropped
 	// stone reveals, and kept holds, for this cell and its eight neighbours in
@@ -404,18 +417,16 @@ struct Recipe
 	static constexpr unsigned MaxHalo = 3;
 	std::uint8_t haloCount = 0;
 	std::array<MaterialId, MaxHalo> halo{};
-	// One material fills the whole cell: its corners agree and no stone
-	// border reaches it.
-	// Its corners agree and nothing reaches it: no coverage is needed, though a
-	// sunken cell still tones its one material per sample.
+	// One material covers the whole cell: its corners agree and no stone
+	// border or halo reaches it, so it needs no coverage.
 	bool flat() const
 	{
 		return !stones && !haloCount && corners[1] == corners[0] && corners[2] == corners[0] && corners[3] == corners[0];
 	}
-	bool uniform() const
-	{
-		return !stones && !haloCount && !sunken() && corners[1] == corners[0] && corners[2] == corners[0] && corners[3] == corners[0];
-	}
+	// A flat cell that is also drawn as its texture alone. A sunken cell is
+	// not: every sample is toned by its depth (sunkenTone), so it composes as
+	// a mixed cell even deep inside a pit.
+	bool uniform() const { return flat() && !sunken(); }
 	// The distinct materials the cell may draw, in palette order: its corners,
 	// then each stone layer's material and ground. Returns the count.
 	unsigned palette(std::array<MaterialId, 4> &out) const

@@ -125,7 +125,9 @@ void DirectTerrainData::appendRecords(std::vector<Record> &variants, const Terra
         Uint16(material.shoreCalm ? 256 - TerrainVisual::ShoreCalmContrastQ8 : 0)});
     variants.push_back({Uint16(seam.wall), Uint16(seam.abyss), Uint16(seam.wallLuma), 0});
     variants.push_back({seam.wallColor[0], seam.wallColor[1], seam.wallColor[2], 0});
-    variants.resize(variants.size() + VariantRecords - 10); // Spare records.
+    static constexpr unsigned UsedRecords = 10;
+    static_assert(UsedRecords <= VariantRecords);
+    variants.resize(variants.size() + VariantRecords - UsedRecords); // Spare records.
 }
 
 DirectTerrainData::Pixel DirectTerrainData::packCalm(const TerrainVisual::Recipe &recipe)
@@ -133,11 +135,16 @@ DirectTerrainData::Pixel DirectTerrainData::packCalm(const TerrainVisual::Recipe
     Pixel packed;
     for (unsigned k = 0; k < 4; ++k)
     {
-        // The six depths describeDrop produces, as codes 1 to 6.
-        unsigned code = 0;
-        for (const unsigned depth : {4u, 6u, 12u, 18u, 20u, 28u})
-            code += recipe.drop[k] >= depth;
-        packed[k] = Uint8((recipe.calm[k] * 31 + 127) / 255 << 3 | code);
+        if (!recipe.drop[k])
+        {
+            packed[k] = Uint8(recipe.calm[k] / 2); // Seven bits: the top one marks a sunken corner.
+            continue;
+        }
+        // A sunken corner is land: its calm is all or nothing. Its drop, an
+        // even number of eighths from 4 to 28, takes four bits and its reach
+        // (4, 12, 20 or 28) two; `main` in DirectTerrainShader.h decodes them.
+        static_assert(TerrainVisual::MaxDrop == 28, "Recipe::drop and reach no longer fit their bit fields");
+        packed[k] = Uint8(128 | (recipe.calm[k] ? 64 : 0) | (recipe.drop[k] - 2) / 2 << 2 | (recipe.reach[k] - 4) / 8);
     }
     return packed;
 }
