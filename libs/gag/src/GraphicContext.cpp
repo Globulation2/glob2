@@ -630,6 +630,19 @@ int GraphicContext::maximumTextureSize() const
 		ownsSurface = false;
 	}
 
+	std::pair<float, float> GraphicContext::wholePixelSize(std::pair<float, float> size)
+	{
+		if (!renderer || renderer != portableRenderer.get() || !renderer->truncatesQuads() || offscreenPass)
+			return size;
+		// textRenderScale() assumes one exact scale; the presented axes are each
+		// rounded. Correct for that, then add a fiftieth of a pixel so that
+		// rounding cannot leave 12.9999 pixels to be cut to 12.
+		const auto output = renderer->outputScale();
+		const float transform = uiTransformActive ? uiTransformScale : 1.f, assumed = textRenderScale();
+		const float x = output.x * transform, y = output.y * transform;
+		return {(size.first * assumed + .02f) / x, (size.second * assumed + .02f) / y};
+	}
+
 	float GraphicContext::drawableScale(void)
 	{
 		if (!drawableW || !sdlsurface)

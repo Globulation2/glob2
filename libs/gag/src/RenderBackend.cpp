@@ -612,6 +612,18 @@ class SDLRenderBackend final : public RenderBackend
 		reset();
 		SDL_DestroyRenderer(renderer);
 	}
+	bool truncatesQuads() const override { return softwareRenderer; }
+	SDL_FPoint outputScale() const override
+	{
+		int width = 0, height = 0;
+		SDL_RendererLogicalPresentation mode = SDL_LOGICAL_PRESENTATION_DISABLED;
+		SDL_FRect shown{};
+		if (SDL_GetRenderLogicalPresentation(renderer, &width, &height, &mode) &&
+			mode != SDL_LOGICAL_PRESENTATION_DISABLED && width > 0 && height > 0 &&
+			SDL_GetRenderLogicalPresentationRect(renderer, &shown) && shown.w > 0 && shown.h > 0)
+			return {shown.w / width, shown.h / height};
+		return {nativeX, nativeY};
+	}
 	int maximumTextureSize() const override
 	{
 		// Fixed for the renderer's lifetime; callers ask on every sprite draw.

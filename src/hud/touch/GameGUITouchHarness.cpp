@@ -4,6 +4,7 @@
 #include "Map.h"
 #include "sim/snapshot/SnapshotStore.h"
 #include "tutorial/TutorialGuidance.h"
+#include <optional>
 #include <Environment.h>
 #include "HeadlessGlobals.h"
 #include "DrawFixtures.h"
@@ -2044,6 +2045,184 @@ class GameGUITouchHarness
 		strings->setLang(strings->getLangCode("ur"));
 	}
 
+	// Letters with tails (g, p, y) must reach the screen whole at every label
+	// size and output density, not only fit their button.
+	static void labelDescenders(bool exactPixels)
+	{
+		glob2test::ScopedEnvironment mobile("GLOB2_MOBILE_UI", "1");
+		GameGUI gui;
+		auto map = Engine::loadMapHeader("maps/balanced.map");
+		GameHeader players;
+		players.setNumberOfPlayers(1);
+		players.getBasePlayer(0) = BasePlayer(0, "Label letters", 0, BasePlayer::P_LOCAL);
+		require(gui.loadFromHeaders(map, players, true, true), "Label letters fixture loads");
+		auto *gfx = globalContainer->gfx;
+		struct Rows { int top = -1, bottom = -1; };
+		const auto inkRows = [](SDL_Surface *surface, SDL_Rect area) {
+			Rows rows;
+			Uint8 r0 = 0, g0 = 0, b0 = 0, a0 = 0;
+			SDL_ReadSurfacePixel(surface, area.x, area.y, &r0, &g0, &b0, &a0);
+			for (int y = area.y; y < area.y + area.h; ++y)
+				for (int x = area.x; x < area.x + area.w; ++x)
+				{
+					Uint8 r = 0, g = 0, b = 0, a = 0;
+					SDL_ReadSurfacePixel(surface, x, y, &r, &g, &b, &a);
+					if (std::abs(int(g) - int(g0)) < 60) continue;
+					if (rows.top < 0) rows.top = y;
+					rows.bottom = y + 1;
+					break;
+				}
+			return rows;
+		};
+		for (const int logicalWidth : {390, 800})
+		{
+			gfx->setResponsiveViewport(true, logicalWidth, logicalWidth == 390 ? 844 : 600);
+			const double unit = gfx->logicalUnitsPerPoint();
+			// Small letters lose the most to a dropped row. Cover standard-density
+			// pixel sizes too when this host's display is a high-density one.
+			const double pixelsPerPoint = std::max(1., unit * gfx->getRasterScale());
+			for (const double pixelScale : {1., pixelsPerPoint})
+			for (const double size : {.72, .8, .85, .86, .9, 1.0, 1.15})
+			{
+				const double scale = size / pixelScale;
+				const GAGCore::ViewRect capital{20 * unit, 40 * unit, 60 * unit, 40 * unit},
+					tail{120 * unit, 40 * unit, 60 * unit, 40 * unit};
+				gfx->setClipRect();
+				gfx->drawFilledRect(0, 0, gfx->getW(), gfx->getH(), GAGCore::Color(20, 15, 30));
+				gui.touch->drawPointLabel(capital, "F", scale);
+				gui.touch->drawPointLabel(tail, "g", scale);
+				const auto file = glob2test::profileDir() / "descenders.bmp";
+				std::filesystem::remove(file);
+				gfx->printScreen(file.filename().string());
+				gfx->nextFrame();
+				std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> pixels(SDL_LoadBMP(file.string().c_str()), SDL_DestroySurface);
+				REQUIRE(pixels);
+				const double density = double(pixels->w) / gfx->getW();
+				const auto rows = [&](GAGCore::ViewRect r) {
+					return inkRows(pixels.get(), {int(r.x * density), int(r.y * density), int(r.w * density), int(r.h * density)});
+				};
+				const auto f = rows(capital), g = rows(tail);
+				const int cap = f.bottom - f.top, descent = g.bottom - f.bottom;
+				const auto raster = globalContainer->standardFont->rasterizeString("g", float(scale * unit * gfx->getRasterScale()));
+				REQUIRE(raster);
+				INFO("canvas ", logicalWidth, " density ", density, " raster ", gfx->getRasterScale(), " unit ", unit, " scale ", scale,
+					" capital ", cap, " tail ", descent, " image rows ", raster->getH());
+				REQUIRE(cap > 0);
+				// The font's tail is about .29 of its capitals; allow one pixel of rounding.
+				CHECK(descent >= .29 * cap - 1);
+				CHECK(descent >= 2);
+				if (!exactPixels) continue;
+				// Whole words keep every row and column of the font's image too:
+				// one lost column turns "Swimming" into "Swimmng".
+				const GAGCore::ViewRect word{20 * unit, 100 * unit, 300 * unit, 40 * unit};
+				gfx->drawFilledRect(0, 0, gfx->getW(), gfx->getH(), GAGCore::Color(20, 15, 30));
+				gui.touch->drawPointLabel(word, "Swimming pool Exploration", scale);
+				std::filesystem::remove(file);
+				gfx->printScreen(file.filename().string());
+				gfx->nextFrame();
+				pixels.reset(SDL_LoadBMP(file.string().c_str()));
+				REQUIRE(pixels);
+				const auto image = globalContainer->standardFont->rasterizeString("Swimming pool Exploration",
+					float(scale * unit * gfx->getRasterScale()));
+				REQUIRE(image);
+				const int middle = (15 + InGameTouchTheme::ink().g) / 2;
+				const auto matches = [&](int left, int top) {
+					for (int y = 0; y < image->getH(); ++y)
+						for (int x = 0; x < image->getW(); ++x)
+						{
+							Uint8 r = 0, g = 0, b = 0, a = 0, coverage = 0;
+							SDL_ReadSurfacePixel(image->getSDLSurface(), x, y, &r, &g, &b, &coverage);
+							if (coverage > 90 && coverage < 165) continue;
+							SDL_ReadSurfacePixel(pixels.get(), left + x, top + y, &r, &g, &b, &a);
+							if ((g > middle) != (coverage >= 165)) return false;
+						}
+					return true;
+				};
+				bool found = false;
+				for (int y = int(word.y * density); !found && y + image->getH() <= int((word.y + word.h) * density) + 1; ++y)
+					for (int x = int(word.x * density); !found && x + image->getW() <= int((word.x + word.w) * density) + 1; ++x)
+						found = matches(x, y);
+				CHECK_MESSAGE(found, "every pixel of the word's image reaches the screen");
+			}
+		}
+	}
+
+	// Every zone choice pictures its own zone: a bordered patch carrying that
+	// zone's map pattern, in the palette and on the buttons shown while painting.
+	static void zoneIcons()
+	{
+		glob2test::ScopedEnvironment mobile("GLOB2_MOBILE_UI", "1");
+		GameGUI gui;
+		auto map = Engine::loadMapHeader("maps/balanced.map");
+		GameHeader players;
+		players.setNumberOfPlayers(1);
+		players.getBasePlayer(0) = BasePlayer(0, "Zone icons", 0, BasePlayer::P_LOCAL);
+		require(gui.loadFromHeaders(map, players, true, true), "Zone icons fixture loads");
+		gui.localTeamNo = gui.localPlayer = 0;
+		gui.adjustLocalTeam();
+		auto *gfx = globalContainer->gfx;
+		const auto file = glob2test::profileDir() / "zone-icons.bmp";
+		// Pixels of each zone's edge colour and of its pattern's own colour.
+		const auto count = [&](SDL_Surface *pixels, GAGCore::ViewRect box, int zone) {
+			const double density = double(pixels->w) / gfx->getW();
+			const auto &edge = InGameTouchTheme::zonePreviewEdge[zone];
+			std::pair<int, int> found{0, 0};
+			for (int y = int(box.y * density); y < int((box.y + box.h) * density); ++y)
+				for (int x = int(box.x * density); x < int((box.x + box.w) * density); ++x)
+				{
+					Uint8 r = 0, g = 0, b = 0, a = 0;
+					SDL_ReadSurfacePixel(pixels, x, y, &r, &g, &b, &a);
+					found.first += std::abs(r - edge.r) + std::abs(g - edge.g) + std::abs(b - edge.b) < 12;
+					found.second += zone == 0 ? r > 200 && g < 60 && b < 60
+							: zone == 1 ? b > 170 && r < 60 && g < 70
+							: zone == 2 ? r > 200 && g > 160 && b < 70
+										: g > 150 && r < 130 && b < 110;
+				}
+			return found;
+		};
+		for (const auto [width, height] : {std::pair{320, 568}, {390, 844}, {844, 390}, {768, 1024}})
+		{
+			CAPTURE(width);
+			gfx->setResponsiveViewport(true, width, height);
+			for (const bool painting : {false, true})
+			{
+				CAPTURE(painting);
+				gui.clearSelection();
+				gui.displayMode = GameGUI::FLAG_VIEW;
+				gui.touch->panelOpen = true;
+				gui.touch->panelScroll = 0;
+				if (painting) gui.setSelection(GameGUI::BRUSH_SELECTION);
+				std::vector<std::pair<int, GAGCore::ViewRect>> boxes;
+				if (painting)
+				{
+					const auto buttons = gui.touch->brushBarButtons();
+					for (int zone = 0; zone < gui.toolManager.zoneTypeCount(); ++zone) boxes.emplace_back(zone, buttons[zone]);
+				}
+				else
+				{
+					const auto items = gui.touch->paletteItems();
+					for (size_t i = 0; i < items.size(); ++i)
+						if (items[i].name.starts_with("zone:"))
+							boxes.emplace_back(items[i].name.back() - '0', gui.touch->paletteItemRect(i));
+				}
+				REQUIRE(boxes.size() >= 3);
+				glob2test::drawGUI(gui, 0);
+				std::filesystem::remove(file);
+				gfx->printScreen(file.filename().string());
+				gfx->nextFrame();
+				std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> pixels(SDL_LoadBMP(file.string().c_str()), SDL_DestroySurface);
+				REQUIRE(pixels);
+				for (const auto &[zone, box] : boxes)
+				{
+					CAPTURE(zone);
+					const auto [edge, pattern] = count(pixels.get(), box, zone);
+					CHECK(edge >= 40);
+					CHECK(pattern >= 3);
+				}
+			}
+		}
+	}
+
 	static void filipinoNavigationTypography()
 	{
 		struct Restore
@@ -2643,9 +2822,19 @@ class GameGUITouchHarness
 				gui.touch->clampScroll();
 				ui = gui.touch->layout();
 				const int columns = gui.touch->paletteColumns(ui);
-				require(columns == (portrait ? 2 : 4), "Buildings use a two-column rail in portrait");
+				require(columns == (portrait ? 2 : 5), "Buildings use a two-column rail in portrait and five columns in landscape");
 				const auto b0 = gui.touch->paletteItemRect(0), b1 = gui.touch->paletteItemRect(1),
 						   above = gui.touch->paletteItemRect(columns);
+				content = gui.touch->panelContent();
+				for (size_t i = 0; i < gui.touch->paletteItems().size(); ++i)
+				{
+					const auto box = gui.touch->paletteItemRect(i);
+					require(box.x >= content.x - 0.5 && box.y >= content.y - 0.5 && box.x + box.w <= content.x + content.w + 0.5 &&
+								box.y + box.h <= content.y + content.h + 0.5,
+							"Every named building fits the smallest phone without scrolling");
+				}
+				require(gui.touch->paletteCell(ui).label > 0 && GameGUITouch::choiceName("warflag.0.finished") ==
+							GAGCore::Toolkit::getStringTable()->getString("[warflag]"), "Phones name each building and flag");
 				require(b1.y == b0.y && (left ? b1.x > b0.x : b1.x < b0.x),
 						"The second choice sits beside the first, toward the screen centre");
 				require(above.x == b0.x && above.y < b0.y, "Later rows rise above the first");
@@ -2713,9 +2902,12 @@ class GameGUITouchHarness
                 gui.touch->panelScroll=0; gui.touch->clampScroll();
 				{
 					const double before = gui.touch->panelScroll;
-					finger(SDL_EVENT_FINGER_DOWN, 1, content.x + content.w / 2, content.y + 8 * unit);
-					finger(SDL_EVENT_FINGER_MOTION, 1, content.x + content.w / 2, content.y + 60 * unit);
-					finger(SDL_EVENT_FINGER_UP, 1, content.x + content.w / 2, content.y + 60 * unit);
+					// Start between two columns: a drag from a choice places it.
+					const auto first = gui.touch->paletteItemRect(0), second = gui.touch->paletteItemRect(1);
+					const double gapX = (std::min(first.x, second.x) + first.w + std::max(first.x, second.x)) / 2;
+					finger(SDL_EVENT_FINGER_DOWN, 1, gapX, content.y + 8 * unit);
+					finger(SDL_EVENT_FINGER_MOTION, 1, gapX, content.y + 60 * unit);
+					finger(SDL_EVENT_FINGER_UP, 1, gapX, content.y + 60 * unit);
 					require(gui.touch->panelScroll > before &&
 								gui.touch->paletteItemRect(count - 1).y > top.y,
 							"Dragging an overflowing rail down reveals its higher rows");
@@ -4279,6 +4471,13 @@ class GameGUITouchHarness
 					std::hypot(center.x - dial.geometry.center.x, center.y - dial.geometry.center.y) + close.w / 2 <
 						dial.geometry.rings[4].inner * dial.geometry.unit,
 					"Circular destroy is reachable inside the hollow dial and its corners remain map");
+				const auto caption = dial.destroyLabel;
+				const GAGCore::ViewPoint captionCenter{caption.x + caption.w / 2, caption.y + caption.h / 2};
+				const auto captioned = gui.touch->dialRegionAt(captionCenter);
+				require(captioned && captioned->part == GameGUITouch::DialRegion::Destroy &&
+					std::hypot((thumbSide == Settings::THUMB_LEFT ? caption.x + caption.w : caption.x) - dial.geometry.center.x,
+						caption.y - dial.geometry.center.y) < dial.geometry.rings[3].inner * dial.geometry.unit,
+					"The Destroy caption belongs to its button and stays inside the construction ring");
 				const auto targets = gui.touch->keyboardTargets();
 				require(std::any_of(targets.begin(), targets.end(), [&](const auto &box) {
 					return box.x == close.x && box.y == close.y && box.w == close.w && box.h == close.h;
@@ -6504,6 +6703,35 @@ TEST_SUITE("GameGUITouch")
 		glob2test::HeadlessGlobals globals(options);
 		REQUIRE(NET_Init());
 		GameGUITouchHarness::navigationTypography();
+		NET_Quit();
+	}
+
+	GLOB2_TEST_CASE("label letters keep their tails at every size and density", "[display]")
+	{
+		// SDL's software renderer truncates fractional rectangles, which GPU
+		// drivers do not: a rounding error there drops the last row of a letter.
+		for (const char *driver : {"software", ""})
+		{
+			CAPTURE(driver);
+			std::optional<glob2test::ScopedEnvironment> renderer;
+			if (*driver) renderer.emplace("SDL_RENDER_DRIVER", driver);
+			glob2test::GlobalsOptions options{.display = true, .loadStrings = true, .width = 390, .height = 844,
+				.screenFlags = GAGCore::GraphicContext::PORTABLEGPU};
+			glob2test::HeadlessGlobals globals(options);
+			REQUIRE(NET_Init());
+			GameGUITouchHarness::labelDescenders(*driver != 0);
+			NET_Quit();
+		}
+	}
+
+	GLOB2_TEST_CASE("zone choices picture the zone they paint", "[display]")
+	{
+		glob2test::ScopedEnvironment renderer("SDL_RENDER_DRIVER", "software");
+		glob2test::GlobalsOptions options{.display = true, .loadStrings = true, .width = 390, .height = 844,
+			.screenFlags = GAGCore::GraphicContext::PORTABLEGPU};
+		glob2test::HeadlessGlobals globals(options);
+		REQUIRE(NET_Init());
+		GameGUITouchHarness::zoneIcons();
 		NET_Quit();
 	}
 

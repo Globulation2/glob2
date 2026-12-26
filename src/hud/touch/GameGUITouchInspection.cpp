@@ -416,7 +416,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 		const auto items = paletteItems();
 		for (size_t i = 0; i < items.size(); ++i)
 		{
-			std::string label = items[i].name;
+			std::string label = choiceName(items[i].name);
 			auto &control = add(
 				"palette/" + items[i].name, label, paletteItemRect(i),
 				[this, item = items[i]](ViewPoint) { activatePalette(item); }, content);

@@ -202,9 +202,14 @@ The torus view keeps panning, as its selection has no touch reach.
 ### Build and flag palettes
 
 On compact layouts the build and flag palettes are a rail rising from the
-bottom corner opposite the thumb: two columns of buildings in portrait (four in
+bottom corner opposite the thumb: two columns of buildings in portrait (five in
 landscape), flags and zones in one column (one row in landscape), filled
-row by row from the toolbox corner. The rail is inset from the side edge, and a
+row by row from the toolbox corner. Every choice shows its translated name:
+under the icon, or beside it in the portrait flag column. Long names shrink
+slightly before wrapping (`drawFittedLabel`). Zones have no building to picture,
+so each shows a patch of ground marked the way it looks on the map
+(`drawZoneIcon`); the zone buttons shown while painting carry the same icon. While a building or flag is being
+placed, its name floats above the OK/Cancel bar. The rail is inset from the side edge, and a
 rail taller than its space reveals higher rows when dragged down. The Thumb side
 setting puts these toolboxes on the left for a right thumb and
 on the right for a left thumb. `ThumbSide::toolboxLeft()` supplies that opposite
@@ -268,7 +273,8 @@ its middle ring even when a building has no production or range control. Thinner
 controls away from the corner. Worker and range sliders have −/+ pads and commit
 once on release; a thin gold edge shows assigned workers. Normal priority uses
 a neutral dot icon. The worker lane has a dark track and dark bronze target fill
-with a unit icon and pale assigned/target counts embedded in the arc. The compact
+with a unit icon, the word Workers and pale assigned/target counts embedded in the arc.
+The selected priority reads “Priority: Normal”. The compact
 “assigned / target” readout leaves room for larger numbers at every setting.
 
 Swarm production is one arc divided into worker, explorer and warrior buttons.
@@ -276,8 +282,9 @@ Tap a button to cycle its weight through 0, 1, 2, 3, 5 and back to 0; other
 weights stay unchanged. Each button occupies a fraction of the arc proportional
 to its weight plus one, so zero remains visible and reachable. The buttons show
 the actual weights. Each ratio button pairs its number with a team-colored unit icon; both follow the arc
-and scale together to fit the sector. Zero-weight buttons show only the centered
-unit icon.
+and scale together to fit the sector. The unit's name joins them where the sector is
+long enough to keep it readable; otherwise zero-weight buttons show only the centered
+unit icon. The same rule (`TouchDial::Painter::fits`) decides the other worded readouts.
 All dial lanes use display-density antialiasing, softly rounded sector corners
 and subtle edge shading; a bounded inspector-owned texture cache reuses their
 shapes between draws. Existing weights outside the presets
@@ -291,7 +298,7 @@ outer ring.
 
 Flag requirements occupy the fourth ring as radio buttons: minimum warrior or
 worker level, or exploration mode. Level buttons pair the number with a
-team-colored worker or warrior icon. Clearing materials occupy a fifth ring as
+team-colored worker or warrior icon, and read “Level 1” where that fits. Clearing materials occupy a fifth ring as
 independent toggle buttons. Selected radio and toggle segments have a brass
 fill with dark text and a brass accent along their inner edge. The rings use a larger preferred radius and sweep,
 falling back to rows when the full control cannot fit. Upgrade, repair and cancel-construction occupy the fourth ring on buildings,
@@ -301,7 +308,7 @@ with Cancel and Destroy arc buttons on the middle (third) ring, with
 “Destroy this building?” on the next outer ring. The preferred radius is 388 points, with a 256-point
 minimum before falling back to rows. Short landscape screens use a shallower
 sweep to keep the arcs below the header readouts on either thumb side. The center circle shows a
-trash icon and opens the existing Destroy confirmation; the confirmation button
+trash icon captioned Destroy (the caption is part of the button) and opens the existing Destroy confirmation; the confirmation button
 uses a stronger red fill and a curved trash icon. Cancel abandons it and
 only a separate confirmed action sends the destruction order. Tapping outside
 the two confirmation buttons cancels confirmation and consumes the tap, without

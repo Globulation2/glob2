@@ -89,6 +89,12 @@ class RenderBackend
 	virtual void clip(const SDL_Rect *rect) = 0;
 	// UI-only transform and output clipping; simulation/world coordinates are unchanged.
 	virtual void transform(float scale, float x, float y, const SDL_Rect *bounds) = 0;
+	//! Textured quads are cut to whole texels and pixels by truncation (SDL's
+	//! software renderer), so an edge a hair short of one loses a row or column.
+	virtual bool truncatesQuads() const { return false; }
+	//! Output pixels per logical unit on each axis, as presented: rounding the
+	//! presentation to whole pixels makes the axes differ slightly.
+	virtual SDL_FPoint outputScale() const { return {1, 1}; }
 	virtual void triangles(std::span<const SDL_Vertex> vertices, const void *key = nullptr,
 						   SDL_Surface *pixels = nullptr, std::uint64_t revision = 0) = 0;
 	// Untextured screen-space geometry, retaining the current clip. This avoids

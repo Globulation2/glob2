@@ -204,6 +204,14 @@ void Painter::circle(ViewPoint center, double radius, const Color &color, const 
 	gfx->drawSurface(float(center.x + found->x), float(center.y + found->y),
 		float(found->width), float(found->height), found->image.get());
 }
+bool Painter::fits(const Geometry &g, const Ring &ring, double from, double to,
+	const std::string &text, Font *font, double textScale, bool icon, double readable)
+{
+	// Icons are at most 16 font units wide plus their gap; ring height limits
+	// every label alike, so only the arc's length decides.
+	const double width = font->getStringWidth(text) + (icon ? 18 : 0);
+	return width * textScale * readable <= ring.middle() * g.unit * radians(to - from) - 4 * g.unit;
+}
 void Painter::label(const Geometry &g, const Ring &ring, double from, double to,
 	const std::string &text, Font *font, double textScale, const Color &color,
 	Sprite *icon, int iconFrame, const Color *iconTint, bool trashIcon)

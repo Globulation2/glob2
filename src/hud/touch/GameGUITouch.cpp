@@ -154,7 +154,7 @@ MobileLayout GameGUITouch::computeLayout() const
 	if ((result.persistentPanel || panelOpen) && showsBuildPalette())
 	{
 		const int columns = paletteColumns(result);
-		const double stride = paletteCellPoints(result) + InGameTouchTheme::gap;
+		const auto cell = paletteCell(result);
 		const double rows = std::ceil(paletteItems().size() / double(columns));
 		if (result.persistentPanel)
 		{
@@ -166,10 +166,10 @@ MobileLayout GameGUITouch::computeLayout() const
 		{
 			// A rail opposite the thumb corner; taller palettes scroll.
 			const double width = std::min(result.safe.w - InGameTouchTheme::railInset,
-										  columns * stride + InGameTouchTheme::gap);
+										  columns * (cell.w + InGameTouchTheme::gap) + InGameTouchTheme::gap);
 			const double height =
 				std::min(result.world.h - 80,
-						 std::min(rows, double(InGameTouchTheme::railMaximumRows)) * stride +
+						 std::min(rows, double(InGameTouchTheme::railMaximumRows)) * (cell.h + InGameTouchTheme::gap) +
 							 InGameTouchTheme::gap);
 			result.panel = ThumbSide::corner(result.safe, width, height, InGameTouchTheme::railInset,
 											 result.actions.y, ThumbSide::toolboxLeft());
@@ -343,7 +343,7 @@ void GameGUITouch::clampScroll()
 	const double height =
 		showsBuildPalette()
 			? std::ceil(paletteItems().size() / double(columns)) *
-					  (paletteRail(ui) ? paletteCellPoints(ui) + InGameTouchTheme::gap : 60) +
+					  (paletteRail(ui) ? paletteCell(ui).h + InGameTouchTheme::gap : 60) +
 				  (paletteRail(ui) ? InGameTouchTheme::gap : 8)
 			: gui.selectionMode == GameGUI::UNIT_SELECTION
 				? 8 + unitInfoRows().size() * InGameTouchTheme::unitStatRow * InGameTouchTheme::textGrowth()
