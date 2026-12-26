@@ -1,36 +1,29 @@
 {
  "frame": "inn0b1",
- "model": "TRELLIS (microsoft/TRELLIS-image-large, MIT) via fal.ai",
- "endpoint": "fal-ai/trellis",
- "seed": 2,
- "request_id": "01a21f14-a053-7703-a701-1bc1b1545e3d",
- "mesh_sha256": "1177fda62730ae224af23e146f862a82351e5c0e6b0fd1d81efd599689233c94",
- "input_sha256": "b85dd7951972eda2bc44c610c96506a7318ead9bafbf14fd23b1d6f6ee64f3d2",
- "input_sources": {
-  "base_sha256": "5bb9a5ec7bc7ed78341bfaf4bbd3d4d9957cc13b2e1772853cab27ad8f258f49",
-  "team_sha256": null
- },
+ "model": "hand-made",
+ "mesh": "content-src/gfx/authored/buildings/inn0b0.glb",
+ "mesh_sha256": "690856026992930bc5ec5ba7d3868f626e38009f747d80f3afb2cd4f9c1cacad",
  "sprite": {
   "base_sha256": "bb5619bc85a000342ffe59039a7748d1483a9e09e392777b8f478189171824ff",
   "team_sha256": null
  },
  "camera": {
   "elevation_deg": 59.6,
-  "yaw_deg": 243.51,
-  "roll_deg": -1.82,
-  "scale_px": 309.574,
-  "tx": 131.3,
-  "ty": 145.02,
+  "yaw_deg": 359.54,
+  "roll_deg": -0.0,
+  "scale_px": 231.24,
+  "tx": 124.12,
+  "ty": 118.79,
   "mirrored": false,
   "up": "glb +y"
  },
  "metrics": {
-  "silhouette_fit": 0.8845,
-  "silhouette_iou": 0.6602,
-  "depth_ratio": 1.132,
-  "max_height_unclamped_hd": 16.2,
-  "max_height_hd": 16.2,
-  "p95_height_hd": 14.7,
+  "silhouette_fit": 0.9952,
+  "silhouette_iou": 0.9105,
+  "depth_ratio": 0.944,
+  "max_height_unclamped_hd": 78.9,
+  "max_height_hd": 78.9,
+  "p95_height_hd": 39.0,
   "sprite_height_hd": 242
  },
  "gate": {
@@ -38,7 +31,7 @@
   "reasons": []
  },
  "shadow": {
-  "length": 0.3,
+  "length": 0.6,
   "cap_hd": 180,
   "blur_hd": 2.0,
   "sun": [
@@ -46,7 +39,7 @@
    0.8
   ]
  },
- "tool_sha256": "ef7085947059783d0a5b9eb561363b51d1ca253eb58d76750c9564a7d42242a0",
+ "tool_sha256": "86d40f544eba32350b5eef710434c23a9ab3aabade13ec63ba9905fd1a56ecc0",
  "packages": {
   "numpy": "2.5.5",
   "scipy": "1.18.1",

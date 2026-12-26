@@ -7,11 +7,11 @@ docstring and [ground shadows](../../../docs/assets/lighting.md#ground-shadows).
 - `mesh` (buildings): the committed mask in `mesh/<frame>s.png`, cast by
   `tools/artwork/mesh_shadows.py` from the hand-made model
   `../authored/buildings/<frame>.glb` when there is one
-  ([how to change it](../authored/buildings/README.md)), else from a TRELLIS model of
-  the sprite, with its record `mesh/<frame>.json` (model, seed, mesh and input hashes, camera, gate
+  ([how to change it](../authored/buildings/README.md); a damaged variant uses its
+  intact frame's model, cut down to the damaged sprite), else from a TRELLIS model of
+  the sprite (construction frames), with its record `mesh/<frame>.json` (model, seed, mesh and input hashes, camera, gate
   metrics, shadow length). `length` is screen px of throw per px of height,
-  art direction per building (default 0.6); `mesh` names another frame whose
-  mask a damaged variant shares. Changing a length needs `mesh_shadows.py` again
+  0.6 for every hand-made model; `mesh` can name another frame whose mask to borrow. Changing a length needs `mesh_shadows.py` again
   (casting only, no new meshes; hand-made models need no `--meshes`); `cast_shadows.py` refuses a mask cast at
   another length.
 - `block` (building sites, wheat, rocks, and buildings whose meshes fail the

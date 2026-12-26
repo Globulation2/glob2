@@ -4,7 +4,9 @@
 
 Offline: no network. For each building frame, from the HD sprite and its meshes
 (the committed hand-made model `content-src/gfx/authored/buildings/<frame>.glb` when
-there is one, else those `tools/artwork/ai/trellis_meshes.py` staged, one per seed),
+there is one, else those `tools/artwork/ai/trellis_meshes.py` staged, one per seed;
+a damaged variant uses its intact frame's model, <building>b0.glb, aligned to the
+intact sprite and cut down to what the damaged sprite still shows),
 
 1. **align** each mesh to the sprite with an orthographic camera at the one
    shared 3/4-view elevation `ELEVATION_DEG`: the mesh's up axis is the GLB +y;
@@ -22,9 +24,10 @@ there is one, else those `tools/artwork/ai/trellis_meshes.py` staged, one per se
    pixel (x, y) stands on the ground at (x, y + H) and throws its shadow
    `length` * H (at most `cast_shadows` CAP, 180 HD px) along the sun
    (`Sunlight.h`), blurred 2 px. The length is the frame's `length` in
-   specs.json (default `cast_shadows.SHADOW_LENGTH`), art direction per building:
-   low buildings short, towers long. Sprite pixels the mesh misses cast at the
-   nearest visible height.
+   specs.json (default `cast_shadows.SHADOW_LENGTH`), one length for every
+   hand-made model, as their heights are true. Sprite pixels a TRELLIS mesh misses cast at
+   the nearest visible height, and its points stay on the sprite's own ground
+   (`ground_clamp`); a hand-made model casts exactly as built.
 
 It writes, per frame, `<frame>s.png` (HD, black, alpha = coverage, the sprite's
 top-left corner, extended right and bottom as far as the shadow reaches) and
@@ -36,7 +39,7 @@ offline. A review sheet per frame shows the fit and the shadow.
     python tools/artwork/mesh_shadows.py --meshes /tmp/glob2-meshes --sprites content/data/highres/v1 \\
         --out content-src/gfx/shadows/mesh [--frames a b] [--review DIR]
     python tools/artwork/mesh_shadows.py --meshes DIR --sprites DIR --fit-elevation   # refit the shared elevation
-    python tools/artwork/mesh_shadows.py --out content-src/gfx/shadows/mesh           # every hand-made model
+    python tools/artwork/mesh_shadows.py --out content-src/gfx/shadows/mesh           # every building with a hand-made model
 
 Review sheets show the fit, the height map, the shadow at the frame's length and
 at the neighbouring candidate lengths (`REVIEW_LENGTHS`), the classic result and,
@@ -73,6 +76,7 @@ MIN_FIT = 0.80    # tolerant silhouette F-score (tolerant_fit)
 TOLERANCE = 0.015  # of the sprite's larger side
 MIN_DEPTH = 0.5
 POINTS = 400_000
+AUTHORED_POINTS = 2_000_000  # hand-made models have inner surfaces, and the largest frames are 768 px
 MARGIN = 256
 OUTPUT = Path("content-src/gfx/shadows/mesh")
 AUTHORED = Path("content-src/gfx/authored/buildings")  # hand-made models, <frame>.glb
@@ -350,12 +354,18 @@ def evaluate(job):
     """Align, gate and cast one (frame, seed) mesh."""
     frame, seed, mesh_path, base_path, team_path, elevation_deg, length, review = job[:8]
     spec = job[8] if len(job) > 8 else {"strip": True}
-    base = cast_shadows.deshadow(load_rgba(base_path), None, spec)[0]
-    team = load_rgba(team_path) if team_path else None
-    body = silhouette(base, team)
+    intact = job[9] if len(job) > 9 else None  # (base, team) of the frame the model was built from
+
+    def body_of(base, team):
+        return silhouette(cast_shadows.deshadow(load_rgba(base), None, spec)[0], load_rgba(team) if team else None)
+
+    body = body_of(base_path, team_path)
+    whole = body_of(*intact) if intact else body
+    if whole.shape != body.shape:
+        raise ValueError(f"{frame}: not the size of its intact frame")
     elevation = math.radians(elevation_deg)
-    points = load_points(mesh_path)
-    params, mirrored, fit = align(points, body, elevation)
+    points = load_points(mesh_path, AUTHORED_POINTS if seed is None else POINTS)
+    params, mirrored, fit = align(points, whole, elevation)
     if mirrored:
         points = points * (-1, 1, 1)
     xy, depth = project(points, params, elevation)
@@ -371,6 +381,13 @@ def evaluate(job):
     along = base[:, 0] * math.sin(yaw) + base[:, 1] * math.cos(yaw)
     depth_ratio = float(np.ptp(along) / max(np.ptp(across), 1e-9))
     h0, w0 = body.shape
+    if intact:  # what the damage took away casts nothing
+        kept = ndimage.binary_dilation(body, iterations=2)
+        at = np.rint(xy).astype(int)
+        keep = (at[:, 0] >= 0) & (at[:, 0] < w0) & (at[:, 1] >= 0) & (at[:, 1] < h0)
+        keep[keep] = kept[at[keep, 1], at[keep, 0]]
+        xy, depth, hs = xy[keep], depth[keep], hs[keep]
+        fit = iou(splat(xy, body.shape), body)
     grid = visible_heights(xy, depth, hs, body)
     near = ndimage.binary_dilation(body, iterations=2)
     ix, iy = np.rint(xy[:, 0]).astype(int), np.rint(xy[:, 1]).astype(int)
@@ -380,7 +397,11 @@ def evaluate(job):
     cx, cy = np.concatenate([xy[inside, 0], bx]), np.concatenate([xy[inside, 1], by])
     raw = np.concatenate([hs[inside], grid[by, bx]])
     clamped, _ = ground_clamp(cx, cy, raw, body)
-    casters = (cx, cy, clamped)
+    if seed is None:  # a hand-made model is seated right and has its overhangs: every point casts from its true height
+        casters = (xy[:, 0], xy[:, 1], hs)
+        clamped = raw
+    else:
+        casters = (cx, cy, clamped)
     ys = np.nonzero(body.any(1))[0]
     sprite_height = int(ys.max() - ys.min() + 1) if len(ys) else 0
     clamped_grid = np.where(body, np.nan, np.nan)
@@ -418,10 +439,12 @@ def evaluate(job):
 
 
 def candidates(meshes, frame, root=ROOT):
-    """A frame's meshes: its hand-made model alone, or else every staged seed."""
-    model = root / AUTHORED / f"{frame}.glb"
-    if model.is_file():
-        return [model]
+    """A frame's meshes: its hand-made model (or its intact frame's) alone, or else
+    every staged seed."""
+    for name in (frame, intact_frame(frame)):
+        model = root / AUTHORED / f"{name}.glb"
+        if model.is_file():
+            return [model]
     if meshes is None:
         return []
     directory = Path(meshes) / frame
@@ -443,6 +466,17 @@ SIBLING_RATIO = 2.5  # a mesh this much taller or flatter than its variants' is 
 def family(frame):
     """Variants of one building: hosp0b0 and hosp0b1, not the construction site hosp0c0."""
     return frame.rstrip("0123456789")
+
+
+def intact_frame(frame):
+    """The undamaged frame of a building: hosp0b0 for hosp0b1."""
+    return family(frame) + "0"
+
+
+def modelled_frames(specs, root=ROOT):
+    """The frames whose committed mask is cast from a hand-made model."""
+    return sorted(f for f, spec in specs.items()
+                  if spec["method"] == "mesh" and spec["mesh"] == f and candidates(None, f, root))
 
 
 def choose(results, sibling_height=None):
@@ -593,7 +627,7 @@ def main(argv=None):
                         "only hand-made models are cast")
     parser.add_argument("--sprites", type=Path, nargs="+", default=[ROOT / cast_shadows.PACK],
                         help="HD sprite directories, searched in order")
-    parser.add_argument("--frames", nargs="*", help="default: every staged frame, or every hand-made model")
+    parser.add_argument("--frames", nargs="*", help="default: every staged frame, or every frame cast from a hand-made model")
     parser.add_argument("--out", type=Path, help=f"mask and record directory (committed: {OUTPUT})")
     parser.add_argument("--review", type=Path, help="write a review sheet per frame here")
     parser.add_argument("--fit-elevation", action="store_true", help="refit the shared elevation and exit")
@@ -606,14 +640,14 @@ def main(argv=None):
                         "the gate (recorded as failed)")
     parser.add_argument("--jobs", type=int, default=os.cpu_count())
     args = parser.parse_args(argv)
+    specs = cast_shadows.load_specs(path=args.specs) if (args.specs or (ROOT / cast_shadows.SPECS).exists()) else {}
     if args.meshes:
         frames = args.frames or sorted(p.name for p in args.meshes.iterdir() if p.is_dir() and "." not in p.name)
     else:
-        frames = args.frames or sorted(p.stem for p in (ROOT / AUTHORED).glob("*.glb"))
+        frames = args.frames or modelled_frames(specs)
         missing = [f for f in frames if not candidates(None, f)]
         if missing:  # --out would drop the committed masks of frames without a mesh
             parser.error(f"no hand-made model for {missing}: pass --meshes")
-    specs = cast_shadows.load_specs(path=args.specs) if (args.specs or (ROOT / cast_shadows.SPECS).exists()) else {}
     review = REVIEW_LENGTHS if (args.review or args.lengths) else ()
 
     def length_of(frame):
@@ -629,8 +663,11 @@ def main(argv=None):
         if base_path is None:
             raise SystemExit(f"{frame}: no HD base in {args.sprites}")
         for mesh in candidates(args.meshes, frame):
+            intact = None
+            if seed_of(mesh) is None and mesh.stem != frame:
+                intact = sprite(f"{mesh.stem}.png"), sprite(f"{mesh.stem}r.png")
             jobs.append((frame, seed_of(mesh), mesh, base_path, team_path, ELEVATION_DEG, length_of(frame),
-                         review, specs.get(frame, {"strip": True})))
+                         review, specs.get(frame, {"strip": True}), intact))
     context = multiprocessing.get_context("spawn")
     if args.fit_elevation:
         with context.Pool(args.jobs) as pool:

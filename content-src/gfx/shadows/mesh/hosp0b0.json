@@ -1,0 +1,49 @@
+{
+ "frame": "hosp0b0",
+ "model": "hand-made",
+ "mesh": "content-src/gfx/authored/buildings/hosp0b0.glb",
+ "mesh_sha256": "07447aaa340e1d8990a10083413556dff49d7a2ad97b4ec3d7e124f2a48bc735",
+ "sprite": {
+  "base_sha256": "68e17c60ab5801442b7b84360a71475eda1e4eb1d5ffe19f81f0f67b74bc7ca2",
+  "team_sha256": "1f3bad0e4e742087b23517ce16aa4054efdf775a391d478cf780dc0a82234a8c"
+ },
+ "camera": {
+  "elevation_deg": 59.6,
+  "yaw_deg": 358.64,
+  "roll_deg": 0.38,
+  "scale_px": 195.573,
+  "tx": 125.51,
+  "ty": 115.52,
+  "mirrored": false,
+  "up": "glb +y"
+ },
+ "metrics": {
+  "silhouette_fit": 0.9971,
+  "silhouette_iou": 0.9488,
+  "depth_ratio": 0.911,
+  "max_height_unclamped_hd": 85.0,
+  "max_height_hd": 85.0,
+  "p95_height_hd": 70.8,
+  "sprite_height_hd": 217
+ },
+ "gate": {
+  "passed": true,
+  "reasons": []
+ },
+ "shadow": {
+  "length": 0.6,
+  "cap_hd": 180,
+  "blur_hd": 2.0,
+  "sun": [
+   0.6,
+   0.8
+  ]
+ },
+ "tool_sha256": "86d40f544eba32350b5eef710434c23a9ab3aabade13ec63ba9905fd1a56ecc0",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "PIL": "13.0.0",
+  "trimesh": "5.2.2"
+ }
+}

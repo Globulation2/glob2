@@ -118,17 +118,45 @@ class MeshTests(unittest.TestCase):
         model = self.box("hut", (1.0, 0.5, 0.9)).rename(self.dir / tool.AUTHORED / "hut.glb")
         self.assertEqual(tool.candidates(self.dir / "staged", "hut", self.dir), [model])
         self.assertIsNone(tool.seed_of(model))
+        variant = tool.AUTHORED / "hut0b0.glb"
+        (self.dir / variant).write_bytes(b"")
+        self.assertEqual(tool.candidates(None, "hut0b1", self.dir), [self.dir / variant])
+        self.assertEqual(tool.candidates(None, "hut0c0", self.dir), [])
         source = tool.mesh_source({"mesh": str(model), "seed": None}, self.dir)
         self.assertEqual(source, {"model": "hand-made", "mesh": (tool.AUTHORED / "hut.glb").as_posix(),
                                   "mesh_sha256": tool.sha(model)})
 
+    def test_a_damaged_variant_loses_what_its_sprite_lost(self):
+        mesh = self.box("hut", (1.0, 0.4, 0.7), tower=True)
+        points = tool.load_points(mesh, count=60000)
+        body = sprite_of(points, (0.0, 0.0, math.log(120), 100.0, 130.0), math.radians(tool.ELEVATION_DEG),
+                         (224, 224))
+        damaged = body.copy()
+        damaged[:np.nonzero(body.any(1))[0].min() + 40] = False  # the top of the tower
+        for name, mask in (("whole", body), ("damaged", damaged)):
+            rgba = np.zeros(mask.shape + (4,), np.uint8)
+            rgba[mask] = (180, 160, 140, 255)
+            Image.fromarray(rgba).save(self.dir / f"{name}.png")
+
+        def cast(name, intact=None):
+            return tool.evaluate(("hut", None, mesh, self.dir / f"{name}.png", None, tool.ELEVATION_DEG, 0.6, (),
+                                  {"strip": True}, intact))
+
+        whole, cut = cast("whole"), cast("damaged", (self.dir / "whole.png", None))
+        self.assertEqual(whole["camera"], cut["camera"])
+        self.assertLess(cut["metrics"]["max_height_hd"], whole["metrics"]["max_height_hd"] - 20)
+        self.assertGreater(cut["metrics"]["silhouette_fit"], 0.95)
+
 
 class AuthoredModelTests(unittest.TestCase):
     def test_committed_shadows_come_from_the_committed_models(self):
-        for model in sorted((tool.ROOT / tool.AUTHORED).glob("*.glb")):
-            entry = json.loads((tool.ROOT / tool.OUTPUT / f"{model.stem}.json").read_text())
+        frames = tool.modelled_frames(cast_shadows.load_specs())
+        self.assertGreater(len(frames), 30)
+        for frame in frames:
+            model, = tool.candidates(None, frame)
+            entry = json.loads((tool.ROOT / tool.OUTPUT / f"{frame}.json").read_text())
             self.assertEqual(entry["mesh"], model.relative_to(tool.ROOT).as_posix())
-            self.assertEqual(entry["mesh_sha256"], tool.sha(model), f"{model.stem}: rerun mesh_shadows.py")
+            self.assertEqual(entry["mesh_sha256"], tool.sha(model), f"{frame}: rerun mesh_shadows.py")
 
 
 if __name__ == "__main__":

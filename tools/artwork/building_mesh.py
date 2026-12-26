@@ -28,7 +28,8 @@ CREASE = math.cos(math.radians(40))  # smooth shading stops at sharper edges
 
 
 class SpriteView:
-    """Turns a pixel of a square sprite, at a chosen height, into a world point."""
+    """Turns a sprite pixel, at a chosen height, into a world point. `size` is the traced
+    image's width in pixels and `tiles` its width in map tiles (HD sprites: 128 px a tile)."""
 
     def __init__(self, size, tiles):
         self.size, self.tiles = size, tiles
@@ -276,19 +277,23 @@ def render(mesh, yaw_deg, elevation_deg, size=640):
     every_normal = np.concatenate([normals, np.tile([0.0, 1, 0], (2, 3, 1))])
     every_colour = np.concatenate([colours, np.tile(GRASS**2.2, (2, 1))])
 
+    low, high = triangles.min((0, 1)), triangles.max((0, 1))
+    middle = (low + high) / 2
+    reach = np.linalg.norm(high - low)  # the whole model fits every view at one scale
+
     def project(points, rows, pixels, zoom):
-        view = (points - [0, 0.32, 0]) @ rows.T
-        view[..., :2] = view[..., :2] * zoom * pixels + pixels / 2
+        view = (points - middle) @ rows.T
+        view[..., :2] = view[..., :2] * zoom / reach * pixels + pixels / 2
         return view
 
     fine, light_size = size * 2, 1000
-    _, owner, weights = rasterize(project(every, looking(toward), fine, 0.47), fine)
-    light, _, _ = rasterize(project(triangles, looking(SUN), light_size, 0.42), light_size)
+    _, owner, weights = rasterize(project(every, looking(toward), fine, 1.1), fine)
+    light, _, _ = rasterize(project(triangles, looking(SUN), light_size, 0.98), light_size)
     points = np.einsum("hwk,hwkc->hwc", weights, every[owner])
     normal = unit(np.einsum("hwk,hwkc->hwc", weights, every_normal[owner]))
-    seen = project(points, looking(SUN), light_size, 0.42)
+    seen = project(points, looking(SUN), light_size, 0.98)
     x, y = (np.nan_to_num(seen[..., k]).astype(int) for k in (0, 1))
-    lit = np.mean([seen[..., 2] > light[np.clip(y + j, 0, light_size - 1), np.clip(x + i, 0, light_size - 1)] - 0.014
+    lit = np.mean([seen[..., 2] > light[np.clip(y + j, 0, light_size - 1), np.clip(x + i, 0, light_size - 1)] - 0.005 * reach
                    for i in (-2, 0, 2) for j in (-2, 0, 2)], 0)
     shade = 0.30 + 0.18 * normal[..., 1] + 0.85 * lit * np.clip(normal @ SUN, 0, 1)
     image = np.where((owner >= 0)[..., None], np.clip(every_colour[owner] * shade[..., None], 0, 1) ** (1 / 2.2), GRASS)
@@ -300,16 +305,21 @@ def main(argv=None):
     parser.add_argument("model", type=Path)
     parser.add_argument("preview", type=Path)
     parser.add_argument("--sprite", type=Path, nargs="+", default=[], help="HD layers to show first: base, then team")
+    parser.add_argument("--jobs", type=int, default=5, help="views drawn in parallel")
     args = parser.parse_args(argv)
     mesh = load(args.model)
-    with ProcessPoolExecutor(5) as pool:
+    with ProcessPoolExecutor(args.jobs) as pool:
         images = list(pool.map(render, [mesh] * 5, (0, 35, -35, 180, 0), (ELEVATION_DEG, 30, 25, 35, 12)))
     if args.sprite:
         layers = [Image.open(path).convert("RGBA") for path in args.sprite]
         sprite = Image.new("RGBA", layers[0].size, tuple((GRASS * 255).astype(int)) + (255,))
         for layer in layers:
             sprite.alpha_composite(layer)
-        images.insert(0, sprite.convert("RGB").resize((640, 640), Image.Resampling.BICUBIC))
+        scale = 640 / max(sprite.size)
+        sprite = sprite.convert("RGB").resize([round(v * scale) for v in sprite.size], Image.Resampling.BICUBIC)
+        square = Image.new("RGB", (640, 640), tuple((GRASS * 255).astype(int)))
+        square.paste(sprite, ((640 - sprite.width) // 2, (640 - sprite.height) // 2))
+        images.insert(0, square)
     sheet = Image.new("RGB", (1920, 1280))
     for i, image in enumerate(images):
         sheet.paste(image, (i % 3 * 640, i // 3 * 640))
