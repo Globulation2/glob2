@@ -707,6 +707,12 @@ class Field : public Node
 		labelNode = paragraph(labelText, {FontRole::Body});
 		helpNode = options.help.empty() ? nullptr : paragraph(options.help, {FontRole::Support, true});
 		controlNode = control ? control : empty();
+		if (!options.help.empty() || !options.tooltip.summary.empty())
+		{
+			// Labels remain useful help targets even beside a drag-only slider.
+			labelNode->help = options.tooltip.summary.empty() ? Tooltip{labelText, options.help} : options.tooltip;
+			controlNode->inheritHelp(labelNode->help);
+		}
 		children = {labelNode, controlNode};
 		if (helpNode)
 			children.push_back(helpNode);

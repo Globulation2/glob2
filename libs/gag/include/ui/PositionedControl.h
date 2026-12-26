@@ -4,6 +4,7 @@
 // these descriptions do not pull in the element tree, canvas and graphics context.
 #pragma once
 #include "Geometry.h"
+#include "TooltipText.h"
 #include "Inspection.h"
 #include <functional>
 #include <optional>
@@ -30,6 +31,8 @@ struct PositionedControl
 	std::string valueLabel, disabledReason;
 	std::function<bool(const SemanticAction &)> perform;
 	std::function<void(Point)> tap;
+	// Optional player-facing explanation for a custom painted target.
+	Tooltip help;
 	bool contains(Point point) const
 	{
 		return bounds.contains(point) && (!clip || clip->contains(point));

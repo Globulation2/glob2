@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
-#include "Canvas.h"
+#include "Tooltip.h"
 #include "Inspection.h"
 #include <SDL3/SDL.h>
 #include <functional>
@@ -117,7 +117,19 @@ class Node
 	virtual const char *name() const { return "node"; }
 	// Text a test or accessibility layer can read for this element.
 	virtual std::string accessibleText() const { return {}; }
-	virtual std::string tooltipText() const { return {}; }
+	Tooltip help;
+	// A compound field may wrap its actual targets in rows and sizing nodes.
+	// Give those targets the field explanation without replacing specific help.
+	void inheritHelp(const Tooltip &tip)
+	{
+		if (!help.details.empty()) return;
+		if (interactive() || children.empty())
+			help = tip;
+		else
+			for (const auto &child : children)
+				if (child) child->inheritHelp(tip);
+	}
+	virtual std::string tooltipText() const { return help.summary; }
 
 	// Shared semantic contract. Overrides use the same callbacks as pointer/key input.
 	virtual ControlValue controlValue() const { return {}; }

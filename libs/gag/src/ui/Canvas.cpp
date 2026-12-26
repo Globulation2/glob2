@@ -1,12 +1,78 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <RenderStateScope.h>
-#include <ui/Canvas.h>
+#include <ui/Tooltip.h>
 #include <GraphicContext.h>
 #include <Toolkit.h>
 #include <cmath>
 
 namespace GAGGUI::ui
 {
+Rect paintTooltip(Canvas &canvas, const Theme &theme, const Presentation &presentation,
+				  Rect area, Rect anchor, const Tooltip &tip, bool detailed, int page)
+{
+	if (area.empty() || tip.summary.empty()) return {};
+	const auto m = resolveMetrics(theme, presentation);
+	const auto &palette = theme.palette;
+	const auto &font = canvas.measurer();
+	const auto role = FontRole::Support;
+	const int pad = std::min({presentation.pt(8), area.w / 4, area.h / 4});
+	const int width = std::max(1, std::min(area.w, presentation.pt(page ? 520 : 280)) - 2 * pad);
+	const int step = font.lineHeight(role) + m.lineGap;
+	auto wrap = [&](const std::string &s) { return layoutText(font, role, s, width, m.lineGap); };
+	auto text = wrap(detailed && !tip.details.empty() ? tip.details : tip.summary);
+	const bool title = detailed && !tip.details.empty() && tip.details != tip.summary &&
+					   font.width(role, tip.summary) <= width && area.h > 6 * step;
+	const int available = area.h - 2 * pad - (title ? step : 0);
+	const bool compact = detailed && !page && text.height > available / 2;
+	if (compact) text = wrap(tip.summary);
+	const bool showTitle = title && !compact;
+	const int footer = std::clamp(m.control, 0, std::max(0, available - step));
+	const int capacity = std::max(1, (available - footer + m.lineGap) / step);
+	// Reflow after rotation can reduce the number of pages.
+	const int lastPage = std::max(0, int(text.lines.size()) - 1) / capacity;
+	const int start = std::clamp(page - 1, 0, lastPage) * capacity;
+	const bool more = compact || (page && start + capacity < int(text.lines.size()));
+	const int count = std::min(int(text.lines.size()) - start, more || page ? capacity :
+							std::max(1, (available + m.lineGap) / step));
+	if (count <= 0) return {};
+	const auto label = more && theme.moreInfo ? theme.moreInfo() : "More info";
+	const int titleWidth = showTitle ? font.width(role, tip.summary) : 0;
+	const int w = std::min(width, std::max({titleWidth, text.width, more ? font.width(role, label) + 2 * pad : 0})) + 2 * pad;
+	const int h = std::min(area.h, (count + int(showTitle)) * step - m.lineGap + 2 * pad + (more ? footer : 0));
+	const int x = std::clamp(anchor.x, area.x, area.right() - w);
+	const int below = anchor.bottom() + m.halfGap;
+	const int y = std::clamp(below + h <= area.bottom() ? below : anchor.y - h - m.halfGap,
+							 area.y, area.bottom() - h);
+	const Rect box{x, y, w, h};
+	canvas.pushClip(area);
+	canvas.fillRounded(box.translated(2, 3), m.radius, palette.shadow.applyAlpha(110));
+	canvas.fillRounded(box, m.radius, palette.line);
+	canvas.fillRounded(box.inset(1), std::max(0, m.radius - 1), palette.panel);
+	canvas.popClip();
+	canvas.pushClip(box);
+	if (showTitle)
+	{
+		const int left = rightToLeftParagraph(tip.summary) ? box.right() - pad - titleWidth : x + pad;
+		canvas.text({left, y + pad}, role, tip.summary, palette.muted);
+	}
+	for (int i = 0; i < count; ++i)
+	{
+		const auto &line = text.lines[start + i];
+		const int left = rightToLeftParagraph(line) ? box.right() - pad - font.width(role, line) : x + pad;
+		canvas.text({left, y + pad + step * (i + int(showTitle))}, role, line, palette.ink);
+	}
+	Rect action{};
+	if (more)
+	{
+		action = {x + pad, box.bottom() - pad - footer, w - 2 * pad, footer};
+		canvas.fillRounded(action, m.radius, palette.accent);
+		canvas.text({x + (w - font.width(role, label)) / 2, action.y + (footer - font.lineHeight(role)) / 2},
+					role, label, palette.accentInk);
+	}
+	canvas.popClip();
+	return action;
+}
+
 ToolkitTextMeasurer::ToolkitTextMeasurer(const Theme &theme, bool touch, double textScale)
 	: theme(theme), touch(touch), textScale(textScale > 0 ? textScale : 1)
 {

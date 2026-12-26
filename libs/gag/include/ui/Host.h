@@ -71,6 +71,7 @@ class Host
 	void update(Uint32 tick);
 	void paint(Canvas &canvas, Uint32 tick);
 	void cancelInput();
+	bool tooltipOpen() const { return !pinned.summary.empty(); }
 	void dismissTooltip(const std::string &key);
 	// Drop captures and pans but keep a pending press (window resize, presentation change).
 	void cancelGestures();
@@ -149,7 +150,16 @@ class Host
 	Uint32 lastTick = 0;
 	std::string tooltipKey, tooltipSuppressedKey;
 	Uint32 tooltipSince = 0;
-	Rect tooltipArea;
+	Rect tooltipArea, tipAnchor, moreButton;
+	Tooltip pinned;
+	int tipPage = 0;
+	std::string holdKey;
+	Uint32 holdSince = 0;
+	Node *helpAt(Point point) const;
+	Tooltip helpFor(const Node &node) const;
+	void checkHold(Uint32 tick);
+	void pinHelp(Node &node);
+	void closeHelp();
 	// The part of a node its clipping ancestors leave visible.
 	Rect visibleRect(const Node &target) const;
 	// The scrollable an inertial touch drag is moving, kept while it coasts or

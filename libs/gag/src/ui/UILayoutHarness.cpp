@@ -1327,6 +1327,95 @@ TEST_CASE("semantic values selection clipping and popup ownership" *
 }
 TEST_SUITE("UILayout")
 {
+	TEST_CASE("compound fields offer help on each button and preserve specific explanations")
+	{
+		Fixture f([](const Presentation &) {
+			return field("Mode", row({expanded(button("first", "A", [] {})),
+				expanded(button("second", "B", [] {}, {.tooltip = "B", .tooltipDetails = "Specific help"}))}),
+				{.tooltip = {"Mode", "Shared help"}});
+		}, 480, 200, true);
+		for (const auto *key : {"first", "second"})
+		{
+			f.host.focus(key, true);
+			f.key(SDLK_F1);
+			REQUIRE(f.host.tooltipOpen());
+			const auto canvas = f.paint();
+			REQUIRE_FALSE(canvas.texts.empty());
+			CHECK(canvas.texts.back().second == (std::string(key) == "first" ? "Shared help" : "Specific help"));
+			f.key(SDLK_ESCAPE);
+		}
+	}
+
+	TEST_CASE("long press and keyboard details never activate the button")
+	{
+		int clicks = 0;
+		Fixture f([&](const Presentation &) {
+			return button("help", "Run", [&] { ++clicks; },
+						  {.tooltip = "Start", .tooltipDetails = "Start running the selected task."});
+		}, 340, 200, true);
+		const Point at{20, 20};
+		f.finger(SDL_EVENT_FINGER_DOWN, at);
+		f.advance(599);
+		CHECK_FALSE(f.host.tooltipOpen());
+		f.advance(1);
+		REQUIRE(f.host.tooltipOpen());
+		f.finger(SDL_EVENT_FINGER_UP, at);
+		CHECK(f.host.tooltipOpen());
+		const auto canvas = f.paint();
+		REQUIRE(canvas.texts.back().second == "Start running the selected task.");
+		f.click(canvas.texts.back().first);
+		CHECK_FALSE(f.host.tooltipOpen());
+		CHECK(clicks == 0);
+		f.click(at);
+		CHECK(clicks == 1);
+		f.host.focus("help", true);
+		f.key(SDLK_F1);
+		CHECK(f.host.tooltipOpen());
+		f.key(SDLK_ESCAPE);
+		CHECK_FALSE(f.host.tooltipOpen());
+		f.mouse(SDL_EVENT_MOUSE_BUTTON_DOWN, at);
+		f.advance(600);
+		f.mouse(SDL_EVENT_MOUSE_BUTTON_UP, at);
+		CHECK(f.host.tooltipOpen());
+		f.click(at);
+		CHECK(clicks == 1);
+		f.finger(SDL_EVENT_FINGER_DOWN, at);
+		f.finger(SDL_EVENT_FINGER_MOTION, {20, 60});
+		f.advance(700);
+		CHECK_FALSE(f.host.tooltipOpen());
+		f.finger(SDL_EVENT_FINGER_UP, {20, 60});
+		CHECK(clicks == 1);
+	}
+
+	TEST_CASE("disabled and passive targets explain and page through long details")
+	{
+		Fixture f([](const Presentation &) {
+			return button("disabled", "Remove", [] { FAIL("disabled button fired"); },
+				{.enabled = false, .tooltip = "Unavailable", .tooltipDetails = std::string(400, 'x') + " end"});
+		}, 168, 140, true);
+		f.finger(SDL_EVENT_FINGER_DOWN, {20, 20});
+		f.advance(600);
+		f.finger(SDL_EVENT_FINGER_UP, {20, 20});
+		REQUIRE(f.host.tooltipOpen());
+		auto page = f.paint().texts;
+		REQUIRE(page.back().second == "More info");
+		for (int i = 0; i < 30 && page.back().second == "More info"; ++i)
+		{
+			f.click(page.back().first);
+			REQUIRE(f.host.tooltipOpen());
+			page = f.paint().texts;
+		}
+		CHECK(page.back().second.ends_with("end"));
+		Fixture passive([](const Presentation &) {
+			auto value = label("23");
+			value->help = {"Population", "All living units"};
+			return value;
+		}, 200, 160);
+		passive.mouse(SDL_EVENT_MOUSE_BUTTON_DOWN, {10, 10});
+		passive.advance(600);
+		CHECK(passive.host.tooltipOpen());
+	}
+
 	TEST_CASE("icons and tooltips")
 	{
 		checkIconsAndTooltips();

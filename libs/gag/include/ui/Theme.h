@@ -109,6 +109,7 @@ struct Theme
 	// Stable identifier (file name and preference value) and display name.
 	std::string id = "light", name = "Light";
 	Palette palette;
+	std::function<std::string()> moreInfo;
 	HudPalette hud;
 	Backdrop backdrop;
 	// Toolkit font names by role for pointer and touch presentations.
