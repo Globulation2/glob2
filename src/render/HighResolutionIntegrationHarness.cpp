@@ -196,6 +196,22 @@ class HighResolutionIntegrationHarness
     }
 #endif
 public:
+    static void checkCursorTiming()
+    {
+        GAGCore::CursorManager cursor;
+        for (Uint64 elapsed = 0; elapsed < 40; ++elapsed)
+            REQUIRE(cursor.animationFrame(1000 + elapsed, 20) == 0);
+        REQUIRE(cursor.animationFrame(1040, 20) == 1);
+        REQUIRE(cursor.animationFrame(1799, 20) == 19);
+        REQUIRE(cursor.animationFrame(1800, 20) == 0);
+        REQUIRE(cursor.animationFrame(1910, 20) == 2);
+
+        cursor.setNextType(GAGCore::CursorManager::CURSOR_CLICK);
+        REQUIRE(cursor.animationFrame(1911, 10) == 0);
+        REQUIRE(cursor.animationFrame(1951, 10) == 1);
+        REQUIRE(cursor.animationFrame(2311, 10) == 0);
+    }
+
     static void runSoftware()
     {
         globalContainer->settings.highResolutionArtwork=true;
@@ -475,6 +491,7 @@ void highResolution(bool software)
 
 TEST_SUITE("HighResolutionIntegration")
 {
+	TEST_CASE("Cursor animation follows elapsed time across redraws and type changes") { HighResolutionIntegrationHarness::checkCursorTiming(); }
 	TEST_CASE("HD artwork; cursor scaling and replay fixture in software rendering [display:1024x768][artifacts]") { highResolution(true); }
 #ifdef HAVE_OPENGL
 	TEST_CASE("HD artwork; cursor scaling and replay fixture in OpenGL [display:1024x768][artifacts][writes-preferences][slow]") { highResolution(false); }

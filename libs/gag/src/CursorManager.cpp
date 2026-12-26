@@ -11,8 +11,9 @@ namespace GAGCore
 {
 	CursorManager::CursorManager()
 	{
-		nextType = currentType = CURSOR_NORMAL;
-		currentFrame = 0;
+		nextType = CURSOR_NORMAL;
+		currentType = CURSOR_COUNT; // Start the animation on the first update.
+		animationStart = 0;
 		cacheScale = 0.0f;
 		activeType = CURSOR_NORMAL;
 		activeFrame = 0;
@@ -156,13 +157,24 @@ namespace GAGCore
 		return SDL_CreateColorCursor(cursorSurface, sw>>1, sh>>1);
 	}
 
-	void CursorManager::update(float scale)
+	int CursorManager::animationFrame(Uint64 now, int frameCount)
 	{
-		if (currentFrame >= cursors[static_cast<int>(currentType)]->getFrameCount())
+		// Match the old 40 ms menu cadence regardless of the render rate.
+		constexpr Uint64 frameMs = 40;
+		if (currentType != nextType)
 		{
 			currentType = nextType;
-			currentFrame = 0;
+			animationStart = now;
 		}
+		return static_cast<int>(((now - animationStart) / frameMs) % frameCount);
+	}
+
+	void CursorManager::update(float scale)
+	{
+		const int frameCount = cursors[nextType]->getFrameCount();
+		if (frameCount == 0)
+			return;
+		const int currentFrame = animationFrame(SDL_GetTicks(), frameCount);
 		if (scale != cacheScale)
 		{
 			releaseNativeCursor();
@@ -170,10 +182,7 @@ namespace GAGCore
 		}
 		// nothing to do if the installed cursor already matches this frame
 		if (activeValid && activeType == currentType && activeFrame == currentFrame)
-		{
-			currentFrame++;
 			return;
-		}
 
 		// the (type, frame) space is small, so every native cursor is built once and kept
 		if (nativeCursors.size() != cursors.size())
@@ -190,6 +199,5 @@ namespace GAGCore
 			activeFrame = currentFrame;
 			activeValid = true;
 		}
-		currentFrame++;
 	}
 }
