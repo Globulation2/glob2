@@ -325,7 +325,8 @@ void MapDrawer::drawSceneMapRegion(const PresentationFrame& scene, int sx, int s
 	const bool hdArtwork = globalContainer->settings.highResolutionArtwork;
 	view.render.fallback = {};
 	// The overview beneath terrain that is not ready; `shownPages` limits it to
-	// the detailed pages missing from the view.
+	// the detailed pages missing from the view. It is ground only: the resource
+	// sprites draw over it, so the overview's resource squares would show twice.
 	const auto drawBackdrop = [&](const std::vector<SDL_Point> *shownPages = nullptr)
 	{
 		const auto alpha = view.render.detail.terrainOverview;
@@ -334,7 +335,7 @@ void MapDrawer::drawSceneMapRegion(const PresentationFrame& scene, int sx, int s
 		try
 		{
 			drawMapOverview(frame.left, frame.top, frame.right, frame.bottom,
-				frame.viewportX, frame.viewportY, frame.localTeam, frame.options, scene.map, view.render);
+				frame.viewportX, frame.viewportY, frame.localTeam, frame.options, scene.map, view.render, false);
 		}
 		catch (const std::bad_alloc &)
 		{
@@ -471,8 +472,9 @@ void MapDrawer::drawSceneMapRegion(const PresentationFrame& scene, int sx, int s
 	}
 	if (!overviewOnly)
 		tilePass(&MapDrawer::drawMapResources, scene.map, &view.render);
-	if (!terrainBackdrop || direct || cached)
-		tilePass(&MapDrawer::drawMapOverview, scene.map, view.render);
+	// A backdrop has no resource squares, so the overview still fades in over it.
+	if (!terrainBackdrop || direct || cached || view.render.detail.terrainOverview > 0)
+		tilePass(&MapDrawer::drawMapOverview, scene.map, view.render, true);
 	tilePass(&MapDrawer::drawMapTerritory, scene, view.render.detail.strategic);
 	scenePass(&MapDrawer::drawMapGroundUnits, view, scene);
 	scenePass(&MapDrawer::drawMapDebugAreas, view);

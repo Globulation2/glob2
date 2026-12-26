@@ -1256,6 +1256,81 @@ TEST_SUITE("TerrainPresentation")
 			CHECK(cache.composedCells() - before == 256);
 		}
 	}
+	TEST_CASE("an overview without resources is ground alone and never mixes with pages that show them [display]")
+	{
+		glob2test::HeadlessGlobals globals({.display = true, .width = 256, .height = 256});
+		glob2test::HeadlessGame fixture({.wDec = 5, .hDec = 5, .discovered = true});
+		auto &map = fixture.game.map;
+		SceneMap scene;
+		globals->terrainCompositor().prepare(false, 0);
+		constexpr int samples = OverviewTerrainCache::ManySamples;
+		OverviewTerrainCache cache;
+		GAGCore::DrawableSurface image(16 * samples, 16 * samples);
+		const auto compose = [&](bool showResources)
+		{
+			glob2test::observeMap(map, scene);
+			cache.update(scene, 0, 0, 15, 15, 0, 0, fixture.team->me, true, samples, image, showResources);
+			const auto *surface = image.getSDLSurface();
+			std::vector<Uint32> pixels;
+			for (int y = 0; y < surface->h; ++y)
+			{
+				const auto *row = reinterpret_cast<const Uint32 *>(static_cast<const Uint8 *>(surface->pixels) + y * surface->pitch);
+				pixels.insert(pixels.end(), row, row + surface->w);
+			}
+			return pixels;
+		};
+		const auto bare = compose(true);
+		map.setResourceByIndex(9, 9, WHEAT, 5);
+		REQUIRE(map.getResource(9, 9).type == WHEAT);
+		const auto squares = compose(true);
+		CHECK(squares != bare);
+		CHECK(compose(false) == bare);
+		// Each kind keeps its own pages, and stock changes leave the ground alone.
+		CHECK(compose(true) == squares);
+		map.setResourceAmount(map.coordToIndex(9, 9), 1);
+		const auto before = cache.composedCells();
+		CHECK(compose(false) == bare);
+		CHECK(cache.composedCells() == before);
+	}
+	TEST_CASE("the backdrop beneath detailed terrain shows no resource squares [display]")
+	{
+		glob2test::HeadlessGlobals globals({.display = true, .width = 256, .height = 256,
+			.screenFlags = Uint32(GAGCore::GraphicContext::USEGPU)});
+		if (!globals->gfx->isLegacyGLScreen())
+		{
+			MESSAGE("No Legacy GL screen: backdrop coverage skipped");
+			return;
+		}
+		globals->terrainCompositor().prepare(false, 0);
+		glob2test::HeadlessGame fixture({.wDec = 5, .hDec = 5, .discovered = true, .loadDefaultRace = true, .header = true});
+		auto &map = fixture.game.map;
+		map.setResourceByIndex(4, 4, WHEAT, 5);
+		REQUIRE(map.getResource(4, 4).type == WHEAT);
+		// The first frame draws the backdrop, the direct pass having no tables yet;
+		// a complete draw composes it at once into the view's overview image.
+		ViewState view;
+		globals->gfx->beginMapTransform(1.f, 0, 0, 0, 0, 256, 256);
+		glob2test::drawMap(fixture.game, 0, 0, 256, 256, 0, 0, 0, 0, 0, view,
+						   Uint32(Game::DRAW_NO_CLOUD_LAYER | Game::DRAW_WHOLE_MAP | Game::DRAW_COMPLETE_TERRAIN),
+						   nullptr, nullptr, true);
+		globals->gfx->endMapTransform();
+		globals->gfx->nextFrame();
+		REQUIRE(view.render.overview);
+		const auto &tint = map.resourceRegistry().presentation(static_cast<ResourceId>(WHEAT)).minimap;
+		const Uint32 wheat = 0xFF000000u | Uint32(tint[0]) << 16 | Uint32(tint[1]) << 8 | tint[2];
+		const auto *surface = view.render.overview->getSDLSurface();
+		std::size_t squares = 0, composed = 0;
+		for (int y = 0; y < surface->h; ++y)
+			for (int x = 0; x < surface->w; ++x)
+			{
+				const auto pixel = reinterpret_cast<const Uint32 *>(
+					static_cast<const Uint8 *>(surface->pixels) + y * surface->pitch)[x];
+				squares += pixel == wheat;
+				composed += pixel >> 24 == 255;
+			}
+		CHECK(composed == std::size_t(surface->w) * surface->h);
+		CHECK(squares == 0);
+	}
 	TEST_CASE("interactive overview draws the whole-map base beneath cells still composing and prewarms around the view [display]")
 	{
 		glob2test::HeadlessGlobals globals({.display = true, .width = 256, .height = 256});

@@ -27,7 +27,9 @@ class MapAssetBundle;
 //
 // Each cell is `samples` x `samples` palette samples. A visible resource adds a
 // square in its minimap colour, centred in the cell and growing with its stock,
-// so the terrain around it stays readable.
+// so the terrain around it stays readable. A caller that draws the resources
+// itself (the backdrop beneath their sprites) asks for the ground alone with
+// `showResources` false; such pages are cached apart.
 class OverviewTerrainCache
 {
   public:
@@ -44,7 +46,8 @@ class OverviewTerrainCache
 
 	//! Composes the view into `target`, `columns * samples` by `rows * samples`.
 	void update(const SceneMap &, int left, int top, int right, int bottom, int vx, int vy,
-				Uint32 visibleTeams, bool wholeMap, int samples, GAGCore::DrawableSurface &target);
+				Uint32 visibleTeams, bool wholeMap, int samples, GAGCore::DrawableSurface &target,
+				bool showResources = true);
 	//! Draws the view's pages into `target` at map pixels (tile * 32), each page
 	//! its own texture, so panning and zooming upload nothing new. Unless
 	//! `complete`, cold pages compose within a per-frame budget; until they are
@@ -54,7 +57,8 @@ class OverviewTerrainCache
 	//! beneath missing detailed pages; metrics count only those.
 	void draw(const SceneMap &, int left, int top, int right, int bottom, int vx, int vy,
 			  Uint32 visibleTeams, bool wholeMap, int samples, GAGCore::DrawableSurface &target,
-			  Uint8 alpha, bool complete, const std::vector<SDL_Point> *shownPages = nullptr);
+			  Uint8 alpha, bool complete, const std::vector<SDL_Point> *shownPages = nullptr,
+			  bool showResources = true);
 	//! Visible cells of the last draw by source (see TerrainFallbackMetrics).
 	struct DrawMetrics
 	{
@@ -102,6 +106,7 @@ class OverviewTerrainCache
 	struct Page
 	{
 		int samples = 0;
+		bool showResources = true;
 		Uint32 seed = 0;
 		bool valid = false, changed = false;
 		std::uint64_t used = 0;
@@ -133,16 +138,16 @@ class OverviewTerrainCache
 	{
 		int x, y, columns, rows, samples;
 		Uint32 seed, visibleTeams;
-		bool wholeMap;
+		bool wholeMap, showResources;
 		Uint64 terrainRevision, resourceRevision, discoveryRevision, surfaceIdentity, surfaceRevision;
 		bool operator==(const Output &) const = default;
 	};
 	std::size_t pageStorage(int samples) const;
 	static void composeCell(const TerrainVisual::Catalog &, const CellJob &, SDL_Surface *, int x, int y);
 	void resetForMap(const SceneMap &);
-	Page &page(const SceneMap &, int wx, int wy, int samples);
-	int cellCode(const SceneMap &, int mx, int my, Uint32 visibleTeams, bool wholeMap, int samples, int &type,
-				 int &square) const;
+	Page &page(const SceneMap &, int wx, int wy, int samples, bool showResources);
+	int cellCode(const SceneMap &, int mx, int my, Uint32 visibleTeams, bool wholeMap, int samples,
+				 bool showResources, int &type, int &square) const;
 	//! Checks a page against the map and queues, up to `jobLimit` in all, its
 	//! cells in `region` that need composing, describing cells until `deadline`
 	//! (SDL_GetTicksNS). False when the limit or the deadline stopped it.

@@ -574,7 +574,7 @@ void MapDrawer::drawMapDecorOccluders(int y, DecorDepth depth, int left, int rig
 		globalContainer->gfx->finishDrawingSprite(pending, 255);
 }
 
-void MapDrawer::drawMapOverview(int left, int top, int right, int bot, int viewportX, int viewportY, int localTeam, Uint32 drawOptions, const SceneMap& sceneMap, MapRenderState& render)
+void MapDrawer::drawMapOverview(int left, int top, int right, int bot, int viewportX, int viewportY, int localTeam, Uint32 drawOptions, const SceneMap& sceneMap, MapRenderState& render, bool showResources)
 {
 	const Uint8 alpha = Uint8(std::clamp(render.detail.terrainOverview, 0.f, 1.f) * 255);
 	PERF_SCOPE_TIME(Terrain);
@@ -621,7 +621,8 @@ void MapDrawer::drawMapOverview(int left, int top, int right, int bot, int viewp
 		else if (render.overview->getW()!=columns*samples || render.overview->getH()!=rows*samples)
 			render.overview->setRes(columns*samples, rows*samples);
 		render.overviewCache->update(sceneMap, left, top, right, bot, viewportX, viewportY,
-									 visibleTeams, drawOptions & Game::DRAW_WHOLE_MAP, samples, *render.overview);
+									 visibleTeams, drawOptions & Game::DRAW_WHOLE_MAP, samples, *render.overview,
+									 showResources);
 		globalContainer->gfx->drawSurface(left*32, top*32, columns*32, rows*32, render.overview.get(), alpha);
 		return;
 	}
@@ -630,7 +631,7 @@ void MapDrawer::drawMapOverview(int left, int top, int right, int bot, int viewp
 	render.overview.reset();
 	render.overviewCache->draw(sceneMap, left, top, right, bot, viewportX, viewportY, visibleTeams,
 							   drawOptions & Game::DRAW_WHOLE_MAP, samples, *globalContainer->gfx, alpha, false,
-							   render.overviewBackdropPages);
+							   render.overviewBackdropPages, showResources);
 	// What the view left of the frame's upload allowance.
 	render.overviewCache->uploadAhead();
 	const auto &drawn = render.overviewCache->drawMetrics();

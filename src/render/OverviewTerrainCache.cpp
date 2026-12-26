@@ -26,9 +26,9 @@ constexpr auto FrameBudget = std::chrono::microseconds(1500);
 // Cells per worker task, and composed cells copied into pages per frame.
 constexpr std::size_t CellsPerBatch = 256, InstallsPerFrame = 8192;
 
-std::uint64_t pageKey(int samples, int wx, int wy)
+std::uint64_t pageKey(int samples, bool showResources, int wx, int wy)
 {
-	return std::uint64_t(samples) << 48 | std::uint64_t(unsigned(wy)) << 24 | unsigned(wx);
+	return std::uint64_t(!showResources) << 56 | std::uint64_t(samples) << 48 | std::uint64_t(unsigned(wy)) << 24 | unsigned(wx);
 }
 }
 
@@ -133,9 +133,10 @@ void OverviewTerrainCache::resetForMap(const SceneMap &map)
 			capacities[id] += yield.capacity;
 }
 
-OverviewTerrainCache::Page &OverviewTerrainCache::page(const SceneMap &map, int wx, int wy, int samples)
+OverviewTerrainCache::Page &OverviewTerrainCache::page(const SceneMap &map, int wx, int wy, int samples,
+													   bool showResources)
 {
-	const auto key = pageKey(samples, wx, wy);
+	const auto key = pageKey(samples, showResources, wx, wy);
 	auto found = pages.find(key);
 	if (found == pages.end())
 	{
@@ -148,6 +149,7 @@ OverviewTerrainCache::Page &OverviewTerrainCache::page(const SceneMap &map, int 
 		std::memset(surface->pixels, 0, std::size_t(surface->pitch) * pixels);
 		Page fresh;
 		fresh.samples = samples;
+		fresh.showResources = showResources;
 		fresh.uncomposed = side * side;
 		fresh.resources.fill(Uncomposed);
 		fresh.inFlight.fill(Uncomposed);
@@ -167,10 +169,10 @@ std::size_t OverviewTerrainCache::pageStorage(int samples) const
 }
 
 int OverviewTerrainCache::cellCode(const SceneMap &map, int mx, int my, Uint32 visibleTeams, bool wholeMap,
-								   int samples, int &type, int &square) const
+								   int samples, bool showResources, int &type, int &square) const
 {
 	const auto &resource = map.getResource(mx, my);
-	type = resource.type != NO_RES_TYPE &&
+	type = showResources && resource.type != NO_RES_TYPE &&
 				   (wholeMap || map.isMapPartiallyDiscovered(mx - 1, my - 1, mx + 1, my + 1, visibleTeams))
 			   ? resource.type
 			   : NO_RES_TYPE;
@@ -221,7 +223,7 @@ bool OverviewTerrainCache::validate(const SceneMap &map, Page &page, int wx, int
 				if (wx + x >= region.x0 && wx + x < region.x1 && wy + y >= region.y0 && wy + y < region.y1)
 					continue;
 				int type, square;
-				if (cellCode(map, wx + x, wy + y, visibleTeams, wholeMap, samples, type, square) != page.resources[i])
+				if (cellCode(map, wx + x, wy + y, visibleTeams, wholeMap, samples, page.showResources, type, square) != page.resources[i])
 				{
 					page.resources[i] = Uncomposed;
 					++page.uncomposed;
@@ -235,7 +237,7 @@ bool OverviewTerrainCache::validate(const SceneMap &map, Page &page, int wx, int
 	// A page with every cell composed against the current stamp has nothing to queue.
 	if (stamped && !page.uncomposed)
 		return true;
-	const auto key = pageKey(samples, wx, wy);
+	const auto key = pageKey(samples, page.showResources, wx, wy);
 	auto &compositor = globalContainer->terrainCompositor(assets);
 	for (int my = region.y0; my < region.y1; ++my)
 		for (int mx = region.x0; mx < region.x1; ++mx)
@@ -244,7 +246,7 @@ bool OverviewTerrainCache::validate(const SceneMap &map, Page &page, int wx, int
 			if (stamped && page.resources[i] != Uncomposed)
 				continue;
 			int type, square;
-			const int code = cellCode(map, mx, my, visibleTeams, wholeMap, samples, type, square);
+			const int code = cellCode(map, mx, my, visibleTeams, wholeMap, samples, page.showResources, type, square);
 			// A complete draw (no job limit) composes cells still in flight itself:
 			// it has no later frame to install them on.
 			const bool complete = jobLimit == std::numeric_limits<std::size_t>::max();
@@ -469,7 +471,7 @@ void OverviewTerrainCache::forEachPage(const SceneMap &map, int left, int top, i
 
 void OverviewTerrainCache::update(const SceneMap &map, int left, int top, int right, int bottom,
 								  int vx, int vy, Uint32 visibleTeams, bool wholeMap, int samples,
-								  GAGCore::DrawableSurface &target)
+								  GAGCore::DrawableSurface &target, bool showResources)
 {
 	if (samples != FewSamples && samples != ManySamples)
 		throw std::invalid_argument("Overview samples must be 4 or 8 per cell");
@@ -483,6 +485,7 @@ void OverviewTerrainCache::update(const SceneMap &map, int left, int top, int ri
 		.seed = map.terrainSeed(),
 		.visibleTeams = wholeMap ? 0u : visibleTeams,
 		.wholeMap = wholeMap,
+		.showResources = showResources,
 		.terrainRevision = map.terrainRevision(),
 		.resourceRevision = map.resourcePresentationRevision(),
 		.discoveryRevision = wholeMap ? 0 : map.discoveryRevision(),
@@ -501,7 +504,7 @@ void OverviewTerrainCache::update(const SceneMap &map, int left, int top, int ri
 	forEachPage(map, left, top, right, bottom, vx, vy, false, side,
 				[&](int wx, int wy, const Region &region, int screenX, int screenY)
 	{
-		auto &page = this->page(map, wx, wy, samples);
+		auto &page = this->page(map, wx, wy, samples, showResources);
 		keptBytes += pageStorage(samples);
 		validate(map, page, wx, wy, region, visibleTeams, wholeMap, jobs, std::numeric_limits<std::size_t>::max());
 		composeNow(jobs);
@@ -521,7 +524,8 @@ void OverviewTerrainCache::update(const SceneMap &map, int left, int top, int ri
 
 void OverviewTerrainCache::draw(const SceneMap &map, int left, int top, int right, int bottom, int vx, int vy,
 								Uint32 visibleTeams, bool wholeMap, int samples, GAGCore::DrawableSurface &target,
-								Uint8 alpha, bool complete, const std::vector<SDL_Point> *shownPages)
+								Uint8 alpha, bool complete, const std::vector<SDL_Point> *shownPages,
+								bool showResources)
 {
 	metrics = {};
 	if (samples != FewSamples && samples != ManySamples)
@@ -543,7 +547,7 @@ void OverviewTerrainCache::draw(const SceneMap &map, int left, int top, int righ
 	std::unordered_set<std::uint64_t> shownKeys;
 	if (shownPages)
 		for (const auto &origin : *shownPages)
-			shownKeys.insert(pageKey(0, origin.x, origin.y));
+			shownKeys.insert(pageKey(0, true, origin.x, origin.y));
 	const int step = shownPages ? std::min(int(BackdropTiles), side) : side;
 	if (!complete && !shownPages)
 	{
@@ -557,12 +561,12 @@ void OverviewTerrainCache::draw(const SceneMap &map, int left, int top, int righ
 	forEachPage(map, left, top, right, bottom, vx, vy, !complete, step,
 				[&](int wx, int wy, const Region &region, int screenX, int screenY)
 	{
-		if (shownPages && !shownKeys.count(pageKey(0, wx + (region.x0 - wx) / step * step,
+		if (shownPages && !shownKeys.count(pageKey(0, true, wx + (region.x0 - wx) / step * step,
 													 wy + (region.y0 - wy) / step * step)))
 			return;
-		if (kept.insert(pageKey(samples, wx, wy)).second)
+		if (kept.insert(pageKey(samples, showResources, wx, wy)).second)
 			keptBytes += pageStorage(samples);
-		auto *page = &this->page(map, wx, wy, samples);
+		auto *page = &this->page(map, wx, wy, samples, showResources);
 		bool shown = true;
 		if (complete)
 		{
@@ -594,7 +598,7 @@ void OverviewTerrainCache::draw(const SceneMap &map, int left, int top, int righ
 		// Cells of the page this view shows that are composed, and those the
 		// other density or only the base can show instead.
 		std::uint64_t composed = 0, fromOther = 0;
-		auto found = pages.find(pageKey(other, wx, wy));
+		auto found = pages.find(pageKey(other, showResources, wx, wy));
 		const Page *otherPage = found != pages.end() && found->second.valid && found->second.seed == map.terrainSeed()
 			? &found->second : nullptr;
 		if (!page->uncomposed)
@@ -611,7 +615,7 @@ void OverviewTerrainCache::draw(const SceneMap &map, int left, int top, int righ
 				}
 		shown = composed == cells;
 		if (!shown)
-			wanted.push_back(pageKey(samples, wx, wy));
+			wanted.push_back(pageKey(samples, showResources, wx, wy));
 		// A page drawn empty fades its first cells in; one composed before the
 		// view reached it (prewarmed) shows at once. Emptiness is the whole
 		// page's, so blocks of one page agree.
@@ -889,7 +893,7 @@ void OverviewTerrainCache::prewarm(const SceneMap &map, Uint32 visibleTeams, boo
 		const int wy = ((cy + dy) % rows + rows) % rows * side;
 		// Stamped as used now: the view's own pages, drawn after this, stay more
 		// recent, and the pages farthest from the camera go first.
-		auto &page = this->page(map, wx, wy, samples);
+		auto &page = this->page(map, wx, wy, samples, true);
 		if (!validate(map, page, wx, wy, Region{wx, wy, wx + side, wy + side}, visibleTeams, wholeMap, jobs,
 					  queueLimit - queued,
 					  SDL_GetTicksNS() + Uint64(std::chrono::duration_cast<std::chrono::nanoseconds>(FrameBudget).count())))
@@ -919,7 +923,7 @@ void OverviewTerrainCache::uploadAhead()
 	const int w = mapWidth, h = mapHeight;
 	for (auto &[key, page] : pages)
 	{
-		if (page.samples != prewarmSamples || !page.valid || page.uncomposed || !page.image ||
+		if (page.samples != prewarmSamples || !page.showResources || !page.valid || page.uncomposed || !page.image ||
 			page.aheadRevision == page.image->contentRevision() + (page.changed ? 1 : 0))
 			continue;
 		if (page.image->deviceHoldsPixels())
