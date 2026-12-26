@@ -2488,6 +2488,12 @@ Emoji
 Μέγεθος οικοπέδων
 [Plot width]
 Πλάτος βραγιών
+[Cultivation]
+Τρόπος καλλιέργειας
+[Traditional]
+Παραδοσιακός
+[Intensive]
+Εντατικός
 [Plot mix]
 Μείγμα βραγιών
 [Tended]

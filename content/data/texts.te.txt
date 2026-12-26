@@ -2466,6 +2466,12 @@ HP ≤ 25/50/75 %
 సైట్ పరిమాణం
 [Plot width]
 ప్లాట్ వెడల్పు
+[Cultivation]
+సాగు విధానం
+[Traditional]
+సాంప్రదాయ
+[Intensive]
+సాంద్ర
 [Plot mix]
 ప్లాట్ మిక్స్
 [Tended]

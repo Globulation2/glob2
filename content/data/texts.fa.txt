@@ -2488,6 +2488,12 @@ Emoji
 اندازهٔ قطعه‌ها
 [Plot width]
 پهنای کرت‌ها
+[Cultivation]
+شیوهٔ کشت
+[Traditional]
+سنتی
+[Intensive]
+فشرده
 [Plot mix]
 ترکیب کرت‌ها
 [Tended]

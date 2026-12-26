@@ -26,6 +26,7 @@
 #include "GeneratorRegistry.h"
 #include "Growth.h"
 #include "MapGeneratorFrameworkChecks.h"
+#include "Orbits.h"
 #include "Pipeline.h"
 #include "Planting.h"
 #include "Sketch.h"
@@ -735,6 +736,85 @@ inline void locustFoodChecks()
 	puts("PASS Locust: three to five harvests per wheat tile; harvested food never regrows");
 }
 
+inline void allotmentsContracts()
+{
+	const int method = GeneratorRegistry::builtins().idOf("allotments");
+	const auto &definition = GeneratorRegistry::builtins().at(method);
+	D request;
+	request.setMethodDefaults(method);
+	REQUIRE(request.option("cultivation") == 1);
+	request.wDec = request.hDec = 8;
+	request.nbTeams = 4;
+	std::set<int> designs;
+	for (unsigned seed = 1; seed <= 16; ++seed)
+	{
+		request.seed = seed == 16 ? 101 : seed;
+		request.options["cultivation"] = seed % 3;
+		Game world(nullptr);
+		const auto result = GenerationService().generate(world, request, true);
+		REQUIRE(result);
+		bool firstDesign = false;
+		for (const auto &record : result.telemetry.records())
+		{
+			if (record.key == "allotments.village.design")
+				firstDesign = designs.insert(int(std::get<std::int64_t>(record.value))).second;
+			if (record.key == "allotments.village.town-sites")
+				REQUIRE(std::get<std::int64_t>(record.value) >= 800);
+			if (record.key == "allotments.gardens.market")
+				REQUIRE((std::get<std::int64_t>(record.value) > 0) == (seed % 3 != 0));
+		}
+		GenerationContext check(request);
+		// Includes a wrapped start on seed 101. Compare deposits before unattended growth.
+		const Torus t{256, 256};
+		// The swarm's top-left is two tiles before its centre, five tiles up the green.
+		const auto [sx, sy] = turnStencilVertex(GenerationContext(request).bounded("allotments-facing", 4), 5, 0);
+		for (int k = 1; k < request.nbTeams; ++k)
+			for (int y = -24; y < 24; ++y)
+				for (int x = -24; x < 24; ++x)
+				{
+					const auto at = [&](int team)
+					{
+						return t.at(world.teams[team]->startPosX + 2 - sx + x,
+									world.teams[team]->startPosY + 2 - sy + y);
+					};
+					const Resource a = world.map.getResource(at(0)), b = world.map.getResource(at(k));
+					REQUIRE((a.type == b.type && a.amount == b.amount));
+				}
+		if (firstDesign)
+		{
+			setSyncRandSeed(4409);
+			for (int tick = 0; tick < 2048; ++tick)
+				world.map.growResources();
+			REQUIRE(definition.validateWorld(world, check).empty());
+		}
+		// A missing track or divider must fail even with an alternate walking route.
+		std::map<TerrainType, int> sample;
+		for (int i = 0; i < 256 * 256; ++i)
+			sample[world.map.vertexTerrainAt(size_t(i))] = i;
+		for (TerrainType type : {LUSH_GRASS, DIRT, TRAIL, MUD, WATER})
+			REQUIRE(sample.count(type));
+		if (seed % 3 == 2)
+			REQUIRE(sample.count(LOAM));
+		for (TerrainType type : {TRAIL, MUD})
+		{
+			const int i = sample.at(type);
+			world.map.setVertexTerrain(i % 256, i / 256, LUSH_GRASS);
+			REQUIRE_FALSE(definition.validateWorld(world, check).empty());
+			world.map.setVertexTerrain(i % 256, i / 256, type);
+			REQUIRE(definition.validateWorld(world, check).empty());
+		}
+	}
+	REQUIRE(designs.size() == 3);
+
+	// This village fits entirely between the warped boundaries. Its ring needs a spur.
+	request.wDec = request.hDec = 7;
+	request.nbTeams = 2;
+	request.seed = 100693;
+	request.options["site-size"] = 44;
+	Game enclosed(nullptr);
+	REQUIRE(GenerationService().generate(enclosed, request));
+}
+
 // The three landscapes rebuilt on 2026-09-16 (revision 2): a shared envelope of shapes and colony
 // counts, resource extremes, unattended growth that must stay inside every sealed garden, plot and
 // glacis, and deliberate damage each validator has to notice.
@@ -769,9 +849,9 @@ inline void rebuiltLandscapeContracts()
 	for (const char *id : {"glacis", "allotments", "caravanserai"})
 	{
 		const auto &definition = GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf(id));
-		// Current versions of the rebuilt landscapes (The Glacis 7, Allotments 3, Caravanserai 6).
+		// Current versions of the rebuilt landscapes (The Glacis 7, Allotments 4, Caravanserai 6).
 		REQUIRE(definition.revision ==
-				(std::string(id) == "allotments" ? 3 : std::string(id) == "glacis" ? 7 : 6));
+				(std::string(id) == "allotments" ? 4 : std::string(id) == "glacis" ? 7 : 6));
 		// The supported envelope: square and rectangular maps, one colony to a crowd.
 		for (const auto &[w, h, teams] :
 			 {std::tuple{8, 8, 1}, std::tuple{8, 8, 4}, std::tuple{8, 8, 6}, std::tuple{9, 8, 4},
@@ -5865,6 +5945,7 @@ inline const std::vector<NamedContracts> &catalogContracts()
 		{"even-ground", evenGroundContracts},
 		{"marchland", marchlandContracts},
 		{"who-ate-the-map", eatenMapContracts},
+		{"allotments", allotmentsContracts},
 		{"rebuilt-landscapes", rebuiltLandscapeContracts},
 		{"savannah", savannahContracts},
 		{"locust", locustFoodChecks},

@@ -2488,6 +2488,12 @@ Portes
 Taille des parcelles
 [Plot width]
 Largeur des planches
+[Cultivation]
+Mode de culture
+[Traditional]
+Traditionnel
+[Intensive]
+Intensif
 [Plot mix]
 Mélange des planches
 [Tended]

@@ -2488,6 +2488,12 @@ Tore
 Parzellengröße
 [Plot width]
 Beetbreite
+[Cultivation]
+Anbauweise
+[Traditional]
+Traditionell
+[Intensive]
+Intensiv
 [Plot mix]
 Beetmischung
 [Tended]

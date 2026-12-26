@@ -2488,6 +2488,12 @@ Brány
 Veľkosť parciel
 [Plot width]
 Šírka záhonov
+[Cultivation]
+Spôsob pestovania
+[Traditional]
+Tradičný
+[Intensive]
+Intenzívny
 [Plot mix]
 Zmes záhonov
 [Tended]

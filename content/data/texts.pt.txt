@@ -2488,6 +2488,12 @@ Portas
 Tamanho das parcelas
 [Plot width]
 Largura dos canteiros
+[Cultivation]
+Tipo de cultivo
+[Traditional]
+Tradicional
+[Intensive]
+Intensivo
 [Plot mix]
 Mistura de canteiros
 [Tended]

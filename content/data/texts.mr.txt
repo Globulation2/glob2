@@ -2466,6 +2466,12 @@ HP ≤25/50/75%
 जागेचा आकार
 [Plot width]
 प्लॉटची रुंदी
+[Cultivation]
+शेतीची पद्धत
+[Traditional]
+पारंपरिक
+[Intensive]
+सघन
 [Plot mix]
 भूखंडांचे मिश्रण
 [Tended]

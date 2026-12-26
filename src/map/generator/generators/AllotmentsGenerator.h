@@ -4,7 +4,7 @@
 #include "GeneratorDefinition.h"
 struct AllotmentsOptions
 {
-	int siteSize, stripWidth, plotMix, commons;
+	int siteSize, stripWidth, plotMix, commons, cultivation;
 	int wheat, wood, stone, algae, fruit; // percentages of the default amounts
 	explicit AllotmentsOptions(const GenerationRequest &r);
 };

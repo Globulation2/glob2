@@ -2488,6 +2488,12 @@ Porți
 Mărimea parcelelor
 [Plot width]
 Lățimea straturilor
+[Cultivation]
+Mod de cultivare
+[Traditional]
+Tradițional
+[Intensive]
+Intensiv
 [Plot mix]
 Amestecul straturilor
 [Tended]

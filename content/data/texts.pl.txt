@@ -2488,6 +2488,12 @@ Bramy
 Rozmiar działek
 [Plot width]
 Szerokość grządek
+[Cultivation]
+Sposób uprawy
+[Traditional]
+Tradycyjny
+[Intensive]
+Intensywny
 [Plot mix]
 Mieszanka grządek
 [Tended]

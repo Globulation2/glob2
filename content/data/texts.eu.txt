@@ -2488,6 +2488,12 @@ Ateak
 Lursailen tamaina
 [Plot width]
 Lurzatien zabalera
+[Cultivation]
+Laborantza mota
+[Traditional]
+Tradizionala
+[Intensive]
+Intentsiboa
 [Plot mix]
 Lurzatien nahasketa
 [Tended]

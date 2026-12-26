@@ -2466,6 +2466,12 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 தளத்தின் அளவு
 [Plot width]
 நிலத்துண்டு அகலம்
+[Cultivation]
+சாகுபடி முறை
+[Traditional]
+பாரம்பரிய
+[Intensive]
+தீவிர
 [Plot mix]
 நிலத்துண்டுக் கலவை
 [Tended]

@@ -2488,6 +2488,12 @@ Kapılar
 Parsel boyutu
 [Plot width]
 Tarh genişliği
+[Cultivation]
+Tarım biçimi
+[Traditional]
+Geleneksel
+[Intensive]
+Yoğun
 [Plot mix]
 Tarh karışımı
 [Tended]

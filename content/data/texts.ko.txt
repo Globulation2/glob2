@@ -2488,6 +2488,12 @@ Globulation 2 커서를 표시합니다.
 구획 크기
 [Plot width]
 두둑 너비
+[Cultivation]
+재배 방식
+[Traditional]
+전통식
+[Intensive]
+집약식
 [Plot mix]
 두둑 구성
 [Tended]

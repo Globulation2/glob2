@@ -2488,6 +2488,12 @@ Portit
 Palstojen koko
 [Plot width]
 Penkkien leveys
+[Cultivation]
+Viljelytapa
+[Traditional]
+Perinteinen
+[Intensive]
+Intensiivinen
 [Plot mix]
 Penkkien sekoitus
 [Tended]

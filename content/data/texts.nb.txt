@@ -2466,6 +2466,12 @@ Porter
 Områdestørrelse
 [Plot width]
 Parsellbredde
+[Cultivation]
+Dyrkingsmåte
+[Traditional]
+Tradisjonell
+[Intensive]
+Intensiv
 [Plot mix]
 Parsellblanding
 [Tended]

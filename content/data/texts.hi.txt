@@ -2466,6 +2466,12 @@ Globulation 2 का कर्सर दिखाएँ।
 स्थल का आकार
 [Plot width]
 भूखंड की चौड़ाई
+[Cultivation]
+खेती का तरीका
+[Traditional]
+पारंपरिक
+[Intensive]
+गहन
 [Plot mix]
 भूखंडों का मिश्रण
 [Tended]

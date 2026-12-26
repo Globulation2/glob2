@@ -2490,6 +2490,12 @@ Pintu Gerbang
 Saiz tapak
 [Plot width]
 Lebar plot
+[Cultivation]
+Kaedah pertanian
+[Traditional]
+Tradisional
+[Intensive]
+Intensif
 [Plot mix]
 Campuran plot
 [Tended]

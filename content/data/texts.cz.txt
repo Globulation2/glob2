@@ -2488,6 +2488,12 @@ Brány
 Velikost parcel
 [Plot width]
 Šířka záhonů
+[Cultivation]
+Způsob pěstování
+[Traditional]
+Tradiční
+[Intensive]
+Intenzivní
 [Plot mix]
 Směs záhonů
 [Tended]

@@ -2466,6 +2466,12 @@ Malango
 Ukubwa wa eneo
 [Plot width]
 Upana wa kipande cha shamba
+[Cultivation]
+Mbinu ya kilimo
+[Traditional]
+Ya jadi
+[Intensive]
+Ya kina
 [Plot mix]
 Mchanganyiko wa vipande vya mashamba
 [Tended]
