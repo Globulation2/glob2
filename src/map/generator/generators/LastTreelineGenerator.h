@@ -4,7 +4,7 @@
 #include "GeneratorDefinition.h"
 struct LastTreelineOptions
 {
-	int depth;
+	int depth, lakeLevel;
 	int wheat, wood, stone, algae, fruit;
 	explicit LastTreelineOptions(const GenerationRequest &);
 };

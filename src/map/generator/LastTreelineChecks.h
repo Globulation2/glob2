@@ -6,6 +6,7 @@
 #include "Map.h"
 #include "MapGeneratorFrameworkChecks.h"
 #include <vector>
+#include <array>
 #include <algorithm>
 #include <cstdlib>
 #include <cmath>
@@ -34,10 +35,12 @@ inline void run()
 	GenerationService service;
 	auto r = request();
 	const auto &definition = GeneratorRegistry::builtins().at(r.method);
-	for (int w : {8, 9})
-		for (int h : {8, 9})
-			for (int teams : {2, 3, 4, 5, 6, 7, 8})
+	for (int w : {7, 8, 9})
+		for (int h : {7, 8, 9})
+			for (int teams : {2, 3, 4, 6, 8, 12})
 			{
+				if (teams > (std::min(w, h) == 7 ? 4 : std::min(w, h) == 8 ? 8 : 12))
+					continue;
 				auto shape = r;
 				shape.wDec = w;
 				shape.hDec = h;
@@ -49,15 +52,17 @@ inline void run()
 					std::fprintf(stderr, "%s\n", result.diagnostic().c_str());
 				REQUIRE(result);
 			}
-	for (int teams : {1, 9, 12})
+	for (int teams : {1, 5, 9, 13})
 	{
 		auto bad = r;
 		bad.nbTeams = teams;
+		bad.wDec = bad.hDec = teams == 5 ? 7 : teams == 9 ? 8 : 9;
 		REQUIRE(!definition.validateRequest(bad).empty());
 	}
-	for (int side : {6, 7, 10})
+	for (int side : {6, 10})
 	{
 		auto bad = r;
+		bad.nbTeams = 2;
 		bad.wDec = side;
 		REQUIRE(!definition.validateRequest(bad).empty());
 	}
@@ -76,9 +81,11 @@ inline void run()
 	}
 	for (int amount : {0, 300})
 		for (int depth : {12, 14, 16})
+			for (int level : {0, 1, 2})
 		{
 			auto extreme = r;
 			extreme.options["woodland-depth"] = depth;
+			extreme.options["lake-level"] = level;
 			for (const auto &control : definition.controls)
 				if (control.group == ControlGroup::Resources)
 					extreme.options[control.id] = amount;
@@ -88,8 +95,27 @@ inline void run()
 				std::fprintf(stderr, "%s\n", result.diagnostic().c_str());
 			REQUIRE(result);
 		}
-	// Containment is visible terrain: even after long unattended growth, crops cannot
-	// enter outside grass. Finite starter trees must be unchanged without harvesters.
+	// The amount extremes on other seeds and on the tightest and the most crowded rings.
+	for (unsigned seed : {2u, 5u, 71u, 100843u})
+		for (int amount : {0, 300})
+			for (const auto &shape : {std::array<int, 2>{7, 3}, std::array<int, 2>{7, 4},
+									  std::array<int, 2>{8, 4}, std::array<int, 2>{8, 8}})
+			{
+				auto extreme = request(seed);
+				extreme.wDec = extreme.hDec = shape[0];
+				extreme.nbTeams = shape[1];
+				for (const auto &control : definition.controls)
+					if (control.group == ControlGroup::Resources)
+						extreme.options[control.id] = amount;
+				Game game(nullptr);
+				const auto result = service.generate(game, extreme);
+				if (!result)
+					std::fprintf(stderr, "%s\n", result.diagnostic().c_str());
+				REQUIRE(result);
+			}
+	// Wood is the bounded crop, and its containment is visible terrain: even after long
+	// unattended growth no tree stands outside the grass its grove began on. Wheat is free.
+	// Finite starter trees must be unchanged without harvesters.
 	const Torus t(plain.map);
 	TerrainSketch terrain(t.size());
 	for (int i = 0; i < t.size(); ++i)
@@ -99,36 +125,42 @@ inline void run()
 	for (int i = 0; i < t.size(); ++i)
 	{
 		const int type = plain.map.getResource(i % t.w, i / t.w).type;
-		renewable[i] = (type == WOOD || type == WHEAT) && fertility.at(i % t.w, i / t.w) > 0;
+		renewable[i] = type == WOOD && fertility.at(i % t.w, i / t.w) > 0;
 	}
 	const auto envelope = floodFrom(t, renewable, pureTiles(plain.map, GRASS));
+	// The envelope is the groves and nothing more: were one unsealed, the flood would take the
+	// open country and every later containment check would pass for nothing.
+	int enclosed = 0;
+	for (int i = 0; i < t.size(); ++i)
+		enclosed += envelope.steps[i] >= 0;
+	REQUIRE((enclosed >= 4 * 40 && enclosed < 4 * 420));
 	std::vector<int> finite;
 	std::vector<int> finiteTypes(t.size(), NO_RES_TYPE);
 	for (int i = 0; i < t.size(); ++i)
-		if ((plain.map.getResource(i % t.w, i / t.w).type == WOOD ||
-			 plain.map.getResource(i % t.w, i / t.w).type == WHEAT) &&
+		if (plain.map.getResource(i % t.w, i / t.w).type == WOOD &&
 			fertility.at(i % t.w, i / t.w) == 0)
 		{
 			finite.push_back(i);
 			finiteTypes[i] = plain.map.getResource(i % t.w, i / t.w).type;
 		}
 	REQUIRE(std::count(finiteTypes.begin(), finiteTypes.end(), WOOD) >= 48 * 4);
-	REQUIRE(std::count(finiteTypes.begin(), finiteTypes.end(), WHEAT) == 0);
 	for (int tick = 0; tick < 2048; ++tick)
 		plain.map.growResources();
 	for (int i = 0; i < t.size(); ++i)
 	{
 		const int type = plain.map.getResource(i % t.w, i / t.w).type;
-		if (type == WHEAT || type == WOOD)
+		if (type == WOOD)
 			REQUIRE((envelope.steps[i] >= 0 ||
 				   std::find(finite.begin(), finite.end(), i) != finite.end()));
+		// And the free wheat has not come in.
+		if (type == WHEAT)
+			REQUIRE(envelope.steps[i] < 0);
 	}
 	for (int i : finite)
 		REQUIRE(plain.map.getResource(i % t.w, i / t.w).type == finiteTypes[i]);
 	GenerationContext context(r);
 	REQUIRE(definition.validateWorld(plain, context).empty());
-	// Fault injection: introducing trees into a wheat plot must be rejected even
-	// when they are watered and the surrounding sand remains intact.
+	// Fault injection: a watered tree outside the groves must be rejected.
 	bool changed = false;
 	for (int i = 0; i < t.size() && !changed; ++i)
 		if (traced.map.getResource(i % t.w, i / t.w).type == WHEAT)
@@ -137,7 +169,24 @@ inline void run()
 			traced.map.setResourceByIndex(i % t.w, i / t.w, WOOD, 1);
 			changed = true;
 		}
-	REQUIRE((changed && !definition.validateWorld(traced, context).empty()));
+	REQUIRE((changed && definition.validateWorld(traced, context) ==
+						"Renewable wood was planted outside the shoreline groves."));
+	// And wheat inside a grove: the seal keeps it out, so finding it there is a fault.
+	{
+		Game sown(nullptr);
+		REQUIRE(service.generate(sown, r));
+		bool swapped = false;
+		for (int i = 0; i < t.size() && !swapped; ++i)
+			if (sown.map.getResource(i % t.w, i / t.w).type == WOOD &&
+				fertility.at(i % t.w, i / t.w) > 0)
+			{
+				sown.map.setNoResource(i % t.w, i / t.w, 1);
+				sown.map.setResourceByIndex(i % t.w, i / t.w, WHEAT, 1);
+				swapped = true;
+			}
+		REQUIRE((swapped && definition.validateWorld(sown, context) ==
+							"Wheat was planted in a shoreline grove."));
+	}
 	Game cleared(nullptr), irrigated(nullptr);
 	REQUIRE(service.generate(cleared, r));
 	REQUIRE(service.generate(irrigated, r));
@@ -145,7 +194,28 @@ inline void run()
 		if (cleared.map.getResource(i % t.w, i / t.w).type == WOOD &&
 			fertility.at(i % t.w, i / t.w) > 0)
 			cleared.map.setNoResource(i % t.w, i / t.w, 1);
-	REQUIRE(!definition.validateWorld(cleared, context).empty());
+	REQUIRE(definition.validateWorld(cleared, context).rfind(
+				"A shoreline grove has too few living trees", 0) == 0);
+	// A grass bridge out of a grove breaks its seal, and must be refused as that.
+	{
+		Game bridged(nullptr);
+		REQUIRE(service.generate(bridged, r));
+		bool built = false;
+		for (int i = 0; i < t.size() && !built; ++i)
+		{
+			if (envelope.steps[i] < 0)
+				continue;
+			const int x = i % t.w, y = i / t.w;
+			if (envelope.steps[t.at(x + 1, y)] >= 0 || envelope.steps[t.at(x + 2, y)] >= 0)
+				continue;
+			for (int dy = 0; dy <= 1; ++dy)
+				for (int dx = 1; dx <= 3; ++dx)
+					bridged.map.setVertexTerrain(t.x(x + dx), t.y(y + dy), GRASS);
+			built = true;
+		}
+		REQUIRE((built && definition.validateWorld(bridged, context) ==
+						  "A shoreline grove is no longer sealed from open grass."));
+	}
 	int tx = -1, ty = -1, vx = 0, vy = 0;
 	for (int tree : finite)
 	{
@@ -187,9 +257,9 @@ inline void run()
 		terrain[i] = irrigated.map.vertexTerrainAt(i % t.w, i / t.w);
 	REQUIRE(cropGrowthField(terrain, t).at(tx, ty) > 0);
 	REQUIRE(definition.validateWorld(irrigated, context) ==
-		   "A spreading crop was planted outside its contained plot.");
+		   "Renewable wood was planted outside the shoreline groves.");
 	puts("PASS Last Treeline: shapes, colony counts, refusals, telemetry determinism, extremes, "
-		 "dry wood and crop separation");
+		 "dry wood, sealed groves, broken seals and free wheat");
 }
 inline void profile()
 {

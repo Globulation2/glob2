@@ -2982,6 +2982,12 @@ OpenGL غير متوفر في هذا الإصدار.
 الحزام الشجري الأخير
 [Woodland depth]
 عرض الغابة
+[Lake level]
+منسوب البحيرة
+[Low]
+منخفض
+[High]
+مرتفع
 [Fertility]
 الخصوبة
 [Deposits]

@@ -2984,6 +2984,12 @@ Mga malayong parang
 Ang Huling Linya ng Puno
 [Woodland depth]
 Lalim ng kakahuyan
+[Lake level]
+Antas ng lawa
+[Low]
+Mababa
+[High]
+Mataas
 [AI strategy]
 Istratehiya ng AI
 [AIMaxima-Summary]

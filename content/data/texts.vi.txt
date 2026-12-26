@@ -2982,6 +2982,12 @@ Mức tập trung ở trung tâm
 Dải rừng cuối cùng
 [Woodland depth]
 Bề rộng lùm cây
+[Lake level]
+Mực nước hồ
+[Low]
+Thấp
+[High]
+Cao
 [Fertility]
 Độ phì nhiêu
 [Deposits]

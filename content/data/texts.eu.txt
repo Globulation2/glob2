@@ -2982,6 +2982,12 @@ Urruneko belardiak
 Azken baso-zerrenda
 [Woodland depth]
 Basoen zabalera
+[Lake level]
+Aintziraren maila
+[Low]
+Baxua
+[High]
+Altua
 [Fertility]
 Emankortasuna
 [Deposits]

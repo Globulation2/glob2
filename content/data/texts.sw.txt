@@ -2960,6 +2960,12 @@ Malisho ya mbali
 Mstari wa mwisho wa miti
 [Woodland depth]
 Kina cha msitu
+[Lake level]
+Kina cha ziwa
+[Low]
+Chini
+[High]
+Juu
 [AI strategy]
 Mkakati wa AI
 [AIMaxima-Summary]

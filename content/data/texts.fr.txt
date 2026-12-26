@@ -2982,6 +2982,12 @@ Prairies écartées
 La dernière bande boisée
 [Woodland depth]
 Largeur des bosquets
+[Lake level]
+Niveau du lac
+[Low]
+Bas
+[High]
+Haut
 [Fertility]
 Fertilité
 [Deposits]

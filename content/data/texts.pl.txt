@@ -2982,6 +2982,12 @@ Odległe łąki
 Ostatni pas lasu
 [Woodland depth]
 Szerokość zagajników
+[Lake level]
+Poziom jeziora
+[Low]
+Niski
+[High]
+Wysoki
 [Fertility]
 Żyzność
 [Deposits]

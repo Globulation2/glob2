@@ -2982,6 +2982,12 @@ Uzak çayırlar
 Son orman kuşağı
 [Woodland depth]
 Koruların genişliği
+[Lake level]
+Göl seviyesi
+[Low]
+Düşük
+[High]
+Yüksek
 [Fertility]
 Verimlilik
 [Deposits]

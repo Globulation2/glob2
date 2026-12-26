@@ -2960,6 +2960,12 @@ HP ≤25/50/75%
 แนว​ต้นไม้​สุดท้าย
 [Woodland depth]
 ความลึก​ของป่า
+[Lake level]
+ระดับน้ำทะเลสาบ
+[Low]
+ต่ำ
+[High]
+สูง
 [AI strategy]
 กลยุทธ์ AI
 [AIMaxima-Summary]

@@ -2960,6 +2960,12 @@ HP ≤25/50/75%
 آخری درختوں کی قطار
 [Woodland depth]
 جنگلاتی علاقے کی گہرائی
+[Lake level]
+جھیل کی سطح
+[Low]
+کم
+[High]
+زیادہ
 [AI strategy]
 AI کی حکمتِ عملی
 [AIMaxima-Summary]

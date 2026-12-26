@@ -2982,6 +2982,12 @@ Prados apartados
 La última franja de bosque
 [Woodland depth]
 Anchura de las arboledas
+[Lake level]
+Nivel del lago
+[Low]
+Bajo
+[High]
+Alto
 [Fertility]
 Fertilidad
 [Deposits]

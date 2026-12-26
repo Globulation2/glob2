@@ -2960,6 +2960,12 @@ HP ≤25/50/75%
 शेवटची वृक्षरेषा
 [Woodland depth]
 वनक्षेत्राची खोली
+[Lake level]
+तलावाची पाणीपातळी
+[Low]
+कमी
+[High]
+जास्त
 [AI strategy]
 संगणकीय खेळाडूची रणनीती
 [AIMaxima-Summary]

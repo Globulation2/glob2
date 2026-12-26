@@ -2960,6 +2960,12 @@ HP ≤25/50/75%
 শেষ বৃক্ষরেখা
 [Woodland depth]
 বনভূমির গভীরতা
+[Lake level]
+হ্রদের জলস্তর
+[Low]
+নিম্ন
+[High]
+উচ্চ
 [AI strategy]
 এআই কৌশল
 [AIMaxima-Summary]

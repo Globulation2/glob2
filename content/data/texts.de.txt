@@ -2982,6 +2982,12 @@ Abgelegene Wiesen
 Der letzte Waldstreifen
 [Woodland depth]
 Breite der Gehölze
+[Lake level]
+Seespiegel
+[Low]
+Niedrig
+[High]
+Hoch
 [Fertility]
 Fruchtbarkeit
 [Deposits]

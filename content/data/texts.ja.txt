@@ -2982,6 +2982,12 @@ Globulation 2のカーソルを表示します。
 最後の森林帯
 [Woodland depth]
 林の幅
+[Lake level]
+湖の水位
+[Low]
+低い
+[High]
+高い
 [Fertility]
 肥沃度
 [Deposits]

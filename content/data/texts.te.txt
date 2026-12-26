@@ -2960,6 +2960,12 @@ HP ≤ 25/50/75 %
 చివరి చెట్ల వరుస
 [Woodland depth]
 అటవీ లోతు
+[Lake level]
+సరస్సు నీటిమట్టం
+[Low]
+తక్కువ
+[High]
+ఎక్కువ
 [AI strategy]
 AI వ్యూహం
 [AIMaxima-Summary]

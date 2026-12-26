@@ -2982,6 +2982,12 @@ Prati periferici
 L’ultima fascia boschiva
 [Woodland depth]
 Larghezza dei boschetti
+[Lake level]
+Livello del lago
+[Low]
+Basso
+[High]
+Alto
 [Fertility]
 Fertilità
 [Deposits]

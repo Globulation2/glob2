@@ -2982,6 +2982,12 @@ Emoji
 آخرین نوار جنگلی
 [Woodland depth]
 پهنای بیشه‌ها
+[Lake level]
+سطح دریاچه
+[Low]
+پایین
+[High]
+بالا
 [Fertility]
 باروری
 [Deposits]

@@ -2960,6 +2960,12 @@ Outlying meadows
 The Last Treeline
 [Woodland depth]
 Woodland depth
+[Lake level]
+Lake level
+[Low]
+Low
+[High]
+High
 [AI strategy]
 AI strategy
 [AIMaxima-Summary]

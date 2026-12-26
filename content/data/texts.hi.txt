@@ -2960,6 +2960,12 @@ Globulation 2 का कर्सर दिखाएँ।
 पेड़ों की आखिरी पंक्ति
 [Woodland depth]
 वनभूमि की गहराई
+[Lake level]
+झील का जलस्तर
+[Low]
+निम्न
+[High]
+उच्च
 [AI strategy]
 AI की रणनीति
 [AIMaxima-Summary]
