@@ -2488,6 +2488,12 @@ Cổng
 Kích thước lô đất
 [Plot width]
 Độ rộng luống
+[Cultivation]
+Phương thức canh tác
+[Traditional]
+Truyền thống
+[Intensive]
+Thâm canh
 [Plot mix]
 Kiểu luống
 [Tended]

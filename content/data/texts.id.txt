@@ -2488,6 +2488,12 @@ Gerbang
 Ukuran petak
 [Plot width]
 Lebar bedengan
+[Cultivation]
+Cara bercocok tanam
+[Traditional]
+Tradisional
+[Intensive]
+Intensif
 [Plot mix]
 Campuran bedengan
 [Tended]

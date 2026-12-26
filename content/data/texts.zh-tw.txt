@@ -2488,6 +2488,12 @@ Emoji
 地塊大小
 [Plot width]
 菜畦寬度
+[Cultivation]
+耕作方式
+[Traditional]
+傳統
+[Intensive]
+集約
 [Plot mix]
 菜畦組合
 [Tended]

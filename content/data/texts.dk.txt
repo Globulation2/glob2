@@ -2488,6 +2488,12 @@ Porte
 Parcelstørrelse
 [Plot width]
 Bedbredde
+[Cultivation]
+Dyrkningsform
+[Traditional]
+Traditionel
+[Intensive]
+Intensiv
 [Plot mix]
 Bedblanding
 [Tended]

@@ -2488,6 +2488,12 @@ OpenGL недоступний у цій збірці.
 Розмір ділянок
 [Plot width]
 Ширина грядок
+[Cultivation]
+Спосіб обробітку
+[Traditional]
+Традиційний
+[Intensive]
+Інтенсивний
 [Plot mix]
 Склад грядок
 [Tended]

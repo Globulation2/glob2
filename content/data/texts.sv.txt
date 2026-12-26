@@ -2488,6 +2488,12 @@ Portar
 Lottstorlek
 [Plot width]
 Bäddbredd
+[Cultivation]
+Odlingssätt
+[Traditional]
+Traditionellt
+[Intensive]
+Intensivt
 [Plot mix]
 Bäddblandning
 [Tended]

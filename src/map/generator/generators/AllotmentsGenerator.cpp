@@ -24,7 +24,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
-#include <cstdio>
+#include "TerrainProperties.h"
 using namespace MapGeneration;
 
 // Allotments: villages among allotment gardens.
@@ -37,13 +37,10 @@ using namespace MapGeneration;
 // behind its own allotment block. (The first version tiled one square lot with a sand ring over the
 // whole map: it read as graph paper and left room for 316 buildings on a whole 256 map.)
 //
-// HOW IT PLAYS. A plot is a strip of grass between two sand paths, so its crops never spread past
-// it and every plot is worked from both long sides: a lot of frontage in a little ground, which is
-// what the AIs harvest well. A village has a town's worth of open building ground and a block of
-// plots fed by its own ditch. The garden sites between villages are the food the colonies grow
-// into and fight over; the commons are where a colony builds out; the woodlots are its timber; the
-// sheds on bare plots are small stones for its first upgrades. The lanes between parcels are sand,
-// so every parcel stays reachable whatever grows.
+// HOW IT PLAYS. Fast tracks link the villages and follow the edges of warped parcels.
+// Slower earthen dividers give workers access to both sides of a bed even at full growth.
+// Market gardens renew quickly, orchard rows offer fruit and commons leave room to build.
+// Only the outer gardens respond to Cultivation and the resource amount controls.
 //
 // FAIRNESS. Villages stand on a lattice and are one stencil stamped by quarter turns, so every
 // village, allotment block, ditch and planting pattern is identical. The parcels between them are a
@@ -51,17 +48,14 @@ using namespace MapGeneration;
 // evens out.
 namespace
 {
-// The village, in its own frame: a square of half-size kVillageHalf ringed by a lane, its front a
-// green (kTownFront onwards) and its back an allotment block: plots `strip-width` wide across the
-// frame, either side of a ditch kDitchCorners wide down the block's middle.
+// The village green faces a block of nine-wide beds on both banks of an irrigation ditch.
+enum Village { Green, Farmstead, Orchard };
+enum Garden { Strips, Market, Grove };
 constexpr int kVillageHalf = 24, kTownFront = -5, kDitchCorners = 4, kVillageStrip = 9;
-constexpr double kSwarmForward = 8;
-// The village's plots, repeating down each side of the ditch: W wheat, D wood, F fruit, B bare.
-// Village plots are kVillageStrip tiles wide whatever the Plot width control says: Numbi breeds
-// only while the wheat block nearest its swarm is about three tiles per colonist (estimateFood
-// measures one contiguous rectangle), and plots four wide held its villages at 13 colonists in a
-// 45,000-tick tournament (2026-09-16).
-constexpr const char *kVillagePattern = "WWDWWFWDW";
+constexpr double kSwarmForward = 5;
+// Two banks per row. Put wheat directly across from the swarm and timber beside it.
+// The field nearest the swarm must stay compact even at the narrowest outer Plot width.
+constexpr char kVillagePattern[] = "WWWWDWWDWW";
 // Parcels: the tiling's cells. A site's plots are `strip-width` tiles wide (varied a tile either
 // way per site), in bands of two rows of plots kLeastPlot to kMostPlot long either side of a ditch.
 constexpr int kLeastPlot = 5, kMostPlot = 8;
@@ -107,56 +101,75 @@ struct VillageStencil
 	int index(int dx, int dy) const { return (dy + extent) * side() + dx + extent; }
 };
 
-VillageStencil buildVillage(int strip)
+VillageStencil buildVillage(Village village)
 {
 	VillageStencil s;
 	const int side = s.side(), H = kVillageHalf;
 	s.vertex.assign(size_t(side) * side, GRASS);
 	s.kind.assign(size_t(side) * side, kNone);
 	s.plot.assign(size_t(side) * side, -1);
-	const int pitch = strip + 1;
+	const int pitch = kVillageStrip + 1;
 	const int ditch = (-H + kTownFront) / 2 - kDitchCorners / 2;
 	for (int dy = -s.extent; dy <= s.extent; ++dy)
 		for (int dx = -s.extent; dx <= s.extent; ++dx)
 		{
 			const int at = s.index(dx, dy), ring = std::max(std::abs(dx), std::abs(dy));
+			// The farmstead brings the two ends of the garden forward around a yard.
+			// The breaks in the ditch coincide with the dividers between plot rows.
+			const bool wing = village == Farmstead && (dy < -14 || dy > 16);
+			const int front = kTownFront + (wing ? 6 : 0);
+			const int bank = ditch + (wing ? 3 : 0);
+			const int pond = (dx - 15) * (dx - 15) + (dy + 15) * (dy + 15);
 			unsigned char v = GRASS;
 			if (ring >= H)
-				v = SAND;
-			else if (dx == kTownFront)
-				v = SAND;
-			else if (dx < kTownFront)
+				v = TRAIL;
+			else if (dx <= front)
 			{
-				if (dx >= ditch && dx < ditch + kDitchCorners)
-					v = std::abs(dy) < H - 1 ? WATER : SAND;
+				if (dx == front || (village == Farmstead && (dy == -14 || dy == 16)))
+					v = MUDFLAT;
+				else if (dx >= bank && dx < bank + kDitchCorners)
+					v = std::abs(dy) < H - 1 ? WATER : MUDFLAT;
 				else if ((dy + H) % pitch == 0)
-					v = SAND;
+					v = MUDFLAT;
+				else if (village == Orchard && dy > -14 && dy < -4 && dx < bank)
+					v = LOAM;
 			}
+			else if (dx >= 12 && std::abs(dy) <= 1)
+				v = TRAIL;
+			else if (village == Orchard && pond <= 16)
+				v = pond <= 9 ? WATER : SAND;
+			else if (village == Farmstead ? dx <= 1 : (dx >= 10 && dx <= 15 && std::abs(dy) <= 5))
+				v = SHALE;
 			s.vertex[at] = v;
 			// The tile whose top-left corner this is.
 			if (ring >= H)
 				continue;
-			if (dx >= kTownFront)
+			if (dx >= front)
 				s.kind[at] = kTown;
-			else if (dx < ditch - 1 || dx >= ditch + kDitchCorners)
+			else if (dx < bank - 1 || dx >= bank + kDitchCorners)
 			{
 				s.kind[at] = kPlot;
-				const int band = (dy + H) / pitch, west = dx < ditch;
+				const int band = (dy + H) / pitch, west = dx < bank;
 				s.plot[at] = band * 2 + west;
 			}
 		}
-	const int plots = 2 * ((2 * H) / pitch + 1);
+	constexpr int plots = 2 * ((2 * kVillageHalf) / (kVillageStrip + 1) + 1);
+	static_assert(sizeof(kVillagePattern) == plots + 1);
 	for (int p = 0; p < plots; ++p)
 	{
-		const char c = kVillagePattern[(p / 2) % 9];
+		const char c = village == Orchard && p == 2 ? 'F' : kVillagePattern[p];
 		s.styles.push_back(c == 'W' ? kWheat : c == 'D' ? kWood : c == 'F' ? kFruit : kBare);
 	}
-	// The green's 4x4 build sites, all four corners of every tile grass.
-	const auto pureTown = [&](int dx, int dy)
+	// All four corners must permit construction, including mixed yard and grass tiles.
+	const auto townTile = [&](int dx, int dy)
 	{
-		return s.kind[s.index(dx, dy)] == kTown && s.vertex[s.index(dx, dy)] == GRASS &&
-			   s.vertex[s.index(dx + 1, dy)] == GRASS && s.vertex[s.index(dx, dy + 1)] == GRASS &&
-			   s.vertex[s.index(dx + 1, dy + 1)] == GRASS;
+		if (s.kind[s.index(dx, dy)] != kTown)
+			return false;
+		for (int y = dy; y <= dy + 1; ++y)
+			for (int x = dx; x <= dx + 1; ++x)
+				if (!terrainProperties(TerrainType(s.vertex[s.index(x, y)])).buildable)
+					return false;
+		return true;
 	};
 	for (int dy = -H; dy + 4 < H; ++dy)
 		for (int dx = kTownFront; dx + 4 < H; ++dx)
@@ -164,7 +177,7 @@ VillageStencil buildVillage(int strip)
 			bool fits = true;
 			for (int y = 0; y < 4 && fits; ++y)
 				for (int x = 0; x < 4 && fits; ++x)
-					fits = pureTown(dx + x, dy + y);
+					fits = townTile(dx + x, dy + y);
 			s.townSites += fits;
 		}
 	return s;
@@ -174,6 +187,7 @@ struct Parcel
 {
 	signed char kind;
 	int orientation, strip, length;
+	Garden garden = Strips;
 };
 
 struct Layout
@@ -219,7 +233,9 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		L.failure = "Too many colonies for this map; use a bigger map or fewer colonies.";
 		return L;
 	}
-	L.village = buildVillage(kVillageStrip);
+	const auto village = Village(context.bounded("allotments-village", 3));
+	context.telemetry.measure("allotments.village.design", int(village));
+	L.village = buildVillage(village);
 	const VillageStencil &v = L.village;
 	context.telemetry.measure("allotments.village.town-sites", v.townSites);
 
@@ -238,7 +254,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 				villages[t.at(cx + dx, cy + dy)] = 1;
 	}
 
-	// The parcels: a warped square tiling, its edges sand lanes.
+	// The parcels: a warped square tiling, its edges wide enough to have a pure track tile.
 	L.parcels = squareTessellation(t.w, t.h, o.siteSize);
 	Tessellation &g = L.parcels;
 	const std::vector<unsigned char> allEdges(g.edges.size(), 1);
@@ -249,7 +265,25 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		L.failure = "Too many colonies for this map; use a bigger map or fewer colonies.";
 		return L;
 	}
-	const std::vector<unsigned char> lanes = rasterizeBoundaries(g, allEdges, 0);
+	auto tracks = rasterizeBoundaries(g, allEdges, 0);
+	// A large warped parcel can enclose a whole village without ever touching its ring.
+	// Join it before drawing beds, so the spur is itself a sealed plot boundary.
+	int spurs = 0;
+	for (const auto &home : L.homes)
+	{
+		const int x = int(home.x), y = int(home.y);
+		const auto onTrack = [&](int i) { return tracks[i] != 0; };
+		if (seedNear(t, x, y, kVillageHalf, onTrack) >= 0)
+			continue;
+		const int near = seedNear(t, x, y, o.siteSize * 2, onTrack);
+		if (near < 0)
+			continue;
+		const int dx = t.offsetX(x, t.remainderX(near)), dy = t.offsetY(y, near / t.w);
+		traceSealedPath(tracks, t, {subtileCentre(x, y), subtileCentre(x + dx, y + dy)});
+		++spurs;
+	}
+	context.telemetry.measure("allotments.trail.spurs", spurs);
+	const auto lanes = tileCorners(t, tracks);
 	for (int i = 0; i < n; ++i)
 		if (!villages[i])
 		{
@@ -257,7 +291,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			if (lanes[i])
 			{
 				L.lanes[i] = 1;
-				L.sketch[i] = SAND;
+				L.sketch[i] = TRAIL;
 			}
 		}
 	std::vector<int> interior(g.cellCount(), 0);
@@ -265,7 +299,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		if (L.cellOf[i] >= 0 && !L.lanes[i])
 			++interior[L.cellOf[i]];
 	const int commons = kCommonsPercent[std::clamp(o.commons, 0, 2)];
-	std::array<int, 3> counts{};
+	std::array<int, 3> counts{}, gardens{};
 	for (int c = 0; c < g.cellCount(); ++c)
 	{
 		Parcel parcel{kPlot, 0, o.stripWidth, kLeastPlot};
@@ -277,20 +311,35 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			parcel.kind = kCommons;
 		else if (roll < commons + kWoodlotPercent)
 			parcel.kind = kWoodlot;
+		else
+		{
+			const int draw = int(context.bounded("allotments-gardens", 100));
+			parcel.garden = draw < 20 ? Grove : draw < 20 + 30 * o.cultivation ? Market : Strips;
+			if (parcel.garden == Market)
+				parcel.length -= 2;
+			if (parcel.garden == Grove)
+				parcel.strip += 2;
+			++gardens[parcel.garden];
+		}
 		L.kinds.push_back(parcel);
 		++counts[parcel.kind == kPlot ? 0 : parcel.kind == kCommons ? 1 : 2];
 	}
+	context.telemetry.measure("allotments.gardens.strips", gardens[Strips]);
+	context.telemetry.measure("allotments.gardens.market", gardens[Market]);
+	context.telemetry.measure("allotments.gardens.orchard", gardens[Grove]);
 	context.telemetry.measure("allotments.parcels.gardens", counts[0]);
 	context.telemetry.measure("allotments.parcels.commons", counts[1]);
 	context.telemetry.measure("allotments.parcels.woodlots", counts[2]);
 
-	// Garden sites: bands of plots either side of a ditch, the plots divided by sand paths.
+	// Garden sites: bands of plots either side of a ditch, the plots divided by earthen paths.
 	// A corner takes its parcel's pattern when the tile it is the top-left corner of lies in the
-	// parcel off the lanes (the lanes' own corners stay sand).
+	// parcel off the lanes (the lanes' own corners stay clear).
 	const auto cornerInside = [&](int i, int c) { return L.cellOf[i] == c && !L.lanes[i]; };
-	const auto styleOf = [&](int mix)
+	const auto styleOf = [&](int mix, Garden garden)
 	{
 		const int roll = int(context.bounded("allotments-plots", 100));
+		if (garden == Grove && context.bounded("allotments-orchards", 100) < 55)
+			return static_cast<signed char>(kFruit);
 		const auto &share = kStyleShares[std::clamp(mix, 0, 2)];
 		return static_cast<signed char>(roll < share[0]                         ? kWheat
 										: roll < share[0] + share[1]            ? kWood
@@ -320,12 +369,10 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			// Along a band: a path, a row of plots, the ditch, a row of plots; across it, a path
 			// between every two plots.
 			const int inBand = u % band;
-			if (inBand == 0)
-				L.sketch[i] = SAND;
-			else if (inBand > parcel.length && inBand <= parcel.length + kDitchCorners)
+			if (inBand > parcel.length && inBand <= parcel.length + kDitchCorners)
 				L.sketch[i] = WATER;
-			else if (w % pitch == 0)
-				L.sketch[i] = SAND;
+			else if (inBand == 0 || w % pitch == 0)
+				L.sketch[i] = MUDFLAT;
 		}
 	}
 	// Commons: a pond in the middle of the parcel.
@@ -336,27 +383,48 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		for (int i : cellTiles[c])
 			if (!L.lanes[i])
 				L.kind[i] = L.kinds[c].kind;
-		if (L.kinds[c].kind != kCommons)
+		const int cx = g.centreTileX(c), cy = g.centreTileY(c);
+		if (L.kinds[c].kind == kWoodlot)
+		{
+			// A harvesting aisle from the edge into the timber.
+			for (int i : cellTiles[c])
+				if (!L.lanes[i] && t.offsetX(cx, t.remainderX(i)) <= 0 && i / t.w == t.remainderY(cy))
+					L.sketch[i] = MUDFLAT;
 			continue;
+		}
 		const double radius = kCommonsPond + context.bounded("allotments-commons", 3);
 		const RadialShape pond(radius, 0.25, context, "allotments-commons");
-		const int cx = g.centreTileX(c), cy = g.centreTileY(c);
+		// Put the building yard on one bank, leaving the other side for the grove or quarry.
+		const int side = int(context.bounded("allotments-yards", 4));
+		for (int i : cellTiles[c])
+		{
+			const auto [dx, dy] = turnStencilVertex(side, t.offsetX(cx, t.remainderX(i)), t.offsetY(cy, i / t.w));
+			if (!L.lanes[i] && dx >= 7 && dx <= 13 && std::abs(dy) <= 4)
+				L.sketch[i] = SHALE;
+		}
 		forEachTileInShape(t, cx, cy, pond, 0,
 						   [&](int i, double, double)
 						   {
-							   if (cornerInside(i, c) && L.cellOf[i] == c)
+							   if (cornerInside(i, c))
 								   L.sketch[i] = WATER;
 						   });
 	}
 
-	// The plots are what the terrain makes of the pattern: every eight-connected patch of pure grass
-	// in a garden parcel, once the ditches' beaches are laid, is one plot with a style of its own.
-	// (Deriving them from the pattern's arithmetic instead missed the patches a warped lane cuts
-	// short, which then joined two plots or a plot to open ground.)
+	// Only commons ponds get a natural shore. Keep ditches directly against the beds.
+	for (int i = 0; i < n; ++i)
+		if (L.kind[i] == kCommons && L.sketch[i] == WATER)
+			for (int dy = -1; dy <= 1; ++dy)
+				for (int dx = -1; dx <= 1; ++dx)
+				{
+					const int j = t.at(t.remainderX(i) + dx, i / t.w + dy);
+					if (L.kind[j] == kCommons && L.sketch[j] == GRASS)
+						L.sketch[j] = SAND;
+				}
+
+	// Find real beds before enriching individual wheat plots. Replacing grass with loam
+	// preserves crop permission at every corner, including grass/loam transitions.
 	{
-		TerrainSketch beached = L.sketch;
-		layBeaches(beached, t);
-		const std::vector<unsigned char> pure = pureTiles(beached, t, GRASS);
+		const auto pure = pureTiles(L.sketch, t, GRASS);
 		for (int c = 0; c < g.cellCount(); ++c)
 		{
 			if (L.kinds[c].kind != kPlot)
@@ -385,7 +453,17 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 				for (int j : patch)
 					L.kind[j] = kPlot;
 				// A sliver a lane cut off is left bare.
-				L.styles.push_back(patch.size() < 6 ? static_cast<signed char>(kBare) : styleOf(o.plotMix));
+				const Garden garden = L.kinds[c].garden;
+				const auto style = patch.size() < 6 ? static_cast<signed char>(kBare) : styleOf(o.plotMix, garden);
+				L.styles.push_back(style);
+				if (garden == Market && style == kWheat)
+					for (int j : patch)
+					{
+						const int x = t.remainderX(j), y = j / t.w;
+						for (int dy = 0; dy <= 1; ++dy)
+							for (int dx = 0; dx <= 1; ++dx)
+								L.sketch[t.at(x + dx, y + dy)] = LOAM;
+					}
 			}
 		}
 	}
@@ -401,8 +479,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			{
 				const int i = t.at(cx + dx, cy + dy);
 				// A lane round the village's margin closes off the parcels the village cut into.
-				const int ring = std::max(std::abs(dx), std::abs(dy));
-				L.sketch[i] = ring == v.extent + 2 ? SAND : ring > v.extent ? GRASS : L.sketch[i];
+				L.sketch[i] = TRAIL;
 				L.kind[i] = kNone;
 				L.plotOf[i] = -1;
 			}
@@ -423,7 +500,21 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 					L.plotOf[i] = base + v.plot[at];
 			}
 	}
+	context.telemetry.measure("allotments.plots.count", int(L.styles.size()));
 	return L;
+}
+
+TerrainSketch countryside(const Layout &L)
+{
+	TerrainSketch looks = L.sketch;
+	for (auto &v : looks)
+		if (v == GRASS)
+			v = LUSH_GRASS;
+		else if (v == SHALE)
+			v = DIRT;
+		else if (v == MUDFLAT)
+			v = MUD;
+	return composeLooks(L.sketch, looks);
 }
 
 bool generate(GenerationWorld &game, GenerationContext &context)
@@ -444,15 +535,23 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		game.addTeam();
 
 	context.stage = "allotments terrain";
-	TerrainSketch terrain = L.sketch;
-	layBeaches(terrain, t);
-	writeVertices(map, terrain);
+	writeVertices(map, countryside(L));
 
 	context.stage = "allotments colonies";
 	std::vector<int> townOf(n, -1);
+	int roads = 0, beds = 0;
 	for (int i = 0; i < n; ++i)
+	{
 		if (L.kind[i] == kTown)
 			townOf[i] = L.homeOf[i];
+		if (context.telemetry.enabled())
+		{
+			roads += map.terrainTypeAt(i) == TRAIL;
+			beds += map.terrainTypeAt(i) == LOAM;
+		}
+	}
+	context.telemetry.measure("allotments.trail.tiles", roads);
+	context.telemetry.measure("allotments.loam.tiles", beds);
 	if (!settleColonies(
 			game, context, "allotments-starts",
 			[&](int k) { return homeGrassMask(map, t, townOf, k); },
@@ -473,7 +572,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		const int plot = L.plotOf[i];
 		const Style style = Style(L.styles[plot]);
 		const int resource = style == kWheat ? WHEAT : style == kWood ? WOOD :
-			style == kFruit ? CHERRY + plot % 3 : STONE;
+			style == kFruit ? CHERRY + (L.homeOf[i] >= 0 ? 0 : plot % 3) : STONE;
 		if (map.terrainSupportsResourceAtByIndex(t.remainderX(i), i / t.w, resource))
 			plotTiles[plot].push_back(i);
 	}
@@ -481,10 +580,21 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	std::vector<unsigned char> topup(n, 0);
 	for (size_t p = 0; p < plotTiles.size(); ++p)
 	{
-		const std::vector<int> &tiles = plotTiles[p];
+		auto &tiles = plotTiles[p];
 		if (tiles.empty())
 			continue;
-		const bool home = L.homeOf[tiles.front()] >= 0;
+		const int colony = L.homeOf[tiles.front()];
+		const bool home = colony >= 0;
+		if (home)
+		{
+			// A row-major prefix in world coordinates would split the planting at the seam.
+			const ShapePoint centre = L.homes[colony];
+			const auto local = [&](int i)
+			{
+				return std::pair{t.offsetY(int(centre.y), i / t.w), t.offsetX(int(centre.x), t.remainderX(i))};
+			};
+			std::sort(tiles.begin(), tiles.end(), [&](int a, int b) { return local(a) < local(b); });
+		}
 		for (int i : tiles)
 			topup[i] = home;
 		const Style style = Style(L.styles[p]);
@@ -501,12 +611,12 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		else if (style == kFruit)
 		{
 			const int count = std::min(int(tiles.size()), home ? kFruitTiles : int(scaledCount(kFruitTiles, o.fruit)));
-			const int fruit = CHERRY + int(p % 3);
+			const int fruit = home ? CHERRY : CHERRY + int(p % 3);
 			for (int j = 0; j < count; ++j)
 				map.setResourceByIndex(t.remainderX(tiles[j]), tiles[j] / t.w, fruit, 1);
 			planted[kFruit] += count;
 		}
-		else if (int(context.bounded("allotments-sheds", 100)) < kShedPercent && (home || scaledCount(1, o.stone) > 0))
+		else if (int(context.bounded("allotments-sheds", 10000)) < kShedPercent * o.stone)
 		{
 			map.setResourceByIndex(t.remainderX(tiles.back()), tiles.back() / t.w, STONE, 1);
 			++planted[kBare];
@@ -546,23 +656,34 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		{
 			// One grove or one small quarry on every commons.
 			const int seed = ground[context.bounded("allotments-commons", std::uint32_t(ground.size()))];
-			if (context.bounded("allotments-commons", 2))
-			{
-				if (scaledCount(1, o.fruit) > 0)
-					growPatch(map, t, seed, CHERRY + int(context.bounded("allotments-commons", 3)),
-							  int(scaledCount(5, o.fruit)),
-							  [&](int i) { return L.cellOf[i] == c && L.kind[i] == kCommons && clearGround(map, t.remainderX(i), i / t.w); });
-			}
-			else if (scaledCount(1, o.stone) > 0)
-				placeResourceClump(map, context, MapGeneratorPoint(t.remainderX(seed), seed / t.w), STONE, 1);
+			const bool grove = context.bounded("allotments-commons", 2) != 0;
+			const int type = grove ? CHERRY + int(context.bounded("allotments-commons", 3)) : STONE;
+			growPatch(map, t, seed, type, int(scaledCount(5, grove ? o.fruit : o.stone)),
+					  [&](int i)
+					  {
+						  return L.cellOf[i] == c && L.kind[i] == kCommons &&
+								 clearGround(map, t.remainderX(i), i / t.w);
+					  });
 		}
 	}
 	seedAlgae(map, context, t, "allotments-algae", o.algae, AlgaeBand::anyWater(40));
 
+	// The engine rolls amounts per deposit and the ambient algae pass samples all water.
+	// Repeat the first village's stocks, including the ditch, at the same local offsets.
+	for (int k = 1; k < teams; ++k)
+		for (int y = -kVillageHalf; y < kVillageHalf; ++y)
+			for (int x = -kVillageHalf; x < kVillageHalf; ++x)
+			{
+				const int a = t.at(int(L.homes[0].x) + x, int(L.homes[0].y) + y);
+				const int b = t.at(int(L.homes[k].x) + x, int(L.homes[k].y) + y);
+				if (map.getResource(a).type != NO_RES_TYPE || map.getResource(b).type != NO_RES_TYPE)
+					map.replaceResource(b, map.getResource(a));
+			}
 	secureStartingCrops(game, context, t, 24, 32, 0, nullptr, &topup);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit}, 24, 32, 0);
 	context.stage = "allotments routes";
-	openColonyRoutes(map, context, t, StepCosts{1, 3, -1, -1, -1});
+	const bool repaired = openColonyRoutes(map, context, t, StepCosts{1, 3, -1, -1, -1}, 0, &topup);
+	context.telemetry.measure("allotments.routes.repaired", repaired);
 	return true;
 }
 
@@ -575,6 +696,23 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 	const int n = t.size(), teams = context.request.nbTeams;
 	if (const std::string mismatch = designMismatch(L, map, "allotments"); !mismatch.empty())
 		return mismatch;
+	// Verify the finished world, including the uninterrupted fast route between rings.
+	const auto expected = countryside(L);
+	std::vector<unsigned char> road(n);
+	int first = -1;
+	for (int i = 0; i < n; ++i)
+	{
+		if (map.vertexTerrainAt(i) != expected[i])
+			return "Allotments terrain changed after the gardens were laid out.";
+		if (map.terrainTypeAt(i) == TRAIL)
+		{
+			road[i] = 1;
+			first = i;
+		}
+	}
+	if (first < 0 || floodFrom(t, tileMask(t, {first}), road).visited.size() !=
+							size_t(std::count(road.begin(), road.end(), 1)))
+		return "A country track is disconnected.";
 	// Every plot keeps its crops to itself: flooding every plot's grass at once, labelled by plot,
 	// never reaches grass of another plot or outside the plots.
 	std::vector<int> label(n, -1);
@@ -604,7 +742,6 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 				{
 					if (L.plotOf[j] != label[i])
 					{
-						std::fprintf(stderr, "LEAK from %d,%d plot %d kind %d cell %d home %d -> %d,%d plot %d kind %d cell %d home %d lane %d\n", x, y, label[i], L.kind[i], L.cellOf[i], L.homeOf[i], t.remainderX(j), j / t.w, L.plotOf[j], L.kind[j], L.cellOf[j], L.homeOf[j], L.lanes[j]);
 						return "A plot's crops can spread out of it.";
 					}
 					label[j] = label[i];
@@ -624,6 +761,7 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 AllotmentsOptions::AllotmentsOptions(const GenerationRequest &r)
 	: siteSize(r.option("site-size")), stripWidth(r.option("strip-width")),
 	  plotMix(r.option("plot-mix")), commons(r.option("commons")),
+	  cultivation(r.option("cultivation")),
 	  wheat(r.option("wheat-amount")), wood(r.option("wood-amount")),
 	  stone(r.option("stone-amount")), algae(r.option("algae-amount")),
 	  fruit(r.option("fruit-amount"))
@@ -636,7 +774,7 @@ GeneratorDefinition allotmentsDefinition()
 		"allotments",
 		40,
 		"Allotments",
-		3,
+		4,
 		false,
 		// Site size is the pitch of the parcel tiling: 36 gives a 256 map seven parcels a side.
 		// Plots four tiles wide are narrow enough to read as strips and wide enough to work.
@@ -644,6 +782,8 @@ GeneratorDefinition allotmentsDefinition()
 			 .withSearchRange(32, 44),
 		 GeneratorControl{"strip-width", "Plot width", 3, 5, 1, 4, ControlGroup::Layout}
 			 .withSearchRange(3, 5),
+		 GeneratorControl::choice("cultivation", "Cultivation", {"Traditional", "Mixed", "Intensive"}, 1)
+			 .withSearchValues({0, 1, 2}),
 		 GeneratorControl::choice("plot-mix", "Plot mix", {"Tended", "Mixed", "Overgrown"}, 1)
 			 .withSearchValues({0, 1, 2}),
 		 GeneratorControl::choice("commons", "Commons", {"Few", "Some", "Many"}, 1)
@@ -657,5 +797,5 @@ GeneratorDefinition allotmentsDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:urban", "feature:farmland", "style:tight-building", "fairness:stamped-lattice"}};
+		{"terrain:natural", "feature:farmland", "feature:orchard", "style:tight-building", "fairness:stamped-lattice"}};
 }

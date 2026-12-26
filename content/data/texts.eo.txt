@@ -2488,6 +2488,12 @@ Pordegoj
 Grando de parceloj
 [Plot width]
 Larĝo de bedoj
+[Cultivation]
+Kultivmaniero
+[Traditional]
+Tradicia
+[Intensive]
+Intensa
 [Plot mix]
 Miksaĵo de bedoj
 [Tended]

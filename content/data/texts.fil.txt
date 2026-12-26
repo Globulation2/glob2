@@ -2490,6 +2490,12 @@ Mga tarangkahan
 Laki ng lugar
 [Plot width]
 Lapad ng lote
+[Cultivation]
+Paraan ng pagsasaka
+[Traditional]
+Tradisyonal
+[Intensive]
+Masinsinan
 [Plot mix]
 Halo ng mga lote
 [Tended]

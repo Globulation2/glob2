@@ -2488,6 +2488,12 @@ Puertas
 Tamaño de las parcelas
 [Plot width]
 Anchura de los bancales
+[Cultivation]
+Tipo de cultivo
+[Traditional]
+Tradicional
+[Intensive]
+Intensivo
 [Plot mix]
 Mezcla de bancales
 [Tended]

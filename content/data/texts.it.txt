@@ -2488,6 +2488,12 @@ Porte
 Dimensione dei lotti
 [Plot width]
 Larghezza delle aiuole
+[Cultivation]
+Tipo di coltivazione
+[Traditional]
+Tradizionale
+[Intensive]
+Intensivo
 [Plot mix]
 Assortimento delle aiuole
 [Tended]

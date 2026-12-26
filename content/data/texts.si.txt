@@ -2488,6 +2488,12 @@ Vrata
 Velikost parcel
 [Plot width]
 Širina gredic
+[Cultivation]
+Obdelovanje
+[Traditional]
+Tradicionalno
+[Intensive]
+Intenzivno
 [Plot mix]
 Mešanica gredic
 [Tended]

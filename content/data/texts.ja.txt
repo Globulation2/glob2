@@ -2488,6 +2488,12 @@ Globulation 2のカーソルを表示します。
 区画の大きさ
 [Plot width]
 畝の幅
+[Cultivation]
+栽培方式
+[Traditional]
+伝統型
+[Intensive]
+集約型
 [Plot mix]
 畝の構成
 [Tended]

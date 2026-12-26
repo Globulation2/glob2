@@ -2488,6 +2488,12 @@ Poorten
 Perceelgrootte
 [Plot width]
 Bedbreedte
+[Cultivation]
+Teeltwijze
+[Traditional]
+Traditioneel
+[Intensive]
+Intensief
 [Plot mix]
 Bedmenging
 [Tended]

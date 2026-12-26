@@ -2466,6 +2466,12 @@ HP ≤25/50/75%
 مقام کا سائز
 [Plot width]
 قطعے کی چوڑائی
+[Cultivation]
+طریقۂ کاشت
+[Traditional]
+روایتی
+[Intensive]
+گنجان
 [Plot mix]
 قطعوں کا امتزاج
 [Tended]

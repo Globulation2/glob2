@@ -2466,6 +2466,12 @@ HP ≤25/50/75%
 জমির আকার
 [Plot width]
 প্লটের প্রস্থ
+[Cultivation]
+চাষের ধরন
+[Traditional]
+প্রচলিত
+[Intensive]
+নিবিড়
 [Plot mix]
 প্লট মিশ্রণ
 [Tended]

@@ -2488,6 +2488,12 @@ OpenGL 在此版本中不可用。
 地块大小
 [Plot width]
 菜畦宽度
+[Cultivation]
+耕作方式
+[Traditional]
+传统
+[Intensive]
+集约
 [Plot mix]
 菜畦组合
 [Tended]

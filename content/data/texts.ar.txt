@@ -2488,6 +2488,12 @@ OpenGL غير متوفر في هذا الإصدار.
 حجم القطع
 [Plot width]
 عرض الأحواض
+[Cultivation]
+أسلوب الزراعة
+[Traditional]
+تقليدي
+[Intensive]
+مكثف
 [Plot mix]
 تشكيلة الأحواض
 [Tended]

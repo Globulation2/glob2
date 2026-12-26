@@ -2488,6 +2488,12 @@ Kapuk
 Parcellák mérete
 [Plot width]
 Ágyások szélessége
+[Cultivation]
+Művelési mód
+[Traditional]
+Hagyományos
+[Intensive]
+Intenzív
 [Plot mix]
 Ágyások keveréke
 [Tended]

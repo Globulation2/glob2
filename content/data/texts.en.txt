@@ -2466,6 +2466,12 @@ Gates
 Site size
 [Plot width]
 Plot width
+[Cultivation]
+Cultivation
+[Traditional]
+Traditional
+[Intensive]
+Intensive
 [Plot mix]
 Plot mix
 [Tended]

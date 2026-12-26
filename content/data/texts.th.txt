@@ -2466,6 +2466,12 @@ HP ≤25/50/75%
 ขนาด​ไซต์
 [Plot width]
 ความ​กว้าง​ของ​แปลง
+[Cultivation]
+รูปแบบการเพาะปลูก
+[Traditional]
+แบบดั้งเดิม
+[Intensive]
+แบบเข้มข้น
 [Plot mix]
 ส่วนผสม​แปลง
 [Tended]

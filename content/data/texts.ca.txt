@@ -2488,6 +2488,12 @@ Portes
 Mida de les parcel·les
 [Plot width]
 Amplada dels bancals
+[Cultivation]
+Tipus de conreu
+[Traditional]
+Tradicional
+[Intensive]
+Intensiu
 [Plot mix]
 Barreja de bancals
 [Tended]
