@@ -2798,6 +2798,8 @@ Kaŝita oazo
 Algoj de la lageto
 [Starting towers]
 Komencaj turoj
+[Caravan trails]
+Karavanaj vojoj
 [Starting school]
 Komenca lernejo
 [Mesas]

@@ -2776,6 +2776,8 @@ HP ≤25/50/75%
 สาหร่าย​ใน​บ่อ
 [Starting towers]
 หอคอย​เริ่มต้น
+[Caravan trails]
+เส้นทางคาราวาน
 [Starting school]
 โรงเรียน​เริ่มต้น
 [Mesas]

@@ -2798,6 +2798,8 @@ OpenGL недоступен в этой сборке.
 Водоросли пруда
 [Starting towers]
 Начальные башни
+[Caravan trails]
+Караванные тропы
 [Starting school]
 Стартовая школа
 [Mesas]

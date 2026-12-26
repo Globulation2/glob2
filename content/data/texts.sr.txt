@@ -2798,6 +2798,8 @@ OpenGL није доступан у овој верзији.
 Алге у бари
 [Starting towers]
 Почетне куле
+[Caravan trails]
+Караванске стазе
 [Starting school]
 Почетна школа
 [Mesas]

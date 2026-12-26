@@ -2798,6 +2798,8 @@ Bản đồ này không đủ chỗ cho số thuộc địa này; hãy dùng b�
 Tảo trong ao
 [Starting towers]
 Tháp ban đầu
+[Caravan trails]
+Đường mòn đoàn lữ hành
 [Starting school]
 Trường học ban đầu
 [Mesas]

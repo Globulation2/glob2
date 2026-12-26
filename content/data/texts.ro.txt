@@ -2798,6 +2798,8 @@ Oaza ascunsă
 Algele iazului
 [Starting towers]
 Turnuri de start
+[Caravan trails]
+Drumuri de caravană
 [Starting school]
 Școală de start
 [Mesas]

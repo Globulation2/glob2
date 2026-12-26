@@ -2798,6 +2798,8 @@ Oasi amagat
 Algues de la bassa
 [Starting towers]
 Torres inicials
+[Caravan trails]
+Camins de caravanes
 [Starting school]
 Escola inicial
 [Mesas]

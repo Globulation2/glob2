@@ -2798,6 +2798,8 @@ Globulation 2 커서를 표시합니다.
 연못 해조류
 [Starting towers]
 시작 탑
+[Caravan trails]
+대상로
 [Starting school]
 시작 학교
 [Mesas]

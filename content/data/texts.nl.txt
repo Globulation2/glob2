@@ -2798,6 +2798,8 @@ Verborgen oase
 Zeewier in de vijver
 [Starting towers]
 Starttorens
+[Caravan trails]
+Karavaanpaden
 [Starting school]
 Startschool
 [Mesas]

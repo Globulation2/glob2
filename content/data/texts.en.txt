@@ -2776,6 +2776,8 @@ Hidden Oasis
 Pond algae
 [Starting towers]
 Starting towers
+[Caravan trails]
+Caravan trails
 [Starting school]
 Starting school
 [Mesas]

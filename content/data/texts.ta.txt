@@ -2776,6 +2776,8 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 குளப் பாசி
 [Starting towers]
 தொடக்க கோபுரங்கள்
+[Caravan trails]
+வணிகக் குழுப் பாதைகள்
 [Starting school]
 தொடக்கப் பள்ளி
 [Mesas]

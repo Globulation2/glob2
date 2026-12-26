@@ -1,123 +1,95 @@
 # Hidden Oasis
 
-**Hidden Oasis** (`hidden-oasis`, numeric ID 57) is dry canyon country of steppe, sand
-seas, washes, mesas and springs, round one great sandstone plateau. Inside the plateau lies a hidden
-basin with a green pond, the only algae in the world, and one winding slot canyon, the gorge, is the
-only way in. Every colony starts with a defence tower over the gorge. It is
-[Central Quarry](central-quarry.md)'s game with algae as the prize and the colonies themselves as the
-lock.
+**Hidden Oasis** (`hidden-oasis`, legacy ID 57, generator revision 4) is a siege in sandstone
+country. A winding slot canyon leads into a green basin containing the world's only algae.
+Every colony has a defensive position over one crossing. The players themselves keep the oasis
+closed.
 
 ## How it plays
 
-- **Algae is the prize.** Even a level-0 school costs 2 algae (its upgrades 12 and 10, a level-2 pool
-  8, the top tower 2), and a worker may only work on a building of its own build level or below
-  (`Building::canUnitWorkHere`), which it raises only at a school. Algae is harvested away and regrows
-  only beside sand, so the pond's size is a sustained yield, not a permanent mine.
-- **The colonies are the lock.** Every colony starts with one level-1 tower covering a three-tile
-  pinch of the gorge, the towers on alternate sides of it and out of range of one another. A tower
-  shoots over stone, so each stands outside the gorge, on a grass ledge behind two tiles of rock.
-  Workers who walk the gorge under another colony's tower die; to reach the algae a colony must knock
-  out the other colonies' towers.
-- **Every tower has a back door.** Each ledge lies at the head of its own box canyon, which runs
-  forwards inside the plateau in a lane of its own and opens on the cliff beside the gorge's mouth.
-  Its owner walks in to resupply the tower (12 shots and the stone for 12 more; the canyon's walls are
-  stone), rebuild it and defend it; attackers come up the same canyon. Each ledge has an open pad for
-  a second tower.
-- **Whoever breaks the seal holds the pond.** The basin has validated building room and a small
-  garden of wheat and wood, sealed by sand so it never spreads, to feed a garrison. The gorge's floor
-  is sand: nobody walls it or builds in it.
-- **Every colony is as far from the prize.** Colonies start in a band of equal walk to the gorge's
-  mouth (55 steps on 256×256 with four colonies, more with more colonies or on 512), at least 45
-  steps from one another, on watered ground of a similar yield. Every tower's door is beside the
-  mouth, so a colony fairly placed for the prize is fairly placed for the towers. A deep tower's
-  canyon is longer, for its attackers as much as for its owner.
-- **A granted school (on by default).** With the seal holding, no AI completed a school in any
-  towers-on game, so a game with no other school is played at level 0 throughout. Every colony
-  therefore starts with one finished level-0 school; the pond still gates more schools, every school
-  upgrade, the level-2 pool and the top tower. Turning `Starting school` off gives the total lock.
+- **Provision the siege.** Each colony starts near farmland, wood and a two-tile stone outcrop.
+  The caravan trail leads to the front. It doubles movement speed on pure trail tiles, so it
+  helps attackers as well as the workers carrying supplies. A rival can intercept the route.
+- **Choose a front.** Each tower stands at the head of a separate box canyon opening near the
+  gorge mouth. March up a rival's canyon to destroy its tower, defend your own resupply route
+  or establish an inn on the terraces outside the mouth. The forecourt has room for two
+  separated 4×4 camps. The ground inside the slot is sand and cannot be built on.
+- **Keep the tower firing.** A starting level-1 tower holds twelve shots and stone for twelve
+  more. A three-tile quarry beside the ledge supplies ammunition. Starting workers can service
+  this tower even with schools off. There is a spare pad for a second tower.
+- **Expand across the desert.** Springs on the far side of the plateau, fertile pockets in
+  the steppe and stone at the foot of smaller mesas offer alternatives to an early assault.
+  Rough hardpan slows ground units. Laterite is buildable and checks the spread of crops.
+- **Hold the pond.** The basin has a sheltered wheat and wood garden and room for a forward
+  settlement. Algae is harvested away and regrows slowly near a shore. A first school costs
+  two algae and its upgrades cost twelve and ten. With a starting school, losing access to
+  the pond still limits further schools, upgrades, advanced swimming pools and top towers.
+
+A guarded crossing is a firing opportunity. Units can run past a tower whose ammunition runs
+out or whose fire is drawn elsewhere. The geometry forces passage through its line of fire.
+It does not guarantee a kill.
 
 ## How it is built
 
-`src/map/generator/generators/HiddenOasisGenerator.cpp`; the header comment and the comments on the
-constants record why each choice was made, round by round of review.
+The [generator](../../src/map/generator/generators/HiddenOasisGenerator.cpp) uses a cached,
+reconstructible design. Named seed streams set the plateau's orientation and lobes, bend
+strength, off-centre pond shape, prevailing wind and drainage.
 
-| Stage | What happens |
-| --- | --- |
-| Frame | The gorge runs from the basin out along a random axis to the mouth; the whole plateau is centred on the map. |
-| Gorge | One pinch for every colony on the axis, 10 to 12 tiles apart (unevenly), the first 12 inside the mouth's cliff and the last 10 from the basin; a bend between every two pinches sways either side. A Catmull-Rom curve (`splinePath`) stroked as sand corners, narrowed at each pinch. |
-| Plateau | The rock the design needs (a back wall round the basin, a flank either side of the gorge wide enough for the outermost canyon lane, a cliff at the mouth) swollen by a lobed `RadialShape`, ragged by noise, and padded round every ledge so no ground outside lies within a tower's reach of one. |
-| Posts | Towers on alternate sides. Each ledge is carved, not searched for: the band of ground from two tiles back from the gorge's floor to three more, a few tiles either way along the axis, swayed by noise. The tower site is the one that only just covers its pinch at range 5 and keeps the rest of the ledge walkable from the canyon; the pad is the farthest footprint from it. A ledge that fits nothing is carved again larger. |
-| Canyons | The r-th ledge of a flank slides out to its own lane and follows it, swaying to its own rhythm, to the cliff. Blind canyons notch the rest of the rim. |
-| Basin | A rough pond off-centre away from the entrance, building ground round it, and a sealed oval garden (`stampSealedOval`, shared with Central Quarry). |
-| Country | Washes from every canyon turned towards one drainage direction; springs; the desert (the control's share of the country as sand where a noise field is driest, never near a spring or the mouth); mesas; the savanna kit; lone scrub trees where nothing regrows. |
-| Sites | `spreadInWalkBand` (shared with Central Quarry): a band of equal walk to the mouth, spread by walking distance, preferring watered, evenly fed ground. Ledges are dealt to colonies by least sum of squared walks. The desert keeps 22 tiles off every home; a dry start is dug a pond off its route. |
-| Finish | Kits facing the nearest water, topped up if crowded; pond algae from the shore inwards; the garden; the towers (`placeTower`, level 1, stocked); the granted school; trails to the mouth and to each colony's own ledge; routes; the crop guarantee. |
-| Redraw | A design whose gorge left no room for a ledge, or whose country left the band no room, is drawn again (up to four times) before the request is refused. |
+1. Fit the basin, cliff back, alternating ledges and service lanes before drawing the outline.
+   Carve a spline through a pinch per colony, blind ravines into the rim and separate winding
+   supply canyons. Draw branching washes out of the mouths.
+2. Place springs preferentially near washes and behind the plateau. Warp periodic dune
+   crests with noise, keep the desert away from homes and water, and place outlying mesas.
+3. Find roomy starts in a band of equal walking distance to the mouth. Prefer comparable
+   farmland and good separation, deal sites to team indices, then assign ledges by reducing
+   the sum of squared service walks. Water dry starts away from the routes.
+4. Convert solid tiles to rock vertices. At bends, reinforce thin corners while keeping the
+   footprints of towers, pads and quarry faces free. Sandstone benches block projectiles.
+   Hoodoos let the towers shoot across the slot. Only actual quarry faces carry stone.
+5. Set aside service routes, forecourt space and home outcrops. Dress spring margins and
+   home fields with loam, using extra loam if a dry start still lacks fertility. Paint the
+   arid climate after the mechanical layout. Settle colonies, furnish resources, reserve
+   worker access to the quarries, plant starter kits and recheck routes after crop repairs.
+6. Validate the finished terrain and buildings. Blocking any single crossing must disconnect
+   the basin even for swimmers. Each starting tower must have a clear shot to the whole
+   crossing using the game's projectile test. Without entering the gorge, workers must reach
+   the tower edge, spare pad and quarry faces. With crossings open they must reach the pond
+   shore. The basin must retain at least 24 free 3×3 building origins, which can overlap.
+
+Every home must have at least 30 wheat tiles within 12 tiles of its first worker and mean
+growth potential of at least 3,500 on the 65,536 scale within ten tiles of the site.
+The generator bounds the service walk and checks the spread of walks to the mouth.
+The search does not promise exact symmetry. The `mouth.route-cost` and `ledge.route-cost`
+telemetry under `hidden-oasis` estimate the planned corridors in normal-speed tiles using
+the final terrain speeds. Actual workers may take different routes.
 
 ## Controls
 
-Effects measured over 8 seeds at 256×256 with 4 colonies (lowest / default / highest), every value of
-every control, 975 maps with the other sizes' extremes. Keep full study tables in
-the ignored `artifacts/hidden-oasis/` workspace or in pull-request attachments.
+| Control | Range | Default | Effect |
+|---|---|---|---|
+| Pond size | 5–12 | 8 | Nominal radius. Capped at 5 on a 128-tile short side and scaled by 1.4 on 512×512. |
+| Pond algae | 8–48 | 24 | Exact initial algae tile count in the basin. |
+| Starting towers | Off/on | On | Grant stocked towers or leave their ledges open. |
+| Starting school | Off/on | On | Grant a finished basic school. Off gates even the first school behind the siege. |
+| Caravan trails | Off/on | On | Pave fast approaches. Off keeps walking access with ordinary ground speeds. |
+| Desert | 0–80 | 40 | Target percentage of eligible country covered by dunes. Natural washes and the slot remain at zero. |
+| Mesas | 0–10 | 5 | Density of outlying sandstone formations, independent of stone amount. |
+| Springs | 0–10 | 6 | Additional watering sites. Home irrigation remains available at zero. |
+| Wheat, wood, stone and fruit amounts | 0–300% | 100% | Scale ambient resources and mesa quarry deposits. Home kits, home and tower quarries, and the basin garden remain guaranteed. |
 
-| Control | Range (default) | Effect |
-| --- | --- | --- |
-| Pond size | 5–12 (8) | The pond's radius in tiles, exactly (capped at 5 on 128 maps, ×1.4 on 512): basin building room 123 / 167 / 231 footprints. |
-| Pond algae | 8–48 (24) | Algae tiles, exactly: the only algae on the map. |
-| Starting towers | off/on (on) | Every colony's level-1 tower over the gorge; off leaves the ledges as open pads. |
-| Starting school | off/on (on) | Every colony's finished level-0 school; off is the total lock. |
-| Desert | 0–80 (40) | Sand 5.5% / 36% / 64% of the map; 4×4 building sites 39.6k / 21.1k / 9.3k; wheat 2,034 / 1,274 / 729. |
-| Mesas | 0–10 (5) | Mesas placed 0 / 5.5 / 10.9. |
-| Springs | 0–10 (6) | Springs placed 0 / 8 / 14; mean fertility 294 / 528 / 694. Dry starts are still dug ponds at 0. |
-| Wheat amount | 0–300% (100) | Wheat 197 / 1,274 / 3,143 tiles; starter kits and the basin garden are guaranteed. |
-| Wood amount | 0–300% (100) | Wood 80 / 448 / 1,250, scrub 0 / 151 / 453. |
-| Stone amount | 0–300% (100) | Stone off the plateau 0 / 867 / 2,238 tiles (outcrops and mesas); the plateau's 4,201 tiles are its structure and never scaled. |
-| Fruit amount | 0–300% (100) | Fruit 0 / 107 / 331 tiles, linear. |
+## Limits and verification
 
-There is no algae amount: the pond is the only algae, and `validateWorld` refuses any algae off it.
-The study found three controls with dead steps (springs 5 and 6 one map; stone 50 and 75 one map;
-fruit moving only at 50, 150 and 250) and fixed them: the last two came from the shared biome kit
-counting outcrops and groves as whole numbers per 1,000 tiles, so the kit gained optional counts per
-100,000 that only this generator sets.
+Two to eight colonies fit on maps with both dimensions at least 256. A 128-tile short side
+supports two or three. Smaller maps cannot accommodate the siege. The design can redraw up
+to sixteen attempts before refusing an unsuitable seed. Revision 4 changes the maps drawn
+from old seeds. Existing saved maps retain their own terrain.
 
-## Limits
+Deep posts have longer supply lines. Tower spacing protects the opening positions, but
+upgraded towers may threaten other ledges. An AI can exhaust its only school by ordering
+an upgrade it cannot supply. Inspect delivered algae as well as harvests and shots beyond
+initial stock. A human siege playtest is needed to judge whether taking and holding the
+basin feels worthwhile.
 
-- **The siege is a human game.** No AI besieges a tower on purpose, garrisons the basin or builds a
-  forward inn; against an AI the seal is a toll. Whether a person can break it, hold the basin and
-  feel the lead was earned needs a human playtest.
-- **The pond is far.** About 100–120 steps from home with four colonies and 140–175 with six to
-  eight, beyond what Central Quarry's review found an AI works. A forward inn at the mouth is the
-  human answer.
-- **AIs may spend their granted school.** No colony held a finished level-1 school at the end of any
-  game; an AI upgrading its only school waits on 12 algae it cannot reach (unverified).
-- **Eight colonies at most**, three on 128 maps: every colony adds a pinch to the one gorge.
-- **Deep towers have longer supply lines.** In an eight-colony game the four shallow towers fired
-  168–183 shots and the three deepest 15–34.
-- **A level-3 tower on a ledge reaches neighbouring ledges.** The promise is at the starting range;
-  only the pond's holder can build one.
-- **The country is plain.** Sand seas and green oases in smooth patches; dune bands and scrub
-  hollows would add texture. Wood rings unsettled springs over a long game (494 to 1,682 tiles in
-  45,000 ticks), bounded by dry ground.
-- **A dry start is not validated.** On 46 of 2,000 random maps a colony that landed dry had no room
-  for a dug pond (telemetry `ponds.none`); the wheat near every swarm is validated, the fertility
-  round it is not.
-- **Colonies fill the mouth's side of the map**; the country behind the plateau is remote ground.
-
-## Playtest limitations
-
-The guarded route and remote algae require both visibility and an affordable progression plan. Verify actual acquisition and attack behavior; static reachability is insufficient.
-
-## Verification
-
-The source definition and its request/world validators define accepted settings and
-finished-map guarantees. Run the focused `MapGeneratorDefaults` contracts and the
-sim-diff map fingerprints, inspect small/large rectangles and resource extremes, then
-check populated games with complete seat rotations. See [generator verification](verification.md)
-for commands, revisions, save/replay checks and evidence requirements.
-
-## Implementation source
-
-[HiddenOasisGenerator.cpp](../../src/map/generator/generators/HiddenOasisGenerator.cpp) owns this landscape's construction, controls and validation.
-See the [catalog](catalog.md) for its stable command and legacy IDs.
-
-Related: [map generators](README.md).
+See [generator verification](verification.md) for the contract suites, fingerprints and
+rotation checks. Compare identical seeds with starting towers and caravan trails switched
+independently, including cases with no ambient stone.

@@ -3,6 +3,10 @@
 #include "ResourceSemantics.h"
 #include "Biomes.h"
 #include "Contact.h"
+#include "Climates.h"
+#include "Patterns.h"
+#include "Rock.h"
+#include "TerrainProperties.h"
 #include "DesignCache.h"
 #include "Drawing.h"
 #include "Farmland.h"
@@ -40,17 +44,17 @@ using namespace MapGeneration;
 // the opening: even a level-0 school costs 2 of it (and its upgrades 12 and 10, a level-2 pool 8, the
 // top tower 2), and a worker may only work on a building of its own build level or below
 // (Building::canUnitWorkHere), which it raises only at a school. So without algae a colony upgrades
-// nothing. Unlike stone, algae is harvested away and regrows only beside sand, so the pond's size is
+// nothing. Unlike stone, algae is harvested away and regrows only near a shore, so the pond's size is
 // a sustained yield. Central Quarry's lock was an isle anyone could walk to; this one is sealed by
 // the colonies themselves. Every colony starts with one defence tower covering a pinch of the gorge,
-// the towers on alternate sides of it and out of range of one another. A tower shoots over stone, so
+// the towers on alternate sides of it and out of range of one another. A tower shoots over hoodoos, so
 // each stands outside the gorge, on a ledge at the head of its own box canyon, behind two tiles of
 // rock: its owner walks in the back way to resupply it (a level-1 tower holds 12 shots and the stone
-// for 12 more, and its canyon's walls are stone), rebuild it and defend it, while everyone else's
+// for 12 more, and a quarry supplies more), rebuild it and defend it, while everyone else's
 // workers die in the gorge under it. To reach the algae a colony must knock out the other colonies'
 // towers, up their canyons; whoever breaks the seal first builds in the basin (a sealed garden of
 // wheat and wood feeds a garrison there) and holds the pond. Water cannot be the barrier (a level-0
-// pool swims it) and nor can woods (workers clear them): only stone is permanent, which is why the
+// pool swims it) and nor can woods (workers clear them): the sandstone is permanent, which is why the
 // oasis hides in rock. The gorge's floor is sand, so nobody walls it or builds in it.
 //
 // THE TOWERS ARE LEVEL 1, AND ONLY LEVEL 1 (review round 2, 2026-09-17). The first two builds started
@@ -93,14 +97,14 @@ namespace
 // forward base) inside a back wall of rock; the gorge runs out from it to the mouth with kFlank of
 // rock either side for the ledges and their box canyons.
 constexpr double kPondGrowth = 0.4;
-constexpr double kSmallMapPond = 5, kSmallMapBasinRing = 6, kBasinRing = 8;
+constexpr double kSmallMapPond = 5, kSmallMapBasinRing = 6.75, kBasinRing = 8;
 constexpr double kBackWall = 10, kSmallMapBackWall = 7, kFlankWall = 7;
 constexpr double kSmallMapBasinKeep = 9;
 // The massif is this share of the shorter side long at most.
 constexpr double kGreatestMassifShare = 0.68;
 // Every colony adds a pinch to the one gorge; beyond eight the deep ledges lie too far round the
 // plateau from the mouth for the walks to be fair (review round 2), so the request is refused.
-constexpr int kGreatestColonies = 8, kDesignAttempts = 4;
+constexpr int kGreatestColonies = 8, kDesignAttempts = 16;
 // Its outline swells and shrinks by this much round the basin's middle, and is ragged by a fine noise
 // field of up to kMassifRag tiles (first look, 2026-09-17: a smooth grey ellipse, drawn with compasses).
 constexpr double kMassifRoughness = 0.3, kMassifRag = 5;
@@ -240,6 +244,8 @@ struct Post
 	std::vector<StrokePoint> canyon; // the box canyon, ledge to country
 	double side = 1;                 // which flank of the gorge it stands on
 	int tower = -1, pad = -1;
+	std::vector<int> quarry;
+	std::vector<int> serviceRoute, mouthRoute; // goal first, for movement-cost measurements
 };
 
 struct Layout
@@ -247,17 +253,17 @@ struct Layout
 	Torus t{1, 1};
 	TerrainSketch terrain;             // with beaches laid
 	std::vector<unsigned char> massif; // tiles inside the massif's outline
-	std::vector<unsigned char> rock;   // tiles that take stone: the massif's walls
+	std::vector<unsigned char> rock;   // solid plateau tiles before vertex erosion
 	std::vector<unsigned char> gorge;  // the gorge's floor, mouth to basin
 	std::vector<unsigned char> mouth;  // the gorge's floor outside the massif: what the colonies walk to
 	std::vector<unsigned char> basin;  // the basin's ground and pond
 	std::vector<unsigned char> pond;   // the pond's pure water
 	std::vector<unsigned char> garden; // the basin garden's tiles, inside its seal
 	std::vector<unsigned char> washes;  // tiles touching a wash
-	std::vector<unsigned char> buttes;  // tiles that take a butte's stone
-	std::vector<unsigned char> noFields;
+	std::vector<unsigned char> buttes;  // outlying mesas
+	std::vector<unsigned char> noFields, quarry, caravan;
 	std::vector<Post> posts;            // by colony
-	std::vector<int> sites, territory;
+	std::vector<int> sites, territory, mesaFaces, homeFaces;
 	int distance = 0, band = 0;
 	double gorgeLength = 0;
 	std::string failure;
@@ -336,6 +342,329 @@ int beyondFootprint(const Torus &t, int fx, int fy, int x, int y)
 	return std::max({-dx, dx - 1, -dy, dy - 1, 0});
 }
 
+// Service must reach the tower itself, the spare pad and an edge of
+// every permanent deposit. A fragment of ledge outside the seal isn't enough.
+template <class Reached>
+bool canHarvest(const Torus &t, int face, Reached reached)
+{
+	for (int dy = -1; dy <= 1; ++dy)
+		for (int dx = -1; dx <= 1; ++dx)
+			if (reached(t.at(t.remainderX(face) + dx, face / t.w + dy)))
+				return true;
+	return false;
+}
+
+template <class Reached>
+bool canServe(const Torus &t, const Post &post, Reached reached)
+{
+	bool tower = false;
+	for (int i : post.ledge)
+		if (beyondFootprint(t, t.remainderX(post.tower), post.tower / t.w, t.remainderX(i), i / t.w) == 1 &&
+			reached(i))
+			tower = true;
+	if (!tower || !reached(post.pad))
+		return false;
+	for (int face : post.quarry)
+		if (!canHarvest(t, face, reached))
+			return false;
+	return true;
+}
+
+// The roofless canyon is the sole entrance even after swimming is learned.
+// The seal is tested twice, after rasterization (redraw) and on the final map.
+int leakPastPost(const Layout &L, const std::vector<unsigned char> &ground, const Post &post)
+{
+	std::vector<int> sources;
+	for (int i = 0; i < L.t.size(); ++i)
+		if (L.basin[i] && ground[i])
+			sources.push_back(i);
+	auto open = ground;
+	for (int i : post.cover)
+		open[i] = 0;
+	for (int i : reachFrom(L.t, sources, open, INT_MAX).tiles)
+		if (!L.massif[i] && !L.gorge[i])
+			return i;
+	return -1;
+}
+
+// Two disjoint camps in the forecourt. Compare all legal origins, since the
+// first one found can lie halfway between two otherwise well-separated camps.
+template <class Free>
+bool hasForwardCamps(const Layout &L, const std::vector<unsigned char> &front, Free free)
+{
+	const Torus &t = L.t;
+	std::vector<int> camps;
+	for (int i = 0; i < t.size(); ++i)
+	{
+		if (!front[i] || L.massif[i])
+			continue;
+		const int x = t.remainderX(i), y = i / t.w;
+		bool fits = true;
+		for (int dy = 0; dy < 4 && fits; ++dy)
+			for (int dx = 0; dx < 4 && fits; ++dx)
+			{
+				const int j = t.at(x + dx, y + dy);
+				fits = !L.massif[j] && free(j);
+			}
+		if (fits)
+		{
+			for (int other : camps)
+				if (t.chebyshev(x, y, t.remainderX(other), other / t.w) >= 8)
+					return true;
+			camps.push_back(i);
+		}
+	}
+	return false;
+}
+
+// Reserve quarry faces before rasterizing the plateau. A quarry tile keeps four
+// grass corners, and its stone replaces that tile of the solid mask.
+bool dressCountry(Layout &L, const HiddenOasisOptions &o, GenerationContext &context)
+{
+	const auto refuse = [&](const char *feature)
+	{
+		L.failure = std::string("Could not fit the ") + feature + ".";
+		return false;
+	};
+	const Torus &t = L.t;
+	const int n = t.size();
+	auto &terrain = L.terrain;
+	std::vector<unsigned char> wall(n), parapet(n), ledges(n), wet(n);
+	L.quarry.assign(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		wall[i] = L.rock[i] || L.buttes[i];
+		wet[i] = terrain[i] == WATER;
+	}
+	for (Post &post : L.posts)
+	{
+		const int tx = t.remainderX(post.tower), ty = post.tower / t.w;
+		// Leave a whole firing window, including the corners of diagonal shots.
+		for (int c : post.cover)
+		{
+			const int cx = t.remainderX(c), cy = c / t.w;
+			for (int y = std::min(cy, ty) - 1; y <= std::max(cy, ty + 1) + 2; ++y)
+				for (int x = std::min(cx, tx) - 1; x <= std::max(cx, tx + 1) + 2; ++x)
+					parapet[t.at(x, y)] = 1;
+		}
+		for (int i : post.ledge)
+		{
+			ledges[i] = 1;
+			const int x = t.remainderX(i), y = i / t.w;
+			if (!beyondFootprint(t, tx, ty, x, y))
+				continue;
+			for (int face : {t.at(x - 1, y), t.at(x + 1, y), t.at(x, y - 1), t.at(x, y + 1)})
+				if (L.rock[face] && wall[face] && post.quarry.size() < 3)
+				{
+					wall[face] = 0;
+					L.quarry[face] = 1;
+					post.quarry.push_back(face);
+				}
+		}
+		if (post.quarry.size() < 3)
+			return refuse("post quarry");
+	}
+	for (int i : L.mesaFaces)
+		if (L.buttes[i] && terrain[i] == GRASS)
+		{
+			wall[i] = 0;
+			L.quarry[i] = 1;
+		}
+	auto vertices = rockVertices(t, wall);
+	// At a bend a one-corner rock tile walks. Fill the concave corners
+	// facing the gorge, without intruding on tower or quarry footprints.
+	auto fittings = L.quarry;
+	for (const Post &post : L.posts)
+		for (int corner : {post.tower, post.pad})
+			for (int dy = 0; dy < 2; ++dy)
+				for (int dx = 0; dx < 2; ++dx)
+					fittings[t.at(t.remainderX(corner) + dx, corner / t.w + dy)] = 1;
+	const auto fixed = tileCorners(t, fittings);
+	const auto nearSlot = dilate(t, L.gorge, 2);
+	for (int i = 0; i < n; ++i)
+	{
+		const int x = t.remainderX(i), y = i / t.w;
+		const int solid = wall[i] + wall[t.at(x - 1, y)] + wall[t.at(x, y - 1)] + wall[t.at(x - 1, y - 1)];
+		if (!fixed[i] && L.massif[i] && solid >= (nearSlot[i] ? 2 : 3))
+			vertices[i] = 1;
+	}
+	const auto homes = tileMask(t, L.sites);
+	const auto home = stepsFrom(t, homes);
+	const auto radius = distanceSquaredTo(t, homes);
+	const auto moisture = stepsFrom(t, wet);
+	const auto forecourt = stepsFrom(t, L.mouth);
+	const auto fray = periodicNoise(t.w, t.h, 7, context.stream("hidden-oasis-talus"));
+	const auto apron = talusApron(t, wall, std::vector<unsigned char>(n, 1), fray, 1, 4, 32000);
+	const auto garden = tileCorners(t, L.garden);
+	auto preserve = tileCorners(t, L.quarry);
+	const auto gorge = tileCorners(t, L.gorge);
+	for (int i = 0; i < n; ++i)
+	{
+		if (vertices[i])
+			terrain[i] = parapet[i] ? RIDGE_ROCK : CLIFFS;
+		else if (preserve[i])
+			terrain[i] = GRASS;
+		else if (gorge[i] || terrain[i] == WATER)
+			continue;
+		else if (L.basin[i])
+		{
+			if (terrain[i] == SAND && moisture[i] > 1)
+				terrain[i] = DIRT; // garden boundary
+			else if (garden[i] && terrain[i] == GRASS)
+				terrain[i] = LOAM;
+		}
+		else if (!L.massif[i] && terrain[i] == GRASS)
+		{
+			if (home[i] > 5 && (moisture[i] <= 1 + fray[i] / 15000 || (radius[i] <= 110 && fray[i] > 30000)))
+				terrain[i] = LOAM;
+			else if (home[i] > 14 && moisture[i] > 5)
+			{
+				if (forecourt[i] <= 12)
+					terrain[i] = fray[i] > 26000 ? DIRT : GRASS;
+				else if (apron[i])
+					terrain[i] = MUD;
+				else if (fray[i] > 49000)
+					terrain[i] = DIRT;
+			}
+		}
+	}
+
+	// The pond sometimes swells over the garden on the largest maps.
+	// Reserve enough pure planting tiles for both crops after the shores are drawn.
+	const auto loam = pureTiles(terrain, t, LOAM);
+	int plots = 0;
+	for (int i = 0; i < n; ++i)
+		plots += L.garden[i] && loam[i];
+	if (plots < 5)
+		return refuse("basin garden");
+
+	// Reserve routes before planting. Service routes cannot use any part of the
+	// guarded gorge. Both modes protect the same corridors from ambient deposits.
+	auto open = walkableTiles(terrain, t);
+	for (int i = 0; i < n; ++i)
+		open[i] = open[i] && !L.quarry[i];
+	const auto fromHome = reachFrom(t, L.sites, open, L.distance + L.band + int(L.gorgeLength) + 48);
+	if (std::none_of(fromHome.tiles.begin(), fromHome.tiles.end(), [&](int i) { return L.basin[i]; }))
+		return refuse("open gorge");
+	auto seal = open;
+	for (int i = 0; i < n; ++i)
+		seal[i] = (open[i] || wet[i]) && !L.quarry[i];
+	for (const Post &post : L.posts)
+		if (leakPastPost(L, seal, post) >= 0)
+			return refuse("seal");
+	for (int i = 0; i < n; ++i)
+		open[i] = open[i] && !L.quarry[i] && !(L.massif[i] && L.gorge[i]);
+	// A service route must still work once the tower occupies its footprint.
+	for (const auto &post : L.posts)
+		for (int dy = 0; dy < 2; ++dy)
+			for (int dx = 0; dx < 2; ++dx)
+				open[t.at(t.remainderX(post.tower) + dx, post.tower / t.w + dy)] = 0;
+	const auto reached = stepsFrom(t, homes, open);
+	for (const auto &post : L.posts)
+		if (!canServe(t, post, [&](int i) { return reached[i] >= 0; }))
+			return refuse("tower approach");
+	L.caravan.assign(n, 0);
+	for (size_t k = 0; k < L.sites.size(); ++k)
+	{
+		auto service = tileMask(t, L.posts[k].ledge);
+		for (const auto *goal : {&service, &L.mouth})
+		{
+			auto &path = goal == &service ? L.posts[k].serviceRoute : L.posts[k].mouthRoute;
+			path = cheapestWalk(t, GridNeighbors::Eight, {L.sites[k]}, *goal,
+				[&](int, int i, int dx, int dy)
+				{
+					if (!open[i])
+						return -1;
+					const int cost = L.caravan[i] ? 8 : (terrain[i] == MUD ? 16 : 10 + fray[i] / 12000);
+					return cost * (dx && dy ? 14 : 10);
+				});
+			if (path.empty())
+				return refuse("caravan route");
+			for (int i : path)
+				L.caravan[i] = 1;
+		}
+	}
+	if (o.trails)
+	{
+		const auto keep = tileCorners(t, ledges);
+		const int paved = paveRoute(terrain, t, L.caravan, 2, TRAIL, [&](int i)
+		{
+			return home[i] > 5 && !keep[i] && !preserve[i] && !gorge[i] && moisture[i] > 1 &&
+				   !vertices[i] && !L.basin[i];
+		});
+		context.telemetry.measure("hidden-oasis.trails.vertices", paved);
+	}
+	// A wash can split the forecourt into strips too narrow for an inn.
+	// Check before committing the design so the ordinary redraw can recover.
+	if (!hasForwardCamps(L, dilate(t, L.mouth, 16), [&](int i)
+		{
+			const int x = t.remainderX(i), y = i / t.w;
+			if (reached[i] < 0)
+				return false;
+			for (int c : {i, t.at(x + 1, y), t.at(x, y + 1), t.at(x + 1, y + 1)})
+				if (!terrainProperties(TerrainType(terrain[c])).buildable)
+					return false;
+			return true;
+		}))
+		return refuse("forward camps");
+
+	// One nearby two-tile outcrop per settlement, off both supply routes.
+	const auto grass = pureTiles(terrain, t, GRASS);
+	const auto verge = dilate(t, L.caravan, 1);
+	for (int site : L.sites)
+	{
+		const int x = t.remainderX(site), y = site / t.w;
+		int best = -1;
+		for (int dy = -14; dy <= 14; ++dy)
+			for (int dx = -14; dx <= 14; ++dx)
+			{
+				const int i = t.at(x + dx, y + dy), j = t.at(x + dx + 1, y + dy);
+				if (home[i] < 11 || home[j] < 11 || !grass[i] || !grass[j] || verge[i] || verge[j] ||
+					L.massif[i] || L.massif[j] || wall[i] || wall[j] || L.quarry[i] || L.quarry[j])
+					continue;
+				if (reached[t.at(x + dx, y + dy - 1)] < 0 && reached[t.at(x + dx, y + dy + 1)] < 0)
+					continue;
+				if (best < 0 || fray[i] > fray[best])
+					best = i;
+			}
+		if (best < 0)
+			return refuse("home quarry");
+		for (int i : {best, t.at(t.remainderX(best) + 1, best / t.w)})
+		{
+			L.homeFaces.push_back(i);
+			L.quarry[i] = 1;
+		}
+	}
+	// Keep a dry home's food supply viable even when a pond did not fit.
+	preserve = tileCorners(t, L.quarry);
+	auto fertility = cropGrowthField(terrain, t);
+	bool irrigated = false;
+	for (int site : L.sites)
+		if (meanFertilityAround(fertility, t, site, kRoomRadius) < kFertilityFloor + 500)
+		{
+			irrigated = true;
+			for (int dy = -12; dy <= 12; ++dy)
+				for (int dx = -12; dx <= 12; ++dx)
+				{
+					const int i = t.at(t.remainderX(site) + dx, site / t.w + dy);
+					if (home[i] > 5 && radius[i] < 132 + fray[i] / 1100 && terrain[i] == GRASS && !L.massif[i] && !preserve[i])
+						terrain[i] = LOAM;
+				}
+		}
+	if (irrigated)
+		fertility = cropGrowthField(terrain, t);
+	for (int site : L.sites)
+		if (meanFertilityAround(fertility, t, site, kRoomRadius) < kFertilityFloor + 200)
+			return refuse("fertility");
+
+	LookRoles roles;
+	roles.tended = [&](int i)
+	{ return preserve[i] || radius[i] < 100 + fray[i] / 400 || L.massif[i] || moisture[i] <= 3 + fray[i] / 10000; };
+	constexpr int arid = 1;
+	paintClimate(terrain, t, kClimateLooks[arid], roles);
+	return true;
+}
+
 Layout designAttempt(const GenerationRequest &request, GenerationContext &context)
 {
 	const HiddenOasisOptions o(request);
@@ -384,12 +713,14 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 		double side = context.bounded("hidden-oasis-gorge", 2) ? 1 : -1;
 		const auto onAxis = [&](double along, double sway)
 		{ return ShapePoint{bx + ax * along - ay * sway, by + ay * along + ax * sway}; };
+		const double bend = 0.8 + context.bounded("hidden-oasis-bends", 5) * 0.1;
+		context.telemetry.measure("hidden-oasis.gorge.bend-percent", int(bend * 100));
 		const auto sway = [&]()
 		{
 			const double tiles = side * (kGorgeLeastSway + context.bounded("hidden-oasis-gorge", 1000) / 1000.0 *
 																(kGorgeGreatestSway - kGorgeLeastSway));
 			side = -side;
-			return tiles;
+			return tiles * bend;
 		};
 		waypoints.push_back(onAxis(front + kGorgeBeyondMouth, 0));
 		waypoints.push_back(onAxis(front - 1, 0));
@@ -431,8 +762,12 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 	const std::vector<int> rag = fractalNoise(t.w, t.h, kMassifRagPeriod, 2, context.stream("hidden-oasis-massif"));
 	const double pondX = bx - kPondDrift * ax, pondY = by - kPondDrift * ay;
 	std::vector<unsigned char> massifCorners(n, 0), basinCorners(n, 0);
+	const double lobes = 0.06 * context.bounded("hidden-oasis-headlands", 4);
+	const double pondStretch = 1 + 0.09 * context.bounded("hidden-oasis-coves", 3);
+	context.telemetry.measure("hidden-oasis.plateau.relief-percent", int(lobes * 100));
+	context.telemetry.measure("hidden-oasis.pond.stretch-percent", int(pondStretch * 100));
 	const double plateauReach =
-		(std::max(back, front + kGorgeBeyondMouth) + size.flank) * (1 + kMassifRoughness) + kMassifRag + 2;
+		(std::max(back, front + kGorgeBeyondMouth) + size.flank) * (1 + kMassifRoughness + lobes) + kMassifRag + 2;
 	for (int i = 0; i < n; ++i)
 	{
 		const auto [dx, dy] = offsetFrom(bx, by, i);
@@ -441,7 +776,7 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 		if (std::abs(dx) > plateauReach || std::abs(dy) > plateauReach)
 			continue;
 		const double d = std::hypot(dx, dy), a = std::atan2(dy, dx);
-		const double swell = massifShape.radiusAt(a) + kMassifRag * rag[i] / 65536.0 / back;
+		const double swell = massifShape.radiusAt(a) + lobes * std::abs(std::sin(3 * (a - axis))) + kMassifRag * rag[i] / 65536.0 / back;
 		bool rock = d < back * swell;
 		if (!rock && dx * ax + dy * ay <= front + kMassifRag * rag[i] / 65536.0)
 			for (size_t p = rimPoint; p <= basinPoint && !rock; p += 3)
@@ -449,7 +784,7 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 		massifCorners[i] = rock;
 		basinCorners[i] = d < std::min(basinShape.radiusAt(a), size.basin + 1);
 		const auto [px, py] = offsetFrom(pondX, pondY, i);
-		if (std::hypot(px, py) < pondShape.radiusAt(std::atan2(py, px)) && d < size.basin - kPondInset)
+		if (std::hypot((px * ax + py * ay) * pondStretch, (py * ax - px * ay) / pondStretch) < pondShape.radiusAt(std::atan2(py, px)) && d < size.basin - kPondInset)
 			L.terrain[i] = WATER;
 	}
 	// How far the rock runs from the basin's middle along a heading.
@@ -835,6 +1170,18 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 				path[p].halfWidth = kWashHalf + (kWashEndHalf - kWashHalf) * f;
 			}
 			strokePath(washCorners, t, path);
+			// A distributary peels off downstream and vanishes into the sand.
+			if (length > 28 && context.bounded("hidden-oasis-forks", 3))
+			{
+				const double sign = context.bounded("hidden-oasis-forks", 2) ? 1 : -1;
+				const auto &split = path[path.size() / 2];
+				auto fork = splinePath({{split.x, split.y},
+					{split.x + 0.18 * ux - sign * 0.08 * uy, split.y + 0.18 * uy + sign * 0.08 * ux},
+					{to.x - sign * 0.24 * uy, to.y + sign * 0.24 * ux}}, kGorgeStep);
+				for (size_t j = 0; j < fork.size(); ++j)
+					fork[j].halfWidth = 1.2 - 0.7 * j / fork.size();
+				strokePath(washCorners, t, fork);
+			}
 		}
 		for (int i = 0; i < n; ++i)
 		{
@@ -855,12 +1202,17 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 		// Linear in the control, with more for more colonies (control study: as the colony count plus a
 		// rounded share, 5 and 6 were one map and 1 gave five springs).
 		const int wanted = int(std::lround(o.springs * (1 + teams / 8.0) * countryArea / 65536.0));
+		const auto drainage = dilate(t, washCorners, 12);
 		int placed = 0;
 		for (int spring = 0; spring < wanted; ++spring)
 			for (int attempt = 0; attempt < kSpringAttempts; ++attempt)
 			{
 				const int sx = int(context.bounded("hidden-oasis-springs", std::uint32_t(t.w)));
 				const int sy = int(context.bounded("hidden-oasis-springs", std::uint32_t(t.h)));
+				// Alternate wash-fed springs with remote expansion valleys.
+				if (attempt < kSpringAttempts / 2 && (spring % 2 == 0 ? !drainage[t.at(sx, sy)] :
+					(t.offsetX(int(bx), sx) * ax + t.offsetY(int(by), sy) * ay > 0)))
+					continue;
 				const int span = kGreatestSpring - kLeastSpring + 1;
 				const double r = kLeastSpring + std::min(context.bounded("hidden-oasis-springs", span),
 														 context.bounded("hidden-oasis-springs", span));
@@ -908,6 +1260,15 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 		for (int i = 0; i < n; ++i)
 			mouthCorners[i] = gorgeCorners[i] && !massifCorners[i];
 		const std::vector<std::int64_t> fromMouth = distanceSquaredTo(t, mouthCorners);
+		// Warp a periodic wind field, then break its crests into dune trains.
+		const int wind = context.bounded("hidden-oasis-wind", 180);
+		const double angle = wind * kPi / 180;
+		StripeStyle style;
+		style.acrossX = int(std::lround(t.w * std::cos(angle) / 18));
+		style.acrossY = int(std::lround(t.h * std::sin(angle) / 18));
+		style.warpPercent = 55;
+		const auto dunes = stripePhase(t, style, context.stream("hidden-oasis-dunes"));
+		context.telemetry.measure("hidden-oasis.desert.wind", wind);
 		std::vector<int> dryness = fractalNoise(t.w, t.h, kDesertPeriod, 3, context.stream("hidden-oasis-desert"));
 		for (int i = 0; i < n; ++i)
 		{
@@ -916,7 +1277,7 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 								  (grain[i] / 65536.0 - 0.5) * kOasisGrainTiles;
 			open[i] = L.terrain[i] == GRASS && !massifCorners[i] && spring > kOasisReach &&
 					  std::sqrt(double(fromMouth[i])) + (grain[i] / 65536.0 - 0.5) * kOasisGrainTiles > kMouthGreen;
-			dryness[i] = dryness[i] * 3 / 8 + grain[i] / 8 +
+			dryness[i] = dryness[i] * 3 / 8 + grain[i] / 8 - stripeDistance(dunes[i]) / 2 +
 						 int(32767 * std::clamp(spring, 0.0, double(kOasisFade)) / kOasisFade);
 		}
 		const std::vector<unsigned char> desert = noisyShare(open, dryness, std::clamp(o.desert, 0, 100));
@@ -948,9 +1309,8 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 		const std::vector<unsigned char> nearMassif = dilate(t, massifCorners, kButteMassifGap);
 		for (int i = 0; i < n; ++i)
 			noButte[i] = noButte[i] || nearMassif[i];
-		// Mesas are the country's stone as much as its look, so the stone amount scales them too; the
-		// plateau is the map's structure and is never scaled.
-		const int wanted = int(scaledCount(std::lround(1.4 * o.buttes * countryArea / 65536.0), o.stone));
+		// Geological relief is independent of harvestable stone.
+		const int wanted = int(std::lround(1.4 * o.buttes * countryArea / 65536.0));
 		int placed = 0;
 		for (int butte = 0; butte < wanted; ++butte)
 			for (int attempt = 0; attempt < kButteAttempts; ++attempt)
@@ -979,6 +1339,9 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 					}
 				if (!clear || tiles.empty())
 					continue;
+				// The exposed lip of a mesa, scaled independently of its cliff.
+				const int faces = std::min(int(tiles.size()), int(scaledCount(4, o.stone)));
+				L.mesaFaces.insert(L.mesaFaces.end(), tiles.begin(), tiles.begin() + faces);
 				for (int i : tiles)
 				{
 					L.buttes[i] = 1;
@@ -1012,6 +1375,12 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 		L.buttes[i] = L.buttes[i] && pureGrass[i] && !L.massif[i];
 		L.mouth[i] = L.gorge[i] && !massifCorners[i];
 		L.garden[i] = L.garden[i] && L.basin[i];
+	}
+	if (std::count(L.pond.begin(), L.pond.end(), 1) < o.algae)
+	{
+		L.failure = "The pond has too little shoreline for the requested algae.";
+		L.redraw = true;
+		return L;
 	}
 	if (std::count(L.mouth.begin(), L.mouth.end(), 1) == 0)
 	{
@@ -1237,6 +1606,11 @@ Layout designAttempt(const GenerationRequest &request, GenerationContext &contex
 		homes[site] = 1;
 	L.noFields = dilate(t, homes, kFieldClearing);
 	layBeaches(L.terrain, t);
+	if (!dressCountry(L, o, context))
+	{
+		L.redraw = true;
+		return L;
+	}
 
 	context.telemetry.measure("hidden-oasis.gorge.axis-length", size.gorge);
 	context.telemetry.measure("hidden-oasis.basin.radius", size.basin);
@@ -1286,6 +1660,8 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	context.stage = "hidden-oasis terrain";
 	writeVertices(map, L.terrain);
 
+	context.telemetry.measure("hidden-oasis.quarry.home", int(L.homeFaces.size()));
+	context.telemetry.measure("hidden-oasis.quarry.ledge", 3 * teams);
 	context.stage = "hidden-oasis colonies";
 	const auto homeMask = [&](int team)
 	{
@@ -1322,22 +1698,12 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 			}
 		}
 
-	// The rock: the massif's walls and the buttes.
+	// Stone on the service ledges stays independent of the ambient amount.
 	context.stage = "hidden-oasis rock";
-	std::vector<unsigned char> stone(n, 0);
+	std::vector<unsigned char> stone = L.quarry;
 	for (int i = 0; i < n; ++i)
-		if ((L.rock[i] || L.buttes[i]) && clearGround(map, t.remainderX(i), i / t.w))
-		{
+		if (stone[i])
 			map.setResourceByIndex(t.remainderX(i), i / t.w, STONE, 1);
-			stone[i] = 1;
-		}
-	for (int i = 0; i < n; ++i)
-		if (L.rock[i] && !stone[i])
-		{
-			context.detail = "The massif's wall has a gap at (" + std::to_string(t.remainderX(i)) + ", " +
-							 std::to_string(i / t.w) + ").";
-			return false;
-		}
 
 	// The country: the steppe kit off the massif's approaches, the swarms' clearings and the washes.
 	context.stage = "hidden-oasis resources";
@@ -1352,13 +1718,13 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	std::vector<unsigned char> country(n, 0), ambientClear(n, 0);
 	for (int i = 0; i < n; ++i)
 	{
-		country[i] = !nearMassif[i] && !L.buttes[i] && (map.terrainSupportsResourceAtByIndex(t.remainderX(i), i / t.w, WHEAT) &&
+		country[i] = !stone[i] && !nearMassif[i] && !L.buttes[i] && (map.terrainSupportsResourceAtByIndex(t.remainderX(i), i / t.w, WHEAT) &&
 			map.terrainSupportsResourceAtByIndex(t.remainderX(i), i / t.w, WOOD) &&
 			map.terrainSupportsResourceAtByIndex(t.remainderX(i), i / t.w, STONE) &&
 			map.terrainSupportsResourceAtByIndex(t.remainderX(i), i / t.w, CHERRY) &&
 			map.terrainSupportsResourceAtByIndex(t.remainderX(i), i / t.w, ORANGE) &&
 			map.terrainSupportsResourceAtByIndex(t.remainderX(i), i / t.w, PRUNE));
-		ambientClear[i] = reserved[i] || L.noFields[i] || nearMouth[i] || L.washes[i];
+		ambientClear[i] = L.caravan[i] || reserved[i] || L.noFields[i] || nearMouth[i] || L.washes[i];
 	}
 	const std::vector<unsigned char> none(n, 0);
 	furnishBiome(map, t, context, country, BiomeTerrain{none, none, none}, steppeKit(amounts),
@@ -1398,13 +1764,33 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	for (int i = 0; i < n; ++i)
 		ambient[i] = map.isResource(t.remainderX(i), i / t.w);
 	// Every colony's shortest way to the mouth, widened: no kit is planted on it.
-	std::vector<unsigned char> corridor(n, 0);
+	std::vector<unsigned char> corridor = L.caravan;
 	{
 		const std::vector<std::vector<int>> workers = unitTilesByTeam(map, teams);
 		for (int k = 0; k < teams; ++k)
 		{
 			if (workers[k].empty())
 				continue;
+			// A spring can leave the outcrop behind a stand of trees. Keep a
+			// worker approach to both tiles open before placing the home kit.
+			const int face = L.homeFaces[2 * k];
+			const int fx = t.remainderX(face), fy = face / t.w;
+			std::vector<unsigned char> bank(n, 0);
+			for (int dy : {-1, 1})
+				for (int dx : {0, 1})
+					bank[t.at(fx + dx, fy + dy)] = 1;
+			const auto supply = cheapestWalk(t, GridNeighbors::Eight, workers[k], bank,
+				[&](int, int to, int, int)
+				{
+					const int x = t.remainderX(to), y = to / t.w;
+					if (!map.terrainPropertiesAt(to).walkable || map.getBuilding(x, y) != NOGBID ||
+						stone[to] || L.massif[to])
+						return -1;
+					return map.isResource(x, y) ? 40 : 10;
+				});
+			clearRoute(map, t, supply, 0, &stone);
+			for (int i : supply)
+				corridor[i] = 1;
 			const std::vector<int> route =
 				cheapestWalk(t, GridNeighbors::Eight, workers[k], L.mouth,
 							 [&](int, int to, int, int)
@@ -1624,16 +2010,27 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 					toLedge = std::min(toLedge, walked[i]);
 			int toPond = INT_MAX, toEnemyLedge = INT_MAX;
 			for (int i = 0; i < n; ++i)
-				if (L.basin[i] && !L.pond[i] && walked[i] >= 0)
+				if (L.basin[i] && walked[i] >= 0 && canHarvest(t, i, [&](int j) { return L.pond[j]; }))
 					toPond = std::min(toPond, walked[i]);
 			for (int other = 0; other < teams; ++other)
 				if (other != k)
 					for (int i : L.posts[other].ledge)
 						if (walked[i] >= 0)
 							toEnemyLedge = std::min(toEnemyLedge, walked[i]);
+			// Estimate the cost of travelling each planned corridor in equivalent
+			// normal-speed tiles. Includes mixed corners and the unpaved ends.
+			const auto travel = [&](const std::vector<int> &path)
+			{
+				double cost = 0;
+				for (size_t j = 1; j < path.size(); ++j)
+					cost += 256.0 / map.terrainPropertiesAt(path[j - 1]).groundSpeedQ8;
+				return cost;
+			};
+			context.telemetry.measure("hidden-oasis.mouth.route-cost", travel(L.posts[k].mouthRoute), k);
+			context.telemetry.measure("hidden-oasis.ledge.route-cost", travel(L.posts[k].serviceRoute), k);
 			context.telemetry.measure("hidden-oasis.mouth.walk", toMouth, k);
 			context.telemetry.measure("hidden-oasis.ledge.walk", toLedge, k);
-			context.telemetry.measure("hidden-oasis.basin.walk", toPond, k);
+			context.telemetry.measure("hidden-oasis.pond.walk", toPond, k);
 			context.telemetry.measure("hidden-oasis.enemy-ledge.walk", toEnemyLedge, k);
 		}
 	}
@@ -1680,8 +2077,8 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 			return "A crop at " + at(i) + " lies in the massif outside the basin's garden.";
 		gardenWheat += L.garden[i] && type == WHEAT;
 		gardenWood += L.garden[i] && type == WOOD;
-		if (L.rock[i] && type != STONE)
-			return "The massif's wall has a gap at " + at(i) + ".";
+		if (L.quarry[i] && type != STONE)
+			return "A quarry is missing at " + at(i) + ".";
 	}
 	if (algae != o.algae)
 		return "The pond has " + std::to_string(algae) + " algae tiles, not " + std::to_string(o.algae) + ".";
@@ -1706,34 +2103,38 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 			return "The basin has room for only " + std::to_string(room) + " buildings.";
 	}
 
+	const auto field = Fertility::forMap(map, false);
+	for (int site : L.sites)
+		if (meanFertilityAround(field, t, site, kRoomRadius) < kFertilityFloor)
+			return "A colony has no sustainable farmland.";
 	const ColonyWalk walk = walkFromFirstColony(map, teams, "the country", "");
 	if (!walk.error.empty())
 		return walk.error;
+	const auto passable = walkableTiles(map);
+	const auto basinWalk = reachFrom(t, walk.workers.front(), passable, INT_MAX);
+	const auto accessible = tileMask(t, basinWalk.tiles);
+	if (std::none_of(basinWalk.tiles.begin(), basinWalk.tiles.end(), [&](int i)
+		{ return L.basin[i] && canHarvest(t, i, [&](int j) { return L.pond[j]; }); }))
+		return "The gorge no longer reaches the pond shore.";
+
+	if (!hasForwardCamps(L, dilate(t, L.mouth, 16),
+			[&](int i) { return accessible[i] && map.terrainPropertiesAt(i).buildable; }))
+		return "The forecourt lacks room for two forward camps.";
 
 	// With any one pinch shut, nobody walks into the basin (terrain and stone alone: crops come and go):
-	// a walk from the basin never leaves the plateau. Flooded from the basin, so a sound seal costs the
-	// basin and the gorge's inner end rather than the map.
+	// a walk or swim from the basin must never leave the plateau.
 	std::vector<unsigned char> ground(n, 0);
-	std::vector<int> basinGround;
 	for (int i = 0; i < n; ++i)
 	{
-		ground[i] = map.terrainPropertiesAt(t.remainderX(i), i / t.w).walkable && !permanentResourceBarrier(map, i);
-		if (L.basin[i] && ground[i])
-			basinGround.push_back(i);
+		const auto &rules = map.terrainPropertiesAt(i);
+		ground[i] = (rules.walkable || rules.swimmable) && !permanentResourceBarrier(map, i);
 	}
 	for (int k = 0; k < teams; ++k)
-	{
-		std::vector<unsigned char> open = ground;
-		for (int i : L.posts[k].cover)
-			open[i] = 0;
-		const Reach sealed = reachFrom(t, basinGround, open, INT_MAX);
-		for (int i : sealed.tiles)
-			if (!L.massif[i] && !L.gorge[i])
-				return "The basin can be walked to round colony " + std::to_string(k) + "'s pinch, by " + at(i) + ".";
-	}
+		if (const int leak = leakPastPost(L, ground, L.posts[k]); leak >= 0)
+			return "The basin can be reached round colony " + std::to_string(k) + "'s pinch, by " + at(leak) + ".";
 
-	// Every colony's tower stands on its ledge with its pinch in range, reached without the gorge, and
-	// out of a level-3 tower's range of every other colony's.
+	// Each tower must be able to shoot across its entire pinch. The starting
+	// positions also stay beyond the maximum tower range of one another.
 	if (o.towers > 0)
 	{
 		const int range = kLeastTowerRange;
@@ -1745,8 +2146,12 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 			if (gbid == NOGBID || GenerationWorld::buildingTeamOf(gbid) != k ||
 				countBuildings(game, k, "defencetower") != 1)
 				return "Colony " + std::to_string(k) + " has no tower on its ledge.";
+			GenerationBuilding tower;
+			for (const auto &building : game.teamBuildings(k))
+				if (building.posX == tx && building.posY == ty)
+					tower = building;
 			for (int c : post.cover)
-				if (beyondFootprint(t, tx, ty, t.remainderX(c), c / t.w) > range)
+				if (!tower.hasClearShotTo(t.remainderX(c), c / t.w) || beyondFootprint(t, tx, ty, t.remainderX(c), c / t.w) > range)
 					return "Colony " + std::to_string(k) + "'s tower does not reach its pinch at " + at(c) + ".";
 			// Nor does it reach another colony's ledge: an owner at work on its own tower is not shot at.
 			for (int other = 0; other < teams; ++other)
@@ -1783,38 +2188,29 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 				return "Ground outside the plateau at " + at(i) + " is within a tower's reach of a ledge.";
 	}
 
-	// Every colony's walk to its own ledge, the back way, is about as long as every other's.
+	// All ledges have a bounded service walk, including the deepest post.
 	{
-		std::vector<unsigned char> backWay = walkableTiles(map);
+		auto backWay = passable;
 		for (int i = 0; i < n; ++i)
 			if (L.gorge[i] && L.massif[i])
 				backWay[i] = 0;
-		int shortest = INT_MAX, longest = 0;
 		const int ledgeLimit = L.distance + L.band + int(L.gorgeLength) + kLedgeWalkBeyondGorge;
 		for (int k = 0; k < teams; ++k)
 		{
 			// Flooded no farther than the promise allows: beyond it the walk fails either way.
 			const Reach reach = reachFrom(t, walk.workers[k], backWay, ledgeLimit + 1);
-			std::vector<int> ledge = L.posts[k].ledge;
-			std::sort(ledge.begin(), ledge.end());
-			int best = INT_MAX;
-			for (size_t j = 0; j < reach.tiles.size(); ++j)
-				if (std::binary_search(ledge.begin(), ledge.end(), reach.tiles[j]))
-					best = std::min(best, reach.steps[j]);
-			if (best == INT_MAX)
-				return "Colony " + std::to_string(k) + " cannot walk to its ledge without the gorge, or not within " +
-					   std::to_string(ledgeLimit) + " steps.";
-			shortest = std::min(shortest, best);
-			longest = std::max(longest, best);
+			const auto reached = tileMask(t, reach.tiles);
+			if (!canServe(t, L.posts[k], [&](int i) { return reached[i]; }))
+				return "Colony " + std::to_string(k) + " cannot serve its tower, pad or quarry without the gorge.";
+			for (int face : {L.homeFaces[2 * k], L.homeFaces[2 * k + 1]})
+				if (!canHarvest(t, face, [&](int i) { return reached[i]; }))
+					return "A home quarry is inaccessible.";
 		}
-		if (longest > ledgeLimit)
-			return "A colony walks " + std::to_string(longest) + " steps to its own ledge.";
-		(void)shortest;
 	}
 
 	// Every colony's walk to the mouth, and the spread of those walks: flooded no farther than the band's
 	// far edge and its slack, beyond which the spread fails either way.
-	const std::vector<unsigned char> open = walkableTiles(map);
+	const auto &open = passable;
 	std::vector<int> firstWorkers;
 	{
 		const int mouthLimit = L.distance + L.band + kWalkSlack + kSiteSlack;
@@ -1846,10 +2242,9 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		if (wheat < kLeastWheatNearby)
 			return "Colony " + std::to_string(k) + " has only " + std::to_string(wheat) + " wheat tiles near its swarm.";
 	}
-	std::vector<unsigned char> land(n, 0);
 	for (int i = 0; i < n; ++i)
-		land[i] = ground[i];
-	if (const int closest = closestWalk(t, firstWorkers, land);
+		ground[i] = ground[i] && map.terrainPropertiesAt(i).walkable;
+	if (const int closest = closestWalk(t, firstWorkers, ground);
 		closest < (teams >= kCrowdedFrom ? kCrowdedLeastSpacing : kLeastSpacing) - kSiteSlack)
 		return "Two colonies start " + std::to_string(closest) + " steps apart.";
 	return "";
@@ -1858,7 +2253,8 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 
 HiddenOasisOptions::HiddenOasisOptions(const GenerationRequest &r)
 	: pondSize(r.option("pond-size")), algae(r.option("pond-algae")), towers(r.option("starting-towers")),
-	  school(r.option("starting-school")), desert(r.option("desert")), buttes(r.option("buttes")), springs(r.option("springs")),
+	  school(r.option("starting-school")), trails(r.option("caravan-trails")),
+	  desert(r.option("desert")), buttes(r.option("buttes")), springs(r.option("springs")),
 	  wheat(r.option("wheat-amount")), wood(r.option("wood-amount")), stone(r.option("stone-amount")),
 	  fruit(r.option("fruit-amount"))
 {
@@ -1866,14 +2262,11 @@ HiddenOasisOptions::HiddenOasisOptions(const GenerationRequest &r)
 
 GeneratorDefinition hiddenOasisDefinition()
 {
-	// The pond's radius and its algae in tiles (the only algae on the map, so there is no algae amount);
-	// the level of the tower every colony starts with over the gorge (0 for open pads only); the gorge's
-	// width away from its pinches; how many buttes and springs the country has.
 	return {
 		"hidden-oasis",
 		57,
 		"Hidden Oasis",
-		3,
+		4,
 		false,
 		{GeneratorControl{"pond-size", "Pond size", 5, 12, 1, 8, ControlGroup::Terrain}
 			 .withSearchRange(7, 11),
@@ -1887,6 +2280,8 @@ GeneratorDefinition hiddenOasisDefinition()
 		 // somebody reaches the pond.
 		 GeneratorControl::toggle("starting-school", "Starting school", true, ControlGroup::Layout)
 			 .withSearchValues({1}),
+		 GeneratorControl::toggle("caravan-trails", "Caravan trails", true, ControlGroup::Layout)
+			 .withSearchValues({0, 1}),
 		 GeneratorControl{"desert", "Desert", 0, 80, 10, 40, ControlGroup::Terrain}.withSearchRange(
 			 20, 60),
 		 GeneratorControl{"buttes", "Mesas", 0, 10, 1, 5, ControlGroup::Terrain}.withSearchRange(2,
@@ -1902,8 +2297,8 @@ GeneratorDefinition hiddenOasisDefinition()
 		validateRequest,
 		validateWorld,
 		// The sealed basin is the contested centre and the towers over the gorge make it a siege;
-		// the massif and buttes are its stone walls. Colonies are found by a walk-band search, so
+		// the massif and buttes are terrain cliffs. Colonies are found by a walk-band search, so
 		// no fairness tag.
-		{"terrain:natural", "feature:mountains", "feature:stone-walls", "feature:desert",
+		{"terrain:natural", "feature:mountains", "feature:desert",
 		 "feature:oases", "style:contested-center", "style:siege"}};
 }
