@@ -2,28 +2,28 @@
  "frame": "school0b1",
  "model": "hand-made",
  "mesh": "content-src/gfx/authored/buildings/school0b0.glb",
- "mesh_sha256": "1bd24aaa96e55da16d3e6939b4ad4bfe5965b3180d4cfa2eba28a792620a0beb",
+ "mesh_sha256": "aed7af209c46f7aa20688215edbbf46c51c174433a8c1183c82be8afc38e660d",
  "sprite": {
   "base_sha256": "bde9db38dd1a4e3848c59f9b45a090c4aab3dd662adff6ba9089a0d9c01f006d",
   "team_sha256": null
  },
  "camera": {
   "elevation_deg": 59.6,
-  "yaw_deg": 0.36,
-  "roll_deg": -0.13,
-  "scale_px": 255.421,
-  "tx": 128.05,
-  "ty": 124.38,
+  "yaw_deg": 359.84,
+  "roll_deg": -0.04,
+  "scale_px": 254.18,
+  "tx": 127.23,
+  "ty": 124.2,
   "mirrored": false,
   "up": "glb +y"
  },
  "metrics": {
   "silhouette_fit": 0.9973,
-  "silhouette_iou": 0.9502,
-  "depth_ratio": 0.888,
-  "max_height_unclamped_hd": 46.9,
-  "max_height_hd": 46.9,
-  "p95_height_hd": 30.6,
+  "silhouette_iou": 0.9455,
+  "depth_ratio": 0.897,
+  "max_height_unclamped_hd": 46.7,
+  "max_height_hd": 46.7,
+  "p95_height_hd": 37.9,
   "sprite_height_hd": 233
  },
  "gate": {

@@ -4,8 +4,8 @@
 
 `at(x, y, height)` takes a pixel of the 256 px HD sprite enlarged to 1024 px, and a
 height in map tiles, so a part moves by pointing at a new place in the art. The clay
-ring is one surface: a rounded loaf over a traced outline, with lumps added and creases
-pressed in. The back is invented. README.md beside this file has the steps.
+ring is one surface: a rounded loaf over a traced outline, open at the front, where an
+arch (ARCH) stands over the doorway, with lumps added and creases pressed in. The back is invented. README.md beside this file has the steps.
 
     python content-src/gfx/authored/buildings/school0b0.py    # rewrites school0b0.glb
 """
@@ -17,7 +17,7 @@ from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3] / "tools/artwork"))
-from building_mesh import Model, SpriteView, spline, unit  # noqa: E402
+from building_mesh import Model, SpriteView, spline, surface, unit  # noqa: E402
 
 at = SpriteView(1024, tiles=2)
 model = Model("school_level_1", {
@@ -35,19 +35,21 @@ model = Model("school_level_1", {
 # --- the ring's outline: (x, y, height of the edge seen there) -----------------------------
 TOP = 0.30     # height of the ring
 ROUND = 0.19   # radius of its shoulders
-STEP = 0.0180  # size of the surface's cells
+STEP = 0.0190  # size of the surface's cells
 B = 0.155      # an edge seen from behind shows its shoulder, not its foot
-OUTER = [  # clockwise from behind the tent, in and out of the entrance at the front
+OUTLINE = [  # from behind the tent round the left to the doorway, back along the yard, and on round the right
     (540, 215, B), (440, 212, B), (300, 197, B), (250, 215, B), (170, 310, B), (90, 400, B), (25, 490, 0.12),
     (10, 580, 0.08), (15, 690, 0.04), (50, 780, 0), (110, 855, 0), (200, 920, 0), (280, 965, 0), (360, 980, 0),
-    (440, 960, 0), (488, 910, 0), (490, 830, 0), (507, 800, 0), (540, 788, 0), (575, 800, 0), (593, 845, 0),
-    (574, 905, 0), (585, 965, 0), (640, 988, 0), (735, 993, 0), (800, 935, 0), (900, 885, 0), (980, 810, 0),
+    (440, 960, 0), (488, 910, 0), (482, 850, 0), (440, 790, 0.05), (400, 700, B),
+    (345, 650, B), (290, 630, 0.12), (275, 580, 0.08), (285, 520, 0.05), (330, 490, 0), (420, 430, 0), (480, 360, 0),
+    (540, 340, 0), (600, 355, 0), (660, 390, 0), (740, 430, 0), (765, 480, 0.03), (757, 550, 0.08), (700, 610, B),
+    (670, 690, B), (640, 780, 0.05), (598, 845, 0), (574, 905, 0), (585, 965, 0), (640, 988, 0), (735, 993, 0), (800, 935, 0), (900, 885, 0), (980, 810, 0),
     (1010, 740, 0), (1005, 650, 0.05), (982, 580, 0.08), (982, 490, 0.12), (960, 420, B), (900, 330, B),
     (850, 275, B), (760, 230, B), (650, 215, B)]
-INNER = [
-    (480, 360, 0), (420, 430, 0), (330, 490, 0), (285, 520, 0.05), (275, 580, 0.08), (290, 630, 0.12), (345, 650, B),
-    (470, 622, B), (540, 612, B), (640, 635, B), (700, 610, B), (757, 550, 0.08), (765, 480, 0.03), (740, 430, 0),
-    (660, 390, 0), (600, 355, 0), (540, 340, 0)]
+ARCH = [  # the doorway's arch, foot to foot: (x, y, height, radius) of its middle line
+    (392, 905, 0.0, 0.19), (398, 845, 0.17, 0.185), (415, 780, 0.36, 0.175), (465, 720, 0.51, 0.17),
+    (540, 700, 0.57, 0.17), (615, 722, 0.51, 0.17), (668, 785, 0.36, 0.175), (682, 850, 0.17, 0.185),
+    (688, 910, 0.0, 0.19)]
 LUMPS = [  # (x, y, half width, half length, turn in degrees, rise above the ring)
     (205, 490, 60, 80, 0, 0.045), (195, 655, 85, 115, 25, 0.06), (515, 690, 90, 70, 0, 0.05), (325, 840, 70, 105, 25, 0.05),
     (680, 920, 115, 55, 0, 0.03), (920, 705, 85, 85, 0, 0.09), (780, 660, 120, 100, -20, 0.045),
@@ -63,76 +65,6 @@ CREASES = [  # paths pressed into the clay
     [(785, 470), (945, 418)], [(905, 440), (905, 560)], [(700, 630), (800, 562), (900, 570), (960, 605)],
     [(310, 780), (360, 840), (400, 905)], [(615, 690), (660, 770), (690, 860)], [(822, 735), (860, 790), (925, 840)],
     [(385, 690), (400, 760)], [(290, 420), (400, 330)]]
-
-
-def surface(field, low, high, step):
-    """Where `field(x, y, z)` crosses zero (negative inside), as a smooth mesh facing out.
-    One vertex per grid cell the surface passes through, joined across the crossed edges."""
-    axes = [np.arange(a, b + step, step) for a, b in zip(low, high)]
-    value = field(*np.meshgrid(*axes, indexing="ij", sparse=True))
-    inside, shape = value < 0, np.array(value.shape) - 1
-    total, crossings = np.zeros((*shape, 3)), np.zeros(shape)
-    cell = np.stack(np.meshgrid(*map(np.arange, shape), indexing="ij"), -1).astype(float)
-    corner = [np.s_[:-1], np.s_[1:]]
-    for axis in range(3):
-        for i, j in ((0, 0), (0, 1), (1, 0), (1, 1)):
-            place = np.insert([i, j], axis, 0)
-            start, end = (tuple(corner[p] for p in place + (np.arange(3) == axis) * k) for k in (0, 1))
-            hit = inside[start] != inside[end]
-            point = cell + place
-            with np.errstate(divide="ignore", invalid="ignore"):
-                point[..., axis] += value[start] / (value[start] - value[end])
-            total[hit] += point[hit]
-            crossings += hit
-    used = crossings > 0
-    index = np.full(shape, -1)
-    index[used] = np.arange(used.sum())
-    vertices = total[used] / crossings[used][:, None] * step + [a[0] for a in axes]
-    faces = []
-    for axis in range(3):
-        u, v = (axis + 1) % 3, (axis + 2) % 3
-        here = np.moveaxis(inside, (axis, u, v), (0, 1, 2))
-        cells = np.moveaxis(index, (axis, u, v), (0, 1, 2))
-        for flip in (False, True):
-            a, b, c = np.nonzero((here[:-1] != here[1:]) & (here[:-1] == (not flip)))
-            keep = (b > 0) & (c > 0) & (b < cells.shape[1]) & (c < cells.shape[2])
-            a, b, c = a[keep], b[keep], c[keep]
-            quad = np.stack([cells[a, b - 1, c - 1], cells[a, b, c - 1], cells[a, b, c], cells[a, b - 1, c]], 1)
-            quad = quad[:, ::-1] if flip else quad
-            faces += [quad[:, [0, 1, 2]], quad[:, [0, 2, 3]]]
-    return vertices, np.concatenate(faces)
-
-
-def paint(name, vertices, faces, layers, rest):
-    """Add a smooth surface in several colours: each (material, value per vertex) in turn takes
-    what is left where its value is positive, cut cleanly along the zero line."""
-    corners = vertices[faces]
-    cross = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
-    normal = np.zeros_like(vertices)
-    for k in range(3):
-        np.add.at(normal, faces[:, k], cross)
-    left = np.concatenate([vertices, unit(normal), np.stack([v for _, v in layers], 1)], 1)[faces]
-    for k, (material, _) in enumerate(layers):
-        positive = left[:, :, 6 + k] > 0
-        count = positive.sum(1)
-        taken, kept = [left[count == 3]], [left[count == 0]]
-        for lone, one, two in ((1, taken, kept), (2, kept, taken)):
-            mixed, sign = left[count == lone], positive[count == lone] == (lone == 1)
-            first = sign.argmax(1)
-            a, b, c = (mixed[np.arange(len(mixed)), (first + i) % 3] for i in range(3))
-            ab, ac = (a + (p - a) * (a[:, 6 + k] / (a[:, 6 + k] - p[:, 6 + k]))[:, None] for p in (b, c))
-            one.append(np.stack([a, ab, ac], 1))
-            two += [np.stack([ab, b, c], 1), np.stack([ab, c, ac], 1)]
-        left = np.concatenate(kept)
-        put(name, material, np.concatenate(taken))
-    put(name, rest, left)
-
-
-def put(name, material, triangles):
-    a, b, c = np.moveaxis(triangles[:, :, :3], 1, 0)
-    triangles = triangles[np.linalg.norm(np.cross(b - a, c - a), axis=1) > 1e-9]
-    if len(triangles):
-        model.parts.setdefault((name, material), []).append((triangles[:, :, :3], unit(triangles[:, :, 3:6])))
 
 
 def depth_inside(outlines, x, z):
@@ -154,7 +86,9 @@ def on_ring(path):
 
 
 # --- clay ring -----------------------------------------------------------------------------
-outlines = [spline([at(*p) for p in edge], 10)[:, [0, 2]] for edge in (OUTER, INNER)]
+outlines = [spline([at(*p) for p in OUTLINE], 10)[:, [0, 2]]]
+arch = spline([[*at(x, y, height), radius] for x, y, height, radius in ARCH], 40, closed=False)
+arch_line = cKDTree(arch[:, :3])
 creases = cKDTree(np.concatenate([on_ring(path) for path in CREASES]))
 
 
@@ -171,6 +105,18 @@ def lump(x, z):
     return rise, within
 
 
+def over_door(x, y, z):
+    """Distance outside the arch."""
+    distance, nearest = arch_line.query(np.stack(np.broadcast_arrays(x, y, z), -1))
+    return distance - arch[nearest, 3]
+
+
+def clay(x, y, z):
+    """Ring and arch, run together like wet clay."""
+    a, b, soft = ring(x, y, z), over_door(x, y, z), 0.07
+    return np.minimum(a, b) - np.maximum(soft - abs(a - b), 0) ** 2 / (4 * soft)
+
+
 def ring(x, y, z):
     x, z = np.broadcast_arrays(x[:, 0], z[:, 0])
     depth = depth_inside(outlines, x, z)[:, None]
@@ -180,12 +126,13 @@ def ring(x, y, z):
     return np.hypot(np.maximum(side, 0), np.maximum(above, 0)) + np.minimum(np.maximum(side, above), 0) - ROUND
 
 
-vertices, faces = surface(ring, (-1.1, -0.06, -1.1), (1.1, 0.44, 1.35), STEP)
+vertices, faces = surface(clay, (-1.1, -0.06, -1.1), (1.1, 0.84, 1.35), STEP)
 vertices[:, 1] = np.maximum(vertices[:, 1], 0)
 faces = faces[(vertices[faces][:, :, 1] > 0).any(1)]
-plan = vertices[:, [0, 2]]
+plan = vertices[:, [0, 2]]  # marks lie where the art shows them, on the arch too
+plan[:, 1] -= np.clip(vertices[:, 1] - TOP * 0.93, 0, None) * np.sqrt(1 - at.sin ** 2) / at.sin
 within = lump(plan[:, 0], plan[:, 1])[1]
-paint("ring", vertices, faces, [
+model.paint("ring", vertices, faces, [
     ("clay_dark", np.maximum(0.085 - vertices[:, 1], 0.0105 - creases.query(plan)[0])),
     ("clay_brown", np.maximum(0.16 - vertices[:, 1], 0.026 - creases.query(plan)[0])),
     ("clay_pale", within - 0.5), ("clay_light", within - 0.06)], "clay")

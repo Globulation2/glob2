@@ -73,6 +73,54 @@ def ring_faces(rings, around, wrap=False):
     return faces
 
 
+def surface(field, low, high, step):
+    """Where `field(x, y, z)` crosses zero (negative inside), as a smooth mesh facing out.
+    One vertex per grid cell the surface passes through, joined across the crossed edges."""
+    axes = [np.arange(a, b + step, step) for a, b in zip(low, high)]
+    value = field(*np.meshgrid(*axes, indexing="ij", sparse=True))
+    inside, shape = value < 0, np.array(value.shape) - 1
+    total, crossings = np.zeros((*shape, 3)), np.zeros(shape)
+    cell = np.stack(np.meshgrid(*map(np.arange, shape), indexing="ij"), -1).astype(float)
+    corner = [np.s_[:-1], np.s_[1:]]
+    for axis in range(3):
+        for i, j in ((0, 0), (0, 1), (1, 0), (1, 1)):
+            place = np.insert([i, j], axis, 0)
+            start, end = (tuple(corner[p] for p in place + (np.arange(3) == axis) * k) for k in (0, 1))
+            hit = inside[start] != inside[end]
+            point = cell + place
+            with np.errstate(divide="ignore", invalid="ignore"):
+                point[..., axis] += value[start] / (value[start] - value[end])
+            total[hit] += point[hit]
+            crossings += hit
+    used = crossings > 0
+    index = np.full(shape, -1)
+    index[used] = np.arange(used.sum())
+    vertices = total[used] / crossings[used][:, None] * step + [a[0] for a in axes]
+    faces = []
+    for axis in range(3):
+        u, v = (axis + 1) % 3, (axis + 2) % 3
+        here = np.moveaxis(inside, (axis, u, v), (0, 1, 2))
+        cells = np.moveaxis(index, (axis, u, v), (0, 1, 2))
+        for flip in (False, True):
+            a, b, c = np.nonzero((here[:-1] != here[1:]) & (here[:-1] == (not flip)))
+            keep = (b > 0) & (c > 0) & (b < cells.shape[1]) & (c < cells.shape[2])
+            a, b, c = a[keep], b[keep], c[keep]
+            quad = np.stack([cells[a, b - 1, c - 1], cells[a, b, c - 1], cells[a, b, c], cells[a, b - 1, c]], 1)
+            quad = quad[:, ::-1] if flip else quad
+            faces += [quad[:, [0, 1, 2]], quad[:, [0, 2, 3]]]
+    return vertices, np.concatenate(faces)
+
+
+def vertex_normals(vertices, faces):
+    """Smooth normals of an indexed mesh."""
+    a, b, c = np.moveaxis(np.asarray(vertices)[faces], 1, 0)
+    cross = np.cross(b - a, c - a)
+    normal = np.zeros_like(vertices)
+    for k in range(3):
+        np.add.at(normal, faces[:, k], cross)
+    return unit(normal)
+
+
 class Model:
     """Named, coloured parts. `materials`: {name: (sRGB colour 0-255, roughness)}."""
 
@@ -170,6 +218,31 @@ class Model:
             outward = np.cross(points[b] - points[a], points[c] - points[a]) @ (points[a] - centre) > 0
             faces.append((a, b, c) if outward else (a, c, b))
         self.add(name, material, points, faces, smooth=False)
+
+    def paint(self, name, vertices, faces, layers, rest):
+        """Add a smooth surface in several colours: each (material, value per vertex) in turn takes
+        what is left where its value is positive, cut cleanly along the zero line."""
+        left = np.concatenate([vertices, vertex_normals(vertices, faces), np.stack([v for _, v in layers], 1)], 1)[faces]
+        for k, (material, _) in enumerate(layers):
+            positive = left[:, :, 6 + k] > 0
+            count = positive.sum(1)
+            taken, kept = [left[count == 3]], [left[count == 0]]
+            for lone, one, two in ((1, taken, kept), (2, kept, taken)):
+                mixed, sign = left[count == lone], positive[count == lone] == (lone == 1)
+                first = sign.argmax(1)
+                a, b, c = (mixed[np.arange(len(mixed)), (first + i) % 3] for i in range(3))
+                ab, ac = (a + (p - a) * (a[:, 6 + k] / (a[:, 6 + k] - p[:, 6 + k]))[:, None] for p in (b, c))
+                one.append(np.stack([a, ab, ac], 1))
+                two += [np.stack([ab, b, c], 1), np.stack([ab, c, ac], 1)]
+            left = np.concatenate(kept)
+            self._put(name, material, np.concatenate(taken))
+        self._put(name, rest, left)
+
+    def _put(self, name, material, triangles):
+        a, b, c = np.moveaxis(triangles[:, :, :3], 1, 0)
+        triangles = triangles[np.linalg.norm(np.cross(b - a, c - a), axis=1) > 1e-9]
+        if len(triangles):
+            self.parts.setdefault((name, material), []).append((triangles[:, :, :3], unit(triangles[:, :, 3:6])))
 
     def save(self, path):
         """Write a GLB, its footprint centred on the origin and its base at y = 0."""

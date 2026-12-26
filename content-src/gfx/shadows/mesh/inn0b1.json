@@ -2,28 +2,28 @@
  "frame": "inn0b1",
  "model": "hand-made",
  "mesh": "content-src/gfx/authored/buildings/inn0b0.glb",
- "mesh_sha256": "690856026992930bc5ec5ba7d3868f626e38009f747d80f3afb2cd4f9c1cacad",
+ "mesh_sha256": "232020802fee4a3b61af32cd645da7c2c52b5d48b464a291db274ed731ea00a7",
  "sprite": {
   "base_sha256": "bb5619bc85a000342ffe59039a7748d1483a9e09e392777b8f478189171824ff",
   "team_sha256": null
  },
  "camera": {
   "elevation_deg": 59.6,
-  "yaw_deg": 359.54,
-  "roll_deg": -0.0,
-  "scale_px": 231.24,
-  "tx": 124.12,
-  "ty": 118.79,
+  "yaw_deg": 358.86,
+  "roll_deg": 0.14,
+  "scale_px": 228.944,
+  "tx": 124.84,
+  "ty": 119.16,
   "mirrored": false,
   "up": "glb +y"
  },
  "metrics": {
-  "silhouette_fit": 0.9952,
-  "silhouette_iou": 0.9105,
-  "depth_ratio": 0.944,
-  "max_height_unclamped_hd": 78.9,
-  "max_height_hd": 78.9,
-  "p95_height_hd": 39.0,
+  "silhouette_fit": 0.9948,
+  "silhouette_iou": 0.9127,
+  "depth_ratio": 0.956,
+  "max_height_unclamped_hd": 78.1,
+  "max_height_hd": 78.1,
+  "p95_height_hd": 43.9,
   "sprite_height_hd": 242
  },
  "gate": {

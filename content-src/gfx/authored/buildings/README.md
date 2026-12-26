@@ -7,10 +7,10 @@ game does not load these files.
 
 | Model | Building | Notes |
 | --- | --- | --- |
-| `school0b0` | School level 1 | A clay ring under a tent |
+| `school0b0` | School level 1 | A clay ring under a tent, with an arch (`ARCH`) over the doorway |
 | `school1b0` | School level 2 | A cloth dome between ribs, with a telescope |
 | `school2b0` | School level 3 |  |
-| `inn0b0` | Inn level 1 | The gate arch's height is a guess |
+| `inn0b0` | Inn level 1 | Mud walls, arch and chimney as one surface; the arch's height (`GATE`) is a guess |
 | `inn1b0` | Inn level 2 | A muddy sprite: windsocks and doorways are readings |
 | `inn2b0` | Inn level 3 | The thin chimney's height (`THIN`) is a guess |
 | `hosp0b0` | Hospital level 1 |  |

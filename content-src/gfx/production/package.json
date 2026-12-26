@@ -2764,7 +2764,7 @@
     {
       "runtime": "manifest.json",
       "source": "pack-metadata/manifest.json",
-      "sha256": "58ce5da2fc05145bd60d7744f68ad6473534ed62419f7241a443bf7e3e5a4b26"
+      "sha256": "1bca01371fbefc9fb5aa1a6891ac22b46a010de3c342a5836e2e5f69121326e1"
     },
     {
       "runtime": "frames.txt",
@@ -163914,12 +163914,12 @@
     {
       "runtime": "inn0b0s.png",
       "source": "shadows/inn0b0s.png",
-      "sha256": "c08f9445126008f491742266fb15f4191166648be7e475fdfe4b70a92bc9a521"
+      "sha256": "210b3b067952e74a46957bcf56383d9aae19d1c78dd32f815cc9ebfa447134c6"
     },
     {
       "runtime": "inn0b1s.png",
       "source": "shadows/inn0b1s.png",
-      "sha256": "cfe91d80f4a0fa197ccc9bbc7c10f22487cf6518261a3c526b99a01805cb370b"
+      "sha256": "0aa34153cf5b425147f48055ede54e9c2c44797dc801760e82630db178f9f3e8"
     },
     {
       "runtime": "school2b0s.png",
@@ -163944,12 +163944,12 @@
     {
       "runtime": "school0b0s.png",
       "source": "shadows/school0b0s.png",
-      "sha256": "757cb62ddaad41d593d9fd00ebdf3a9c448c293ac1f423ecba536a76d75580a8"
+      "sha256": "3f462ea1b65589905b53326c938ec12963ac0f418da6e14769f8ca156d5dcb71"
     },
     {
       "runtime": "school0b1s.png",
       "source": "shadows/school0b1s.png",
-      "sha256": "b3643b00151bfcced0dbd550ff161962a8722a9d0a71479d11dfb9e76f6a8732"
+      "sha256": "bed141c0da89fcbc40207d4301bcb7a2cd6847a3a25b7376ebacd16e783958bd"
     },
     {
       "runtime": "market0b0s.png",
