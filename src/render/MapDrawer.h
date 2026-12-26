@@ -68,7 +68,8 @@ namespace MapDrawer
 	///draws a building resource bar (food, bullets, ...) auto-shrinking to fit within (height*32)-10 pixels
 	void drawBuildingResourceBar(int x, int y, const BuildingType* type, int maxValue, int currentValue, Uint8 r, Uint8 g, Uint8 b, MapRenderState* drawnRender=nullptr);
 	///draws sampled terrain palette colours and tile resource tints when zoomed far out
-	void drawMapOverview(int left, int top, int right, int bot, int viewportX, int viewportY, int localTeam, Uint32 drawOptions, const SceneMap& sceneMap, MapRenderState& render);
+	//! `showResources` false draws the ground alone, for a backdrop beneath resource sprites.
+	void drawMapOverview(int left, int top, int right, int bot, int viewportX, int viewportY, int localTeam, Uint32 drawOptions, const SceneMap& sceneMap, MapRenderState& render, bool showResources = true);
 	///draws a faint wash of each team's colour over the land around its buildings, in the strategic view
 	void drawMapTerritory(int left, int top, int right, int bot, int viewportX, int viewportY, int localTeam, Uint32 drawOptions, const PresentationFrame& scene, float opacity);
 	///draws the overlay representing water

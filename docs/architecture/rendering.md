@@ -353,6 +353,8 @@ never block on it: until wanted terrain arrives they draw the best real terrain
 they have, in painter order beneath it: the same page at another density, then
 the overview limited to the missing pages, then the overview's whole-map base,
 which a worker composes as the map loads, so no transparent or flat patch shows.
+Beneath detailed views the overview draws ground alone (`showResources` false):
+the resource sprites draw over it, and its resource squares belong to the far zoom.
 On a device renderer a frame whose pages cannot prepare at all (the device
 refused page composition) draws the overview too, never uncached pages composed
 on the graphics thread.
