@@ -264,6 +264,14 @@ def _validate(document, root):
                 type(n) is not int or not 0 <= n <= 255 for n in fringe
             ):
                 raise ValueError("Invalid seam fringe color")
+            integer(seam.get("wall_q8", 0), 0, 12288, "Seam wall_q8")  # TerrainVisual::MaxWall
+            integer(seam.get("abyss_q8", 256), 0, 256, "Seam abyss_q8")
+            integer(seam.get("wall_luma", 40), 0, 255, "Seam wall_luma")
+            wall = seam.get("wall", [100, 76, 72])
+            if not isinstance(wall, list) or len(wall) != 3 or any(
+                type(n) is not int or not 0 <= n <= 255 for n in wall
+            ):
+                raise ValueError("Invalid seam wall color")
         if "surf" in m:
             if version < 3:
                 raise ValueError("Surf requires catalog version 3")

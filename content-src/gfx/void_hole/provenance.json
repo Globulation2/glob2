@@ -16,8 +16,21 @@
     "border_class": "cut",
     "seam": {
       "height": 8,
-      "cast_q8": 96,
-      "cast_width_q8": 512
+      "fringe": [
+        172,
+        150,
+        112
+      ],
+      "fringe_q8": 184,
+      "fringe_width_q8": 1408,
+      "wall_q8": 11264,
+      "wall_luma": 10,
+      "wall": [
+        86,
+        82,
+        98
+      ],
+      "abyss_q8": 256
     },
     "palette": {
       "dark": [

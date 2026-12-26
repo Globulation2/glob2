@@ -40,10 +40,11 @@ class SoftwareTerrainCache
 		return std::clamp(ChunkTiles / std::max(1, scale), 4, ChunkTiles);
 	}
 	// Vertices beyond a page's corners that its cells read: contextual borders
-	// need one, shore calm searches ShoreCalmSearch toward land and whole-stone
-	// path edges StoneSearch.
+	// need one, shore calm searches ShoreCalmSearch toward land, whole-stone
+	// path edges StoneSearch, and a sunken corner follows its pit DropCap - 1
+	// vertices to the rim.
 	static constexpr int SourceHalo =
-		std::max({1, TerrainVisual::ShoreCalmSearch, TerrainVisual::StoneSearch});
+		std::max({1, TerrainVisual::ShoreCalmSearch, TerrainVisual::StoneSearch, TerrainVisual::DropCap - 1});
 	static constexpr int SourceSpan = ChunkTiles + 1 + 2 * SourceHalo;
 	// Software pages; the GPU limits follow GAGCore::platformRenderBudget().terrain.
 	static constexpr std::size_t Budget = 32u * 1024u * 1024u;
