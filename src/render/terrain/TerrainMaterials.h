@@ -71,7 +71,18 @@ struct Seam
 	int cast = 0, castWidth = 0;    // Q8 darkening strength and Q8 pixel width.
 	int fringe = 0, fringeWidth = 0; // Q8 tint strength and Q8 pixel width.
 	std::array<unsigned char, 3> fringeColor{255, 255, 255};
+	// A sunken material (hole, chasm): Q8 pixel height of the rock face shown
+	// below every rim that faces the viewer; beyond it the material darkens to
+	// abyss/256 of its texture. Zero: the material is level ground.
+	int wall = 0, abyss = 256;
+	// The rock face's colour, and the texture luma that draws it unchanged:
+	// brighter and darker texels vary the face about it.
+	std::array<unsigned char, 3> wallColor{100, 76, 72};
+	int wallLuma = 40;
 };
+// Rows a sunken corner may lie below its rim before it counts as open depth
+// (Recipe::drop). Bounds the wall height to (DropCap - 1) cells.
+constexpr int DropCap = 4;
 // Animated shoreline where a liquid ("surf") material meets any material
 // without surf: lighter shallows on the liquid side, a darker wet band on the
 // land side, and a foam line that washes up the land and back. Widths and reach
@@ -362,6 +373,11 @@ struct Recipe
 	// Q8 shore calm of each corner (see shoreCalm), zero away from land.
 	std::array<std::uint8_t, 4> calm{};
 	bool calmed() const { return calm != std::array<std::uint8_t, 4>{}; }
+	// Sunken corners (Seam::wall): vertex rows up to the first level vertex
+	// straight above, 1..DropCap; zero for a level corner. Interpolated per
+	// sample (dropAt), it places the wall's foot alike in neighbouring cells.
+	std::array<std::uint8_t, 4> drop{};
+	bool sunken() const { return drop != std::array<std::uint8_t, 4>{}; }
 	// Whole-stone path edges (see TerrainStones.h). Each layer is one laid
 	// stone path whose stones reach this cell: ground is the land a dropped
 	// stone reveals, and kept holds, for this cell and its eight neighbours in
@@ -390,9 +406,15 @@ struct Recipe
 	std::array<MaterialId, MaxHalo> halo{};
 	// One material fills the whole cell: its corners agree and no stone
 	// border reaches it.
-	bool uniform() const
+	// Its corners agree and nothing reaches it: no coverage is needed, though a
+	// sunken cell still tones its one material per sample.
+	bool flat() const
 	{
 		return !stones && !haloCount && corners[1] == corners[0] && corners[2] == corners[0] && corners[3] == corners[0];
+	}
+	bool uniform() const
+	{
+		return !stones && !haloCount && !sunken() && corners[1] == corners[0] && corners[2] == corners[0] && corners[3] == corners[0];
 	}
 	// The distinct materials the cell may draw, in palette order: its corners,
 	// then each stone layer's material and ground. Returns the count.

@@ -42,10 +42,11 @@ const char *platformDriver()
 }
 static_assert(sizeof(SDL_Vertex) == Layout::primitive_stride);
 static_assert(Layout::terrain_compose_stride == Layout::primitive_stride && Layout::terrain_reduce_stride == Layout::primitive_stride);
-static_assert(Layout::terrain_compose_fragment_size == 368 && Layout::terrain_compose_fragment_params_offset == 0 &&
+static_assert(Layout::terrain_compose_fragment_size == 448 && Layout::terrain_compose_fragment_params_offset == 0 &&
     Layout::terrain_compose_fragment_seamGeometry_offset == 16 && Layout::terrain_compose_fragment_seamFringe_offset == 80 &&
     Layout::terrain_compose_fragment_surfPlace_offset == 144 && Layout::terrain_compose_fragment_surfColor_offset == 288 &&
-    Layout::terrain_compose_fragment_surfLand_offset == 352);
+    Layout::terrain_compose_fragment_surfLand_offset == 352 &&
+    Layout::terrain_compose_fragment_sunken_offset == 368 && Layout::terrain_compose_fragment_sunkenDrop_offset == 432);
 static_assert(Layout::terrain_reduce_fragment_size == 16 && Layout::terrain_reduce_fragment_params_offset == 0);
 // Team colour shares the primitive vertex stream and uniform block sizes.
 static_assert(Layout::team_color_stride == Layout::primitive_stride && Layout::team_color_size == Layout::primitive_size &&
@@ -1641,6 +1642,8 @@ void SDLGPUDevice::drawTerrain(SDL_GPUCommandBuffer *commands, Work &entry, cons
     }
     const auto surf=surfUniforms(data);
     std::memcpy(uniforms.data()+Layout::terrain_compose_fragment_surfPlace_offset/4,surf.data(),sizeof surf);
+    const auto sunken=sunkenUniforms(data);
+    std::memcpy(uniforms.data()+Layout::terrain_compose_fragment_sunken_offset/4,sunken.data(),sizeof sunken);
     // Integer images must remain valid bindings even when the uniform path does
     // not load coverage. The factory creates a one-pixel immutable zero mask.
     const auto &mask=draw.coverage;

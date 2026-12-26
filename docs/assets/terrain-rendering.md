@@ -400,6 +400,29 @@ lowest. Keep casts short
 (two to three pixels) and under about a third strength; the goal is a sense of
 thickness, not an outline.
 
+A seam with `wall_q8` (Q8 pixels, up to three tiles) makes its material
+*sunken*: a pit seen from above, as the hole and the chasm are. Under every far
+rim the material draws a rock face that tall in the `wall` color (RGB), grained
+by the texel's luma about `wall_luma`, lit at the top and falling into shade
+with faint strata. Past the wall's foot the texture is the floor, darkened
+toward `abyss_q8`/256 over the next forty pixels; 256 keeps the texture, as the
+hole's navy floor does, and a low value drops the chasm into black. Near rims
+(sides and the bottom) show no wall, only a short shade where the ground
+overhangs. Level ground inside the pit (a bridge, an island) gets a wall of its
+own beneath it. A pit one or two vertices tall is too shallow for the whole
+wall, so its depth is stretched to keep the wall under half of it, and a
+one-tile fissure reads as a slot instead of a strip of rock. Two sunken
+materials share one pit: no wall and no fringe runs between them. Give a
+sunken material a pale `fringe` instead of a cast, so the ground around it
+reads as a lit lip.
+
+Each cell corner carries its depth below the rim straight above
+(`Recipe::drop`, from `Compositor::describeDrop`), and samples interpolate it
+(`dropAt`), so neighbouring cells place the wall's foot alike. The page shader
+(`terrain-compose-fragment.glsl`) mirrors the arithmetic exactly; the direct
+shader (`DirectTerrainShader.h`) reads the depths from the low bits of the
+shore-calm texel and the seam from two variant records.
+
 ### Surf
 
 A liquid material's optional `surf` object animates its shoreline wherever it

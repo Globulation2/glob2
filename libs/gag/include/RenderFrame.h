@@ -47,6 +47,9 @@ struct SeamConstants
 {
     std::int32_t height=0, cast=0, castWidth=0, fringe=0, fringeWidth=0;
     std::array<std::uint8_t,3> fringeColor{};
+    // Sunken material (TerrainVisual::Seam::wall): zero wall disables.
+    std::int32_t wall=0, abyss=256, wallLuma=40;
+    std::array<std::uint8_t,3> wallColor{};
 };
 // Mirrors TerrainVisual::Surf; period zero disables surf for the slot.
 struct SurfConstants
@@ -83,6 +86,8 @@ struct WeightedComposeData
     std::uint32_t surfTime=0;
     // Q8 shore calm of the cell's corners, top-left in the low byte.
     std::uint32_t shoreCalm=0;
+    // Drop of the cell's sunken corners (Recipe::drop), packed the same way.
+    std::uint32_t drop=0;
     std::uint32_t paletteCount=0,compositionSize=32,reductionDivisor=1;
     std::shared_ptr<const CoverageData> coverage;
     SDL_Rect targetRect{}; // Target pixels, top-left origin.
@@ -104,6 +109,19 @@ inline std::array<std::int32_t,56> surfUniforms(const WeightedComposeData &data)
         }
         values[52+slot]=surf.land;
     }
+    return values;
+}
+// Sunken uniforms in manifest order: sunken[4], one ivec4 per palette slot
+// (wall, abyss, wall luma, packed wall colour), then sunkenDrop.
+inline std::array<std::int32_t,20> sunkenUniforms(const WeightedComposeData &data)
+{
+    std::array<std::int32_t,20> values{};
+    for(unsigned slot=0;slot<4;++slot) {
+        const auto &seam=data.seams[slot];
+        values[slot*4]=seam.wall;values[slot*4+1]=seam.abyss;values[slot*4+2]=seam.wallLuma;
+        values[slot*4+3]=std::int32_t(seam.wallColor[0])<<16|std::int32_t(seam.wallColor[1])<<8|seam.wallColor[2];
+    }
+    values[16]=std::int32_t(data.drop);
     return values;
 }
 // An RGBA8 device texture its owner writes in place, with no CPU copy of its

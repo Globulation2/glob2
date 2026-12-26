@@ -1569,6 +1569,7 @@ Recipe Compositor::describe(const SceneMap &map, int x, int y, bool detailed) co
 	{
 		describeStones(map, r);
 		describeHalo(map, r);
+		describeDrop(map, r);
 	}
 	return r;
 }
@@ -1854,6 +1855,27 @@ void Compositor::describeHalo(const SceneMap &map, Recipe &r) const
 	{
 		r.hasNeighborhood = true;
 		r.neighborhood = window;
+	}
+}
+void Compositor::describeDrop(const SceneMap &map, Recipe &r) const
+{
+	const auto sunken = [&](int x, int y)
+	{ return definitions.materials[materialFor(map, map.vertexTerrainAt(x, y))].seam.wall > 0; };
+	for (int k = 0; k < 4; ++k)
+	{
+		if (definitions.materials[r.corners[k]].seam.wall == 0)
+			continue;
+		const int vx = r.x + (k & 1), vy = r.y + (k >> 1);
+		int rows = 1;
+		while (rows < DropCap && sunken(vx, vy - rows))
+			++rows;
+		// A pit one or two vertices tall is too shallow for the whole wall:
+		// its depth is stretched so the wall keeps under half of it.
+		int span = rows;
+		for (int below = 1; span < 3 && sunken(vx, vy + below); ++below)
+			++span;
+		static constexpr std::uint8_t depth[3][DropCap] = {{12, 12, 12, 12}, {6, 18, 18, 18}, {4, 12, 20, 28}};
+		r.drop[k] = depth[std::min(span, 3) - 1][rows - 1];
 	}
 }
 void Compositor::describeShoreCalm(const SceneMap &map, Recipe &r) const
@@ -2267,9 +2289,73 @@ std::pair<int, int> seamTone(const Material &dominant, const Material &neighbor,
 	if (neighbor.decor.connected.empty() && other.cast && other.height > self.height &&
 		margin < other.castWidth)
 		shade = 256 - other.cast * (other.castWidth - margin) / other.castWidth;
-	if (other.fringe && margin < other.fringeWidth)
+	// Two sunken materials share one pit: no lip runs between them.
+	if (other.fringe && margin < other.fringeWidth && !(self.wall && other.wall))
 		tint = other.fringe * (other.fringeWidth - margin) / other.fringeWidth;
 	return {shade, tint};
+}
+// Q8 pixels from a sunken sample straight up to its rim, as the vertex lattice
+// places it. Corner drops are depths below the rim in eighths of a row
+// (Recipe::drop). Each column of corners interpolates down the cell, and the
+// columns holding a sunken corner blend across it: linearly where they nearly
+// agree, so a diagonal rim keeps a parallel foot, and about the cell's middle
+// where they differ, so the wall under an island ends as squarely as the
+// island. fx and fy are Q8 cell fractions. Every term is non-negative, so the
+// shaders' integer division agrees.
+int dropAt(const std::array<std::uint8_t, 4> &drop, int fx, int fy)
+{
+	int value[2]; // Q8 rows.
+	bool valid[2];
+	for (int c = 0; c < 2; ++c)
+	{
+		const int top = drop[c] * 32, bottom = drop[2 + c] * 32;
+		valid[c] = top || bottom;
+		if (top && bottom)
+			value[c] = (top * (256 - fy) + bottom * fy) / 256;
+		else if (bottom)
+			value[c] = bottom * std::max(0, 2 * fy - 256) / 256; // The rim crosses this column.
+		else
+			value[c] = top * (256 + 2 * fy) / 256; // Level ground lies below.
+	}
+	if (!valid[0] || !valid[1])
+		return value[valid[1] ? 1 : 0] * 32;
+	const int sharp = std::clamp(std::abs(value[0] - value[1]), 256, 1024);
+	const int blend = std::min(256, std::max(0, fx * sharp + 32768 - 128 * sharp) / 256);
+	return (value[0] * (256 - blend) + value[1] * blend) / 256 * 32;
+}
+// The colour of a sunken material's texel (mirrored by terrainSunken in
+// terrain-compose-fragment.glsl and sunkenTone in DirectTerrainShader.h). Above the wall's foot a lit
+// rock face in the seam's wall colour, varied by the texel's own luma, falling
+// into shade with faint strata; below it the texture darkened to the floor.
+// Near any rim the contact is shaded.
+void sunkenTone(const Seam &seam, int up, int margin, unsigned luma, unsigned rgb[3])
+{
+	if (up < seam.wall)
+	{
+		const int t = up * 256 / seam.wall;                // 0 at the rim.
+		const int curve = t + (t * (256 - t) >> 9);        // Falls a little faster first.
+		int shade = 256 - 184 * curve / 256;
+		// Strata: a triangle wave down the face, nudged by the rock itself.
+		const int phase = (up / 4 + int(luma) * 6) & 511;  // 8 px period.
+		const int wave = phase < 256 ? phase : 511 - phase;
+		shade = shade * (230 + wave * 52 / 256) / 256;
+		// Contact shadow just under the rim.
+		if (up < 896)
+			shade = shade * (141 + 115 * up / 896) / 256;
+		// The texel's grain about the reference luma.
+		shade = shade * (int(luma) + 64) / (seam.wallLuma + 64);
+		for (int k = 0; k < 3; ++k)
+			rgb[k] = unsigned(std::min(255, seam.wallColor[k] * shade / 256));
+		return;
+	}
+	// Floor: a trace of rock at the wall's foot, gone forty pixels on.
+	const int beyond = std::min(up - seam.wall, 10240);
+	int tone = seam.abyss + (std::max(56, seam.abyss) - seam.abyss) * (10240 - beyond) / 10240;
+	// Under the near rims the ground overhangs: a short shade.
+	if (margin < 2560)
+		tone = tone * (102 + 154 * margin / 2560) / 256;
+	for (int k = 0; k < 3; ++k)
+		rgb[k] = rgb[k] * unsigned(tone) >> 8;
 }
 bool surfReaches(const Material &dominant, const Material &neighbor, int margin)
 {
@@ -2455,6 +2541,9 @@ void Compositor::composePixels(const Catalog &definitions, const StoneMaps &ston
 		else
 			for (int c = 0; c < 3; ++c)
 				out[c] = p[c];
+		if (slots[slot].material->seam.wall && r.sunken())
+			sunkenTone(slots[slot].material->seam, dropAt(r.drop, (2 * x + 1) * 128 / size, (2 * y + 1) * 128 / size),
+					   cell.samples[std::size_t(y) * size + x].margin, (p[0] + p[1] + p[2]) / 3, out);
 	};
 	const auto pixel = [&](int x, int y) -> Uint32 &
 	{

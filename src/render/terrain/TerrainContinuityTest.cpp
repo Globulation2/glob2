@@ -297,4 +297,101 @@ TEST_SUITE("TerrainContinuity")
 		CHECK(stonesSeen > 1000);
 		CHECK(mixed == 0);
 	}
+
+	// Sunken materials (the hole and the chasm) are pits seen from above: a rock
+	// face under each far rim, the floor beyond it, nothing between two of them.
+	TEST_CASE("sunken terrain draws a wall under far rims, a floor beyond and none between pits [display]")
+	{
+		glob2test::HeadlessGlobals globals({.display = true});
+		auto &compositor = globals->terrainCompositor();
+		glob2test::HeadlessGame fixture({.wDec = 5, .hDec = 5, .terrain = GRASS, .discovered = true});
+		auto &map = fixture.game.map;
+		const auto fill = [&](int x0, int y0, int x1, int y1, TerrainType type)
+		{
+			for (int y = y0; y <= y1; ++y)
+				for (int x = x0; x <= x1; ++x)
+					map.setVertexTerrain(x, y, type);
+		};
+		fill(3, 4, 14, 14, CHASM);       // A wide pit,
+		fill(9, 9, 9, 9, GRASS);         // an island in it,
+		fill(3, 20, 12, 20, CHASM);      // a slot one vertex tall,
+		fill(18, 4, 21, 12, VOID_HOLE);  // and a hole beside a chasm.
+		fill(22, 4, 25, 12, CHASM);
+		SceneMap scene;
+		glob2test::observeMap(map, scene);
+		constexpr int n = 32;
+		GAGCore::DrawableSurface image(32 * n, 32 * n);
+		auto *surface = image.getSDLSurface();
+		compositor.prepareVisible(true, 0, scene, 0, 0, 31, 31);
+		unsigned sunkenCells = 0;
+		for (int y = 0; y < 32; ++y)
+			for (int x = 0; x < 32; ++x)
+			{
+				const auto recipe = compositor.describe(scene, x, y);
+				sunkenCells += recipe.sunken();
+				// A cell wholly inside a pit keeps one material but is not uniform:
+				// it still tones every sample.
+				CHECK_FALSE((recipe.sunken() && recipe.uniform()));
+				compositor.compose(recipe, surface, x * n, y * n, 1);
+			}
+		CHECK(sunkenCells > 150);
+		// Cell (x, y) spans the vertices x..x+1, so vertex v sits at pixel 32 v.
+		const auto luma = [&](int x, int y)
+		{
+			const auto pixel = reinterpret_cast<const std::uint32_t *>(
+				static_cast<const std::uint8_t *>(surface->pixels) + std::size_t(y) * surface->pitch)[x];
+			return int(((pixel >> 16) & 255) + ((pixel >> 8) & 255) + (pixel & 255)) / 3;
+		};
+		const auto mean = [&](int x0, int y0, int x1, int y1)
+		{
+			long total = 0;
+			for (int y = y0; y < y1; ++y)
+				for (int x = x0; x < x1; ++x)
+					total += luma(x, y);
+			return double(total) / ((x1 - x0) * (y1 - y0));
+		};
+		// The wide pit's rim lies half a tile above its top vertices (y = 112).
+		const double wallTop = mean(160, 122, 400, 132), wallFoot = mean(160, 146, 400, 154);
+		const double floor = mean(160, 230, 260, 250);
+		CAPTURE(wallTop); CAPTURE(wallFoot); CAPTURE(floor);
+		CHECK(wallTop > 30);
+		CHECK(wallTop > wallFoot + 8); // Lit at the top, falling into shade.
+		CHECK(wallFoot > floor + 4);
+		CHECK(floor < 8);              // The chasm's floor is black.
+		// The near rims (left, right, bottom) show no wall.
+		CHECK(mean(102, 230, 112, 250) < 12);
+		CHECK(mean(160, 448, 400, 458) < 12);
+		// The island (vertex 9,9: pixels 272..304 each way) has a wall beneath it
+		// as wide as itself, ending squarely.
+		const double under = mean(278, 312, 298, 322);
+		CAPTURE(under);
+		CHECK(under > 25);
+		CHECK(mean(230, 312, 250, 322) < 10);
+		CHECK(mean(326, 312, 346, 322) < 10);
+		// A slot one vertex tall (pixels 624..656 down) keeps a wall no taller
+		// than half of it and stays dark below: a slot, not a strip of rock.
+		const double slotWall = mean(160, 630, 320, 636), slotFloor = mean(160, 644, 320, 650);
+		CAPTURE(slotWall); CAPTURE(slotFloor);
+		CHECK(slotWall > slotFloor + 10);
+		CHECK(slotFloor < 16);
+		// Hole and chasm meet at x = 688: one pit, with no wall and no lip between.
+		double brightest = 0;
+		for (int x = 672; x < 704; ++x)
+			brightest = std::max(brightest, mean(x, 260, x + 1, 360));
+		CAPTURE(brightest);
+		CHECK(brightest < 40);
+		// The hole keeps its own floor where the chasm falls to black.
+		CHECK(mean(600, 260, 660, 360) > mean(720, 260, 780, 360) + 3);
+		// Neighbouring cells place the wall's foot alike: the columns either
+		// side of a cell edge differ no more than columns within a cell.
+		double across = 0, within = 0;
+		for (int y = 114; y < 160; ++y)
+			for (int edge = 160; edge < 400; edge += 32)
+			{
+				across += std::abs(luma(edge - 1, y) - luma(edge, y));
+				within += std::abs(luma(edge + 15, y) - luma(edge + 16, y));
+			}
+		CAPTURE(across); CAPTURE(within);
+		CHECK(across <= within * 1.5 + 100);
+	}
 }

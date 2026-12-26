@@ -1036,7 +1036,10 @@
   "minimap": [30, 22, 28],
   "seam": {
     "height": 8,
-    "cast_q8": 96,
-    "cast_width_q8": 512
+    "fringe": [150, 128, 96],
+    "fringe_q8": 108,
+    "fringe_width_q8": 820,
+    "wall_q8": 11264,
+    "abyss_q8": 14
   }
 }

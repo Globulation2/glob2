@@ -208,7 +208,8 @@ class GpuTerrainPageCache
             for(unsigned slot=0;slot<data->paletteCount;++slot) {
                 data->materials[slot]=material(compositor,recipe,palette[slot]);
                 const auto &seam=compositor.catalog().materials[palette[slot]].seam;
-                data->seams[slot]={seam.height,seam.cast,seam.castWidth,seam.fringe,seam.fringeWidth,seam.fringeColor};
+                data->seams[slot]={seam.height,seam.cast,seam.castWidth,seam.fringe,seam.fringeWidth,seam.fringeColor,
+                                   seam.wall,seam.abyss,seam.wallLuma,seam.wallColor};
                 const auto &surf=compositor.catalog().materials[palette[slot]].surf;
                 const auto &material=compositor.catalog().materials[palette[slot]];
                 const std::uint32_t calm=material.shoreCalm?
@@ -219,6 +220,7 @@ class GpuTerrainPageCache
             }
             data->surfOriginX=recipe.x*8192;data->surfOriginY=recipe.y*8192;data->surfTime=compositor.surfTime();
             for(unsigned k=0;k<4;++k)data->shoreCalm|=std::uint32_t(recipe.calm[k])<<(8*k);
+            for(unsigned k=0;k<4;++k)data->drop|=std::uint32_t(recipe.drop[k])<<(8*k);
             DrawPacket packet;packet.kind=DrawPacket::Kind::WeightedCompose;packet.blend=DrawPacket::Blend::Opaque;
             packet.weightedCompose=std::move(data);packets.push_back(std::move(packet));
         }

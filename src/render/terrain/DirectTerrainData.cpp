@@ -123,6 +123,23 @@ void DirectTerrainData::appendRecords(std::vector<Record> &variants, const Terra
     const auto &mean = material.calmMean;
     variants.push_back({mean[0], mean[1], mean[2],
         Uint16(material.shoreCalm ? 256 - TerrainVisual::ShoreCalmContrastQ8 : 0)});
+    variants.push_back({Uint16(seam.wall), Uint16(seam.abyss), Uint16(seam.wallLuma), 0});
+    variants.push_back({seam.wallColor[0], seam.wallColor[1], seam.wallColor[2], 0});
+    variants.resize(variants.size() + VariantRecords - 10); // Spare records.
+}
+
+DirectTerrainData::Pixel DirectTerrainData::packCalm(const TerrainVisual::Recipe &recipe)
+{
+    Pixel packed;
+    for (unsigned k = 0; k < 4; ++k)
+    {
+        // The six depths describeDrop produces, as codes 1 to 6.
+        unsigned code = 0;
+        for (const unsigned depth : {4u, 6u, 12u, 18u, 20u, 28u})
+            code += recipe.drop[k] >= depth;
+        packed[k] = Uint8((recipe.calm[k] * 31 + 127) / 255 << 3 | code);
+    }
+    return packed;
 }
 
 Uint16 DirectTerrainData::Palette::slot(const TerrainVisual::Catalog &catalog, const TerrainVisual::Recipe &recipe,
@@ -144,9 +161,9 @@ Uint16 DirectTerrainData::Palette::slot(const TerrainVisual::Catalog &catalog, c
 void DirectTerrainData::describeCell(Palette &palette, const TerrainVisual::Catalog &catalog,
                                      const TerrainVisual::Recipe &recipe, Record &cell, Uint16 &mask, Pixel &calm)
 {
-    calm = recipe.calm;
+    calm = packCalm(recipe);
     cell = {};
-    if (recipe.uniform())
+    if (recipe.flat())
     {
         cell[0] = palette.slot(catalog, recipe, recipe.corners.front());
         mask = 0;
@@ -249,8 +266,8 @@ DirectTerrainData::Build DirectTerrainData::begin(SceneMap map, std::shared_ptr<
             const auto i = map.coordToIndex(x, y);
             if (streamCoverage && i % 64 == 0) co_yield 0;
             const auto recipe = compositor.describe(map, x, y);
-            calm[i] = recipe.calm;
-            if (recipe.uniform())
+            calm[i] = packCalm(recipe);
+            if (recipe.flat())
             {
                 cells[i][0] = variantSlot(recipe, recipe.corners.front());
                 continue;

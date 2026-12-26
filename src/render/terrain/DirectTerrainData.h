@@ -31,7 +31,7 @@ struct DirectTerrainData
     static constexpr int AtlasWidth = 2048;
     static constexpr int ArtWidth = AtlasWidth / (TilePixels + 2) * (TilePixels + 2);
     static constexpr int VariantWidth = 256;
-    static constexpr unsigned VariantRecords = 8;
+    static constexpr unsigned VariantRecords = 16;
 
     // One palette and coverage index per wrapped cell. Index zero is uniform.
     std::vector<Record> cells;
@@ -41,7 +41,10 @@ struct DirectTerrainData
     // margin in the low 12 bits and two palette selectors in the high bits.
     std::vector<Uint16> edges;
     std::vector<Record> variants;
+    // Per cell, one byte a corner: shore calm in the high five bits and the
+    // corner's drop (Recipe::drop) as a code in the low three.
     std::vector<Pixel> calm;
+    static Pixel packCalm(const TerrainVisual::Recipe &);
     int artHeight, coverageHeight, variantHeight;
 
     // One entry per variant-table slot, including the unused slot zero.

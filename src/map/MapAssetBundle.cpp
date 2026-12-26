@@ -133,7 +133,7 @@ std::shared_ptr<const MapAssetBundle> MapAssetBundle::deserialize(std::string_vi
             fail("Artwork bindings must name custom terrain");
         fields(material, {"sprite", "profile", "edges", "decor", "animation_frames", "animation_ticks", "animation_stride", "preview", "minimap", "seam", "variants"});
         if (material.contains("decor")) fields(material.at("decor"), {"sprite", "full", "edge"});
-        if (material.contains("seam")) fields(material.at("seam"), {"height", "cast_q8", "cast_width_q8", "fringe_q8", "fringe_width_q8", "fringe"});
+        if (material.contains("seam")) fields(material.at("seam"), {"height", "cast_q8", "cast_width_q8", "fringe_q8", "fringe_width_q8", "fringe", "wall_q8", "abyss_q8", "wall_luma", "wall"});
         if (!material.at("variants").is_array() || material.at("variants").size() > 256) fail("Too many terrain variants");
         for (const auto& variant : material.at("variants")) fields(variant, {"frame", "weight"});
         const auto sprite = material.at("sprite").get<std::string>();

@@ -180,7 +180,7 @@ vec3 hdEdgeAt(int atlas, float index, vec2 pixel, vec2 size, float tile) {
 #endif
 
 vec4 variantRecord(float index, float field) {
-    float address = index * 8.0 + field;
+    float address = index * 16.0 + field;
     vec2 slot = gridCell(address, variantSize.x);
     return readRecord(variants, slot, variantSize);
 }
@@ -199,7 +199,43 @@ vec4 lowArt(float index, vec2 uv) {
 }
 #endif
 
-vec4 material(float index, vec2 uv, float calm) {
+// CPU reference: dropAt and sunkenTone in TerrainCompositor.cpp. `drop` holds
+// the cell's corner depths in rows and f the position in the cell; the result is the
+// Q8 pixel distance straight up to the rim.
+float dropColumn(float top, float bottom, float fy) {
+    if (top > 0.0 && bottom > 0.0) return mix(top, bottom, fy);
+    if (bottom > 0.0) return bottom * max(0.0, 2.0 * fy - 1.0);
+    return top * (1.0 + 2.0 * fy);
+}
+float dropAt(vec4 drop, vec2 f) {
+    bool left = drop.x + drop.z > 0.0, right = drop.y + drop.w > 0.0;
+    float l = dropColumn(drop.x, drop.z, f.y), r = dropColumn(drop.y, drop.w, f.y);
+    if (!left || !right) return (right ? r : l) * 8192.0;
+    float sharp = clamp(abs(l - r), 1.0, 4.0);
+    return mix(l, r, clamp((f.x - 0.5) * sharp + 0.5, 0.0, 1.0)) * 8192.0;
+}
+// seam: wall height, floor tone and reference luma (variant record 8); wall:
+// the rock face's colour (record 9). color is premultiplied.
+vec4 sunkenTone(vec4 seam, vec3 wall, float up, vec4 color) {
+    if (up < seam.x) {
+        float t = up / seam.x;
+        float shade = 1.0 - 0.71875 * (t + t * (1.0 - t) * 0.5);
+        float luma = color.a > 0.0 ? dot(color.rgb, vec3(85.0)) / color.a : 0.0;
+        float phase = mod(up / 4.0 + luma * 6.0, 512.0);
+        float wave = phase < 256.0 ? phase : 511.0 - phase;
+        shade *= (230.0 + wave * 52.0 / 256.0) / 256.0;
+        if (up < 896.0) shade *= (141.0 + 115.0 * up / 896.0) / 256.0;
+        shade *= (luma + 64.0) / (seam.z + 64.0);
+        color.rgb = min(wall / 255.0 * shade, vec3(1.0)) * color.a;
+    } else {
+        float beyond = min(up - seam.x, 10240.0);
+        color.rgb *= (seam.y + (max(56.0, seam.y) - seam.y) * (10240.0 - beyond) / 10240.0) / 256.0;
+    }
+    return color;
+}
+
+// up: dropAt of the sample when its cell has sunken corners, else negative.
+vec4 material(float index, vec2 uv, float calm, float up) {
     vec4 data = variantRecord(index, 0.0);
     vec4 color;
 #ifdef DIRECT_TERRAIN_HD_MASKS
@@ -229,6 +265,11 @@ vec4 material(float index, vec2 uv, float calm) {
     if (calm > 0.0) {
         vec4 quiet = variantRecord(index, 7.0);
         color.rgb = mix(color.rgb, quiet.rgb * (color.a / 255.0), calm * quiet.w / 256.0);
+    }
+    if (up >= 0.0) {
+        vec4 seam = variantRecord(index, 8.0);
+        if (seam.x > 0.0)
+            color = sunkenTone(seam, variantRecord(index, 9.0).rgb, up, color);
     }
     return color;
 }
@@ -267,9 +308,22 @@ vec3 contact(vec4 indices, vec3 edge, vec3 color) {
     if (adjacent.x > selfHeight && margin < adjacent.z)
         color *= 1.0 - adjacent.y * (adjacent.z - margin) / (256.0 * adjacent.z);
     vec4 fringe = variantRecord(indices[neighbor], 6.0);
-    if (margin < fringe.w)
+    bool pit = variantRecord(indices[dominant], 8.0).x > 0.0 && variantRecord(indices[neighbor], 8.0).x > 0.0;
+    if (margin < fringe.w && !pit)
         color = mix(color, fringe.rgb / 255.0, adjacent.w * (fringe.w - margin) / (256.0 * fringe.w));
     return color;
+}
+
+// Under a sunken material's near rims the ground overhangs: a short shade on
+// its floor, where the reference compositor tones the texel itself.
+vec3 sunkenRim(vec4 indices, vec3 edge, float up, vec3 color) {
+    int dominant = int(edge.y);
+    if (up < 0.0 || dominant == int(edge.z) || edge.x >= 2560.0)
+        return color;
+    float wall = variantRecord(indices[dominant], 8.0).x;
+    if (wall <= 0.0 || up < wall)
+        return color;
+    return color * (102.0 + 154.0 * edge.x / 2560.0) / 256.0;
 }
 
 // Authored shoreline bands. Coverage supplies the same dominant/neighbor
@@ -384,10 +438,18 @@ void main() {
     if (mask >= 65535.0) discard;
     bool mixed = mask > 0.0;
 #endif
-    vec4 quiet = DIRECT_TERRAIN_SAMPLE(shoreCalm, cell);
+    // Each byte packs a corner's shore calm in its high five bits and its drop
+    // code (DirectTerrainData::packCalm) in the low three.
+    vec4 packedCalm = floor(DIRECT_TERRAIN_SAMPLE(shoreCalm, cell) * 255.0 + 0.5);
+    // Codes 1 to 6 are depths of 4, 6, 12, 18, 20 and 28 eighths of a row.
+    vec4 dropCode = mod(packedCalm, 8.0);
+    vec4 drop = (step(1.0, dropCode) * 4.0 + step(2.0, dropCode) * 2.0 + step(3.0, dropCode) * 6.0 +
+        step(4.0, dropCode) * 6.0 + step(5.0, dropCode) * 2.0 + step(6.0, dropCode) * 8.0) / 8.0;
+    vec4 quiet = floor(packedCalm / 8.0) / 31.0;
     vec2 position = uv / 32.0;
+    float up = dot(drop, vec4(1.0)) > 0.0 ? dropAt(drop, position) : -1.0;
     float calm = mix(mix(quiet.x, quiet.y, position.x), mix(quiet.z, quiet.w, position.x), position.y);
-    vec4 color = material(indices.x, artPixel, calm);
+    vec4 color = material(indices.x, artPixel, calm, up);
 #ifdef DIRECT_TERRAIN_HD_MASKS
     vec4 weights = vec4(0.0);
     if (mixed) {
@@ -410,9 +472,9 @@ void main() {
 #endif
         weights /= max(dot(weights, vec4(1.0)), 0.00001);
         color *= weights.x;
-        if (weights.y > 0.0) color += weights.y * material(indices.y, artPixel, calm);
-        if (weights.z > 0.0) color += weights.z * material(indices.z, artPixel, calm);
-        if (weights.w > 0.0) color += weights.w * material(indices.w, artPixel, calm);
+        if (weights.y > 0.0) color += weights.y * material(indices.y, artPixel, calm, up);
+        if (weights.z > 0.0) color += weights.z * material(indices.z, artPixel, calm, up);
+        if (weights.w > 0.0) color += weights.w * material(indices.w, artPixel, calm, up);
 #ifdef DIRECT_TERRAIN_HD_MASKS
         // The split carries no edge: no contact shading or surf until the mask lands.
         vec3 edge = split ? vec3(0.0) : hdEdgeAt(base ? 2 : retired ? 1 : 0, hd - 1.0, uv, atlasSize, atlasTile);
@@ -420,7 +482,7 @@ void main() {
         vec3 edge = edgeAt(mask - 1.0, uv);
 #endif
         if (color.a > 0.0)
-            color.rgb = surf(indices, uv, edge, contact(indices, edge, color.rgb / color.a)) * color.a;
+            color.rgb = surf(indices, uv, edge, contact(indices, edge, sunkenRim(indices, edge, up, color.rgb / color.a))) * color.a;
     }
     terrainColor = color;
 }

@@ -65,6 +65,48 @@ uvec3 terrainCalm(uint slot, ivec2 pixel, uvec3 rgb) {
     uvec3 mean = uvec3((packedMean >> 16u) & 255u, (packedMean >> 8u) & 255u, packedMean & 255u);
     return (rgb * keep + mean * (256u - keep) + 128u) / 256u;
 }
+// CPU reference: dropAt and sunkenTone in src/render/terrain/TerrainCompositor.cpp.
+// sunkenDrop.x packs the cell's corner drops; sunken[slot] holds a material's
+// wall height, floor tone, reference luma and packed wall colour.
+int terrainDropAt(ivec2 pixel) {
+    uint corners = uint(sunkenDrop.x);
+    int fx = (2 * pixel.x + 1) * 128 / int(params.x);
+    int fy = (2 * pixel.y + 1) * 128 / int(params.x);
+    int value[2];
+    bool valid[2];
+    for (int c = 0; c < 2; ++c) {
+        int top = int((corners >> uint(8 * c)) & 255u) * 32, bottom = int((corners >> uint(8 * (2 + c))) & 255u) * 32;
+        valid[c] = top != 0 || bottom != 0;
+        if (top != 0 && bottom != 0) value[c] = (top * (256 - fy) + bottom * fy) / 256;
+        else if (bottom != 0) value[c] = bottom * max(0, 2 * fy - 256) / 256;
+        else value[c] = top * (256 + 2 * fy) / 256;
+    }
+    if (!valid[0] || !valid[1]) return (valid[1] ? value[1] : value[0]) * 32;
+    int sharp = clamp(abs(value[0] - value[1]), 256, 1024);
+    int blend = min(256, max(0, fx * sharp + 32768 - 128 * sharp) / 256);
+    return (value[0] * (256 - blend) + value[1] * blend) / 256 * 32;
+}
+uvec3 terrainSunken(uint slot, ivec2 pixel, int margin, uint luma, uvec3 rgb) {
+    ivec4 seam = sunken[slot];
+    if (seam.x == 0 || sunkenDrop.x == 0) return rgb;
+    int up = terrainDropAt(pixel);
+    if (up < seam.x) {
+        int t = up * 256 / seam.x;
+        int curve = t + ((t * (256 - t)) >> 9);
+        int shade = 256 - 184 * curve / 256;
+        int phase = (up / 4 + int(luma) * 6) & 511;
+        int wave = phase < 256 ? phase : 511 - phase;
+        shade = shade * (230 + wave * 52 / 256) / 256;
+        if (up < 896) shade = shade * (141 + 115 * up / 896) / 256;
+        shade = shade * (int(luma) + 64) / (seam.z + 64);
+        ivec3 wall = ivec3((seam.w >> 16) & 255, (seam.w >> 8) & 255, seam.w & 255);
+        return uvec3(min(ivec3(255), wall * shade / 256));
+    }
+    int beyond = min(up - seam.x, 10240);
+    int tone = seam.y + (max(56, seam.y) - seam.y) * (10240 - beyond) / 10240;
+    if (margin < 2560) tone = tone * (102 + 154 * margin / 2560) / 256;
+    return (rgb * uint(tone)) >> 8u;
+}
 int terrainSurfBump(int u) {
     int x = u < 512 ? u : 1024 - u;
     return x * x * (1536 - 2 * x) / 524288;
@@ -111,7 +153,9 @@ void main() {
     ivec2 pixel = clamp(ivec2(uv * float(params.x)), ivec2(0), ivec2(int(params.x)-1));
     if ((params.w & 1u) == 0u) {
         uvec4 bytes = terrainMaterial(0u, pixel);
+        uint luma = (bytes.r + bytes.g + bytes.b) / 3u;
         bytes.rgb = terrainCalm(0u, pixel, bytes.rgb);
+        bytes.rgb = terrainSunken(0u, pixel, 65535, luma, bytes.rgb);
         if ((params.w & 2u) != 0u) bytes.rgb = (bytes.rgb * bytes.a + 127u) / 255u;
         color = vec4(bytes) / 255.0;
         return;
@@ -133,7 +177,9 @@ void main() {
     for (uint slot = 0u; slot < 4u; ++slot) {
         if (slot >= params.y) break;
         uvec4 source = terrainMaterial(slot, pixel);
+        uint luma = (source.r + source.g + source.b) / 3u;
         source.rgb = terrainCalm(slot, pixel, source.rgb);
+        source.rgb = terrainSunken(slot, pixel, int(coverage.w), luma, source.rgb);
         uint contribution = weights[slot] * source.a;
         alpha += contribution;
         rgb += source.rgb * contribution;
@@ -146,7 +192,7 @@ void main() {
     if (neighbor != dominant) {
         if (adjacent.y != 0 && adjacent.x > self.x && margin < adjacent.z)
             shade = 256 - adjacent.y * (adjacent.z - margin) / adjacent.z;
-        if (adjacent.w != 0 && margin < fringe.x)
+        if (adjacent.w != 0 && margin < fringe.x && !(sunken[dominant].x != 0 && sunken[neighbor].x != 0))
             tintAmount = adjacent.w * (fringe.x - margin) / fringe.x;
     }
     uvec3 blended = alpha == 0u ? uvec3(0u) : rgb / alpha;

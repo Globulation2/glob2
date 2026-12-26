@@ -592,6 +592,15 @@
         {
           "name": "surfLand",
           "type": "ivec4"
+        },
+        {
+          "name": "sunken",
+          "type": "ivec4",
+          "count": 4
+        },
+        {
+          "name": "sunkenDrop",
+          "type": "ivec4"
         }
       ]
     },
