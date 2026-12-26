@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2001-2004 Stephane Magnenat & Luc-Olivier de Charrière
 
+#include "ui/Help.h"
 #include <BuildFeatures.h>
 #include "GameGUIDialog.h"
 #include "ui/RecordingControls.h"
+#include "ui/LibraryText.h"
 #include "FormatableString.h"
 #include "ScrollTuning.h"
 #include "GameGUI.h"
@@ -51,7 +53,7 @@ Element InGameMainScreen::build(const Presentation &p)
 	const bool files = !networked;
 	const std::string pauseText = !pauseLabel.empty() ? pauseLabel : fe::tr(paused ? "[resume game]" : "[pause game]");
 	// The touch sheet: titled, Return highlighted at the bottom.
-	auto item = [&](const char *key, const std::string &label, int code, bool selected = false, SDL_Keycode shortcut = SDLK_UNKNOWN,
+	auto menuEntry = [&](const char *topic, const char *key, const std::string &label, int code, bool selected = false, SDL_Keycode shortcut = SDLK_UNKNOWN,
 					bool enabled = true)
 	{
 		fe::ButtonOptions options;
@@ -59,26 +61,27 @@ Element InGameMainScreen::build(const Presentation &p)
 		options.shortcut = shortcut;
 		options.minHeight = 44;
 		options.enabled = enabled;
+		Glob2UI::setHelp(options, topic);
 		return fe::button(key, label, [this, code] { finish(code); }, options);
 	};
 	std::vector<Element> buttons;
 	if (files && !replay && canSave)
-		buttons.push_back(item("save", fe::tr("[save game]"), SAVE_GAME));
+		buttons.push_back(menuEntry("save", "save", fe::tr("[save game]"), SAVE_GAME));
 	if (files)
-		buttons.push_back(item("load", loadLabel, LOAD_GAME));
-	if(hiveMind)buttons.push_back(item("hive",fe::tr("[settings Hive Mind]"),HIVE_MIND));
+		buttons.push_back(menuEntry(replay ? "load replay" : "load", "load", loadLabel, LOAD_GAME));
+	if(hiveMind)buttons.push_back(menuEntry("hive", "hive",fe::tr("[settings Hive Mind]"),HIVE_MIND));
 
 	// AI telemetry is a developer's view; portal players never need it.
 	if (!PortalPolicy::current().portal)
-		buttons.push_back(item("telemetry", fe::tr("[AI telemetry]"), AI_TELEMETRY));
-	buttons.push_back(item("options", fe::tr("[Options]"), OPTIONS));
-    buttons.push_back(item("settings", fe::tr("[settings]"), SETTINGS));
-	buttons.push_back(item("pause", pauseText, PAUSE_GAME, false, SDLK_UNKNOWN, pauseEnabled));
+		buttons.push_back(menuEntry("telemetry", "telemetry", fe::tr("[AI telemetry]"), AI_TELEMETRY));
+	buttons.push_back(menuEntry("options", "options", fe::tr("[Options]"), OPTIONS));
+    buttons.push_back(menuEntry("settings", "settings", fe::tr("[settings]"), SETTINGS));
+	buttons.push_back(menuEntry("pause", "pause", pauseText, PAUSE_GAME, false, SDLK_UNKNOWN, pauseEnabled));
 	if (fe::recordingOffered())
 		buttons.push_back(fe::recordingControls());
-	if (tutorial) buttons.push_back(item("intro/restart", fe::tr("[tutorial restart]"), TUTORIAL_RESTART));
+	if (tutorial) buttons.push_back(menuEntry("restart", "intro/restart", fe::tr("[tutorial restart]"), TUTORIAL_RESTART));
 	// Leaving ends the list, away from the everyday choices (it asks first).
-	buttons.push_back(item("quit", quitLabel, QUIT_GAME));
+	buttons.push_back(menuEntry("leave", "quit", quitLabel, QUIT_GAME));
 	// Short frames (a landscape phone, a portal's desktop frame) lay the list out
 	// in two columns when the width allows, so it fits without scrolling; it
 	// still scrolls, by wheel or drag, wherever it does not.
@@ -96,7 +99,7 @@ Element InGameMainScreen::build(const Presentation &p)
 	// Return stays pinned below the list so it is always in reach.
 	return fe::column({fe::paragraph(fe::tr("[Menu]"), {fe::FontRole::Heading, false, fe::TextAlign::Center}),
 					   fe::footer(fe::scroll("menu/scroll", std::move(list)),
-								  item("return", returnLabel, RETURN_GAME, true, SDLK_ESCAPE))},
+								  menuEntry("return", "return", returnLabel, RETURN_GAME, true, SDLK_ESCAPE))},
 					  {p.pt(12)});
 }
 
@@ -312,6 +315,7 @@ Element InGameAllianceScreen::build(const Presentation &p)
 			// The desktop grid shows abbreviations; inspection reads the full setting and player
 			// ("Share food vision with Numbi: off").
 			fe::ToggleOptions described;
+			described.tooltip = Glob2UI::tooltip(std::string("share ") + shortLabels[s]);
 			described.accessibleLabel = fe::tr(longLabels[s]) + " with " + entry.name;
 			toggles.push_back(fe::toggle(key, compact ? fe::tr(longLabels[s]) : std::string(shortLabels[s]), field(entry, setting),
 										 [this, player, setting](bool value) { set(player, setting, value); }, editable,
@@ -470,8 +474,9 @@ Element InGameOptionScreen::build(const Presentation &p)
 	parts.push_back(fe::paragraph(fe::tr("[Options]"), {fe::FontRole::Heading, false, fe::TextAlign::Center}));
 	if (BuildFeatures::Skins)
 		parts.push_back(fe::toggle("colony-skins", fe::tr("[settings Show colony skins]"), settings.showColonySkins,
-			[this](bool value) { globalContainer->settings.showColonySkins = value; invalidate(); }));
+			[this](bool value) { globalContainer->settings.showColonySkins = value; invalidate(); }, true, {.tooltip = fe::tooltip("setting graphics.skins")}));
 	parts.push_back(fe::toggle("mute", fe::tr("[Mute]"), settings.mute, [this](bool value) { setMute(value); }));
+	parts.back()->help = fe::tooltip("setting audio.mute");
 	if (!settings.mute)
 	{
 		fe::SliderOptions music;
@@ -483,6 +488,7 @@ Element InGameOptionScreen::build(const Presentation &p)
 									   applyVolume();
 								   },
 								   music));
+		parts.back()->help = fe::tooltip("setting audio.music");
 		fe::SliderOptions voice;
 		voice.caption = fe::tr("[Voice volume]");
 		parts.push_back(fe::slider("voice", settings.voiceVolume, 0, 256,
@@ -492,6 +498,7 @@ Element InGameOptionScreen::build(const Presentation &p)
 									   applyVolume();
 								   },
 								   voice));
+		parts.back()->help = fe::tooltip("setting audio.voice");
 	}
 	{
 		auto sets = SoundMixer::getMusicSets();
@@ -504,6 +511,7 @@ Element InGameOptionScreen::build(const Presentation &p)
 		parts.push_back(fe::choice("music-set", labels,
 			selected == sets.end() ? 0 : int(selected - sets.begin()),
 			[this, sets](int index) { if (index >= 0 && index < int(sets.size())) setMusicSet(sets[index]); }));
+		parts.back()->help = fe::tooltip("setting audio.set");
 		parts.push_back(fe::paragraph(musicSetStatus.empty()
 			? std::string(GAGCore::FormattableString(fe::tr("[playing music set %0]"))
 				.arg(SoundMixer::musicSetLabel(globalContainer->mix->getMusicSet()))) : musicSetStatus));
@@ -515,6 +523,7 @@ Element InGameOptionScreen::build(const Presentation &p)
 		speed.valueText = settings.getGameSpeedText();
 		parts.push_back(fe::slider("speed", settings.gameSpeed, Settings::GAME_SPEED_MINIMUM, Settings::GAME_SPEED_MAXIMUM,
 								   [this](int value) { setGameSpeed(value); }, speed));
+		parts.back()->help = fe::tooltip("speed");
 	}
 	else
 		parts.push_back(fe::paragraph(gameSpeedText(), {fe::FontRole::Body, true}));
@@ -527,6 +536,7 @@ Element InGameOptionScreen::build(const Presentation &p)
 									   applyScrollTuning(globalContainer->settings, value);
 									   invalidate();
 								   }));
+		parts.back()->help = fe::tooltip("motion");
 		// Touch scroll feel, tunable mid-game like volume: 0 is off, 50 the default.
 		struct ScrollSlider
 		{
@@ -549,6 +559,7 @@ Element InGameOptionScreen::build(const Presentation &p)
 										   invalidate();
 									   },
 									   options));
+			parts.back()->help = fe::tooltip(std::string("setting controls.") + item.key);
 		}
 		// The same preference as Settings > Display; every touch text surface follows it.
 		const int percent = settings.textSizePercent;
@@ -557,8 +568,10 @@ Element InGameOptionScreen::build(const Presentation &p)
 		for (int i = 0; i < 3; ++i)
 			sizes.push_back(std::to_string(100 + i * 25) + " %");
 		parts.push_back(fe::label(fe::tr("[settings Text size]"), {fe::FontRole::Support, true}));
+		parts.back()->help = fe::tooltip("setting display.textsize");
 		parts.push_back(fe::segments("text-size", sizes, selected,
 									 [](int index) { globalContainer->settings.setTextSizePercent(100 + index * 25); }));
+		parts.back()->inheritHelp(fe::tooltip("setting display.textsize"));
 	}
 	std::ostringstream oss;
 	oss << globalContainer->gfx->getW() << "x" << globalContainer->gfx->getH();

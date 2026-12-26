@@ -240,6 +240,7 @@ class GameGUITouch
 		std::string label;
 		int action;
 		bool selected;
+		const char *topic;
 	};
 	bool lensOpen = false;
 	bool lensVisible() const;
@@ -271,7 +272,13 @@ class GameGUITouch
 	struct ResourceInfo { std::string name, amount; int sprite = 0; unsigned resource = 0; };
 	std::optional<ResourceInfo> resourceInfo() const;
 	void drawResourceInfo();
-	std::vector<std::pair<std::string, int>> tacticalActions() const;
+	struct TacticalAction
+	{
+		std::string label;
+		int action;
+		const char *topic;
+	};
+	std::vector<TacticalAction> tacticalActions() const;
 	void drawTacticalPanel();
 	std::vector<std::pair<std::string, std::string>> unitInfoRows() const;
 	void drawUnitPanel();
@@ -285,6 +292,7 @@ class GameGUITouch
 		std::string label;
 		int kind, value = 0;
 		bool selected = false;
+		const char *topic = "";
 	};
 	//! Whether a building is selected for inspection (GUI state; for layout and input).
 	bool inspecting() const;
@@ -341,6 +349,10 @@ class GameGUITouch
 	void drawDial();
 	std::array<int, 3> dialRatios() const;
 	void commitRatios(const SceneBuildingPanel &building, const std::array<int, 3> &ratios);
+	std::string helpTarget;
+	GAGCore::ViewPoint helpOrigin{};
+	Uint64 helpStarted = 0;
+	void checkHelpHold();
 	int heldActionKind = -1, heldActionValue = 0;
 	std::string heldActionLabel;
 	bool heldActionConfirmation = false;

@@ -60,6 +60,7 @@ class SettingsScreen : public Glob2UI::Screen
 	struct Row
 	{
 		std::string id, label, help, value, extraId;
+		GAGGUI::ui::Tooltip tooltip;
 		Kind kind = Kind::Info;
 		int number = 0, minimum = 0, maximum = 1;
 		int buildingIcon = -1;
@@ -195,7 +196,7 @@ class SettingsScreen : public Glob2UI::Screen
 	void choice(const std::string &id, const std::string &label, const std::string &help, int value,
 				std::vector<std::string> labels, std::function<void(int)> change);
 	void toggle(const std::string &id, const std::string &label, const std::string &help, bool value, std::function<void(int)> change);
-	void number(const std::string &id, const std::string &label, int value, int minimum, int maximum, std::function<void(int)> change);
+	void number(const std::string &id, const std::string &label, int value, int minimum, int maximum, std::function<void(int)> change, const char *topic = nullptr);
 	Glob2UI::Element rowElement(const Row &row, const Glob2UI::Presentation &p);
 	Glob2UI::Element categoryNavigation(const Glob2UI::Presentation &p, bool sidebar);
 	std::string categoryName(Category category) const;

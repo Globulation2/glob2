@@ -7374,5 +7374,1271 @@ Rifta lando
 Grando de la plato
 [Glacier width]
 Larĝo de la glaĉero
+[library More info]
+Pliaj informoj
+[library Selected unit]
+Elektita unuo
+[help building inn summary]
+Nutru malsatajn unuojn en la manĝejo
+[help building inn details]
+Laboristoj alportas tritikon ĉi tien por prepari manĝojn. Konstruu manĝejojn apud okupataj laborejoj por mallongigi la vojon de malsataj globuloj. Se manĝejo restas malplena, kontrolu ĝiajn laboristojn kaj la proksiman tritikon.
+[help building swarm summary]
+Kreu novajn unuojn en la globulejo
+[help building swarm details]
+Laboristoj alportas manĝaĵon al la globulejo por kreskigi novajn laboristojn, esploristojn kaj militistojn. Ŝanĝu la produktoproporciojn por favori unu specon de globuloj. Dum la kolonio kreskas, lasu sufiĉe da tritiko por la manĝejoj.
+[help building hospital summary]
+Resanigu vunditajn unuojn en hospitalo
+[help building hospital details]
+Vunditaj unuoj vojaĝas ĉi tien por resaniĝi antaŭ ol reveni al la devo. Metu hospitalojn proksime al la batalado kaj tenu iliajn enirejojn liberaj por ke vunditaj militistoj povu eniri.
+[help building racetrack summary]
+Trejnu unuojn por kuri pli rapide
+[help building racetrack details]
+Unuoj trejniĝas ĉi tie por moviĝi pli rapide surtere. Pli rapidaj laboristoj pasigas malpli da tempo portante provizojn trans la mapon, precipe kiam resursoj estas malproksime de la konstruaĵoj, kiuj bezonas ilin.
+[help building swimmingpool summary]
+Instruu unuojn naĝi
+[help building swimmingpool details]
+Teraj unuoj trejniĝas ĉi tie por transiri akvon. Pli bona naĝado malfermas vojojn al insuloj kaj malproksimaj resursoj. Certigu, ke viaj unuoj povas atingi la basenon per tero por komenci trejnadon.
+[help building barracks summary]
+Trejnu militistojn por batalo
+[help building barracks details]
+Militistoj vizitas la kazernon por plibonigi siajn batalkapablojn. Trejnado forprenas ilin provizore de la fronto, do donu al novaj rekrutoj tempon por trejni antaŭ ol sendi ilin en batalon.
+[help building school summary]
+Trejni laboristojn por konstrui kaj plibonigi
+[help building school details]
+Laboristoj studas ĉi tie por plibonigi siajn konstrukapablojn. Se plibonigo havas materialojn sed ne kvalifikitajn laboristojn, kontrolu la nivelon de via lernejo kaj donu al laboristoj tempon por trejniĝi.
+[help building defencetower summary]
+Pafu sur proksimajn malamikojn
+[help building defencetower details]
+Turo atakas malamikajn unuojn kaj konstruaĵojn ene de atingo. Metu ĝin kie malamikoj alproksimiĝas al via kolonio kaj tenu laboristojn disponeblaj por replenigi ĝian municion dum batalo.
+[help building explorationflag summary]
+Sendu esploristojn por esplori areon
+[help building explorationflag details]
+Metu ĉi tiun flagon kie vi bezonas vidon. Difinu kiom da esploristoj allogi kaj kiom malproksimen ili povas vagi. Postuli grundatakon limigas, kiun esploristoj povas respondi.
+[help building warflag summary]
+Kolektu militistojn ĉirkaŭ flago
+[help building warflag details]
+Metu militflagon proksime al minacata konstruaĵo aŭ malamika pozicio. Elektu kiom da militistoj allogi, poste adaptu la radiuson por koncentri ilin aŭ kovri pli da tereno.
+[help building clearingflag summary]
+Forigu elektitajn rimedojn ĉirkaŭ flago
+[help building clearingflag details]
+Elektu kiujn resursojn laboristoj forigu ene de la radiuso de la flago. Uzu malgrandan radiuson proksime de valoraj provizoj, por ke laboristoj malplenigu la konstruejon lasante proksimajn resursojn sendifektaj.
+[help building stonewall summary]
+Bloku grundajn vojojn per muroj
+[help building stonewall details]
+Konstruu muron por redirekti terajn unuojn aŭ mallarĝigi aliron al via kolonio. Lasu breĉojn por viaj propraj laboristoj kaj kontrolu, ke proksimaj enirejoj al konstruaĵoj restas alireblaj.
+[help building market summary]
+Interŝanĝu varojn kun aliaj kolonioj
+[help building market details]
+Merkatoj permesas al kolonioj interŝanĝi fruktojn. Kontrolu kion via kolonio havas disponeblan kaj kion ĝi bezonas antaŭ ol interŝanĝi. La materialoj, kiujn merkato povas pritrakti, dependas de la kongruaj reguloj.
+[help unit worker summary]
+Kolektu provizojn kaj konstruu konstruaĵojn
+[help unit worker details]
+Laboristoj elektas taskojn el konstruaj petoj kaj flagoj. Se tasko atendas, kontrolu la itineron, bezonatan kapablon kaj konkurantajn taskojn antaŭ ol peti la globulejon pri pliaj laboristoj.
+[help unit warrior summary]
+Defendu teritorion kaj ataku malamikojn
+[help unit warrior details]
+Militistoj batalas kontraŭ proksimaj malamikoj kaj respondas al militflagoj. Kontrolu ataktrejnadon kaj sanon antaŭ ol sendi ilin. Vunditaj militistoj povas forlasi la fronton por serĉi kuracadon.
+[help unit explorer summary]
+Skolti terenon de la aero
+[help unit explorer details]
+Esploristoj flugas super obstaklojn por malkovri la mapon. Metu esploran flagon por teni ilin proksime al specifa areo. Testu iliajn kapablojn antaŭ ol peti esploristojn kun grundatako.
+[help unit summary]
+Inspekti la aktualan agadon de unuo
+[help unit details]
+Kontrolu la sanon, manĝaĵon kaj nunan taskon de la unuo por vidi kial ĝi forlasis la laboron. Unuoj elektas siajn proprajn taskojn responde al konstrupetoj kaj flagoj.
+[help resources summary]
+Kontrolu la restantan lokan provizon
+[help resources details]
+Ĉiu materialo montras kiom restas kaj kiom la kahelo povas teni. Signo de senfineco signifas, ke kolektado ne malplenigas ĝin. Kontrolu proksimajn provizojn antaŭ ol vastigi la produktadon.
+[help counter worker-count summary]
+Saldo kaj tuta nombro de laboristoj
+[help counter worker-count details]
+La unua nombro estas liberaj laboristoj minus laboristoj ankoraŭ bezonataj. Negativa nombro signifas, ke laborpostenoj atendas. La dua nombro nombras ĉiujn viajn vivantajn laboristojn.
+[help counter explorer-count summary]
+Disponeblaj kaj ĉiuj esploristoj
+[help counter explorer-count details]
+La unua nombro nombras disponeblajn esploristojn. La dua inkluzivas esploristojn jam asignitajn. Se neniuj estas liberaj, reduktu petojn ĉe aliaj flagoj aŭ pliigu esploristan produktadon ĉe globulejo.
+[help counter warrior-count summary]
+Disponeblaj kaj ĉiuj militistoj
+[help counter warrior-count details]
+La unua nombro nombras disponeblajn militistojn. La dua nombras ĉiujn vivantajn militistojn. Kontrolu ekzistantajn militflagojn kaj vunditajn unuojn antaŭ ol peti plifortikigojn por nova fronto.
+[help counter prestige summary]
+Spuru prestiĝon de progresintaj konstruaĵoj
+[help counter prestige details]
+Viaj plej progresintaj konstruaĵoj gajnas prestiĝon. En matĉo kun prestiĝa celo, komparu vian poentaron kun la aliaj kolonioj kaj kontrolu la restantan postulon en Statistiko.
+[help counter win-chance summary]
+Taksu viajn ŝancojn gajni
+[help counter win-chance details]
+Ĉi tiu procento taksas la verŝajnan rezulton el registritaj matĉstatistikoj. La modelo ne povas vidi viajn planojn aŭ ĉiun taktikan avantaĝon. Observu kiel la takso ŝanĝiĝas dum la matĉo disvolviĝas.
+[help counter converted-in summary]
+Nombri unuojn aliĝantajn al via kolonio
+[help counter converted-in details]
+Ĉi tiuj unuoj ŝanĝis sian fidelecon al via kolonio. Pli bonaj manĝoj povas allogi unuojn el aliaj kolonioj. Komparu ĉi tiun nombron kun foriroj por vidi ĉu konvertiĝoj pliigas vian loĝantaron.
+[help counter converted-out summary]
+Kalkulu unuojn forlasantajn vian kolonion
+[help counter converted-out details]
+Ĉi tiuj unuoj ŝanĝis al alia kolonio. Se foriroj daŭre pliiĝas, kontrolu ĉu viaj manĝejoj havas manĝaĵon, ĉu unuoj povas atingi ilin kaj kiajn fruktojn aliaj kolonioj ofertas.
+[help counter converted-pair summary]
+Komparu gajnitajn kaj perditajn unuojn
+[help counter converted-pair details]
+La du kalkuloj montras unuojn aliĝantajn kaj forirantajn per konvertiĝo. Pli bonaj manĝoj povas persvadi unuojn ŝanĝi flankojn. Kontrolu viajn manĝejojn kaj fruktoprovizojn se foriroj superas alvenojn.
+[help counter rate summary]
+Kontrolu simulajn paŝojn po sekundo
+[help counter rate details]
+Ĉi tio montras kiom da paŝoj la ludo prilaboras ĉiusekunde. Se la rapideco malpliiĝas, la unuoj kaj konstruado progresas pli malrapide eĉ kiam la ekrano ankoraŭ aspektas glata.
+[help counter population summary]
+Kalkulu ĉiujn loĝunuojn
+[help counter population details]
+Ĉi tiu sumo inkluzivas laboristojn, militistojn kaj esploristojn. Komparu ĝin kun la nombro serĉanta manĝaĵon por vidi ĉu viaj manĝejoj povas daŭrigi la kreskon de la kolonio.
+[help counter buildings summary]
+Kalkulu konstruaĵojn en via kolonio
+[help counter buildings details]
+Uzu ĉi tiun totalon por spuri la grandecon de via setlejo. Malfermu Statistikojn por analizo laŭ konstruaĵtipo kaj por vidi kiel konstruado kaj perdoj ŝanĝis ĝin.
+[help counter food summary]
+Komparu manĝaĵprovizojn kun kapacito
+[help counter food details]
+La unua nombro montras la stokitan manĝaĵon kaj la dua montras kiom da ĝi taŭgas. Se la provizo restas malalta dum la unuoj malsatas, kontrolu la tritikajn provizojn kaj livervojojn.
+[help counter hungry summary]
+Kalkulu unuojn bezonantajn manĝaĵon
+[help counter hungry details]
+Malsataj unuoj lasas siajn taskojn por trovi manĝojn. Se ĉi tiu nombro restas alta, kontrolu ĉu viaj manĝejoj estas atingeblaj, havas spacon kaj ricevas sufiĉe da tritiko.
+[help counter hurt summary]
+Kalkulu unuojn bezonantajn traktadon
+[help counter hurt details]
+Vunditaj unuoj povas forlasi siajn taskojn por resaniĝi. Kreskanta nombro dum batalo estas kialo kontroli la hospitalan kapaciton kaj la vojon reen de la fronto.
+[help counter attack summary]
+Taksu la batalpovon de viaj militistoj
+[help counter attack details]
+Ĉi tiu poentaro kombinas kiom forte kaj kiom rapide viaj militistoj atakas. Komparu ĝin kun la nombroj de militistoj por vidi kiel trejnado kontribuas al la batalforto de via kolonio.
+[help counter defence summary]
+Taksu la pafforton de viaj turoj
+[help counter defence details]
+Ĉi tiu poentaro kombinas la pafforton de viaj defendaj turoj. Kontrolu ankaŭ iliajn poziciojn kaj municion, ĉar eĉ fortaj turoj povas protekti celojn nur ene de atingodistanco.
+[help speed summary]
+Ŝanĝi la simuladrapidecon
+[help speed details]
+Elektu kiom rapide la matĉo progresas. Malrapidiĝu por fari plurajn ordonojn dum batalo aŭ akcelu dum laboristoj konstruas. Pli rapidaj rapidoj lasas malpli da tempo por reagi.
+[help menu summary]
+Malfermu la menuon de matĉoj
+[help menu details]
+Reiru al la ludo, ŝanĝu agordojn aŭ forlasu la matĉon de ĉi tie. La disponeblaj opcioj dependas de ĉu vi ludas loke, ludas rete aŭ spektas ripeton.
+[help objectives summary]
+Kontrolu la scenarajn celojn
+[help objectives details]
+Reviziu kion la scenaro petas de vi plenumi. Se la sekva paŝo estas neklara, komparu la celojn kun la plej novaj instrukcioj kaj kontrolu kiuj celoj restas nefinitaj.
+[help alliance summary]
+Revizii aliancanojn kaj komunajn informojn
+[help alliance details]
+Kontrolu vian rilaton kun aliaj teamoj kaj kiujn informojn vi dividas. Reviziu vidkapablon kaj babilejajn agordojn antaŭ ol kunordigi atakon aŭ dividi detalojn pri via kolonio.
+[help buildings summary]
+Elektu konstruaĵon por meti
+[help buildings details]
+Elektu konstruaĵon, poste elektu liberan lokon sur la mapo. Kontrolu proksimajn rimedojn kaj lasu itineron por ke laboristoj atingu la lokon kun materialoj.
+[help flags summary]
+Direktu unuojn kaj marku areojn
+[help flags details]
+Metu flagojn por desegni unuojn al loko aŭ pentri areojn por gvidi ilian konduton. Elektu ekzistantan flagon por ŝanĝi ĝiajn asignojn kaj atingon.
+[help statistics summary]
+Komparu koloniajn statistikojn laŭlonge de la tempo
+[help statistics details]
+Elektu mezuron por vidi kiel via kolonio ŝanĝiĝis. Komparu rilatajn tendencojn, kiel ekzemple populacion kaj manĝaĵprovizojn, por trovi kiam manko komenciĝis.
+[help graphs summary]
+Vidi tendencojn kaj mapajn supermetaĵojn
+[help graphs details]
+Inspektu kiel la kolonio fartas kaj ŝaltu mapon por trovi problemojn. Ekzemple, uzu la malsatan mapon por trovi unuojn malproksimajn de manĝaĵo.
+[help tools summary]
+Malfermaj mapiloj kaj statistikoj
+[help tools details]
+Elektu supraĵon por reliefigi problemojn, inspekti koloniajn statistikojn aŭ revizii mesaĝojn. Tenu la minimapon por pligrandigi ĝin kiam vi bezonas pli larĝan vidon de la agado.
+[help event summary]
+Trovu ĉi tiun eventon sur la mapo
+[help event details]
+Elektu sciigon por movi la fotilon al la loko de la evento. Ripetitaj eventoj povas aperi kune, do kontrolu la nombron kiam pluraj alarmoj alvenas samtempe.
+[help minimap summary]
+Movu la fotilon trans la mapon
+[help minimap details]
+Elektu lokon sur la minimapo por rigardi tie. Uzu la superrigardon por salti inter via kolonio kaj malproksimaj unuoj sen treni trans la tutan mapon.
+[help zoom summary]
+Ŝanĝi la mapskalon
+[help zoom details]
+Malproksimigu la bildon por sekvi movadon trans pluraj frontoj. Pliproksimigu la bildon por inspekti plenplenan konstruaĵan enirejon aŭ precize metu flagon inter proksimajn unuojn kaj rimedojn.
+[help fit summary]
+Ŝalti inter superrigardo kaj reala grandeco
+[help fit details]
+Adaptu la tutan mapon al la disponebla spaco por vidi malproksimajn koloniojn kune. Reiru al la normala skalo por inspekti individuajn konstruaĵojn kaj unuojn.
+[help workers summary]
+Agordu la petitan unuokalkulon
+[help workers details]
+Adaptu kiom da unuoj devus funkcii ĉi tie. La asignita nombro povas esti pli malalta dum unuoj estas okupataj, vojaĝantaj aŭ ne disponeblaj. Malpliigu la celon por liberigi unuojn por aliaj taskoj.
+[help priority summary]
+Elektu, kiuj laborpostenoj unue akiras laboristojn
+[help priority details]
+Pli alta prioritato donas al ĉi tiu konstruaĵo preferon kiam pluraj laboroj konkurencas pri laboristoj. Pliigu ĝin por urĝaj provizoj aŭ konstruado, poste malaltigu ĝin kiam la manko pasas.
+[help range summary]
+Agordu la laborradiuson de la flago
+[help range details]
+La radiuso limigas kiom malproksimen asignitaj unuoj povas vagadi de la flago. Mallarĝigu ĝin por koncentri laboron ĉirkaŭ unu loko aŭ plilarĝigu ĝin por kovri proksimajn celojn.
+[help production summary]
+Adaptu la miksaĵon de novaj unuoj
+[help production details]
+Ĉiu nombro estas parto de la produktado de la globulejo. Doni al laboristoj duoble la pezon de militistoj favorigas du laboristojn por ĉiu militisto. Metu parton al nulo por ekskludi tiun tipon.
+[help clear summary]
+Elektu kiujn rimedojn forigi
+[help clear details]
+Laboristoj asignitaj al ĉi tiu flago forigas la elektitajn materialojn ene de ĝia radiuso. Lasu valorajn materialojn nemarkitaj se vi nur bezonas superi unu specon de obstaklo.
+[help level summary]
+Postulu minimuman trejnadnivelon
+[help level details]
+Nur unuoj kun almenaŭ tiom da trejnado povas respondi al la flago. Malaltigu la postulon se tro malmultaj kvalifikiĝas, aŭ trejnu pli da unuoj antaŭ ol levi ĝin.
+[help bombing summary]
+Elektu, kiuj esploristoj povas respondi
+[help bombing details]
+Permesu al iu ajn esploristo por gvatado, aŭ postulu esploristojn kapablajn ataki terajn celojn. Se la flago allogas neniun, kontrolu ĉu iuj disponeblaj esploristoj plenumas la postulon.
+[help construction summary]
+Administri riparojn kaj ĝisdatigojn
+[help construction details]
+Riparu difekton aŭ plibonigu konstruaĵon kiam la ago eblas. Kontrolu ĉirkaŭan spacon, kapablojn kaj provizojn de laboristoj se la laboro haltas. Nuligado finas la nunan projekton.
+[help destroy summary]
+Administri la forigon de ĉi tiu strukturo
+[help destroy details]
+Malkonstruo forigas ĉi tiun konstruaĵon aŭ flagon kaj liberigas ĝiajn asignitajn unuojn. Unue kontrolu kio dependas de ĝi. Dum forigo atendas, la nuliga ago haltigas la malkonstruon.
+[help cancel summary]
+Nuligi la atendantan agon
+[help cancel details]
+Forĵetu ĉi tiun nefinitan elekton kaj revenu al la antaŭaj kontroloj. Vi povas revizii la mapon aŭ ĝustigi vian planon antaŭ ol rekomenci la saman agon.
+[help confirm summary]
+Metu la antaŭrigardon sur la mapon
+[help confirm details]
+Kontrolu la pozicion kaj spuron de la antaŭrigardo antaŭ ol konfirmi. Se la lokigo estas blokita, movu ĝin al libera tereno kaj lasu spacon por ke la unuoj alproksimiĝu.
+[help placement summary]
+Elektu kie konstrui
+[help placement details]
+Movu la antaŭrigardon super liberan terenon por kontroli kie la strukturo taŭgos. Lasu itinerojn al resursoj kaj proksimaj konstruaĵoj antaŭ ol decidi pri la loko.
+[help zone 0 summary]
+Markaj grundaj unuoj devus eviti
+[help zone 0 details]
+Pentri malpermesitan teron trans danĝeran vojon aŭ areon, kiun vi volas teni libera. Lasu vojon ĉirkaŭ ĝi, por ke laboristoj ankoraŭ povu atingi provizojn.
+[help zone 1 summary]
+Marku teritorion por ke militistoj gardu
+[help zone 1 details]
+Pentri la alirojn, kiujn vi volas, ke militistoj protektu. Komencu per enirejoj kaj trafikataj vojoj proksime de via kolonio, poste adaptu la areon dum via setlejo kreskas.
+[help zone 2 summary]
+Marki rimedojn por malplenigo
+[help zone 2 details]
+Pentri super rimedojn, kiuj blokas vojon aŭ konstruejon. Laboristoj malplenigas la markitan areon, do tenu la penikon for de provizoj, kiujn vi volas konservi.
+[help zone 3 summary]
+Marki grundon por terkultivado
+[help zone 3 details]
+Pentri la areon, kie vi volas, ke laboristoj kultivu. Tenu ĝin proksime al la kolonio kaj lasu liberajn vojojn al najbaraj konstruaĵoj, por ke laboristoj povu atingi ĝin.
+[help brush summary]
+Adaptu kiel vi pentras teritorion
+[help brush details]
+Elektu brosgrandecon kaj pentri aŭ forviŝi markojn trenante la mapon. Uzu malgrandan broson proksime de enirejoj por teni gravajn vojojn malfermitaj.
+[help pan summary]
+Movu la mapon dum pentrado
+[help pan details]
+Ŝaltu la panoramon por treni la mapon sen ŝanĝi la markitan areon. Malŝaltu ĝin denove kiam la sekva parto de la limo estas videbla.
+[help undo summary]
+Inversigu la lastan brosmovon
+[help undo details]
+Malfaru la plej lastan strekon se ĝi transiris limon aŭ kovris tro multe da tero. Provu pli malgrandan penikon kiam vi repentras proksime al konstruaĵoj aŭ padoj.
+[help done summary]
+Finu marki ĉi tiun areon
+[help done details]
+Forlasu la penikon kaj revenu al la paletro. La markoj, kiujn vi pentris, restas sur la mapo. Elektu la arean ilon denove por plilongigi aŭ forigi ilin.
+[help normal summary]
+Kaŝi la aktivan mapan supermetaĵon
+[help normal details]
+Revenu al la ordinaraj mapaj koloroj post kontrolado de problemo. Kaŝi la surmetaĵon tenas viajn ordonojn en ordo kaj faciligas vidi terenajn kaj unuokolorojn.
+[help starving summary]
+Trovu malsatajn unuojn sur la mapo
+[help starving details]
+Serĉu grupojn de malsataj unuoj. Se la sama areo restas elstarigita, kontrolu la vojojn al la plej proksimaj manĝejoj, la manĝaĵojn, kiujn ili havas en stoko, kaj ilian disponeblan spacon.
+[help damaged summary]
+Trovu vunditajn unuojn sur la mapo
+[help damaged details]
+Serĉu grupojn de vunditaj unuoj ĉirkaŭ batalo. Kontrolu ĉu ili povas atingi hospitalon kaj ĉu pli da kurackapacito estas bezonata proksime de tiu parto de la mapo.
+[help defense summary]
+Inspektu lokan defensivan kovradon
+[help defense details]
+Elstarigu defenditajn areojn por serĉi breĉojn ĉirkaŭ via kolonio. Komparu la kovradon kun vojoj, kiujn malamikoj povas preni, antaŭ ol decidi, kie konstrui alian turon.
+[help fertility summary]
+Trovu fekundan grundon sur la mapo
+[help fertility details]
+Uzu la ombradon por kompari kreskokondiĉojn tra la mapo. Kontrolu proksimajn resursojn kaj la distancon, kiun laboristoj devas vojaĝi, antaŭ ol decidi, kien vastigi vian kolonion.
+[help bars summary]
+Montru sanon kaj manĝaĵrezervojn
+[help bars details]
+Montru stangojn apud unuoj por rimarki vundojn kaj malsaton dum sekvado de la agado. Kaŝu ilin denove kiam amasaj grupoj malfaciligas vidi la suban terenon.
+[help history summary]
+Legu pli fruajn matĉomesaĝojn
+[help history details]
+Reviziu babilejajn kaj ludajn sciigojn, kiujn vi maltrafis serĉante aliloke. Kontrolu la plej novajn enskribojn por petoj de aliancanoj aŭ alarmoj pri eventoj en via kolonio.
+[help mark summary]
+Montru lokon al aliancanoj
+[help mark details]
+Elektu lokon sur la mapo por atentigi viajn aliancanojn al ĝi. Uzu babilejon por klarigi ĉu vi bezonas plifortikigojn aŭ rimarkis minacon.
+[help chat summary]
+Skribu mesaĝon al aliaj ludantoj
+[help chat details]
+Malfermu la mesaĝkampon por kunordigi kun aliaj ludantoj. Kontrolu kiu povas ricevi viajn mesaĝojn antaŭ ol dividi kunvenejon aŭ detalojn pri via kolonio.
+[help replay play summary]
+Rekomenci normalan ripetan reludigon
+[help replay play details]
+Daŭrigu spekti la registritan matĉon je normala rapideco. Sekvu la agon kiel ĝi okazis kaj paŭzu denove kiam vi volas kontroli specifan decidon.
+[help replay pause summary]
+Paŭzi la registritan matĉon
+[help replay pause details]
+Haltigu la reludigon je la nuna momento por povi inspekti poziciojn aŭ kompari teamojn. Uzu Ludi kiam vi pretas sekvi la agon denove.
+[help replay fast-forward summary]
+Rigardu la ripeton pli rapide
+[help replay fast-forward details]
+Rapidu tra kvietaj partoj de la registrado por atingi batalon aŭ ekspansion. Revenu al normala reludigo kiam vi volas atente sekvi individuajn movojn.
+[help progress summary]
+Kontrolu progreson tra la ripeto
+[help progress details]
+Komparu la nunan pozicion kun la daŭro de la registrado. Uzu la reludigkontrolojn por malrapidigi dum ŝlosilaj eventoj aŭ pli rapide trairi kvietajn periodojn.
+[help spectator summary]
+Elektu kion spekti
+[help spectator details]
+Elektu teamon por sekvi kaj decidu kiujn partojn de la mapo malkaŝi. Ŝanĝu la videblecon de flagoj kaj areoj por kontroli la ordonojn malantaŭ la movado de la unuoj.
+[help spectator fog summary]
+Montru la limojn de vidkapablo
+[help spectator fog details]
+Ŝaltu nebulon por vidi kie al la elektita teamo mankas informoj. Malŝaltu ĝin por pli vasta bildo de malamikaj movoj kaj minacoj ekster la vidkampo de tiu teamo.
+[help spectator vision summary]
+Kombinu la vidkampojn de la teamoj
+[help spectator vision details]
+Montru kion ĉiuj teamoj povas vidi kune. Reiru al unuopa teamo por kontroli kion ĝi sciis kiam ĝiaj unuoj moviĝis aŭ kontraŭulo alproksimiĝis.
+[help spectator areas summary]
+Montri markitajn areojn sur la mapo
+[help spectator areas details]
+Malkaŝu pentritajn ordonojn por kompreni kial unuoj evitas certajn itinerojn aŭ koncentriĝas pri purigado kaj gardado de areo. Kaŝu la markojn por neobstruita vido.
+[help spectator flags summary]
+Montri flagojn sur la mapo
+[help spectator flags details]
+Montru flagojn por vidi kien teamoj direktis siajn unuojn. Kaŝu ilin denove por sekvi movadon tra plena parto de la mapo sen kovri la terenon.
+[help team summary]
+Sekvu la perspektivon de ĉi tiu teamo
+[help team details]
+Elektu la kolonion, kies informojn vi volas inspekti. Kun nebulo ebligita kaj kombinita vidkapablo malŝaltita, vi povas sekvi la matĉon uzante la vidkampon de tiu teamo.
+[help message summary]
+Instrukcioj pri scenaroj por vastigado aŭ faldado
+[help message details]
+Malfermu la plenan mesaĝon por revizii la nunajn instrukciojn. Faldu ĝin kiam vi bezonas pli da spaco por vidi la mapon dum vi plenumas la taskon.
+[help continue summary]
+Antaŭeniru ĉi tiujn instrukciojn
+[help continue details]
+Finu legi la nunan mesaĝon antaŭ ol daŭrigi. La scenaro povas progresi post kiam vi agnoskas ĝin, do prenu momenton por kontroli iujn ajn lokojn aŭ celojn, kiujn ĝi mencias.
+[help close summary]
+Fermu ĉi tiun panelon
+[help close details]
+Reiru al la mapo post revizio de la informoj ĉi tie. Fermante la panelon, la ekzistantaj ordonoj restas senŝanĝaj, do la unuoj povas daŭrigi la taskojn, kiujn vi asignis.
+[help custom summary]
+Krei kutiman kongruon
+[help custom details]
+Elektu mapon, aldonu kontraŭulojn kaj adaptu la regulojn antaŭ ol la ludo komenciĝas. Komencu kun malgranda mapo kaj unu sola kontraŭulo por provi novan strategion.
+[help campaign summary]
+Ludu serion da misioj
+[help campaign details]
+Elektu kampanjon kaj malfermu disponeblan mision por vidi ĝiajn celojn. Revenu ĉi tien post venko por kontroli vian progreson kaj elekti la sekvan defion.
+[help load summary]
+Rekomenci konservitan ludon
+[help load details]
+Elektu konservitan matĉon por daŭrigi ekde la momento kiam ĝi estis registrita. Kontrolu la mapon kaj konservitan nomon antaŭ ol ŝargi, por ke vi revenu al la celita kolonio.
+[help tutorial summary]
+Lernu administri kolonion
+[help tutorial details]
+Tralaboru gviditajn lecionojn pri konstruado, nutrado de unuoj kaj donado de ordonoj. Sekvu la nunan celon sur la mapo kaj uzu la lecionajn konsilojn kiam ajn vi blokiĝas.
+[help online summary]
+Ludu per la interreto
+[help online details]
+Malfermu la retan vestiblon por trovi aliajn ludantojn kaj aliĝi al matĉo. Kontrolu la mapon, teamojn kaj matĉregulojn en la ĉambro antaŭ ol marki vin kiel preta.
+[help lan summary]
+Ludu en loka reto
+[help lan details]
+Aranĝu matĉon aŭ aliĝu al unu en la sama loka reto. Se la ludo de amiko ne aperas, kontrolu, ke ambaŭ aparatoj estas konektitaj al la sama reto.
+[help settings summary]
+Adaptu la ludon al via aparato
+[help settings details]
+Ŝanĝu la aranĝon, tekstgrandecon, grafikojn, sonon kaj kontrolojn. Provu pli grandan tekstgrandecon por malfacile legeblaj etikedoj aŭ tuŝaranĝon por pli grandaj celoj sur malgranda ekrano.
+[help editor summary]
+Krei aŭ ŝanĝi mapon
+[help editor details]
+Komencu novan mapon aŭ malfermu ekzistantan por formi terenon, meti rimedojn kaj aranĝi komencajn poziciojn. Konservu apartan kopion antaŭ ol eksperimenti kun via plej ŝatata mapo.
+[help credits summary]
+Renkontu la homojn malantaŭ Globulation 2
+[help credits details]
+Trarigardu la kreditojn de la homoj, kiuj kontribuis al la ludo, de programado kaj artaĵoj ĝis muziko kaj tradukoj. Reiru al la ĉefa menuo kiam vi finos.
+[help quit summary]
+Fermu Globuladon 2
+[help quit details]
+Eliru la ludon kiam vi finos ludi. Por daŭrigi antaŭan kolonion la venontan fojon, malfermu la ŝarĝekranon kaj elektu la savludon, kiun vi volas rekomenci.
+[help report summary]
+Raporti problemon kun la ludo
+[help report details]
+Priskribu kio okazis, kion vi atendis kaj la paŝojn kiuj kondukis al la problemo. Inkluzivu la aranĝon kaj aparaton kiun vi uzis se kontrolo estis malfacile atingebla.
+[help more summary]
+Trovu pliajn menuerojn
+[help more details]
+Malfermu la reston de la ĉefa menuo por pliaj ludmanieroj, redaktaj iloj kaj komunumaj ligiloj. Reiru al la unua paĝo por la ĉefaj ludelektoj.
+[help save summary]
+Konservi la nunan matĉon
+[help save details]
+Konservu kopion de la matĉo je ĉi tiu punkto por ke vi povu reveni poste. Elektu apartan nomon por ankaŭ konservi pli fruan konservitan kopion.
+[help load replay summary]
+Malfermu registritan matĉon
+[help load replay details]
+Elektu ripeton por spekti la matĉon disvolviĝi de la komenco. Uzu la reludigkontrolojn por paŭzi ĉe decido aŭ salti antaŭen tra trankvilaj periodoj.
+[help options summary]
+Adaptu opciojn dum ludado
+[help options details]
+Malfermu la matĉo-opciojn por ŝanĝi preferojn dum vi ludas. Uzu la plenan agordan ekranon por pli da elektoj pri grafikoj, aranĝo kaj kiel vi regas la ludon.
+[help telemetry summary]
+Inspekti la decidojn de komputilaj ludantoj
+[help telemetry details]
+Reviziu informojn pri tio, kion faras komputilaj ludantoj. Komparu iliajn prioritatojn kun la konstruaĵoj kaj unuoj sur la mapo por kompreni, kial ili elektis specifan agon.
+[help hive summary]
+Donu ordonojn al la komandanto
+[help hive details]
+Priskribu taskon por via kolonio aŭ kontrolu ekzistantajn konstantajn ordonojn. Vi povas paŭzi aŭ nuligi konstantajn ordonojn individue kaj ŝanĝi komandantajn mallongigojn en la Kontroliloj.
+[help pause summary]
+Paŭzi aŭ rekomenci la agon
+[help pause details]
+Haltigu la agon por revizii la situacion aŭ rekomencu kiam vi estos preta. En reta matĉo, kontrolu la disponeblajn paŭzojn antaŭ ol fidi je paŭzo.
+[help restart summary]
+Komencu ĉi tiun lecionon denove
+[help restart details]
+Reiru al la komenco de la nuna leciono por ripeti ĝiajn instrukciojn kaj praktiki la paŝojn denove. Progreso en la nuna provo perdiĝos.
+[help leave summary]
+Forlasu la nunan matĉon
+[help leave details]
+Reviziu la konfirmon antaŭ ol foriri. Konservu lokan ludon unue se vi volas daŭrigi poste. Aliaj ludantoj povas daŭrigi ludi post kiam vi forlasas retan matĉon.
+[help return summary]
+Reiri al la mapo
+[help return details]
+Fermu la matĉomenuon kaj revenu al la aktuala ludo aŭ ripeto. Kontrolu la paŭzindikilon se vi atendis, ke la ludo daŭru kaj nenio moviĝas.
+[help share A summary]
+Starigu vian aliancon kun ĉi tiu teamo
+[help share A details]
+Elektu ĉu via kolonio traktas ĉi tiun teamon kiel aliancanon. Kontrolu la intencojn de la alia teamo antaŭ ol fidi je kunlaboro, kaj reviziu la apartajn vizio- kaj babileblojn.
+[help share V summary]
+Kunhavigu map-vidon kun ĉi tiu teamo
+[help share V details]
+Permesu al ĉi tiu teamo vidi tion, kion via kolonio povas vidi. Komuna vidkapablo helpas kunordigi atakojn kaj defendon, sed ankaŭ povas malkaŝi la poziciojn de viaj unuoj.
+[help share fV summary]
+Kunhavigu manĝaĵinformojn kun ĉi tiu teamo
+[help share fV details]
+Montru al ĉi tiu teamo viajn manĝejojn por ke ĝiaj taĉmentoj povu trovi lokojn por manĝi. Kontrolu vian tritikprovizon antaŭ ol disponigi manĝojn al pli da vizitantoj.
+[help share mV summary]
+Kunhavigu merkatajn informojn kun ĉi tiu teamo
+[help share mV details]
+Permesu al ĉi tiu teamo vidi viajn merkatojn por helpi aranĝi interŝanĝojn. Kontrolu, kiujn varojn vi volas interŝanĝi kaj ĉu laboristoj povas atingi la koncernajn merkatojn.
+[help share C summary]
+Inkluzivi ĉi tiun teamon en babilejo
+[help share C details]
+Elektu ĉu ĉi tiu teamo ricevas viajn mesaĝojn. Reviziu la elektitajn teamojn antaŭ ol sendi planojn por atako aŭ peti aliancanojn defendi specifan lokon.
+[help setting graphics.artwork summary]
+Elektu la nivelon de artaĵa detalo
+[help setting graphics.artwork details]
+Artaĵoj kun pli alta rezolucio montras pli da detaloj kiam vi zomas. Elektu originalajn artaĵojn por malpliigi la ŝarĝon sur via aparato. La ŝanĝo validas kiam vi poste malfermas ludon aŭ redaktilon.
+[help setting graphics.artwork.keep summary]
+Konservu la originalan artaĵon
+[help setting graphics.artwork.keep details]
+Uzu la originalajn bildojn por estontaj ludoj anstataŭ provi pli altajn detalojn aŭtomate. Elektu ĉi tion se la ludo fariĝis pli glata post ŝanĝo al originala artaĵo.
+[help setting display.mode summary]
+Ŝalti inter fenestro kaj plena ekrano
+[help setting display.mode details]
+Uzu fenestron por teni aliajn aplikaĵojn videblaj aŭ plenigu la ekranon por doni al la mapo pli da spaco. Adaptu la interfacan skalon aparte se la kontroloj aspektas tro malgrandaj.
+[help setting display.uiscale summary]
+Regrandigi la tutan interfacon
+[help setting display.uiscale details]
+Pligrandigu la skalon por faciligi la legadon kaj elekton de la kontroloj. Pli malgrandaj skaloj lasas pli da spaco por la mapo. Uzu Tekstgrandecon nur por pligrandigi la literojn.
+[help setting graphics.skins summary]
+Montri kutimajn koloniajn aspektojn
+[help setting graphics.skins details]
+Montru la koloniajn haŭtojn, kiujn ludantoj elektis por siaj unuoj kaj konstruaĵoj. Malŝaltu ĉi tion en via aparato por uzi la konatajn klasikajn artaĵojn kaj teamajn kolorojn.
+[help setting graphics.clouds summary]
+Montru nubojn super la mapo
+[help setting graphics.clouds details]
+Desegnu nubojn super la tereno. Malŝaltu ilin por pli klara vido de malgrandaj unuoj kaj rimedoj. Nubaj ombroj havas propran agordon se vi volas konservi ilin.
+[help setting graphics.shadows summary]
+Montri nubajn ombrojn sur la tereno
+[help setting graphics.shadows details]
+Montru pecetojn da ombro sur la tero dum nuboj pasas supre. Vi povas kaŝi ĉi tiujn ombrojn sendepende se ili malfaciligas la legadon de mapkoloroj aŭ paĝkovraĵoj.
+[help setting graphics.particles summary]
+Montru fumon kaj konstruaĵajn efikojn
+[help setting graphics.particles details]
+Montru malgrandajn efikojn kiel ekzemple fumon ĉirkaŭ konstruaĵoj. Malŝaltu ilin por redukti vidan kaoson en grandaj setlejoj aŭ se la ekrano malrapidiĝas proksime de okupataj konstruaĵoj.
+[help setting graphics.magic summary]
+Elektu kiel sorĉoj aspektas
+[help setting graphics.magic details]
+Plenaj efikoj vigligas magion dum batalo. Elektu simplajn efikojn se la animacio ĝenas aŭ malfaciligas sekvi batalojn. Vi ankoraŭ povas vidi kiam sorĉo okazas.
+[help setting graphics.torus summary]
+Ŝalti aŭtomate al torusa vido
+[help setting graphics.torus details]
+La mapo volviĝas ĉe siaj randoj. Ĉi tiu vido helpas montri kiel kontraŭaj flankoj konektiĝas dum vi malzomas. Via bildigaĵo devas subteni ĝin por ke la elekto efektiviĝu.
+[help setting display.menutheme summary]
+Ŝanĝi menuajn kaj vestiblajn kolorojn
+[help setting display.menutheme details]
+Elektu la kolorojn kaj fonon uzatajn en menuoj, plurludantaj ĉambroj kaj rezultoj. Provu alian temon se etikedoj miksiĝas kun la fono. Matĉdialogoj havas apartan temon.
+[help setting display.gametheme summary]
+Ŝanĝi kolorojn dum ludado
+[help setting display.gametheme details]
+Elektu la kolorojn uzatajn por dialogoj kaj tuŝkontroliloj en matĉoj kaj la redaktilo. Provu temon, kiu elstaras kontraŭ la tereno, sur kiu vi plej ofte ludas.
+[help setting graphics.panels summary]
+Elektu solidajn aŭ travideblajn panelojn
+[help setting graphics.panels details]
+Travideblaj paneloj ebligas vidi iom da mapo malantaŭ la kontroloj. Elektu netravideblajn panelojn se moviĝantaj unuoj aŭ strukturita tereno malfaciligas la legadon de la teksto.
+[help setting display.textsize summary]
+Pligrandigi tekston sendepende de mapo-zomo
+[help setting display.textsize details]
+Pligrandigu la litergrandecon tra la interfaco. Pli granda teksto povas ampleksi pli da linioj, do iuj paneloj eble bezonos rulumadon. La mapo restas je la sama skalo.
+[help setting display.presentation summary]
+Elektu la interfacan aranĝon
+[help setting display.presentation details]
+Elektu aranĝon taŭgan por via ekrano kaj enigometodo. Telefonaj aranĝoj tenas oftajn agojn atingeblajn per dikfingro, dum pli grandaj ekranoj povas lasi pli da kontroloj videblaj apud la mapo.
+[help setting graphics.fps summary]
+Agordu la celan bildfrekvencon
+[help setting graphics.fps details]
+Pli altaj bildfrekvencoj povas glatigi la ruladon kaj animacion, sed uzi pli da energio. Malaltigu la celon por ŝpari baterion. Ludrapido kontrolas la rapidecon de la matĉo.
+[help setting graphics.paths summary]
+Ŝanĝi la aspekton de la vojlinioj
+[help setting graphics.paths details]
+Solidaj linioj elstaras kontraŭ okupata tereno. Travideblaj linioj lasas pli da mapo videbla sube, kio povas helpi kiam multaj itineroj transiras la saman areon.
+[help setting graphics.indicators summary]
+Glatigi la randojn de progresbretoj
+[help setting graphics.indicators details]
+Moligi moviĝantajn randojn dum indikiloj pleniĝas aŭ malpleniĝas. Malŝalti glatigon se vi preferas pli malmolajn randojn dum kontrolado de pluraj malgrandaj stangoj je malalta ekranrezolucio.
+[help setting graphics.animation summary]
+Vigligi dekoracian interfacan artaĵon
+[help setting graphics.animation details]
+Permesu moviĝon en ornamaj elementoj kiel ekzemple venka artaĵo. Malŝaltu ĝin por senmova bildo post matĉo. Reduktita moviĝo ankaŭ povas malŝalti ĉi tiun animacion.
+[help setting graphics.zoomdetail summary]
+Adaptu detalojn al mapo-zomo
+[help setting graphics.zoomdetail details]
+Simpligu unuojn, terenon, zonojn kaj indikilojn dum vi malzomas por konservi la superrigardon legebla. Rezomu por vidi individuajn unuojn kaj proksimajn elementojn pli klare.
+[help setting graphics.unitmotion summary]
+Glata movado inter ludpaŝoj
+[help setting graphics.unitmotion details]
+Desegnu interajn poziciojn inter simulaj paŝoj, por ke la unuoj ŝajnu moviĝi kontinue. Malŝaltu ĉi tion por vidi movadon en apartaj paŝoj aŭ reduktu desegnan laboron sur pli malrapida aparato.
+[help setting graphics.smoothfog summary]
+Malfortiĝaj ŝanĝoj en mapo-videbleco
+[help setting graphics.smoothfog details]
+Iom post iom paliĝas la tereno kiam la unuoj malkaŝas ĝin aŭ perdas ĝin el vido. Malŝaltu ĉi tion por tuja vida ŝanĝo kiam la rando de la esplorita teritorio moviĝas.
+[help setting graphics.renderer summary]
+Elektu kiel la ludo desegnas kadrojn
+[help setting graphics.renderer details]
+Elektu bildiganton subtenatan de via aparato. La ŝanĝo ekvalidas post la sekva kompleta kadro, do vi povas kompari kiel aspektas la mapo dum la matĉo daŭras.
+[help setting display.zoomdrag summary]
+Zomu per unu fingro
+[help setting display.zoomdrag details]
+Duobla-frapu la mapon kaj tenu vian fingron malsupren dum la dua tuŝo. Trenu por ŝanĝi la skalon, poste levu vian fingron kiam la vido ŝajnas ĝusta.
+[help setting display.thumb summary]
+Movu la kontrolojn al via preferata mano
+[help setting display.thumb details]
+Elektu la malsupran angulon plej proksiman al la dikfingro, kiun vi uzas por oftaj agoj. La aranĝo de la telefono kolektas kontrolojn sur tiu flanko por redukti etendiĝon trans la ekranon.
+[help setting audio.mute summary]
+Silenta muziko kaj voĉoj
+[help setting audio.mute details]
+Malŝaltu la aŭdion de la ludo sen perdi viajn preferatajn laŭtnivelojn. Malŝaltu silentigon por denove aŭdi la antaŭan miksaĵon aŭ ĝustigu muzikon kaj voĉon aparte.
+[help setting audio.set summary]
+Elektu muzikon por ĉiu matĉo
+[help setting audio.set details]
+Elektu muzikon por aŭskulti dum vi ludas. Elektu hazardan elekton por diverseco inter matĉoj. La disponeblaj elektoj dependas de kiuj muzikaroj estas instalitaj.
+[help setting audio.music summary]
+Adaptu la muzikan laŭtecon
+[help setting audio.music details]
+Plialtigi aŭ malaltigi la muzikon sendepende de voĉoj. Se mesaĝojn malfacilas aŭdi dum matĉo, unue malaltigi la muzikon kaj kontroli, ke la aŭdio ne estas silentigita.
+[help setting audio.voice summary]
+Adaptu la voĉvolumenon
+[help setting audio.voice details]
+Agordu kiom laŭte voĉoj ludas rilate al la muziko. Plialtigu ĉi tiun nivelon aŭ malaltigu la muzikon se parolado estas malfacile aŭdebla dum matĉo okazas.
+[help setting audio.library summary]
+Administri disponeblajn muzikarojn
+[help setting audio.library details]
+Foliumu la muzikalbumojn haveblajn sur ĉi tiu aparato, instalu pliajn arojn aŭ importu muzikon. Reiru al la muzikagordo por elekti kiu aro ludas dum matĉo.
+[help setting gameplay.gradientBackend summary]
+Elektu kie vojtrovado funkcias
+[help setting gameplay.gradientBackend details]
+Elektu la procesoron, kiu kalkulas la mapojn uzatajn de la unuoj por trovi vojojn. La centra procesoro (CPU) transprenas nesubtenatajn taskojn. La ŝanĝo validas ekde la sekva simulpaŝo.
+[help setting gameplay.gradientAlgorithm summary]
+Elektu kiel itineroj estas kalkulataj
+[help setting gameplay.gradientAlgorithm details]
+Elektu la metodon uzatan por kalkuli distancojn trans la mapo. Ĉiu metodo produktas la saman kampon por unuoj sekvi, kvankam la kalkultempo povas varii laŭ aparato.
+[help setting gameplay.speed summary]
+Elektu la defaŭltan ludrapidecon
+[help setting gameplay.speed details]
+Agordu la rapidecon de la simuladotempo. Elektu pli malrapidan ritmon dum lernado de la kontroloj aŭ pli rapidan por mallongigi la atendojn por konstruado kaj unuotrejnado.
+[help setting gameplay.autosave summary]
+Aŭtomate konservu vian progreson
+[help setting gameplay.autosave details]
+Konservu freŝan kopion de la ludo konservante ĝin ĉirkaŭ unufoje minute. Faru apartan nomitan konservaĵon se vi volas revidi specifan momenton poste.
+[help setting player.name summary]
+Elektu vian videblan ludantnomon
+[help setting player.name details]
+Enigu la nomon, kiun aliaj ludantoj devus vidi. Premu Enter aŭ forlasu la kampon por tuj konservi. Premu Escape dum redaktado por restarigi la antaŭan nomon.
+[help setting player.language summary]
+Elektu la interfacan lingvon
+[help setting player.language details]
+Elektu la lingvon uzatan por menuoj, kontroloj kaj helpo tra la tuta ludo. Kie traduko ankoraŭ mankas, vi eble vidos la anglan vortigon anstataŭe.
+[help setting controls.cursor summary]
+Uzu la musmontrilon de la ludo
+[help setting controls.cursor details]
+Montru la Globulation 2 kursoron dum ludado. Malŝaltu ĉi tion se vi preferas vian sisteman montrilon aŭ trovas pli facile sekvi kontraŭ la mapo.
+[help setting controls.wheel summary]
+Rulumu menuojn per la rado
+[help setting controls.wheel details]
+Ebligi radruladon por longaj menuoj kaj agordolistoj. La rado daŭre zumas la mapon en la ludo kaj redaktilo sendepende de ĉi tiu prefero.
+[help setting buildings.remember summary]
+Portu tasko-elektojn inter ludoj
+[help setting buildings.remember details]
+Memoru kiom da unuojn vi asignas al konstruaĵoj inter matĉoj. Malŝaltu ĉi tion se vi preferas rekomenci post ŝanĝo de asignoj por specifa mapo.
+[help setting hive.enabled summary]
+Ebligi mallongigojn por komandanto-ordonoj
+[help setting hive.enabled details]
+Uzu klavarajn mallongigojn por doni al la komandanto taskon aŭ haltigi ĝian laboron sen malfermi menuon. Kontrolu la ligilojn sub Kontroliloj se alia mallongigo konfliktas.
+[help setting hive.supervision summary]
+Permesu sekvadojn pri novaj mendoj
+[help setting hive.supervision details]
+Lasu la komandanton kontroli novajn konstantajn ordonojn kaj sekvi ilin kiam necese. Sekvadoj uzas kreditojn. Ordonoj jam instalitaj povas daŭre funkcii sen pliaj kreditoj.
+[help setting mcp.enabled summary]
+Permesi konektojn al la MCP-servilo
+[help setting mcp.enabled details]
+Ebligu ĉi tiun interfacon kiam vi volas, ke kongrua kliento interagu kun la ludo. Kontrolu la konektajn agordojn kaj lasu ĝin malŝaltita kiam vi ne havas klienton por konekti.
+[help setting mcp.port summary]
+Agordu la konektohavenon de la servilo
+[help setting mcp.port details]
+Elektu la pordon, per kiu via MCP-kliento konektiĝos al la ludo. Uzu la saman numeron en la kliento. Se la pordo jam estas okupata, elektu alian.
+[help setting privacy.crashReports summary]
+Aŭtomate sendi kraŝraportojn
+[help setting privacy.crashReports details]
+Elektu ĉu sendi diagnozan raporton aŭtomate post kraŝo. Reviziu la raportajn informojn antaŭ ol ebligi ĉi tion se vi volas scii kiajn detalojn vi inkluzivas.
+[help assignment summary]
+Agordu la komencan unuopeton
+[help assignment details]
+Elektu la nombron da unuoj, kiujn nova konstruaĵo aŭ flago de ĉi tiu tipo devus peti. Konstruejoj kaj finitaj konstruaĵoj povas havi malsamajn bezonojn, do kontrolu la elektitan stadion.
+[help radius summary]
+Agordu la komencan radiuson de la flago
+[help radius details]
+Elektu kiom malproksimen unuoj rajtas vagadi kiam vi unue metas ĉi tiun tipon de flago. Vi povas adapti individuan flagon dum ludado por konveni al la tereno.
+[help binding summary]
+Redakti ĉi tiun klavarmallongigon
+[help binding details]
+Elektu klavkombinon por ĉi tiu ago. Kontrolu ĉu alia komando jam uzas ĝin, kaj provu la novan mallongigon en la ludo aŭ redaktilo kie la ago validas.
+[help rule victory summary]
+Elektu kiel kolonio venkas
+[help rule victory details]
+Permesu al kolonio venki per gajnado de prestiĝo aŭ postulu konkeron. Elekto de konkero forigas la kondiĉon por venko de prestiĝo, sed scenaro ankoraŭ povas finiĝi laŭ sia propra manuskripto.
+[help rule timeLimit summary]
+Fiksu templimon por venko
+[help rule timeLimit details]
+Elektu kiom longe la matĉo povas daŭri. Kiam la tempmezurilo eksvalidiĝas, la kolonio kun la plej alta prestiĝo venkas. Malŝaltu la tempmezurilon por ludi sen limdato.
+[help rule winProbability summary]
+Finu decidan matĉon frue
+[help rule winProbability details]
+Elektu fidindsojlon por fini la ludon laŭ antaŭdirita rezulto. Pli alta sojlo postulas pli fortan antaŭdiron. Malŝaltu ĝin por fini la matĉon.
+[help rule alliancesChange summary]
+Permesu al aliancoj ŝanĝiĝi
+[help rule alliancesChange details]
+Ebligu diplomation dum ludado por ke kolonioj povu ŝanĝi flankojn aŭ formi novajn aliancojn. Malŝaltu ĝin por konservi la teamojn fiksitaj kiel ili estis komence.
+[help rule speed summary]
+Fiksu la ritmon de ludado
+[help rule speed details]
+Ŝanĝu la rapidecon de la tuta simulado, inkluzive de movado, konstruado kaj batalo. Pli malrapida rapideco donas al ludantoj pli da tempo por reagi kiam pluraj eventoj okazas samtempe.
+[help rule revealTerrain summary]
+Montri terenon de la komenco
+[help rule revealTerrain details]
+Donu al ĉiuj vidon de la tereno kiam la matĉo komenciĝas. Ludantoj povas plani itinerojn tuj sed tamen bezonas gvati por trovi kaŝitajn malamikajn unuojn.
+[help rule workers summary]
+Elektu la komencan laborantaron
+[help rule workers details]
+Difinu kiom da laboristoj ĉiu kolonio komencas sur generita mapo. Ekstraj laboristoj akcelas fruan ekspansion kaj pliigas la nombron da buŝoj por nutri.
+[help rule unitLevel summary]
+Agordu la trejnadnivelon de la komencaj unuoj
+[help rule unitLevel details]
+Donu al unuoj sur generita mapo antaŭecon en trejnado. Pli altaj niveloj permesas al ili uzi progresintajn kapablojn pli frue. Antaŭfaritaj mapoj konservas siajn proprajn komencajn unuojn.
+[help rule stockpile summary]
+Donu al teamoj ekstrajn komencajn provizojn
+[help rule stockpile details]
+Aldonu rimedojn al la komuna provizo de ĉiu teamo kiam la matĉo komenciĝas. Pli granda provizejo donas al kolonioj pli da provizoj por uzi dum ili establas sian propran produktadon.
+[help rule regrowth summary]
+Adaptu kiom rapide resursoj revenas
+[help rule regrowth details]
+Elektu kiom rapide rikoltitaj resursoj rekreskas kaj disvastiĝas. Pli malrapida kresko faciligas elĉerpi proksimajn provizojn kaj povas devigi laboristojn vojaĝi pli malproksimen por materialoj.
+[help rule instantConstruction summary]
+Kompletigu konstruejojn tuj
+[help rule instantConstruction details]
+Preterlasu la kutiman atendadon por laboristoj por alporti materialojn al konstruejoj. Konstruaĵoj finiĝas tuj, do ludantoj povas rapide vastigi kaj redirekti laboristojn al aliaj laboroj.
+[help rule hunger summary]
+Postulu ke unuoj trovu manĝojn
+[help rule hunger details]
+Kun malsato, unuoj devas forlasi la laboron por manĝi kaj bezonas fidindan manĝaĵprovizon. Malŝaltu ĝin por praktiki aliajn partojn de administrado de kolonio.
+[help rule combat summary]
+Permesu al teamoj batali
+[help rule combat details]
+Lasu kontraŭajn teamojn ataki unu la alian. Malŝaltu la batalon por paca ludo dum vi praktikas konstruadon kaj administradon de rimedoj. Aliaj batalaj agordoj tiam ne havas efikon.
+[help rule glassCannon summary]
+Interŝanĝu daŭripovon kontraŭ pli fortaj atakoj
+[help rule glassCannon details]
+Unuoj kaŭzas pli da damaĝo sed havas malpli da vivpoentoj kaj malpli da kiraso. Bataloj povas finiĝi rapide, kio faras poziciigon kaj la tempigon de plifortikigoj aparte gravaj.
+[help rule buildingStrength summary]
+Adaptu kiom da damaĝo konstruaĵoj eltenas
+[help rule buildingStrength details]
+Pliigu la vivpoentojn de konstruaĵoj por doni al defendantoj pli da tempo respondi al atakoj. Pli fortaj konstruaĵoj ankaŭ bezonas pli da tempo por ke ataka forto faligi ilin.
+[help rule woundedRetreat summary]
+Lasu vunditajn unuojn serĉi resaniĝon
+[help rule woundedRetreat details]
+Permesu al vunditaj unuoj retiriĝi por kuracado dum ili ankoraŭ havas sanon. Kun retiriĝo malŝaltita, unuoj povas resti en batalo ĝis ili estas mortigitaj.
+[help rule unitsCanDie summary]
+Elektu ĉu unuoj povas morti
+[help rule unitsCanDie details]
+Normale unuoj mortas kiam ilia sano atingas nulon. Malŝaltu ĉi tion por teni ilin vivaj je unu vivpunkto, eĉ kiam ili alie ricevus mortigan damaĝon.
+[help rule unitTraining summary]
+Permesu trejnadon kaj konstruaĵajn ĝisdatigojn
+[help rule unitTraining details]
+Permesu al unuoj gajni nivelojn ĉe trejnadkonstruaĵoj kaj permesi al la kolonio plibonigi siajn konstruaĵojn. Kun ĉi tio malŝaltita, konstruaĵoj ankoraŭ povas esti riparitaj post ricevado de damaĝo.
+[help setup map summary]
+Elektu aŭ kreu mapon
+[help setup map details]
+Elektu ekzistantan mapon aŭ kreu unu per generatoro. Kontrolu la antaŭrigardon por komencaj pozicioj, proksimaj rimedoj kaj itineroj inter kolonioj antaŭ ol elekti la ludantojn.
+[help setup players summary]
+Aranĝu ludantojn kaj teamojn
+[help setup players details]
+Elektu kiu ludos kaj kiuj kolonioj komencos kune. Kontrolu la nombron de kontraŭuloj kaj iliajn teamojn antaŭ ol transiri al la reguloj por ĉi tiu matĉo.
+[help setup rules summary]
+Elektu regulojn por ĉi tiu matĉo
+[help setup rules details]
+Komencu per regularo, poste adaptu individuajn opciojn por ŝanĝi venkkondiĉojn, la ekonomion aŭ batalon. Reviziu iujn ajn diferencojn de la originala regularo antaŭ ol komenci.
+[help quality summary]
+Komparu startajn poziciojn por justeco
+[help quality details]
+Malfermu la analizon de komencaj kondiĉoj por vidi kiel la generita mapo kompariĝas inter la kolonioj. Kontrolu diferencojn inter komencoj antaŭ ol decidi ĉu generi alian mapon.
+[help strategy summary]
+Inspektu la strategion de ĉi tiu komputila kontraŭulo
+[help strategy details]
+Legu kiel la elektita komputila ludanto alproksimiĝas al matĉo. Uzu ĝiajn fortojn kaj prioritatojn por elekti taŭgan kontraŭulon aŭ doni al samteamanoj malsamajn rolojn en la ludo.
+[help reset summary]
+Restaŭri la originalan regulvaloron
+[help reset details]
+Malfaru la ŝanĝon al ĉi tiu regulo kaj uzu la valoron donitan de la elektita regularo. Aliaj reguloj, kiujn vi ŝanĝis, konservas siajn nunajn valorojn por ĉi tiu kongruo.
+[help editor menu summary]
+Malfermu la menuon de la mapredaktilo
+[help editor menu details]
+Malfermu la ĉefajn komandojn de la redaktilo por administri la mapon aŭ eliru el la redaktilo. Konservu vian laboron antaŭ ol malfermi alian mapon aŭ fini la redaktan sesion.
+[help editor terrain summary]
+Formu teron kaj akvon
+[help editor terrain details]
+Elektu terenan penikon kaj pentri sur la mapo por ŝanĝi la grundon. Kontrolu kie unuoj povas marŝi aŭ naĝi antaŭ ol meti startpoziciojn kaj rimedojn.
+[help editor resources summary]
+Metu rimedojn sur taŭgan terenon
+[help editor resources details]
+Elektu materialon kaj kontrolu, kiu tereno subtenas ĝin antaŭ ol pentri. Donu al ĉiu komenca kolonio aliron al provizoj kaj lasu vojojn por ke laboristoj povu atingi ilin.
+[help editor buildings summary]
+Loku konstruaĵojn por teamo
+[help editor buildings details]
+Elektu la teamon, kiu posedu la konstruaĵon, poste elektu konstruaĵon kaj liberan lokon. Kontrolu, ke taĉmentoj povas atingi ĝian enirejon antaŭ ol aldoni proksimajn obstaklojn.
+[help editor flags summary]
+Loku flagojn kaj unuojn
+[help editor flags details]
+Unue elektu la teamon, poste elektu flagon aŭ unuon por loki. Kontrolu la teamkoloron sur la mapo antaŭ ol aldoni pliajn objektojn al la sama grupo.
+[help editor teams summary]
+Administri la teamojn de la mapo
+[help editor teams details]
+Elektu la teamon, kies objektojn vi volas redakti aŭ ŝanĝi la teamojn disponeblajn sur la mapo. Kontrolu la komencajn poziciojn post aldono aŭ forigo de teamo.
+[help editor team summary]
+Elektu kiu posedas novajn objektojn
+[help editor team details]
+Elektu la teamon uzotan dum lokigo de unuoj, konstruaĵoj kaj flagoj. Kontrolu la aktivan koloron antaŭ ol pentri, por ke novaj objektoj apartenu al la kolonio, kiun vi celas.
+[help editor shape summary]
+Elektu la brosan piedsignon
+[help editor shape details]
+Elektu la formon kaj grandecon de la areo trafita de ĉiu streko. Uzu larĝan penikon por malferma tereno kaj malgrandan proksime de detalaj limoj.
+[help editor rename summary]
+Nomu la elektitan mapareon
+[help editor rename details]
+Donu al ĉi tiu numerita areo nomon, kiu priskribas ĝian celon. Unue kontrolu la arean numeron por ke vi povu retrovi la saman regionon dum redaktado de scenaro.
+[help editor refresh summary]
+Rekalkulu la fekundecan montraĵon
+[help editor refresh details]
+Refreŝigu la fekundecinformojn post ŝanĝo de la mapo. Uzu la ĝisdatigitan vidon por kompari kreskokondiĉojn ĉirkaŭ la komencaj pozicioj antaŭ ol meti pliajn rimedojn aŭ terenon.
+[help editor experiment summary]
+Ebligi eksperimentan redaktan funkcion
+[help editor experiment details]
+Reviziu la bezonatan eksperimenton antaŭ ol ebligi ĝin por ĉi tiu mapo. Post kiam ĝi estas havebla, la rilataj iloj permesas al vi uzi funkciojn, kiujn ordinaraj mapoj eble lasas malebligitaj.
+[help account summary]
+Malfermu viajn retajn kontajn opciojn
+[help account details]
+Kontrolu kiun konton vi uzas antaŭ ol aliĝi al matĉo. Malfermu la disponeblajn konto-agojn ĉi tie se vi volas revizii vian profilon aŭ ŝanĝi vian ensaluton.
+[help match page summary]
+Malfermu la paĝon de matĉo interrete
+[help match page details]
+Rigardu la retan rekordon por ĉi tiu aparta matĉo en via retumilo. Unue kontrolu la daton kaj ludantojn en la historio por malfermi la ludon, kiun vi celis.
+[help back summary]
+Reiri al la antaŭa ekrano
+[help back details]
+Reiru unu paŝon por revizii pli fruan elekton aŭ reveni al la listo, de kie vi venis. Kontrolu ĉiujn nefinitajn redaktojn antaŭ ol forlasi la nunan ekranon.
+[help refresh summary]
+Akiru la plej novajn informojn enrete
+[help refresh details]
+Petu ĝisdatigitan liston de la reta servo. Uzu ĉi tion se mankas ĉambro aŭ lastatempa rezulto, poste kontrolu vian konekton se la listo restas senŝanĝa.
+[help like summary]
+Marku mapon, kiun vi ŝatas
+[help like details]
+Ensalutu per konto por ŝati komunuman mapon. Via voĉdono helpas aliajn ludantojn trovi popularajn mapojn. Uzu la koron denove por ŝanĝi vian elekton.
+[help room kick summary]
+Forigi ludanton el la ĉambro
+[help room kick details]
+Kontrolu la sidlokon kaj ludantnomon antaŭ ol forigi iun el la vestiblo. Reviziu la ceterajn teamojn kaj liberajn sidlokojn antaŭ ol komenci la matĉon kun la aliaj ludantoj.
+[help room seat summary]
+Revizii opciojn por ĉi tiu sidloko
+[help room seat details]
+Malfermu la kontrolojn por ĉi tiu loko en la matĉo. La disponeblaj agoj dependas de kiu okupas ĝin kaj ĉu vi gastigas aŭ aliĝas al la ĉambro.
+[help send summary]
+Sendu vian mesaĝon al la ĉambro
+[help send details]
+Afiŝu la tekston, kiun vi enmetis, por ke aliaj ludantoj en la ĉambro povu legi ĝin. Kontrolu la mesaĝon antaŭ ol sendi ĝin kaj tenu privatajn informojn for de la ĉambra babilejo.
+[help room leave summary]
+Forlasu la plurludantan ĉambron
+[help room leave details]
+Eliru el la vestiblo antaŭ ol la ludo komenciĝas. Se vi ankoraŭ volas ludi kun ĉi tiu grupo, konservu la inviton aŭ ĉambrajn detalojn por ke vi povu retrovi ĝin.
+[help room start summary]
+Lanĉu la matĉon por ĉiuj
+[help room start details]
+Komencu la ludon kun la aktuala mapo, teamoj kaj reguloj. Se la butono ne estas disponebla, kontrolu la staton de la ĉambro kaj atendu, ke la aliaj ludantoj estu pretaj.
+[help ready summary]
+Signalu, ke vi estas preta
+[help ready details]
+Reviziu vian sidlokon, teamon kaj la matĉregulojn antaŭ ol marki vin kiel preta. Se io ŝanĝiĝas, forigu vian pretan staton dum vi kontrolas la novan aranĝon.
+[help find summary]
+Serĉu kongruan paron
+[help find details]
+Aliĝu al la atendovico por la elektita reĝimo. Atentu la serĉstaton kaj estu preta respondi kiam la servo trovos kongruon por vi.
+[help stop search summary]
+Forlasu la atendovicon por kunigado
+[help stop search details]
+Ĉesu serĉi kongruon en ĉi tiu atendovico. Vi povas revizii la disponeblajn ludreĝimojn kaj komenci alian serĉon kiam vi pretas ludi.
+[help accept summary]
+Akceptu la proponitan matĉon
+[help accept details]
+Konfirmu, ke vi povas ludi antaŭ ol la respondotempilo eksvalidiĝas. La ludo povas daŭrigi post kiam la bezonataj ludantoj akceptis, do restu disponebla dum ĉiuj respondas.
+[help decline summary]
+Malakcepti la proponitan matĉon
+[help decline details]
+Elektu ĉi tion se vi ne povas ludi la trovitan matĉon. La aliaj ludantoj povas pluiri sen atendi, ke via respondotempilo finiĝos.
+[help destination summary]
+Trovu la celon de la leciono
+[help destination details]
+Movu la fotilon al la loko elstarigita de la aktuala leciono. Uzu ĉi tion kiam vi perdas la spuron de la celloko post esplorado de alia parto de la mapo.
+[help hint summary]
+Montri sugeston por ĉi tiu paŝo
+[help hint details]
+Plivastigu la gvidliniojn por la nuna tasko se vi ne certas kiel daŭrigi. Legu la pliajn instrukciojn kaj revenu al la mapo por provi la sekvan agon.
+[help mission summary]
+Komencu la elektitan kampanjan mision
+[help mission details]
+Kontrolu la misian nomon kaj celojn, poste lanĉu la scenaron. Revenu al la kampanja ekrano post ludado por vidi vian progreson kaj elekti alian disponeblan mision.
+[help launch summary]
+Uzu la nunan aranĝon de matĉoj
+[help launch details]
+Kontrolu la mapon, ludantojn kaj regulojn unu lastan fojon antaŭ ol daŭrigi per ĉi tiuj elektoj. Se la ago estas malŝaltita, legu la mesaĝon klarigantan kiu agorda kondiĉo restas neplenumita.
+[help community summary]
+Vizitu la ludantan komunumon
+[help community details]
+Malfermu la komunumajn informojn por trovi aliajn ludantojn, demandi demandojn aŭ diskuti strategion. Reviziu la cellokon antaŭ ol sekvi ligilon al servo ekster la ludo.
+[help privacy summary]
+Legu la privatecan politikon de la ludo
+[help privacy details]
+Malfermu la privatecan politikon por ĉi tiu eldono en via retumilo. Kontrolu kiel informoj estas pritraktitaj antaŭ ol decidi kiujn retajn funkciojn aŭ raportajn eblojn uzi.
+[help setup next summary]
+Daŭrigu al la sekva agorda paŝo
+[help setup next details]
+Konservu viajn nunajn elektojn kaj iru al la sekva parto de la aranĝo de la matĉo. Vi povas reveni al pli frua paŝo por revizii aŭ ŝanĝi ilin.
+[help campaign load summary]
+Daŭrigi kampanjon en progreso
+[help campaign load details]
+Elektu kampanjon, kiun vi jam komencis, por revizii kompletigitajn misiojn kaj vidi, kio estos havebla poste. Elektu mision el la kampanja ekrano por ludi ĝin.
+[help editor zones summary]
+Farbomendoj por la elektita teamo
+[help editor zones details]
+Elektu zonon kaj pentri la areon, kiun ĝi devus kovri komence de la ludo. Kontrolu la elektitan teamon kaj lasu vojojn malfermitaj ĉirkaŭ obstakloj.
+[help editor areas summary]
+Marki areon por scenaro
+[help editor areas details]
+Elektu la arean numeron kaj pentri la regionon sur la mapo. Donu al la areo priskriban nomon por ke vi povu rekoni ĝin dum laborado pri scenaraj eventoj.
+[help editor tools summary]
+Elektu redaktan ilon
+[help editor tools details]
+Elektu ilon por ŝanĝi la mapon, poste kontrolu ĝian etoson kaj la elektitan teamon antaŭ ol apliki ĝin. Konservu kopion antaŭ ol fari vastajn ŝanĝojn.
+[help setting buildings.tab.0 summary]
+Agordu dungitaron por finitaj konstruaĵoj
+[help setting buildings.tab.0 details]
+Elektu la nombron da unuoj, kiujn konstruaĵoj petu post la fino de la konstruado. Komparu la nivelojn de konstruaĵo por decidi ĉu asigni pli da laboristoj post plibonigoj.
+[help setting buildings.tab.1 summary]
+Agordu dungitaron por nova konstruado
+[help setting buildings.tab.1 details]
+Elektu kiom da laboristoj nova ejo petos dum ĝia konstruado. Uzu pli malgrandan celon se vi ofte komencas plurajn projektojn samtempe.
+[help setting buildings.tab.2 summary]
+Agordu dungitaron por ĝisdatigoj
+[help setting buildings.tab.2 details]
+Elektu kiom da laboristoj peti dum plibonigo de ekzistanta konstruaĵo. La finita konstruaĵo povas uzi malsaman celon post la fino de la laboro.
+[help setting buildings.tab.3 summary]
+Agordu asignojn por novaj flagoj
+[help setting buildings.tab.3 details]
+Elektu la nombron da unuoj kaj la radiuson, per kiu ĉiu flago devas komenciĝi. Vi ankoraŭ povas ĝustigi specifan flagon post metado de ĝi sur la mapon.
+[help motion summary]
+Malpliigu movadon en la interfaco
+[help motion details]
+Limigu movajn efikojn se viglaj transiroj aŭ rulumado ŝajnas malkomfortaj. Provu tion unue, poste ĝustigu kiel listoj kaj la mapo moviĝas kiam vi levas vian fingron.
+[help setting controls.momentum summary]
+Adaptu kiom malproksimen glitas listoj
+[help setting controls.momentum details]
+Pliigu la movokvanton por vojaĝi pli foren tra longa listo post ŝovo. Malaltigu ĝin por preciza rulado aŭ agordu ĝin al nulo por haltigi kiam vi levas vian fingron.
+[help setting controls.bounce summary]
+Adaptu movadon ĉe listorandoj
+[help setting controls.bounce details]
+Elektu kiom multe listo moviĝas preter sia fino antaŭ ol trankviliĝi. Malaltigu la valoron se la movado ŝajnas ĝena aŭ agordu ĝin al nulo por malebligi resalton.
+[help setting controls.mapmomentum summary]
+Adaptu kiom malproksimen la mapo glitas
+[help setting controls.mapmomentum details]
+Pliigu la movokvanton por transiri grandajn distancojn post ŝovo. Malpliigu ĝin por preciza poziciigado aŭ agordu ĝin al nulo por haltigi la fotilon kiam vi levas vian fingron.
+[help setting controls.edgefullscreen summary]
+Panoramigi ĉe plenekranaj randoj
+[help setting controls.edgefullscreen details]
+Movu la montrilon al la rando de la ekrano por rulumi la mapon plenekrane. Malŝaltu ĉi tion se etendi la manon al kontroloj ofte movas vian vidon hazarde.
+[help setting controls.edgewindowed summary]
+Pano ĉe la fenestrorandoj
+[help setting controls.edgewindowed details]
+Movu la montrilon al la rando de la ludfenestro por rulumi la mapon. Malŝaltu ĉi tion se ŝanĝado inter fenestroj ofte ŝovas la fotilon neintencite.
+[help setting keys.restore summary]
+Restaŭri la originalajn klavarajn mallongigojn
+[help setting keys.restore details]
+Reviziu la konfirmon por anstataŭigi viajn personigitajn mallongigojn per la defaŭltaj agordoj por la elektitaj kontroloj. Kontrolu ĉu vi unue redaktas la ludon aŭ la mapredaktilon.
+[help setting conflict.replace summary]
+Anstataŭigi mallongigojn per ĉi tiuj klavoj
+[help setting conflict.replace details]
+Konservu ĉi tiun ligadon kaj anstataŭigu la konfliktajn listigitajn ĉi tie. Unue kontrolu la koncernajn agojn por scii, kiuj komandoj bezonos malsaman mallongigon.
+[help setting binding.advanced summary]
+Montri altnivelajn mallongigajn opciojn
+[help setting binding.advanced details]
+Elektu ĉu komando funkcios kiam klavo estas premita aŭ kiam vi liberigas ĝin. Vi ankaŭ povas redakti individuajn paŝojn en klavosinsekvo.
+[help setting binding.addkey summary]
+Plilongigu ĉi tiun mallongigan sekvencon
+[help setting binding.addkey details]
+Aldonu alian klavon al la fino de la sekvenco. Premu la klavojn laŭ la montrita ordo kiam vi uzas la mallongigon. Forigu ekstran paŝon se vi volas pli mallongan komandon.
+[help setting binding.escape summary]
+Uzu Eskapon en ĉi tiu mallongigo
+[help setting binding.escape details]
+Asignu Eskapon al la klavo, kiun vi nuntempe redaktas. Uzu ĉi tiun butonon kiam rekta premo de Eskapo fermus la redaktilon aŭ nuligus la nunan klavokapton.
+[help setting binding.save summary]
+Konservi ĉi tiun klavarmallongigon
+[help setting binding.save details]
+Konservu la klavsekvencon montritan ĉi tie por la elektita komando. Se ĝi konfliktas kun alia mallongigo, kontrolu la koncernajn komandojn antaŭ ol decidi ĉu anstataŭigi ilin.
+[help setting binding.delete summary]
+Forigu ĉi tiun klavarmallongigon
+[help setting binding.delete details]
+Forigu ĉi tiun ligadon de la elektita komando. Aliaj ligadoj por la sama komando restas haveblaj. Vi povas aldoni novan sekvencon poste el la listo de kontroloj.
+[help trigger summary]
+Funkcii post gazetaro aŭ eldono
+[help trigger details]
+Elektu, kiu parto de klavopremo validas por ĉi tiu paŝo. Premo respondas tuj kiam la klavo estas premita. Liberigo atendas ĝis vi levas vian fingron.
+[help controller summary]
+Elektu kiu regas ĉi tiun kolonion
+[help controller details]
+Asignu homon, komputilon aŭ ambaŭ al la kolonio, aŭ fermu ĝian lokon. Kunhavata kontrolo bezonas spacon por plia regilo ene de la kongrua limo.
+[help teams summary]
+Elektu komencajn aliancojn
+[help teams details]
+Metu koloniojn en la saman teamon por komenci kiel aliancanoj. Kontrolu la teamajn nombrojn post ŝanĝo de la ĝenerala aranĝo, precipe se vi volas, ke pluraj kontraŭuloj kunlaboru.
+[help ai summary]
+Elektu komputilan ludilon
+[help ai details]
+Elektu la strategion, kiu kontrolos ĉi tiun kolonion. Malfermu la informbutonon apud la elekto por vidi kiel la komputilo ludas kaj kion atendi de ĝi.
+[help all ai summary]
+Fiksu unu strategion por komputilaj ludantoj
+[help all ai details]
+Ŝanĝu la strategion por ĉiu aktiva kolonio per komputila kontrolo, inkluzive de komunaj kolonioj. Vi ankoraŭ povas doni al individuaj kolonioj malsamajn strategiojn uzante la subajn elektojn.
+[help landscape summary]
+Elektu pejzaĝan generatoron
+[help landscape details]
+Elektu la metodon uzatan por formi la mapon. Malsamaj pejzaĝoj ofertas malsamajn terenajn kaj rimedajn kontrolojn. Kontrolu la antaŭrigardon post ŝanĝo por vidi kiel la komencaj pozicioj ŝanĝiĝas.
+[help generator width summary]
+Agordu la horizontalan grandecon de la mapo
+[help generator width details]
+Elektu kiom da kaheloj la mapo etendiĝas de flanko al flanko. Pli larĝa mapo donas al kolonioj pli da spaco por disvastiĝi kaj povas pliigi vojaĝdistancojn.
+[help generator height summary]
+Agordu la vertikalan grandecon de la mapo
+[help generator height details]
+Elektu kiom da kaheloj la mapo ampleksas de supre ĝis sube. Komparu tion kun la larĝo por fari kvadratan mapon aŭ pli longan teritorion.
+[help generator teams summary]
+Agordu la nombron de kolonioj
+[help generator teams details]
+Elektu kiom da koloniojn la generita mapo devus ampleksi. Pli granda nombro lasas malpli da spaco por kolonio sur la sama mapo. Asignu ludantojn kaj aliancojn en la sekva langeto.
+[help generator reset summary]
+Restaŭri defaŭltajn pejzaĝajn agordojn
+[help generator reset details]
+Redonu la parametrojn de ĉi tiu generatoro al iliaj komencaj valoroj. Uzu ĉi tion por reakiri kombinaĵon, kiu produktas netaŭgan mapon, antaŭ ol ĝustigi unu agordon samtempe.
+[help generator random summary]
+Provu malsaman pejzaĝan aranĝon
+[help generator random details]
+Elektu novajn parametro-valorojn por ĉi tiu pejzaĝo kaj kontrolu la rezultan antaŭrigardon. Reviziu la mapgrandecon kaj komencajn poziciojn antaŭ ol uzi la rezulton por kongruo.
+[help generator parameter summary]
+Adaptu la generitan pejzaĝon
+[help generator parameter details]
+Ŝanĝu ĉi tiun valoron por generi novan antaŭrigardon kun la elektita pejzaĝo. Provu unu alĝustigon samtempe kaj komparu la terenon kaj resursojn proksime de ĉiu kolonio.
+[help stats overview summary]
+Kontrolu vian kolonion per ekrigardo
+[help stats overview details]
+Komencu per la ĉefaj indikiloj, poste malfermu kategorion por esplori ŝanĝon. Elektu mezuron por vidi kiel ĝi evoluis laŭlonge de la tempo dum la matĉo.
+[help stats colony summary]
+Inspektu la bezonojn de la loĝantaro kaj la unuo
+[help stats colony details]
+Kontrolu kiom da unuoj vivas, kiom rapide iliaj nombroj ŝanĝiĝas kaj ĉu ili povas trovi manĝaĵon kaj resaniĝon. Malfermu unuodetalojn por pli proksima rigardo.
+[help stats economy summary]
+Revizii provizojn kaj laboristan agadon
+[help stats economy details]
+Komparu rikoltadon, liverojn kaj stokitajn materialojn por vidi kie mankas provizoj. Kontrolu la agadon de laboristoj kaj la vojaĝdistancojn antaŭ ol peti la globulejon por pliaj laboristoj.
+[help stats military summary]
+Komparu fortojn kaj batalperdojn
+[help stats military details]
+Reviziu la forton, defendojn kaj damaĝon de militistoj dum batalo. Komparu la tempigon de perdoj kun trejnado kaj malamika agado por decidi kie plifortikigoj estas plej utilaj.
+[help stats world summary]
+Inspekti resursojn kaj teritorion
+[help stats world details]
+Kontrolu kio okazas al resursoj proksime de via kolonio kaj trans la mapo. Komparu kreskon kun senarbarigo por vidi kie provizoj aŭ itineroj eble ŝanĝiĝas.
+[help stats engine summary]
+Kontrolu kiel la ludo funkcias
+[help stats engine details]
+Inspektu la rendimenton de la motoro dum matĉo funkcias. Se la ludo ŝajnas malrapida, komparu la simuladrapidecon kun kiom ofte la ludo desegnas novan kadron.
+[help stats history summary]
+Esploru ĉi tiun mezuron laŭlonge de la tempo
+[help stats history details]
+Malfermu pli grandan diagramon de la elektita mezuro. Sekvu la tendencon tra la matĉo por trovi kiam ĝi ŝanĝiĝis, poste komparu tiun punkton kun eventoj en via kolonio.
+[help stats breakdown summary]
+Inspektu unuo-nombrojn kaj kapablojn
+[help stats breakdown details]
+Plivastigu la analizon por kompari liberajn unuojn, urĝajn bezonojn, trejnadnivelojn kaj neplenigitajn laborpostenojn. Uzu ĉi tiujn nombrojn por decidi ĉu ŝanĝi taskojn aŭ investi en trejnado.
+[help stats free summary]
+Kalkulu unuojn disponeblajn por taskoj
+[help stats free details]
+Ĉi tiuj unuoj estas disponeblaj por novaj taskoj. La nombro de senpagaj laboristoj ĉi tie rezervas laboristojn bezonatajn por ekzistantaj petoj, do ĝi neniam falas sub nulon.
+[help stats seeking summary]
+Kalkuli laboristojn serĉantajn laboron
+[help stats seeking details]
+Ĉi tio kalkulas liberajn laboristojn, kiuj povus plenumi nefinitajn petojn, ĝis la nombro da atendantaj laboroj. Kontrolu la bezonatajn kapablojn kaj itinerojn se la samaj petoj restas malfermitaj.
+[help stats healthy summary]
+Kalkulu unuojn sen tujaj bezonoj
+[help stats healthy details]
+Ĉi tiuj unuoj nuntempe bezonas nek manĝaĵon nek kuracadon. Komparu ĉi tiun nombron kun la tuta populacio por vidi kiom da kolonio povas koncentriĝi pri siaj kutimaj taskoj.
+[help stats critical summary]
+Kalkulu unuojn proksimajn al malsato
+[help stats critical details]
+Ĉi tiuj unuoj havas danĝere mankon de manĝaĵoj. Kontrolu, ke proksimaj manĝejoj povas servi manĝojn kaj ke malsataj unuoj havas liberan vojon por atingi ilin.
+[help stats skills summary]
+Komparu unuojn laŭ kapablonivelo
+[help stats skills details]
+Ĉiu nombro kalkulas unuojn je unu nivelo de ĉi tiu kapablo, komencante per la plej malalta montrita nivelo. Komparu la nombrojn por vidi ĉu sufiĉe da unuoj havas altnivelan trejnadon.
+[help stats jobs summary]
+Kalkulu laborpostenojn laŭ postulata kapablonivelo
+[help stats jobs details]
+Ĉi tiuj petoj bezonas laboristojn kun la indikita trejnadnivelo. Se laborpostenoj restas malfermitaj malgraŭ liberaj laboristoj, kontrolu ĉu viaj lernejoj povas instrui la bezonatajn kapablojn.
+[help stats happiness summary]
+Komparu unuojn laŭ feliĉnivelo
+[help stats happiness details]
+La nombroj grupigas unuojn laŭ feliĉnivelo. Kontrolu la diversecon de fruktoj haveblaj kun manĝoj kaj atentu ŝanĝojn en konvertiĝoj kiam aliaj kolonioj ofertas pli bonan manĝaĵon.
+[stat overview summary]
+Komparu koloniojn tra la tuta matĉo
+[stat population details]
+Kiom da unuoj la kolonio havis vivantajn: laboristojn, esploristojn kaj militistojn kune. Komparu ĉi tiun sumon kun manĝaĵprovizoj kaj manĝoj servitaj por vidi ĉu la kolonio povus daŭrigi sian kreskon.
+[stat population summary]
+Kalkulu ĉiujn loĝunuojn
+[stat births details]
+Kiel rapide globulejoj produktis novajn unuojn. Dividu ĝin por vidi laboristojn, esploristojn kaj militistojn aparte. Komparu la indicon kun mortoj por vidi ĉu novaj rekrutoj anstataŭigis perdojn.
+[stat births summary]
+Produktado de globuloj en globulejoj
+[stat deaths details]
+Kiel rapide la kolonio perdis unuojn, sendepende de la kaŭzo: batalo, malsato, vundoj dum purigado, aŭ kaptiteco. Kontrolu la kaŭzojn de morto antaŭ ol decidi ĉu pli da manĝaĵo aŭ pli bonaj defendoj helpus.
+[stat deaths summary]
+Spuru kiom rapide unuoj mortas
+[stat net growth details]
+Naskitaj unuoj minus perditaj unuoj. Super nulo la kolonio kreskis; sub nulo ĝi ŝrumpis. Komparu la tempigon de malkresko kun bataloj kaj mankoj por trovi ĝian kaŭzon.
+[stat net growth summary]
+Komparu naskojn kun perdoj
+[stat death causes details]
+Pro kio la koloniaj unuoj mortis: batalado, malsato, vundoj dum forigado de rimedoj, kaptiteco sen elirejo, aŭ aliaj kaŭzoj. Serĉu la plej grandan kaŭzon antaŭ ol ŝanĝi strategion.
+[stat death causes summary]
+Malkovru kial unuoj mortis
+[stat conversions details]
+Unuoj gajnitaj de aliaj kolonioj minus unuoj perditaj al ili. Unuoj ŝanĝas flankojn kiam alia kolonio nutras ilin pli bone. Kontrolu manĝaĵhaveblecon kiam la ekvilibro ŝanĝiĝas akre.
+[stat conversions summary]
+Komparu gajnitajn kaj perditajn unuojn
+[stat hunger details]
+Unuoj estas grupigitaj laŭ kiom da manĝaĵo ili havas, de preskaŭ malplena ĝis bone nutrita. Kelkaj unuoj ĉiam estos malsataj dum ili iras al manĝejo. Atentu kreskantan parton kun kvarono aŭ malpli restanta.
+[stat hunger summary]
+Kontrolu la restantan manĝaĵon ene de la unuoj
+[stat health summary]
+Komparu unuojn laŭ restanta sano
+[stat seeking food details]
+Unuoj kiuj ĉesis labori por trovi manĝejon. Tiuj kiuj ankaŭ estas sub plena sano estas kalkulataj kiel malfortiĝantaj. Daŭra pliiĝo povas signifi longajn vojaĝojn aŭ tro malmultajn manĝojn.
+[stat seeking food summary]
+Kalkulu unuojn serĉantajn manĝejon
+[stat in care details]
+Unuoj en manĝejo manĝas aŭ en hospitalo resaniĝas, kaj tial ne laboras. Komparu kun la loĝantaro por vidi kiom da unuoj estis for de siaj kutimaj taskoj.
+[stat in care summary]
+Kalkulu unuojn manĝantajn aŭ ricevantajn kuracadon
+[stat wheat harvested details]
+Amasoj da manĝaĵoj rikoltitaj de laboristoj el nutraĵ-produktantaj rimedoj. Manĝejoj transformas manĝaĵojn en manĝojn. Komparu rikoltadon kun manĝoj servataj por detekti mankon antaŭ ol stokita manĝaĵo elĉerpiĝas.
+[stat wheat harvested summary]
+Spuru manĝaĵojn alportitajn post rikoltado
+[stat wheat stored details]
+Manĝaĵoj kuŝas en la konstruaĵoj de la kolonio, pretaj por esti servataj aŭ uzataj. Konstanta malkresko dum la populacio kreskas estas averto kontroli rikoltajn kaj liverajn vojojn.
+[stat wheat stored summary]
+Kontrolu manĝaĵojn haveblajn en konstruaĵoj
+[stat meals details]
+Manĝoj, kiujn la manĝejoj de la kolonio servis al siaj propraj unuoj kaj al vizitantoj el aliaj kolonioj. Komparu kun manĝaĵrezervoj por vidi, ĉu la provizo samrapidis kun la postulo.
+[stat meals summary]
+Kalkulu manĝojn servatajn ĉe manĝejoj
+[stat starvation details]
+Unuoj kiuj mortis ĉar ili ne povis trovi manĝaĵon ĝustatempe. Kontrolu manĝaĵprovizojn kaj vojaĝu distancojn por distingi malplenan manĝejon de unu malsata, kiun unuoj ne povis atingi.
+[stat starvation summary]
+Kalkulu mortojn pro malsato
+[stat healing details]
+Trajtpoentoj, kiujn la hospitaloj de la kolonio redonis al vunditaj unuoj. Komparu kun la ricevita damaĝo por vidi kiom da premo sur la kolonio ĝiaj hospitaloj povus malpezigi.
+[stat healing summary]
+Mezuru sanon restarigitan de hospitaloj
+[stat gathered details]
+Ŝarĝoj de ĉiu materialo rikoltita de laboristoj. Dividu ĝin por vidi ĉiun materialon. Komparu tion kun liveroj por vidi ĉu transporto samrapidis kun rikoltado.
+[stat gathered summary]
+Trakmaterialoj rikoltitaj de laboristoj
+[stat stored details]
+Materialoj troviĝas en la konstruaĵoj de la kolonio. Dividu ĝin por vidi ĉiun materialon. Kreskantaj provizoj kune kun haltigita konstruado povas signifi, ke la materialoj estas tenataj ie alie.
+[stat stored summary]
+Kontrolu materialojn tenatajn en konstruaĵoj
+[stat spending details]
+Kien iris liveritaj materialoj: manĝoj, novaj unuoj, tura municio, novaj konstruaĵoj aŭ plibonigoj. Serĉu konkurantajn uzojn kiam unu speco de konstruaĵo atendas provizojn.
+[stat spending summary]
+Vidu, kion konsumis liveritaj materialoj
+[stat delivered details]
+Ŝarĝoj por laboristoj en konstruaĵojn. Komparu ĉi tion kun rikoltitaj materialoj por vidi ĉu laboristoj daŭrigis la transporton aŭ pasigis longajn periodojn portante provizojn trans la mapon.
+[stat delivered summary]
+Kalkulu ŝarĝojn liveritajn al konstruaĵoj
+[stat traded details]
+Materialoj ricevitaj tra merkatoj minus materialoj fordonitaj. Pozitiva bilanco signifas, ke la kolonio ricevis pli ol ĝi sendis. Kontrolu la materialan disdividon por vidi, kio ŝanĝis posedantojn.
+[stat traded summary]
+Komparu merkatajn importadojn kaj eksportojn
+[stat buildings details]
+Finitaj konstruaĵoj, kiujn la kolonio havis. Dividu ĝin por vidi ĉiun specon de konstruaĵo. Kontrolu konstruadon kaj perdojn kune por klarigi, kial la nombro altiĝis aŭ malaltiĝis.
+[stat buildings summary]
+Kalkulu finitajn konstruaĵojn laŭ tipo
+[stat construction details]
+Konstrulaboroj finitaj: novaj konstruaĵoj, plibonigoj kaj riparoj. Riparo aŭ plibonigo povas pliigi ĉi tiun mezuron sen aldoni konstruaĵon. Komparu ĝin kun la nombro de finitaj konstruaĵoj.
+[stat construction summary]
+Spuri finitajn konstruprojektojn
+[stat buildings lost details]
+Konstruaĵoj detruitaj de malamikoj aŭ malkonstruitaj de la kolonio mem. Komparu perdojn kun ricevitaj damaĝoj kaj novaj konstruaĵoj por vidi ĉu la kolonio estis atakata aŭ rekonstruata.
+[stat buildings lost summary]
+Kalkulu detruitajn kaj detruitajn konstruaĵojn
+[stat blocked buildings details]
+Konstruaĵoj kies enirejoj estis blokitaj, do unuoj ne povis eniri aŭ eliri. Kontrolu murojn, rimedojn aŭ densan konstruaĵon ĉirkaŭ la enirejoj kiam ĉi tiu nombro altiĝas.
+[stat blocked buildings summary]
+Trovu konstruaĵojn kun blokitaj enirejoj
+[stat attack details]
+Poentaro por la kombinita batalpovo de la militistoj de la kolonio: kiom forte kaj kiom rapide ili trafas. Komparu ĉi tion kun la nombroj de militistoj por juĝi la kontribuon de trejnado.
+[stat attack summary]
+Taksi kombinitan militistan forton
+[stat defence details]
+Poentaro por la kombinita pafforto de la defendturoj de la kolonio. Kontrolu ankaŭ la mapon, ĉar eĉ potencaj turoj povas lasi kelkajn alirojn al la kolonio malkovritaj.
+[stat defence summary]
+Takso de kombinita turforto
+[stat hit points details]
+La vivpoentoj de ĉiuj unuoj kaj konstruaĵoj de la kolonio sumigitaj kune. Kresko povas pliigi ĉi tiun totalon eĉ dum batalo, do komparu ĝin kun la ricevita damaĝo.
+[stat hit points summary]
+Mezuru la totalan sanon tra la kolonio
+[stat damage dealt details]
+Difekto, kiun la kolonio kaŭzis al malamikaj unuoj kaj konstruaĵoj. Dividu ĝin por vidi militistojn, magion kaj turojn. Komparu la fontojn por vidi, kiu plej kontribuis dum batalo.
+[stat damage dealt summary]
+Mezuru damaĝon kaŭzitan al malamikoj
+[stat damage taken details]
+Difekto kiun malamikoj kaŭzis al la unuoj kaj konstruaĵoj de la kolonio. Komparu la tempigon kun mortoj en batalo, resaniĝo kaj perdoj de konstruaĵoj por vidi kiuj atakoj havis daŭrajn efikojn.
+[stat damage taken summary]
+Mezuru la damaĝon suferitan de la kolonio
+[stat damage traded details]
+Damaĝo kaŭzita minus ricevita damaĝo. Super nulo la kolonio venkis en siaj bataloj. Kontrolu ankaŭ perdojn, ĉar damaĝo povas esti riparita aŭ resanigita post batalo.
+[stat damage traded summary]
+Komparu kaŭzitan kaj ricevitan damaĝon
+[stat combat deaths details]
+Unuoj de ĉi tiu kolonio mortigitaj de malamikoj. Dividu ĝin por vidi laboristojn, esploristojn kaj militistojn aparte. Uzu la analizon por vidi ĉu batalado atingis laboristojn malantaŭ la fronto.
+[stat combat deaths summary]
+Kalkulu unuojn mortigitajn en batalo
+[stat accuracy details]
+La proporcio de pafoj faritaj de la turoj kaj esploristoj de la kolonio, kiuj trafis sian celon. Komparu kun kaŭzita damaĝo por taksi kiom efikaj tiuj trafoj estis en batalo.
+[stat accuracy summary]
+Kontrolu kiom ofte trafas distancajn atakojn
+[stat training details]
+Vizitoj de unuoj al lernejoj, kazernoj, hipodromoj kaj naĝejoj por lerni kapablon. Komparu tion kun la akiritaj kapabloj por vidi kiom multe trejnado plibonigis la unuojn de la kolonio.
+[stat training summary]
+Kalkulu vizitojn al trejnadkonstruaĵoj
+[stat skills details]
+Lerteco-niveloj, kiujn la unuoj de la kolonio akiris per trejnado. Komparu kun naskiĝoj kaj mortoj por vidi, ĉu novaj rekrutoj akiris sperton sufiĉe rapide por anstataŭigi trejnitajn unuojn.
+[stat skills summary]
+Kalkulu akiritajn kapablonivelojn
+[stat growth nearby summary]
+Mezuru kreskon de rimedoj proksime de konstruaĵoj
+[stat growth map summary]
+Mezuru kreskon de rimedoj tra la mapo
+[stat stranded details]
+Unuoj enskatoligitaj sen libera kvadrato por paŝi sur. Atentu blokitajn elirejojn aŭ spacojn enfermitajn de muroj kaj kreskantaj rimedoj kiam la kalkulo komencas altiĝi.
+[stat stranded summary]
+Trovu unuojn kaptitajn de obstakloj
+[stat cleared details]
+Resursoj forigitaj de laboristoj dum malbarado de areoj por fari spacon. Komparu la tempigon kun konstruado por vidi kiam laboristoj malfermis spacon por novaj konstruaĵoj aŭ purigis vojojn tra obstakloj.
+[stat cleared summary]
+Kalkuli rimedojn forigitajn per malplenigo
+[stat win probability summary]
+Taksu la ŝancon de venko de alianco
+[stat prestige details]
+La prestiĝo de la kolonio, gajnita per altnivelaj konstruaĵoj. Matĉo kun prestiĝa celo finiĝas kiam ĝi estas atingita. Kontrolu la restantan postulon kaj la antaŭecon super rivalaj kolonioj.
+[stat prestige summary]
+Spuri prestiĝon gajnitan per konstruaĵoj
+[stat prestige needed summary]
+Kontrolu prestiĝon ankoraŭ bezonatan por venki
+[stat prestige lead summary]
+Komparu prestiĝon kun la plej proksima rivalo
+[stat school levels summary]
+Traki lernejkonstruadon kaj ĝisdatigojn
+[stat worker time summary]
+Vidu kiel laboristoj pasigas sian tempon
+[stat idle workers summary]
+Mezuru la tempon, kiun laboristoj pasigas senokupe
+[stat work by job summary]
+Komparu laboristajn asignojn laŭ konstruaĵo
+[stat haul distance details]
+Kiom malproksime, averaĝe, rikoltlaboristo estis de la konstruaĵo, kiun ĝi provizis, en mapo-kvadratoj en rekta linio. Pli longaj vojaĝoj lasas malpli da tempo por rikoltado.
+[stat haul distance summary]
+Mezuru distancon al kunvenejoj
+[stat hauling summary]
+Vidu kien iras la livertempo
+[stat eating time summary]
+Mezuru labortempon pasigitan serĉante manĝojn
+[stat inn distance summary]
+Mezuru kiom malsataj laboristoj vojaĝas
+[stat warriors summary]
+Nombri militistojn kaj lokalizi iliajn poziciojn
+[stat warrior level summary]
+Komparu averaĝan ataktrejnadon de militistoj
+[stat warrior duties summary]
+Kontrolu, kiuj militistoj estas disponeblaj
+[stat intruders details]
+Kiom da malamikaj militistoj estis ene de 16 kvadratoj de la konstruaĵoj de la kolonio. Kie du kolonioj estas proksimaj unu al la alia, ĉiu kalkulas la defendantojn de la alia. Kontrolu proksiman teritorion antaŭ ol supozi atakon.
+[stat intruders summary]
+Kalkulu malamikajn militistojn proksime de hejmo
+[stat home defence summary]
+Komparu militistan forton proksime de hejmo
+[stat combat death places summary]
+Lokaligu perdojn relative al ĉiu kolonio
+[stat ground movement details]
+Vivantaj surteraj unuoj laŭ proksimuma rapidproporcio. 'Naĝi 2x' signifas naĝi duoble pli rapide ol kuri. Flugantaj kaj senmovaj unuoj estas ekskluditaj. Uzu ĉi tion por juĝi la valoron de naĝtrejnado sur mapoj kun akvo.
+[stat ground movement summary]
+Komparu naĝrapidojn kaj kurrapidojn
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Rifta lando bezonas mapon kun almenaŭ 256 kaheloj sur la pli mallonga flanko.

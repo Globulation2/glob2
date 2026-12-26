@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "ui/ThemeCatalog.h"
+#include "ui/LibraryText.h"
 #include "ui/ThemePainters.h"
 #include <FileManager.h>
 #include <Stream.h>
@@ -481,6 +482,7 @@ void applyThemes(const std::string &menuId, const std::string &gameId)
 		++generation;
 	menuSlot() = menu;
 	gameSlot() = game;
+	menuSlot().moreInfo = gameSlot().moreInfo = [] { return libraryText("More info"); };
 }
 
 unsigned themeGeneration()

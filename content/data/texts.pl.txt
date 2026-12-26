@@ -7374,5 +7374,1271 @@ Kraina ryftów
 Rozmiar płyty
 [Glacier width]
 Szerokość lodowca
+[library More info]
+Więcej informacji
+[library Selected unit]
+Wybrana jednostka
+[help building inn summary]
+Nakarm głodne jednostki w gospodzie
+[help building inn details]
+Robotnicy przywożą tu pszenicę, żeby przygotować posiłki. Buduj gospody w pobliżu ruchliwych miejsc pracy, aby głodne jednostki spędzały mniej czasu na spacerze. Jeśli karczma pozostaje pusta, sprawdź jej pracowników i pobliską pszenicę.
+[help building swarm summary]
+Twórz nowe jednostki w roju
+[help building swarm details]
+Robotnicy dostarczają do roju żywność potrzebną do wychowania nowych robotników, odkrywców i wojowników. Dostosuj proporcje produkcji, aby uzyskać więcej jednostek danego typu. W miarę rozwoju kolonii zostawiaj dość pszenicy dla gospód.
+[help building hospital summary]
+Leczenie rannych jednostek w szpitalu
+[help building hospital details]
+Ranni żołnierze trafiają tu, aby odpocząć przed powrotem do służby. Umieszczajcie szpitale w zasięgu walki i dbajcie o to, aby wejścia do nich były wolne, aby ranni żołnierze mogli się do nich dostać.
+[help building racetrack summary]
+Szkolenie jednostek w zakresie szybszego biegania
+[help building racetrack details]
+Jednostki szkolą się tutaj, aby szybciej poruszać się po lądzie. Szybciejsi pracownicy spędzają mniej czasu na przenoszeniu zapasów przez mapę, zwłaszcza gdy zasoby znajdują się daleko od budynków, które ich potrzebują.
+[help building swimmingpool summary]
+Naucz jednostki pływać
+[help building swimmingpool details]
+Jednostki lądowe ćwiczą tu przeprawę przez wodę. Lepsze pływanie otwiera drogi do wysp i odległych zasobów. Upewnij się, że twoje jednostki mogą dotrzeć do basenu drogą lądową, aby rozpocząć szkolenie.
+[help building barracks summary]
+Szkolenie wojowników do walki
+[help building barracks details]
+Wojownicy odwiedzają koszary, aby doskonalić swoje umiejętności bojowe. Szkolenie tymczasowo odciąga ich od frontu, więc daj nowym rekrutom czas na trening, zanim wyślesz ich do walki.
+[help building school summary]
+Szkolenie pracowników w zakresie budowy i modernizacji
+[help building school details]
+Pracownicy uczą się tutaj, aby doskonalić swoje umiejętności budowlane. Jeśli modernizacja wymaga materiałów, ale brakuje wykwalifikowanych pracowników, sprawdź poziom swojej szkoły i daj pracownikom czas na przeszkolenie.
+[help building defencetower summary]
+Ogień w pobliskich wrogach
+[help building defencetower details]
+Wieża atakuje wrogie jednostki i budynki w zasięgu. Umieść ją w miejscu, w którym wrogowie zbliżają się do Twojej kolonii i zapewnij robotnikom dostęp do uzupełniania amunicji podczas walki.
+[help building explorationflag summary]
+Wyślij odkrywców na zwiad terenu
+[help building explorationflag details]
+Umieść tę flagę w miejscu, w którym potrzebujesz widoczności. Ustaw liczbę odkrywców, których chcesz przyciągnąć, i zasięg, jaki mogą pokonać. Wymagaj limitów ataków naziemnych, na które odkrywcy mogą odpowiedzieć.
+[help building warflag summary]
+Zbierz wojowników wokół flagi
+[help building warflag details]
+Umieść flagę wojenną w pobliżu zagrożonego budynku lub pozycji wroga. Wybierz, ilu wojowników chcesz przyciągnąć, a następnie dostosuj promień, aby ich skoncentrować lub objąć większy obszar.
+[help building clearingflag summary]
+Wyczyść wybrane zasoby wokół flagi
+[help building clearingflag details]
+Wybierz zasoby, które pracownicy powinni usunąć w promieniu flagi. Użyj małego promienia w pobliżu cennych materiałów, aby pracownicy mogli oczyścić plac budowy, pozostawiając pobliskie zasoby nienaruszone.
+[help building stonewall summary]
+Zablokuj drogi naziemne za pomocą ścian
+[help building stonewall details]
+Zbuduj mur, aby przekierować jednostki naziemne lub zawęzić drogę do swojej kolonii. Zostaw luki dla swoich robotników i upewnij się, że wejścia do pobliskich budynków pozostają dostępne.
+[help building market summary]
+Wymiana towarów z innymi koloniami
+[help building market details]
+Rynki pozwalają koloniom wymieniać się owocami. Przed rozpoczęciem handlu sprawdź, co jest dostępne w Twojej kolonii i czego potrzebuje. Ilość materiałów, jaką może obsłużyć rynek, zależy od zasad dopasowania.
+[help unit worker summary]
+Zbieraj zapasy i buduj budynki
+[help unit worker details]
+Pracownicy wybierają zadania spośród próśb o budowę i flag. Jeśli zadanie czeka, sprawdź trasę, wymagane umiejętności i konkurujące zadania, zanim poprosisz rój o więcej pracowników.
+[help unit warrior summary]
+Broń terytorium i atakuj wrogów
+[help unit warrior details]
+Wojownicy walczą z pobliskimi wrogami i odpowiadają na flagi wojenne. Przed wysłaniem ich do ataku należy sprawdzić ich wyszkolenie i stan zdrowia. Ranni wojownicy mogą opuścić front, aby szukać pomocy medycznej.
+[help unit explorer summary]
+Zwiad terenu z powietrza
+[help unit explorer details]
+Odkrywcy przelatują nad przeszkodami, aby odkryć mapę. Umieść flagę eksploracji, aby utrzymać ich w pobliżu określonego obszaru. Sprawdź ich umiejętności, zanim poprosisz odkrywców o atak naziemny.
+[help unit summary]
+Sprawdź bieżącą aktywność jednostki
+[help unit details]
+Sprawdź stan zdrowia, wyżywienie i aktualne zadanie jednostki, aby dowiedzieć się, dlaczego opuściła ona pracę. Jednostki same wybierają zadania w odpowiedzi na prośby o budowę i flagi.
+[help resources summary]
+Sprawdź pozostałe lokalne zapasy
+[help resources details]
+Każdy materiał wskazuje, ile go pozostało i ile płytka może pomieścić. Znak nieskończoności oznacza, że zbieranie go nie wyczerpuje. Sprawdź pobliskie zapasy przed rozszerzeniem produkcji.
+[help counter worker-count summary]
+Bilans i łączna liczba robotników
+[help counter worker-count details]
+Pierwsza liczba to liczba wolnych robotników pomniejszona o liczbę robotników, których jeszcze potrzeba. Wartość ujemna oznacza, że zadania czekają na wykonanie. Druga liczba obejmuje wszystkich żyjących robotników kolonii.
+[help counter explorer-count summary]
+Dostępni i wszyscy odkrywcy
+[help counter explorer-count details]
+Pierwsza liczba oznacza dostępnych eksploratorów. Druga obejmuje eksploratorów już przypisanych. Jeśli żaden nie jest wolny, zmniejsz liczbę żądań przy innych flagach lub zwiększ produkcję eksploratorów w roju.
+[help counter warrior-count summary]
+Dostępni i wszyscy wojownicy
+[help counter warrior-count details]
+Pierwsza liczba oznacza dostępnych wojowników. Druga liczba oznacza wszystkich żyjących wojowników. Sprawdź istniejące flagi wojenne i ranne jednostki przed wezwaniem posiłków na nowy front.
+[help counter prestige summary]
+Śledź prestiż zaawansowanych budynków
+[help counter prestige details]
+Twoje najbardziej zaawansowane budynki zyskują prestiż. W meczu z celem prestiżowym porównaj swój wynik z wynikami innych kolonii i sprawdź pozostałe wymagania w statystykach.
+[help counter win-chance summary]
+Oszacuj swoje szanse na wygraną
+[help counter win-chance details]
+Ten procent szacuje prawdopodobny wynik na podstawie zarejestrowanych statystyk meczu. Model nie widzi Twoich planów ani wszystkich przewag taktycznych. Obserwuj, jak zmienia się szacunek w miarę rozwoju meczu.
+[help counter converted-in summary]
+Policz jednostki dołączające do Twojej kolonii
+[help counter converted-in details]
+Te jednostki zmieniły przynależność do twojej kolonii. Lepsze posiłki mogą przyciągnąć jednostki z innych kolonii. Porównaj tę liczbę z liczbą odejść, aby sprawdzić, czy konwersje zwiększają twoją populację.
+[help counter converted-out summary]
+Policz jednostki opuszczające Twoją kolonię
+[help counter converted-out details]
+Te jednostki przeniosły się do innej kolonii. Jeśli liczba odejść nadal rośnie, sprawdź, czy w twoich gospodach jest jedzenie, czy jednostki mogą do nich dotrzeć i jakie owoce oferują inne kolonie.
+[help counter converted-pair summary]
+Porównaj jednostki zdobyte i utracone
+[help counter converted-pair details]
+Dwa liczniki pokazują jednostki dołączające i odchodzące poprzez konwersję. Lepsze posiłki mogą skłonić jednostki do zmiany stron. Sprawdź swoje gospody i zapasy owoców, jeśli liczba odjazdów przewyższa liczbę przyjazdów.
+[help counter rate summary]
+Sprawdź liczbę kroków symulacji na sekundę
+[help counter rate details]
+Pokazuje, ile kroków gra przetwarza na sekundę. Jeśli tempo spada, jednostki i prace budowlane postępują wolniej, nawet gdy ekran nadal wygląda płynnie.
+[help counter population summary]
+Policz wszystkie jednostki mieszkalne
+[help counter population details]
+Ta liczba obejmuje robotników, wojowników i odkrywców. Porównaj ją z liczbą osób poszukujących pożywienia, aby sprawdzić, czy twoje gospody nadążają za rosnącą kolonią.
+[help counter buildings summary]
+Policz budynki w swojej kolonii
+[help counter buildings details]
+Użyj tej sumy, aby śledzić wielkość swojej osady. Otwórz Statystyki, aby zobaczyć podział według typu budynku i zobaczyć, jak budowa i straty wpłynęły na jej wielkość.
+[help counter food summary]
+Porównaj zapasy żywności z pojemnością
+[help counter food details]
+Pierwsza liczba pokazuje zapasy żywności, a druga, ile się zmieści. Jeśli zapasy pozostają niskie, a jednostki głodują, sprawdź zapasy pszenicy i trasy dostaw.
+[help counter hungry summary]
+Policz jednostki potrzebujące pożywienia
+[help counter hungry details]
+Głodne jednostki opuszczają swoje zadania, by znaleźć pożywienie. Jeśli liczba ta utrzymuje się na wysokim poziomie, sprawdź, czy twoje gospody są dostępne, mają wystarczająco dużo miejsca i pszenicy.
+[help counter hurt summary]
+Policz jednostki wymagające leczenia
+[help counter hurt details]
+Ranne jednostki mogą opuścić swoje zadania, aby się zregenerować. Rosnąca liczba żołnierzy podczas walki to powód do sprawdzenia pojemności szpitali i drogi powrotnej z frontu.
+[help counter attack summary]
+Oszacuj siłę bojową swoich wojowników
+[help counter attack details]
+Ten wynik odzwierciedla siłę i szybkość ataku Twoich wojowników. Porównaj go z liczbą wojowników, aby sprawdzić, jak trening wpływa na siłę bojową Twojej kolonii.
+[help counter defence summary]
+Oszacuj siłę ognia swoich wież
+[help counter defence details]
+Ten wynik uwzględnia siłę ognia twoich wież obronnych. Sprawdź również ich rozmieszczenie i amunicję, ponieważ nawet silne wieże chronią tylko cele znajdujące się w zasięgu.
+[help speed summary]
+Zmień prędkość symulacji
+[help speed details]
+Wybierz tempo rozgrywki. Zwolnij, aby złożyć kilka zamówień podczas walki, lub przyspiesz, gdy robotnicy budują. Szybsze tempo pozostawia mniej czasu na reakcję.
+[help menu summary]
+Otwórz menu meczu
+[help menu details]
+Wróć do gry, zmień ustawienia lub opuść mecz. Dostępne opcje zależą od tego, czy grasz lokalnie, online, czy oglądasz powtórkę.
+[help objectives summary]
+Sprawdź cele scenariusza
+[help objectives details]
+Przeanalizuj, co scenariusz wymaga od Ciebie osiągnięcia. Jeśli kolejny krok jest niejasny, porównaj cele z najnowszymi instrukcjami i sprawdź, które cele pozostały niedokończone.
+[help alliance summary]
+Przejrzyj sojuszników i udostępnione informacje
+[help alliance details]
+Sprawdź swoje relacje z innymi zespołami i informacje, którymi się dzielisz. Sprawdź ustawienia widzenia i czatu przed koordynacją ataku lub udostępnieniem szczegółów dotyczących swojej kolonii.
+[help buildings summary]
+Wybierz budynek do umieszczenia
+[help buildings details]
+Wybierz budynek, a następnie wskaż puste miejsce na mapie. Sprawdź pobliskie zasoby i zostaw pracownikom drogę do miejsca budowy z materiałami.
+[help flags summary]
+Kieruj jednostkami i oznaczaj obszary
+[help flags details]
+Umieść flagi, aby przyciągnąć jednostki do lokalizacji lub pomaluj obszary, aby określić ich zachowanie. Wybierz istniejącą flagę, aby zmienić jej przypisanie i zasięg.
+[help statistics summary]
+Porównaj statystyki kolonii na przestrzeni czasu
+[help statistics details]
+Wybierz miarę, aby zobaczyć, jak zmieniła się Twoja kolonia. Porównaj powiązane trendy, takie jak populacja i zapasy żywności, aby dowiedzieć się, kiedy rozpoczął się niedobór.
+[help graphs summary]
+Przeglądaj trendy i nakładki map
+[help graphs details]
+Sprawdź, jak radzi sobie kolonia i włącz nakładkę mapy, aby zlokalizować problemy. Na przykład użyj nakładki głodu, aby znaleźć jednostki znajdujące się daleko od pożywienia.
+[help tools summary]
+Otwórz narzędzia i statystyki mapy
+[help tools details]
+Wybierz nakładkę, aby wyróżnić problemy, sprawdzić statystyki kolonii lub przejrzeć wiadomości. Przytrzymaj minimapę, aby ją powiększyć, gdy potrzebujesz szerszego widoku akcji.
+[help event summary]
+Znajdź to wydarzenie na mapie
+[help event details]
+Wybierz powiadomienie, aby przenieść kamerę w miejsce zdarzenia. Powtarzające się zdarzenia mogą pojawiać się razem, dlatego sprawdź licznik, gdy pojawi się kilka alertów jednocześnie.
+[help minimap summary]
+Przesuń kamerę po mapie
+[help minimap details]
+Wybierz lokalizację na minimapie, aby tam zajrzeć. Użyj podglądu, aby przełączać się między swoją kolonią a odległymi jednostkami bez przeciągania po całej mapie.
+[help zoom summary]
+Zmień skalę mapy
+[help zoom details]
+Oddal widok, aby śledzić ruch na kilku frontach. Przybliż widok, aby zbadać zatłoczone wejście do budynku lub umieścić flagę precyzyjnie pomiędzy pobliskimi jednostkami i zasobami.
+[help fit summary]
+Przełączanie między widokiem ogólnym a rzeczywistym rozmiarem
+[help fit details]
+Dopasuj całą mapę do dostępnej przestrzeni, aby zobaczyć odległe kolonie razem. Wróć do normalnej skali, aby przyjrzeć się poszczególnym budynkom i jednostkom.
+[help workers summary]
+Ustaw żądaną liczbę jednostek
+[help workers details]
+Dostosuj liczbę jednostek, które mają tu pracować. Przypisana liczba może być niższa, gdy jednostki są zajęte, w ruchu lub niedostępne. Zmniejsz docelową liczbę jednostek, aby zwolnić je do innych zadań.
+[help priority summary]
+Wybierz prace, do których pracownicy będą potrzebni w pierwszej kolejności
+[help priority details]
+Wyższy priorytet nadaje temu budynkowi pierwszeństwo, gdy kilka prac konkuruje o pracowników. Podnieś go w przypadku pilnych dostaw lub prac budowlanych, a następnie obniż, gdy niedobór minie.
+[help range summary]
+Ustaw promień działania flagi
+[help range details]
+Promień ogranicza odległość, na jaką przydzielone jednostki mogą się oddalić od flagi. Zawęż go, aby skoncentrować działania w jednym miejscu, lub rozszerz, aby objąć pobliskie cele.
+[help production summary]
+Dostosuj miks nowych jednostek
+[help production details]
+Każda liczba to udział w produkcji roju. Dając robotnikom dwa razy więcej niż wojownikom, faworyzujemy dwóch robotników na każdego wojownika. Ustaw udział na zero, aby wykluczyć ten typ.
+[help clear summary]
+Wybierz zasoby do usunięcia
+[help clear details]
+Pracownicy przypisani do tej flagi usuwają wybrane materiały w jej promieniu. Pozostaw cenne materiały niezaznaczone, jeśli chcesz usunąć tylko jeden rodzaj przeszkody.
+[help level summary]
+Wymagany minimalny poziom szkolenia
+[help level details]
+Tylko jednostki z co najmniej takim poziomem wyszkolenia mogą odpowiedzieć na flagę. Obniż wymagania, jeśli zbyt mało jednostek się kwalifikuje, lub wyszkol więcej jednostek przed jej podniesieniem.
+[help bombing summary]
+Wybierz, którzy odkrywcy mogą odpowiedzieć
+[help bombing details]
+Zezwól każdemu odkrywcy na zwiad lub wymagaj od niego, aby był zdolny do atakowania celów naziemnych. Jeśli flaga nikogo nie przyciągnie, sprawdź, czy któryś z dostępnych odkrywców spełnia to wymaganie.
+[help construction summary]
+Zarządzaj naprawami i ulepszeniami
+[help construction details]
+Napraw uszkodzenia lub ulepsz budynek, gdy akcja jest dostępna. Sprawdź otaczającą przestrzeń, umiejętności pracowników i zapasy, jeśli prace utkną w martwym punkcie. Anulowanie kończy bieżący projekt.
+[help destroy summary]
+Zarządzaj usuwaniem tej struktury
+[help destroy details]
+Rozbiórka usuwa ten budynek lub flagę i zwalnia przypisane do niego jednostki. Najpierw sprawdź, co od niego zależy. W oczekiwaniu na usunięcie, akcja anulowania zatrzymuje rozbiórkę.
+[help cancel summary]
+Anuluj oczekującą akcję
+[help cancel details]
+Odrzuć ten oczekujący wybór i wróć do poprzednich ustawień. Możesz przejrzeć mapę lub dostosować plan przed ponownym rozpoczęciem tej samej czynności.
+[help confirm summary]
+Umieść podgląd na mapie
+[help confirm details]
+Sprawdź położenie i zarys podglądu przed potwierdzeniem. Jeśli umiejscowienie jest zablokowane, przenieś go na wolny teren i zostaw miejsce, aby jednostki mogły się zbliżyć.
+[help placement summary]
+Wybierz miejsce budowy
+[help placement details]
+Przesuń podgląd nad pusty teren, aby sprawdzić, gdzie zmieści się konstrukcja. Przed podjęciem decyzji o lokalizacji pozostaw trasy do zasobów i pobliskich budynków.
+[help zone 0 summary]
+Jednostki naziemne powinny unikać
+[help zone 0 details]
+Oznacz zakazany teren na niebezpiecznej trasie lub w obszarze, który chcesz utrzymać w czystości. Pozostaw wokół niego przejście, aby pracownicy mogli nadal dotrzeć do materiałów.
+[help zone 1 summary]
+Oznacz terytorium, które wojownicy będą strzec
+[help zone 1 details]
+Namaluj podejścia, które mają chronić wojownicy. Zacznij od wejść i ruchliwych tras w pobliżu kolonii, a następnie dostosuj obszar w miarę rozwoju osady.
+[help zone 2 summary]
+Oznacz zasoby do wyczyszczenia
+[help zone 2 details]
+Zamaluj zasoby blokujące drogę lub plac budowy. Robotnicy oczyszczają oznaczony obszar, więc trzymaj pędzel z dala od materiałów, które chcesz zachować.
+[help zone 3 summary]
+Oznacz teren pod uprawę
+[help zone 3 details]
+Pomaluj obszar, na którym chcesz, aby robotnicy uprawiali ziemię. Trzymaj go blisko kolonii i zostaw wolne przejścia do sąsiednich budynków, aby robotnicy mogli do niego dotrzeć.
+[help brush summary]
+Dostosuj sposób malowania terytorium
+[help brush details]
+Wybierz rozmiar pędzla i maluj lub ścieraj ślady, przeciągając je po mapie. Używaj małego pędzla w pobliżu wejść, aby utrzymać przejezdność ważnych szlaków.
+[help pan summary]
+Przesuwaj mapę podczas malowania
+[help pan details]
+Włącz tryb przesuwania, aby przeciągać mapę bez zmiany zaznaczonego obszaru. Wyłącz go, gdy pojawi się kolejna część granicy.
+[help undo summary]
+Odwróć ostatnie pociągnięcie pędzla
+[help undo details]
+Cofnij ostatnią kreskę, jeśli przekroczyła granicę lub zakryła zbyt duży obszar. Spróbuj użyć mniejszego pędzla, malując ponownie w pobliżu budynków lub ścieżek.
+[help done summary]
+Zakończ oznaczanie tego obszaru
+[help done details]
+Odłóż pędzel i wróć do palety. Namalowane znaki pozostaną na mapie. Wybierz ponownie narzędzie do rysowania obszarów, aby je rozszerzyć lub usunąć.
+[help normal summary]
+Ukryj aktywną nakładkę mapy
+[help normal details]
+Po sprawdzeniu problemu wróć do standardowych kolorów mapy. Ukrycie nakładki pozwala zachować kolejność rozkazów i ułatwia rozróżnienie kolorów terenu i jednostek.
+[help starving summary]
+Zlokalizuj głodne jednostki na mapie
+[help starving details]
+Szukaj skupisk głodnych jednostek. Jeśli ten sam obszar pozostaje podświetlony, sprawdź drogi do najbliższych gospód, zapasy żywności i dostępną przestrzeń.
+[help damaged summary]
+Zlokalizuj ranne jednostki na mapie
+[help damaged details]
+Szukaj grup rannych jednostek w pobliżu miejsca walki. Sprawdź, czy mogą dotrzeć do szpitala i czy w pobliżu tej części mapy nie potrzeba więcej miejsc do leczenia.
+[help defense summary]
+Sprawdź lokalne zabezpieczenia obronne
+[help defense details]
+Zaznacz obszary bronione, aby szukać luk wokół swojej kolonii. Porównaj zasięg ze ścieżkami, którymi mogą podążać wrogowie, zanim zdecydujesz, gdzie zbudować kolejną wieżę.
+[help fertility summary]
+Znajdź żyzny grunt na mapie
+[help fertility details]
+Użyj cieniowania, aby porównać warunki wzrostu na mapie. Sprawdź pobliskie zasoby i odległość, jaką muszą pokonać robotnicy, zanim zdecydujesz, gdzie rozszerzyć swoją kolonię.
+[help bars summary]
+Pokaż zapasy żywności i zdrowia
+[help bars details]
+Wyświetlaj paski obok jednostek, aby śledzić obrażenia i poziom głodu podczas śledzenia akcji. Ukryj je ponownie, gdy zatłoczone grupy utrudniają dostrzeżenie terenu.
+[help history summary]
+Przeczytaj wcześniejsze wiadomości o meczu
+[help history details]
+Przejrzyj powiadomienia z czatu i gry, które przegapiłeś, szukając ich gdzie indziej. Sprawdź najnowsze wpisy, aby znaleźć prośby od sojuszników lub alerty o wydarzeniach w Twojej kolonii.
+[help mark summary]
+Wskaż lokalizację sojusznikom
+[help mark details]
+Wybierz punkt na mapie, aby zwrócić na niego uwagę sojuszników. Użyj czatu, aby wyjaśnić, czy potrzebujesz posiłków, czy zauważyłeś zagrożenie.
+[help chat summary]
+Napisz wiadomość do innych graczy
+[help chat details]
+Otwórz pole wiadomości, aby koordynować działania z innymi graczami. Sprawdź, kto może otrzymywać Twoje wiadomości, zanim udostępnisz miejsce zbiórki lub szczegóły dotyczące swojej kolonii.
+[help replay play summary]
+Wznów normalne odtwarzanie powtórki
+[help replay play details]
+Kontynuuj oglądanie nagranego meczu w normalnej prędkości. Śledź akcję na bieżąco i ponownie zatrzymaj, gdy chcesz sprawdzić konkretną decyzję.
+[help replay pause summary]
+Wstrzymaj nagrany mecz
+[help replay pause details]
+Zatrzymaj odtwarzanie w tym momencie, aby sprawdzić pozycje lub porównać drużyny. Użyj przycisku Odtwórz, gdy będziesz gotowy ponownie śledzić akcję.
+[help replay fast-forward summary]
+Obejrzyj powtórkę szybciej
+[help replay fast-forward details]
+Przewiń ciche fragmenty nagrania, aby dotrzeć do bitwy lub ekspansji. Wróć do normalnego odtwarzania, jeśli chcesz dokładnie śledzić poszczególne ruchy.
+[help progress summary]
+Sprawdź postęp poprzez powtórkę
+[help progress details]
+Porównaj aktualną pozycję z długością nagrania. Użyj przycisków odtwarzania, aby zwolnić w kluczowych momentach lub szybciej przewijać ciche fragmenty.
+[help spectator summary]
+Wybierz, co chcesz obejrzeć
+[help spectator details]
+Wybierz drużynę, którą chcesz śledzić, i zdecyduj, które części mapy chcesz odsłonić. Zmień widoczność flag i obszarów, aby sprawdzić rozkazy dotyczące ruchu jednostek.
+[help spectator fog summary]
+Pokaż granice widzenia
+[help spectator fog details]
+Włącz mgłę, aby zobaczyć, gdzie wybranej drużynie brakuje informacji. Wyłącz ją, aby uzyskać szerszy obraz ruchów wroga i zagrożeń poza zasięgiem wzroku tej drużyny.
+[help spectator vision summary]
+Połącz pola widzenia zespołów
+[help spectator vision details]
+Pokaż, co wszystkie drużyny widzą razem. Przełącz się z powrotem na jedną drużynę, aby sprawdzić, co wiedziała o ruchu swoich jednostek lub o zbliżającym się przeciwniku.
+[help spectator areas summary]
+Pokaż zaznaczone obszary na mapie
+[help spectator areas details]
+Odsłoń namalowane rozkazy, aby zrozumieć, dlaczego jednostki unikają pewnych tras lub koncentrują się na oczyszczaniu i ochronie danego obszaru. Ukryj oznaczenia, aby mieć niezakłócony widok.
+[help spectator flags summary]
+Pokaż flagi na mapie
+[help spectator flags details]
+Wyświetlaj flagi, aby zobaczyć, dokąd drużyny skierowały swoje jednostki. Ukryj je ponownie, aby śledzić ruch w zatłoczonej części mapy bez zasłaniania terenu.
+[help team summary]
+Śledź perspektywę tego zespołu
+[help team details]
+Wybierz kolonię, której informacje chcesz sprawdzić. Z włączoną mgłą i wyłączoną widocznością łączoną możesz śledzić mecz, korzystając z pola widzenia tej drużyny.
+[help message summary]
+Rozwiń lub zwiń instrukcje scenariusza
+[help message details]
+Otwórz pełną wiadomość, aby zapoznać się z aktualnymi instrukcjami. Złóż ją, gdy potrzebujesz więcej miejsca, aby widzieć mapę podczas wykonywania zadania.
+[help continue summary]
+Przejdź dalej po tych instrukcjach
+[help continue details]
+Zanim przejdziesz dalej, dokończ czytanie bieżącej wiadomości. Scenariusz może się rozwinąć po jej zatwierdzeniu, więc poświęć chwilę na sprawdzenie wszystkich wspomnianych w niej lokalizacji i celów.
+[help close summary]
+Zamknij ten panel
+[help close details]
+Wróć do mapy po zapoznaniu się z informacjami. Zamknięcie panelu pozostawia istniejące rozkazy w mocy, dzięki czemu jednostki mogą kontynuować wykonywanie przypisanych zadań.
+[help custom summary]
+Skonfiguruj niestandardowe dopasowanie
+[help custom details]
+Wybierz mapę, dodaj przeciwników i dostosuj zasady przed rozpoczęciem gry. Zacznij od małej mapy i jednego przeciwnika, aby wypróbować nową strategię.
+[help campaign summary]
+Zagraj w serię misji
+[help campaign details]
+Wybierz kampanię i otwórz dostępną misję, aby zobaczyć jej cele. Wróć tutaj po zwycięstwie, aby sprawdzić swoje postępy i wybrać kolejne wyzwanie.
+[help load summary]
+Wznów zapisaną grę
+[help load details]
+Wybierz zapisany mecz, aby kontynuować od momentu jego zarejestrowania. Sprawdź mapę i zapisz nazwę przed wczytaniem, aby powrócić do docelowej kolonii.
+[help tutorial summary]
+Naucz się zarządzać kolonią
+[help tutorial details]
+Przećwicz lekcje z przewodnikiem dotyczące budowania, karmienia jednostek i wydawania rozkazów. Podążaj za aktualnym celem na mapie i korzystaj ze wskazówek z lekcji, gdy utkniesz.
+[help online summary]
+Graj przez internet
+[help online details]
+Otwórz lobby online, aby znaleźć innych graczy i dołączyć do meczu. Sprawdź mapę, drużyny i zasady gry w pokoju, zanim zaznaczysz swoją gotowość.
+[help lan summary]
+Graj w sieci lokalnej
+[help lan details]
+Zorganizuj mecz lub dołącz do niego w tej samej sieci lokalnej. Jeśli gra znajomego się nie pojawia, sprawdź, czy oba urządzenia są podłączone do tej samej sieci.
+[help settings summary]
+Dostosuj grę do swojego urządzenia
+[help settings details]
+Zmień układ, rozmiar tekstu, grafikę, dźwięk i sterowanie. Wypróbuj większy rozmiar tekstu w przypadku trudnych do odczytania etykiet lub układ dotykowy w przypadku większych elementów na małym ekranie.
+[help editor summary]
+Utwórz lub zmień mapę
+[help editor details]
+Rozpocznij nową mapę lub otwórz istniejącą, aby kształtować teren, rozmieszczać zasoby i ustalać pozycje startowe. Zapisz osobną kopię przed eksperymentowaniem z ulubioną mapą.
+[help credits summary]
+Poznaj ludzi stojących za Globulation 2
+[help credits details]
+Przejrzyj podziękowania dla osób, które przyczyniły się do powstania gry – od programowania i grafiki po muzykę i tłumaczenia. Po zakończeniu wróć do menu głównego.
+[help quit summary]
+Zamknij Globulację 2
+[help quit details]
+Wyjdź z gry po jej zakończeniu. Aby kontynuować poprzednią kolonię następnym razem, otwórz ekran ładowania i wybierz zapis, który chcesz wznowić.
+[help report summary]
+Zgłoś problem z grą
+[help report details]
+Opisz, co się stało, czego się spodziewałeś i jakie kroki doprowadziły do problemu. Jeśli element sterujący był trudno dostępny, uwzględnij układ i urządzenie, którego użyłeś.
+[help more summary]
+Znajdź dodatkowe opcje menu
+[help more details]
+Otwórz resztę menu głównego, aby uzyskać dostęp do dodatkowych sposobów gry, narzędzi do edycji i linków społecznościowych. Wróć na pierwszą stronę, aby uzyskać dostęp do głównych opcji gry.
+[help save summary]
+Zapisz aktualny mecz
+[help save details]
+Zapisz kopię meczu w tym momencie, aby móc do niego wrócić później. Wybierz unikalną nazwę, aby zachować również wcześniejszy zapis.
+[help load replay summary]
+Otwórz nagrany mecz
+[help load replay details]
+Wybierz powtórkę, aby obejrzeć mecz od początku. Użyj przycisków odtwarzania, aby wstrzymać grę w momencie podjęcia decyzji lub pominąć przerwy w grze.
+[help options summary]
+Dostosuj opcje podczas gry
+[help options details]
+Otwórz opcje rozgrywki, aby zmienić preferencje podczas gry. Skorzystaj z pełnego ekranu ustawień, aby uzyskać więcej opcji dotyczących grafiki, układu i sterowania grą.
+[help telemetry summary]
+Sprawdź decyzje graczy komputerowych
+[help telemetry details]
+Przejrzyj informacje o działaniach graczy sterowanych komputerowo. Porównaj ich priorytety z budynkami i jednostkami na mapie, aby zrozumieć, dlaczego podjęli daną akcję.
+[help hive summary]
+Wydaj rozkazy dowódcy
+[help hive details]
+Opisz zadanie dla swojej kolonii lub przejrzyj istniejące polecenia stałe. Możesz wstrzymywać lub anulować polecenia stałe pojedynczo i zmieniać skróty klawiszowe dowódców w menu sterowania.
+[help pause summary]
+Wstrzymaj lub wznów działanie
+[help pause details]
+Zatrzymaj akcję, aby przeanalizować sytuację, lub wznów ją, gdy będziesz gotowy. W meczu sieciowym sprawdź dostępne przerwy, zanim zdecydujesz się na przerwę.
+[help restart summary]
+Zacznij tę lekcję od nowa
+[help restart details]
+Wróć na początek bieżącej lekcji, aby powtórzyć instrukcje i ponownie przećwiczyć kroki. Postępy w bieżącej próbie zostaną utracone.
+[help leave summary]
+Opuść bieżący mecz
+[help leave details]
+Przed wyjściem sprawdź potwierdzenie. Najpierw zapisz grę lokalną, jeśli chcesz kontynuować później. Inni gracze mogą kontynuować grę po opuszczeniu przez Ciebie rozgrywki online.
+[help return summary]
+Powrót do mapy
+[help return details]
+Zamknij menu meczu i wróć do bieżącej gry lub powtórki. Sprawdź wskaźnik pauzy, jeśli oczekiwałeś kontynuacji gry, a nic się nie dzieje.
+[help share A summary]
+Ustaw swój sojusz z tą drużyną
+[help share A details]
+Wybierz, czy Twoja kolonia będzie traktować tę drużynę jako sojusznika. Sprawdź intencje drugiej drużyny, zanim zdecydujesz się na współpracę, i przejrzyj oddzielne opcje widzenia i czatu.
+[help share V summary]
+Podziel się wizją mapy z tym zespołem
+[help share V details]
+Pozwól tej drużynie widzieć to, co widzi twoja kolonia. Wspólna wizja pomaga koordynować ataki i obronę, ale może również ujawnić pozycje twoich jednostek.
+[help share fV summary]
+Udostępnij temu zespołowi informacje o żywności
+[help share fV details]
+Daj temu zespołowi dostęp do punktów gastronomicznych, aby jego jednostki mogły znaleźć miejsca do jedzenia. Sprawdź zapasy pszenicy, zanim udostępnisz posiłki kolejnym gościom.
+[help share mV summary]
+Udostępnij temu zespołowi informacje rynkowe
+[help share mV details]
+Pozwól temu zespołowi zobaczyć Twoje rynki, aby pomóc w organizacji wymian. Sprawdź, jakimi towarami chcesz handlować i czy pracownicy mają dostęp do odpowiednich rynków.
+[help share C summary]
+Dodaj ten zespół do czatu
+[help share C details]
+Wybierz, czy ta drużyna ma otrzymywać Twoje wiadomości. Przejrzyj wybrane drużyny, zanim wyślesz plany ataku lub poprosisz sojuszników o obronę konkretnego miejsca.
+[help setting graphics.artwork summary]
+Wybierz poziom szczegółowości grafiki
+[help setting graphics.artwork details]
+Grafika w wyższej rozdzielczości pokazuje więcej szczegółów po powiększeniu. Wybierz oryginalną grafikę, aby zmniejszyć obciążenie urządzenia. Zmiana zostanie zastosowana po następnym otwarciu gry lub edytora.
+[help setting graphics.artwork.keep summary]
+Zachowaj oryginalne dzieło sztuki
+[help setting graphics.artwork.keep details]
+Użyj oryginalnych sprite'ów w przyszłych grach, zamiast automatycznie zwiększać poziom detali. Wybierz tę opcję, jeśli gra stała się płynniejsza po przełączeniu na oryginalną grafikę.
+[help setting display.mode summary]
+Przełączanie między oknem a pełnym ekranem
+[help setting display.mode details]
+Użyj okna, aby inne aplikacje były widoczne lub wypełnij ekran, aby mapa miała więcej miejsca. Dostosuj skalę interfejsu osobno, jeśli elementy sterujące wydają się zbyt małe.
+[help setting display.uiscale summary]
+Zmień rozmiar całego interfejsu
+[help setting display.uiscale details]
+Zwiększ skalę, aby ułatwić odczyt i wybór elementów sterujących. Mniejsze skale pozostawiają więcej miejsca na mapę. Użyj rozmiaru tekstu, aby powiększyć samą czcionkę.
+[help setting graphics.skins summary]
+Pokaż niestandardowe wyglądy kolonii
+[help setting graphics.skins details]
+Wyświetlaj skórki kolonii wybrane przez graczy dla swoich jednostek i budynków. Wyłącz tę opcję na swoim urządzeniu, aby korzystać ze znanych, klasycznych grafik i barw drużynowych.
+[help setting graphics.clouds summary]
+Pokaż chmury na mapie
+[help setting graphics.clouds details]
+Narysuj chmury nad terenem. Wyłącz je, aby uzyskać lepszy widok na małe jednostki i zasoby. Cienie chmur mają swoje własne ustawienia, jeśli chcesz je zachować.
+[help setting graphics.shadows summary]
+Pokaż cienie chmur na terenie
+[help setting graphics.shadows details]
+Wyświetlaj plamy cienia na ziemi, gdy nad nami przesuwają się chmury. Możesz je ukryć, jeśli utrudniają odczytanie kolorów mapy lub nakładek.
+[help setting graphics.particles summary]
+Pokaż efekty dymu i budynków
+[help setting graphics.particles details]
+Wyświetlaj drobne efekty, takie jak dym wokół budynków. Wyłącz je, aby zmniejszyć wizualny bałagan w dużych miejscowościach lub jeśli wyświetlacz zwalnia w pobliżu zatłoczonych budynków.
+[help setting graphics.magic summary]
+Wybierz wygląd zaklęć
+[help setting graphics.magic details]
+Pełne efekty ożywiają magię podczas walki. Wybierz proste efekty, jeśli animacja rozprasza lub utrudnia śledzenie walki. Nadal będziesz widzieć, kiedy rzucisz zaklęcie.
+[help setting graphics.torus summary]
+Przełącz automatycznie na widok torusa
+[help setting graphics.torus details]
+Mapa zawija się na krawędziach. Ten widok pomaga pokazać, jak przeciwległe strony łączą się podczas oddalania. Twój renderer musi obsługiwać tę funkcję, aby wybór został uwzględniony.
+[help setting display.menutheme summary]
+Zmień kolory menu i lobby
+[help setting display.menutheme details]
+Wybierz kolory i tło używane w menu, pokojach wieloosobowych i wynikach. Jeśli etykiety zlewają się z tłem, wypróbuj inny motyw. Dialogi meczowe mają osobny motyw.
+[help setting display.gametheme summary]
+Zmiana kolorów podczas gry
+[help setting display.gametheme details]
+Wybierz kolory używane w dialogach i elementach sterowania dotykowego w grach i edytorze. Wypróbuj motyw, który wyróżnia się na tle terenu, na którym najczęściej grasz.
+[help setting graphics.panels summary]
+Wybierz panele pełne lub półprzezroczyste
+[help setting graphics.panels details]
+Przezroczyste panele pozwalają zobaczyć część mapy za elementami sterującymi. Wybierz panele nieprzezroczyste, jeśli ruchome jednostki lub wzorzysty teren utrudniają czytanie tekstu.
+[help setting display.textsize summary]
+Powiększ tekst niezależnie od powiększenia mapy
+[help setting display.textsize details]
+Zwiększ rozmiar liter w całym interfejsie. Większy tekst może zawijać się do większej liczby wierszy, przez co niektóre panele mogą wymagać przewijania. Mapa pozostaje w tej samej skali.
+[help setting display.presentation summary]
+Wybierz układ interfejsu
+[help setting display.presentation details]
+Wybierz układ dopasowany do Twojego ekranu i metody wprowadzania danych. Układy w telefonach pozwalają na wygodne korzystanie z częstych czynności, podczas gdy na większych ekranach więcej elementów sterujących jest widocznych obok mapy.
+[help setting graphics.fps summary]
+Ustaw docelową liczbę klatek na sekundę
+[help setting graphics.fps details]
+Wyższa liczba klatek na sekundę może sprawić, że przewijanie i animacje będą płynniejsze, ale zużywają więcej energii. Obniż cel, aby oszczędzać baterię. Prędkość gry wpływa na szybkość postępu meczu.
+[help setting graphics.paths summary]
+Zmień wygląd linii ścieżki
+[help setting graphics.paths details]
+Linie ciągłe wyróżniają się na tle ruchliwego terenu. Linie półprzezroczyste pozostawiają więcej widocznej części mapy pod spodem, co może być pomocne, gdy wiele tras przebiega przez ten sam obszar.
+[help setting graphics.indicators summary]
+Wygładź krawędzie pasków postępu
+[help setting graphics.indicators details]
+Zmiękcz ruchome krawędzie, gdy wskaźniki się wypełniają lub opróżniają. Wyłącz wygładzanie, jeśli wolisz twardsze krawędzie podczas sprawdzania kilku małych pasków przy niskiej rozdzielczości ekranu.
+[help setting graphics.animation summary]
+Animuj dekoracyjną grafikę interfejsu
+[help setting graphics.animation details]
+Zezwól na ruch w elementach dekoracyjnych, takich jak grafika zwycięstwa. Wyłącz tę opcję, aby po meczu wyświetlić nieruchomy obraz. Ograniczenie ruchu może również wyłączyć tę animację.
+[help setting graphics.zoomdetail summary]
+Dostosuj szczegóły do powiększenia mapy
+[help setting graphics.zoomdetail details]
+Uprość jednostki, teren, strefy i wskaźniki, oddalając widok, aby zachować czytelność przeglądu. Przybliż widok, aby wyraźniej zobaczyć poszczególne jednostki i pobliskie obiekty.
+[help setting graphics.unitmotion summary]
+Płynne poruszanie się między krokami gry
+[help setting graphics.unitmotion details]
+Narysuj pozycje pośrednie między krokami symulacji, aby jednostki wydawały się poruszać w sposób ciągły. Wyłącz tę opcję, aby zobaczyć ruch w oddzielnych krokach lub zredukować ilość pracy rysunkowej na wolniejszym urządzeniu.
+[help setting graphics.smoothfog summary]
+Zmiany widoczności mapy
+[help setting graphics.smoothfog details]
+Stopniowo zanikaj, gdy jednostki odkrywają lub tracą z oczu teren. Wyłącz tę opcję, aby uzyskać natychmiastową zmianę obrazu, gdy granica eksplorowanego terytorium się przesunie.
+[help setting graphics.renderer summary]
+Wybierz sposób, w jaki gra rysuje klatki
+[help setting graphics.renderer details]
+Wybierz renderer obsługiwany przez Twoje urządzenie. Zmiana zostanie wprowadzona po następnej ukończonej klatce, dzięki czemu będziesz mógł porównać wygląd mapy w trakcie dopasowywania.
+[help setting display.zoomdrag summary]
+Powiększanie jednym palcem
+[help setting display.zoomdrag details]
+Kliknij mapę dwukrotnie i przytrzymaj palec przy drugim dotknięciu. Przeciągnij, aby zmienić skalę, a następnie unieś palec, gdy widok będzie odpowiedni.
+[help setting display.thumb summary]
+Przesuń elementy sterujące w kierunku preferowanej ręki
+[help setting display.thumb details]
+Wybierz dolny róg, najbliższy kciukowi, którego używasz do wykonywania typowych czynności. W układzie telefonu elementy sterujące znajdują się po tej stronie, aby ograniczyć konieczność sięgania po ekran.
+[help setting audio.mute summary]
+Cisza, muzyka i głosy
+[help setting audio.mute details]
+Wyłącz dźwięk w grze bez utraty preferowanego poziomu głośności. Wyłącz wyciszenie, aby ponownie usłyszeć poprzedni miks lub dostosuj muzykę i głos osobno.
+[help setting audio.set summary]
+Wybierz muzykę na każdy mecz
+[help setting audio.set details]
+Wybierz ścieżkę dźwiękową, której chcesz słuchać podczas gry. Wybierz losowy wybór, aby urozmaicić rozgrywkę. Dostępne opcje zależą od zainstalowanych zestawów muzycznych.
+[help setting audio.music summary]
+Dostosuj głośność muzyki
+[help setting audio.music details]
+Podnieś lub zmniejsz głośność ścieżki dźwiękowej niezależnie od głosów. Jeśli podczas meczu trudno usłyszeć komunikaty, najpierw obniż głośność muzyki i sprawdź, czy dźwięk nie jest wyciszony.
+[help setting audio.voice summary]
+Dostosuj głośność głosu
+[help setting audio.voice details]
+Ustaw głośność głosów w stosunku do ścieżki dźwiękowej. Zwiększ lub zmniejsz głośność muzyki, jeśli podczas meczu trudno usłyszeć mowę.
+[help setting audio.library summary]
+Zarządzaj dostępnymi zestawami muzycznymi
+[help setting audio.library details]
+Przeglądaj ścieżki dźwiękowe dostępne na tym urządzeniu, instaluj dodatkowe zestawy lub importuj muzykę. Wróć do ustawień muzyki, aby wybrać zestaw, który będzie odtwarzany podczas meczu.
+[help setting gameplay.gradientBackend summary]
+Wybierz miejsce, w którym będzie działać wyszukiwanie ścieżek
+[help setting gameplay.gradientBackend details]
+Wybierz procesor, który oblicza mapy używane przez jednostki do wyznaczania tras. Nieobsługiwane zadania przejmuje CPU. Zmiana zacznie obowiązywać od następnego kroku symulacji.
+[help setting gameplay.gradientAlgorithm summary]
+Wybierz sposób obliczania tras
+[help setting gameplay.gradientAlgorithm details]
+Wybierz metodę obliczania odległości na mapie. Każda metoda generuje to samo pole, po którym podążają jednostki, choć czas obliczeń może się różnić w zależności od urządzenia.
+[help setting gameplay.speed summary]
+Wybierz domyślną prędkość gry
+[help setting gameplay.speed details]
+Ustaw tempo upływu czasu symulacji. Wybierz wolniejsze tempo podczas nauki sterowania lub szybsze, aby skrócić czas oczekiwania na budowę i szkolenie jednostek.
+[help setting gameplay.autosave summary]
+Automatycznie zapisuj swoje postępy
+[help setting gameplay.autosave details]
+Zachowaj aktualną kopię gry, zapisując ją mniej więcej co minutę. Stwórz osobny, nazwany zapis, jeśli chcesz później wrócić do konkretnego momentu.
+[help setting player.name summary]
+Wybierz widoczną nazwę gracza
+[help setting player.name details]
+Wpisz nazwę, którą powinni widzieć inni gracze. Naciśnij Enter lub opuść pole, aby natychmiast zapisać. Naciśnij Esc podczas edycji, aby przywrócić poprzednią nazwę.
+[help setting player.language summary]
+Wybierz język interfejsu
+[help setting player.language details]
+Wybierz język menu, sterowania i pomocy w grze. Jeśli nadal brakuje tłumaczenia, możesz zobaczyć wersję angielską.
+[help setting controls.cursor summary]
+Użyj wskaźnika myszy w grze
+[help setting controls.cursor details]
+Wyświetlaj kursor Globulation 2 podczas gry. Wyłącz tę opcję, jeśli wolisz wskaźnik systemowy lub łatwiej jest Ci podążać za nim na mapie.
+[help setting controls.wheel summary]
+Przewijaj menu za pomocą kółka
+[help setting controls.wheel details]
+Włącz przewijanie kółkiem w długich menu i listach ustawień. Kółko nadal powiększa mapę w grze i edytorze, niezależnie od tego ustawienia.
+[help setting buildings.remember summary]
+Możliwość wyboru zadań do wykonania pomiędzy grami
+[help setting buildings.remember details]
+Zapamiętaj, ile jednostek przypisujesz do budynków między meczami. Wyłącz tę opcję, jeśli wolisz zacząć od nowa po zmianie przypisań na danej mapie.
+[help setting hive.enabled summary]
+Włącz skróty do rozkazów dowódcy
+[help setting hive.enabled details]
+Użyj skrótów klawiaturowych, aby przydzielić dowódcy zadanie lub zatrzymać jego działanie bez otwierania menu. Sprawdź powiązania w sekcji Sterowanie, jeśli inny skrót powoduje konflikt.
+[help setting hive.supervision summary]
+Zezwalaj na śledzenie nowych zamówień
+[help setting hive.supervision details]
+Niech dowódca sprawdza nowe rozkazy stałe i w razie potrzeby podejmuje działania następcze. Działania następcze korzystają z kredytów. Rozkazy już wprowadzone mogą być kontynuowane bez dodatkowych kredytów.
+[help setting mcp.enabled summary]
+Zezwól na połączenia z serwerem MCP
+[help setting mcp.enabled details]
+Włącz ten interfejs, jeśli chcesz, aby kompatybilny klient wchodził w interakcję z grą. Sprawdź ustawienia połączenia i pozostaw go wyłączonym, jeśli nie masz klienta, z którym mógłbyś się połączyć.
+[help setting mcp.port summary]
+Ustaw port połączenia serwera
+[help setting mcp.port details]
+Wybierz port, przez który klient MCP będzie łączył się z grą. Wpisz ten sam numer w kliencie. Jeśli port jest już zajęty, wybierz inny.
+[help setting privacy.crashReports summary]
+Automatyczne wysyłanie raportów o awariach
+[help setting privacy.crashReports details]
+Wybierz, czy raport diagnostyczny ma być wysyłany automatycznie po awarii. Przed włączeniem tej opcji zapoznaj się z informacjami zawartymi w raporcie, jeśli chcesz wiedzieć, jakie szczegóły są w nim zawarte.
+[help assignment summary]
+Ustaw żądanie początkowej jednostki
+[help assignment details]
+Wybierz liczbę jednostek, o jaką powinien prosić nowy budynek lub flaga tego typu. Place budowy i gotowe budynki mogą mieć różne potrzeby, dlatego sprawdź wybrany etap.
+[help radius summary]
+Ustaw początkowy promień flagi
+[help radius details]
+Wybierz, jak daleko jednostki mogą się poruszać, umieszczając flagę tego typu po raz pierwszy. Możesz dostosować każdą flagę w trakcie gry, dostosowując ją do terenu.
+[help binding summary]
+Edytuj ten skrót klawiaturowy
+[help binding details]
+Wybierz kombinację klawiszy dla tej akcji. Sprawdź, czy inna komenda już jej używa i wypróbuj nowy skrót w grze lub edytorze, w którym akcja jest stosowana.
+[help rule victory summary]
+Wybierz sposób, w jaki kolonia wygra
+[help rule victory details]
+Pozwól kolonii wygrać poprzez zdobycie prestiżu lub wymagaj podboju. Wybór podboju usuwa warunek zwycięstwa prestiżowego, ale scenariusz nadal może zakończyć się zgodnie z własnym scenariuszem.
+[help rule timeLimit summary]
+Ustal termin zwycięstwa
+[help rule timeLimit details]
+Wybierz, jak długo ma trwać mecz. Po upływie limitu czasu wygrywa kolonia o najwyższym prestiżu. Wyłącz limit czasu, aby grać bez limitu czasowego.
+[help rule winProbability summary]
+Zakończ decydujący mecz przed czasem
+[help rule winProbability details]
+Wybierz próg pewności, aby zakończyć grę przewidywanym wynikiem. Wyższy próg wymaga silniejszej prognozy. Wyłącz tę opcję, aby rozegrać mecz.
+[help rule alliancesChange summary]
+Zezwól na zmianę sojuszy
+[help rule alliancesChange details]
+Włącz dyplomację podczas gry, aby kolonie mogły zmieniać strony lub tworzyć nowe sojusze. Wyłącz ją, aby drużyny pozostały niezmienne od początku.
+[help rule speed summary]
+Ustal tempo gry
+[help rule speed details]
+Zmień szybkość działania całej symulacji, w tym ruchu, budowy i walki. Niższa prędkość daje graczom więcej czasu na reakcję, gdy kilka zdarzeń ma miejsce jednocześnie.
+[help rule revealTerrain summary]
+Pokaż teren od początku
+[help rule revealTerrain details]
+Pokaż wszystkim widok terenu na początku meczu. Gracze mogą od razu zaplanować trasy, ale nadal muszą przeprowadzić zwiad, aby znaleźć ukryte jednostki wroga.
+[help rule workers summary]
+Wybierz początkową siłę roboczą
+[help rule workers details]
+Ustaw liczbę robotników na starcie każdej kolonii na wygenerowanej mapie. Dodatkowi robotnicy przyspieszają wczesną ekspansję i zwiększają liczbę osób do wyżywienia.
+[help rule unitLevel summary]
+Ustaw poziom wyszkolenia jednostek startowych
+[help rule unitLevel details]
+Zapewnij jednostkom na wygenerowanej mapie szybszy start w szkoleniu. Wyższe poziomy pozwalają im wcześniej korzystać z zaawansowanych umiejętności. Gotowe mapy zachowują własne jednostki startowe.
+[help rule stockpile summary]
+Zapewnij drużynom dodatkowe zapasy startowe
+[help rule stockpile details]
+Dodaj zasoby do wspólnej puli każdej drużyny na początku meczu. Większy zapas daje koloniom więcej zasobów do wykorzystania podczas rozwijania własnej produkcji.
+[help rule regrowth summary]
+Dostosuj szybkość powrotu zasobów
+[help rule regrowth details]
+Wybierz, jak szybko zebrane zasoby będą odrastać i rozprzestrzeniać się. Wolniejszy wzrost sprawia, że pobliskie zasoby są łatwiejsze do wyczerpania i może zmusić pracowników do dalszych podróży po materiały.
+[help rule instantConstruction summary]
+Natychmiastowe ukończenie budowy
+[help rule instantConstruction details]
+Omiń tradycyjne oczekiwanie na pracowników dostarczających materiały na place budowy. Budynki są natychmiast dobudowywane, dzięki czemu gracze mogą szybko się rozwijać i kierować pracowników do innych zadań.
+[help rule hunger summary]
+Wymagaj od jednostek znalezienia posiłków
+[help rule hunger details]
+Z powodu głodu jednostki muszą opuścić pracę, żeby coś zjeść i potrzebują niezawodnego źródła pożywienia. Wyłącz go, aby ćwiczyć inne elementy zarządzania kolonią.
+[help rule combat summary]
+Pozwól drużynom walczyć
+[help rule combat details]
+Pozwól przeciwnym drużynom atakować się nawzajem. Wyłącz walkę, aby grać spokojnie, ćwicząc jednocześnie budowanie i zarządzanie zasobami. Inne ustawienia walki nie będą miały wtedy żadnego wpływu.
+[help rule glassCannon summary]
+Zamień wytrzymałość na silniejsze ataki
+[help rule glassCannon details]
+Jednostki zadają większe obrażenia, ale mają mniej punktów wytrzymałości i słabszy pancerz. Bitwy mogą szybko się zakończyć, dlatego rozmieszczenie i czas posiłków są szczególnie ważne.
+[help rule buildingStrength summary]
+Dostosuj ilość uszkodzeń, jakie wytrzymują budynki
+[help rule buildingStrength details]
+Zwiększ liczbę punktów wytrzymałości budynków, aby dać obrońcom więcej czasu na reakcję na ataki. Silniejsze budynki potrzebują też więcej czasu, aby je zniszczyć.
+[help rule woundedRetreat summary]
+Pozwól rannym jednostkom szukać uzdrowienia
+[help rule woundedRetreat details]
+Pozwól rannym jednostkom wycofać się w celu leczenia, póki mają jeszcze zdrowie. Po wyłączeniu odwrotu jednostki mogą kontynuować walkę, dopóki nie zostaną zabite.
+[help rule unitsCanDie summary]
+Wybierz, czy jednostki mogą umrzeć
+[help rule unitsCanDie details]
+Zwykle jednostki giną, gdy ich zdrowie spadnie do zera. Wyłącz tę opcję, aby utrzymać je przy życiu na jednym punkcie zdrowia, nawet jeśli w przeciwnym razie otrzymałyby śmiertelne obrażenia.
+[help rule unitTraining summary]
+Zezwalaj na szkolenia i ulepszenia budynków
+[help rule unitTraining details]
+Pozwól jednostkom zdobywać poziomy w budynkach szkoleniowych i pozwól kolonii ulepszać swoje budynki. Po wyłączeniu tej opcji budynki nadal będą mogły być naprawiane po otrzymaniu uszkodzeń.
+[help setup map summary]
+Wybierz lub wygeneruj mapę
+[help setup map details]
+Wybierz istniejącą mapę lub stwórz ją za pomocą generatora. Przed wyborem graczy sprawdź podgląd pozycji startowych, pobliskich zasobów i tras między koloniami.
+[help setup players summary]
+Uporządkuj graczy i drużyny
+[help setup players details]
+Wybierz, kto zagra i które kolonie zaczną razem. Sprawdź liczbę przeciwników i ich drużyn, zanim przejdziesz do zasad tego meczu.
+[help setup rules summary]
+Wybierz zasady dla tego meczu
+[help setup rules details]
+Zacznij od zestawu zasad, a następnie dostosuj poszczególne opcje, aby zmienić warunki zwycięstwa, ekonomię lub walkę. Przed rozpoczęciem sprawdź wszelkie różnice w stosunku do oryginalnego zestawu zasad.
+[help quality summary]
+Porównaj pozycje startowe, aby zapewnić uczciwość
+[help quality details]
+Otwórz zestawienie warunków początkowych, aby porównać wygenerowaną mapę z innymi koloniami. Sprawdź różnice między punktami początkowymi, zanim zdecydujesz, czy wygenerować kolejną mapę.
+[help strategy summary]
+Sprawdź strategię tego komputerowego przeciwnika
+[help strategy details]
+Przeczytaj, jak wybrany gracz komputerowy podchodzi do meczu. Wykorzystaj jego mocne strony i priorytety, aby wybrać odpowiedniego przeciwnika lub przydzielić członkom drużyny różne role w grze.
+[help reset summary]
+Przywróć oryginalną wartość reguły
+[help reset details]
+Cofnij zmianę w tej regule i użyj wartości podanej w wybranym zestawie reguł. Pozostałe zmienione reguły zachowają swoje aktualne wartości dla tego dopasowania.
+[help editor menu summary]
+Otwórz menu edytora map
+[help editor menu details]
+Otwórz główne polecenia edytora, aby zarządzać mapą lub wyjść z edytora. Zapisz swoją pracę przed otwarciem innej mapy lub zakończeniem sesji edycji.
+[help editor terrain summary]
+Kształtuj ziemię i wodę
+[help editor terrain details]
+Wybierz pędzel terenu i pomaluj mapę, aby zmienić teren. Sprawdź, gdzie jednostki mogą chodzić lub pływać, zanim rozmieścisz pozycje startowe i zasoby.
+[help editor resources summary]
+Umieść zasoby na odpowiednim terenie
+[help editor resources details]
+Wybierz materiał i sprawdź, jaki teren go wytrzyma, zanim zaczniesz malować. Zapewnij każdej kolonii startowej dostęp do zapasów i pozostaw ścieżki, którymi robotnicy będą mogli do nich dotrzeć.
+[help editor buildings summary]
+Umieszczanie budynków dla zespołu
+[help editor buildings details]
+Wybierz drużynę, która powinna być właścicielem budynku, a następnie wybierz budynek i jego lokalizację. Przed dodaniem pobliskich przeszkód sprawdź, czy jednostki mają dostęp do wejścia.
+[help editor flags summary]
+Rozmieść flagi i jednostki
+[help editor flags details]
+Najpierw wybierz drużynę, a następnie flagę lub jednostkę do umieszczenia. Sprawdź kolor drużyny na mapie, zanim dodasz więcej obiektów do tej samej grupy.
+[help editor teams summary]
+Zarządzaj zespołami na mapie
+[help editor teams details]
+Wybierz drużynę, której obiekty chcesz edytować, lub zmień drużyny dostępne na mapie. Sprawdź pozycje startowe po dodaniu lub usunięciu drużyny.
+[help editor team summary]
+Wybierz, kto będzie właścicielem nowych obiektów
+[help editor team details]
+Wybierz drużynę, której chcesz użyć do rozmieszczania jednostek, budynków i flag. Przed malowaniem sprawdź aktywny kolor, aby nowe obiekty należały do planowanej kolonii.
+[help editor shape summary]
+Wybierz ślad pędzla
+[help editor shape details]
+Wybierz kształt i rozmiar obszaru, którego dotyczy każde pociągnięcie pędzla. Użyj szerokiego pędzla do otwartego terenu i małego w pobliżu szczegółowych granic.
+[help editor rename summary]
+Nadaj nazwę wybranemu obszarowi mapy
+[help editor rename details]
+Nadaj temu ponumerowanemu obszarowi nazwę opisującą jego przeznaczenie. Sprawdź najpierw numer obszaru, aby móc ponownie znaleźć ten sam region podczas edycji scenariusza.
+[help editor refresh summary]
+Przelicz wyświetlacz płodności
+[help editor refresh details]
+Odśwież informacje o żyzności po zmianie mapy. Skorzystaj z zaktualizowanego widoku, aby porównać warunki wzrostu wokół pozycji startowych przed umieszczeniem większej ilości zasobów lub terenu.
+[help editor experiment summary]
+Włącz eksperymentalną funkcję edycji
+[help editor experiment details]
+Sprawdź wymagany eksperyment przed jego włączeniem dla tej mapy. Po udostępnieniu powiązane narzędzia umożliwią Ci korzystanie z funkcji, które na zwykłych mapach mogą być niedostępne.
+[help account summary]
+Otwórz opcje swojego konta online
+[help account details]
+Sprawdź, z którego konta korzystasz, zanim dołączysz do meczu. Otwórz dostępne działania na koncie, jeśli chcesz przejrzeć swój profil lub zmienić sposób logowania.
+[help match page summary]
+Otwórz stronę meczu online
+[help match page details]
+Zobacz zapis online tego konkretnego meczu w swojej przeglądarce. Najpierw sprawdź datę i zawodników na liście historii, aby otworzyć grę, którą chcesz zagrać.
+[help back summary]
+Powrót do poprzedniego ekranu
+[help back details]
+Cofnij się o jeden krok, aby sprawdzić wcześniejszy wybór lub powrócić do listy, z której nastąpiło przejście. Sprawdź wszelkie niedokończone edycje przed opuszczeniem bieżącego ekranu.
+[help refresh summary]
+Pobierz najnowsze informacje online
+[help refresh details]
+Poproś o zaktualizowaną listę w serwisie online. Skorzystaj z tej opcji, jeśli brakuje pokoju lub ostatniego wyniku, a następnie sprawdź połączenie, jeśli lista pozostaje niezmieniona.
+[help like summary]
+Zaznacz mapę, która Ci się podoba
+[help like details]
+Zaloguj się na konto, aby polubić mapę społecznościową. Twój głos pomoże innym graczom znaleźć popularne mapy. Użyj ponownie serca, aby zmienić wybór.
+[help room kick summary]
+Usuń gracza z pokoju
+[help room kick details]
+Sprawdź miejsce i nazwisko gracza przed usunięciem kogoś z lobby. Sprawdź pozostałe drużyny i wolne miejsca przed rozpoczęciem meczu z innymi graczami.
+[help room seat summary]
+Przejrzyj opcje dla tego miejsca
+[help room seat details]
+Otwórz elementy sterujące dla tego miejsca w meczu. Dostępne akcje zależą od tego, kto je zajmuje i czy jesteś gospodarzem, czy dołączasz do pokoju.
+[help send summary]
+Wyślij swoją wiadomość do pokoju
+[help send details]
+Opublikuj wpisany tekst, aby inni gracze w pokoju mogli go przeczytać. Sprawdź wiadomość przed wysłaniem i nie udostępniaj prywatnych informacji na czacie pokoju.
+[help room leave summary]
+Opuść pokój wieloosobowy
+[help room leave details]
+Wyjdź z lobby przed rozpoczęciem gry. Jeśli nadal chcesz grać z tą grupą, zachowaj zaproszenie lub szczegóły pokoju, aby móc je później odnaleźć.
+[help room start summary]
+Uruchom mecz dla wszystkich
+[help room start details]
+Rozpocznij grę z aktualną mapą, drużynami i zasadami. Jeśli przycisk jest niedostępny, sprawdź status pokoju i poczekaj, aż pozostali gracze będą gotowi.
+[help ready summary]
+Daj znać, że jesteś gotowy
+[help ready details]
+Sprawdź swoje miejsce, drużynę i zasady meczu, zanim oznaczysz się jako gotowy. Jeśli coś się zmieni, wyczyść swój status gotowości, sprawdzając nowe ustawienia.
+[help find summary]
+Wyszukaj zgodne dopasowanie
+[help find details]
+Dołącz do kolejki wybranego trybu. Śledź status wyszukiwania i bądź gotowy do reakcji, gdy usługa znajdzie dla Ciebie pasującą opcję.
+[help stop search summary]
+Opuść kolejkę matchmakingu
+[help stop search details]
+Przestań szukać meczu w tej kolejce. Możesz przejrzeć dostępne tryby gry i rozpocząć kolejne wyszukiwanie, gdy będziesz gotowy do gry.
+[help accept summary]
+Zaakceptuj zaproponowane dopasowanie
+[help accept details]
+Potwierdź, że możesz grać, zanim upłynie limit czasu na odpowiedź. Gra będzie kontynuowana po zaakceptowaniu przez wymaganych graczy, więc bądź dostępny, dopóki wszyscy nie odpowiedzą.
+[help decline summary]
+Odrzuć proponowane dopasowanie
+[help decline details]
+Wybierz tę opcję, jeśli nie możesz rozegrać znalezionego meczu. Pozostali gracze mogą kontynuować grę, nie czekając na zakończenie Twojego czasu reakcji.
+[help destination summary]
+Znajdź cel lekcji
+[help destination details]
+Przesuń kamerę do lokalizacji wskazanej przez bieżącą lekcję. Użyj tej opcji, gdy stracisz z oczu cel podróży po eksploracji innej części mapy.
+[help hint summary]
+Pokaż wskazówkę dla tego kroku
+[help hint details]
+Jeśli nie masz pewności, jak postępować, rozwiń wskazówki dotyczące bieżącego zadania. Przeczytaj dodatkowe instrukcje i wróć do mapy, aby spróbować wykonać kolejną czynność.
+[help mission summary]
+Rozpocznij wybraną misję kampanii
+[help mission details]
+Sprawdź nazwę i cele misji, a następnie uruchom scenariusz. Po zakończeniu gry wróć do ekranu kampanii, aby sprawdzić swoje postępy i wybrać inną dostępną misję.
+[help launch summary]
+Użyj aktualnej konfiguracji meczu
+[help launch details]
+Sprawdź mapę, graczy i zasady po raz ostatni, zanim przejdziesz do tych wyborów. Jeśli akcja jest wyłączona, zapoznaj się z komunikatem wyjaśniającym, który warunek konfiguracji pozostaje niespełniony.
+[help community summary]
+Odwiedź społeczność graczy
+[help community details]
+Otwórz informacje o społeczności, aby znaleźć innych graczy, zadać pytania lub omówić strategię. Sprawdź miejsce docelowe, zanim klikniesz link do usługi spoza gry.
+[help privacy summary]
+Przeczytaj politykę prywatności gry
+[help privacy details]
+Otwórz politykę prywatności tego wydania w przeglądarce. Przed podjęciem decyzji, z których funkcji online lub opcji raportowania skorzystać, zapoznaj się ze sposobem przetwarzania informacji.
+[help setup next summary]
+Przejdź do następnego kroku konfiguracji
+[help setup next details]
+Zachowaj swoje obecne wybory i przejdź do następnej części konfiguracji dopasowania. Możesz wrócić do wcześniejszego kroku, aby je przejrzeć lub zmienić.
+[help campaign load summary]
+Kontynuuj trwającą kampanię
+[help campaign load details]
+Wybierz kampanię, którą już rozpocząłeś, aby przejrzeć ukończone misje i zobaczyć, co jest dostępne jako następne. Wybierz misję z ekranu kampanii, aby ją rozegrać.
+[help editor zones summary]
+Zamówienia na malowanie dla wybranego zespołu
+[help editor zones details]
+Wybierz strefę i pomaluj obszar, który powinna ona obejmować na początku gry. Zaznacz wybraną drużynę i pozostaw otwarte trasy wokół przeszkód.
+[help editor areas summary]
+Zaznacz obszar dla scenariusza
+[help editor areas details]
+Wybierz numer obszaru i namaluj go na mapie. Nadaj obszarowi opisową nazwę, aby łatwo go było rozpoznać podczas pracy nad scenariuszem wydarzeń.
+[help editor tools summary]
+Wybierz narzędzie do edycji
+[help editor tools details]
+Wybierz narzędzie do zmiany mapy, a następnie sprawdź jego zasięg i wybrany zespół przed jego zastosowaniem. Zapisz kopię przed wprowadzeniem szeroko zakrojonych zmian.
+[help setting buildings.tab.0 summary]
+Ustal obsadę personelu dla gotowych budynków
+[help setting buildings.tab.0 details]
+Wybierz liczbę jednostek, o jaką budynki powinny prosić po zakończeniu budowy. Porównaj poziomy budynku, aby zdecydować, czy przydzielić więcej pracowników po modernizacji.
+[help setting buildings.tab.1 summary]
+Ustalenie obsady kadrowej dla nowej budowy
+[help setting buildings.tab.1 details]
+Wybierz liczbę pracowników potrzebną do budowy nowej lokalizacji. Użyj mniejszej liczby pracowników, jeśli często rozpoczynasz kilka projektów jednocześnie.
+[help setting buildings.tab.2 summary]
+Ustaw obsadę kadrową dla ulepszeń
+[help setting buildings.tab.2 details]
+Wybierz liczbę pracowników, których chcesz zatrudnić podczas modernizacji istniejącego budynku. Ukończony budynek może mieć inny cel po zakończeniu prac.
+[help setting buildings.tab.3 summary]
+Ustaw zadania dla nowych flag
+[help setting buildings.tab.3 details]
+Wybierz liczbę jednostek i promień, od którego powinna zaczynać się każda flaga. Nadal możesz dostosować daną flagę po jej umieszczeniu na mapie.
+[help motion summary]
+Zmniejszenie ruchu w interfejsie
+[help motion details]
+Ogranicz efekty ruchu, jeśli animowane przejścia lub przewijanie wydają się niekomfortowe. Wypróbuj to najpierw, a następnie dostosuj sposób, w jaki listy i mapa poruszają się po uniesieniu palca.
+[help setting controls.momentum summary]
+Dostosuj, jak daleko przesuwają się listy
+[help setting controls.momentum details]
+Zwiększ pęd, aby przesunąć palcem dalej po długiej liście. Zmniejsz go, aby przewijać precyzyjnie, lub ustaw na zero, aby zatrzymać się po uniesieniu palca.
+[help setting controls.bounce summary]
+Dostosuj ruch na krawędziach listy
+[help setting controls.bounce details]
+Wybierz, o ile lista ma się przesuwać poza koniec, zanim się uspokoi. Zmniejsz wartość, jeśli ruch jest rozpraszający, lub ustaw ją na zero, aby wyłączyć odbijanie.
+[help setting controls.mapmomentum summary]
+Dostosuj, jak daleko przesuwa się mapa
+[help setting controls.mapmomentum details]
+Zwiększ pęd, aby pokonywać duże odległości po przesunięciu palcem. Zmniejsz go, aby precyzyjnie ustawić pozycję, lub ustaw na zero, aby zatrzymać aparat po uniesieniu palca.
+[help setting controls.edgefullscreen summary]
+Przesuń wzdłuż krawędzi pełnego ekranu
+[help setting controls.edgefullscreen details]
+Przesuń wskaźnik do krawędzi ekranu, aby przewijać mapę w trybie pełnoekranowym. Wyłącz tę opcję, jeśli sięganie po elementy sterujące często powoduje przypadkowe przesunięcie widoku.
+[help setting controls.edgewindowed summary]
+Przesuń palcem po krawędziach okna
+[help setting controls.edgewindowed details]
+Przesuń wskaźnik do krawędzi okna gry, aby przewijać mapę. Wyłącz tę opcję, jeśli przełączanie się między oknami często powoduje niezamierzone przesunięcie kamery.
+[help setting keys.restore summary]
+Przywróć oryginalne skróty klawiaturowe
+[help setting keys.restore details]
+Sprawdź potwierdzenie, aby zastąpić niestandardowe skróty domyślnymi dla wybranych elementów sterujących. Sprawdź najpierw, czy edytujesz grę, czy edytor map.
+[help setting conflict.replace summary]
+Zastąp skróty klawiszowe tymi klawiszami
+[help setting conflict.replace details]
+Zapisz to powiązanie i zastąp te, które powodują konflikt, wymienione tutaj. Najpierw sprawdź działania, których to dotyczy, aby wiedzieć, które polecenia będą wymagały innego skrótu.
+[help setting binding.advanced summary]
+Pokaż zaawansowane opcje skrótów
+[help setting binding.advanced details]
+Wybierz, czy polecenie ma zostać uruchomione po naciśnięciu klawisza, czy po jego zwolnieniu. Możesz również edytować poszczególne kroki w sekwencji klawiszy.
+[help setting binding.addkey summary]
+Rozszerz tę sekwencję skrótów
+[help setting binding.addkey details]
+Dodaj kolejny klawisz na końcu sekwencji. Naciskaj klawisze w kolejności pokazanej podczas korzystania ze skrótu. Usuń dodatkowy krok, jeśli chcesz skrócić polecenie.
+[help setting binding.escape summary]
+Użyj klawisza Escape w tym skrócie
+[help setting binding.escape details]
+Przypisz klawisz Escape do aktualnie edytowanego klawisza. Użyj tego przycisku, gdy bezpośrednie naciśnięcie Escape spowoduje zamknięcie edytora lub anulowanie przechwycenia bieżącego klawisza.
+[help setting binding.save summary]
+Zapisz ten skrót klawiaturowy
+[help setting binding.save details]
+Zachowaj sekwencję klawiszy pokazaną tutaj dla wybranego polecenia. Jeśli koliduje ona z innym skrótem, sprawdź polecenia, których to dotyczy, zanim zdecydujesz, czy je zastąpić.
+[help setting binding.delete summary]
+Usuń ten skrót klawiaturowy
+[help setting binding.delete details]
+Usuń to powiązanie z wybranego polecenia. Inne powiązania dla tego samego polecenia pozostają dostępne. Możesz dodać nową sekwencję później z listy elementów sterujących.
+[help trigger summary]
+Uruchom w momencie wydania lub wydania
+[help trigger details]
+Wybierz, która część naciśnięcia klawisza liczy się dla tego kroku. Naciśnięcie klawisza reaguje natychmiast po naciśnięciu. Zwolnienie klawisza czeka, aż podniesiesz palec.
+[help controller summary]
+Wybierz, kto kontroluje tę kolonię
+[help controller details]
+Przypisz do kolonii człowieka, komputer lub oba albo zamknij jej miejsce. Współdzielona kontrola wymaga miejsca dla dodatkowego kontrolera w ramach limitu dopasowania.
+[help teams summary]
+Wybierz sojusze początkowe
+[help teams details]
+Umieść kolonie w tej samej drużynie, aby rozpocząć jako sojusznicy. Sprawdź liczebność drużyn po zmianie ogólnego układu, zwłaszcza jeśli chcesz, aby kilku przeciwników współpracowało ze sobą.
+[help ai summary]
+Wybierz gracza komputerowego
+[help ai details]
+Wybierz strategię, która będzie kontrolować tę kolonię. Kliknij przycisk informacji obok wyboru, aby zobaczyć, jak gra komputer i czego się po nim spodziewać.
+[help all ai summary]
+Ustaw jedną strategię dla graczy komputerowych
+[help all ai details]
+Zmień strategię dla każdej aktywnej kolonii sterowanej komputerowo, w tym dla kolonii współdzielonych. Nadal możesz nadać poszczególnym koloniom różne strategie, korzystając z poniższych opcji.
+[help landscape summary]
+Wybierz generator krajobrazu
+[help landscape details]
+Wybierz metodę kształtowania mapy. Różne krajobrazy oferują różne możliwości kontroli terenu i zasobów. Sprawdź podgląd po przełączeniu, aby zobaczyć, jak zmieniają się pozycje początkowe.
+[help generator width summary]
+Ustaw poziomy rozmiar mapy
+[help generator width details]
+Wybierz liczbę kafelków, które mapa ma rozciągać się od krawędzi do krawędzi. Szersza mapa daje koloniom więcej miejsca na rozprzestrzenianie się i może wydłużyć dystans podróży.
+[help generator height summary]
+Ustaw pionowy rozmiar mapy
+[help generator height details]
+Wybierz liczbę kafelków, które ma obejmować mapa od góry do dołu. Porównaj to z szerokością, aby utworzyć kwadratową mapę lub dłuższy obszar.
+[help generator teams summary]
+Ustaw liczbę kolonii
+[help generator teams details]
+Wybierz, ile kolonii powinna pomieścić wygenerowana mapa. Większa liczba oznacza mniej miejsca na kolonię na tej samej mapie. Przypisz graczy i sojusze w następnej karcie.
+[help generator reset summary]
+Przywróć domyślne ustawienia krajobrazu
+[help generator reset details]
+Przywróć parametry tego generatora do wartości początkowych. Użyj tej opcji, aby przywrócić kombinację, która generuje nieodpowiednią mapę, przed zmianą ustawień pojedynczo.
+[help generator random summary]
+Wypróbuj inną konfigurację krajobrazu
+[help generator random details]
+Wybierz nowe wartości parametrów dla tego krajobrazu i sprawdź podgląd. Sprawdź rozmiar mapy i pozycje początkowe przed użyciem wyniku do dopasowania.
+[help generator parameter summary]
+Dostosuj wygenerowany krajobraz
+[help generator parameter details]
+Zmień tę wartość, aby wygenerować nowy podgląd z wybranym krajobrazem. Wypróbuj jedną korektę na raz i porównaj teren oraz zasoby w pobliżu każdej kolonii.
+[help stats overview summary]
+Sprawdź swoją kolonię na pierwszy rzut oka
+[help stats overview details]
+Zacznij od głównych wskaźników, a następnie otwórz kategorię, aby zbadać zmianę. Wybierz miarę, aby zobaczyć, jak zmieniała się ona w czasie podczas dopasowania.
+[help stats colony summary]
+Kontrola populacji i potrzeb jednostek
+[help stats colony details]
+Sprawdź, ile jednostek żyje, jak szybko zmienia się ich liczebność i czy mogą znaleźć pożywienie i leki. Otwórz szczegóły jednostki, aby przyjrzeć się bliżej.
+[help stats economy summary]
+Przegląd materiałów i aktywności pracowników
+[help stats economy details]
+Porównaj zbiory, dostawy i przechowywane materiały, aby sprawdzić, gdzie brakuje zapasów. Sprawdź aktywność robotników i odległości, zanim poprosisz rój o więcej robotników.
+[help stats military summary]
+Porównaj siły i straty bojowe
+[help stats military details]
+Przeanalizuj siłę wojownika, obronę i obrażenia zadawane podczas bitwy. Porównaj moment strat z wyszkoleniem i działaniami wroga, aby zdecydować, gdzie posiłki są najbardziej przydatne.
+[help stats world summary]
+Przeprowadź inspekcję zasobów i terytorium
+[help stats world details]
+Sprawdź, co dzieje się z zasobami w pobliżu Twojej kolonii i na całej mapie. Porównaj wzrost z wycinką, aby zobaczyć, gdzie mogą zachodzić zmiany w dostawach lub szlakach.
+[help stats engine summary]
+Sprawdź jak działa gra
+[help stats engine details]
+Sprawdź wydajność silnika podczas rozgrywki. Jeśli gra wydaje się powolna, porównaj szybkość symulacji z częstotliwością wyświetlania nowej klatki.
+[help stats history summary]
+Zbadaj tę miarę w czasie
+[help stats history details]
+Otwórz większy wykres wybranej miary. Prześledź trend poprzez dopasowanie, aby znaleźć moment jego zmiany, a następnie porównaj ten punkt ze zdarzeniami w swojej kolonii.
+[help stats breakdown summary]
+Sprawdź liczebność jednostek i umiejętności
+[help stats breakdown details]
+Rozszerz zestawienie, aby porównać wolne jednostki, pilne potrzeby, poziomy szkoleń i nieobsadzone stanowiska. Wykorzystaj te dane, aby zdecydować, czy zmienić przydział, czy zainwestować w szkolenie.
+[help stats free summary]
+Liczba jednostek dostępnych do zadań
+[help stats free details]
+Te jednostki są dostępne dla nowych zadań. Liczba wolnych pracowników w tym miejscu odkłada pracowników potrzebnych do realizacji istniejących zleceń, więc nigdy nie spada poniżej zera.
+[help stats seeking summary]
+Policz pracowników poszukujących pracy
+[help stats seeking details]
+Zlicza to wolnych pracowników, którzy mogliby obsłużyć oczekujące zlecenia, do liczby oczekujących zleceń. Sprawdź wymagane umiejętności i ścieżki, jeśli te same zlecenia pozostają otwarte.
+[help stats healthy summary]
+Liczenie jednostek bez natychmiastowych potrzeb
+[help stats healthy details]
+Jednostki te obecnie nie potrzebują ani pożywienia, ani leczenia. Porównaj tę liczbę z całkowitą populacją, aby sprawdzić, ile kolonii może skupić się na swoich zwykłych zadaniach.
+[help stats critical summary]
+Policz jednostki bliskie głodu
+[help stats critical details]
+Tym jednostkom niebezpiecznie brakuje żywności. Sprawdź, czy pobliskie gospody mogą serwować posiłki i czy głodne jednostki mają wolną drogę do nich.
+[help stats skills summary]
+Porównaj jednostki według poziomu umiejętności
+[help stats skills details]
+Każda liczba oznacza jednostki na jednym poziomie tej umiejętności, zaczynając od najniższego poziomu. Porównaj liczby, aby sprawdzić, czy wystarczająca liczba jednostek przeszła zaawansowane szkolenie.
+[help stats jobs summary]
+Policz zadania według wymaganego poziomu umiejętności
+[help stats jobs details]
+Te wnioski wymagają pracowników o wskazanym poziomie przeszkolenia. Jeśli pomimo wolnych miejsc pracy, nadal brakuje pracowników, sprawdź, czy w Twojej szkole można nauczyć wymaganych umiejętności.
+[help stats happiness summary]
+Porównaj jednostki według poziomu zadowolenia
+[help stats happiness details]
+Liczby grupują jednostki według poziomu zadowolenia. Sprawdź różnorodność owoców dostępnych podczas posiłków i obserwuj zmiany w konwersji, gdy inne kolonie oferują lepsze pożywienie.
+[stat overview summary]
+Porównaj kolonie w całym meczu
+[stat population details]
+Ile jednostek kolonia miała żywych: robotników, odkrywców i wojowników razem wziętych. Porównaj tę liczbę z zapasami żywności i posiłkami, aby sprawdzić, czy kolonia będzie w stanie utrzymać swój rozwój.
+[stat population summary]
+Policz wszystkie jednostki mieszkalne
+[stat births details]
+Jak szybko roje produkowały nowe jednostki. Podziel to, aby osobno zobaczyć robotników, odkrywców i wojowników. Porównaj tempo z liczbą zgonów, aby sprawdzić, czy nowi rekruci zastępowali straty.
+[stat births summary]
+Tempo produkcji jednostek w rojach
+[stat deaths details]
+Szybkość, z jaką kolonia traciła jednostki, niezależnie od przyczyny: walki, głodu, obrażeń podczas oczyszczania terenu czy uwięzienia. Sprawdź przyczyny śmierci, zanim zdecydujesz, czy więcej żywności lub lepsza obrona pomogą.
+[stat deaths summary]
+Śledź, jak szybko giną jednostki
+[stat net growth details]
+Liczba jednostek urodzonych minus liczba jednostek utraconych. Powyżej zera kolonia rosła; poniżej zera – kurczyła się. Porównaj moment spadku z bitwami i niedoborami, aby znaleźć jego przyczynę.
+[stat net growth summary]
+Porównaj urodzenia ze stratami
+[stat death causes details]
+Z jakich przyczyn ginęły jednostki kolonii: walki, głód, obrażenia odniesione podczas wydobywania zasobów, uwięzienie bez wyjścia lub inne przyczyny. Zanim zmienisz strategię, poszukaj najpoważniejszej przyczyny.
+[stat death causes summary]
+Dowiedz się, dlaczego jednostki zginęły
+[stat conversions details]
+Jednostki zdobyte od innych kolonii minus jednostki utracone. Jednostki zmieniają strony, gdy inna kolonia zapewnia im lepsze wyżywienie. Sprawdź dostępność żywności, gdy równowaga gwałtownie się zmienia.
+[stat conversions summary]
+Porównaj jednostki zdobyte i utracone
+[stat hunger details]
+Jednostki są grupowane według ilości pozostałego jedzenia – od prawie pustych do dobrze nakarmionych. Niektóre jednostki zawsze będą głodne, kierując się do gospody. Zwróć uwagę na rosnącą część zapasów, gdy zostanie im jedna czwarta lub mniej.
+[stat hunger summary]
+Sprawdź pozostałą żywność w jednostkach
+[stat health summary]
+Porównaj jednostki według pozostałego zdrowia
+[stat seeking food details]
+Jednostki, które przerwały poszukiwania gospody, również nie osiągnęły pełni zdrowia, są uznawane za słabnące. Utrzymujący się wzrost może oznaczać długie podróże lub zbyt małą liczbę posiłków.
+[stat seeking food summary]
+Policz jednostki szukające zajazdu
+[stat in care details]
+Jednostki w gospodzie, jedzące lub leczące się w szpitalu, a więc niepracujące. Porównaj z populacją, aby sprawdzić, ile jednostek było z dala od swoich zwykłych zadań.
+[stat in care summary]
+Zlicz jednostki jedzące lub otrzymujące leczenie
+[stat wheat harvested details]
+Mnóstwo żywności zbieranej przez pracowników z zasobów żywnościowych. Gospody zamieniają żywność w posiłki. Porównaj zbiory z podawaniem posiłków, aby wykryć niedobory, zanim zapasy się wyczerpią.
+[stat wheat harvested summary]
+Śledź żywność przyniesioną ze zbiorów
+[stat wheat stored details]
+Żywność stoi w budynkach kolonii, gotowa do podania lub spożycia. Stały spadek liczebności populacji przy jednoczesnym wzroście populacji jest sygnałem ostrzegawczym, że należy kontrolować trasy zbiorów i dostaw.
+[stat wheat stored summary]
+Sprawdź dostępność żywności w budynkach
+[stat meals details]
+Posiłki serwowane w gospodach kolonii, zarówno własnym jednostkom, jak i gościom z innych kolonii. Porównaj z rezerwami żywności, aby sprawdzić, czy podaż nadąża za popytem.
+[stat meals summary]
+Policz posiłki serwowane w gospodach
+[stat starvation details]
+Jednostki, które zginęły, ponieważ nie mogły znaleźć pożywienia na czas. Sprawdź zapasy żywności i odległość, aby odróżnić pusty zajazd od takiego, do którego głodne jednostki nie mogły dotrzeć.
+[stat starvation summary]
+Policz zgony z głodu
+[stat healing details]
+Punkty zdrowia, które szpitale kolonii oddały rannym jednostkom. Porównaj z otrzymanymi obrażeniami, aby sprawdzić, jak bardzo szpitale kolonii mogły odciążyć kolonię.
+[stat healing summary]
+Pomiar zdrowia przywróconego przez szpitale
+[stat gathered details]
+Ilość każdego materiału zebranego przez pracowników. Podziel to, aby zobaczyć każdy materiał. Porównaj to z dostawami, aby sprawdzić, czy transport nadążał za zbiorami.
+[stat gathered summary]
+Materiały torowe zebrane przez pracowników
+[stat stored details]
+Materiały zalegające w budynkach kolonii. Podziel je, aby zobaczyć każdy materiał. Rosnące zapasy w połączeniu ze wstrzymaną budową mogą oznaczać, że materiały są przechowywane gdzie indziej.
+[stat stored summary]
+Sprawdź materiały przechowywane w budynkach
+[stat spending details]
+Gdzie trafiały dostarczone materiały: posiłki, nowe jednostki, amunicja do wież, nowe budynki lub ulepszenia. Szukaj konkurencyjnych zastosowań, gdy jeden rodzaj budynku czeka na zaopatrzenie.
+[stat spending summary]
+Zobacz, jakie materiały zostały zużyte
+[stat delivered details]
+Ładunki wnoszone przez pracowników do budynków. Porównaj to z materiałami zebranymi, aby sprawdzić, czy pracownicy nadążali z transportem, czy też spędzali długie godziny na przenoszeniu zapasów przez całą mapę.
+[stat delivered summary]
+Zlicz ładunki dostarczone do budynków
+[stat traded details]
+Materiały otrzymane z rynków pomniejszone o materiały oddane. Saldo dodatnie oznacza, że kolonia otrzymała więcej, niż wysłała. Sprawdź zestawienie materiałów, aby zobaczyć, co przeszło z rąk do rąk.
+[stat traded summary]
+Porównaj import i eksport na rynku
+[stat buildings details]
+Ukończone budynki kolonii. Podziel je, aby zobaczyć każdy rodzaj budynku. Sprawdź razem budowę i straty, aby wyjaśnić, dlaczego ich liczba wzrosła lub spadła.
+[stat buildings summary]
+Policz ukończone budynki według typu
+[stat construction details]
+Ukończone prace budowlane: nowe budynki, modernizacje i naprawy. Naprawa lub modernizacja może zwiększyć ten wskaźnik bez dodawania budynku. Porównaj to z liczbą ukończonych budynków.
+[stat construction summary]
+Śledź ukończone projekty budowlane
+[stat buildings lost details]
+Budynki zniszczone przez wrogów lub zburzone przez samą kolonię. Porównaj straty z poniesionymi uszkodzeniami i nową zabudową, aby sprawdzić, czy kolonia była atakowana, czy odbudowywana.
+[stat buildings lost summary]
+Policz zniszczone i zburzone budynki
+[stat blocked buildings details]
+Budynki, których wejścia były zablokowane, uniemożliwiając jednostkom wejście lub wyjście. Sprawdź, czy wokół wejść nie ma murów, zasobów lub zatłoczonych konstrukcji, gdy liczba ta wzrośnie.
+[stat blocked buildings summary]
+Znajdź budynki z zablokowanymi wejściami
+[stat attack details]
+Wynik łącznej siły bojowej wojowników kolonii: jak mocno i szybko zadają ciosy. Porównaj to z liczbą wojowników, aby ocenić wkład szkolenia.
+[stat attack summary]
+Oszacuj łączną siłę wojowników
+[stat defence details]
+Wynik za łączną siłę ognia wież obronnych kolonii. Sprawdź również mapę, ponieważ nawet potężne wieże mogą pozostawić niektóre podejścia do kolonii nieodsłonięte.
+[stat defence summary]
+Oszacuj łączną wytrzymałość wieży
+[stat hit points details]
+Suma punktów życia wszystkich jednostek i budynków kolonii. Rozwój może zwiększyć tę sumę nawet podczas bitwy, więc porównaj ją z otrzymanymi obrażeniami.
+[stat hit points summary]
+Zmierz ogólny stan zdrowia w całej kolonii
+[stat damage dealt details]
+Uszkodzenia, jakie kolonia wyrządziła wrogim jednostkom i budynkom. Podziel je, aby zobaczyć wojowników, magię i wieże. Porównaj źródła, aby zobaczyć, które miały największy wpływ na wynik bitwy.
+[stat damage dealt summary]
+Zmierz obrażenia zadawane wrogom
+[stat damage taken details]
+Obrażenia, jakie wrogowie wyrządzili jednostkom i budynkom kolonii. Porównaj czas z liczbą ofiar śmiertelnych w walce, liczbą wyleczeń i strat w budynkach, aby sprawdzić, które ataki miały trwałe skutki.
+[stat damage taken summary]
+Zmierz szkody poniesione przez kolonię
+[stat damage traded details]
+Zadane obrażenia minus obrażenia otrzymane. Powyżej zera kolonia wygrywała walki. Sprawdź również straty, ponieważ obrażenia można naprawić lub wyleczyć po walce.
+[stat damage traded summary]
+Porównaj zadane i otrzymane obrażenia
+[stat combat deaths details]
+Jednostki tej kolonii zabite przez wrogów. Podziel to, aby osobno zobaczyć robotników, odkrywców i wojowników. Użyj podziału, aby sprawdzić, czy walki dotarły do robotników za frontem.
+[stat combat deaths summary]
+Zlicz jednostki poległe w walce
+[stat accuracy details]
+Odsetek strzałów oddanych przez wieże i odkrywców kolonii, które trafiły w cel. Porównaj z zadanymi obrażeniami, aby ocenić skuteczność tych trafień w walce.
+[stat accuracy summary]
+Sprawdź, jak często ataki dystansowe trafiają
+[stat training details]
+Wizyty jednostek w szkołach, koszarach, na torach wyścigowych i basenach w celu nauki umiejętności. Porównaj to z nabytymi umiejętnościami, aby zobaczyć, jak bardzo szkolenie poprawiło wyniki jednostek kolonii.
+[stat training summary]
+Zlicz wizyty w budynkach szkoleniowych
+[stat skills details]
+Poziomy umiejętności, które jednostki kolonii zdobywały podczas szkolenia. Porównaj z liczbami narodzin i zgonów, aby sprawdzić, czy nowi rekruci zdobywali doświadczenie wystarczająco szybko, aby zastąpić wyszkolone jednostki.
+[stat skills summary]
+Zlicz zdobyte poziomy umiejętności
+[stat growth nearby summary]
+Pomiar wzrostu zasobów w pobliżu budynków
+[stat growth map summary]
+Zmierz wzrost zasobów na mapie
+[stat stranded details]
+Jednostki zamknięte w klatce, bez wolnego pola do wejścia. Szukaj zablokowanych wyjść lub przestrzeni otoczonych murami i rosnącymi zasobami, gdy liczba jednostek zacznie rosnąć.
+[stat stranded summary]
+Znajdź jednostki uwięzione przez przeszkody
+[stat cleared details]
+Zasoby usuwane przez pracowników podczas oczyszczania terenu w celu zrobienia miejsca. Porównaj czas z budową, aby zobaczyć, kiedy pracownicy otwierali przestrzeń pod nowe budynki lub oczyszczali drogi przez przeszkody.
+[stat cleared summary]
+Zlicz zasoby usunięte podczas czyszczenia
+[stat win probability summary]
+Oszacuj szansę sojuszu na zwycięstwo
+[stat prestige details]
+Prestiż kolonii, zdobywany dzięki budynkom najwyższego poziomu. Mecz z celem prestiżu kończy się po jego osiągnięciu. Sprawdź pozostałe wymagania i przewagę nad rywalizującymi koloniami.
+[stat prestige summary]
+Śledź prestiż zdobywany przez budynki
+[stat prestige needed summary]
+Sprawdź, czy prestiż jest nadal potrzebny do wygrania
+[stat prestige lead summary]
+Porównaj prestiż z najbliższym rywalem
+[stat school levels summary]
+Śledź budowę i modernizację szkół
+[stat worker time summary]
+Zobacz, jak pracownicy spędzają swój czas
+[stat idle workers summary]
+Zmierz czas, jaki pracownicy spędzają bezczynnie
+[stat work by job summary]
+Porównaj przydziały pracowników według budynku
+[stat haul distance details]
+Średnia odległość pracownika zbierającego od budynku, do którego dostarczał materiał, wyrażona w kwadratach mapy w linii prostej. Dłuższe podróże pozostawiają mniej czasu na zbieranie.
+[stat haul distance summary]
+Zmierz odległość do miejsc spotkań
+[stat hauling summary]
+Zobacz, gdzie jest czas dostawy
+[stat eating time summary]
+Zmierz czas pracy poświęcony na znalezienie posiłków
+[stat inn distance summary]
+Zmierz, jak daleko podróżują głodni pracownicy
+[stat warriors summary]
+Policz wojowników i zlokalizuj ich pozycje
+[stat warrior level summary]
+Porównaj średni trening ataku wojownika
+[stat warrior duties summary]
+Sprawdź, którzy wojownicy są dostępni
+[stat intruders details]
+Ilu wrogich wojowników znajdowało się w promieniu 16 kwadratów od budynków kolonii. Jeśli dwie kolonie znajdują się blisko siebie, każda z nich liczy obrońców drugiej. Sprawdź pobliskie terytorium przed podjęciem decyzji o ataku.
+[stat intruders summary]
+Policz wrogich wojowników w pobliżu domu
+[stat home defence summary]
+Porównaj siłę wojownika w pobliżu domu
+[stat combat death places summary]
+Zlokalizuj straty w odniesieniu do każdej kolonii
+[stat ground movement details]
+Jednostki naziemne według przybliżonego współczynnika prędkości. „Pływanie 2x” oznacza pływanie dwa razy szybciej niż bieganie. Jednostki latające i nieruchome są wyłączone. Użyj tego, aby ocenić wartość treningu pływackiego na mapach z wodą.
+[stat ground movement summary]
+Porównaj prędkość pływania i biegania
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Kraina ryftów wymaga mapy o krótszym boku co najmniej 256 pól.

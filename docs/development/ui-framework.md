@@ -1343,6 +1343,55 @@ HUD panels, at WCAG AA (4.5:1), and `accentInk` on `accent` too;
 gallery: `GLOB2_MENU_THEME=<id> GLOB2_GAME_THEME=<id>` select the themes for
 `mobile-gallery` captures.
 
+### Tooltips
+
+Choose the topic where the control is defined. Keep the player-facing text in
+the translation catalogs as `[help <topic> summary]` and `[help <topic> details]`.
+For English, aim for **3–8 words** (roughly 60 characters at most) in the summary
+and **25–50 words** (roughly 400 characters at most) in the details. Describe the
+effect or meaning first, then explain when to use it or how to interpret it.
+These are writing targets, not clipping limits. Keep accessible labels separate.
+
+```cpp
+// src/ui/Help.h
+ButtonOptions options;
+Glob2UI::setHelp(options, "quality");
+control.help = Glob2UI::tooltip("workers"); // PositionedControl
+```
+
+Building presentation derives its topic from the family before the first dot
+in the variant key. Unit display names supply the unit topic. Keep prose out of
+simulation data. Settings use `setting <id>` and custom rules use `rule <id>`.
+For repeated rows, such as flag radii, supply the common topic at construction.
+Metrics use `[stat <id> summary]` and reuse their chart description unless a
+`[stat <id> details]` card exists. Avoid inferring topics from translated labels
+or matching inspection paths in the renderer.
+
+For other widgets, including passive values, assign `element->help = {summary, details}`.
+A field or toggle can reuse its existing help text or take a separate
+`tooltip` without changing the visible caption. For a group of controls,
+`element->inheritHelp(tip)` fills in the individual targets while keeping
+any detailed tips they already have. A disabled control can provide
+a `disabledReason` without accepting actions. Keep a stable key on controls that
+rebuild while held. A slider retains its drag gesture, so put help on its label too.
+
+- Hover or keyboard focus shows the summary after 600 ms. It stays inside the
+  safe viewport or the smaller area set by `Host::setTooltipArea`.
+- Hold a finger or the left mouse button still for 600 ms, or press F1 on the
+  focused control, to pin the explanation. The release performs no action.
+- When the description would take more than half the available height, the
+  card offers **More info**. Select it or press Enter to read the full text.
+  Longer descriptions continue on additional pages within the safe area.
+- Escape or a tap anywhere else, including on the text, dismisses the card.
+  That tap cannot activate the control underneath.
+
+`GAGGUI::ui::paintTooltip` draws the card and returns the bounds of **More info**.
+GAG's `Host` and the custom HUD manage their own timers and input. Route events
+to an embedded host while `tooltipOpen()` is true, including taps outside the panel.
+For custom HUD targets, use the visible bounds of the positioned control and
+set `PositionedControl::help` where the target is described. Keep map gestures,
+minimap expansion and continuous adjustment controls in their existing handlers.
+
 ### Icons
 
 Common interface icons use Tabler outlines, coloured with the active theme. Request
@@ -1357,13 +1406,8 @@ its value and every option's icon in its popup. `MenuAction::icon` does the same
 action rows.
 
 For an icon-only button, pass empty visible text and a translated
-`accessibleLabel`; unnamed icon-only buttons are rejected. Set `tooltip` to the
-translated label. The host displays it after 600 ms of pointer hover or keyboard
-focus, anchors it to the visible part of a target partly scrolled out of view,
-keeps it inside the safe viewport (or the narrower `Host::setTooltipArea`, which a
-host embedded in a HUD panel sets to that panel), and dismisses it on activation or
-target change. It stays hidden while scrolled content is dragged, coasting or
-springing back, and the delay restarts once the content settles. Touch actions retain their normal minimum target size. A missing asset
+`accessibleLabel`; unnamed icon-only buttons are rejected. Use a translated summary for hover and
+provide details for unfamiliar actions. A missing asset
 restores the accessible label as visible button text; missing raster files are
 logged when the asset is first requested. These names support diagnostics and
 harnesses; they do not establish native screen-reader integration.

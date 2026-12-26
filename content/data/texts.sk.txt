@@ -7374,5 +7374,1271 @@ Riftová krajina
 Veľkosť platne
 [Glacier width]
 Šírka ľadovca
+[library More info]
+Viac informácií
+[library Selected unit]
+Vybraná jednotka
+[help building inn summary]
+Nakŕmte hladné jednotky v jedálni
+[help building inn details]
+Robotníci sem nosia pšenicu na prípravu jedla. Stavajte jedálne pri rušných pracoviskách, aby hladné jednotky nemuseli chodiť ďaleko. Ak jedáleň zostáva prázdna, skontrolujte pridelených robotníkov a zásoby pšenice v okolí.
+[help building swarm summary]
+Vytvorte nové jednotky v hniezde
+[help building swarm details]
+Robotníci nosia do hniezda potravu na výchovu nových robotníkov, prieskumníkov a bojovníkov. Upravte pomer produkcie, ak chcete uprednostniť určitý typ jednotiek. Pri raste kolónie nechajte dostatok pšenice pre jedálne.
+[help building hospital summary]
+Liečte zranené jednotky v nemocnici
+[help building hospital details]
+Zranené jednotky sem cestujú, aby sa zotavili pred návratom do služby. Umiestnite nemocnice v dosahu bojov a udržujte ich vchody voľné, aby sa zranení bojovníci mohli dostať dovnútra.
+[help building racetrack summary]
+Trénujte jednotky, aby bežali rýchlejšie
+[help building racetrack details]
+Jednotky sa tu trénujú, aby sa mohli rýchlejšie pohybovať po súši. Rýchlejší robotníci trávia menej času nosením zásob po mape, najmä ak sú zdroje ďaleko od budov, ktoré ich potrebujú.
+[help building swimmingpool summary]
+Naučte jednotky plávať
+[help building swimmingpool details]
+Pozemné jednotky tu trénujú prechod cez vodu. Lepšie plávanie otvára cesty na ostrovy a vzdialené zdroje. Uistite sa, že vaše jednotky sa dokážu dostať k bazénu po súši, aby ste mohli začať s tréningom.
+[help building barracks summary]
+Trénujte bojovníkov na boj
+[help building barracks details]
+Bojovníci navštevujú kasárne, aby si zlepšili svoje bojové schopnosti. Výcvik ich dočasne odvedie z frontu, preto dajte novým regrútom čas na výcvik predtým, ako ich pošlete do boja.
+[help building school summary]
+Školenie robotníkov na stavbu a modernizáciu
+[help building school details]
+Robotníci tu študujú, aby si zlepšili stavebné zručnosti. Ak modernizácia ponúka materiály, ale nie kvalifikovaných robotníkov, overte si úroveň vašej školy a dajte pracovníkom čas na zaškolenie.
+[help building defencetower summary]
+Paľba na blízkych nepriateľov
+[help building defencetower details]
+Veža útočí na nepriateľské jednotky a budovy v dosahu. Umiestnite ju tam, kde sa nepriatelia približujú k vašej kolónii, a počas boja majte k dispozícii robotníkov na doplnenie munície.
+[help building explorationflag summary]
+Pošlite prieskumníkov na prieskum oblasti
+[help building explorationflag details]
+Umiestnite túto vlajku tam, kde potrebujete mať výhľad. Nastavte, koľko prieskumníkov chcete prilákať a ako ďaleko sa môžu pohybovať. Požiadavka na pozemný útok obmedzuje, ktorí prieskumníci môžu odpovedať.
+[help building warflag summary]
+Zhromaždite bojovníkov okolo vlajky
+[help building warflag details]
+Umiestnite vojnovú vlajku blízko ohrozenej budovy alebo nepriateľskej pozície. Vyberte si, koľko bojovníkov chcete prilákať, a potom upravte rádius, aby ste ich sústredili alebo pokryli väčšie územie.
+[help building clearingflag summary]
+Vymazať vybrané zdroje okolo vlajky
+[help building clearingflag details]
+Vyberte si, ktoré zdroje majú robotníci odstrániť v okruhu vlajky. V blízkosti cenných zásob použite malý okruh, aby robotníci vyčistili stavenisko a zároveň ponechali blízke zdroje nedotknuté.
+[help building stonewall summary]
+Zablokujte pozemné trasy múrmi
+[help building stonewall details]
+Postavte múr, aby ste presmerovali pozemné jednotky alebo zúžili prístup k vašej kolónii. Nechajte medzery pre vlastných robotníkov a skontrolujte, či sú vchody do blízkych budov stále prístupné.
+[help building market summary]
+Vymieňajte si tovar s inými kolóniami
+[help building market details]
+Trhy umožňujú kolóniám vymieňať si ovocie. Pred obchodovaním si overte, čo má vaša kolónia k dispozícii a čo potrebuje. Materiály, ktoré trh dokáže spracovať, závisia od pravidiel zápasu.
+[help unit worker summary]
+Zbierajte zásoby a stavajte budovy
+[help unit worker details]
+Robotníci si vyberajú úlohy z požiadaviek na stavbu a vlajok. Ak úloha čaká, predtým, ako požiadajú roj o ďalších robotníkov, skontrolujte trasu, požadovanú zručnosť a konkurenčné úlohy.
+[help unit warrior summary]
+Bráňte územie a útočte na nepriateľov
+[help unit warrior details]
+Bojovníci bojujú s blízkymi nepriateľmi a reagujú na vojnové vlajky. Pred vyslaním si skontrolujú útočný výcvik a zdravotný stav. Zranení bojovníci môžu opustiť front, aby vyhľadali ošetrenie.
+[help unit explorer summary]
+Prieskum terénu zo vzduchu
+[help unit explorer details]
+Prieskumníci lietajú cez prekážky, aby odkryli mapu. Umiestnite vlajku prieskumu, aby ste ich udržali v blízkosti určitej oblasti. Predtým, ako prieskumníkov požiadate o pozemný útok, skontrolujte ich schopnosti.
+[help unit summary]
+Skontrolujte aktuálnu aktivitu jednotky
+[help unit details]
+Skontrolujte zdravie jednotky, jej jedlo a aktuálnu úlohu, aby ste zistili, prečo odišla z práce. Jednotky si vyberajú vlastné úlohy v reakcii na požiadavky na stavbu a vlajky.
+[help resources summary]
+Skontrolujte zostávajúce miestne zásoby
+[help resources details]
+Každý materiál ukazuje, koľko materiálu zostáva a koľko dlaždica dokáže pojať. Znak nekonečna znamená, že zhromažďovanie ho nevyčerpáva. Pred rozšírením výroby si overte blízke zásoby.
+[help counter worker-count summary]
+Bilancia a celkový počet robotníkov
+[help counter worker-count details]
+Prvé číslo predstavuje počet voľných robotníkov mínus počet stále potrebných robotníkov. Záporné číslo znamená, že pracovné miesta čakajú. Druhé číslo zahŕňa všetkých vašich žijúcich robotníkov.
+[help counter explorer-count summary]
+Voľní prieskumníci a ich celkový počet
+[help counter explorer-count details]
+Prvé číslo počíta dostupných prieskumníkov. Druhé zahŕňa už pridelených prieskumníkov. Ak nie je žiadny voľný, znížte požiadavky na iných vlajkách alebo zvýšte produkciu prieskumníkov na roji.
+[help counter warrior-count summary]
+Voľní bojovníci a ich celkový počet
+[help counter warrior-count details]
+Prvé číslo počíta dostupných bojovníkov. Druhé číslo počíta všetkých živých bojovníkov. Pred požiadaním o posily pre nový front skontrolujte existujúce vojnové vlajky a zranené jednotky.
+[help counter prestige summary]
+Sledujte prestíž z pokročilých budov
+[help counter prestige details]
+Vaše najpokročilejšie budovy získavajú prestíž. V zápase s cieľom prestíže porovnajte svoje skóre s ostatnými kolóniami a skontrolujte zostávajúcu požiadavku v Štatistikách.
+[help counter win-chance summary]
+Odhadnite si svoje šance na výhru
+[help counter win-chance details]
+Toto percento odhaduje pravdepodobný výsledok zo zaznamenaných štatistík zápasu. Model nevidí vaše plány ani každú taktickú výhodu. Sledujte, ako sa odhad mení s vývojom zápasu.
+[help counter converted-in summary]
+Počítajte jednotky, ktoré sa pripájajú k vašej kolónii
+[help counter converted-in details]
+Tieto jednotky prešli na stranu vašej kolónie. Lepšie jedlá môžu prilákať jednotky z iných kolónií. Porovnajte tento počet s odchodmi, aby ste zistili, či konverzie zvyšujú vašu populáciu.
+[help counter converted-out summary]
+Počítajte jednotky opúšťajúce vašu kolóniu
+[help counter converted-out details]
+Tieto jednotky prešli do inej kolónie. Ak počet odchodov stále rastie, skontrolujte, či máte vo svojich jedálňach jedlo, či sa k nim jednotky dostanú a aké ovocie ponúkajú iné kolónie.
+[help counter converted-pair summary]
+Porovnajte získané a stratené jednotky
+[help counter converted-pair details]
+Tieto dva počty ukazujú, že jednotky sa pripájajú a odchádzajú prostredníctvom konverzie. Lepšie jedlo môže presvedčiť jednotky, aby zmenili strany. Skontrolujte si jedálne a zásoby ovocia, ak odchody prevyšujú príchody.
+[help counter rate summary]
+Skontrolujte kroky simulácie za sekundu
+[help counter rate details]
+Toto ukazuje, koľko krokov hra spracováva každú sekundu. Ak rýchlosť klesne, jednotky a stavba postupujú pomalšie, aj keď obrazovka stále vyzerá plynule.
+[help counter population summary]
+Spočítajte všetky obytné jednotky
+[help counter population details]
+Tento počet zahŕňa robotníkov, bojovníkov a prieskumníkov. Porovnajte ho s počtom ľudí hľadajúcich jedlo, aby ste zistili, či vaše jedálne dokážu udržať krok s rastúcou kolóniou.
+[help counter buildings summary]
+Spočítajte budovy vo svojej kolónii
+[help counter buildings details]
+Tento súčet použite na sledovanie veľkosti vašej osady. Otvorte Štatistiky, kde nájdete rozdelenie podľa typu budovy a zistite, ako ju zmenila výstavba a straty.
+[help counter food summary]
+Porovnajte zásoby potravín s kapacitou
+[help counter food details]
+Prvé číslo ukazuje uskladnené potraviny a druhé ukazuje, koľko sa zmestí. Ak zásoby zostanú nízke, zatiaľ čo jednotky hladujú, skontrolujte zásoby pšenice a trasy doručovania.
+[help counter hungry summary]
+Spočítajte jednotky, ktoré potrebujú jedlo
+[help counter hungry details]
+Hladné jednotky opúšťajú svoje úlohy, aby si našli jedlo. Ak tento počet zostane vysoký, skontrolujte, či sú vaše jedálne dosiahnuteľné, či majú dostatok miesta a či dostávajú dostatok pšenice.
+[help counter hurt summary]
+Počet jednotiek vyžadujúcich ošetrenie
+[help counter hurt details]
+Zranené jednotky môžu opustiť svoje úlohy, aby sa zotavili. Rastúci počet zranených počas boja je dôvodom na kontrolu kapacity nemocnice a cesty späť z frontu.
+[help counter attack summary]
+Odhadnite bojovú silu svojich bojovníkov
+[help counter attack details]
+Toto skóre kombinuje silu a rýchlosť útoku vašich bojovníkov. Porovnajte ho s počtom bojovníkov a zistite, ako tréning prispieva k bojovej sile vašej kolónie.
+[help counter defence summary]
+Odhadnite palebnú silu svojich veží
+[help counter defence details]
+Toto skóre kombinuje palebnú silu vašich obranných veží. Skontrolujte aj ich pozície a muníciu, pretože aj silné veže dokážu chrániť ciele iba v dosahu.
+[help speed summary]
+Zmena rýchlosti simulácie
+[help speed details]
+Vyberte si, ako rýchlo bude zápas postupovať. Spomalte, aby ste mohli počas boja zadať viacero rozkazov, alebo zrýchlite, kým robotníci stavajú. Vyššia rýchlosť vám poskytne menej času na reakciu.
+[help menu summary]
+Otvoriť ponuku zápasov
+[help menu details]
+Vráťte sa do hry, zmeňte nastavenia alebo opustite zápas odtiaľto. Dostupné možnosti závisia od toho, či hráte lokálne, online alebo sledujete záznam.
+[help objectives summary]
+Skontrolujte ciele scenára
+[help objectives details]
+Prehodnoťte, čo sa od vás v scenári požaduje. Ak nie je ďalší krok jasný, porovnajte ciele s najnovšími pokynmi a skontrolujte, ktoré ciele zostali nedokončené.
+[help alliance summary]
+Preskúmajte spojencov a zdieľané informácie
+[help alliance details]
+Skontrolujte si svoj vzťah s ostatnými tímami a informácie, ktoré zdieľate. Pred koordináciou útoku alebo zdieľaním podrobností o svojej kolónii si skontrolujte nastavenia vízie a chatu.
+[help buildings summary]
+Vyberte budovu, ktorú chcete umiestniť
+[help buildings details]
+Vyberte budovu a potom vyberte voľné miesto na mape. Skontrolujte blízke zdroje a nechajte trasu, aby sa robotníci dostali na miesto s materiálmi.
+[help flags summary]
+Priame jednotky a označenie oblastí
+[help flags details]
+Umiestňujte vlajky, aby ste prilákali jednotky na miesto, alebo vyfarbujte oblasti, aby ste riadili ich správanie. Vyberte existujúcu vlajku, ak chcete zmeniť jej priradenie a dosah.
+[help statistics summary]
+Porovnajte štatistiky kolónií v priebehu času
+[help statistics details]
+Vyberte si mieru, aby ste zistili, ako sa vaša kolónia zmenila. Porovnajte súvisiace trendy, ako je populácia a zásoby potravín, aby ste zistili, kedy sa nedostatok začal.
+[help graphs summary]
+Zobraziť trendy a prekrytia mapy
+[help graphs details]
+Skontrolujte, ako sa kolónii darí, a zapnite prekrytie mapy, aby ste lokalizovali problémy. Napríklad použite prekrytie hladu na nájdenie jednotiek ďaleko od potravy.
+[help tools summary]
+Otvoriť nástroje mapy a štatistiky
+[help tools details]
+Vyberte si prekrytie na zvýraznenie problémov, kontrolu štatistík kolónie alebo kontrolu správ. Podržaním minimapy ju zväčšíte, keď potrebujete širší pohľad na dianie.
+[help event summary]
+Nájdite túto udalosť na mape
+[help event details]
+Vyberte upozornenie a presuňte kameru na miesto udalosti. Opakujúce sa udalosti sa môžu zobraziť spolu, preto skontrolujte počet, keď príde viacero upozornení naraz.
+[help minimap summary]
+Pohybujte kamerou po mape
+[help minimap details]
+Vyberte si miesto na minimape, kam sa chcete pozrieť. Pomocou prehľadu môžete preskakovať medzi kolóniou a vzdialenými jednotkami bez toho, aby ste museli ťahať myšou po celej mape.
+[help zoom summary]
+Zmena mierky mapy
+[help zoom details]
+Oddiaľte zobrazenie, aby ste mohli sledovať pohyb na viacerých frontoch. Priblížte zobrazenie, aby ste mohli preskúmať vchod do preplnenej budovy alebo umiestniť vlajku presne medzi blízke jednotky a zdroje.
+[help fit summary]
+Prepínanie medzi prehľadom a skutočnou veľkosťou
+[help fit details]
+Vložte celú mapu do dostupného priestoru, aby ste videli vzdialené kolónie pohromade. Pre kontrolu jednotlivých budov a jednotiek sa vráťte do normálneho meradla.
+[help workers summary]
+Nastavte požadovaný počet jednotiek
+[help workers details]
+Tu upravte, koľko jednotiek by malo pracovať. Priradený počet môže byť nižší, keď sú jednotky zaneprázdnené, na cestách alebo nie sú k dispozícii. Znížte cieľový počet, aby ste uvoľnili jednotky pre iné úlohy.
+[help priority summary]
+Vyberte si, ktoré pracovné miesta získajú robotníkov ako prvé
+[help priority details]
+Vyššia priorita dáva tejto budove prednosť, keď o robotníkov súťaží viacero prác. Zvýšte ju pre urgentné zásoby alebo výstavbu a potom ju znížte, keď nedostatok pominie.
+[help range summary]
+Nastavte pracovný polomer vlajky
+[help range details]
+Rádius obmedzuje, ako ďaleko sa môžu pridelené jednotky pohybovať od vlajky. Zúžte ho, aby ste sústredili prácu na jedno miesto, alebo ho rozšírte, aby ste pokryli blízke ciele.
+[help production summary]
+Upravte mix nových jednotiek
+[help production details]
+Každé číslo predstavuje podiel z produkcie roja. Ak dáte robotníkom dvojnásobok váhy bojovníkov, zvýhodníte dvoch robotníkov na každého bojovníka. Ak chcete tento typ vylúčiť, nastavte podiel na nulu.
+[help clear summary]
+Vyberte, ktoré zdroje chcete odstrániť
+[help clear details]
+Robotníci priradení k tejto prekážke odstraňujú vybrané materiály v jej okruhu. Ak potrebujete odstrániť iba jeden druh prekážky, nechajte cenné materiály nezaškrtnuté.
+[help level summary]
+Vyžaduje sa minimálna úroveň školenia
+[help level details]
+Na vlajku môžu reagovať iba jednotky s aspoň takýmto množstvom výcviku. Znížte požiadavku, ak sa kvalifikuje príliš málo jednotiek, alebo pred jej zvýšením vycvičte viac jednotiek.
+[help bombing summary]
+Vyberte, ktorí prieskumníci môžu odpovedať
+[help bombing details]
+Povoľte ľubovoľnému prieskumníkovi prieskum alebo vyžadujte prieskumníkov schopných útočiť na pozemné ciele. Ak vlajka nikoho nepriťahuje, skontrolujte, či niektorí dostupní prieskumníci spĺňajú požiadavku.
+[help construction summary]
+Spravujte opravy a vylepšenia
+[help construction details]
+Opravte poškodenie alebo vylepšite budovu, keď je akcia k dispozícii. Ak sa práca zastaví, skontrolujte okolitý priestor, zručnosti robotníkov a zásoby. Zrušenie ukončí aktuálny projekt.
+[help destroy summary]
+Spravovať odstránenie tejto štruktúry
+[help destroy details]
+Demolácia odstráni túto budovu alebo vlajku a uvoľní jej priradené jednotky. Najprv skontrolujte, čo od nej závisí. Kým sa čaká na odstránenie, akcia zrušenia zastaví demoláciu.
+[help cancel summary]
+Zrušiť čakajúcu akciu
+[help cancel details]
+Zrušte túto čakajúcu voľbu a vráťte sa k predchádzajúcim ovládacím prvkom. Pred opätovným spustením rovnakej akcie si môžete mapu skontrolovať alebo upraviť svoj plán.
+[help confirm summary]
+Umiestniť náhľad na mapu
+[help confirm details]
+Pred potvrdením skontrolujte polohu a rozmery náhľadu. Ak je umiestnenie zablokované, presuňte ho na voľné miesto a nechajte priestor pre prístup jednotiek.
+[help placement summary]
+Vyberte si, kde chcete stavať
+[help placement details]
+Presuňte náhľad na voľnú zem, aby ste skontrolovali, kam sa stavba zmestí. Pred potvrdením umiestnenia si nechajte trasy k zdrojom a blízkym budovám.
+[help zone 0 summary]
+Mark pozemné jednotky by sa mali vyhnúť
+[help zone 0 details]
+Namaľujte zakázané územie pozdĺž nebezpečnej trasy alebo oblasti, ktorú chcete udržať voľnú. Nechajte okolo nej obchádzku, aby sa robotníci stále mohli dostať k zásobám.
+[help zone 1 summary]
+Označte územie, ktoré majú strážiť bojovníci
+[help zone 1 details]
+Namaľujte prístupy, ktoré majú bojovníci chrániť. Začnite s vchodmi a rušnými cestami v blízkosti vašej kolónie a potom upravujte oblasť podľa rastu vašej osady.
+[help zone 2 summary]
+Označiť zdroje na vyčistenie
+[help zone 2 details]
+Premaľujte zdroje, ktoré blokujú cestu alebo stavenisko. Robotníci vyčistia označenú oblasť, preto štetec držte ďalej od zásob, ktoré chcete zachovať.
+[help zone 3 summary]
+Označiť pozemok pre poľnohospodárstvo
+[help zone 3 details]
+Vymaľujte oblasť, kde chcete, aby robotníci hospodárili. Umiestnite ju blízko kolónie a nechajte voľné cesty k susedným budovám, aby sa k nej robotníci mohli dostať.
+[help brush summary]
+Upravte spôsob, akým maľujete územie
+[help brush details]
+Vyberte veľkosť štetca a maľujte alebo mazte značky potiahnutím po mape. V blízkosti vchodov použite malý štetec, aby dôležité trasy zostali otvorené.
+[help pan summary]
+Pohybujte mapou počas maľovania
+[help pan details]
+Zapnite režim posúvania, ak chcete mapu posúvať bez zmeny označenej oblasti. Keď sa zobrazí ďalšia časť hranice, znova ho vypnite.
+[help undo summary]
+Obrátiť posledný ťah štetcom
+[help undo details]
+Vráťte späť posledný ťah, ak prekročil hranicu alebo pokryl príliš veľa plochy. Pri premaľovaní v blízkosti budov alebo chodníkov skúste použiť menší štetec.
+[help done summary]
+Dokončite označenie tejto oblasti
+[help done details]
+Nechajte štetec a vráťte sa na paletu. Značky, ktoré ste namaľovali, zostanú na mape. Znova vyberte nástroj na oblasť, ak ich chcete rozšíriť alebo vymazať.
+[help normal summary]
+Skryť aktívne prekrytie mapy
+[help normal details]
+Po kontrole problému sa vráťte k bežným farbám mapy. Skrytie prekrytia zachová vaše rozkazy na mieste a uľahčí viditeľnosť farieb terénu a jednotiek.
+[help starving summary]
+Nájdite hladné jednotky na mape
+[help starving details]
+Hľadajte zhluky hladných jednotiek. Ak je tá istá oblasť stále zvýraznená, skontrolujte trasy k najbližším hostincom, jedlo, ktoré majú na sklade, a ich dostupný priestor.
+[help damaged summary]
+Lokalizujte zranené jednotky na mape
+[help damaged details]
+Hľadajte skupiny zranených jednotiek v okolí bojovej zóny. Skontrolujte, či sa dokážu dostať do nemocnice a či v blízkosti tejto časti mapy nie je potrebná väčšia ošetrovateľská kapacita.
+[help defense summary]
+Skontrolujte miestne obranné krytie
+[help defense details]
+Zvýraznite bránené oblasti, aby ste hľadali medzery okolo vašej kolónie. Pred rozhodnutím, kde postaviť ďalšiu vežu, porovnajte pokrytie s cestami, ktorými sa môžu vydať nepriatelia.
+[help fertility summary]
+Nájdite úrodnú pôdu na mape
+[help fertility details]
+Na porovnanie podmienok pestovania na mape použite tieňovanie. Pred rozhodnutím, kam rozšíriť svoju kolóniu, skontrolujte blízke zdroje a vzdialenosť, ktorú musia robotníci prejsť.
+[help bars summary]
+Zobraziť zdravotné a potravinové rezervy
+[help bars details]
+Zobrazte stĺpce vedľa jednotiek, aby ste pri sledovaní akcie mohli vidieť zranenia a hlad. Skryte ich znova, keď preplnené skupiny sťažujú viditeľnosť terénu pod nimi.
+[help history summary]
+Prečítajte si správy zo skorších zápasov
+[help history details]
+Skontrolujte si upozornenia z chatu a hry, ktoré ste zmeškali pri hľadaní inde. Skontrolujte najnovšie záznamy, či neobsahujú žiadosti od spojencov alebo upozornenia na udalosti vo vašej kolónii.
+[help mark summary]
+Ukážte spojencom miesto
+[help mark details]
+Vyber si miesto na mape, na ktoré upútaš pozornosť spojencov. V chate im vysvetli, či potrebuješ posily alebo si spozoroval hrozbu.
+[help chat summary]
+Napíšte správu ostatným hráčom
+[help chat details]
+Otvorte pole pre správy, aby ste sa mohli skoordinovať s ostatnými hráčmi. Pred zdieľaním zhromaždiska alebo podrobností o svojej kolónii si overte, kto môže vaše správy prijímať.
+[help replay play summary]
+Obnoviť normálne prehrávanie opakovania
+[help replay play details]
+Pokračujte v sledovaní nahraného zápasu normálnou rýchlosťou. Sledujte priebeh zápasu a znova ho pozastavte, keď si chcete pozrieť konkrétne rozhodnutie.
+[help replay pause summary]
+Pozastaviť nahraný zápas
+[help replay pause details]
+Zastavte prehrávanie v aktuálnom okamihu, aby ste si mohli skontrolovať pozície alebo porovnať tímy. Použite Prehrať, keď ste pripravení znova sledovať akciu.
+[help replay fast-forward summary]
+Pozrite si záznam rýchlejšie
+[help replay fast-forward details]
+Prejdite si tichými úsekmi nahrávky, kým sa nedostanete k bitke alebo rozšíreniu. Ak chcete detailne sledovať jednotlivé pohyby, vráťte sa k normálnemu prehrávaniu.
+[help progress summary]
+Skontrolujte priebeh prostredníctvom záznamu
+[help progress details]
+Porovnajte aktuálnu pozíciu s dĺžkou nahrávky. Pomocou ovládacích prvkov prehrávania spomalte kľúčové udalosti alebo zrýchlite prehrávanie tichých úsekov.
+[help spectator summary]
+Vyberte si, čo chcete pozerať
+[help spectator details]
+Vyberte si tím, ktorý chcete sledovať, a rozhodnite sa, ktoré časti mapy chcete zobraziť. Zmeňte viditeľnosť vlajok a oblastí, aby ste mohli kontrolovať rozkazy stojace za pohybom jednotiek.
+[help spectator fog summary]
+Ukážte hranice videnia
+[help spectator fog details]
+Zapnite hmlu, aby ste videli, kde vybranému tímu chýbajú informácie. Vypnite ju, ak chcete získať širší obraz o pohyboch nepriateľov a hrozbách mimo dohľadu daného tímu.
+[help spectator vision summary]
+Spojte zorné polia tímov
+[help spectator vision details]
+Ukážte, čo vidia všetky tímy naraz. Prepnite späť na jeden tím a skontrolujte, čo vedel, keď sa jeho jednotky pohli alebo sa priblížil súper.
+[help spectator areas summary]
+Zobraziť označené oblasti na mape
+[help spectator areas details]
+Odhaľte namaľované rozkazy, aby ste pochopili, prečo sa jednotky vyhýbajú určitým trasám alebo sa sústreďujú na vyčistenie a stráženie oblasti. Skryte značky pre nerušený výhľad.
+[help spectator flags summary]
+Zobraziť vlajky na mape
+[help spectator flags details]
+Zobrazte vlajky, aby ste videli, kam tímy nasmerovali svoje jednotky. Znova ich skryte, aby ste mohli sledovať pohyb v preplnenej časti mapy bez toho, aby ste zakryli terén.
+[help team summary]
+Sledujte pohľad tohto tímu
+[help team details]
+Vyberte si kolóniu, ktorej informácie chcete skontrolovať. So zapnutou hmlou a vypnutým kombinovaným videním môžete sledovať zápas pomocou zorného poľa daného tímu.
+[help message summary]
+Pokyny pre scenár rozbalenia alebo zloženia
+[help message details]
+Otvorte celú správu a prečítajte si aktuálne pokyny. Zložte ju, keď budete počas vykonávania úlohy potrebovať viac miesta na zobrazenie mapy.
+[help continue summary]
+Pokračujte ďalej ako tieto pokyny
+[help continue details]
+Pred pokračovaním si prečítajte aktuálnu správu. Scenár sa môže po potvrdení posunúť ďalej, preto si chvíľu prečítajte všetky miesta alebo ciele, ktoré sa v nej spomínajú.
+[help close summary]
+Zatvoriť tento panel
+[help close details]
+Po prečítaní informácií sa vráťte na mapu. Zatvorením panela ponecháte existujúce rozkazy v platnosti, aby jednotky mohli pokračovať v úlohách, ktoré ste im pridelili.
+[help custom summary]
+Nastaviť vlastné zhodovanie
+[help custom details]
+Pred začiatkom hry si vyberte mapu, pridajte súperov a upravte pravidlá. Začnite s malou mapou a jedným súperom a vyskúšajte si novú stratégiu.
+[help campaign summary]
+Zahrajte si sériu misií
+[help campaign details]
+Vyberte si kampaň a otvorte dostupnú misiu, aby ste videli jej ciele. Po víťazstve sa sem vráťte, aby ste si skontrolovali svoj postup a vybrali si ďalšiu výzvu.
+[help load summary]
+Obnoviť uloženú hru
+[help load details]
+Vyberte si uloženú zhodu, aby ste mohli pokračovať od okamihu jej zaznamenania. Pred načítaním si skontrolujte mapu a uložte názov, aby ste sa vrátili do zamýšľanej kolónie.
+[help tutorial summary]
+Naučte sa spravovať kolóniu
+[help tutorial details]
+Prejdite si sprievodné lekcie o stavbe, kŕmení jednotiek a vydávaní rozkazov. Sledujte aktuálny cieľ na mape a vždy, keď sa dostanete do problémov, použite rady z lekcie.
+[help online summary]
+Hrajte cez internet
+[help online details]
+Otvorte online lobby, kde nájdete ostatných hráčov a pripojte sa k zápasu. Pred označením sa ako pripravený si v miestnosti skontrolujte mapu, tímy a pravidlá zápasu.
+[help lan summary]
+Hrajte v lokálnej sieti
+[help lan details]
+Usporiadajte zápas alebo sa k nemu pripojte v rovnakej lokálnej sieti. Ak sa hra priateľa nezobrazuje, skontrolujte, či sú obe zariadenia pripojené k rovnakej sieti.
+[help settings summary]
+Prispôsobte si hru svojmu zariadeniu
+[help settings details]
+Zmeňte rozloženie, veľkosť textu, grafiku, zvuk a ovládacie prvky. Vyskúšajte väčšiu veľkosť textu pre ťažko čitateľné štítky alebo dotykové rozloženie pre väčšie ciele na malej obrazovke.
+[help editor summary]
+Vytvorenie alebo zmena mapy
+[help editor details]
+Vytvorte novú mapu alebo otvorte existujúcu, aby ste mohli tvarovať terén, umiestňovať zdroje a usporiadať štartovacie pozície. Pred experimentovaním s obľúbenou mapou si uložte samostatnú kópiu.
+[help credits summary]
+Zoznámte sa s ľuďmi, ktorí stoja za Globulation 2
+[help credits details]
+Prezrite si poďakovania ľuďom, ktorí prispeli k hre, od programovania a grafických prvkov až po hudbu a preklady. Po dokončení sa vráťte do hlavnej ponuky.
+[help quit summary]
+Zatvoriť globuláciu 2
+[help quit details]
+Po skončení hry hru ukončite. Ak chcete nabudúce pokračovať v predchádzajúcej kolónii, otvorte obrazovku načítania a vyberte uloženie, ktoré chcete obnoviť.
+[help report summary]
+Nahlásiť problém s hrou
+[help report details]
+Opíšte, čo sa stalo, čo ste očakávali a kroky, ktoré viedli k problému. Uveďte rozloženie a zariadenie, ktoré ste použili, ak bol ovládací prvok ťažko dostupný.
+[help more summary]
+Nájdite ďalšie možnosti ponuky
+[help more details]
+Otvorte zvyšok hlavnej ponuky, kde nájdete ďalšie možnosti hrania, nástroje na úpravu a odkazy na komunitu. Vráťte sa na prvú stránku, kde nájdete hlavné možnosti hrania.
+[help save summary]
+Uložiť aktuálny zápas
+[help save details]
+V tomto bode si uložte kópiu zápasu, aby ste sa k nemu mohli vrátiť neskôr. Zvoľte si odlišný názov, aby ste mali k dispozícii aj staršie uloženie.
+[help load replay summary]
+Otvorte nahraný zápas
+[help load replay details]
+Vyberte si záznam a pozrite si zápas od začiatku. Pomocou ovládacích prvkov prehrávania môžete pozastaviť prehrávanie na mieste rozhodnutia alebo preskočiť dopredu počas tichých období.
+[help options summary]
+Úprava možností počas prehrávania
+[help options details]
+Otvorte možnosti zápasu a zmeňte nastavenia počas hry. Pre viac možností grafiky, rozloženia a ovládania hry použite obrazovku s celými nastaveniami.
+[help telemetry summary]
+Kontrolujte rozhodnutia počítačových hráčov
+[help telemetry details]
+Prezrite si informácie o tom, čo robia počítačoví hráči. Porovnajte ich priority s budovami a jednotkami na mape, aby ste pochopili, prečo si zvolili konkrétnu akciu.
+[help hive summary]
+Vydajte rozkazy veliteľovi
+[help hive details]
+Popíšte úlohu pre vašu kolóniu alebo si pozrite existujúce trvalé príkazy. Trvalé príkazy môžete jednotlivo pozastaviť alebo zrušiť a zmeniť skratky veliteľa v Ovládacích prvkoch.
+[help pause summary]
+Pozastavenie alebo obnovenie akcie
+[help pause details]
+Zastavte akciu, aby ste si prehodnotili situáciu, alebo pokračujte, keď budete pripravení. V sieťovom zápase si pred prestávkou skontrolujte dostupné pauzy.
+[help restart summary]
+Začni túto lekciu znova
+[help restart details]
+Vráťte sa na začiatok aktuálnej lekcie, zopakujte si jej pokyny a znova si precvičte kroky. Pokrok v aktuálnom pokuse sa stratí.
+[help leave summary]
+Opustiť aktuálny zápas
+[help leave details]
+Pred odchodom si skontrolujte potvrdenie. Ak chcete neskôr pokračovať, najskôr si uložte lokálnu hru. Ostatní hráči môžu hrať aj po vašom opustení online zápasu.
+[help return summary]
+Späť na mapu
+[help return details]
+Zatvorte ponuku zápasu a vráťte sa k aktuálnej hre alebo záznamu. Ak ste očakávali, že hra bude pokračovať a nič sa nehýbe, skontrolujte indikátor pauzy.
+[help share A summary]
+Vytvorte si spojenectvo s týmto tímom
+[help share A details]
+Vyberte, či vaša kolónia bude tento tím považovať za spojenca. Predtým, ako sa spoľahnete na spoluprácu, si overte zámery druhého tímu a preštudujte si samostatné možnosti vízie a chatu.
+[help share V summary]
+Zdieľajte víziu mapy s týmto tímom
+[help share V details]
+Umožnite tomuto tímu vidieť to, čo vidí vaša kolónia. Spoločné videnie pomáha koordinovať útoky a obranu, ale môže tiež odhaliť pozície vašich jednotiek.
+[help share fV summary]
+Zdieľajte informácie o jedle s týmto tímom
+[help share fV details]
+Nechajte tento tím pozrieť si vaše stravovacie zariadenia, aby si jeho jednotky mohli nájsť miesta, kde sa najesť. Pred sprístupnením jedla ďalším návštevníkom si overte zásoby pšenice.
+[help share mV summary]
+Zdieľajte informácie o trhu s týmto tímom
+[help share mV details]
+Nechajte tento tím pozrieť si vaše trhy, aby vám pomohol dohodnúť výmeny. Skontrolujte, s akým tovarom chcete obchodovať a či sa robotníci môžu dostať na príslušné trhy.
+[help share C summary]
+Zahrnúť tento tím do chatu
+[help share C details]
+Vyberte, či tento tím bude dostávať vaše správy. Pred odoslaním plánov útoku alebo pred požiadaním spojencov o obranu konkrétneho miesta si skontrolujte vybrané tímy.
+[help setting graphics.artwork summary]
+Vyberte úroveň detailov umeleckého diela
+[help setting graphics.artwork details]
+Grafika s vyšším rozlíšením zobrazuje viac detailov pri priblížení. Vyberte si originálnu grafickú grafiku, aby ste znížili zaťaženie zariadenia. Zmena sa prejaví pri ďalšom otvorení hry alebo editora.
+[help setting graphics.artwork.keep summary]
+Ponechajte si pôvodné umelecké dielo
+[help setting graphics.artwork.keep details]
+Použite pôvodné sprity pre budúce hry namiesto automatického skúšania vyšších detailov. Túto možnosť vyberte, ak sa hra po prepnutí na pôvodnú grafiku stala plynulejšou.
+[help setting display.mode summary]
+Prepínanie medzi oknom a celou obrazovkou
+[help setting display.mode details]
+Použite okno, aby ostatné aplikácie zostali viditeľné, alebo vyplňte obrazovku, aby bola mapa viditeľnejšia. Ak sa ovládacie prvky zdajú byť príliš malé, upravte mierku rozhrania samostatne.
+[help setting display.uiscale summary]
+Zmena veľkosti celého rozhrania
+[help setting display.uiscale details]
+Zväčšite mierku, aby sa ovládacie prvky ľahšie čítali a vyberali. Menšie mierky ponechávajú viac miesta pre mapu. Na zväčšenie iba písma použite Veľkosť textu.
+[help setting graphics.skins summary]
+Zobraziť vlastné vzhľady kolónií
+[help setting graphics.skins details]
+Zobrazte vzhľady kolónií, ktoré si hráči vybrali pre svoje jednotky a budovy. Vypnite túto funkciu na svojom zariadení a použite známe klasické grafické prvky a farby tímu.
+[help setting graphics.clouds summary]
+Zobraziť oblaky nad mapou
+[help setting graphics.clouds details]
+Nakreslite oblaky nad terén. Vypnite ich pre jasnejší pohľad na malé jednotky a zdroje. Tiene oblakov majú vlastné nastavenie, ak ich chcete ponechať.
+[help setting graphics.shadows summary]
+Zobraziť tiene oblakov na teréne
+[help setting graphics.shadows details]
+Zobrazte na zemi tiene, keď nad vami prechádzajú oblaky. Tieto tiene môžete skryť nezávisle, ak sťažujú čítanie farieb mapy alebo prekrytí.
+[help setting graphics.particles summary]
+Zobraziť efekty dymu a budov
+[help setting graphics.particles details]
+Zobrazujte malé efekty, ako napríklad dym okolo budov. Vypnite ich, aby ste znížili vizuálny chaos vo veľkých obytných oblastiach alebo ak sa zobrazenie spomalí v blízkosti rušných budov.
+[help setting graphics.magic summary]
+Vyberte, ako budú kúzla vyzerať
+[help setting graphics.magic details]
+Plné efekty oživujú mágiu počas boja. Jednoduché efekty zvoľte, ak je animácia rušivá alebo sťažuje sledovanie bitky. Stále môžete vidieť, kedy sa spustí kúzlo.
+[help setting graphics.torus summary]
+Automatické prepnutie na pohľad torusu
+[help setting graphics.torus details]
+Mapa sa obtáča na svojich okrajoch. Toto zobrazenie pomáha ukázať, ako sa protiľahlé strany spájajú pri odďaľovaní. Váš renderovací modul musí túto možnosť podporovať, aby sa voľba prejavila.
+[help setting display.menutheme summary]
+Zmena farieb menu a lobby
+[help setting display.menutheme details]
+Vyberte si farby a pozadie použité v menu, miestnostiach pre viacerých hráčov a výsledkoch. Ak popisky splývajú s pozadím, vyskúšajte inú tému. Dialógy zápasov majú samostatnú tému.
+[help setting display.gametheme summary]
+Zmena farieb počas hry
+[help setting display.gametheme details]
+Vyberte si farby dialógov a dotykového ovládania v zápasoch a editore. Vyskúšajte tému, ktorá vynikne na pozadí terénu, na ktorom najčastejšie hráte.
+[help setting graphics.panels summary]
+Vyberte si plné alebo priesvitné panely
+[help setting graphics.panels details]
+Priesvitné panely umožňujú vidieť časť mapy za ovládacími prvkami. Ak pohybujúce sa jednotky alebo vzorovaný terén sťažujú čítanie textu, zvoľte nepriehľadné panely.
+[help setting display.textsize summary]
+Zväčšiť text nezávisle od priblíženia mapy
+[help setting display.textsize details]
+Zväčšite veľkosť písmen v celom rozhraní. Väčší text sa môže zalamovať do viacerých riadkov, takže niektoré panely môžu vyžadovať posúvanie. Mapa zostane v rovnakej mierke.
+[help setting display.presentation summary]
+Vyberte rozloženie rozhrania
+[help setting display.presentation details]
+Vyberte si rozloženie, ktoré vyhovuje vašej obrazovke a metóde vstupu. Rozloženia telefónu umožňujú vykonávať časté akcie na dosah palca, zatiaľ čo väčšie obrazovky umožňujú vidieť viac ovládacích prvkov vedľa mapy.
+[help setting graphics.fps summary]
+Nastavte cieľovú snímkovú frekvenciu
+[help setting graphics.fps details]
+Vyššie snímkové frekvencie môžu zabezpečiť plynulejšie rolovanie a animácie, ale spotrebúvajú viac energie. Znížte cieľovú hodnotu, aby ste šetrili batériu. Rýchlosť hry určuje, ako rýchlo hra postupuje.
+[help setting graphics.paths summary]
+Zmena vzhľadu čiar ciest
+[help setting graphics.paths details]
+Plné čiary vynikajú v rušnom teréne. Priesvitné čiary nechávajú viditeľnú väčšiu časť mapy pod nimi, čo môže pomôcť, keď viacero trás prechádza tou istou oblasťou.
+[help setting graphics.indicators summary]
+Vyhladenie okrajov indikátorov priebehu
+[help setting graphics.indicators details]
+Zjemnite pohyblivé okraje, keď sa indikátory zapĺňajú alebo vyprázdňujú. Vyhladzovanie vypnite, ak uprednostňujete ostrejšie okraje pri kontrole viacerých malých pruhov pri nízkom rozlíšení obrazovky.
+[help setting graphics.animation summary]
+Animácia dekoratívnej grafiky rozhrania
+[help setting graphics.animation details]
+Povoľte pohyb v dekoratívnych prvkoch, ako sú napríklad víťazné grafiky. Vypnite ho, ak chcete po zápase zobraziť statický obrázok. Znížený pohyb môže tiež vypnúť túto animáciu.
+[help setting graphics.zoomdetail summary]
+Prispôsobiť detaily priblíženiu mapy
+[help setting graphics.zoomdetail details]
+Zjednodušte jednotky, terén, zóny a indikátory pri odďaľovaní, aby prehľad zostal čitateľný. Priblížte zobrazenie, aby ste jednotlivé jednotky a blízke prvky videli jasnejšie.
+[help setting graphics.unitmotion summary]
+Plynulý pohyb medzi hernými krokmi
+[help setting graphics.unitmotion details]
+Nakreslite medziľahlé polohy medzi krokmi simulácie tak, aby sa jednotky pohybovali plynule. Vypnite túto možnosť, ak chcete vidieť pohyb v samostatných krokoch alebo znížiť náročnosť kreslenia na pomalšom zariadení.
+[help setting graphics.smoothfog summary]
+Zmeny viditeľnosti mapy sa postupne stmievajú
+[help setting graphics.smoothfog details]
+Terén postupne mizne, keď ho jednotky odhaľujú alebo strácajú z dohľadu. Vypnutím tejto funkcie dosiahnete okamžitú vizuálnu zmenu, keď sa okraj preskúmaného územia pohne.
+[help setting graphics.renderer summary]
+Vyberte, ako hra vykresľuje snímky
+[help setting graphics.renderer details]
+Vyberte vykresľovací program, ktorý vaše zariadenie podporuje. Zmena sa prejaví po ďalšom dokončenom snímku, takže môžete porovnať vzhľad mapy počas prebiehajúceho porovnávania.
+[help setting display.zoomdrag summary]
+Priblíženie jedným prstom
+[help setting display.zoomdrag details]
+Dvakrát klepnite na mapu a pri druhom klepnutí podržte prst. Potiahnutím zmeňte mierku a potom zdvihnite prst, keď sa vám zobrazenie zdá správne.
+[help setting display.thumb summary]
+Presuňte ovládacie prvky smerom k preferovanej ruke
+[help setting display.thumb details]
+Vyberte si dolný roh najbližšie k palcu, ktorý používate na bežné akcie. Rozloženie telefónu zhromažďuje ovládacie prvky na tejto strane, aby sa znížilo siahanie po obrazovke.
+[help setting audio.mute summary]
+Umlčte hudbu a hlasy
+[help setting audio.mute details]
+Vypnite zvuk hry bez straty preferovaných úrovní hlasitosti. Vypnite zvuk, ak si chcete znova vypočuť predchádzajúci mix, alebo upravte hudbu a hlas samostatne.
+[help setting audio.set summary]
+Vyberte hudbu pre každý zápas
+[help setting audio.set details]
+Vyberte si soundtrack, ktorý chcete počúvať počas hry. Pre rozmanitosť medzi zápasmi zvoľte náhodný výber. Dostupné možnosti závisia od nainštalovaných hudobných súborov.
+[help setting audio.music summary]
+Nastavenie hlasitosti hudby
+[help setting audio.music details]
+Zvýšte alebo znížte hlasitosť zvukovej stopy nezávisle od hlasov. Ak sú správy počas zápasu ťažko počuteľné, najskôr znížte hlasitosť hudby a skontrolujte, či je zvuk zapnutý.
+[help setting audio.voice summary]
+Úprava hlasitosti hlasu
+[help setting audio.voice details]
+Nastavte, ako hlasno sa budú prehrávať hlasy v porovnaní so zvukovou stopou. Zvýšte túto úroveň alebo znížte hlasitosť hudby, ak je počas hry ťažko počuť reč.
+[help setting audio.library summary]
+Spravovať dostupné hudobné sety
+[help setting audio.library details]
+Prehliadajte si soundtracky dostupné na tomto zariadení, nainštalujte si ďalšie sady alebo importujte hudbu. Vráťte sa do nastavenia hudby a vyberte si, ktorá sada sa bude prehrávať počas zápasu.
+[help setting gameplay.gradientBackend summary]
+Vyberte, kde sa spustí vyhľadávanie ciest
+[help setting gameplay.gradientBackend details]
+Vyberte procesor, ktorý počíta mapy na vyhľadávanie trás jednotiek. Nepodporované úlohy prevezme CPU. Zmena sa prejaví pri prechode na ďalší krok simulácie.
+[help setting gameplay.gradientAlgorithm summary]
+Vyberte spôsob výpočtu trás
+[help setting gameplay.gradientAlgorithm details]
+Vyberte metódu použitú na výpočet vzdialeností na mape. Každá metóda vygeneruje rovnaké pole pre sledovanie jednotiek, hoci čas výpočtu sa môže v závislosti od zariadenia líšiť.
+[help setting gameplay.speed summary]
+Vyberte predvolenú rýchlosť hry
+[help setting gameplay.speed details]
+Nastavte, ako rýchlo postupuje čas simulácie. Zvoľte pomalšie tempo pri učení sa ovládania alebo rýchlejšie tempo pre skrátenie čakania na výstavbu a výcvik jednotiek.
+[help setting gameplay.autosave summary]
+Automaticky ukladajte svoj postup
+[help setting gameplay.autosave details]
+Uchovávajte si aktuálnu kópiu hry uložením približne raz za minútu. Ak sa chcete k určitému okamihu vrátiť neskôr, vytvorte si samostatné uloženie s názvom.
+[help setting player.name summary]
+Vyberte si svoje viditeľné meno hráča
+[help setting player.name details]
+Zadajte meno, ktoré by mali ostatní hráči vidieť. Stlačte Enter alebo opustite pole pre okamžité uloženie. Stlačte Escape počas úpravy pre obnovenie predchádzajúceho mena.
+[help setting player.language summary]
+Vyberte jazyk rozhrania
+[help setting player.language details]
+Vyberte jazyk, ktorý sa bude používať pre ponuky, ovládacie prvky a pomocníka v celej hre. Ak stále chýba preklad, môže sa namiesto toho zobraziť anglické znenie.
+[help setting controls.cursor summary]
+Použite ukazovateľ myši v hre
+[help setting controls.cursor details]
+Počas hrania zobrazujte kurzor Globulation 2. Vypnite túto možnosť, ak uprednostňujete systémový ukazovateľ alebo ak vám ľahšie sleduje kurzor na mape.
+[help setting controls.wheel summary]
+Posúvanie ponúk pomocou kolieska
+[help setting controls.wheel details]
+Povoľte rolovanie kolieskom pre dlhé ponuky a zoznamy nastavení. Koliesko bude naďalej približovať mapu v hre a editore bez ohľadu na túto predvoľbu.
+[help setting buildings.remember summary]
+Prenášanie úloh medzi hrami
+[help setting buildings.remember details]
+Pamätajte si, koľko jednotiek priradíte budovám medzi zápasmi. Vypnite túto možnosť, ak po zmene priradenia pre konkrétnu mapu radšej začnete odznova.
+[help setting hive.enabled summary]
+Povoliť skratky pre rozkazy veliteľa
+[help setting hive.enabled details]
+Pomocou klávesových skratiek môžete zadať úlohu veliteľovi alebo zastaviť jeho prácu bez otvorenia ponuky. Ak existuje konflikt medzi inou skratkou, skontrolujte väzby v časti Ovládacie prvky.
+[help setting hive.supervision summary]
+Povoliť následné kroky k novým objednávkam
+[help setting hive.supervision details]
+Nechajte veliteľa skontrolovať nové trvalé príkazy a v prípade potreby ich vyriešiť. Následné príkazy používajú kredity. Už nainštalované príkazy môžu pokračovať v prevádzke bez ďalších kreditov.
+[help setting mcp.enabled summary]
+Povoliť pripojenia k serveru MCP
+[help setting mcp.enabled details]
+Toto rozhranie povoľte, ak chcete, aby s hrou interagoval kompatibilný klient. Skontrolujte nastavenia pripojenia a nechajte ho vypnuté, ak nemáte žiadneho klienta na pripojenie.
+[help setting mcp.port summary]
+Nastavte port pripojenia servera
+[help setting mcp.port details]
+Vyberte port, cez ktorý sa klient MCP pripojí k hre. V klientovi nastavte rovnaké číslo. Ak je port už obsadený, vyberte iný.
+[help setting privacy.crashReports summary]
+Automaticky odosielať správy o zlyhaní
+[help setting privacy.crashReports details]
+Vyberte, či sa má po havárii automaticky odoslať diagnostická správa. Pred povolením tejto funkcie si prečítajte informácie v správe, ak chcete vedieť, aké podrobnosti sú zahrnuté.
+[help assignment summary]
+Nastavenie požiadavky na počiatočnú jednotku
+[help assignment details]
+Vyberte počet jednotiek, ktoré by mala nová budova alebo vlajka tohto typu požadovať. Staveniská a dokončené budovy môžu mať rôzne potreby, preto si overte vybranú fázu.
+[help radius summary]
+Nastavte počiatočný polomer vlajky
+[help radius details]
+Pri prvom umiestnení tohto typu vlajky si zvoľte, ako ďaleko sa jednotky môžu pohybovať. Jednotlivú vlajku si môžete počas hry upraviť tak, aby vyhovovala terénu.
+[help binding summary]
+Upraviť túto klávesovú skratku
+[help binding details]
+Vyberte kombináciu klávesov pre túto akciu. Skontrolujte, či ju už nepoužíva iný príkaz, a vyskúšajte novú skratku v hre alebo editore, kde sa akcia vzťahuje.
+[help rule victory summary]
+Vyberte si, ako kolónia vyhrá
+[help rule victory details]
+Umožnite kolónii vyhrať získaním prestíže alebo vyžadovaním dobytia. Výberom dobytia sa odstráni podmienka víťazstva prestížou, ale scenár sa stále môže skončiť vlastným scenárom.
+[help rule timeLimit summary]
+Stanovte si termín pre víťazstvo
+[help rule timeLimit details]
+Vyberte si, ako dlho môže zápas trvať. Po uplynutí času vyhrá kolónia s najvyššou prestížou. Vypnite časovač, ak chcete hrať bez termínu.
+[help rule winProbability summary]
+Predčasné ukončenie rozhodujúceho zápasu
+[help rule winProbability details]
+Vyberte si prah spoľahlivosti pre ukončenie hry na základe predpokladaného výsledku. Vyšší prah vyžaduje silnejšiu predpoveď. Vypnite ho, ak chcete dohrať zápas.
+[help rule alliancesChange summary]
+Umožniť alianciám zmenu
+[help rule alliancesChange details]
+Počas hry povoľte diplomaciu, aby kolónie mohli meniť strany alebo vytvárať nové aliancie. Vypnite ju, aby tímy zostali nemenné tak, ako boli na začiatku.
+[help rule speed summary]
+Nastavte tempo hry
+[help rule speed details]
+Zmeňte rýchlosť celej simulácie vrátane pohybu, výstavby a boja. Pomalšia rýchlosť dáva hráčom viac času na reakciu, keď sa naraz stane viacero udalostí.
+[help rule revealTerrain summary]
+Zobraziť terén od začiatku
+[help rule revealTerrain details]
+Dajte všetkým prehľad o teréne hneď na začiatku hry. Hráči si môžu okamžite naplánovať trasy, ale stále musia vykonávať prieskum, aby našli skryté nepriateľské jednotky.
+[help rule workers summary]
+Vyberte si počiatočnú pracovnú silu
+[help rule workers details]
+Na vygenerovanej mape nastavte počet robotníkov na začiatku každej kolónie. Ďalší robotníci urýchľujú skorú expanziu a zvyšujú počet úst, ktoré treba nakŕmiť.
+[help rule unitLevel summary]
+Nastavenie úrovne výcviku počiatočných jednotiek
+[help rule unitLevel details]
+Dajte jednotkám na vygenerovanej mape náskok pri výcviku. Vyššie úrovne im umožňujú skôr používať pokročilé zručnosti. Vopred vytvorené mapy si ponechávajú vlastné východiskové jednotky.
+[help rule stockpile summary]
+Dajte tímom extra zásoby na štart
+[help rule stockpile details]
+Pridajte zdroje do spoločného fondu každého tímu na začiatku zápasu. Väčšia zásoba poskytne kolóniám viac zásob, z ktorých môžu čerpať, kým si zavedú vlastnú produkciu.
+[help rule regrowth summary]
+Upravte rýchlosť návratnosti zdrojov
+[help rule regrowth details]
+Vyberte si, ako rýchlo rastú a šíria sa zozbierané zdroje. Pomalší rast sťažuje vyčerpanie blízkych zásob a môže nútiť robotníkov cestovať za materiálmi ďalej.
+[help rule instantConstruction summary]
+Okamžite dokončite staveniská
+[help rule instantConstruction details]
+Preskočte bežné čakanie, kým robotníci prinesú materiál na staveniská. Budovy sa dokončujú okamžite, takže hráči sa môžu rýchlo rozširovať a presmerovať robotníkov na iné úlohy.
+[help rule hunger summary]
+Vyžadovať od jednotiek nájdenie jedál
+[help rule hunger details]
+Keď je hlad zapnutý, jednotky musia odísť z práce, aby sa najedli, a potrebujú spoľahlivý zdroj potravy. Vypnite ho, ak si chcete precvičiť iné časti riadenia kolónie.
+[help rule combat summary]
+Nechajte tímy bojovať
+[help rule combat details]
+Nechajte súperiace tímy útočiť na seba. Vypnite boj pre pokojnú hru, kým si precvičujete stavbu a správu zdrojov. Ostatné bojové nastavenia potom nemajú žiadny vplyv.
+[help rule glassCannon summary]
+Vymeňte odolnosť za silnejšie útoky
+[help rule glassCannon details]
+Jednotky spôsobujú viac poškodenia, ale majú menej bodov života a menej panciera. Bitky sa môžu rýchlo skončiť, takže umiestnenie a načasovanie posíl je obzvlášť dôležité.
+[help rule buildingStrength summary]
+Upravte, koľko poškodenia budovy odolávajú
+[help rule buildingStrength details]
+Zvýšte počet životov budov, aby ste obrancom poskytli viac času na reakciu na útoky. Silnejšie budovy útočiace sily tiež zničia dlhšie.
+[help rule woundedRetreat summary]
+Nechajte zranené jednotky hľadať uzdravenie
+[help rule woundedRetreat details]
+Umožnite zraneným jednotkám stiahnuť sa na ošetrenie, kým im ešte zostane zdravie. Po vypnutí ústupu môžu jednotky zostať v boji, kým nebudú zabité.
+[help rule unitsCanDie summary]
+Vyberte, či jednotky môžu zomrieť
+[help rule unitsCanDie details]
+Jednotky normálne zomierajú, keď ich zdravie klesne na nulu. Vypnite túto funkciu, aby zostali nažive s jedným bodom zdravia, aj keď by inak utrpeli smrteľné poškodenie.
+[help rule unitTraining summary]
+Povoliť tréning a vylepšenia budov
+[help rule unitTraining details]
+Umožnite jednotkám získavať úrovne vo výcvikových budovách a kolónii vylepšovať svoje budovy. Aj keď je táto funkcia vypnutá, budovy je možné opraviť aj po utrpení poškodenia.
+[help setup map summary]
+Vyberte alebo vygenerujte mapu
+[help setup map details]
+Vyberte si existujúcu mapu alebo si ju vytvorte pomocou generátora. Pred výberom hráčov si pozrite ukážku štartovacích pozícií, blízkych zdrojov a trás medzi kolóniami.
+[help setup players summary]
+Usporiadať hráčov a tímy
+[help setup players details]
+Vyberte si, kto bude hrať a ktoré kolónie začnú spolu. Predtým, ako prejdete k pravidlám tohto zápasu, skontrolujte počet súperov a ich tímov.
+[help setup rules summary]
+Vyberte pravidlá pre tento zápas
+[help setup rules details]
+Začnite so súborom pravidiel a potom upravte jednotlivé možnosti, aby ste zmenili podmienky víťazstva, ekonomiku alebo boj. Pred začatím si preštudujte všetky rozdiely oproti pôvodnému súboru pravidiel.
+[help quality summary]
+Porovnajte štartovacie pozície pre spravodlivosť
+[help quality details]
+Otvorte rozpis počiatočných podmienok a pozrite si, ako sa vygenerovaná mapa porovnáva medzi kolóniami. Pred rozhodnutím, či vygenerovať ďalšiu mapu, skontrolujte rozdiely medzi jednotlivými začiatkami.
+[help strategy summary]
+Preskúmajte stratégiu tohto počítačového súpera
+[help strategy details]
+Prečítajte si, ako vybraný počítačový hráč pristupuje k zápasu. Využite jeho silné stránky a priority na výber vhodného súpera alebo priraďte spoluhráčom rôzne úlohy v hre.
+[help reset summary]
+Obnoviť pôvodnú hodnotu pravidla
+[help reset details]
+Vráťte zmenu tohto pravidla späť a použite hodnotu poskytnutú vybranou sadou pravidiel. Ostatné pravidlá, ktoré ste zmenili, si pre tento zápas ponechajú svoje aktuálne hodnoty.
+[help editor menu summary]
+Otvoriť ponuku editora mapy
+[help editor menu details]
+Otvorte hlavné príkazy editora na správu mapy alebo editor opustite. Pred otvorením ďalšej mapy alebo ukončením úprav si uložte svoju prácu.
+[help editor terrain summary]
+Tvarujte zem a vodu
+[help editor terrain details]
+Vyberte si terénny štetec a namaľujte ho na mapu, aby ste zmenili terén. Pred umiestnením východiskových pozícií a zdrojov skontrolujte, kde môžu jednotky chodiť alebo plávať.
+[help editor resources summary]
+Umiestnite zdroje na vhodný terén
+[help editor resources details]
+Pred maľovaním si vyberte materiál a skontrolujte, aký terén ho zvládne. Každej štartovacej kolónii poskytnite prístup k zásobám a nechajte chodníky, aby sa k nim robotníci mohli dostať.
+[help editor buildings summary]
+Umiestnite budovy pre tím
+[help editor buildings details]
+Vyberte si tím, ktorý by mal vlastniť budovu, potom vyberte budovu a voľné miesto. Pred pridaním prekážok v okolí skontrolujte, či sa jednotky dostanú k jej vchodu.
+[help editor flags summary]
+Umiestnite vlajky a jednotky
+[help editor flags details]
+Najprv vyberte tím a potom vlajku alebo jednotku, ktorú chcete umiestniť. Pred pridaním ďalších objektov do tej istej skupiny skontrolujte farbu tímu na mape.
+[help editor teams summary]
+Spravujte tímy na mape
+[help editor teams details]
+Vyberte tím, ktorého objekty chcete upraviť, alebo zmeňte tímy dostupné na mape. Po pridaní alebo odstránení tímu skontrolujte štartovacie pozície.
+[help editor team summary]
+Vyberte, kto vlastní nové objekty
+[help editor team details]
+Vyberte tím, ktorý chcete použiť pri umiestňovaní jednotiek, budov a vlajok. Pred maľovaním skontrolujte aktívnu farbu, aby nové objekty patrili do kolónie, ktorú chcete umiestniť.
+[help editor shape summary]
+Vyberte odtlačok štetca
+[help editor shape details]
+Vyberte tvar a veľkosť oblasti, ktorú bude každý ťah ovplyvnený. Pre otvorený terén použite široký štetec a v blízkosti detailných hraníc malý.
+[help editor rename summary]
+Pomenujte vybranú oblasť mapy
+[help editor rename details]
+Dajte tejto očíslovanej oblasti názov, ktorý popisuje jej účel. Najprv skontrolujte číslo oblasti, aby ste pri úprave scenára mohli znova nájsť tú istú oblasť.
+[help editor refresh summary]
+Prepočítajte zobrazenie plodnosti
+[help editor refresh details]
+Po zmene mapy obnovte informácie o plodnosti. Pred umiestnením ďalších zdrojov alebo terénu použite aktualizované zobrazenie na porovnanie podmienok pestovania v okolí východiskových pozícií.
+[help editor experiment summary]
+Povoliť experimentálnu funkciu úprav
+[help editor experiment details]
+Pred povolením požadovaného experimentu pre túto mapu si ho skontrolujte. Keď budú priradené nástroje k dispozícii, umožnia vám použiť funkcie, ktoré bežné mapy môžu nechať vypnuté.
+[help account summary]
+Otvorte možnosti svojho online účtu
+[help account details]
+Pred pripojením sa k zápasu si skontrolujte, ktorý účet používate. Ak si chcete skontrolovať svoj profil alebo zmeniť spôsob prihlásenia, otvorte tu dostupné akcie účtu.
+[help match page summary]
+Otvorte stránku zápasu online
+[help match page details]
+Pozrite si online záznam tohto konkrétneho zápasu vo svojom prehliadači. Najprv skontrolujte dátum a hráčov v zozname histórie, aby ste mohli otvoriť požadovanú hru.
+[help back summary]
+Návrat na predchádzajúcu obrazovku
+[help back details]
+Vráťte sa o krok späť a skontrolujte predchádzajúcu možnosť alebo sa vráťte na zoznam, z ktorého ste prišli. Pred opustením aktuálnej obrazovky skontrolujte všetky nedokončené úpravy.
+[help refresh summary]
+Získajte najnovšie informácie online
+[help refresh details]
+Vyžiadajte si aktualizovaný zoznam z online služby. Použite túto možnosť, ak chýba miestnosť alebo nedávny výsledok, a potom skontrolujte svoje pripojenie, ak zoznam zostane nezmenený.
+[help like summary]
+Označte mapu, ktorá sa vám páči
+[help like details]
+Prihláste sa pomocou účtu a dajte mape komunity lajk. Váš hlas pomôže ostatným hráčom nájsť obľúbené mapy. Na zmenu vášho výberu použite znova srdiečko.
+[help room kick summary]
+Odstránenie hráča z miestnosti
+[help room kick details]
+Pred odstránením niekoho z lobby si skontrolujte miesto a meno hráča. Pred začatím zápasu s ostatnými hráčmi si skontrolujte zostávajúce tímy a voľné miesta.
+[help room seat summary]
+Možnosti recenzií pre toto sedadlo
+[help room seat details]
+Otvorte ovládacie prvky pre toto miesto v zápase. Dostupné akcie závisia od toho, kto ho obsadzuje a či ste hostiteľom alebo sa k miestnosti pripájate.
+[help send summary]
+Pošlite svoju správu do miestnosti
+[help send details]
+Zverejnite zadaný text, aby si ho mohli prečítať ostatní hráči v miestnosti. Pred odoslaním si správu skontrolujte a v chate v miestnosti uchovávajte súkromné informácie mimo dosahu.
+[help room leave summary]
+Opustite miestnosť pre viacerých hráčov
+[help room leave details]
+Pred začiatkom hry opustite lobby. Ak chcete s touto skupinou stále hrať, uschovajte si pozvánku alebo podrobnosti o miestnosti, aby ste ju mohli znova nájsť.
+[help room start summary]
+Spustiť zápas pre všetkých
+[help room start details]
+Začni hru s aktuálnou mapou, tímami a pravidlami. Ak tlačidlo nie je k dispozícii, skontroluj stav miestnosti a počkaj, kým budú ostatní hráči pripravení.
+[help ready summary]
+Signalizujte, že ste pripravení
+[help ready details]
+Predtým, ako sa označíte ako pripravený, si skontrolujte svoje miesto, tím a pravidlá zápasu. Ak sa niečo zmení, vymažte svoj stav pripravenosti a skontrolujte nové nastavenie.
+[help find summary]
+Vyhľadať kompatibilnú zhodu
+[help find details]
+Pridajte sa do fronty pre vybraný režim. Sledujte stav vyhľadávania a buďte pripravení reagovať, keď služba nájde zhodu pre vás.
+[help stop search summary]
+Opustite frontu na zoznamovanie hráčov
+[help stop search details]
+Prestaňte hľadať zhodu v tomto rade. Môžete si pozrieť dostupné herné režimy a spustiť ďalšie vyhľadávanie, keď budete pripravení hrať.
+[help accept summary]
+Prijať navrhovanú zhodu
+[help accept details]
+Pred uplynutím času odpovede potvrďte, že môžete hrať. Hra môže pokračovať po tom, ako požadovaný hráči prijmú ponuku, takže zostaňte k dispozícii, kým všetci odpovedia.
+[help decline summary]
+Odmietnuť navrhovanú zhodu
+[help decline details]
+Vyberte túto možnosť, ak nemôžete hrať nájdený zápas. Ostatní hráči môžu pokračovať bez čakania na vypršanie času odozvy.
+[help destination summary]
+Nájdite cieľ lekcie
+[help destination details]
+Presuňte fotoaparát na miesto zvýraznené v aktuálnej lekcii. Použite to, keď stratíte prehľad o cieli po preskúmaní inej časti mapy.
+[help hint summary]
+Zobraziť nápovedu pre tento krok
+[help hint details]
+Ak si nie ste istí, ako postupovať, rozbaľte pokyny pre aktuálnu úlohu. Prečítajte si ďalšie pokyny a vráťte sa na mapu, aby ste vyskúšali ďalšiu akciu.
+[help mission summary]
+Začnite vybranú misiu kampane
+[help mission details]
+Skontrolujte názov misie a ciele a potom spustite scenár. Po hraní sa vráťte na obrazovku kampane, kde nájdete svoj postup a môžete si vybrať inú dostupnú misiu.
+[help launch summary]
+Použiť aktuálne nastavenie zápasu
+[help launch details]
+Predtým, ako budete pokračovať s týmito možnosťami, ešte raz skontrolujte mapu, hráčov a pravidlá. Ak je akcia zakázaná, prečítajte si správu vysvetľujúcu, ktorá podmienka nastavenia zostáva nesplnená.
+[help community summary]
+Navštívte komunitu hráčov
+[help community details]
+Otvorte informácie o komunite a vyhľadajte ostatných hráčov, pýtajte sa otázky alebo diskutujte o stratégii. Pred kliknutím na odkaz na službu mimo hry si skontrolujte cieľ.
+[help privacy summary]
+Prečítajte si zásady ochrany osobných údajov hry
+[help privacy details]
+Otvorte si vo svojom prehliadači zásady ochrany osobných údajov pre túto edíciu. Pred rozhodnutím, ktoré online funkcie alebo možnosti nahlasovania použijete, si prečítajte, ako sa s informáciami nakladá.
+[help setup next summary]
+Pokračujte ďalším krokom nastavenia
+[help setup next details]
+Ponechajte si aktuálne výbery a prejdite na ďalšiu časť nastavenia zápasu. Môžete sa vrátiť k predchádzajúcemu kroku a skontrolovať alebo zmeniť ich.
+[help campaign load summary]
+Pokračovať v prebiehajúcej kampani
+[help campaign load details]
+Vyberte si kampaň, ktorú ste už začali, aby ste si pozreli dokončené misie a zistili, čo je k dispozícii ďalej. Vyberte si misiu na obrazovke kampane a hrajte ju.
+[help editor zones summary]
+Objednávky farieb pre vybraný tím
+[help editor zones details]
+Na začiatku hry si vyberte zónu a vymaľujte oblasť, ktorú by mala pokrývať. Skontrolujte vybraný tím a nechajte otvorené trasy okolo prekážok.
+[help editor areas summary]
+Označte oblasť pre scenár
+[help editor areas details]
+Vyberte číslo oblasti a namaľujte ju na mapu. Dajte oblasti popisný názov, aby ste ju mohli rozpoznať pri práci na scenároch udalostí.
+[help editor tools summary]
+Vyberte nástroj na úpravu
+[help editor tools details]
+Vyberte nástroj na zmenu mapy a potom pred jeho použitím skontrolujte jeho rozloženie a vybraný tím. Pred vykonaním rozsiahlych zmien si uložte kópiu.
+[help setting buildings.tab.0 summary]
+Stanoviť personálne obsadenie pre dokončené budovy
+[help setting buildings.tab.0 details]
+Vyberte počet jednotiek, ktoré by budovy mali požadovať po dokončení výstavby. Porovnajte úrovne budovy, aby ste sa rozhodli, či po vylepšeniach priradiť ďalších robotníkov.
+[help setting buildings.tab.1 summary]
+Stanoviť personálne obsadenie pre novú výstavbu
+[help setting buildings.tab.1 details]
+Vyberte si, koľko robotníkov si nová lokalita vyžaduje počas jej výstavby. Ak často začínate viacero projektov naraz, použite menší cieľ.
+[help setting buildings.tab.2 summary]
+Nastavenie personálneho obsadenia pre upgrady
+[help setting buildings.tab.2 details]
+Vyberte si, koľko robotníkov chcete požiadať počas vylepšovania existujúcej budovy. Dokončená budova môže po skončení prác použiť iný cieľ.
+[help setting buildings.tab.3 summary]
+Nastavenie priradení pre nové vlajky
+[help setting buildings.tab.3 details]
+Vyberte počet jednotiek a polomer, s ktorým by mala každá vlajka začínať. Konkrétnu vlajku môžete upraviť aj po jej umiestnení na mapu.
+[help motion summary]
+Znížte pohyb v rozhraní
+[help motion details]
+Ak sú animované prechody alebo rolovanie nepríjemné, obmedzte efekty pohybu. Najprv to vyskúšajte a potom upravte spôsob, akým sa zoznamy a mapa pohybujú po zdvihnutí prsta.
+[help setting controls.momentum summary]
+Upraviť, ako ďaleko sa zoznamy posúvajú
+[help setting controls.momentum details]
+Zvýšte hybnosť, aby ste sa po potiahnutí prsta posunuli ďalej v dlhom zozname. Znížte hybnosť pre presné posúvanie alebo ju nastavte na nulu, aby sa po zdvihnutí prsta rolovanie zastavilo.
+[help setting controls.bounce summary]
+Úprava pohybu na okrajoch zoznamu
+[help setting controls.bounce details]
+Vyberte, o koľko sa zoznam posunie za svoj koniec, kým sa nezastaví. Znížte hodnotu, ak pohyb pôsobí rušivo, alebo ju nastavte na nulu, ak chcete vypnúť odskakovanie.
+[help setting controls.mapmomentum summary]
+Upraviť, ako ďaleko sa mapa posúva
+[help setting controls.mapmomentum details]
+Zvýšte hybnosť pre prekonanie veľkých vzdialeností po potiahnutí prstom. Znížte ju pre presné polohovanie alebo ju nastavte na nulu pre zastavenie fotoaparátu po zdvihnutí prsta.
+[help setting controls.edgefullscreen summary]
+Posúvanie po okrajoch celej obrazovky
+[help setting controls.edgefullscreen details]
+Presuňte kurzor na okraj obrazovky, ak chcete posúvať mapu na celú obrazovku. Túto funkciu vypnite, ak siahanie po ovládacích prvkoch často omylom presúva váš pohľad.
+[help setting controls.edgewindowed summary]
+Posúvanie na okrajoch okna
+[help setting controls.edgewindowed details]
+Pre posúvanie mapy posuňte kurzor na okraj herného okna. Túto možnosť vypnite, ak prepínanie medzi oknami často neúmyselne posúva kameru.
+[help setting keys.restore summary]
+Obnoviť pôvodné klávesové skratky
+[help setting keys.restore details]
+Skontrolujte potvrdenie a nahraďte prispôsobené skratky predvolenými hodnotami pre vybraté ovládacie prvky. Najprv skontrolujte, či upravujete hru alebo editor máp.
+[help setting conflict.replace summary]
+Nahraďte skratky pomocou týchto klávesov
+[help setting conflict.replace details]
+Uložte túto väzbu a nahraďte konfliktné väzby uvedené tu. Najprv skontrolujte dotknuté akcie, aby ste vedeli, ktoré príkazy budú vyžadovať inú skratku.
+[help setting binding.advanced summary]
+Zobraziť rozšírené možnosti skratiek
+[help setting binding.advanced details]
+Vyberte, či sa príkaz spustí po stlačení klávesu alebo po jeho uvoľnení. Môžete tiež upraviť jednotlivé kroky v postupnosti klávesov.
+[help setting binding.addkey summary]
+Predĺžiť túto sekvenciu skratiek
+[help setting binding.addkey details]
+Pridajte ďalší kláves na koniec sekvencie. Stlačte klávesy v poradí, v akom sú zobrazené pri použití skratky. Ak chcete kratší príkaz, odstráňte ďalší krok.
+[help setting binding.escape summary]
+V tejto skratke použite Escape
+[help setting binding.escape details]
+Priraďte kláves Escape práve upravovanému klávesu. Toto tlačidlo použite, keď priame stlačenie klávesu Escape zatvorí editor alebo zruší aktuálne zachytenie klávesu.
+[help setting binding.save summary]
+Uložiť túto klávesovú skratku
+[help setting binding.save details]
+Pre vybraný príkaz ponechajte zobrazenú klávesovú skratku. Ak je v konflikte s inou klávesovou skratkou, pred rozhodnutím, či ich nahradíte, si skontrolujte príslušné príkazy.
+[help setting binding.delete summary]
+Odstrániť túto klávesovú skratku
+[help setting binding.delete details]
+Odstráňte túto väzbu z vybratého príkazu. Ostatné väzby pre ten istý príkaz zostávajú k dispozícii. Novú sekvenciu môžete neskôr pridať zo zoznamu ovládacích prvkov.
+[help trigger summary]
+Spustiť stlačením alebo uvoľnením
+[help trigger details]
+Vyberte, ktorá časť stlačenia klávesu sa započítava pre tento krok. Stlačenie reaguje hneď po stlačení klávesu. Uvoľnenie čaká, kým zdvihnete prst.
+[help controller summary]
+Vyberte, kto bude ovládať túto kolóniu
+[help controller details]
+Priraďte kolónii človeka, počítač alebo oboje, alebo jej miesto zatvorte. Zdieľaná kontrola vyžaduje priestor pre ďalšieho ovládača v rámci limitu hry.
+[help teams summary]
+Vyberte si počiatočné aliancie
+[help teams details]
+Umiestnite kolónie do rovnakého tímu, aby ste mohli začať ako spojenci. Po zmene celkového rozloženia skontrolujte čísla v tímoch, najmä ak chcete, aby viacero súperov spolupracovalo.
+[help ai summary]
+Vyberte si počítačový prehrávač
+[help ai details]
+Vyberte stratégiu, ktorá bude ovládať túto kolóniu. Otvorte informačné tlačidlo vedľa možnosti a pozrite sa, ako počítač hrá a čo od neho môžete očakávať.
+[help all ai summary]
+Stanovte jednu stratégiu pre počítačových hráčov
+[help all ai details]
+Zmeňte stratégiu pre každú aktívnu kolóniu s počítačovým ovládaním, vrátane zdieľaných kolónií. Jednotlivým kolóniám môžete stále priradiť rôzne stratégie pomocou nižšie uvedených možností.
+[help landscape summary]
+Vyberte si generátor krajiny
+[help landscape details]
+Vyberte metódu použitú na tvarovanie mapy. Rôzne krajiny ponúkajú rôzne ovládacie prvky terénu a zdrojov. Po prepnutí si pozrite ukážku, aby ste videli, ako sa menia východiskové pozície.
+[help generator width summary]
+Nastavenie horizontálnej veľkosti mapy
+[help generator width details]
+Vyberte si, koľko políčok má mapa zaberať z jednej strany na druhú. Širšia mapa poskytuje kolóniám viac priestoru na rozmiestnenie a môže predĺžiť vzdialenosti cestovania.
+[help generator height summary]
+Nastavenie vertikálnej veľkosti mapy
+[help generator height details]
+Vyberte, koľko dlaždíc mapa zaberá zhora nadol. Porovnajte to so šírkou, aby ste vytvorili štvorcovú mapu alebo dlhší úsek územia.
+[help generator teams summary]
+Nastavte počet kolónií
+[help generator teams details]
+Vyberte, koľko kolónií má vygenerovaná mapa pojať. Väčší počet ponecháva na tej istej mape menej miesta na kolóniu. Hráčov a aliancie priraďte na ďalšej karte.
+[help generator reset summary]
+Obnoviť predvolené nastavenia na šírku
+[help generator reset details]
+Vráťte parametre tohto generátora na ich východiskové hodnoty. Použite to na obnovenie z kombinácie, ktorá vytvára nevhodnú mapu, predtým ako upravíte jedno nastavenie po druhom.
+[help generator random summary]
+Vyskúšajte inú konfiguráciu na šírku
+[help generator random details]
+Vyberte nové hodnoty parametrov pre túto krajinu a skontrolujte výsledný náhľad. Pred použitím výsledku na porovnanie skontrolujte veľkosť mapy a východiskové polohy.
+[help generator parameter summary]
+Upravte vygenerovanú krajinu
+[help generator parameter details]
+Zmenou tejto hodnoty vygenerujete nový náhľad s vybranou krajinou. Vyskúšajte jednu úpravu naraz a porovnajte terén a zdroje v blízkosti každej kolónie.
+[help stats overview summary]
+Skontrolujte si svoju kolóniu na prvý pohľad
+[help stats overview details]
+Začnite s hlavnými ukazovateľmi a potom otvorte kategóriu, aby ste preskúmali zmenu. Vyberte mieru, aby ste videli, ako sa vyvíjala v priebehu času počas zápasu.
+[help stats colony summary]
+Skontrolujte potreby populácie a jednotiek
+[help stats colony details]
+Skontrolujte, koľko jednotiek je nažive, ako rýchlo sa ich počet mení a či dokážu nájsť jedlo a liečivo. Otvorte podrobnosti o jednotke pre bližší pohľad.
+[help stats economy summary]
+Skontrolujte zásoby a aktivitu robotníkov
+[help stats economy details]
+Porovnajte zber, dodávky a uskladnené materiály, aby ste zistili, kde dochádzajú zásoby. Predtým, ako požiadate roj o ďalších robotníkov, skontrolujte aktivitu robotníkov a ich prejdené vzdialenosti.
+[help stats military summary]
+Porovnajte sily a bojové straty
+[help stats military details]
+Prehodnoťte silu, obranu a poškodenie bojovníkov počas bitky. Porovnajte načasovanie strát s výcvikom a aktivitou nepriateľa, aby ste zistili, kde sú posily najužitočnejšie.
+[help stats world summary]
+Kontrola zdrojov a územia
+[help stats world details]
+Skontrolujte, čo sa deje so zdrojmi v blízkosti vašej kolónie a na mape. Porovnajte rast s ťažbou, aby ste zistili, kde sa môžu meniť zásoby alebo trasy.
+[help stats engine summary]
+Skontrolujte, ako hra beží
+[help stats engine details]
+Skontrolujte výkon enginu počas behu hry. Ak sa vám hra zdá pomalá, porovnajte rýchlosť simulácie s tým, ako často hra vykresľuje nový snímok.
+[help stats history summary]
+Preskúmajte toto opatrenie v priebehu času
+[help stats history details]
+Otvorte väčší graf vybranej miery. Sledujte trend počas celého priebehu, aby ste zistili, kedy sa zmenil, a potom porovnajte tento bod s udalosťami vo vašej kolónii.
+[help stats breakdown summary]
+Skontrolujte počet jednotiek a ich zručnosti
+[help stats breakdown details]
+Rozbaľte rozdelenie a porovnajte voľné jednotky, naliehavé potreby, úrovne školení a neobsadené pracovné miesta. Tieto počty použite na rozhodnutie, či zmeniť priradenie alebo investovať do školenia.
+[help stats free summary]
+Počet jednotiek dostupných pre priradenia
+[help stats free details]
+Tieto jednotky sú k dispozícii pre nové úlohy. Počet voľných robotníkov tu vyčleňuje robotníkov potrebných pre existujúce požiadavky, takže nikdy neklesne pod nulu.
+[help stats seeking summary]
+Počítať robotníkov hľadajúcich prácu
+[help stats seeking details]
+Toto zahŕňa voľných robotníkov, ktorí by mohli obsadiť nevybavené požiadavky, až do počtu čakajúcich pracovných miest. Skontrolujte požadované zručnosti a trasy, ak sú rovnaké požiadavky stále otvorené.
+[help stats healthy summary]
+Počítajte jednotky bez bezprostrednej potreby
+[help stats healthy details]
+Tieto jednotky momentálne nepotrebujú ani potravu, ani liečbu. Porovnajte tento počet s celkovou populáciou, aby ste zistili, aká časť kolónie sa dokáže sústrediť na svoje bežné úlohy.
+[help stats critical summary]
+Počítajte jednotky blízko k hladovaniu
+[help stats critical details]
+Týmto jednotkám nebezpečne dochádzajú zásoby jedla. Skontrolujte, či blízke jedálne môžu podávať jedlá a či majú hladné jednotky voľnú cestu k nim.
+[help stats skills summary]
+Porovnajte jednotky podľa úrovne zručností
+[help stats skills details]
+Každé číslo počíta jednotky na jednej úrovni tejto zručnosti, počnúc najnižšou zobrazenou úrovňou. Porovnajte počty, aby ste zistili, či má dostatok jednotiek pokročilý výcvik.
+[help stats jobs summary]
+Počítať pracovné miesta podľa požadovanej úrovne zručností
+[help stats jobs details]
+Tieto požiadavky vyžadujú robotníkov s uvedenou úrovňou vzdelania. Ak pracovné miesta zostanú voľné aj napriek voľným pracovníkom, overte si, či vaše školy dokážu vyučovať požadované zručnosti.
+[help stats happiness summary]
+Porovnajte jednotky podľa úrovne šťastia
+[help stats happiness details]
+Čísla zoskupujú jednotky podľa úrovne šťastia. Skontrolujte rozmanitosť ovocia dostupného k jedlám a sledujte zmeny v konverziách, keď iné kolónie ponúkajú lepšie jedlo.
+[stat overview summary]
+Porovnajte kolónie počas celého zápasu
+[stat population details]
+Koľko jednotiek mala kolónia nažive: robotníkov, prieskumníkov a bojovníkov spolu. Porovnajte tento súčet so zásobami potravín a podávanými jedlami, aby ste zistili, či kolónia dokázala udržať svoj rast.
+[stat population summary]
+Spočítajte všetky obytné jednotky
+[stat births details]
+Ako rýchlo roje produkovali nové jednotky. Rozdeľte to, aby ste videli robotníkov, prieskumníkov a bojovníkov samostatne. Porovnajte rýchlosť s úmrtiami, aby ste zistili, či noví regrúti nahrádzali straty.
+[stat births summary]
+Rýchlosť tvorby jednotiek v hniezdach
+[stat deaths details]
+Ako rýchlo kolónia strácala jednotky, bez ohľadu na príčinu: boj, hlad, zranenia pri čistení alebo uväznenie. Pred rozhodnutím, či by pomohlo viac jedla alebo lepšia obrana, overte si príčiny úmrtí.
+[stat deaths summary]
+Sledujte, ako rýchlo jednotky umierajú
+[stat net growth details]
+Počet narodených jednotiek mínus počet stratených jednotiek. Nad nulou kolónia rástla; pod nulou sa zmenšovala. Porovnajte načasovanie úpadku s bitkami a nedostatkom, aby ste zistili jeho príčinu.
+[stat net growth summary]
+Porovnajte pôrody so stratami
+[stat death causes details]
+Na čo jednotky kolónie zomreli: v bojoch, hladovaní, zraneniach pri odstraňovaní zdrojov, v pasci bez možnosti úniku alebo z iných príčin. Pred zmenou stratégie hľadajte najväčšiu príčinu.
+[stat death causes summary]
+Zistite, prečo jednotky zomreli
+[stat conversions details]
+Jednotky získané z iných kolónií mínus jednotky, ktoré oni stratili. Jednotky menia strany, keď ich iná kolónia lepšie kŕmi. Skontrolujte dostupnosť jedla, keď sa rovnováha prudko zmení.
+[stat conversions summary]
+Porovnajte získané a stratené jednotky
+[stat hunger details]
+Jednotky sú zoskupené podľa toho, koľko jedla im ešte zostalo, od takmer prázdnych až po dobre sýte. Niektoré jednotky budú vždy hladné, keď smerujú do hostinca. Dávajte si pozor na rastúci podiel, v ktorom im zostáva štvrtina alebo menej.
+[stat hunger summary]
+Skontrolujte zostávajúce potraviny vo vnútri jednotiek
+[stat health summary]
+Porovnajte jednotky podľa zostávajúceho zdravia
+[stat seeking food details]
+Jednotky, ktoré prestali pracovať, aby našli hostinec. Tie, ktoré majú tiež menej zdravia, sa počítajú ako oslabujúce. Trvalý nárast môže znamenať dlhé cesty alebo príliš málo jedál.
+[stat seeking food summary]
+Spočítajte jednotky hľadajúce hostinec
+[stat in care details]
+Jednotky v hostinci jedia alebo v nemocnici sa liečia, a preto nepracujú. Porovnajte s populáciou, aby ste zistili, koľko jednotiek bolo mimo svojich bežných úloh.
+[stat in care summary]
+Počítajte jednotky, ktoré jedli alebo dostávali liečbu
+[stat wheat harvested details]
+Veľa jedla zozbieraného robotníkmi z potravinárskych zdrojov. Jedálne premieňajú jedlo na jedlá. Porovnajte zber s podávanými jedlami, aby ste odhalili nedostatok skôr, ako sa minú zásoby potravín.
+[stat wheat harvested summary]
+Sledujte potraviny dovezené zo zberu úrody
+[stat wheat stored details]
+Potraviny ležiace v budovách kolónie, pripravené na servírovanie alebo použitie. Neustály pokles, zatiaľ čo populácia rastie, je varovaním pred kontrolou trás zberu a doručovania.
+[stat wheat stored summary]
+Skontrolujte dostupnosť potravín v budovách
+[stat meals details]
+Jedlá, ktoré jedálne kolónie podávali svojim vlastným jednotkám a návštevníkom z iných kolónií. Porovnajte s potravinovými rezervami, aby ste zistili, či ponuka držala krok s dopytom.
+[stat meals summary]
+Počítať jedlá podávané v jedálňach
+[stat starvation details]
+Jednotky, ktoré zomreli, pretože nedokázali včas nájsť jedlo. Skontrolujte zásoby jedla a vzdialenosti, ktoré museli prejsť, aby ste rozlíšili prázdny hostinec od takého, do ktorého sa hladné jednotky nedostali.
+[stat starvation summary]
+Počítajte úmrtia z hladu
+[stat healing details]
+Body života, ktoré nemocnice kolónie vrátili zraneným jednotkám. Porovnajte ich s utrpeným poškodením, aby ste zistili, aký tlak na kolóniu mohli jej nemocnice zmierniť.
+[stat healing summary]
+Meranie zdravia obnoveného nemocnicami
+[stat gathered details]
+Zásoby každého materiálu zozbieraného pracovníkmi. Rozdeľte to, aby ste videli každý materiál. Porovnajte to s dodávkami, aby ste zistili, či doprava držala krok so zberom.
+[stat gathered summary]
+Sledujte materiály zozbierané pracovníkmi
+[stat stored details]
+Materiály nachádzajúce sa v budovách kolónie. Rozdeľte si ich, aby ste videli jednotlivé materiály. Rastúce zásoby spolu so zastavenou výstavbou môžu znamenať, že materiály sú uskladnené niekde inde.
+[stat stored summary]
+Skontrolujte materiály uskladnené v budovách
+[stat spending details]
+Kam išli dodané materiály: jedlá, nové jednotky, munícia do veží, nové budovy alebo vylepšenia. Hľadajte konkurenčné využitie, keď jeden druh budovy čaká na zásoby.
+[stat spending summary]
+Pozrite sa, čo spotrebovalo dodané materiály
+[stat delivered details]
+Náklady, ktoré robotníci prenášali do budov. Porovnajte to s materiálmi, ktoré robotníci zozbierali, aby ste zistili, či stíhali dopravu alebo strávili dlhé časy prenášaním zásob po mape.
+[stat delivered summary]
+Počítanie nákladov doručených do budov
+[stat traded details]
+Materiály prijaté prostredníctvom trhov mínus materiály rozdané. Kladný zostatok znamená, že kolónia dostala viac, ako poslala. Skontrolujte rozpis materiálov, aby ste zistili, čo zmenilo majiteľa.
+[stat traded summary]
+Porovnajte dovoz a vývoz na trhu
+[stat buildings details]
+Dokončené budovy, ktoré mala kolónia. Rozdeľte ich, aby ste videli jednotlivé typy budov. Skontrolujte výstavbu a straty spolu, aby ste vysvetlili, prečo sa počet zvýšil alebo znížil.
+[stat buildings summary]
+Počítať dokončené budovy podľa typu
+[stat construction details]
+Dokončené stavebné práce: nové budovy, modernizácie a opravy. Oprava alebo modernizácia môže zvýšiť tento ukazovateľ bez pridania budovy. Porovnajte to s počtom dokončených budov.
+[stat construction summary]
+Sledovanie dokončených stavebných projektov
+[stat buildings lost details]
+Budovy zničené nepriateľmi alebo zdemolované samotnou kolóniou. Porovnajte straty so spôsobenými škodami a novou výstavbou, aby ste zistili, či bola kolónia napadnutá alebo znovu postavená.
+[stat buildings lost summary]
+Počítať zničené a zdemolované budovy
+[stat blocked buildings details]
+Budovy, ktorých vchody boli zablokované, takže jednotky sa nemohli dostať dnu ani von. Keď sa tento počet zvýši, skontrolujte múry, zdroje alebo preplnené budovy okolo vchodov.
+[stat blocked buildings summary]
+Nájdite budovy so zablokovanými vchodmi
+[stat attack details]
+Skóre kombinovanej bojovej sily bojovníkov kolónie: ako silno a rýchlo útočia. Porovnajte to s počtom bojovníkov, aby ste posúdili prínos výcviku.
+[stat attack summary]
+Odhadnite kombinovanú silu bojovníkov
+[stat defence details]
+Skóre za kombinovanú palebnú silu obranných veží kolónie. Pozrite si aj mapu, pretože aj silné veže môžu nechať niektoré prístupy ku kolónii odkryté.
+[stat defence summary]
+Odhadnite kombinovanú pevnosť veže
+[stat hit points details]
+Súčet životov všetkých jednotiek a budov kolónie. Rast môže tento súčet zvýšiť aj počas bitky, takže ho porovnajte s utrpeným poškodením.
+[stat hit points summary]
+Zmerajte celkové zdravie v celej kolónii
+[stat damage dealt details]
+Poškodenie, ktoré kolónia spôsobila nepriateľským jednotkám a budovám. Rozdeľte ju, aby ste videli bojovníkov, mágiu a veže. Porovnajte zdroje, aby ste zistili, ktoré z nich najviac prispeli k bitke.
+[stat damage dealt summary]
+Meranie poškodenia spôsobeného nepriateľom
+[stat damage taken details]
+Poškodenie, ktoré nepriatelia spôsobili jednotkám a budovám kolónie. Porovnajte načasovanie s úmrtiami v boji, liečením a stratami na budovách, aby ste zistili, ktoré útoky mali trvalé následky.
+[stat damage taken summary]
+Zmerajte škody, ktoré kolónia utrpela
+[stat damage traded details]
+Spôsobené poškodenie mínus prijaté poškodenie. Nad nulou kolónia vyhrávala svoje boje. Skontrolujte aj straty, pretože poškodenie sa dá po boji opraviť alebo vyliečiť.
+[stat damage traded summary]
+Porovnajte spôsobené a prijaté poškodenie
+[stat combat deaths details]
+Jednotky tejto kolónie zabité nepriateľmi. Rozdeľte ju, aby ste videli robotníkov, prieskumníkov a bojovníkov samostatne. Použite rozdelenie, aby ste zistili, či sa boje dostali aj k robotníkom za frontom.
+[stat combat deaths summary]
+Počítať jednotky padlé v boji
+[stat accuracy details]
+Podiel výstrelov vypálených vežami a prieskumníkmi kolónie, ktoré zasiahli cieľ. Porovnajte so spôsobeným poškodením, aby ste posúdili, aké účinné boli tieto zásahy v boji.
+[stat accuracy summary]
+Skontrolujte, ako často útočia na diaľku
+[stat training details]
+Návštevy jednotiek v školách, kasárňach, na dostihových dráhach a plaveckých bazénoch s cieľom naučiť sa zručnosť. Porovnajte to so získanými zručnosťami, aby ste zistili, o koľko výcvik zlepšil jednotky kolónie.
+[stat training summary]
+Počítať návštevy tréningových budov
+[stat skills details]
+Úrovne zručností, ktoré jednotky kolónie získali výcvikom. Porovnajte s pôrodmi a úmrtiami, aby ste zistili, či noví regrúti získavali skúsenosti dostatočne rýchlo na to, aby nahradili vycvičené jednotky.
+[stat skills summary]
+Počítať získané úrovne zručností
+[stat growth nearby summary]
+Meranie rastu zdrojov v blízkosti budov
+[stat growth map summary]
+Merajte rast zdrojov na mape
+[stat stranded details]
+Jednotky sú uzavreté bez voľného políčka, na ktoré by sa dalo vstúpiť. Hľadajte zablokované východy alebo priestory ohraničené múrmi a rastúcim množstvom zdrojov, keď ich počet začne stúpať.
+[stat stranded summary]
+Nájdite jednotky uväznené v prekážkach
+[stat cleared details]
+Zdroje, ktoré robotníci odstránili pri čistení priestoru, aby uvoľnili miesto. Porovnajte načasovanie s výstavbou, aby ste zistili, kedy robotníci uvoľnili priestor pre nové budovy alebo vyčistili cesty cez prekážky.
+[stat cleared summary]
+Počet zdrojov odstránených vymazaním
+[stat win probability summary]
+Odhadnite šancu aliancie na víťazstvo
+[stat prestige details]
+Prestíž kolónie, získaná budovami najvyššej úrovne. Zápas s cieľom prestíže končí, keď je dosiahnutý. Skontrolujte zostávajúcu požiadavku a náskok pred súperovými kolóniami.
+[stat prestige summary]
+Sledujte prestíž získanú budovami
+[stat prestige needed summary]
+Na výhru je stále potrebná prestíž
+[stat prestige lead summary]
+Porovnajte prestíž s najbližším rivalom
+[stat school levels summary]
+Výstavba a modernizácia školy
+[stat worker time summary]
+Pozrite sa, ako zamestnanci trávia svoj čas
+[stat idle workers summary]
+Merajte čas, ktorý robotníci strávia nečinne
+[stat work by job summary]
+Porovnanie priradení robotníkov podľa budovy
+[stat haul distance details]
+Priemerná vzdialenosť žacieho robotníka od budovy, ktorú zásoboval, v štvorcoch mapy v priamej línii. Dlhšie cesty ponechávajú menej času na zber úrody.
+[stat haul distance summary]
+Meranie vzdialenosti k miestam zhromaždenia
+[stat hauling summary]
+Pozrite sa, kam smeruje dodacia lehota
+[stat eating time summary]
+Merajte pracovný čas strávený hľadaním jedál
+[stat inn distance summary]
+Zmerajte, ako ďaleko hladní robotníci cestujú
+[stat warriors summary]
+Spočítajte bojovníkov a určte ich pozície
+[stat warrior level summary]
+Porovnajte priemerný tréning útoku bojovníka
+[stat warrior duties summary]
+Skontrolujte, ktorí bojovníci sú k dispozícii
+[stat intruders details]
+Koľko nepriateľských bojovníkov sa nachádzalo v 16 štvorcoch od budov kolónie. Ak sú dve kolónie blízko seba, každá počíta obrancov tej druhej. Pred útokom skontrolujte blízke územie.
+[stat intruders summary]
+Spočítajte nepriateľských bojovníkov blízko domova
+[stat home defence summary]
+Porovnajte silu bojovníka v blízkosti domova
+[stat combat death places summary]
+Lokalizujte straty vo vzťahu ku každej kolónii
+[stat ground movement details]
+Živé pozemné jednotky podľa približného pomeru rýchlosti. „Plávanie 2x“ znamená plávanie dvakrát rýchlejšie ako beh. Lietajúce a nehybné jednotky sú vylúčené. Použite to na posúdenie hodnoty plaveckého tréningu na mapách s vodou.
+[stat ground movement summary]
+Porovnajte rýchlosť plávania a behu
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Riftová krajina potrebuje mapu s kratšou stranou aspoň 256 polí.

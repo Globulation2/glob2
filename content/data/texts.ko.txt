@@ -7374,5 +7374,1271 @@ AI
 판 크기
 [Glacier width]
 빙하 너비
+[library More info]
+자세히 보기
+[library Selected unit]
+선택한 유닛
+[help building inn summary]
+여관에서 배고픈 유닛에게 음식 제공
+[help building inn details]
+일꾼들이 식량을 만들기 위해 이곳으로 밀을 가져옵니다. 배고픈 병사들이 걷는 시간을 줄이도록 사람이 많이 다니는 작업장 근처에 여관을 지으십시오. 여관이 비어 있으면 여관에 묵는 일꾼와 주변의 밀밭을 확인하십시오.
+[help building swarm summary]
+둥지에서 새 유닛 생산
+[help building swarm details]
+일꾼이 둥지로 식량을 운반해 새 일꾼과 탐험가, 전사를 키웁니다. 원하는 유닛을 더 많이 키우려면 생산 비율을 조정하세요. 식민지가 커질수록 여관에서 쓸 밀도 충분히 남겨 두세요.
+[help building hospital summary]
+병원에서 부상당한 부대를 치료하세요
+[help building hospital details]
+부상당한 병사들은 이곳으로 이동하여 회복한 후 임무에 복귀합니다. 전투 지역에서 가까운 곳에 병원을 배치하고, 부상당한 병사들이 쉽게 들어올 수 있도록 입구를 항상 확보해 두십시오.
+[help building racetrack summary]
+훈련 유닛이 더 빠르게 움직이도록 훈련시키세요
+[help building racetrack details]
+이곳에서 유닛들은 육상 이동 속도를 높이는 훈련을 받습니다. 이동 속도가 빠른 작업자들은 특히 자원이 필요한 건물에서 멀리 떨어져 있을 때, 지도 곳곳으로 물자를 운반하는 데 걸리는 시간을 줄여줍니다.
+[help building swimmingpool summary]
+수영을 가르치세요
+[help building swimmingpool details]
+지상 부대는 이곳에서 수로 횡단 훈련을 받습니다. 수영 실력이 향상되면 섬과 멀리 떨어진 자원으로 가는 길이 열립니다. 훈련을 시작하기 전에 부대가 육로로 수영장에 도착할 수 있는지 확인하십시오.
+[help building barracks summary]
+전투를 위한 전사들을 훈련시키세요
+[help building barracks details]
+전사들은 전투 기술을 연마하기 위해 병영을 방문합니다. 훈련으로 인해 일시적으로 전선에서 떨어져 있어야 하므로, 신병들에게는 전투에 투입하기 전에 충분한 훈련 시간을 주어야 합니다.
+[help building school summary]
+건설 및 업그레이드 작업을 수행할 수 있도록 작업자를 교육합니다.
+[help building school details]
+이곳에서 근로자들은 건설 기술을 향상시키기 위한 교육을 받습니다. 업그레이드에 자재는 있지만 자격을 갖춘 근로자가 없는 경우, 학교의 교육 수준을 확인하고 근로자들이 훈련받을 시간을 제공하십시오.
+[help building defencetower summary]
+근처 적에게 사격하세요
+[help building defencetower details]
+타워는 사정거리 내의 적 유닛과 건물을 공격합니다. 적이 아군 정착지로 접근하는 지점에 설치하고, 전투 중에는 일꾼을 배치하여 탄약을 보충하세요.
+[help building explorationflag summary]
+정찰대를 보내 해당 지역을 정찰하게 하세요.
+[help building explorationflag details]
+시야 확보가 필요한 곳에 이 깃발을 설치하세요. 탐험가를 얼마나 많이 모을지, 그리고 탐험가가 얼마나 멀리까지 이동할 수 있을지 설정하세요. 지상 공격이 필수적이면 참여할 수 있는 탐험가가 제한됩니다.
+[help building warflag summary]
+깃발 주위에 전사들을 모으십시오
+[help building warflag details]
+위협받는 건물이나 적진 근처에 전쟁 깃발을 설치하세요. 끌어들일 병력의 수를 선택한 다음, 반경을 조정하여 병력을 한곳에 집중시키거나 더 넓은 지역에 배치할 수 있습니다.
+[help building clearingflag summary]
+깃발 주변의 선택된 리소스를 제거하세요
+[help building clearingflag details]
+깃발 반경 내에서 작업자들이 제거할 자원을 선택하세요. 귀중한 자원 근처에서는 반경을 작게 설정하면 작업자들이 건설 현장을 정리하면서 주변 자원은 그대로 남겨둘 수 있습니다.
+[help building stonewall summary]
+지상 경로를 벽으로 막으세요
+[help building stonewall details]
+지상 유닛의 이동 방향을 바꾸거나 식민지로 향하는 길목을 좁히기 위해 벽을 건설하세요. 아군 일꾼들이 지나갈 수 있도록 틈을 남겨두고, 인근 건물 입구가 막힘없이 사용 가능한지 확인하세요.
+[help building market summary]
+다른 식민지와 물품을 교환하세요
+[help building market details]
+시장을 통해 식민지들은 과일을 교환할 수 있습니다. 거래하기 전에 식민지에 어떤 과일이 있고 어떤 과일이 필요한지 확인하세요. 시장에서 거래할 수 있는 물품은 게임 규칙에 따라 다릅니다.
+[help unit worker summary]
+물자를 모으고 건물을 지으세요
+[help unit worker details]
+일꾼은 건물과 깃발의 요청에 따라 할 일을 선택합니다. 대기 중인 작업이 있다면 둥지에서 일꾼을 더 키우기 전에 이동 경로와 필요한 기술, 다른 작업에 배정된 인원을 확인하세요.
+[help unit warrior summary]
+영토를 방어하고 적을 공격하세요
+[help unit warrior details]
+전사들은 근처의 적과 싸우고 전쟁 깃발에 반응합니다. 공격 훈련과 건강 상태를 확인한 후 파견하십시오. 부상당한 전사는 치료를 위해 전선을 이탈할 수 있습니다.
+[help unit explorer summary]
+공중에서 지형을 정찰하세요
+[help unit explorer details]
+탐험가는 장애물을 넘어 비행하며 지도를 드러냅니다. 탐험 깃발을 설치하면 탐험가가 특정 지역 근처에 머물도록 할 수 있습니다. 지상 공격 능력을 가진 탐험가를 요청하기 전에 탐험가의 능력을 확인하세요.
+[help unit summary]
+부서의 현재 활동을 점검하십시오.
+[help unit details]
+부대의 건강 상태, 식량, 현재 임무를 확인하여 부대가 작업을 중단한 이유를 파악하십시오. 부대는 건물 요청 및 문제 발생 신호에 따라 스스로 임무를 선택합니다.
+[help resources summary]
+남은 현지 공급량을 확인하세요
+[help resources details]
+각 재료는 남은 양과 타일이 저장할 수 있는 최대량을 보여줍니다. 무한대 기호는 해당 재료를 채취해도 소모되지 않음을 의미합니다. 생산을 확장하기 전에 주변 공급량을 확인하세요.
+[help counter worker-count summary]
+일꾼의 과부족과 전체 수
+[help counter worker-count details]
+첫 번째 숫자는 대기 중인 일꾼 수에서 아직 필요한 일꾼 수를 뺀 값입니다. 음수라면 일손을 기다리는 작업이 있습니다. 두 번째 숫자는 살아 있는 일꾼의 총수입니다.
+[help counter explorer-count summary]
+대기 중인 탐험가 수와 전체 수
+[help counter explorer-count details]
+첫 번째 숫자는 사용 가능한 탐험가 수를 나타냅니다. 두 번째 숫자는 이미 할당된 탐험가를 포함합니다. 사용 가능한 탐험가가 없다면 다른 깃발에서의 요청 수를 줄이거나 둥지에서의 탐험가 생산량을 늘리세요.
+[help counter warrior-count summary]
+대기 중인 전사 수와 전체 수
+[help counter warrior-count details]
+첫 번째 숫자는 가용 병력 수를 나타냅니다. 두 번째 숫자는 생존한 모든 병력 수를 나타냅니다. 새로운 전선에 증원군을 요청하기 전에 기존 전선의 깃발과 부상당한 부대를 확인하십시오.
+[help counter prestige summary]
+고급 건물에서 얻는 명성을 추적하세요.
+[help counter prestige details]
+가장 발전된 건물은 명성을 가져다줍니다. 명성 목표가 있는 경기에서는 다른 식민지들과 점수를 비교하고 통계에서 남은 목표치를 확인하세요.
+[help counter win-chance summary]
+당첨 확률을 예상해 보세요
+[help counter win-chance details]
+이 백분율은 기록된 경기 통계를 바탕으로 예상되는 결과를 나타냅니다. 이 모델은 여러분의 계획이나 모든 전술적 이점을 파악할 수 없습니다. 경기가 진행됨에 따라 예상치가 어떻게 변하는지 살펴보세요.
+[help counter converted-in summary]
+식민지에 합류하는 유닛 수를 세어보세요.
+[help counter converted-in details]
+이 부대들은 당신의 식민지로 충성을 바꿨습니다. 더 나은 식사는 다른 식민지의 부대들을 끌어들일 수 있습니다. 이 병력 수를 다른 식민지로의 이탈 병력 수와 비교하여 충성 전환이 인구 증가에 도움이 되는지 확인하십시오.
+[help counter converted-out summary]
+식민지를 떠나는 유닛 수를 세어보세요.
+[help counter converted-out details]
+이 부대들은 다른 식민지로 이동했습니다. 만약 이탈하는 부대가 계속 늘어난다면, 여관에 식량이 있는지, 부대가 여관에 도달할 수 있는지, 그리고 다른 식민지에서 어떤 과일을 제공하는지 확인해 보세요.
+[help counter converted-pair summary]
+획득 및 손실된 유닛을 비교하십시오.
+[help counter converted-pair details]
+두 통계는 전환을 통해 합류하고 떠나는 부대를 보여줍니다. 더 나은 식사는 부대가 편을 바꾸도록 설득할 수 있습니다. 만약 떠나는 부대가 도착하는 부대보다 많다면, 숙소와 과일 재고를 점검하십시오.
+[help counter rate summary]
+초당 시뮬레이션 단계를 확인하세요
+[help counter rate details]
+이는 게임이 초당 처리하는 단계 수를 보여줍니다. 처리 속도가 떨어지면 화면은 여전히 부드럽게 보이더라도 유닛과 건물 건설이 더 느리게 진행됩니다.
+[help counter population summary]
+모든 주거 단위를 세어 보세요.
+[help counter population details]
+이 총계에는 일꾼, 전사, 탐험가가 모두 포함됩니다. 식량을 찾는 사람들의 수와 비교하여 여관이 늘어나는 식민지 인구를 감당할 수 있는지 확인하십시오.
+[help counter buildings summary]
+식민지에 있는 건물의 수를 세어보세요.
+[help counter buildings details]
+이 총액을 사용하여 합의금 규모를 추적하세요. 통계를 열어 건물 유형별 세부 내역과 건설 및 손실이 어떻게 변했는지 확인하세요.
+[help counter food summary]
+식량 비축량과 생산능력을 비교하세요.
+[help counter food details]
+첫 번째 숫자는 비축량을 나타내고 두 번째 숫자는 적재량을 나타냅니다. 비축량이 부족한데 부대원들이 굶주림에 시달린다면 밀 공급량과 운송 경로를 점검하십시오.
+[help counter hungry summary]
+식량이 필요한 단위를 세십시오.
+[help counter hungry details]
+배고픈 유닛들은 임무를 중단하고 식량을 찾아 나섭니다. 이 수치가 계속 높게 유지된다면, 여관에 접근 가능한지, 객실이 있는지, 밀을 충분히 공급받고 있는지 확인하십시오.
+[help counter hurt summary]
+치료가 필요한 환자 수를 세십시오.
+[help counter hurt details]
+부상당한 부대는 회복을 위해 임무를 중단할 수 있습니다. 전투 중 부상자 수가 증가하면 병원 수용 능력과 전선에서 후퇴하는 경로를 점검해야 합니다.
+[help counter attack summary]
+전사들의 전투력을 추정하세요
+[help counter attack details]
+이 점수는 전사들의 공격력과 공격 속도를 종합적으로 나타냅니다. 전사 수치와 비교하여 훈련이 식민지의 전투력에 얼마나 기여하는지 확인하세요.
+[help counter defence summary]
+타워의 화력을 추정해 보세요
+[help counter defence details]
+이 점수는 방어 타워의 화력을 종합한 것입니다. 아무리 강력한 타워라도 사정거리 내의 목표물만 보호할 수 있으므로, 타워의 위치와 탄약도 확인하세요.
+[help speed summary]
+시뮬레이션 속도를 변경하세요
+[help speed details]
+게임 진행 속도를 선택하세요. 전투 중에 여러 명령을 내리려면 속도를 늦추고, 일꾼들이 건설하는 동안에는 속도를 높이세요. 속도가 빠를수록 반응할 시간이 줄어듭니다.
+[help menu summary]
+경기 메뉴를 엽니다
+[help menu details]
+여기에서 경기를 재개하거나, 설정을 변경하거나, 경기를 종료할 수 있습니다. 사용 가능한 옵션은 로컬 플레이, 온라인 플레이 또는 리플레이 시청 여부에 따라 다릅니다.
+[help objectives summary]
+시나리오 목표를 확인하세요
+[help objectives details]
+제시된 시나리오에서 요구하는 목표를 다시 한번 확인하세요. 다음 단계가 불분명하다면, 제시된 목표와 최근 지시사항을 비교하고 아직 완료하지 못한 목표가 있는지 점검하세요.
+[help alliance summary]
+동맹 및 공유 정보를 검토하세요.
+[help alliance details]
+다른 팀과의 관계 및 공유하는 정보를 점검하세요. 공격을 조율하거나 식민지에 대한 세부 정보를 공유하기 전에 시야 및 채팅 설정을 검토하십시오.
+[help buildings summary]
+배치할 건물을 선택하세요
+[help buildings details]
+건물을 선택한 다음 지도에서 비어 있는 위치를 고르세요. 주변 자원을 확인하고 작업자들이 자재를 가지고 현장에 도착할 수 있도록 경로를 확보하세요.
+[help flags summary]
+직접 단위를 지정하고 영역을 표시합니다.
+[help flags details]
+깃발을 배치하여 유닛을 특정 위치로 유인하거나, 영역을 칠하여 유닛의 이동 경로를 지정할 수 있습니다. 기존 깃발을 선택하여 용도와 범위를 변경할 수도 있습니다.
+[help statistics summary]
+시간에 따른 군집 통계를 비교하세요
+[help statistics details]
+식민지의 변화를 살펴볼 지표를 선택하세요. 인구와 식량 공급량과 같은 관련 추세를 비교하여 언제 식량 부족이 시작되었는지 파악하세요.
+[help graphs summary]
+추세 및 지도 오버레이 보기
+[help graphs details]
+식민지의 상황을 점검하고 지도 오버레이를 켜서 문제점을 파악하세요. 예를 들어, 기아 오버레이를 사용하면 식량이 부족한 유닛을 찾을 수 있습니다.
+[help tools summary]
+지도 도구 및 통계 열기
+[help tools details]
+오버레이를 선택하여 문제를 강조 표시하고, 식민지 통계를 확인하거나 메시지를 검토하세요. 미니맵을 길게 누르면 더 넓은 시야로 상황을 파악할 수 있습니다.
+[help event summary]
+지도에서 이 이벤트를 찾아보세요
+[help event details]
+알림을 선택하면 카메라가 해당 이벤트 위치로 이동합니다. 동일한 이벤트가 여러 개 발생할 수 있으므로, 알림이 동시에 여러 개 도착할 경우 발생 횟수를 확인하세요.
+[help minimap summary]
+카메라를 지도 전체로 이동하세요
+[help minimap details]
+미니맵에서 위치를 선택하여 해당 위치를 확인하세요. 개요 화면을 사용하면 전체 지도를 드래그하지 않고도 식민지와 멀리 떨어진 유닛 사이를 간편하게 이동할 수 있습니다.
+[help zoom summary]
+지도 축척을 변경하세요
+[help zoom details]
+여러 전선에 걸친 움직임을 추적하려면 화면을 축소하세요. 혼잡한 건물 입구를 자세히 살펴보거나 인근 부대 및 자원 사이에 정확하게 깃발을 꽂으려면 화면을 확대하세요.
+[help fit summary]
+개요 크기와 실제 크기 사이를 전환합니다.
+[help fit details]
+지도 전체를 사용 가능한 공간에 맞춰 멀리 떨어진 식민지들을 함께 볼 수 있습니다. 개별 건물과 유닛을 자세히 살펴보려면 원래 크기로 되돌리세요.
+[help workers summary]
+요청된 단위 수량을 설정하세요
+[help workers details]
+여기에 투입될 유닛 수를 조정하십시오. 유닛이 바쁘거나, 이동 중이거나, 사용할 수 없는 경우 할당된 유닛 수가 더 적을 수 있습니다. 다른 작업에 유닛을 투입할 수 있도록 목표 유닛 수를 줄이십시오.
+[help priority summary]
+어떤 직종에 근로자를 먼저 배치할지 선택하세요
+[help priority details]
+우선순위를 높이면 여러 일자리가 인력 확보를 위해 경쟁할 때 해당 건물이 우선권을 갖게 됩니다. 긴급 물자 공급이나 건설 공사가 필요한 경우 우선순위를 높였다가, 부족 현상이 해소되면 낮추십시오.
+[help range summary]
+깃발의 작동 반경을 설정하세요
+[help range details]
+반경은 지정된 부대가 깃발로부터 이동할 수 있는 최대 범위를 제한합니다. 반경을 좁히면 한 지점 주변에 작전을 집중할 수 있고, 넓히면 인근 목표물을 모두 커버할 수 있습니다.
+[help production summary]
+신규 유닛의 구성을 조정하세요
+[help production details]
+각 숫자는 군집 생산량의 지분입니다. 전사보다 일꾼에게 두 배의 가중치를 부여하면 전사 한 명당 일꾼 두 명이 더 많이 생산됩니다. 지분을 0으로 설정하면 해당 유형의 생산물이 제외됩니다.
+[help clear summary]
+제거할 리소스를 선택하세요
+[help clear details]
+이 깃발에 배정된 작업자는 해당 반경 내에서 선택된 자재를 제거합니다. 한 종류의 장애물만 제거하면 되는 경우, 귀중한 자재는 선택 해제해 두세요.
+[help level summary]
+최소 교육 수준을 요구합니다.
+[help level details]
+최소한 이 정도의 훈련을 받은 부대만 깃발에 응답할 수 있습니다. 자격을 갖춘 부대가 너무 적으면 요구 조건을 낮추거나, 요구 조건을 높이기 전에 더 많은 부대를 훈련시키십시오.
+[help bombing summary]
+어떤 탐험가가 응답할 수 있는지 선택하세요
+[help bombing details]
+정찰을 위해 모든 탐험가를 허용하거나, 지상 목표물을 공격할 수 있는 탐험가를 요구할 수 있습니다. 깃발에 아무도 관심을 보이지 않으면, 조건을 충족하는 탐험가가 있는지 확인하십시오.
+[help construction summary]
+수리 및 업그레이드 관리
+[help construction details]
+가능한 경우 손상된 부분을 수리하거나 건물을 개선하십시오. 작업이 중단되면 주변 공간, 작업자의 기술 및 자재를 확인하십시오. 취소하면 현재 프로젝트가 종료됩니다.
+[help destroy summary]
+이 구조물의 제거를 관리합니다.
+[help destroy details]
+철거 작업은 해당 건물 또는 깃발을 제거하고 할당된 유닛을 해제합니다. 먼저 철거 작업에 무엇이 의존하는지 확인하십시오. 철거가 진행 중인 동안 취소 작업을 수행하면 철거가 중지됩니다.
+[help cancel summary]
+보류 중인 작업을 취소합니다
+[help cancel details]
+보류 중인 선택 항목을 취소하고 이전 컨트롤로 돌아가십시오. 지도를 검토하거나 계획을 조정한 후 동일한 작업을 다시 시작할 수 있습니다.
+[help confirm summary]
+지도에 미리보기를 배치하세요
+[help confirm details]
+확정하기 전에 미리보기의 위치와 크기를 확인하십시오. 배치 위치가 막혀 있으면 빈 공간으로 이동하여 유닛이 접근할 수 있도록 공간을 확보하십시오.
+[help placement summary]
+건축 위치를 선택하세요
+[help placement details]
+구조물이 들어갈 자리를 확인하려면 미리 보기 화면을 탁 트인 곳으로 옮겨보세요. 위치를 확정하기 전에 자원과 주변 건물로 가는 경로를 확보해 두세요.
+[help zone 0 summary]
+지상 부대는 피해야 할 사항을 표시해야 합니다.
+[help zone 0 details]
+위험한 경로 또는 출입을 제한하고 싶은 지역에 출입 금지 구역을 페인트로 표시하십시오. 작업자들이 필요한 물품에 접근할 수 있도록 우회로를 남겨 두십시오.
+[help zone 1 summary]
+전사들이 지킬 영역을 표시하십시오
+[help zone 1 details]
+전사들이 보호해야 할 진입로를 칠하세요. 정착지 근처의 입구와 주요 도로부터 시작하여 정착지가 성장함에 따라 영역을 조정하십시오.
+[help zone 2 summary]
+정리할 리소스를 표시하세요
+[help zone 2 details]
+통행로나 건설 현장을 막는 장애물 위에 페인트를 칠하세요. 작업자들이 표시된 구역을 치우므로, 보존하고 싶은 물품에는 붓을 대지 않도록 주의하십시오.
+[help zone 3 summary]
+농사를 지을 땅을 표시하세요
+[help zone 3 details]
+일꾼들이 농사를 지을 구역을 칠하세요. 정착지 근처에 두고, 일꾼들이 인접 건물에 쉽게 접근할 수 있도록 통로를 확보해 두세요.
+[help brush summary]
+영역을 칠하는 방식을 조정하세요
+[help brush details]
+브러시 크기를 선택하고 지도 위에서 드래그하여 표시를 칠하거나 지우세요. 중요한 통로를 막지 않으려면 입구 근처에서 작은 브러시를 사용하세요.
+[help pan summary]
+그림을 그리는 동안 지도를 이동하세요
+[help pan details]
+표시된 영역을 변경하지 않고 지도를 드래그하려면 패닝 모드를 켜세요. 경계선의 다음 부분이 보이면 다시 패닝 모드를 끄세요.
+[help undo summary]
+마지막 붓질을 반대로 하세요
+[help undo details]
+경계를 넘었거나 너무 넓은 영역을 칠했다면 가장 최근에 한 붓질을 되돌리세요. 건물이나 길 근처를 다시 칠할 때는 더 작은 붓을 사용해 보세요.
+[help done summary]
+이 영역의 표시를 완료하세요
+[help done details]
+브러시를 내려놓고 팔레트로 돌아가세요. 그린 자국은 지도에 그대로 남아 있습니다. 영역 도구를 다시 선택하여 자국을 확장하거나 지울 수 있습니다.
+[help normal summary]
+활성화된 지도 오버레이를 숨깁니다.
+[help normal details]
+문제를 확인한 후에는 일반 지도 색상으로 돌아가십시오. 오버레이를 숨기면 명령은 그대로 유지되고 지형과 유닛 색상을 더 쉽게 확인할 수 있습니다.
+[help starving summary]
+지도에서 굶주린 유닛을 찾으세요
+[help starving details]
+배고픈 유닛들이 밀집해 있는 곳을 찾아보세요. 만약 같은 지역이 계속해서 눈에 띈다면, 가장 가까운 여관까지의 경로, 여관에 비축된 식량, 그리고 이용 가능한 공간을 확인하세요.
+[help damaged summary]
+지도에서 부상당한 부대를 찾으세요
+[help damaged details]
+전투 지역 주변에서 부상당한 부대들을 찾아보세요. 그들이 병원에 도착할 수 있는지, 그리고 지도상 해당 지역 근처에 추가 치료 시설이 필요한지 확인하세요.
+[help defense summary]
+지역 방어망을 점검하세요
+[help defense details]
+방어 구역을 강조 표시하여 식민지 주변의 빈틈을 찾아보세요. 적들이 이동할 수 있는 경로와 방어 범위를 비교한 후 추가 타워를 건설할 위치를 결정하세요.
+[help fertility summary]
+지도에서 비옥한 땅을 찾아보세요
+[help fertility details]
+지도상의 음영을 이용하여 재배 조건을 비교해 보세요. 주변 자원과 일꾼들이 이동해야 하는 거리를 확인한 후 식민지를 확장할 위치를 결정하세요.
+[help bars summary]
+건강 상태와 식량 비축량을 보여주세요
+[help bars details]
+부대 옆에 막대를 표시하여 작전 상황을 추적하는 동안 부상자와 굶주림을 쉽게 파악할 수 있도록 합니다. 병력이 밀집되어 지형을 보기 어려울 때는 막대를 다시 숨깁니다.
+[help history summary]
+이전 경기 메시지를 읽어보세요
+[help history details]
+다른 곳을 보느라 놓쳤던 채팅 및 게임 알림을 확인하세요. 동맹의 요청이나 식민지에서 발생한 이벤트에 대한 최신 알림을 살펴보세요.
+[help mark summary]
+동맹군에게 위치를 알려주세요
+[help mark details]
+지도에서 아군의 주의를 끌 지점을 선택하세요. 채팅을 사용하여 지원군이 필요한지 또는 위협을 발견했는지 설명하세요.
+[help chat summary]
+다른 플레이어들에게 메시지를 작성하세요
+[help chat details]
+메시지 입력란을 열어 다른 플레이어와 소통하세요. 집결지나 식민지 정보를 공유하기 전에 누가 메시지를 받을 수 있는지 확인하세요.
+[help replay play summary]
+정상 재생 재개
+[help replay play details]
+녹화된 경기를 정상 속도로 계속 시청하세요. 경기 진행 상황을 따라가다가 특정 판정을 자세히 살펴보고 싶을 때 다시 일시 정지하세요.
+[help replay pause summary]
+녹화된 경기를 일시 정지하세요
+[help replay pause details]
+현재 시점에서 재생을 멈추고 선수 위치를 확인하거나 팀을 비교해 보세요. 다시 재생을 원하시면 '재생' 버튼을 누르세요.
+[help replay fast-forward summary]
+리플레이를 더 빠르게 시청하세요
+[help replay fast-forward details]
+조용한 구간을 빠르게 건너뛰어 전투나 확장 장면으로 이동하세요. 개별 움직임을 자세히 살펴보고 싶을 때는 일반 재생으로 돌아가세요.
+[help progress summary]
+리플레이를 통해 진행 상황을 확인하세요
+[help progress details]
+현재 위치와 녹화된 영상의 길이를 비교해 보세요. 재생 컨트롤을 사용하여 중요한 부분은 느리게 재생하고, 조용한 부분은 빠르게 재생할 수 있습니다.
+[help spectator summary]
+무엇을 볼지 선택하세요
+[help spectator details]
+추적할 팀을 선택하고 지도에서 공개할 부분을 결정하세요. 깃발과 지역의 표시 여부를 변경하여 부대 이동의 숨겨진 명령을 확인하세요.
+[help spectator fog summary]
+시야의 한계를 보여주세요
+[help spectator fog details]
+선택한 팀이 정보가 부족한 부분을 확인하려면 안개를 켜세요. 안개를 끄면 해당 팀의 시야 밖의 적의 움직임과 위협을 더 넓게 파악할 수 있습니다.
+[help spectator vision summary]
+팀들의 시야를 결합하세요
+[help spectator vision details]
+모든 팀이 함께 볼 수 있는 화면을 표시합니다. 단일 팀 화면으로 전환하여 해당 팀의 유닛 이동 시점이나 상대방 접근 시점에 어떤 정보를 알고 있었는지 확인할 수 있습니다.
+[help spectator areas summary]
+지도에 표시된 영역을 보여줍니다
+[help spectator areas details]
+부대가 특정 경로를 피하거나 특정 지역을 수색 및 경비하는 데 집중하는 이유를 파악하려면, 페인트로 칠해진 명령 표시를 확인하세요. 시야를 가리지 않으려면 표시를 숨기세요.
+[help spectator flags summary]
+지도에 깃발 표시
+[help spectator flags details]
+깃발을 표시하면 팀들이 유닛을 배치한 위치를 확인할 수 있습니다. 깃발을 다시 숨기면 지형을 가리지 않고도 혼잡한 지역에서의 이동을 추적할 수 있습니다.
+[help team summary]
+이 팀의 관점을 따르세요
+[help team details]
+정보를 확인하고 싶은 식민지를 선택하세요. 안개 효과를 활성화하고 통합 시야를 끄면 해당 팀의 시야를 통해 경기를 추적할 수 있습니다.
+[help message summary]
+펼치거나 접는 시나리오 지침
+[help message details]
+전체 메시지를 열어 현재 지침을 확인하세요. 작업을 수행하는 동안 지도를 더 잘 보기 위해 공간이 필요할 때는 접어서 보관하세요.
+[help continue summary]
+이 지침을 지나쳐 진행하세요.
+[help continue details]
+계속 진행하기 전에 현재 메시지를 모두 읽으십시오. 메시지를 확인하면 시나리오가 진행될 수 있으므로 언급된 위치나 목표를 잠시 살펴보십시오.
+[help close summary]
+이 패널을 닫으세요
+[help close details]
+여기 있는 정보를 검토한 후 지도로 돌아가십시오. 패널을 닫아도 기존 명령은 그대로 유지되므로 부대는 할당된 작업을 계속 수행할 수 있습니다.
+[help custom summary]
+맞춤 매치를 설정하세요
+[help custom details]
+게임 시작 전에 맵을 선택하고, 상대를 추가하고, 규칙을 조정하세요. 새로운 전략을 시험해 보고 싶다면 작은 맵과 한 명의 상대부터 시작해 보세요.
+[help campaign summary]
+일련의 미션을 플레이하세요
+[help campaign details]
+캠페인을 선택하고 이용 가능한 임무를 열어 목표를 확인하세요. 승리 후에는 여기로 돌아와 진행 상황을 확인하고 다음 도전을 선택하세요.
+[help load summary]
+저장된 게임을 이어서 플레이하기
+[help load details]
+저장된 경기를 선택하여 기록된 시점부터 이어서 플레이하세요. 불러오기 전에 지도와 저장 이름을 확인하여 원래 위치의 정착지로 돌아갈 수 있도록 하세요.
+[help tutorial summary]
+식민지 관리 방법을 배우세요
+[help tutorial details]
+건물 건설, 부대 보급, 명령 내리기 등에 대한 단계별 학습을 진행하세요. 지도상의 현재 목표를 따라가고, 막히는 부분이 있으면 수업 힌트를 활용하세요.
+[help online summary]
+인터넷으로 플레이하세요
+[help online details]
+온라인 로비에 접속하여 다른 플레이어를 찾고 경기에 참여하세요. 경기 시작 전에 로비에서 지도, 팀, 경기 규칙을 확인하고 준비 완료 표시를 하세요.
+[help lan summary]
+로컬 네트워크에서 플레이하세요
+[help lan details]
+같은 로컬 네트워크에서 게임을 호스팅하거나 참여하세요. 친구의 게임이 표시되지 않으면 두 기기가 같은 네트워크에 연결되어 있는지 확인하세요.
+[help settings summary]
+기기에 맞게 게임을 조정하세요
+[help settings details]
+레이아웃, 텍스트 크기, 그래픽, 사운드 및 컨트롤을 변경해 보세요. 읽기 어려운 레이블에는 텍스트 크기를 키우거나, 작은 화면에서 큰 대상을 표시할 때는 터치 레이아웃을 사용해 보세요.
+[help editor summary]
+지도를 만들거나 변경하세요
+[help editor details]
+새로운 맵을 시작하거나 기존 맵을 열어 지형을 다듬고, 자원을 배치하고, 시작 위치를 설정하세요. 마음에 드는 맵을 사용하기 전에 별도의 사본을 저장해 두는 것이 좋습니다.
+[help credits summary]
+Globulation 2 제작진을 만나보세요
+[help credits details]
+프로그래밍, 아트워크, 음악, 번역 등 게임 제작에 참여한 사람들의 크레딧을 살펴보세요. 다 보셨으면 메인 메뉴로 돌아가세요.
+[help quit summary]
+폐쇄형 구형화 2
+[help quit details]
+게임 플레이를 마치면 게임을 종료하세요. 다음에 이전 식민지를 이어서 플레이하려면 불러오기 화면을 열고 원하는 저장 파일을 선택하세요.
+[help report summary]
+게임 관련 문제를 신고하세요
+[help report details]
+문제 발생 경위, 예상 결과, 그리고 문제 발생까지의 과정을 설명하십시오. 조작 버튼에 접근하기 어려웠던 경우, 사용했던 기기와 화면 레이아웃도 함께 기재해 주십시오.
+[help more summary]
+추가 메뉴 옵션을 찾아보세요
+[help more details]
+메인 메뉴를 열면 추가 플레이 방법, 편집 도구 및 커뮤니티 링크를 확인할 수 있습니다. 플레이 옵션을 보려면 첫 페이지로 돌아가세요.
+[help save summary]
+현재 경기를 저장하세요
+[help save details]
+나중에 다시 시작할 수 있도록 이 시점의 경기 기록을 저장해 두세요. 이전 저장 파일도 보관할 수 있도록 각기 다른 이름으로 저장하세요.
+[help load replay summary]
+녹화된 경기를 엽니다
+[help load replay details]
+경기 시작부터 다시 보기를 선택하세요. 재생 컨트롤을 사용하여 중요한 순간에 일시 정지하거나 조용한 구간을 건너뛸 수 있습니다.
+[help options summary]
+게임 중 옵션을 조정하세요
+[help options details]
+게임 옵션을 열어 게임 중 설정을 변경하세요. 전체 설정 화면에서 그래픽, 레이아웃 및 게임 조작 방식에 대한 더 자세한 옵션을 선택할 수 있습니다.
+[help telemetry summary]
+컴퓨터 플레이어의 결정을 검토하세요
+[help telemetry details]
+컴퓨터 플레이어들이 무엇을 하고 있는지 정보를 검토하세요. 지도상의 건물과 유닛을 기준으로 그들의 우선순위를 비교하여 특정 행동을 선택한 이유를 파악하세요.
+[help hive summary]
+지휘관에게 명령을 내리세요
+[help hive details]
+식민지에 대한 임무를 설명하거나 기존 명령을 검토하세요. 개별적으로 명령을 일시 중지하거나 취소할 수 있으며, 제어 메뉴에서 지휘관 단축키를 변경할 수 있습니다.
+[help pause summary]
+작업을 일시 중지하거나 재개합니다.
+[help pause details]
+상황을 검토하기 위해 작업을 중단하거나 준비가 되면 다시 시작하세요. 네트워크 매치의 경우, 휴식을 취하기 전에 사용 가능한 일시 정지 시간을 확인하세요.
+[help restart summary]
+이 수업을 다시 시작하세요
+[help restart details]
+현재 수업의 처음으로 돌아가서 지시 사항을 다시 확인하고 단계를 다시 연습하세요. 현재 진행 상황은 초기화됩니다.
+[help leave summary]
+현재 경기를 종료하세요
+[help leave details]
+나가기 전에 확인 메시지를 다시 확인하세요. 나중에 이어서 하려면 먼저 로컬 게임을 저장하세요. 온라인 매치에서 나간 후에도 다른 플레이어는 계속 플레이할 수 있습니다.
+[help return summary]
+지도로 돌아가기
+[help return details]
+경기 메뉴를 닫고 현재 게임이나 리플레이로 돌아가세요. 게임이 계속될 것으로 예상했는데 아무것도 움직이지 않으면 일시 정지 표시기를 확인하세요.
+[help share A summary]
+이 팀과 동맹을 맺으세요
+[help share A details]
+당신의 식민지가 이 팀을 동맹으로 여길지 선택하세요. 협력하기 전에 상대 팀의 의도를 확인하고, 개별 시야 및 채팅 옵션을 검토하세요.
+[help share V summary]
+이 팀과 지도 비전을 공유하세요
+[help share V details]
+이 팀이 당신의 식민지에서 볼 수 있는 것을 볼 수 있도록 허용하세요. 시야를 공유하면 공격과 방어를 조율하는 데 도움이 되지만, 아군 유닛의 위치도 노출될 수 있습니다.
+[help share fV summary]
+이 팀과 음식 정보를 공유하세요.
+[help share fV details]
+팀이 식사 시설을 직접 확인할 수 있도록 하여 팀원들이 식사할 곳을 찾을 수 있도록 하십시오. 더 많은 방문객에게 식사를 제공하기 전에 밀 재고량을 점검하십시오.
+[help share mV summary]
+이 팀과 시장 정보를 공유하세요.
+[help share mV details]
+이 팀이 귀사의 시장을 살펴보고 거래를 성사시킬 수 있도록 도와주세요. 거래하려는 상품과 해당 시장에 인력이 접근 가능한지 여부를 확인하십시오.
+[help share C summary]
+이 팀을 채팅에 추가하세요
+[help share C details]
+메시지를 수신할 팀을 선택하세요. 공격 계획을 보내거나 특정 위치를 방어해달라고 동맹에게 요청하기 전에 선택한 팀을 검토하십시오.
+[help setting graphics.artwork summary]
+그림의 세부 묘사 수준을 선택하세요.
+[help setting graphics.artwork details]
+고해상도 이미지는 확대 시 더 자세한 디테일을 보여줍니다. 기기 부하를 줄이려면 원본 이미지를 선택하세요. 변경 사항은 다음에 게임이나 에디터를 실행할 때 적용됩니다.
+[help setting graphics.artwork.keep summary]
+원본 작품을 보관하세요.
+[help setting graphics.artwork.keep details]
+자동으로 더 높은 디테일을 적용하는 대신, 향후 게임 개발에 원래 스프라이트를 사용하세요. 원래 아트워크로 전환한 후 게임이 더 부드럽게 실행된다면 이 옵션을 선택하세요.
+[help setting display.mode summary]
+창 모드와 전체 화면 모드 간 전환
+[help setting display.mode details]
+다른 애플리케이션이 보이도록 창을 사용하거나, 지도를 더 넓게 표시하려면 화면 전체를 채우도록 설정하세요. 컨트롤이 너무 작아 보이면 인터페이스 크기를 개별적으로 조정할 수 있습니다.
+[help setting display.uiscale summary]
+전체 인터페이스 크기 조정
+[help setting display.uiscale details]
+컨트롤을 더 쉽게 읽고 선택하려면 배율을 확대하세요. 배율이 작을수록 지도를 표시할 공간이 더 많아집니다. 글자 크기 조절 기능을 사용하여 글자만 확대할 수 있습니다.
+[help setting graphics.skins summary]
+사용자 지정 콜로니 모양을 표시합니다
+[help setting graphics.skins details]
+플레이어가 유닛과 건물에 선택한 식민지 스킨을 표시합니다. 기기에서 이 기능을 끄면 익숙한 클래식 아트워크와 팀 색상이 표시됩니다.
+[help setting graphics.clouds summary]
+지도 위에 구름을 표시하세요
+[help setting graphics.clouds details]
+지형 위에 구름을 그려 넣으세요. 작은 유닛과 자원을 더 잘 보려면 구름을 끄세요. 구름 그림자를 표시하고 싶다면 별도의 설정에서 조절할 수 있습니다.
+[help setting graphics.shadows summary]
+지형에 구름 그림자를 표시합니다.
+[help setting graphics.shadows details]
+구름이 지나갈 때 지면에 그림자가 생깁니다. 지도 색상이나 오버레이를 읽기 어렵게 만드는 경우, 이 그림자를 개별적으로 숨길 수 있습니다.
+[help setting graphics.particles summary]
+연기와 건물 효과를 보여주세요
+[help setting graphics.particles details]
+건물 주변에 연기 같은 작은 효과를 표시할 수 있습니다. 대규모 정착지에서 시각적 혼란을 줄이거나 혼잡한 건물 근처에서 화면 표시 속도가 느려지는 경우 이러한 효과를 끌 수 있습니다.
+[help setting graphics.magic summary]
+마법의 외형을 선택하세요
+[help setting graphics.magic details]
+전투 중 마법 시전 시 애니메이션 효과를 최대한 활용하세요. 애니메이션이 시선을 분산시키거나 전투 상황을 파악하기 어렵게 만든다면 간단한 효과를 선택하세요. 마법이 시전되는 시점은 여전히 확인할 수 있습니다.
+[help setting graphics.torus summary]
+자동으로 토러스 보기로 전환됩니다.
+[help setting graphics.torus details]
+지도의 가장자리가 감싸듯이 표시됩니다. 이 보기 방식은 축소할 때 반대편이 어떻게 연결되는지 보여주는 데 도움이 됩니다. 이 기능을 사용하려면 렌더링 프로그램이 이를 지원해야 합니다.
+[help setting display.menutheme summary]
+메뉴 및 로비 색상 변경
+[help setting display.menutheme details]
+메뉴, 멀티플레이어 방, 결과에 사용되는 색상과 배경을 선택하세요. 레이블이 배경과 섞여 보인다면 다른 테마를 사용해 보세요. 매치 대화 상자에는 별도의 테마가 적용됩니다.
+[help setting display.gametheme summary]
+게임 중에 색상이 변합니다
+[help setting display.gametheme details]
+게임 화면과 에디터에서 대화창 및 터치 컨트롤에 사용되는 색상을 선택하세요. 자주 플레이하는 지형에 잘 어울리는 테마를 선택해 보세요.
+[help setting graphics.panels summary]
+불투명 패널 또는 반투명 패널을 선택하세요.
+[help setting graphics.panels details]
+반투명 패널을 사용하면 조작 버튼 뒤로 지도 일부가 보입니다. 유닛 이동이나 패턴이 있는 지형 때문에 텍스트를 읽기 어려울 경우 불투명 패널을 선택하세요.
+[help setting display.textsize summary]
+지도 확대/축소와 관계없이 텍스트 크기를 확대합니다.
+[help setting display.textsize details]
+인터페이스 전체의 글자 크기를 키우세요. 글자가 커지면 줄 바꿈이 발생할 수 있으므로 일부 패널에서는 스크롤이 필요할 수 있습니다. 지도의 축척은 그대로 유지됩니다.
+[help setting display.presentation summary]
+인터페이스 레이아웃을 선택하세요
+[help setting display.presentation details]
+화면 크기와 입력 방식에 맞는 레이아웃을 선택하세요. 스마트폰에서는 자주 사용하는 기능을 엄지손가락으로 쉽게 조작할 수 있도록 레이아웃을 조정하고, 큰 화면에서는 지도와 함께 더 많은 컨트롤을 표시할 수 있습니다.
+[help setting graphics.fps summary]
+목표 프레임 속도를 설정하세요
+[help setting graphics.fps details]
+프레임 속도가 높을수록 스크롤과 애니메이션이 더 부드러워지지만 전력 소모가 많아집니다. 배터리 소모를 줄이려면 목표 프레임 속도를 낮추세요. 게임 속도는 게임 진행 속도를 조절합니다.
+[help setting graphics.paths summary]
+경로선 모양을 변경합니다
+[help setting graphics.paths details]
+실선은 복잡한 지형에서 눈에 잘 띕니다. 반투명 선은 아래쪽 지도의 더 많은 부분을 보여주므로 여러 경로가 같은 지역을 가로지를 때 유용합니다.
+[help setting graphics.indicators summary]
+진행률 표시줄의 모서리를 매끄럽게 다듬으세요
+[help setting graphics.indicators details]
+지표가 채워지거나 비워질 때 움직이는 가장자리를 부드럽게 처리합니다. 화면 해상도가 낮아 여러 개의 작은 막대를 확인할 때 가장자리가 더 선명하게 보이는 것을 선호한다면 부드럽게 처리 기능을 끄십시오.
+[help setting graphics.animation summary]
+애니메이션 효과가 적용된 장식용 인터페이스 아트워크
+[help setting graphics.animation details]
+승리 축하 이미지와 같은 장식 요소에 움직임을 허용하세요. 경기가 끝나면 움직임을 끄고 정지 이미지를 표시할 수 있습니다. 움직임 감소 기능을 사용하면 이 애니메이션을 완전히 끌 수도 있습니다.
+[help setting graphics.zoomdetail summary]
+지도 확대/축소에 맞춰 세부 정보를 조정하세요.
+[help setting graphics.zoomdetail details]
+축소할 때는 단위, 지형, 구역 및 표시기를 단순화하여 전체적인 개요를 읽기 쉽게 유지하세요. 다시 확대하면 개별 단위와 주변 지형지물을 더 명확하게 볼 수 있습니다.
+[help setting graphics.unitmotion summary]
+게임 단계 간의 부드러운 움직임
+[help setting graphics.unitmotion details]
+시뮬레이션 단계 사이에 중간 위치를 그려서 유닛이 연속적으로 이동하는 것처럼 보이게 할 수 있습니다. 이 기능을 끄면 이동이 단계적으로 보이거나 속도가 느린 기기에서 그리기 작업량을 줄일 수 있습니다.
+[help setting graphics.smoothfog summary]
+지도 가시성의 변화가 서서히 나타납니다.
+[help setting graphics.smoothfog details]
+유닛이 지형을 드러내거나 시야에서 사라지면 지형이 점차 흐려집니다. 탐험된 지역의 경계가 이동할 때 시각적 변화가 즉시 나타나도록 하려면 이 기능을 끄십시오.
+[help setting graphics.renderer summary]
+게임 화면을 그리는 방식을 선택하세요
+[help setting graphics.renderer details]
+사용하시는 기기에서 지원하는 렌더링 엔진을 선택하세요. 변경 사항은 다음 프레임이 완료된 후에 적용되므로, 경기가 진행되는 동안 지도가 어떻게 보이는지 비교해 볼 수 있습니다.
+[help setting display.zoomdrag summary]
+손가락 하나로 확대/축소하기
+[help setting display.zoomdrag details]
+지도를 두 번 탭하고 두 번째 탭할 때 손가락을 계속 누르고 계세요. 드래그하여 축척을 변경한 다음, 원하는 크기가 되면 손가락을 떼세요.
+[help setting display.thumb summary]
+조작 버튼을 선호하는 손 쪽으로 이동하세요
+[help setting display.thumb details]
+자주 사용하는 엄지손가락에 가장 가까운 아래쪽 모서리를 선택하세요. 휴대폰 레이아웃은 화면을 가로질러 손을 뻗는 동작을 최소화하기 위해 해당 측면에 모든 제어 기능을 모아 놓습니다.
+[help setting audio.mute summary]
+침묵, 음악, 그리고 목소리
+[help setting audio.mute details]
+원하는 볼륨 레벨을 유지하면서 게임 오디오를 끌 수 있습니다. 음소거를 해제하면 이전 볼륨 레벨을 다시 들을 수 있으며, 음악과 음성을 개별적으로 조절할 수도 있습니다.
+[help setting audio.set summary]
+각 경기에 맞는 음악을 선택하세요
+[help setting audio.set details]
+게임 플레이 중 들을 음악을 선택하세요. 게임마다 다양한 음악을 듣고 싶다면 무작위로 선택해 보세요. 선택 가능한 음악은 설치된 음악 세트에 따라 달라집니다.
+[help setting audio.music summary]
+음악 볼륨을 조절하세요
+[help setting audio.music details]
+음성과는 별도로 배경 음악의 크기를 조절할 수 있습니다. 경기 중 메시지가 잘 들리지 않으면 먼저 음악 크기를 줄이고 오디오가 음소거 해제되어 있는지 확인하세요.
+[help setting audio.voice summary]
+음량을 조절하세요
+[help setting audio.voice details]
+게임 중 음성이 배경 음악에 비해 얼마나 크게 재생될지 설정하세요. 게임 진행 중 음성이 잘 들리지 않으면 음성 크기를 높이거나 배경 음악 크기를 낮추세요.
+[help setting audio.library summary]
+사용 가능한 음악 세트를 관리하세요
+[help setting audio.library details]
+이 기기에서 이용 가능한 사운드트랙을 찾아보고, 추가 세트를 설치하거나 음악을 가져올 수 있습니다. 음악 설정으로 돌아가서 경기 중에 재생할 세트를 선택하세요.
+[help setting gameplay.gradientBackend summary]
+경로 탐색이 실행될 위치를 선택하세요
+[help setting gameplay.gradientBackend details]
+유닛이 경로를 찾는 데 쓰는 지도를 계산할 프로세서를 선택합니다. 지원하지 않는 작업은 CPU가 처리합니다. 변경 사항은 다음 시뮬레이션 단계부터 적용됩니다.
+[help setting gameplay.gradientAlgorithm summary]
+경로 계산 방법을 선택하세요
+[help setting gameplay.gradientAlgorithm details]
+지도상의 거리를 계산하는 데 사용할 방법을 선택하십시오. 각 방법은 단위가 따라갈 수 있는 동일한 필드를 생성하지만, 계산 시간은 기기에 따라 다를 수 있습니다.
+[help setting gameplay.speed summary]
+기본 게임 속도를 선택하세요
+[help setting gameplay.speed details]
+시뮬레이션 시간 진행 속도를 설정하세요. 조작법을 익히는 동안에는 느린 속도를 선택하고, 건설 및 유닛 훈련 대기 시간을 줄이려면 빠른 속도를 선택하세요.
+[help setting gameplay.autosave summary]
+진행 상황을 자동으로 저장합니다.
+[help setting gameplay.autosave details]
+약 1분마다 게임을 저장하여 최신 상태를 유지하세요. 나중에 특정 시점으로 돌아가고 싶다면 별도의 이름으로 저장 파일을 만들어 두는 것이 좋습니다.
+[help setting player.name summary]
+표시할 플레이어 이름을 선택하세요
+[help setting player.name details]
+다른 플레이어들이 볼 이름을 입력하세요. Enter 키를 누르거나 입력란을 나가면 즉시 저장됩니다. 편집 중에 Esc 키를 누르면 이전 이름으로 복원됩니다.
+[help setting player.language summary]
+인터페이스 언어를 선택하세요
+[help setting player.language details]
+게임 내 메뉴, 조작법 및 도움말에 사용할 언어를 선택하세요. 번역이 아직 제공되지 않는 경우 영어 문구가 대신 표시될 수 있습니다.
+[help setting controls.cursor summary]
+게임 내 마우스 포인터를 사용하세요.
+[help setting controls.cursor details]
+게임 플레이 중에는 Globulation 2 커서를 표시합니다. 시스템 포인터를 선호하거나 지도에서 커서를 따라가는 것이 더 쉽다고 생각되면 이 기능을 끌 수 있습니다.
+[help setting controls.wheel summary]
+마우스 휠로 메뉴를 스크롤하세요
+[help setting controls.wheel details]
+긴 메뉴나 설정 목록에서 휠 스크롤을 활성화합니다. 이 설정과 관계없이 게임 및 에디터에서 휠을 사용하여 지도를 확대/축소할 수 있습니다.
+[help setting buildings.remember summary]
+게임 간 할당 선택 사항 유지
+[help setting buildings.remember details]
+경기 사이에 건물에 할당한 유닛 수를 기억하세요. 특정 맵에서 유닛 할당을 변경한 후 처음부터 다시 시작하고 싶다면 이 기능을 끄세요.
+[help setting hive.enabled summary]
+지휘관 명령에 대한 바로가기 기능을 활성화합니다.
+[help setting hive.enabled details]
+메뉴를 열지 않고 키보드 단축키를 사용하여 지휘관에게 작업을 지시하거나 작업을 중지할 수 있습니다. 다른 단축키와 충돌하는 경우 컨트롤 설정에서 단축키 설정을 확인하십시오.
+[help setting hive.supervision summary]
+신규 주문에 대한 후속 조치를 허용합니다.
+[help setting hive.supervision details]
+지휘관이 새로운 명령을 확인하고 필요에 따라 후속 조치를 취할 수 있도록 하십시오. 후속 조치에는 크레딧이 소모됩니다. 이미 설치된 명령은 추가 크레딧 없이 계속 실행될 수 있습니다.
+[help setting mcp.enabled summary]
+MCP 서버 연결 허용
+[help setting mcp.enabled details]
+호환되는 클라이언트가 게임과 상호 작용하도록 하려면 이 인터페이스를 활성화하십시오. 연결 설정을 확인하고 연결할 클라이언트가 없는 경우에는 이 인터페이스를 비활성화하십시오.
+[help setting mcp.port summary]
+서버 연결 포트를 설정하세요
+[help setting mcp.port details]
+MCP 클라이언트가 게임에 연결할 때 사용할 포트를 선택하세요. 클라이언트에도 같은 번호를 입력하세요. 이미 사용 중인 포트라면 다른 포트를 선택하세요.
+[help setting privacy.crashReports summary]
+충돌 보고서를 자동으로 전송합니다.
+[help setting privacy.crashReports details]
+충돌 발생 후 진단 보고서를 자동으로 전송할지 여부를 선택하십시오. 보고서에 포함되는 세부 정보를 확인하려면 이 기능을 활성화하기 전에 보고서 정보를 검토하십시오.
+[help assignment summary]
+초기 단위 요청을 설정하세요
+[help assignment details]
+새 건물 또는 해당 유형의 깃발에 필요한 유닛 수를 선택하십시오. 건설 현장과 완공된 건물은 요구 사항이 다를 수 있으므로 선택한 단계를 확인하십시오.
+[help radius summary]
+초기 깃발 반경을 설정합니다.
+[help radius details]
+이 깃발을 처음 설치할 때 유닛이 이동할 수 있는 범위를 선택하세요. 게임 도중 지형에 맞춰 개별 깃발의 이동 범위를 조정할 수 있습니다.
+[help binding summary]
+이 키보드 단축키를 편집하세요
+[help binding details]
+이 동작에 사용할 키 조합을 선택하세요. 다른 명령에서 이미 해당 키 조합을 사용하고 있는지 확인하고, 해당 동작이 적용되는 게임이나 에디터에서 새 단축키를 사용해 보세요.
+[help rule victory summary]
+식민지가 승리하는 방법을 선택하세요
+[help rule victory details]
+식민지가 명성을 획득하여 승리하거나 정복을 통해 승리하도록 허용하세요. 정복을 선택하면 명성 승리 조건은 사라지지만, 시나리오는 자체 스크립트를 통해 종료될 수 있습니다.
+[help rule timeLimit summary]
+승리 기한을 정하세요
+[help rule timeLimit details]
+경기 시간을 선택하세요. 타이머가 만료되면 명성이 가장 높은 식민지가 승리합니다. 타이머를 끄면 시간 제한 없이 경기를 진행할 수 있습니다.
+[help rule winProbability summary]
+결정적인 경기를 일찍 끝내다
+[help rule winProbability details]
+예측 결과에 따라 게임을 종료할 신뢰도 임계값을 선택하세요. 임계값이 높을수록 더 정확한 예측이 필요합니다. 이 기능을 끄면 경기를 계속 진행할 수 있습니다.
+[help rule alliancesChange summary]
+동맹 관계의 변화를 허용하세요
+[help rule alliancesChange details]
+게임 도중 외교 기능을 활성화하면 식민지들이 편을 바꾸거나 새로운 동맹을 맺을 수 있습니다. 외교 기능을 끄면 게임 시작 시의 팀 구성이 고정됩니다.
+[help rule speed summary]
+게임 진행 속도를 조절하세요
+[help rule speed details]
+이동, 건설, 전투를 포함한 전체 시뮬레이션 속도를 변경하세요. 속도가 느려지면 여러 이벤트가 동시에 발생할 때 플레이어가 반응할 시간이 더 많아집니다.
+[help rule revealTerrain summary]
+처음부터 지형을 보여주세요
+[help rule revealTerrain details]
+경기가 시작될 때 모든 플레이어에게 지형을 보여주세요. 플레이어는 즉시 이동 경로를 계획할 수 있지만, 숨어있는 적 유닛을 찾기 위해 정찰 활동도 필요합니다.
+[help rule workers summary]
+초기 인력을 선택하세요
+[help rule workers details]
+생성된 지도에서 각 식민지가 시작할 때 보유할 일꾼 수를 설정하세요. 일꾼이 많을수록 초기 확장이 빨라지고 먹여 살려야 할 인구가 늘어납니다.
+[help rule unitLevel summary]
+시작 부대의 훈련 수준을 설정합니다.
+[help rule unitLevel details]
+생성된 맵에서 유닛들에게 훈련을 우선적으로 제공하세요. 레벨이 높을수록 고급 스킬을 더 빨리 사용할 수 있습니다. 미리 만들어진 맵은 원래의 시작 유닛을 유지합니다.
+[help rule stockpile summary]
+팀에게 추가 시작 물품을 제공하세요
+[help rule stockpile details]
+경기가 시작되면 각 팀의 공유 자원 풀에 자원을 추가하세요. 자원 비축량이 많을수록 각 식민지는 자체 생산 시설을 구축하는 동안 더 많은 물자를 활용할 수 있습니다.
+[help rule regrowth summary]
+자원이 반환되는 속도를 조정합니다.
+[help rule regrowth details]
+수확한 자원이 다시 자라나 퍼지는 속도를 선택하세요. 성장 속도가 느리면 인근 자원이 더 쉽게 고갈되어 작업자들이 자원을 구하러 더 멀리 이동해야 할 수 있습니다.
+[help rule instantConstruction summary]
+건설 현장을 즉시 완공하세요
+[help rule instantConstruction details]
+건설 현장에 자재를 운반할 인부들을 기다리는 일반적인 방식이 사라집니다. 건물은 즉시 완공되므로 플레이어는 빠르게 확장하고 인부들을 다른 작업으로 재배치할 수 있습니다.
+[help rule hunger summary]
+식사를 찾으려면 단위가 필요합니다.
+[help rule hunger details]
+배고픔 기능이 활성화되면, 유닛들은 식사를 위해 작업을 중단해야 하며 안정적인 식량 공급이 필요합니다. 배고픔 기능을 끄면 식민지 관리의 다른 부분을 연습할 수 있습니다.
+[help rule combat summary]
+팀들이 싸울 수 있도록 허용하세요
+[help rule combat details]
+상대 팀끼리 공격하도록 두세요. 평화로운 플레이를 위해 전투 기능을 끄고 건설 및 자원 관리 연습을 할 수도 있습니다. 그러면 다른 전투 설정은 아무런 영향을 미치지 않습니다.
+[help rule glassCannon summary]
+내구성을 희생하는 대신 공격력을 강화하세요.
+[help rule glassCannon details]
+이 유닛들은 공격력은 더 강하지만 체력과 방어력은 더 낮습니다. 전투는 순식간에 끝날 수 있으므로, 유닛 배치와 증원군 도착 시점이 특히 중요합니다.
+[help rule buildingStrength summary]
+건물이 견딜 수 있는 피해량을 조정하세요
+[help rule buildingStrength details]
+건물의 내구도를 높여 방어군이 공격에 대응할 시간을 더 확보하세요. 또한, 튼튼한 건물은 공격군이 파괴하는 데 더 오랜 시간이 걸립니다.
+[help rule woundedRetreat summary]
+부상당한 부대가 치료를 받을 수 있도록 하십시오.
+[help rule woundedRetreat details]
+부상당한 부대가 체력이 남아 있는 동안 치료를 위해 후퇴할 수 있도록 허용하십시오. 후퇴 기능이 비활성화된 경우, 부대는 전사할 때까지 전투를 계속할 수 있습니다.
+[help rule unitsCanDie summary]
+유닛이 죽을 수 있는지 여부를 선택하세요
+[help rule unitsCanDie details]
+일반적으로 유닛은 체력이 0이 되면 죽습니다. 이 기능을 끄면 치명적인 피해를 입더라도 체력 1을 유지한 채로 살아남을 수 있습니다.
+[help rule unitTraining summary]
+훈련 및 건물 업그레이드를 허용합니다.
+[help rule unitTraining details]
+유닛들이 훈련 건물에서 레벨을 올리고 식민지가 건물을 업그레이드할 수 있도록 합니다. 이 기능을 끄더라도 건물은 피해를 입은 후에도 수리할 수 있습니다.
+[help setup map summary]
+지도를 선택하거나 생성하세요.
+[help setup map details]
+기존 지도를 선택하거나 생성기를 사용하여 지도를 만드세요. 플레이어를 선택하기 전에 시작 위치, 주변 자원 및 식민지 간 경로를 미리보기에서 확인하세요.
+[help setup players summary]
+선수와 팀을 구성하세요
+[help setup players details]
+누가 경기에 참여할지, 어떤 식민지들이 먼저 시작할지 선택하세요. 경기 규칙을 확인하기 전에 상대팀 수와 팀 구성을 살펴보세요.
+[help setup rules summary]
+이 경기에 적용할 규칙을 선택하세요
+[help setup rules details]
+먼저 규칙 세트를 정한 다음, 개별 옵션을 조정하여 승리 조건, 경제 또는 전투 방식을 변경하십시오. 시작하기 전에 원래 규칙 세트와의 차이점을 검토하십시오.
+[help quality summary]
+공정성을 위해 시작 위치를 비교하세요.
+[help quality details]
+생성된 지도가 각 식민지별로 어떻게 다른지 비교하려면 시작 조건 분석표를 열어보세요. 다른 지도를 생성할지 여부를 결정하기 전에 시작 조건 간의 차이점을 확인하십시오.
+[help strategy summary]
+이 컴퓨터 상대방의 전략을 살펴보세요.
+[help strategy details]
+선택한 컴퓨터 플레이어가 경기에 접근하는 방식을 파악하세요. 컴퓨터의 강점과 우선순위를 활용하여 적절한 상대를 선택하거나 팀원들에게 게임에서 각기 다른 역할을 부여하세요.
+[help reset summary]
+원래 규칙 값을 복원합니다.
+[help reset details]
+이 규칙에 대한 변경 사항을 되돌리고 선택한 규칙 세트에서 제공하는 값을 사용합니다. 변경한 다른 규칙은 이 일치 항목에 대해 현재 값을 유지합니다.
+[help editor menu summary]
+지도 편집기 메뉴를 엽니다
+[help editor menu details]
+맵을 관리하려면 편집기의 주요 명령 창을 열거나 편집기를 종료하세요. 다른 맵을 열거나 편집 세션을 종료하기 전에 작업을 저장하십시오.
+[help editor terrain summary]
+땅과 물의 형태를 만들어라
+[help editor terrain details]
+지형 브러시를 선택하고 지도에 칠하여 지형을 변경하세요. 시작 위치와 자원을 배치하기 전에 유닛이 걸어가거나 헤엄쳐 갈 수 있는 곳을 확인하세요.
+[help editor resources summary]
+적합한 지형에 자원을 배치하세요
+[help editor resources details]
+도색하기 전에 재료를 선택하고 어떤 지형이 그 재료에 적합한지 확인하세요. 각 초기 정착지에 보급품을 공급하고 일꾼들이 보급품에 도달할 수 있는 길을 만들어 두세요.
+[help editor buildings summary]
+팀을 위한 건물을 배치하세요
+[help editor buildings details]
+건물을 소유할 팀을 선택한 다음, 건물과 적절한 위치를 고르세요. 주변에 장애물을 배치하기 전에 유닛들이 건물 입구에 도달할 수 있는지 확인하세요.
+[help editor flags summary]
+깃발과 부대를 배치하세요
+[help editor flags details]
+먼저 팀을 선택한 다음, 배치할 깃발이나 유닛을 선택하세요. 같은 그룹에 다른 개체를 추가하기 전에 지도에서 팀 색상을 확인하세요.
+[help editor teams summary]
+지도 팀을 관리하세요
+[help editor teams details]
+편집하려는 오브젝트가 있는 팀을 선택하거나 지도에 표시되는 팀을 변경하세요. 팀을 추가하거나 제거한 후 시작 위치를 확인하세요.
+[help editor team summary]
+새 물건의 소유자를 선택하세요
+[help editor team details]
+유닛, 건물, 깃발을 배치할 때 사용할 팀을 선택하세요. 도색하기 전에 활성화된 색상을 확인하여 새 오브젝트가 원하는 식민지에 속하도록 하세요.
+[help editor shape summary]
+브러시 자국을 선택하세요
+[help editor shape details]
+각 붓질이 영향을 미치는 영역의 모양과 크기를 선택하세요. 탁 트인 지형에는 넓은 브러시를, 세밀한 경계선 근처에는 작은 브러시를 사용하세요.
+[help editor rename summary]
+선택한 지도 영역의 이름을 지정하세요
+[help editor rename details]
+번호가 매겨진 이 영역에 용도를 설명하는 이름을 지정하세요. 시나리오를 편집할 때 동일한 영역을 다시 찾을 수 있도록 영역 번호를 먼저 확인하세요.
+[help editor refresh summary]
+출산율 표시를 다시 계산합니다
+[help editor refresh details]
+지도를 변경한 후에는 비옥도 정보를 새로고침하세요. 업데이트된 화면을 활용하여 시작 위치 주변의 성장 조건을 비교한 후 추가 자원이나 지형을 배치하세요.
+[help editor experiment summary]
+실험적인 편집 기능을 활성화하세요
+[help editor experiment details]
+이 지도에서 해당 기능을 활성화하기 전에 필요한 실험을 검토하십시오. 활성화되면 관련 도구를 사용하여 일반 지도에서는 비활성화되어 있는 기능을 사용할 수 있습니다.
+[help account summary]
+온라인 계좌 개설 옵션
+[help account details]
+매치에 참여하기 전에 어떤 계정을 사용하고 있는지 확인하세요. 프로필을 확인하거나 로그인 방식을 변경하려면 여기에서 사용 가능한 계정 작업 메뉴를 열어보세요.
+[help match page summary]
+온라인에서 경기 페이지를 열어보세요
+[help match page details]
+해당 경기의 온라인 기록을 브라우저에서 확인하세요. 먼저 기록 목록에서 날짜와 선수를 확인하여 원하는 경기를 여세요.
+[help back summary]
+이전 화면으로 돌아가기
+[help back details]
+이전 선택 사항을 검토하려면 한 단계 뒤로 이동하거나 이전 목록으로 돌아가세요. 현재 화면을 나가기 전에 완료하지 않은 편집 내용을 확인하세요.
+[help refresh summary]
+최신 온라인 정보를 가져오세요
+[help refresh details]
+온라인 서비스에서 업데이트된 목록을 요청하세요. 방이나 최근 검색 결과가 누락된 경우 이 기능을 사용하시고, 목록이 변경되지 않으면 인터넷 연결 상태를 확인하세요.
+[help like summary]
+마음에 드는 지도를 표시하세요
+[help like details]
+계정으로 로그인하여 커뮤니티 맵에 '좋아요'를 누르세요. 여러분의 투표는 다른 플레이어들이 인기 있는 맵을 찾는 데 도움이 됩니다. 하트 버튼을 다시 눌러 선택을 변경할 수 있습니다.
+[help room kick summary]
+방에서 플레이어를 퇴장시키세요
+[help room kick details]
+로비에서 다른 플레이어를 내보내기 전에 좌석과 플레이어 이름을 확인하세요. 다른 플레이어들과 경기를 시작하기 전에 남은 팀과 빈자리를 확인하세요.
+[help room seat summary]
+이 좌석에 대한 옵션을 검토하세요.
+[help room seat details]
+게임 내에서 해당 장소의 제어 기능을 엽니다. 사용 가능한 작업은 해당 장소를 점유하고 있는 사람과 방을 호스팅하는지 또는 참가하는지에 따라 다릅니다.
+[help send summary]
+메시지를 방에 보내세요
+[help send details]
+입력한 텍스트를 다른 참가자들이 볼 수 있도록 게시하세요. 보내기 전에 메시지를 다시 확인하고 개인 정보는 채팅창에 올리지 마세요.
+[help room leave summary]
+멀티플레이어 방에서 나가세요
+[help room leave details]
+게임 시작 전에 로비에서 나가세요. 이 그룹과 계속 게임을 하고 싶다면, 초대 링크나 방 정보를 보관해 두었다가 나중에 다시 찾아보세요.
+[help room start summary]
+모두를 위한 경기를 시작하세요
+[help room start details]
+현재 맵, 팀, 규칙으로 게임을 시작하세요. 버튼을 사용할 수 없는 경우, 방 상태를 확인하고 다른 플레이어들이 준비될 때까지 기다리세요.
+[help ready summary]
+준비됐다는 신호를 보내세요
+[help ready details]
+경기 준비 완료 표시를 하기 전에 좌석, 팀, 경기 규칙을 다시 한번 확인하세요. 변경 사항이 있으면 새로운 설정을 확인하는 동안 준비 완료 상태를 해제하십시오.
+[help find summary]
+호환되는 상대를 찾아보세요
+[help find details]
+선택한 모드의 대기열에 참여하세요. 검색 상태를 주시하고 서비스에서 적합한 모드를 찾으면 바로 응답할 준비를 하세요.
+[help stop search summary]
+매치메이킹 대기열에서 나가세요
+[help stop search details]
+이 대기열에서 매칭 검색을 중지하세요. 이용 가능한 게임 모드를 확인하고 플레이할 준비가 되면 다시 검색을 시작할 수 있습니다.
+[help accept summary]
+제안된 매칭을 수락합니다
+[help accept details]
+응답 시간이 만료되기 전에 게임 참여 가능 여부를 확인해 주세요. 필요한 플레이어들이 모두 수락하면 게임을 진행할 수 있으므로, 모든 사람이 응답할 때까지 기다려 주시기 바랍니다.
+[help decline summary]
+제안된 경기를 거절합니다
+[help decline details]
+찾은 매치를 플레이할 수 없는 경우 이 옵션을 선택하세요. 다른 플레이어는 응답 시간이 만료될 때까지 기다리지 않고 다음 매치로 넘어갈 수 있습니다.
+[help destination summary]
+수업 목표를 찾으세요
+[help destination details]
+현재 수업에서 강조 표시된 위치로 카메라를 이동하세요. 지도의 다른 부분을 탐색한 후 목적지를 잃어버렸을 때 이 기능을 사용하세요.
+[help hint summary]
+이 단계에 대한 힌트를 보여주세요
+[help hint details]
+진행 방법을 잘 모르겠다면 현재 작업에 대한 안내를 자세히 살펴보세요. 추가 지침을 읽고 지도로 돌아가 다음 작업을 시도하세요.
+[help mission summary]
+선택한 캠페인 임무를 시작하세요
+[help mission details]
+임무 이름과 목표를 확인한 후 시나리오를 시작하세요. 플레이를 마친 후 캠페인 화면으로 돌아가 진행 상황을 확인하고 다른 이용 가능한 임무를 선택하세요.
+[help launch summary]
+현재 경기 설정을 사용하세요
+[help launch details]
+다음 단계로 진행하기 전에 지도, 플레이어 및 규칙을 최종적으로 확인하십시오. 해당 동작이 비활성화된 경우, 어떤 설정 조건이 충족되지 않았는지 설명하는 메시지를 검토하십시오.
+[help community summary]
+플레이어 커뮤니티를 방문하세요
+[help community details]
+커뮤니티 정보를 열어 다른 플레이어를 찾고, 질문하거나 전략을 논의하세요. 게임 외부 서비스 링크를 클릭하기 전에 목적지를 확인하세요.
+[help privacy summary]
+게임의 개인정보 보호정책을 읽어보세요.
+[help privacy details]
+이 버전의 개인정보 보호정책을 브라우저에서 열어보세요. 온라인 기능이나 신고 옵션을 사용하기 전에 정보 처리 방식을 검토하시기 바랍니다.
+[help setup next summary]
+다음 설정 단계로 진행하세요.
+[help setup next details]
+현재 선택 사항을 유지하고 경기 설정의 다음 단계로 진행하세요. 언제든지 이전 단계로 돌아가서 선택 사항을 검토하거나 변경할 수 있습니다.
+[help campaign load summary]
+진행 중인 캠페인을 계속하세요
+[help campaign load details]
+이미 시작한 캠페인을 선택하여 완료된 미션을 확인하고 다음에 진행할 미션을 살펴보세요. 캠페인 화면에서 미션을 선택하여 플레이할 수도 있습니다.
+[help editor zones summary]
+선정된 팀을 위한 페인트 주문
+[help editor zones details]
+게임 시작 시 구역을 선택하고 해당 구역이 차지할 영역을 칠하세요. 선택한 팀을 확인하고 장애물 주변의 이동 경로를 확보해 두세요.
+[help editor areas summary]
+시나리오를 위한 영역을 표시하세요
+[help editor areas details]
+지역 번호를 선택하고 지도에 해당 영역을 표시하세요. 시나리오 이벤트를 진행할 때 쉽게 알아볼 수 있도록 해당 지역에 설명적인 이름을 지정하세요.
+[help editor tools summary]
+편집 도구를 선택하세요
+[help editor tools details]
+지도를 변경할 도구를 선택한 다음, 적용하기 전에 변경 내용과 선택한 팀을 확인하세요. 광범위하게 변경하기 전에 사본을 저장해 두세요.
+[help setting buildings.tab.0 summary]
+완공된 건물에 필요한 인력을 배치하세요.
+[help setting buildings.tab.0 details]
+건물 건설이 완료된 후 요청해야 할 유닛 수를 선택하세요. 건물의 레벨을 비교하여 업그레이드 후 추가 작업자를 배치할지 여부를 결정하세요.
+[help setting buildings.tab.1 summary]
+신규 건설 현장 인력 배치
+[help setting buildings.tab.1 details]
+새 사이트를 구축하는 동안 요청할 작업자 수를 선택하세요. 여러 프로젝트를 동시에 시작하는 경우가 많다면 더 작은 목표값을 설정하는 것이 좋습니다.
+[help setting buildings.tab.2 summary]
+업그레이드에 필요한 인력을 확보하세요
+[help setting buildings.tab.2 details]
+기존 건물을 개보수하는 동안 필요한 작업자 수를 선택하세요. 완공된 건물은 공사가 완료된 후 다른 목표 인원을 설정할 수 있습니다.
+[help setting buildings.tab.3 summary]
+새 깃발에 대한 할당을 설정합니다.
+[help setting buildings.tab.3 details]
+깃발을 설치할 유닛 수와 각 깃발이 시작할 반경을 선택하세요. 지도에 깃발을 배치한 후에도 특정 깃발의 설정을 조정할 수 있습니다.
+[help motion summary]
+인터페이스에서의 움직임을 줄이세요
+[help motion details]
+애니메이션 전환이나 스크롤이 불편하게 느껴진다면 모션 효과를 제한해 보세요. 먼저 이렇게 해본 후, 손가락을 떼었을 때 목록과 지도가 움직이는 방식을 조정해 보세요.
+[help setting controls.momentum summary]
+목록이 얼마나 멀리 이동하는지 조정하세요
+[help setting controls.momentum details]
+긴 목록을 스크롤할 때, 스와이프 후 더 멀리 이동하려면 관성 값을 높이세요. 더 정밀한 스크롤링을 원하면 관성 값을 낮추고, 손가락을 떼면 멈추도록 0으로 설정하세요.
+[help setting controls.bounce summary]
+목록 가장자리에서의 움직임을 조정합니다.
+[help setting controls.bounce details]
+목록이 끝을 지나쳐 제자리로 돌아오기까지의 이동 거리를 선택하세요. 이동이 거슬리면 값을 낮추고, 튕김 현상을 없애려면 0으로 설정하세요.
+[help setting controls.mapmomentum summary]
+지도가 활공하는 거리를 조정하세요
+[help setting controls.mapmomentum details]
+스와이프 후 먼 거리를 이동할 때는 관성력을 높이세요. 정확한 위치 조정을 위해서는 관성력을 낮추고, 손가락을 떼면 카메라가 자동으로 꺼지도록 하려면 관성력을 0으로 설정하세요.
+[help setting controls.edgefullscreen summary]
+전체 화면 가장자리에서 패닝
+[help setting controls.edgefullscreen details]
+포인터를 화면 가장자리로 이동하면 전체 화면 모드에서 지도가 스크롤됩니다. 조작 버튼을 누르다가 실수로 화면이 자주 이동하는 경우 이 기능을 끄세요.
+[help setting controls.edgewindowed summary]
+창 가장자리를 따라 패닝하세요
+[help setting controls.edgewindowed details]
+마우스 포인터를 게임 창 가장자리로 이동하면 지도가 스크롤됩니다. 창 전환 시 카메라가 의도치 않게 자주 이동하는 경우 이 기능을 끄십시오.
+[help setting keys.restore summary]
+원래 키보드 단축키를 복원하세요
+[help setting keys.restore details]
+선택한 컨트롤에 대해 사용자 지정 바로가기 키를 기본값으로 교체할지 여부를 확인하는 메시지를 검토하세요. 게임 에디터인지 맵 에디터인지 먼저 확인하세요.
+[help setting conflict.replace summary]
+다음 키를 사용하여 바로 가기를 바꾸세요.
+[help setting conflict.replace details]
+이 단축키 설정을 저장하고 여기에 나열된 충돌하는 단축키를 교체하세요. 먼저 영향을 받는 동작들을 검토하여 어떤 명령에 다른 단축키가 필요한지 확인하세요.
+[help setting binding.advanced summary]
+고급 바로가기 옵션 표시
+[help setting binding.advanced details]
+키를 누를 때 또는 키를 놓을 때 명령이 실행될지 선택하세요. 또한 키 시퀀스의 개별 단계를 편집할 수도 있습니다.
+[help setting binding.addkey summary]
+이 단축 시퀀스를 확장하세요
+[help setting binding.addkey details]
+단축키 시퀀스 끝에 키를 하나 더 추가하세요. 단축키를 사용할 때 표시된 순서대로 키를 누르세요. 더 짧은 명령을 원하면 추가 단계를 제거하세요.
+[help setting binding.escape summary]
+이 단축키를 사용하려면 Escape 키를 누르세요.
+[help setting binding.escape details]
+현재 편집 중인 키에 Escape 키를 할당하세요. Escape 키를 직접 눌렀을 때 편집기가 닫히거나 현재 키 캡처가 취소되는 경우에 이 버튼을 사용하세요.
+[help setting binding.save summary]
+이 키보드 단축키를 저장하세요
+[help setting binding.save details]
+선택한 명령에 대해 여기에 표시된 키 시퀀스를 유지하십시오. 다른 단축키와 충돌하는 경우, 해당 명령을 검토한 후 교체 여부를 결정하십시오.
+[help setting binding.delete summary]
+이 키보드 단축키를 제거하세요
+[help setting binding.delete details]
+선택한 명령에서 이 바인딩을 제거합니다. 동일한 명령에 대한 다른 바인딩은 그대로 사용할 수 있습니다. 나중에 컨트롤 목록에서 새 시퀀스를 추가할 수 있습니다.
+[help trigger summary]
+보도자료 배포
+[help trigger details]
+키 입력의 어느 부분이 이 단계에 적용될지 선택하세요. '누르기'는 키를 누르는 즉시 반응하고, '떼기'는 손가락을 뗄 때까지 기다립니다.
+[help controller summary]
+이 식민지를 누가 통제할지 선택하세요
+[help controller details]
+인간, 컴퓨터 또는 둘 다를 식민지에 배정하거나, 식민지를 폐쇄하십시오. 공동 제어를 위해서는 매치 제한 내에 추가 컨트롤러를 위한 공간이 필요합니다.
+[help teams summary]
+시작 동맹을 선택하세요
+[help teams details]
+식민지들을 같은 팀에 배치하면 동맹으로 시작할 수 있습니다. 전체 배치를 변경한 후에는 팀 구성원 수를 확인하세요. 특히 여러 상대가 협력하도록 하려면 더욱 중요합니다.
+[help ai summary]
+컴퓨터 플레이어를 선택하세요
+[help ai details]
+이 식민지를 관리할 전략을 선택하세요. 선택지 옆에 있는 정보 버튼을 클릭하면 컴퓨터의 플레이 방식과 예상되는 결과를 확인할 수 있습니다.
+[help all ai summary]
+컴퓨터 플레이어를 위한 전략을 하나 설정하세요.
+[help all ai details]
+컴퓨터 제어를 사용하는 모든 활성 콜로니(공유 콜로니 포함)의 전략을 변경할 수 있습니다. 아래 선택 항목을 사용하여 개별 콜로니에 서로 다른 전략을 적용할 수도 있습니다.
+[help landscape summary]
+풍경 생성기를 선택하세요
+[help landscape details]
+지도 형태를 만드는 데 사용할 방법을 선택하세요. 지형에 따라 지형과 자원 관리 방식이 달라집니다. 방식을 변경한 후 미리보기를 통해 시작 위치가 어떻게 변하는지 확인하세요.
+[help generator width summary]
+지도의 가로 크기를 설정하세요
+[help generator width details]
+지도의 가로 길이를 몇 타일로 할지 선택하세요. 지도가 넓을수록 식민지를 확장할 공간이 많아지고 이동 거리도 늘어납니다.
+[help generator height summary]
+지도의 세로 크기를 설정하세요
+[help generator height details]
+지도의 가로 길이를 몇 타일로 할지 선택하세요. 가로 길이와 비교하여 정사각형 지도 또는 더 긴 형태의 지도를 만들 수 있습니다.
+[help generator teams summary]
+콜로니 수를 설정하세요
+[help generator teams details]
+생성될 지도에 포함할 식민지 개수를 선택하세요. 식민지 개수가 많을수록 같은 지도에서 각 식민지가 차지할 공간이 줄어듭니다. 다음 탭에서 플레이어와 동맹을 지정하세요.
+[help generator reset summary]
+기본 가로 설정 복원
+[help generator reset details]
+이 생성기의 매개변수를 초기 값으로 되돌립니다. 이 기능을 사용하여 설정을 하나씩 조정하기 전에 적합하지 않은 지도를 생성하는 조합에서 문제를 해결할 수 있습니다.
+[help generator random summary]
+다른 가로 모드 구성을 시도해 보세요.
+[help generator random details]
+이 지형에 맞는 새로운 매개변수 값을 선택하고 결과 미리보기를 확인하세요. 매치에 결과를 사용하기 전에 지도 크기와 시작 위치를 검토하십시오.
+[help generator parameter summary]
+생성된 지형을 조정하세요
+[help generator parameter details]
+이 값을 변경하면 선택한 지형을 기반으로 새로운 미리보기가 생성됩니다. 한 번에 하나의 값만 조정하고 각 식민지 주변의 지형과 자원을 비교해 보세요.
+[help stats overview summary]
+군집 현황을 한눈에 확인하세요
+[help stats overview details]
+주요 지표부터 시작하여 범주를 열고 변화를 조사하세요. 측정 항목을 선택하여 경기 동안 시간이 지남에 따라 어떻게 변화했는지 확인하세요.
+[help stats colony summary]
+인구 및 단위 필요량을 검토합니다.
+[help stats colony details]
+유닛의 생존 수량, 개체 수 변화 속도, 식량 및 치료 가능 여부를 확인하세요. 유닛 상세 정보를 열어 자세히 살펴볼 수 있습니다.
+[help stats economy summary]
+물품 재고 및 작업자 활동을 검토합니다.
+[help stats economy details]
+수확량, 배송량, 저장된 자재량을 비교하여 공급이 부족한 곳을 파악하세요. 일꾼들의 활동량과 이동 거리를 확인한 후 벌떼에게 추가 일꾼을 요청하세요.
+[help stats military summary]
+병력과 전투 손실을 비교하십시오.
+[help stats military details]
+전투 중 전사의 강점, 방어력, 피해량을 검토하십시오. 전사자가 발생한 시점을 훈련 및 적의 활동과 비교하여 증원군이 가장 필요한 곳을 결정하십시오.
+[help stats world summary]
+자원과 영토를 조사하십시오.
+[help stats world details]
+식민지 주변과 지도 전체의 자원 상황을 확인하세요. 성장과 개간을 비교하여 보급품이나 운송 경로에 변화가 있을 만한 곳을 파악하세요.
+[help stats engine summary]
+게임이 제대로 실행되는지 확인하세요
+[help stats engine details]
+경기 진행 중 엔진 성능을 점검하십시오. 게임 속도가 느리게 느껴진다면 시뮬레이션 속도와 게임이 새 프레임을 그리는 빈도를 비교해 보세요.
+[help stats history summary]
+시간에 따른 이 측정값을 살펴보세요.
+[help stats history details]
+선택한 측정값의 더 큰 차트를 엽니다. 일치하는 부분을 통해 추세를 따라가며 변화 시점을 찾은 다음, 해당 시점을 식민지에서 발생한 사건과 비교합니다.
+[help stats breakdown summary]
+단위 인원 및 기술 수준을 점검하십시오.
+[help stats breakdown details]
+세부 내역을 확장하여 가용 인력, 긴급 필요 인력, 교육 수준 및 미충원 직위를 비교하십시오. 이러한 수치를 활용하여 직무 변경 또는 교육 투자 여부를 결정하십시오.
+[help stats free summary]
+배정 가능한 단위 수를 세십시오.
+[help stats free details]
+이 유닛들은 새로운 작업에 사용할 수 있습니다. 여기에 표시되는 사용 가능한 작업자 수는 기존 요청에 필요한 작업자를 따로 확보해 두는 것이므로 절대 0보다 작아지지 않습니다.
+[help stats seeking summary]
+구직자 수를 세어보세요
+[help stats seeking details]
+이는 대기 중인 작업 수에 따라 미처리된 요청을 처리할 수 있는 여유 인력을 계산한 것입니다. 동일한 요청이 여전히 열려 있는 경우 필요한 기술과 경로를 확인하십시오.
+[help stats healthy summary]
+당장 필요한 물품이 없는 물품의 수를 세어 보세요.
+[help stats healthy details]
+이 개체들은 현재 식량이나 치료가 필요하지 않습니다. 이 수치를 전체 개체 수와 비교하여 식민지 구성원 중 얼마나 많은 수가 평소의 임무에 집중할 수 있는지 확인하십시오.
+[help stats critical summary]
+기아에 가까운 인구 수를 세어보세요
+[help stats critical details]
+이 부대들의 식량이 심각하게 부족합니다. 인근 숙소에서 식사를 제공하는지, 그리고 배고픈 부대원들이 숙소에 갈 수 있는 길이 확보되어 있는지 확인하십시오.
+[help stats skills summary]
+숙련도별로 단위를 비교하세요
+[help stats skills details]
+각 숫자는 표시된 가장 낮은 레벨부터 시작하여 해당 기술의 한 레벨에 있는 유닛 수를 나타냅니다. 이 수치를 비교하여 고급 훈련을 받은 유닛이 충분한지 확인하십시오.
+[help stats jobs summary]
+요구되는 기술 수준별 일자리 수를 세어보세요.
+[help stats jobs details]
+이러한 요청에는 명시된 수준의 교육을 받은 인력이 필요합니다. 만약 구인난에도 불구하고 일자리가 공석으로 남아 있다면, 해당 학교에서 필요한 기술을 가르칠 수 있는지 확인해 보세요.
+[help stats happiness summary]
+행복도 수준별로 단위를 비교하세요
+[help stats happiness details]
+이 수치들은 행복도 수준에 따라 유닛들을 그룹화한 것입니다. 식사에 제공되는 과일의 종류를 확인하고, 다른 식민지에서 더 좋은 음식을 제공할 때 전환율에 변화가 있는지 살펴보세요.
+[stat overview summary]
+경기 전체에 걸쳐 식민지들을 비교하세요
+[stat population details]
+식민지에 거주하는 구성원(일꾼, 탐험가, 전사)의 총수를 계산하십시오. 이 총계를 식량 비축량 및 제공된 식사량과 비교하여 식민지가 성장을 지속할 수 있었는지 확인하십시오.
+[stat population summary]
+모든 주거 단위를 세어 보세요.
+[stat births details]
+군단이 새로운 유닛을 생산하는 속도를 측정합니다. 이를 일꾼, 탐험가, 전사로 나누어 각각 살펴봅니다. 사망률과 비교하여 신규 유닛이 손실을 대체하는지 확인합니다.
+[stat births summary]
+둥지의 유닛 생산 속도
+[stat deaths details]
+전투, 기아, 소탕 작전 중 부상, 포위 등 원인에 관계없이 식민지에서 병력이 얼마나 빠르게 감소하는지 확인하십시오. 식량 증산이나 방어 시설 개선이 도움이 될지 결정하기 전에 사망 원인을 먼저 확인하십시오.
+[stat deaths summary]
+유닛이 얼마나 빨리 죽는지 추적하세요.
+[stat net growth details]
+출생 부대 수에서 손실 부대 수를 뺀 값입니다. 0도 이상이면 식민지는 성장하고, 0도 이하이면 축소됩니다. 감소 시점과 전투 및 물자 부족 시점을 비교하여 그 원인을 파악하십시오.
+[stat net growth summary]
+출생률과 유산율을 비교해 보세요.
+[stat death causes details]
+식민지 부대원들이 사망한 원인은 전투, 굶주림, 자원 확보 중 부상, 탈출구가 없어 갇힘, 또는 기타 원인일 수 있습니다. 전략을 변경하기 전에 가장 큰 원인을 파악하십시오.
+[stat death causes summary]
+부대가 전멸한 이유를 알아보세요
+[stat conversions details]
+다른 식민지에서 얻은 유닛 수에서 잃은 유닛 수를 뺀 값입니다. 다른 식민지에서 더 많은 식량을 공급받으면 유닛은 편을 바꿉니다. 균형이 급격하게 변할 때는 식량 가용성을 확인하십시오.
+[stat conversions summary]
+획득 및 손실된 유닛을 비교하십시오.
+[stat hunger details]
+부대들은 남은 식량의 양에 따라 거의 바닥난 부대부터 배부른 부대까지 그룹으로 나뉩니다. 일부 부대는 여관으로 향하는 동안 항상 배고픈 상태일 것입니다. 남은 식량이 4분의 1 이하로 줄어들면서 점점 늘어나는 부대를 주의 깊게 살펴보세요.
+[stat hunger summary]
+유닛 내부에 남아 있는 음식을 확인하세요
+[stat health summary]
+남은 체력을 기준으로 유닛을 비교하세요.
+[stat seeking food details]
+작업을 중단하고 여관을 찾은 부대. 체력이 완전히 회복되지 않은 부대는 약화된 것으로 간주됩니다. 체력이 지속적으로 상승하면 장거리 이동이나 식사 부족을 의미할 수 있습니다.
+[stat seeking food summary]
+숙소를 찾는 인원수를 세어보세요.
+[stat in care details]
+여관에서 식사를 하거나 병원에서 치료를 받는 등 평소 업무를 하지 않는 유닛들을 전체 인구와 비교하여 얼마나 많은 유닛이 평소 업무에서 벗어나 있는지 확인합니다.
+[stat in care summary]
+식사 또는 치료를 받는 인원수를 세십시오.
+[stat wheat harvested details]
+일꾼들이 식량 생산지에서 수확한 풍부한 식량. 여관은 수확한 식량을 요리로 만든다. 수확 과정과 제공되는 식사를 비교하여 저장된 식량이 바닥나기 전에 부족 현상을 파악한다.
+[stat wheat harvested summary]
+수확을 통해 가져온 식품을 추적합니다.
+[stat wheat stored details]
+식민지 건물 안에는 제공되거나 사용될 준비가 된 식량이 놓여 있다. 인구가 증가하는 동안 식량이 꾸준히 감소하는 것은 수확 및 운송 경로를 점검해야 한다는 경고이다.
+[stat wheat stored summary]
+건물 내에서 이용 가능한 음식을 확인하세요.
+[stat meals details]
+식민지 여관에서 식민지 구성원과 다른 식민지에서 온 방문객들에게 제공했던 식사를 기록합니다. 식량 비축량과 비교하여 공급이 수요를 충족했는지 확인합니다.
+[stat meals summary]
+여관에서 제공되는 식사 횟수를 세어보세요.
+[stat starvation details]
+제때 식량을 구하지 못해 사망한 부대. 식량 비축량과 이동 거리를 확인하여 빈 여관과 굶주린 부대가 도달할 수 없었던 여관을 구분하십시오.
+[stat starvation summary]
+기아로 인한 사망자 수를 세어보세요
+[stat healing details]
+식민지 병원에서 부상당한 부대원들에게 회복시켜준 체력을 비교하세요. 병원이 식민지에 가해지는 부담을 얼마나 덜어줄 수 있었는지 알아보려면, 입은 피해량과 비교해 보세요.
+[stat healing summary]
+병원에서 회복된 건강 상태 측정
+[stat gathered details]
+작업자들이 수확한 모든 자재를 쌓아 놓습니다. 각 자재를 구분하기 위해 나누어 봅니다. 이를 배송량과 비교하여 운송이 수확량을 따라잡았는지 확인합니다.
+[stat gathered summary]
+작업자들이 수확한 자재를 추적합니다.
+[stat stored details]
+식민지 건물에 쌓여 있는 자재들입니다. 각 자재를 확인하려면 분할해서 보세요. 자재 재고가 증가하는 동시에 건설이 중단되었다면, 그 자재들이 다른 곳에 보관되어 있을 가능성이 있습니다.
+[stat stored summary]
+건물에 보관된 물품을 확인하세요
+[stat spending details]
+보급품이 어디로 갔는지 확인하세요: 식량, 신규 유닛, 포탑 탄약, 신규 건물 또는 업그레이드. 특정 유형의 건물이 보급품을 기다리고 있을 때, 다른 용도로 사용될 수 있는 가능성을 살펴보세요.
+[stat spending summary]
+소비된 배송 자재를 확인하세요
+[stat delivered details]
+작업자들이 건물로 운반한 물자량을 비교해 보세요. 이를 수확한 자재량과 비교하여 작업자들이 운송 속도를 따라잡았는지, 아니면 오랜 시간 동안 지도 곳곳으로 물자를 운반했는지 확인해 보세요.
+[stat delivered summary]
+건물로 배송된 화물 수를 세어보세요.
+[stat traded details]
+시장을 통해 수입한 물자에서 내어준 물자를 뺀 금액입니다. 양의 잔액은 식민지가 보낸 것보다 받은 것이 더 많다는 것을 의미합니다. 어떤 물자가 오갔는지 확인하려면 물자 내역을 살펴보세요.
+[stat traded summary]
+시장 수입과 수출을 비교하십시오.
+[stat buildings details]
+식민지에 있던 완공된 건물들을 나열하세요. 각 건물 유형별로 나누어 살펴보세요. 건설 및 손실 현황을 함께 분석하여 건물 수가 증가하거나 감소한 이유를 설명하세요.
+[stat buildings summary]
+유형별로 완공된 건물 수를 세어보세요.
+[stat construction details]
+완료된 건축 공사: 신축, 개보수 및 보수. 보수 또는 개보는 건물을 추가하지 않고도 이 수치를 증가시킬 수 있습니다. 완공된 건물 수와 비교해 보세요.
+[stat construction summary]
+완료된 건축 프로젝트 추적
+[stat buildings lost details]
+적에 의해 파괴되었거나 식민지 자체에 의해 철거된 건물들을 비교하십시오. 손실된 건물들을 입은 피해 및 새로 건설된 건물들과 비교하여 식민지가 공격을 받고 있었는지 아니면 재건 중이었는지 파악하십시오.
+[stat buildings lost summary]
+파괴되고 철거된 건물 수
+[stat blocked buildings details]
+출입구가 막혀 부대가 드나들 수 없는 건물. 이 수치가 증가하면 출입구 주변에 벽, 물자 또는 밀집된 건설 현장이 있는지 확인하십시오.
+[stat blocked buildings summary]
+입구가 막힌 건물을 찾으세요
+[stat attack details]
+식민지 전사들의 종합적인 전투력을 평가하는 점수: 얼마나 강하고 빠르게 공격하는지를 나타냅니다. 이 점수를 전사 수와 비교하여 훈련의 기여도를 판단하십시오.
+[stat attack summary]
+연합 전사 전력을 추정해 보세요
+[stat defence details]
+식민지 방어탑들의 총 화력을 나타낸 점수입니다. 지도도 확인하세요. 아무리 강력한 탑이라도 식민지로 향하는 일부 진입로는 방어되지 않은 채로 남아있을 수 있습니다.
+[stat defence summary]
+타워의 총 강도를 추정하십시오.
+[stat hit points details]
+식민지 내 모든 유닛과 건물의 체력을 합산한 수치입니다. 성장에 따라 전투 중에도 이 수치가 증가할 수 있으므로, 입은 피해량과 비교해 보세요.
+[stat hit points summary]
+군집 전체의 건강 상태를 측정합니다.
+[stat damage dealt details]
+식민지가 적의 유닛과 건물에 입힌 피해량을 확인하세요. 이를 전사, 마법, 탑으로 나누어 분석하고, 각 요소가 전투에서 가장 큰 영향을 미쳤는지 비교하세요.
+[stat damage dealt summary]
+적에게 입힌 피해를 측정합니다
+[stat damage taken details]
+적들이 식민지의 유닛과 건물에 입힌 피해량을 분석하세요. 전투 사망, 치료, 건물 파괴 시점과 비교하여 어떤 공격이 지속적인 영향을 미쳤는지 확인하세요.
+[stat damage taken summary]
+식민지가 입은 피해를 측정합니다
+[stat damage traded details]
+입힌 피해량에서 받은 피해량을 뺀 값입니다. 0보다 크면 식민지가 전투에서 승리하고 있다는 뜻입니다. 전투 후 피해를 복구하거나 치료할 수 있으므로 손실도 확인해야 합니다.
+[stat damage traded summary]
+입힌 피해와 받은 피해를 비교하세요
+[stat combat deaths details]
+이 식민지의 유닛들이 적에게 죽임을 당했습니다. 이를 분리하여 일꾼, 탐험가, 전사를 각각 확인하세요. 이 분석을 통해 전투가 전선 뒤쪽의 일꾼들에게까지 미쳤는지 확인할 수 있습니다.
+[stat combat deaths summary]
+전투에서 전사한 부대 수를 세어 보십시오.
+[stat accuracy details]
+식민지 탑과 탐험가가 발사한 포탄 중 목표물을 명중시킨 비율을 나타냅니다. 피해량과 비교하여 전투에서 포탄의 효과를 판단합니다.
+[stat accuracy summary]
+원거리 공격이 얼마나 자주 명중하는지 확인하세요.
+[stat training details]
+부대원들이 기술 습득을 위해 학교, 병영, 경마장, 수영장 등을 방문하는 모습을 보여주고, 이를 통해 습득한 기술과 비교하여 훈련이 식민지 부대의 역량을 얼마나 향상시켰는지 평가한다.
+[stat training summary]
+훈련 시설 방문 횟수를 집계합니다.
+[stat skills details]
+식민지 부대의 훈련으로 얻은 숙련도를 비교합니다. 신규 병력이 훈련된 부대를 대체할 만큼 충분히 빠르게 경험을 쌓았는지 확인하기 위해 출생 및 사망률과 비교합니다.
+[stat skills summary]
+획득한 스킬 레벨을 계산하세요
+[stat growth nearby summary]
+건물 주변의 자원 증가량을 측정합니다.
+[stat growth map summary]
+지도 전반에 걸쳐 자원 증가를 측정하세요
+[stat stranded details]
+유닛들이 사방이 막혀 있어 발을 디딜 빈 공간이 없습니다. 카운트가 증가하기 시작하면 막힌 출구나 벽으로 둘러싸인 공간, 그리고 늘어나는 자원을 찾아보세요.
+[stat stranded summary]
+장애물에 갇힌 유닛을 찾으세요
+[stat cleared details]
+작업자들이 공간을 확보하기 위해 지역을 정리하면서 제거한 자원들입니다. 건설 시기와 비교하여 작업자들이 새로운 건물을 위한 공간을 마련하거나 장애물을 통과하는 경로를 개척한 시점을 확인하십시오.
+[stat cleared summary]
+정리로 제거된 리소스 수를 계산합니다.
+[stat win probability summary]
+동맹의 승리 가능성을 추정하세요
+[stat prestige details]
+식민지의 명성은 최고급 건물을 통해 얻습니다. 명성 목표가 있는 경기는 목표 달성 시 종료됩니다. 남은 목표 달성 횟수와 경쟁 식민지와의 격차를 확인하세요.
+[stat prestige summary]
+건물이 획득한 명성을 추적하세요
+[stat prestige needed summary]
+승리하려면 여전히 명성이 필요하다는 것을 확인하세요
+[stat prestige lead summary]
+가장 가까운 경쟁업체와 명성을 비교해 보세요.
+[stat school levels summary]
+트랙 학교 건설 및 개선
+[stat worker time summary]
+직원들이 시간을 어떻게 보내는지 살펴보세요
+[stat idle workers summary]
+근로자들이 유휴 상태로 보내는 시간을 측정합니다.
+[stat work by job summary]
+건물별 작업자 배정 비교
+[stat haul distance details]
+수확 작업자가 자신이 수확물을 공급하는 건물에서 평균적으로 얼마나 멀리 떨어져 있었는지를 직선 거리로 나타낸 지도 칸입니다. 이동 거리가 길수록 수확에 할애할 수 있는 시간이 줄어듭니다.
+[stat haul distance summary]
+집결지까지의 거리를 측정합니다
+[stat hauling summary]
+배송 시간이 어떻게 변하는지 확인해 보세요
+[stat eating time summary]
+식사 준비에 소요되는 업무 시간을 측정합니다.
+[stat inn distance summary]
+굶주린 일꾼들이 얼마나 멀리 이동하는지 측정하세요
+[stat warriors summary]
+전사들의 수를 세고 그들의 위치를 파악하십시오.
+[stat warrior level summary]
+평균적인 전사의 공격 훈련을 비교해 보세요
+[stat warrior duties summary]
+어떤 전사들이 이용 가능한지 확인하세요
+[stat intruders details]
+식민지 건물 반경 16칸 이내에 적군 병사가 몇 명이나 있는지 확인하십시오. 두 식민지가 가까이 있을 경우, 각 식민지는 상대방의 방어 병력을 계산합니다. 공격을 감행하기 전에 주변 지역을 확인하십시오.
+[stat intruders summary]
+집 근처에 있는 적군 병사의 수를 세어 보세요.
+[stat home defence summary]
+집 근처에서 전사의 실력을 비교해 보세요
+[stat combat death places summary]
+각 군집별 손실률을 파악하십시오.
+[stat ground movement details]
+지상 유닛의 대략적인 속도 비율입니다. '수영 2배'는 달리기보다 두 배 빠른 속도로 수영한다는 의미입니다. 비행 유닛과 정지 유닛은 제외됩니다. 이 정보를 활용하여 물이 있는 지도에서 수영 훈련의 효율성을 판단하세요.
+[stat ground movement summary]
+수영 속도와 달리기 속도를 비교해 보세요.
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 열곡의 땅에는 짧은 변이 256칸 이상인 지도가 필요합니다.

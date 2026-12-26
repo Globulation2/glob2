@@ -3,6 +3,8 @@
 // grid of labelled swatch cards; locked groups offer to enable their experiment
 // for the map; the Areas section carries the script-area number and name.
 
+#include "ui/Help.h"
+#include "BuildingPresentation.h"
 #include "BuildingType.h"
 #include "Map.h"
 #include "TerrainBuiltins.h"
@@ -97,7 +99,19 @@ Element EditorDock::card(const Presentation &p, const BrushEntry &entry)
 	options.enabled = !entry.locked;
 	options.minHeight = 1;
 	options.accessibleLabel = entry.label;
-	options.tooltip = entry.tooltip.empty() ? entry.label : entry.tooltip;
+	auto tip = fe::tooltip(std::string("editor ") + brushSectionKey(entry.section));
+	if (entry.swatch.kind == BrushSwatch::Kind::Building)
+		tip = Glob2UI::tooltip(buildingHelpTopic(entry.swatch.key));
+	else if (entry.swatch.kind == BrushSwatch::Kind::Unit)
+		tip = fe::tooltip("unit " + entry.swatch.key);
+	// Keep the generated terrain, resource and experiment rules on the card.
+	options.tooltip = tip.summary.empty() ? entry.label : tip.summary;
+	options.tooltipDetails = tip.details;
+	if (!entry.tooltip.empty() && entry.tooltip != entry.label)
+	{
+		options.tooltip = entry.label;
+		options.tooltipDetails = entry.tooltip + "\n" + tip.details;
+	}
 	Element picture;
 	if (auto *surface = editor.brushSwatches().get(entry, tile))
 	{
@@ -211,7 +225,8 @@ Element EditorDock::section(const Presentation &p, const BrushGroup &group, std:
 	headerOptions.iconSize = 16;
 	headerOptions.role = fe::FontRole::Heading;
 	headerOptions.minHeight = p.touch ? 44 : 28;
-	headerOptions.tooltip = group.rules;
+	fe::setHelp(headerOptions, std::string("editor ") + brushSectionKey(group.section));
+	if (!group.rules.empty()) headerOptions.tooltipDetails = group.rules;
 	std::string title = group.title.empty() ? std::string(brushSectionKey(group.section)) : group.title;
 	// The Resources tab already says "Resources": name the stock group instead.
 	if (group.section == BrushSection::Resources && group.key == "base")
@@ -234,6 +249,7 @@ Element EditorDock::section(const Presentation &p, const BrushGroup &group, std:
 			fe::ButtonOptions enable;
 			enable.icon = fe::uiIcon(fe::UIIcon::Experiments);
 			enable.tooltip = GAGCore::FormattableString(fe::tr("[dock enable experiment hint %0]")).arg(experimentName(editor, experiment));
+			enable.tooltipDetails = fe::tooltip("editor experiment").details;
 			enable.minHeight = p.touch ? 48 : 30;
 			enables.push_back(fe::button("dock/enable/" + id + (lockedExperiments.size() > 1 ? "/" + experiment : ""),
 									   lockedExperiments.size() > 1
@@ -297,7 +313,7 @@ Element EditorDock::areaControls(const Presentation &p)
 		name = fe::tr("[Unnamed Area]");
 	fe::ButtonOptions rename;
 	rename.alignLeft = true;
-	rename.tooltip = fe::tr("[Change Area Name]");
+	fe::setHelp(rename, "editor rename");
 	return fe::column({fe::field(fe::tr("[dock area number]"), stepper, {.controlWidth = 120, .stacked = false}),
 					   fe::button("dock/area/name", name, [this] { editor.performAction("open area name"); }, rename)},
 					  {p.pt(4)});
@@ -359,7 +375,7 @@ Element EditorDock::catalogueSections(const Presentation &p, std::initializer_li
 				// rather than over the map.
 				fe::ButtonOptions refresh;
 				refresh.icon = fe::uiIcon(fe::UIIcon::Refresh);
-				refresh.tooltip = fe::tr("[editor fertility stale]");
+				fe::setHelp(refresh, "editor refresh");
 				fertility.push_back(fe::hint(fe::tr("[dock fertility stale]")));
 				fertility.push_back(fe::button("dock/fertility/refresh", fe::tr("[dock fertility refresh]"),
 											   [this]

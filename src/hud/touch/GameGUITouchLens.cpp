@@ -32,17 +32,17 @@ std::vector<GameGUITouch::Lens> GameGUITouch::lenses() const
 	auto tr = [](const char *key) { return std::string(Toolkit::getStringTable()->getString(key)); };
 	const bool anyOverlay = gui.showStarvingMap || gui.showDamagedMap || gui.showDefenseMap || gui.showFertilityMap;
 	// Views first (nearest the toolbar), then tools.
-	return {{tr("[No overlay]"), -10, !anyOverlay},
-			{tr("[Starvation overlay]"), 20, gui.showStarvingMap},
-			{tr("[Damage overlay]"), 21, gui.showDamagedMap},
-			{tr("[Defense overlay]"), 22, gui.showDefenseMap},
-			{tr("[Fertility overlay]"), 23, gui.showFertilityMap},
-			{tr("[Health and food bars]"), 6, gui.drawHealthFoodBar},
-			{tr("[Statistics]"), 3, false},
-			{tr("[Minimap]"), 50, false},
-			{tr("[Message history]"), 4, false},
-			{tr("[Mark map for allies]"), 5, gui.putMark},
-			{tr("[Chat]"), 1, false}};
+	return {{tr("[No overlay]"), -10, !anyOverlay, "normal"},
+			{tr("[Starvation overlay]"), 20, gui.showStarvingMap, "starving"},
+			{tr("[Damage overlay]"), 21, gui.showDamagedMap, "damaged"},
+			{tr("[Defense overlay]"), 22, gui.showDefenseMap, "defense"},
+			{tr("[Fertility overlay]"), 23, gui.showFertilityMap, "fertility"},
+			{tr("[Health and food bars]"), 6, gui.drawHealthFoodBar, "bars"},
+			{tr("[Statistics]"), 3, false, "statistics"},
+			{tr("[Minimap]"), 50, false, "minimap"},
+			{tr("[Message history]"), 4, false, "history"},
+			{tr("[Mark map for allies]"), 5, gui.putMark, "mark"},
+			{tr("[Chat]"), 1, false, "chat"}};
 }
 
 // Column-major from the toolbox corner: rows rise from the toolbar, and further

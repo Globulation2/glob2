@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "ui/Help.h"
 #include <MapCamera.h>
 #include "GlobalContainer.h"
 #include "ui/LibraryText.h"
@@ -116,6 +117,7 @@ inline std::vector<GAGGUI::ui::PositionedControl> mapZoomControls(
     for(int i=0;i<3;++i)
     {
         PositionedControl c;
+        c.help = Glob2UI::tooltip(i == 1 ? "fit" : "zoom");
         c.key=prefix+"/"+keys[i];c.label=labels[i];c.bounds=bounds[i];
         c.enabled=softwareMap || globalContainer->gfx->canDrawStretchedSprite();
         c.tap=[activate,i](Point){activate(i);};

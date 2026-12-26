@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "ui/Help.h"
 #include "PortalPolicy.h"
 #include "app/ClientFeatures.h"
 #include <BuildFeatures.h>
@@ -55,6 +56,7 @@ SettingsScreen::Row &SettingsScreen::add(const std::string &id, Kind kind, const
 	r.kind = kind;
 	r.label = label;
 	r.help = help;
+	if (!id.empty()) r.tooltip = Glob2UI::tooltip("setting " + id);
 	form.push_back(std::move(r));
 	return form.back();
 }
@@ -82,9 +84,10 @@ void SettingsScreen::toggle(const std::string &id, const std::string &label, con
 	r.number = value;
 	r.change = std::move(change);
 }
-void SettingsScreen::number(const std::string &id, const std::string &label, int value, int minimum, int maximum, std::function<void(int)> change)
+void SettingsScreen::number(const std::string &id, const std::string &label, int value, int minimum, int maximum, std::function<void(int)> change, const char *topic)
 {
 	auto &r = add(id, Kind::Number, label);
+	if (topic) r.tooltip = Glob2UI::tooltip(topic);
 	r.number = value;
 	r.minimum = minimum;
 	r.maximum = maximum;
@@ -598,7 +601,8 @@ Element SettingsScreen::categoryNavigation(const Presentation &p, bool sidebar)
 Element SettingsScreen::rowElement(const Row &r, const Presentation &p)
 {
 	const std::string help = r.help;
-	const FieldOptions fieldOptions{help, p.touch ? 220.0 : 140.0};
+	FieldOptions fieldOptions{help, p.touch ? 220.0 : 140.0};
+	fieldOptions.tooltip = r.tooltip;
 	switch (r.kind)
 	{
 	case Kind::Section:
@@ -610,7 +614,7 @@ Element SettingsScreen::rowElement(const Row &r, const Presentation &p)
 		auto change = r.change;
 		return Glob2UI::toggle(r.id, r.label, r.number != 0,
 			[change](bool v) { if (change) change(v ? 1 : 0); }, r.enabled,
-			{.trailing = true, .help = help, .controlWidth = fieldOptions.controlWidth});
+			{.trailing = true, .help = help, .controlWidth = fieldOptions.controlWidth, .tooltip = fieldOptions.tooltip});
 	}
 	case Kind::Choice:
 	{
@@ -664,6 +668,8 @@ Element SettingsScreen::rowElement(const Row &r, const Presentation &p)
 	case Kind::Button:
 	{
 		ButtonOptions options;
+		options.tooltip = r.tooltip.summary;
+		options.tooltipDetails = r.tooltip.details;
 		options.selected = r.selected;
 		options.enabled = r.enabled;
 		auto action = r.action;
@@ -695,6 +701,7 @@ Element SettingsScreen::rowElement(const Row &r, const Presentation &p)
 	case Kind::Binding:
 	{
 		ButtonOptions options;
+		Glob2UI::setHelp(options, "binding");
 		options.enabled = r.enabled;
 		options.alignLeft = true;
 		auto action = r.action;
@@ -713,7 +720,7 @@ Element SettingsScreen::rowElement(const Row &r, const Presentation &p)
 																	change(0);
 																invalidate();
 															})));
-		return field(r.label, row(std::move(parts)), {help, 300});
+		return field(r.label, row(std::move(parts)), {.help = help, .controlWidth = 300, .tooltip = Glob2UI::tooltip("binding")});
 	}
 	}
 	return empty();

@@ -74,61 +74,58 @@ std::vector<GameGUITouch::BuildingAction> GameGUITouch::buildingActions() const
 							  .arg(b->state().working.count)
 							  .arg(allocation && allocation->kind == 6 && allocation->building == b->state().gid
 									   ? allocation->requested
-									   : gui.displayedMaxUnitWorking(*b)),
-						  6});
-		result.push_back({GAGCore::Toolkit::getStringTable()->getString("[priority]"), 7});
+									   : gui.displayedMaxUnitWorking(*b)), 6, 0, false, "workers"});
+		result.push_back({GAGCore::Toolkit::getStringTable()->getString("[priority]"), 7, 0, false, "priority"});
 	}
 	if (b->type->maxUnitStayRange>0)
 		result.push_back({GAGCore::FormattableString(
 							  GAGCore::Toolkit::getStringTable()->getString("[Range: %0]"))
-							  .arg(gui.displayedUnitStayRange(*b)),
-						  8});
+							  .arg(gui.displayedUnitStayRange(*b)), 8, 0, false, "range"});
 	auto tr = [](const char *key)
 	{ return std::string(Toolkit::getStringTable()->getString(key)); };
 	if (b->type->semantics.production.enabledUnitMask)
 	{
 		const auto ratio = gui.displayedRatio(*b);
 		for (int i = 0; i < NB_UNIT_TYPE; ++i)
-			if (b->type->semantics.production.recipes[i].enabled) result.push_back({std::string(getUnitName(i)) + ": " + std::to_string(ratio[i]), 0, i});
+			if (b->type->semantics.production.recipes[i].enabled) result.push_back({std::string(getUnitName(i)) + ": " + std::to_string(ratio[i]), 0, i, false, "production"});
 	}
 	if (b->type->zonable[WORKER])
 	{
 		for (int i = 0; i < MaterialCount; ++i)
 			if (gui.drawnScene().clearableMaterial(i))
-				result.push_back({getMaterialName(i), 1, i, gui.displayedClearingResource(*b, i)});
+				result.push_back({getMaterialName(i), 1, i, gui.displayedClearingResource(*b, i), "clear"});
 	}
 	if (b->type->zonable[WORKER])
 	{
 		for (int i=0; i<NB_UNIT_LEVELS; ++i)
 			result.push_back({std::string(getUnitName(WORKER))+": "+GAGCore::FormattableString(tr("[Min required level %0]")).arg(i+1),
-				12,i,gui.displayedMinWorkerLevelToFlag(*b)==i});
+				12,i,gui.displayedMinWorkerLevelToFlag(*b)==i, "level"});
 	}
 	if (b->type->zonable[WARRIOR])
 	{
 		for (int i = 0; i < NB_UNIT_LEVELS; ++i)
 			result.push_back({GAGCore::FormattableString(tr("[Min required level %0]")).arg(i + 1),
-							  2, i, gui.displayedMinLevelToFlag(*b) == i});
+							  2, i, gui.displayedMinLevelToFlag(*b) == i, "level"});
 	}
 	if (b->type->zonable[EXPLORER])
 	{
 		const char *names[] = {"[any explorer]", "[ground attack]"};
 		for (int i = 0; i < EXPLORATION_FLAG_OPTION_COUNT; ++i)
-			result.push_back({tr(names[i]), 11, i, gui.displayedExplorersRequireBombing(*b) == bool(i)});
+			result.push_back({tr(names[i]), 11, i, gui.displayedExplorersRequireBombing(*b) == bool(i), "bombing"});
 	}
 	const std::string construction = constructionActionLabel(b->state().constructionResultState, b->state().buildingState, b->type, b->state().hp,
 		b->hardSpaceForRepair, b->hardSpaceForUpgrade, b->state().maxHp);
 	if (!construction.empty())
-		result.push_back({construction, 3});
+		result.push_back({construction, 3, 0, false, "construction"});
 	if (b->state().buildingState == Building::WAITING_FOR_DESTRUCTION)
-		result.push_back({tr("[cancel destroy]"), 4});
+		result.push_back({tr("[cancel destroy]"), 4, 0, false, "destroy"});
 	else if (b->state().buildingState == Building::ALIVE)
 	{
 		result.push_back({confirmDestroy
 							  ? GAGCore::FormattableString(tr("[Confirm %0]")).arg(tr("[destroy]"))
-							  : tr("[destroy]"),
-						  4});
+							  : tr("[destroy]"), 4, 0, false, "destroy"});
 		if (confirmDestroy)
-			result.push_back({tr("[Cancel]"), 5});
+			result.push_back({tr("[Cancel]"), 5, 0, false, "cancel"});
 	}
 	// Confirmation must remain reachable even when inventory leaves only a
 	// short row panel. Other controls dismiss confirmation on contact anyway.

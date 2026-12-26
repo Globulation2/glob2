@@ -543,6 +543,17 @@ std::string TeamStatChart::title(const Stats::Metric &metric)
 	return tr(metric.titleKey());
 }
 
+std::string TeamStatChart::details(const Stats::Metric &metric)
+{
+	// Keep existing chart descriptions unless the card needs its own wording.
+	return Toolkit::getStringTable()->doesStringExist(metric.detailsKey()) ? tr(metric.detailsKey()) : about(metric);
+}
+
+std::string TeamStatChart::summary(const Stats::Metric &metric)
+{
+	return tr(metric.summaryKey());
+}
+
 std::string TeamStatChart::about(const Stats::Metric &metric)
 {
 	return tr(metric.aboutKey());

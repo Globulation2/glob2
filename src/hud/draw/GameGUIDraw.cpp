@@ -1003,6 +1003,7 @@ void GameGUI::drawAll(int team)
         for(const auto &arrow:arrowPositions)
             globalContainer->gfx->drawSprite(arrow.x,arrow.y,globalContainer->gamegui,arrow.sprite);
     if(touch){touch->drawControls();touch->drawKeyboardFocus();}
+    drawHudHelp();
     const bool connectionModal=connectionOverlay && connectionOverlay->blocksGameplay();
     const bool foregroundTools = touch && touch->obscuresTutorial();
     if(!activeDialog() && !connectionModal && !foregroundTools)Tutorial::drawDestination(*this);
@@ -1151,7 +1152,7 @@ bool GameGUI::handleStatisticsEvent(const SDL_Event &event)
     if (!statisticsVisible() || activeDialog()) return false;
     auto &panel = statistics();
     const bool mobile = touch && touch->usesHUD();
-    if (event.type == SDL_EVENT_KEY_DOWN && (event.key.key == SDLK_ESCAPE || event.key.key == SDLK_AC_BACK) && !panel.host().popupOpen()) {
+    if (event.type == SDL_EVENT_KEY_DOWN && (event.key.key == SDLK_ESCAPE || event.key.key == SDLK_AC_BACK) && !panel.host().tooltipOpen() && !panel.host().popupOpen()) {
         panel.cancelEmbeddedInput(); panel.host().focus("", false);
         if (mobile) touch->closeStatistics();
         // Desktop Escape retains its normal in-game menu action.

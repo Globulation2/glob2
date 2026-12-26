@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2001-2004 Stephane Magnenat & Luc-Olivier de Charrière
+#include "ui/Help.h"
 #include "ui/LibraryText.h"
 #include "MainMenuScreen.h"
 #include "CampaignMainMenu.h"
@@ -84,43 +85,60 @@ Element MainMenuScreen::build(const Presentation &p)
 {
 	if (community.visible)
 		return community.build(p, [this] { invalidate(); });
+	auto link = [](ButtonOptions options, const char *topic)
+	{
+		setHelp(options, topic);
+		return options;
+	};
 	auto choose = [this](int code) { return [this, code] { endExecute(code); }; };
 	auto action = [&](const char *key, int code, ButtonOptions options)
 	{
+		options.tooltip = tr(key);
 		// Every destination carries its icon on every host.
 		switch (code)
 		{
 		case CUSTOM:
+			setHelp(options, "custom");
 			options.icon = uiIcon(UIIcon::CustomGame);
 			break;
 		case CAMPAIGN:
+			setHelp(options, "campaign");
 			options.icon = uiIcon(UIIcon::Campaign);
 			break;
 		case LOAD_GAME:
+			setHelp(options, "load");
 			options.icon = uiIcon(UIIcon::LoadGame);
 			break;
         case TUTORIAL:
+			setHelp(options, "tutorial");
 			options.icon = uiIcon(UIIcon::Tutorial);
 			break;
 		case PLAY_ONLINE:
+			setHelp(options, "online");
 			options.icon = uiIcon(UIIcon::Online);
 			break;
 		case MULTIPLAYERS_LAN:
+			setHelp(options, "lan");
 			options.icon = uiIcon(UIIcon::LAN);
 			break;
 		case GAME_SETUP:
+			setHelp(options, "settings");
 			options.icon = uiIcon(UIIcon::Settings);
 			break;
 		case EDITOR:
+			setHelp(options, "editor");
 			options.icon = uiIcon(UIIcon::Editor);
 			break;
 		case CREDITS:
+			setHelp(options, "credits");
 			options.icon = uiIcon(UIIcon::Credits);
 			break;
 		case QUIT:
+			setHelp(options, "quit");
 			options.icon = uiIcon(UIIcon::Quit);
 			break;
 		case REPORT_PROBLEM:
+			setHelp(options, "report");
 			options.icon = uiIcon(UIIcon::Warning);
 			break;
 		default:
@@ -138,10 +156,12 @@ Element MainMenuScreen::build(const Presentation &p)
 		const int w = std::min(p.pt(440), p.safe.w - p.pt(24));
 		const int panelHeight = std::min(p.safe.h - p.pt(24), p.pt(more ? 596 : 420));
 		loadWordmark(std::max(64, w - p.pt(140)));
+		ButtonOptions settings;
+		setHelp(settings, "settings");
 		auto header =
 			row({expanded(wordmark ? image(wordmark.get(), {true}) : title("Globulation 2")),
 				 compactButton("menu/settings", tr("[settings]"), UIIcon::Settings,
-							   choose(GAME_SETUP), p)},
+							   choose(GAME_SETUP), p, settings)},
 				{p.pt(8), CrossAlign::Center});
 		ButtonOptions rowStyle;
 		rowStyle.alignLeft = true;
@@ -152,6 +172,7 @@ Element MainMenuScreen::build(const Presentation &p)
 		small.minHeight = 48;
 		ButtonOptions moreStyle = small;
 		moreStyle.icon = uiIcon(UIIcon::More);
+		setHelp(moreStyle, "more");
 		std::vector<Element> content;
 		if (!more)
 		{
@@ -191,6 +212,7 @@ Element MainMenuScreen::build(const Presentation &p)
 		else
 		{
 			ButtonOptions back = small;
+			setHelp(back, "back");
 			back.shortcut = SDLK_ESCAPE;
 			back.icon = uiIcon(UIIcon::Back);
 			content.push_back(button("menu/back", tr("[Back]"), [this] { showMore(false); }, back));
@@ -203,7 +225,7 @@ Element MainMenuScreen::build(const Presentation &p)
 			content.push_back(action("[Report a problem]", REPORT_PROBLEM, rowStyle));
 			content.push_back(action("[credits]", CREDITS, rowStyle));
 			if (PortalPolicy::externalLinks())
-				content.push_back(button("menu/discord", tr("[Discord community]"), [this] { openCommunity(); }, rowStyle));
+				content.push_back(button("menu/discord", tr("[Discord community]"), [this] { openCommunity(); }, link(rowStyle, "community")));
 #if defined(GLOB2_MOBILE) && defined(__ANDROID__)
 			if (PortalPolicy::externalLinks())
 				content.push_back(button("menu/privacy", Glob2UI::libraryText("Privacy policy"), [] {
@@ -212,7 +234,7 @@ Element MainMenuScreen::build(const Presentation &p)
 #else
 					GAGCore::ApplicationHost::openUrl("https://glob2.online/privacy/");
 #endif
-				}, rowStyle));
+				}, link(rowStyle, "privacy")));
 #endif
 #if !defined(__EMSCRIPTEN__) && !defined(GLOB2_MOBILE)
 			if (offersQuit())
@@ -285,10 +307,10 @@ Element MainMenuScreen::build(const Presentation &p)
 #else
 			GAGCore::ApplicationHost::openUrl("https://glob2.online/privacy/");
 #endif
-		}, utility));
+		}, link(utility, "privacy")));
 #endif
 	if (PortalPolicy::externalLinks())
-		utilities.insert(quit ? utilities.end() - 1 : utilities.end(), button("menu/discord", tr("[Discord community]"), [this] { openCommunity(); }, utility));
+		utilities.insert(quit ? utilities.end() - 1 : utilities.end(), button("menu/discord", tr("[Discord community]"), [this] { openCommunity(); }, link(utility, "community")));
 	WrapOptions grid;
 	grid.maxColumns = 2;
 	grid.minChildWidth = 1;

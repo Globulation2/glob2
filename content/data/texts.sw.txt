@@ -7374,5 +7374,1271 @@ Nchi ya Bonde la Ufa
 Ukubwa wa bamba
 [Glacier width]
 Upana wa barafuto
+[library More info]
+Maelezo zaidi
+[library Selected unit]
+Kiumbe aliyechaguliwa
+[help building inn summary]
+Lisha viumbe wenye njaa katika nyumba ya wageni
+[help building inn details]
+Wafanyakazi huleta ngano hapa kutengeneza milo. Jenga nyumba za wageni karibu na sehemu za kazi zenye shughuli nyingi ili vyumba vyenye njaa vitumie muda mfupi kutembea. Ikiwa nyumba ya wageni inabaki tupu, angalia wafanyakazi wake na ngano iliyo karibu.
+[help building swarm summary]
+Zalisha viumbe wapya kwenye kiota
+[help building swarm details]
+Wafanyakazi huleta chakula kwenye kiota ili kulea wafanyakazi, wagunduzi na mashujaa wapya. Rekebisha uwiano wa uzalishaji ili kutoa kipaumbele kwa aina moja ya viumbe. Koloni linapokua, bakiza ngano ya kutosha kwa nyumba za wageni.
+[help building hospital summary]
+Ponya viumbe vilivyojeruhiwa hospitalini
+[help building hospital details]
+Vikosi vilivyojeruhiwa husafiri hapa ili kupona kabla ya kurudi kazini. Weka hospitali karibu na mapigano na weka milango yao wazi ili wapiganaji waliojeruhiwa waweze kuingia ndani.
+[help building racetrack summary]
+Treni viumbe ili viendeshe kwa kasi zaidi
+[help building racetrack details]
+Viumbe hufunzwa hapa ili kusogea haraka zaidi juu ya ardhi. Wafanyakazi wenye kasi hutumia muda mfupi kubeba vifaa kwenye ramani, hasa wakati rasilimali ziko mbali na majengo yanayohitaji.
+[help building swimmingpool summary]
+Wafundishe watu kuogelea
+[help building swimmingpool details]
+Viumbe vya ardhini hufunza hapa kuvuka maji. Kuogelea bora hufungua njia za kwenda visiwa na rasilimali za mbali. Hakikisha viumbe vyako vinaweza kufika kwenye bwawa kwa njia ya ardhi ili kuanza mazoezi.
+[help building barracks summary]
+Wafunze wapiganaji kwa ajili ya mapigano
+[help building barracks details]
+Mashujaa hutembelea kambi ili kuboresha ujuzi wao wa mapigano. Mafunzo huwaondoa kutoka mbele kwa muda, kwa hivyo wape waajiriwa wapya muda wa kufanya mazoezi kabla ya kuwatuma vitani.
+[help building school summary]
+Wafunze wafanyakazi kujenga na kuboresha
+[help building school details]
+Wafanyakazi husomea hapa ili kuboresha ujuzi wao wa ujenzi. Ikiwa uboreshaji una vifaa lakini hauna wafanyakazi waliohitimu, angalia kiwango cha shule yako na uwape wafanyakazi muda wa kutoa mafunzo.
+[help building defencetower summary]
+Moto kwa maadui walio karibu
+[help building defencetower details]
+Mnara unashambulia viumbe vya adui na majengo yaliyo karibu. Uweke mahali ambapo maadui wanakaribia koloni lako na uwaweke wafanyakazi wa kutosha kujaza risasi zake wakati wa mapigano.
+[help building explorationflag summary]
+Watume wagunduzi kukagua eneo
+[help building explorationflag details]
+Weka bendera hii mahali unapohitaji maono. Weka idadi ya wagunduzi wa kuvutia na umbali wanaoweza kuzurura. Inahitaji mipaka ya mashambulizi ya ardhini ambayo wagunduzi wanaweza kujibu.
+[help building warflag summary]
+Kusanya wapiganaji kuzunguka bendera
+[help building warflag details]
+Weka bendera ya vita karibu na jengo linalotishiwa au nafasi ya adui. Chagua wapiganaji wangapi wa kuwavutia, kisha rekebisha eneo ili kuwalenga au kufunika ardhi zaidi.
+[help building clearingflag summary]
+Futa rasilimali zilizochaguliwa kuzunguka bendera
+[help building clearingflag details]
+Chagua rasilimali ambazo wafanyakazi wanapaswa kuondoa ndani ya eneo la bendera. Tumia eneo dogo karibu na vifaa vya thamani ili wafanyakazi waondoe eneo la ujenzi huku wakiacha rasilimali zilizo karibu zikiwa salama.
+[help building stonewall summary]
+Zuia njia za ardhini kwa kuta
+[help building stonewall details]
+Jenga ukuta ili kuelekeza viumbe vya ardhini au kupunguza njia ya kuelekea koloni lako. Acha nafasi kwa wafanyakazi wako mwenyewe na uhakikishe kuwa milango ya jengo iliyo karibu inabaki kufikiwa.
+[help building market summary]
+Badilishana bidhaa na makoloni mengine
+[help building market details]
+Masoko huruhusu makoloni kubadilishana matunda. Angalia kile ambacho koloni yako inacho na kile inachohitaji kabla ya kufanya biashara. Vifaa ambavyo soko linaweza kushughulikia hutegemea sheria za ulinganifu.
+[help unit worker summary]
+Kukusanya vifaa na kujenga majengo
+[help unit worker details]
+Wafanyakazi huchagua kazi kuanzia maombi ya ujenzi na bendera. Ikiwa kazi inasubiri, angalia njia, ujuzi unaohitajika na kazi zinazoshindana kabla ya kuomba kundi la wafanyakazi zaidi.
+[help unit warrior summary]
+Tetea eneo na ushambulie maadui
+[help unit warrior details]
+Mashujaa hupigana na maadui walio karibu na kujibu bendera za vita. Angalia mafunzo ya mashambulizi na afya kabla ya kuzituma. Mashujaa waliojeruhiwa wanaweza kuondoka mbele kutafuta matibabu.
+[help unit explorer summary]
+Skauti eneo kutoka angani
+[help unit explorer details]
+Wagunduzi huruka juu ya vikwazo ili kugundua ramani. Weka bendera ya uchunguzi ili kuwaweka karibu na eneo fulani. Angalia uwezo wao kabla ya kuwaomba wagunduzi washambulie ardhini.
+[help unit summary]
+Kagua shughuli ya sasa ya kitengo
+[help unit details]
+Angalia afya, chakula na kazi ya sasa ya kitengo ili kuona ni kwa nini kiliacha kufanya kazi. Viumbe huchagua kazi zao wenyewe kulingana na maombi ya ujenzi na bendera.
+[help resources summary]
+Angalia usambazaji uliobaki wa eneo lako
+[help resources details]
+Kila nyenzo inaonyesha ni kiasi gani kilichobaki na ni kiasi gani vigae vinaweza kubeba. Ishara isiyo na kikomo inamaanisha kuwa mkusanyiko hauimalizi. Angalia vifaa vilivyo karibu kabla ya kupanua uzalishaji.
+[help counter worker-count summary]
+Salio na jumla ya wafanyakazi
+[help counter worker-count details]
+Nambari ya kwanza ni wafanyakazi huru ukiondoa wafanyakazi ambao bado wanahitajika. Nambari hasi inamaanisha kazi zinasubiri. Nambari ya pili inahesabu wafanyakazi wako wote wanaoishi.
+[help counter explorer-count summary]
+Wagunduzi wanaopatikana na jumla yao
+[help counter explorer-count details]
+Nambari ya kwanza huhesabu wagunduzi wanaopatikana. Nambari ya pili inajumuisha wagunduzi ambao tayari wamepewa. Ikiwa hakuna walio huru, punguza maombi katika bendera zingine au ongeza uzalishaji wa wagunduzi katika kundi kubwa.
+[help counter warrior-count summary]
+Mashujaa wanaopatikana na jumla yao
+[help counter warrior-count details]
+Nambari ya kwanza huhesabu wapiganaji wanaopatikana. Nambari ya pili huhesabu wapiganaji wote walio hai. Angalia bendera za vita zilizopo na viumbe vilivyojeruhiwa kabla ya kuomba vikosi vya ziada kwa ajili ya kikosi kipya.
+[help counter prestige summary]
+Fuatilia ufahari kutoka kwa majengo ya hali ya juu
+[help counter prestige details]
+Majengo yako ya hali ya juu zaidi hupata heshima. Katika mechi yenye lengo la heshima, linganisha alama yako na makoloni mengine na uangalie hitaji lililobaki katika Takwimu.
+[help counter win-chance summary]
+Kadiria nafasi zako za kushinda
+[help counter win-chance details]
+Asilimia hii inakadiria matokeo yanayowezekana kutoka kwa takwimu za mechi zilizorekodiwa. Mfano hauwezi kuona mipango yako au kila faida ya kimkakati. Tazama jinsi makadirio yanavyobadilika kadri mechi inavyoendelea.
+[help counter converted-in summary]
+Hesabu viumbe vinavyojiunga na koloni lako
+[help counter converted-in details]
+Viumbe hivi vilibadilisha utii kwa koloni lako. Milo bora inaweza kuvutia viumbe kutoka koloni zingine. Linganisha hesabu hii na idadi ya wanaoondoka ili kuona kama ubadilishaji unaongeza idadi ya watu wako.
+[help counter converted-out summary]
+Hesabu viumbe vinavyoondoka kwenye koloni lako
+[help counter converted-out details]
+Viumbe hivi vilihamia kwenye koloni nyingine. Ikiwa safari zinaendelea kuongezeka, angalia kama nyumba zako za wageni zina chakula, kama vyumba vinaweza kuwafikia na ni matunda gani yanatolewa na makoloni mengine.
+[help counter converted-pair summary]
+Linganisha viumbe vilivyopatikana na vilivyopotea
+[help counter converted-pair details]
+Hesabu mbili zinaonyesha viumbe vinavyojiunga na kuondoka kupitia ubadilishaji. Milo bora inaweza kushawishi viumbe kubadilisha pande. Angalia nyumba zako za wageni na usambazaji wa matunda ikiwa kuondoka kunazidi kasi ya wanaofika.
+[help counter rate summary]
+Angalia hatua za uigaji kwa sekunde
+[help counter rate details]
+Hii inaonyesha ni hatua ngapi mchezo unachakata kila sekunde. Ikiwa kasi itapungua, viumbe na ujenzi huendelea polepole zaidi hata wakati skrini bado inaonekana laini.
+[help counter population summary]
+Hesabu viumbe vyote vya kuishi
+[help counter population details]
+Jumla hii inajumuisha wafanyakazi, wapiganaji na wapelelezi. Linganisha na idadi ya wanaotafuta chakula ili kuona kama nyumba zako za wageni zinaweza kuendana na koloni inayokua.
+[help counter buildings summary]
+Hesabu majengo katika koloni lako
+[help counter buildings details]
+Tumia jumla hii kufuatilia ukubwa wa makazi yako. Fungua Takwimu kwa uchanganuzi kwa aina ya jengo na kuona jinsi ujenzi na hasara zilivyobadilisha.
+[help counter food summary]
+Linganisha akiba ya chakula na uwezo wake
+[help counter food details]
+Nambari ya kwanza inaonyesha chakula kilichohifadhiwa na ya pili inaonyesha kiasi kinachofaa. Ikiwa akiba inabaki chini huku viumbe vikihisi njaa, angalia vifaa vya ngano na njia za kupeleka.
+[help counter hungry summary]
+Hesabu viumbe vinavyohitaji chakula
+[help counter hungry details]
+Viumbe vyenye njaa huacha kazi zao kutafuta milo. Ikiwa idadi hii itabaki juu, angalia kama nyumba zako za wageni zinapatikana, zina nafasi na upate ngano ya kutosha.
+[help counter hurt summary]
+Hesabu viumbe vinavyohitaji matibabu
+[help counter hurt details]
+Vikosi vilivyojeruhiwa vinaweza kuacha kazi zao zipone. Idadi inayoongezeka wakati wa mapigano ni sababu ya kuangalia uwezo wa hospitali na njia ya kurudi kutoka mbele.
+[help counter attack summary]
+Kadiria nguvu ya mapigano ya wapiganaji wako
+[help counter attack details]
+Alama hii inachanganya jinsi wapiganaji wako wanavyoshambulia kwa nguvu na haraka. Linganisha na nambari za wapiganaji ili kuona jinsi mafunzo yanavyochangia nguvu ya mapigano ya koloni lako.
+[help counter defence summary]
+Kadiria nguvu ya moto ya minara yako
+[help counter defence details]
+Alama hii inachanganya nguvu ya minara yako ya ulinzi. Angalia nafasi na risasi zao pia, kwani hata minara imara inaweza kulinda shabaha zilizo ndani ya umbali pekee.
+[help speed summary]
+Badilisha kasi ya simulizi
+[help speed details]
+Chagua jinsi mechi inavyosonga mbele kwa kasi. Punguza mwendo ili kuweka maagizo kadhaa wakati wa mapigano au kuongeza kasi wakati wafanyakazi wanapojenga. Kasi ya kasi huacha muda mfupi wa kujibu.
+[help menu summary]
+Fungua menyu ya mechi
+[help menu details]
+Rudi kucheza, badilisha mipangilio au acha mechi kuanzia hapa. Chaguo zinazopatikana hutegemea kama unacheza ndani ya eneo lako, unacheza mtandaoni au unatazama marudio.
+[help objectives summary]
+Angalia malengo ya hali
+[help objectives details]
+Pitia kile ambacho hali hiyo inakuomba utimize. Ikiwa hatua inayofuata haijulikani wazi, linganisha malengo na maagizo ya hivi karibuni na uangalie ni malengo gani ambayo hayajakamilika.
+[help alliance summary]
+Kagua washirika na taarifa zilizoshirikiwa
+[help alliance details]
+Angalia uhusiano wako na timu zingine na taarifa unazoshiriki. Kagua maono na mipangilio ya gumzo kabla ya kuratibu shambulio au kushiriki maelezo kuhusu koloni lako.
+[help buildings summary]
+Chagua jengo la kuweka
+[help buildings details]
+Chagua jengo, kisha chagua sehemu iliyo wazi kwenye ramani. Angalia rasilimali zilizo karibu na uache njia kwa wafanyakazi kufika eneo hilo wakiwa na vifaa.
+[help flags summary]
+Viumbe vya moja kwa moja na maeneo ya alama
+[help flags details]
+Weka bendera ili kuchora viumbe kwenye eneo au kupaka rangi maeneo ili kuongoza tabia zao. Chagua bendera iliyopo ili kubadilisha kazi na masafa yake.
+[help statistics summary]
+Linganisha takwimu za koloni baada ya muda
+[help statistics details]
+Chagua kipimo ili kuona jinsi koloni lako limebadilika. Linganisha mitindo inayohusiana, kama vile idadi ya watu na vifaa vya chakula, ili kujua ni lini uhaba ulianza.
+[help graphs summary]
+Tazama mitindo na ramani zilizofunikwa
+[help graphs details]
+Kagua jinsi koloni linavyoendelea na uwashe ramani iliyofunikwa ili kupata matatizo. Kwa mfano, tumia sehemu iliyofunikwa kwa njaa ili kupata viumbe vilivyo mbali na chakula.
+[help tools summary]
+Zana na takwimu za ramani wazi
+[help tools details]
+Chagua sehemu ya juu ili kuangazia matatizo, kukagua takwimu za koloni au ujumbe wa mapitio. Shikilia ramani ndogo ili kuipanua unapohitaji mtazamo mpana wa kitendo.
+[help event summary]
+Pata tukio hili kwenye ramani
+[help event details]
+Chagua arifa ili kuhamisha kamera hadi eneo la tukio. Matukio yanayorudiwa yanaweza kuonekana pamoja, kwa hivyo angalia idadi ya arifa kadhaa zinapofika kwa wakati mmoja.
+[help minimap summary]
+Sogeza kamera kwenye ramani
+[help minimap details]
+Chagua eneo kwenye ramani ndogo ili kuangalia hapo. Tumia muhtasari kuruka kati ya koloni lako na viumbe vya mbali bila kuburuta kwenye ramani nzima.
+[help zoom summary]
+Badilisha kipimo cha ramani
+[help zoom details]
+Zoom nje ili kufuata mwendo katika pande kadhaa. Zoom ndani ili kukagua mlango wa jengo lililojaa watu au weka bendera haswa miongoni mwa viumbe na rasilimali zilizo karibu.
+[help fit summary]
+Badilisha kati ya muhtasari na ukubwa halisi
+[help fit details]
+Weka ramani nzima katika nafasi inayopatikana ili kuona makoloni ya mbali pamoja. Rudi kwenye kipimo cha kawaida ili kukagua majengo na viumbe vya mtu binafsi.
+[help workers summary]
+Weka idadi ya viumbe vilivyoombwa
+[help workers details]
+Rekebisha idadi ya viumbe vinavyopaswa kufanya kazi hapa. Idadi iliyopangwa inaweza kuwa chini wakati viumbe viko na shughuli nyingi, vinasafiri au havipatikani. Punguza lengo la kutoa viumbe kwa kazi zingine.
+[help priority summary]
+Chagua kazi zipi zinazowapa wafanyakazi kwanza
+[help priority details]
+Kipaumbele cha juu huipa jengo hili upendeleo wakati kazi kadhaa zinashindana kwa wafanyakazi. Liongeze kwa ajili ya vifaa vya dharura au ujenzi, kisha upunguze mara tu uhaba utakapopita.
+[help range summary]
+Weka kipenyo cha kazi cha bendera
+[help range details]
+Kipenyo huweka kikomo cha umbali ambao viumbe vilivyopewa vinaweza kuzurura kutoka kwenye bendera. Ipunguze ili iweze kuzingatia kazi kuzunguka sehemu moja au ipanue ili kufunika malengo yaliyo karibu.
+[help production summary]
+Rekebisha mchanganyiko wa viumbe vipya
+[help production details]
+Kila nambari ni sehemu ya uzalishaji wa kundi. Kuwapa wafanyakazi uzito mara mbili ya uzito wa wapiganaji kunawapendelea wafanyakazi wawili kwa kila shujaa. Weka sehemu hadi sifuri ili kuwatenga aina hiyo.
+[help clear summary]
+Chagua rasilimali za kuondoa
+[help clear details]
+Wafanyakazi waliopewa bendera hii huondoa vifaa vilivyochaguliwa ndani ya eneo lake. Acha vifaa vya thamani bila kuchaguliwa ikiwa unahitaji tu kuondoa aina moja ya kikwazo.
+[help level summary]
+Inahitaji kiwango cha chini cha mafunzo
+[help level details]
+Ni viumbe vyenye angalau mafunzo mengi hivi pekee vinavyoweza kukubali bendera. Punguza sharti ikiwa vichache sana vinahitimu, au fanya mazoezi ya viumbe zaidi kabla ya kuviinua.
+[help bombing summary]
+Chagua ni wagunduzi gani wanaweza kujibu
+[help bombing details]
+Ruhusu mvumbuzi yeyote kwa ajili ya upelelezi, au hitaji wavumbuzi wenye uwezo wa kushambulia malengo ya ardhini. Ikiwa bendera haitavutia mtu yeyote, angalia kama wavumbuzi wowote wanaopatikana wanakidhi mahitaji.
+[help construction summary]
+Dhibiti matengenezo na uboreshaji
+[help construction details]
+Rekebisha uharibifu au uboreshe jengo wakati shughuli zinapatikana. Angalia nafasi inayozunguka, ujuzi wa wafanyakazi na vifaa ikiwa kazi itakwama. Kughairi humaliza mradi wa sasa.
+[help destroy summary]
+Dhibiti kuondolewa kwa muundo huu
+[help destroy details]
+Ubomoaji huondoa jengo hili au bendera na kuachilia viumbe vilivyopewa. Angalia kinachotegemea kwanza. Wakati kuondolewa kunasubiriwa, hatua ya kughairi husimamisha ubomoaji.
+[help cancel summary]
+Ghairi kitendo kinachosubiriwa
+[help cancel details]
+Tupa chaguo hili linalosubiriwa na urudi kwenye vidhibiti vilivyotangulia. Unaweza kukagua ramani au kurekebisha mpango wako kabla ya kuanza kitendo kile kile tena.
+[help confirm summary]
+Weka hakikisho kwenye ramani
+[help confirm details]
+Angalia nafasi na alama ya hakikisho kabla ya kuthibitisha. Ikiwa uwekaji umezuiwa, uhamishe kwenye ardhi iliyo wazi na uache nafasi kwa viumbe kukaribia.
+[help placement summary]
+Chagua mahali pa kujenga
+[help placement details]
+Sogeza hakikisho juu ya ardhi iliyo wazi ili kuangalia mahali ambapo muundo utafaa. Acha njia zinazoelekea kwenye rasilimali na majengo yaliyo karibu kabla ya kujitolea kwenye eneo hilo.
+[help zone 0 summary]
+Viumbe vya ardhini vinapaswa kuepuka
+[help zone 0 details]
+Paka rangi ardhi iliyokatazwa kwenye njia hatari au eneo unalotaka kuweka wazi. Acha njia inayozunguka ili wafanyakazi waweze bado kufikia vifaa.
+[help zone 1 summary]
+Weka alama kwenye eneo ambalo wapiganaji wanapaswa kulilinda
+[help zone 1 details]
+Rangi njia unazotaka wapiganaji wazilinde. Anza na milango na njia zenye shughuli nyingi karibu na koloni lako, kisha rekebisha eneo kadri makazi yako yanavyokua.
+[help zone 2 summary]
+Weka alama kwenye rasilimali za kusafisha
+[help zone 2 details]
+Rangi juu ya rasilimali zinazozuia njia au eneo la ujenzi. Wafanyakazi husafisha eneo lililowekwa alama, kwa hivyo weka brashi mbali na vifaa unavyotaka kuhifadhi.
+[help zone 3 summary]
+Weka alama ya ardhi kwa ajili ya kilimo
+[help zone 3 details]
+Paka rangi eneo unalotaka wafanyakazi walime. Liweke karibu na koloni na acha njia wazi kuelekea majengo ya jirani ili wafanyakazi waweze kulifikia.
+[help brush summary]
+Rekebisha jinsi unavyopaka rangi eneo
+[help brush details]
+Chagua ukubwa wa brashi na upake rangi au ufute alama kwa kuburuta juu ya ramani. Tumia brashi ndogo karibu na milango ili kuweka njia muhimu wazi.
+[help pan summary]
+Sogeza ramani wakati wa kuchora
+[help pan details]
+Washa hali ya kugeuza ili kuburuta ramani bila kubadilisha eneo lililowekwa alama. Zima tena wakati sehemu inayofuata ya mpaka inaonekana.
+[help undo summary]
+Rudisha mshale wa mwisho wa brashi
+[help undo details]
+Tendua mkato wa hivi karibuni ikiwa ulivuka mpaka au ulifunika ardhi nyingi sana. Jaribu brashi ndogo unapopaka rangi tena karibu na majengo au njia.
+[help done summary]
+Maliza kuweka alama kwenye eneo hili
+[help done details]
+Acha brashi na urudi kwenye rangi. Alama ulizochora zinabaki kwenye ramani. Chagua kifaa cha eneo tena ili kuzipanua au kuzifuta.
+[help normal summary]
+Ficha sehemu inayotumika ya ramani
+[help normal details]
+Rudi kwenye rangi za kawaida za ramani baada ya kuangalia tatizo. Kuficha sehemu ya juu huweka maagizo yako mahali pake na hurahisisha kuona rangi za ardhi na sehemu.
+[help starving summary]
+Tafuta viumbe vyenye njaa kwenye ramani
+[help starving details]
+Tafuta makundi ya vyumba vyenye njaa. Ikiwa eneo hilo hilo litaendelea kuangaziwa, angalia njia za kwenda kwenye nyumba za wageni zilizo karibu, chakula walichonacho na nafasi yao inayopatikana.
+[help damaged summary]
+Tafuta viumbe vilivyojeruhiwa kwenye ramani
+[help damaged details]
+Tafuta makundi ya viumbe vilivyojeruhiwa karibu na mapigano. Angalia kama wanaweza kufika hospitalini na kama uwezo zaidi wa matibabu unahitajika karibu na sehemu hiyo ya ramani.
+[help defense summary]
+Kagua ulinzi wa ndani
+[help defense details]
+Angazia maeneo yaliyolindwa ili kutafuta mapengo kuzunguka koloni lako. Linganisha eneo linalofunika na njia ambazo maadui wanaweza kupita kabla ya kuamua wapi pa kujenga mnara mwingine.
+[help fertility summary]
+Tafuta ardhi yenye rutuba kwenye ramani
+[help fertility details]
+Tumia kivuli kulinganisha hali ya ukuaji kwenye ramani. Angalia rasilimali zilizo karibu na umbali ambao wafanyakazi lazima wasafiri kabla ya kuamua wapi pa kupanua koloni lako.
+[help bars summary]
+Onyesha akiba ya afya na chakula
+[help bars details]
+Onyesha baa kando ya viumbe ili kuona majeraha na njaa wakati wa kufuatilia tukio. Zifiche tena wakati makundi yaliyojaa yanapofanya ardhi ya chini kuwa ngumu kuonekana.
+[help history summary]
+Soma jumbe za awali za mechi
+[help history details]
+Kagua arifa za gumzo na michezo ulizokosa ulipokuwa ukitafuta kwingine. Angalia maingizo ya hivi karibuni kwa maombi kutoka kwa washirika au arifa kuhusu matukio katika koloni lako.
+[help mark summary]
+Onyesha eneo kwa washirika
+[help mark details]
+Chagua sehemu kwenye ramani ili kuvutia umakini wa washirika wako. Tumia gumzo kuelezea kama unahitaji usaidizi au umeona tishio.
+[help chat summary]
+Andika ujumbe kwa wachezaji wengine
+[help chat details]
+Fungua sehemu ya ujumbe ili uratibu na wachezaji wengine. Angalia ni nani anayeweza kupokea ujumbe wako kabla ya kushiriki sehemu ya mkutano au maelezo kuhusu koloni lako.
+[help replay play summary]
+Endelea na uchezaji wa kawaida wa marudio
+[help replay play details]
+Endelea kutazama mechi iliyorekodiwa kwa kasi ya kawaida. Fuata kitendo kama kilivyotokea na usimame tena unapotaka kukagua uamuzi fulani.
+[help replay pause summary]
+Sitisha mechi iliyorekodiwa
+[help replay pause details]
+Acha kucheza kwa wakati huu ili uweze kukagua nafasi au kulinganisha timu. Tumia Cheza ukiwa tayari kufuata kitendo tena.
+[help replay fast-forward summary]
+Tazama marudio haraka zaidi
+[help replay fast-forward details]
+Pitia kasi katika sehemu tulivu za rekodi ili kufikia vita au upanuzi. Rudi kwenye uchezaji wa kawaida unapotaka kufuatilia mienendo ya mtu binafsi kwa karibu.
+[help progress summary]
+Angalia maendeleo kupitia marudio
+[help progress details]
+Linganisha nafasi ya sasa na urefu wa rekodi. Tumia vidhibiti vya uchezaji ili kupunguza kasi kwa matukio muhimu au kupitia vipindi vya utulivu haraka zaidi.
+[help spectator summary]
+Chagua cha kutazama
+[help spectator details]
+Chagua timu ya kufuata na uamue ni sehemu gani za ramani zitakazofichuliwa. Badilisha mwonekano wa bendera na maeneo ili kukagua maagizo yaliyo nyuma ya mwendo wa kitengo.
+[help spectator fog summary]
+Onyesha mipaka ya kuona
+[help spectator fog details]
+Washa ukungu ili kuona mahali ambapo timu iliyochaguliwa haina taarifa. Zima ili kupata picha pana zaidi ya harakati za adui na vitisho nje ya macho ya timu hiyo.
+[help spectator vision summary]
+Unganisha nyanja za mtazamo wa timu
+[help spectator vision details]
+Onyesha kile ambacho timu zote zinaweza kuona pamoja. Rudi kwenye timu moja ili kuangalia kile ilichojua wakati viumbe vyake viliposogea au mpinzani alipokaribia.
+[help spectator areas summary]
+Onyesha maeneo yaliyowekwa alama kwenye ramani
+[help spectator areas details]
+Onyesha maagizo yaliyochorwa ili kuelewa ni kwa nini viumbe huepuka njia fulani au huzingatia kusafisha na kulinda eneo. Ficha alama kwa mtazamo usiozuilika.
+[help spectator flags summary]
+Onyesha bendera kwenye ramani
+[help spectator flags details]
+Onyesha bendera ili kuona wapi timu zilielekeza viumbe vyao. Zifiche tena ili kufuata mwendo kupitia sehemu iliyojaa watu ya ramani bila kufunika eneo.
+[help team summary]
+Fuata mtazamo wa timu hii
+[help team details]
+Chagua koloni ambalo unataka kukagua taarifa zake. Ukiwa na ukungu na macho ya pamoja yakiwa yamezimwa, unaweza kufuatilia mechi kwa kutumia uwanja wa mtazamo wa timu hiyo.
+[help message summary]
+Panua au kunja maagizo ya hali
+[help message details]
+Fungua ujumbe kamili ili kupitia maagizo ya sasa. Ikunje unapohitaji nafasi zaidi ya kuona ramani unapotekeleza kazi hiyo.
+[help continue summary]
+Pitia maelekezo haya mapema
+[help continue details]
+Maliza kusoma ujumbe uliopo kabla ya kuendelea. Hali inaweza kuendelea mara tu unapoitambua, kwa hivyo chukua muda kuangalia maeneo au malengo yoyote yanayotajwa.
+[help close summary]
+Funga paneli hii
+[help close details]
+Rudi kwenye ramani baada ya kukagua taarifa hapa. Kufunga paneli huacha maagizo yaliyopo mahali pake, ili viumbe viweze kuendelea na kazi ulizowapa.
+[help custom summary]
+Weka ulinganisho maalum
+[help custom details]
+Chagua ramani, ongeza wapinzani na urekebishe sheria kabla ya mchezo kuanza. Anza na ramani ndogo na mpinzani mmoja ili kujaribu mkakati mpya.
+[help campaign summary]
+Cheza mfululizo wa misheni
+[help campaign details]
+Chagua kampeni na ufungue misheni inayopatikana ili kuona malengo yake. Rudi hapa baada ya ushindi ili kuangalia maendeleo yako na uchague changamoto inayofuata.
+[help load summary]
+Endelea na mchezo uliohifadhiwa
+[help load details]
+Chagua ulinganisho uliohifadhiwa ili kuendelea kuanzia wakati uliporekodiwa. Angalia ramani na uhifadhi jina kabla ya kupakia ili urudi kwenye koloni ulilokusudiwa.
+[help tutorial summary]
+Jifunze kusimamia koloni
+[help tutorial details]
+Fanya kazi kupitia masomo yanayoongozwa kuhusu ujenzi, kulisha na kutoa maagizo. Fuata lengo la sasa kwenye ramani na utumie vidokezo vya somo kila unapokwama.
+[help online summary]
+Cheza kupitia mtandao
+[help online details]
+Fungua ukumbi wa mtandaoni ili kupata wachezaji wengine na kujiunga na mechi. Angalia ramani, timu na sheria za mechi chumbani kabla ya kujiweka tayari.
+[help lan summary]
+Cheza kwenye mtandao wa ndani
+[help lan details]
+Panga mechi au jiunge na moja kwenye mtandao mmoja wa ndani. Ikiwa mchezo wa rafiki hauonekani, hakikisha kwamba vifaa vyote viwili vimeunganishwa kwenye mtandao mmoja.
+[help settings summary]
+Rekebisha mchezo kulingana na kifaa chako
+[help settings details]
+Badilisha mpangilio, ukubwa wa maandishi, michoro, sauti na vidhibiti. Jaribu ukubwa mkubwa wa maandishi kwa lebo ngumu kusoma au mpangilio wa mguso kwa malengo makubwa kwenye skrini ndogo.
+[help editor summary]
+Unda au badilisha ramani
+[help editor details]
+Anza ramani mpya au fungua iliyopo ili kuunda mandhari, kuweka rasilimali na kupanga nafasi za kuanzia. Hifadhi nakala tofauti kabla ya kujaribu ramani unayoipenda.
+[help credits summary]
+Kutana na watu walio nyuma ya Globulation 2
+[help credits details]
+Vinjari sifa za watu waliochangia mchezo, kuanzia programu na kazi za sanaa hadi muziki na tafsiri. Rudi kwenye menyu kuu utakapomaliza.
+[help quit summary]
+Funga Uenezaji wa Matangazo 2
+[help quit details]
+Toka kwenye mchezo utakapomaliza kucheza. Ili kuendelea na koloni iliyopita wakati mwingine, fungua skrini ya kupakia na uchague hifadhi unayotaka kuendelea nayo.
+[help report summary]
+Ripoti tatizo na mchezo
+[help report details]
+Eleza kilichotokea, ulichotarajia na hatua zilizosababisha tatizo. Jumuisha mpangilio na kifaa ulichotumia ikiwa kidhibiti kilikuwa kigumu kufikiwa.
+[help more summary]
+Tafuta chaguo zaidi za menyu
+[help more details]
+Fungua menyu kuu iliyobaki kwa njia za ziada za kucheza, zana za kuhariri na viungo vya jumuiya. Rudi kwenye ukurasa wa kwanza kwa chaguo kuu za kucheza.
+[help save summary]
+Hifadhi mechi ya sasa
+[help save details]
+Hifadhi nakala ya nakala inayolingana wakati huu ili uweze kurudi baadaye. Chagua jina tofauti ili uhifadhi wa awali upatikane pia.
+[help load replay summary]
+Fungua mechi iliyorekodiwa
+[help load replay details]
+Chagua mchezo wa marudio ili kutazama mechi ikiendelea tangu mwanzo. Tumia vidhibiti vya uchezaji ili kusitisha uamuzi au kuruka mbele katika vipindi vya utulivu.
+[help options summary]
+Rekebisha chaguo wakati wa kucheza
+[help options details]
+Fungua chaguo za mechi ili kubadilisha mapendeleo unapocheza. Tumia skrini kamili ya mipangilio kwa chaguo zaidi kuhusu michoro, mpangilio na jinsi unavyodhibiti mchezo.
+[help telemetry summary]
+Chunguza maamuzi ya wachezaji wa kompyuta
+[help telemetry details]
+Kagua taarifa kuhusu kile ambacho wachezaji wa kompyuta wanafanya. Linganisha vipaumbele vyao na majengo na viumbe kwenye ramani ili kuelewa ni kwa nini walichagua kitendo fulani.
+[help hive summary]
+Toa amri kwa kamanda
+[help hive details]
+Eleza kazi kwa koloni lako au kagua maagizo yaliyopo ya kudumu. Unaweza kusitisha au kughairi maagizo ya kudumu moja kwa moja na kubadilisha njia za mkato za kamanda katika Vidhibiti.
+[help pause summary]
+Sitisha au endelea na kitendo
+[help pause details]
+Simamisha kitendo ili kukagua hali au kuendelea ukiwa tayari. Katika ulinganisho wa mtandao, angalia mapumziko yanayopatikana kabla ya kutegemea mapumziko.
+[help restart summary]
+Anza somo hili tena
+[help restart details]
+Rudi mwanzo wa somo la sasa ili kurudia maelekezo yake na ufanye mazoezi ya hatua tena. Maendeleo katika jaribio la sasa yatapotea.
+[help leave summary]
+Acha mechi ya sasa
+[help leave details]
+Kagua uthibitisho kabla ya kuondoka. Hifadhi mchezo wa ndani kwanza ikiwa unataka kuendelea baadaye. Wachezaji wengine wanaweza kuendelea kucheza baada ya kuondoka kwenye mechi ya mtandaoni.
+[help return summary]
+Rudi kwenye ramani
+[help return details]
+Funga menyu ya mechi na urudi kwenye mchezo wa sasa au marudio. Angalia kiashiria cha kusitisha ikiwa ulitarajia mchezo uendelee na hakuna kinachoendelea.
+[help share A summary]
+Weka muungano wako na timu hii
+[help share A details]
+Chagua kama koloni lako linaichukulia timu hii kama mshirika. Angalia nia ya timu nyingine kabla ya kutegemea ushirikiano, na upitie maono tofauti na chaguzi za gumzo.
+[help share V summary]
+Shiriki maono ya ramani na timu hii
+[help share V details]
+Ruhusu timu hii ione kile ambacho koloni yako inaweza kuona. Maono ya pamoja husaidia kuratibu mashambulizi na ulinzi lakini pia yanaweza kufichua nafasi za viumbe vyako.
+[help share fV summary]
+Shiriki taarifa za chakula na timu hii
+[help share fV details]
+Wacha timu hii ione vifaa vyako vya chakula ili viumbe vyake viweze kupata sehemu za kula. Angalia ugavi wako wa ngano kabla ya kutoa milo kwa wageni zaidi.
+[help share mV summary]
+Shiriki taarifa za soko na timu hii
+[help share mV details]
+Acha timu hii ione masoko yako ili kusaidia kupanga ubadilishanaji. Angalia ni bidhaa gani unazotaka kufanya biashara na kama wafanyakazi wanaweza kufikia masoko yanayohusika.
+[help share C summary]
+Jumuisha timu hii kwenye gumzo
+[help share C details]
+Chagua kama timu hii inapokea ujumbe wako. Kagua timu zilizochaguliwa kabla ya kutuma mipango ya shambulio au kuwaomba washirika kulinda eneo fulani.
+[help setting graphics.artwork summary]
+Chagua kiwango cha maelezo ya kazi ya sanaa
+[help setting graphics.artwork details]
+Mchoro wa ubora wa juu huonyesha maelezo zaidi unapokuza. Chagua mchoro asili ili kupunguza mzigo kwenye kifaa chako. Mabadiliko hayo yanatumika unapofungua mchezo au kihariri.
+[help setting graphics.artwork.keep summary]
+Weka kazi ya sanaa asili
+[help setting graphics.artwork.keep details]
+Tumia sprites asili kwa michezo ijayo badala ya kujaribu maelezo ya juu kiotomatiki. Chagua hii ikiwa mchezo umekuwa laini baada ya kubadili hadi kazi ya sanaa asili.
+[help setting display.mode summary]
+Badilisha kati ya dirisha na skrini nzima
+[help setting display.mode details]
+Tumia dirisha ili kuweka programu zingine zikionekana au ujaze skrini ili kuipa ramani nafasi zaidi. Rekebisha kipimo cha kiolesura kando ikiwa vidhibiti vinaonekana vidogo sana.
+[help setting display.uiscale summary]
+Badilisha ukubwa wa kiolesura kizima
+[help setting display.uiscale details]
+Ongeza kipimo ili kurahisisha kusoma na kuchagua vidhibiti. Vipimo vidogo huacha nafasi zaidi kwa ramani. Tumia ukubwa wa maandishi kupanua herufi pekee.
+[help setting graphics.skins summary]
+Onyesha mwonekano maalum wa koloni
+[help setting graphics.skins details]
+Onyesha ngozi za koloni walizochagua wachezaji kwa ajili ya viumbe na majengo yao. Zima hii kwenye kifaa chako ili utumie kazi za sanaa za kitamaduni zinazojulikana na rangi za timu.
+[help setting graphics.clouds summary]
+Onyesha mawingu juu ya ramani
+[help setting graphics.clouds details]
+Chora mawingu juu ya ardhi. Yazime kwa mtazamo wazi wa viumbe vidogo na rasilimali. Vivuli vya mawingu vina mpangilio wake ikiwa unataka kuviweka.
+[help setting graphics.shadows summary]
+Onyesha vivuli vya mawingu kwenye ardhi
+[help setting graphics.shadows details]
+Onyesha viraka vya kivuli ardhini mawingu yanapopita juu. Unaweza kuficha vivuli hivi kwa kujitegemea ikiwa vinafanya rangi za ramani au vifuniko kuwa vigumu kusoma.
+[help setting graphics.particles summary]
+Onyesha athari za moshi na ujenzi
+[help setting graphics.particles details]
+Onyesha athari ndogo kama vile moshi kuzunguka majengo. Zime ili kupunguza msongamano wa kuona katika makazi makubwa au ikiwa onyesho linapunguza mwendo karibu na majengo yenye shughuli nyingi.
+[help setting graphics.magic summary]
+Chagua jinsi spell zinavyoonekana
+[help setting graphics.magic details]
+Madoido kamili huhuisha uchawi wakati wa mapigano. Chagua madoido rahisi ikiwa uhuishaji unasumbua au unafanya mapigano kuwa magumu kufuata. Bado unaweza kuona wakati uchawi unapotokea.
+[help setting graphics.torus summary]
+Badilisha kiotomatiki hadi kwenye mwonekano wa torus
+[help setting graphics.torus details]
+Ramani inazunguka kwenye kingo zake. Mwonekano huu husaidia kuonyesha jinsi pande tofauti zinavyoungana unapozidi kuongeza ukubwa. Kionyeshi chako lazima kiiunge mkono ili chaguo lianze kufanya kazi.
+[help setting display.menutheme summary]
+Badilisha menyu na rangi za kushawishi
+[help setting display.menutheme details]
+Chagua rangi na mandhari inayotumika katika menyu, vyumba vya wachezaji wengi na matokeo. Jaribu mandhari nyingine ikiwa lebo zinachanganyika na mandhari ya nyuma. Mazungumzo ya mechi yana mandhari tofauti.
+[help setting display.gametheme summary]
+Badilisha rangi wakati wa mchezo
+[help setting display.gametheme details]
+Chagua rangi zinazotumika kwa mazungumzo na vidhibiti vya mguso katika mechi na kihariri. Jaribu mandhari inayojitokeza dhidi ya mandhari unayocheza mara nyingi.
+[help setting graphics.panels summary]
+Chagua paneli ngumu au zinazong'aa
+[help setting graphics.panels details]
+Paneli zenye mwangaza hukuruhusu kuona baadhi ya ramani iliyo nyuma ya vidhibiti. Chagua paneli zisizopitisha mwanga ikiwa viumbe vinavyosogea au mandhari yenye muundo hufanya maandishi kuwa magumu kusoma.
+[help setting display.textsize summary]
+Panua maandishi bila kujali ukuzaji wa ramani
+[help setting display.textsize details]
+Ongeza ukubwa wa herufi katika kiolesura chote. Maandishi makubwa yanaweza kuunganishwa kwenye mistari zaidi, kwa hivyo baadhi ya paneli zinaweza kuhitaji kusogeza. Ramani inabaki katika kipimo sawa.
+[help setting display.presentation summary]
+Chagua mpangilio wa kiolesura
+[help setting display.presentation details]
+Chagua mpangilio unaofaa skrini yako na njia ya kuingiza data. Mipangilio ya simu huweka vitendo vya mara kwa mara karibu na kidole gumba huku skrini kubwa zikiacha vidhibiti vingi vikionekana kando ya ramani.
+[help setting graphics.fps summary]
+Weka kasi ya fremu inayolengwa
+[help setting graphics.fps details]
+Viwango vya juu vya fremu vinaweza kufanya kusogeza na uhuishaji kuwa laini zaidi lakini tumia nguvu zaidi. Punguza shabaha ili kuhifadhi betri. Kasi ya mchezo hudhibiti jinsi mechi inavyosonga mbele haraka.
+[help setting graphics.paths summary]
+Badilisha jinsi mistari ya njia inavyoonekana
+[help setting graphics.paths details]
+Mistari imara huonekana wazi dhidi ya ardhi yenye shughuli nyingi. Mistari inayong'aa huacha ramani zaidi ikionekana chini, jambo ambalo linaweza kusaidia wakati njia nyingi zinapovuka eneo moja.
+[help setting graphics.indicators summary]
+Laini kingo za baa za maendeleo
+[help setting graphics.indicators details]
+Lainisha kingo zinazosogea huku viashiria vikijaza au vikiwa vitupu. Zima ulainishaji ikiwa unapendelea kingo ngumu zaidi unapoangalia pau kadhaa ndogo kwenye ubora wa chini wa skrini.
+[help setting graphics.animation summary]
+Mchoro wa kiolesura cha mapambo ya uhuishaji
+[help setting graphics.animation details]
+Ruhusu mwendo katika vipengele vya mapambo kama vile kazi ya sanaa ya ushindi. Zima kwa picha tuli baada ya mechi. Mwendo uliopunguzwa unaweza pia kuzima uhuishaji huu.
+[help setting graphics.zoomdetail summary]
+Rekebisha maelezo ili yalingane na ukuzaji wa ramani
+[help setting graphics.zoomdetail details]
+Rahisisha viumbe, ardhi, maeneo na viashiria unapozidi kupanua ili kuweka muhtasari usomeke vizuri. Zungusha tena ili kuona viumbe vya kibinafsi na vipengele vilivyo karibu kwa uwazi zaidi.
+[help setting graphics.unitmotion summary]
+Mwendo laini kati ya hatua za mchezo
+[help setting graphics.unitmotion details]
+Chora nafasi za kati kati ya hatua za uigaji ili viumbe vionekane vinasafiri mfululizo. Zima hii ili kuona mwendo katika hatua tofauti au punguza kazi ya kuchora kwenye kifaa kinachofanya kazi polepole.
+[help setting graphics.smoothfog summary]
+Mabadiliko ya kufifia katika mwonekano wa ramani
+[help setting graphics.smoothfog details]
+Polepole hufifia ardhi kadri viumbe vinavyoifunua au huipoteza. Zima hii kwa mabadiliko ya mara moja ya kuona wakati ukingo wa eneo lililochunguzwa unaposogea.
+[help setting graphics.renderer summary]
+Chagua jinsi mchezo unavyochora fremu
+[help setting graphics.renderer details]
+Chagua kionyeshi kinachoungwa mkono na kifaa chako. Mabadiliko yanaanza kutumika baada ya fremu inayofuata iliyokamilika, kwa hivyo unaweza kulinganisha jinsi ramani inavyoonekana wakati ulinganisho unaendelea.
+[help setting display.zoomdrag summary]
+Kuza kwa kidole kimoja
+[help setting display.zoomdrag details]
+Gusa ramani mara mbili na uweke kidole chako chini unapobonyeza mara ya pili. Buruta ili kubadilisha kipimo, kisha inua kidole chako wakati mwonekano unahisi sawa.
+[help setting display.thumb summary]
+Sogeza vidhibiti kuelekea mkono unaopendelea
+[help setting display.thumb details]
+Chagua kona ya chini iliyo karibu zaidi na kidole gumba unachotumia kwa vitendo vya kawaida. Mpangilio wa simu hukusanya vidhibiti upande huo ili kupunguza ufikiaji kwenye skrini.
+[help setting audio.mute summary]
+Kimya muziki na sauti
+[help setting audio.mute details]
+Zima sauti ya mchezo bila kupoteza viwango vya sauti unavyopendelea. Zima sauti ili usikie mchanganyiko uliopita tena au rekebisha muziki na sauti kando.
+[help setting audio.set summary]
+Chagua muziki kwa kila mechi
+[help setting audio.set details]
+Chagua wimbo wa kusikiliza unapocheza. Chagua uteuzi nasibu kwa tofauti kati ya mechi. Chaguo zinazopatikana hutegemea seti za muziki zilizosakinishwa.
+[help setting audio.music summary]
+Rekebisha sauti ya muziki
+[help setting audio.music details]
+Inua au punguza sauti bila kujali sauti. Ikiwa ujumbe ni mgumu kusikika wakati wa mechi, punguza muziki kwanza na uhakikishe kuwa sauti imezimwa.
+[help setting audio.voice summary]
+Rekebisha sauti ya sauti
+[help setting audio.voice details]
+Weka jinsi sauti zinavyocheza kwa sauti kubwa ikilinganishwa na sauti ya muziki. Ongeza kiwango hiki au punguza muziki ikiwa usemi ni mgumu kusikika wakati mechi inapoendelea.
+[help setting audio.library summary]
+Dhibiti seti za muziki zinazopatikana
+[help setting audio.library details]
+Vinjari nyimbo zinazopatikana kwenye kifaa hiki, sakinisha seti za ziada au ingiza muziki. Rudi kwenye mpangilio wa muziki ili uchague seti gani inayocheza wakati wa mechi.
+[help setting gameplay.gradientBackend summary]
+Chagua mahali ambapo utafutaji wa njia unafanyika
+[help setting gameplay.gradientBackend details]
+Chagua kichakataji kitakachokokotoa ramani ambazo viumbe hutumia kutafuta njia. CPU itashughulikia kazi zisizotumika kwenye kichakataji hicho. Mabadiliko yataanza kutumika katika hatua inayofuata ya uigaji.
+[help setting gameplay.gradientAlgorithm summary]
+Chagua jinsi njia zinavyohesabiwa
+[help setting gameplay.gradientAlgorithm details]
+Chagua mbinu inayotumika kuhesabu umbali katika ramani. Kila mbinu hutoa sehemu sawa kwa viumbe kufuata, ingawa muda wa hesabu unaweza kutofautiana kulingana na kifaa.
+[help setting gameplay.speed summary]
+Chagua kasi chaguomsingi ya mchezo
+[help setting gameplay.speed details]
+Weka jinsi muda wa simulizi unavyosonga haraka. Chagua mwendo wa polepole unapojifunza vidhibiti au mwendo wa haraka zaidi ili kufupisha kusubiri kwa ajili ya mafunzo ya ujenzi na kitengo.
+[help setting gameplay.autosave summary]
+Hifadhi maendeleo yako kiotomatiki
+[help setting gameplay.autosave details]
+Weka nakala ya hivi karibuni ya mchezo kwa kuhifadhi takriban mara moja kwa dakika. Tengeneza hifadhi tofauti iliyopewa jina ikiwa unataka kurudia wakati fulani baadaye.
+[help setting player.name summary]
+Chagua jina la mchezaji unayemjua
+[help setting player.name details]
+Ingiza jina ambalo wachezaji wengine wanapaswa kuona. Bonyeza Enter au ondoka kwenye uwanja ili kuhifadhi mara moja. Bonyeza Escape wakati wa kuhariri ili kurejesha jina lililotangulia.
+[help setting player.language summary]
+Chagua lugha ya kiolesura
+[help setting player.language details]
+Chagua lugha inayotumika kwa menyu, vidhibiti na usaidizi katika mchezo mzima. Pale ambapo tafsiri bado haipo, unaweza kuona maneno ya Kiingereza badala yake.
+[help setting controls.cursor summary]
+Tumia kiashiria cha kipanya cha mchezo
+[help setting controls.cursor details]
+Onyesha kielekezi cha Globulation 2 unapocheza. Zima hii ikiwa unapendelea kielekezi chako cha mfumo au unaona ni rahisi kufuata dhidi ya ramani.
+[help setting controls.wheel summary]
+Sogeza menyu zenye gurudumu
+[help setting controls.wheel details]
+Washa kusogeza gurudumu kwa menyu ndefu na orodha za mipangilio. Gurudumu linaendelea kukuza ramani katika mchezo na kihariri bila kujali upendeleo huu.
+[help setting buildings.remember summary]
+Chaguzi za kubeba kazi kati ya michezo
+[help setting buildings.remember details]
+Kumbuka ni viumbe vingapi unavyogawa kwa majengo kati ya viberiti. Zima hii ikiwa unapendelea kuanza upya baada ya kubadilisha kazi za ramani fulani.
+[help setting hive.enabled summary]
+Washa njia za mkato za maagizo ya kamanda
+[help setting hive.enabled details]
+Tumia njia za mkato za kibodi kumpa kamanda kazi au kusimamisha kazi yake bila kufungua menyu. Kagua vifungo chini ya Vidhibiti ikiwa njia nyingine ya mkato inagongana.
+[help setting hive.supervision summary]
+Ruhusu ufuatiliaji wa maagizo mapya
+[help setting hive.supervision details]
+Mwache kamanda aangalie maagizo mapya ya kudumu na afuatilie inapohitajika. Ufuatiliaji hutumia mikopo. Maagizo ambayo tayari yamesakinishwa yanaweza kuendelea kufanya kazi bila mikopo zaidi.
+[help setting mcp.enabled summary]
+Ruhusu miunganisho kwenye seva ya MCP
+[help setting mcp.enabled details]
+Washa kiolesura hiki unapotaka mteja anayeoana aingiliane na mchezo. Angalia mipangilio ya muunganisho na uache wakati huna mteja wa kuunganisha.
+[help setting mcp.port summary]
+Weka mlango wa muunganisho wa seva
+[help setting mcp.port details]
+Chagua mlango ambao kiteja cha MCP kitatumia kuunganisha kwenye mchezo. Weka nambari hiyo hiyo kwenye kiteja. Ikiwa mlango huo tayari unatumika, chagua mwingine.
+[help setting privacy.crashReports summary]
+Tuma ripoti za mvurugo kiotomatiki
+[help setting privacy.crashReports details]
+Chagua kama utatuma ripoti ya uchunguzi kiotomatiki baada ya ajali. Kagua taarifa ya kuripoti kabla ya kuiwasha ikiwa unataka kujua ni maelezo gani yaliyojumuishwa.
+[help assignment summary]
+Weka ombi la kitengo cha awali
+[help assignment details]
+Chagua idadi ya viumbe ambavyo jengo jipya au bendera ya aina hii inapaswa kuomba. Maeneo ya ujenzi na majengo yaliyokamilika yanaweza kuwa na mahitaji tofauti, kwa hivyo angalia hatua iliyochaguliwa.
+[help radius summary]
+Weka kipenyo cha bendera cha awali
+[help radius details]
+Chagua umbali ambao viumbe vinaweza kuzurura unapoweka aina hii ya bendera kwa mara ya kwanza. Unaweza kurekebisha bendera moja moja wakati wa mchezo ili iendane na eneo la uwanja.
+[help binding summary]
+Hariri njia hii ya mkato ya kibodi
+[help binding details]
+Chagua mchanganyiko wa vitufe kwa kitendo hiki. Angalia kama amri nyingine tayari inakitumia, na ujaribu njia mpya ya mkato katika mchezo au kihariri ambapo kitendo kinatumika.
+[help rule victory summary]
+Chagua jinsi koloni linavyoshinda
+[help rule victory details]
+Ruhusu koloni kushinda kwa kupata ufahari au kuhitaji ushindi. Kuchagua ushindi huondoa sharti la ushindi wa ufahari, lakini hali bado inaweza kuishia kupitia hati yake yenyewe.
+[help rule timeLimit summary]
+Weka tarehe ya mwisho ya ushindi
+[help rule timeLimit details]
+Chagua muda ambao mechi inaweza kuchezwa. Kipima muda kinapoisha, koloni lenye hadhi ya juu zaidi hushinda. Zima kipima muda ili kucheza bila tarehe ya mwisho.
+[help rule winProbability summary]
+Maliza mechi ya maamuzi mapema
+[help rule winProbability details]
+Chagua kizingiti cha kujiamini cha kumaliza mchezo kwa matokeo yaliyotabiriwa. Kizingiti cha juu kinahitaji utabiri wenye nguvu zaidi. Kizime ili kucheza mechi.
+[help rule alliancesChange summary]
+Ruhusu miungano ibadilike
+[help rule alliancesChange details]
+Wezesha diplomasia wakati wa mchezo ili makoloni yaweze kubadilisha pande au kuunda miungano mipya. Zima ili kuweka timu sawa kama zilivyokuwa mwanzoni.
+[help rule speed summary]
+Weka kasi ya mchezo
+[help rule speed details]
+Badilisha jinsi simulizi nzima inavyofanya kazi kwa kasi, ikijumuisha harakati, ujenzi na mapigano. Kasi ya polepole huwapa wachezaji muda zaidi wa kuguswa wakati matukio kadhaa yanapotokea kwa wakati mmoja.
+[help rule revealTerrain summary]
+Onyesha mandhari tangu mwanzo
+[help rule revealTerrain details]
+Wape kila mtu mtazamo wa eneo la uwanja mechi itakapoanza. Wachezaji wanaweza kupanga njia mara moja lakini bado wanahitaji kutafuta ili kupata viumbe vya adui vilivyofichwa.
+[help rule workers summary]
+Chagua wafanyakazi wa kuanzia
+[help rule workers details]
+Weka idadi ya wafanyakazi kila koloni inapoanza nao kwenye ramani iliyotengenezwa. Wafanyakazi wa ziada huharakisha upanuzi wa mapema na kuongeza idadi ya watu wanaoweza kulisha.
+[help rule unitLevel summary]
+Weka kiwango cha mafunzo cha viumbe vya kuanzia
+[help rule unitLevel details]
+Wape viumbe kwenye ramani iliyotengenezwa mwanzo mzuri wa mafunzo. Viwango vya juu viwaruhusu kutumia ujuzi wa hali ya juu mapema. Ramani zilizotengenezwa mapema huhifadhi viumbe vyao vya kuanzia.
+[help rule stockpile summary]
+Wape timu vifaa vya ziada vya kuanzia
+[help rule stockpile details]
+Ongeza rasilimali kwenye kundi la pamoja la kila timu wakati mechi inaanza. Akiba kubwa hupa makoloni vifaa zaidi vya kutumia huku wakianzisha uzalishaji wao wenyewe.
+[help rule regrowth summary]
+Rekebisha jinsi rasilimali zinavyorudi haraka
+[help rule regrowth details]
+Chagua jinsi rasilimali zilizovunwa zinavyokua na kuenea haraka. Ukuaji wa polepole hufanya vifaa vilivyo karibu kuwa rahisi kuchomwa na vinaweza kuwalazimisha wafanyakazi kusafiri mbali zaidi kutafuta vifaa.
+[help rule instantConstruction summary]
+Kamilisha maeneo ya ujenzi mara moja
+[help rule instantConstruction details]
+Ruka kusubiri kwa kawaida kwa wafanyakazi kuleta vifaa kwenye maeneo ya ujenzi. Majengo huisha mara moja, ili wachezaji waweze kupanuka haraka na kuwaelekeza wafanyakazi kwenye kazi zingine.
+[help rule hunger summary]
+Inahitaji viumbe ili kupata milo
+[help rule hunger details]
+Kwa njaa kali, viumbe lazima viache kazi ili kula na vinahitaji chakula cha uhakika. Zima ili kufanya mazoezi ya sehemu zingine za kusimamia koloni.
+[help rule combat summary]
+Ruhusu timu kupigana
+[help rule combat details]
+Acha timu pinzani zishambuliane. Zima mapigano kwa ajili ya mchezo wa amani huku ukifanya mazoezi ya kujenga na kusimamia rasilimali. Mipangilio mingine ya mapigano haitakuwa na athari yoyote.
+[help rule glassCannon summary]
+Uimara wa biashara kwa mashambulizi yenye nguvu zaidi
+[help rule glassCannon details]
+Vikosi hutoa uharibifu zaidi lakini vina pointi chache za kugonga na silaha chache. Mapigano yanaweza kuisha haraka, na kufanya nafasi na muda wa kuimarisha vikosi kuwa muhimu sana.
+[help rule buildingStrength summary]
+Rekebisha kiasi cha uharibifu unaostahimili majengo
+[help rule buildingStrength details]
+Ongeza sehemu za kugonga jengo ili kuwapa walinzi muda zaidi wa kujibu mashambulizi. Majengo yenye nguvu pia huchukua muda mrefu kwa kikosi kinachoshambulia kuangusha.
+[help rule woundedRetreat summary]
+Acha viumbe vilivyojeruhiwa vitafute uponyaji
+[help rule woundedRetreat details]
+Ruhusu viumbe vilivyojeruhiwa viondoke kwa matibabu wakati bado vina afya iliyobaki. Vikirudi nyuma, viumbe vinaweza kubaki vitani hadi vitakapouawa.
+[help rule unitsCanDie summary]
+Chagua kama viumbe vinaweza kufa
+[help rule unitsCanDie details]
+Kwa kawaida viumbe hufa wakati afya zao zinafikia sifuri. Zima hii ili kuwaweka hai katika hatua moja ya kugonga, hata kama vinginevyo wangepata uharibifu mkubwa.
+[help rule unitTraining summary]
+Ruhusu mafunzo na uboreshaji wa majengo
+[help rule unitTraining details]
+Acha viumbe viongeze viwango katika majengo ya mafunzo na kuruhusu koloni kuboresha majengo yake. Kwa kuzimwa huku, majengo bado yanaweza kutengenezwa baada ya kuharibika.
+[help setup map summary]
+Chagua au tengeneza ramani
+[help setup map details]
+Chagua ramani iliyopo au unda moja kwa kutumia jenereta. Angalia hakikisho la nafasi za kuanzia, rasilimali zilizo karibu na njia kati ya makoloni kabla ya kuchagua wachezaji.
+[help setup players summary]
+Panga wachezaji na timu
+[help setup players details]
+Chagua ni nani atakayecheza na ni makoloni gani yataanza pamoja. Angalia idadi ya wapinzani na timu zao kabla ya kuendelea na sheria za mechi hii.
+[help setup rules summary]
+Chagua sheria za mechi hii
+[help setup rules details]
+Anza na seti ya sheria, kisha urekebishe chaguo za kibinafsi ili kubadilisha hali ya ushindi, uchumi au mapigano. Pitia tofauti zozote kutoka kwa seti ya sheria ya awali kabla ya kuanza.
+[help quality summary]
+Linganisha nafasi za kuanzia kwa usawa
+[help quality details]
+Fungua uchanganuzi wa hali ya kuanzia ili kuona jinsi ramani inayozalishwa inavyolinganishwa katika makoloni. Angalia tofauti kati ya kuanza kabla ya kuamua kama itaunda ramani nyingine.
+[help strategy summary]
+Kagua mkakati wa mpinzani huyu wa kompyuta
+[help strategy details]
+Soma jinsi mchezaji wa kompyuta aliyechaguliwa anavyokaribia mechi. Tumia nguvu na vipaumbele vyake kuchagua mpinzani anayefaa au kuwapa wachezaji wenzake majukumu tofauti katika mchezo.
+[help reset summary]
+Rejesha thamani ya kanuni asili
+[help reset details]
+Tendua mabadiliko ya sheria hii na utumie thamani iliyotolewa na seti ya sheria iliyochaguliwa. Sheria zingine ulizobadilisha huhifadhi thamani zao za sasa kwa ulinganifu huu.
+[help editor menu summary]
+Fungua menyu ya kihariri ramani
+[help editor menu details]
+Fungua amri kuu za mhariri ili kudhibiti ramani au acha kihariri. Hifadhi kazi yako kabla ya kufungua ramani nyingine au kumaliza kipindi cha uhariri.
+[help editor terrain summary]
+Umbo la ardhi na maji
+[help editor terrain details]
+Chagua brashi ya ardhi na upake rangi kwenye ramani ili kubadilisha ardhi. Angalia mahali ambapo viumbe vinaweza kutembea au kuogelea kabla ya kuweka nafasi na rasilimali za kuanzia.
+[help editor resources summary]
+Weka rasilimali kwenye eneo linalofaa
+[help editor resources details]
+Chagua nyenzo na uangalie ni eneo gani linaloiunga mkono kabla ya kupaka rangi. Ipe kila koloni inayoanza ufikiaji wa vifaa na uache njia kwa wafanyakazi kuzifikia.
+[help editor buildings summary]
+Weka majengo kwa ajili ya timu
+[help editor buildings details]
+Chagua timu inayopaswa kumiliki jengo hilo, kisha chagua jengo na eneo lililo wazi. Hakikisha kwamba viumbe vinaweza kufikia mlango wake kabla ya kuongeza vikwazo vilivyo karibu.
+[help editor flags summary]
+Weka bendera na viumbe
+[help editor flags details]
+Chagua timu kwanza, kisha chagua bendera au kitengo cha kuweka. Angalia rangi ya timu kwenye ramani kabla ya kuongeza vitu zaidi kwenye kundi moja.
+[help editor teams summary]
+Dhibiti timu za ramani
+[help editor teams details]
+Chagua timu ambayo vitu vyake unataka kuhariri au kubadilisha timu zinazopatikana kwenye ramani. Angalia nafasi za kuanzia baada ya kuongeza au kuondoa timu.
+[help editor team summary]
+Chagua ni nani anayemiliki vitu vipya
+[help editor team details]
+Chagua timu ya kutumia wakati wa kuweka viumbe, majengo na bendera. Angalia rangi inayotumika kabla ya kupaka rangi ili vitu vipya viwe vya koloni unayokusudia.
+[help editor shape summary]
+Chagua alama ya brashi
+[help editor shape details]
+Chagua umbo na ukubwa wa eneo lililoathiriwa na kila kipigo. Tumia brashi pana kwa eneo lililo wazi na ndogo karibu na mipaka iliyofafanuliwa.
+[help editor rename summary]
+Taja eneo la ramani lililochaguliwa
+[help editor rename details]
+Lipe eneo hili lenye nambari jina linaloelezea madhumuni yake. Angalia nambari ya eneo kwanza ili uweze kupata eneo lile lile tena unapohariri hali.
+[help editor refresh summary]
+Hesabu upya onyesho la uzazi
+[help editor refresh details]
+Onyesha upya taarifa za uzazi baada ya kubadilisha ramani. Tumia mwonekano uliosasishwa kulinganisha hali ya ukuaji karibu na nafasi za kuanzia kabla ya kuweka rasilimali au ardhi zaidi.
+[help editor experiment summary]
+Washa kipengele cha uhariri wa majaribio
+[help editor experiment details]
+Kagua jaribio linalohitajika kabla ya kuliwezesha kwa ramani hii. Mara tu linapopatikana, zana zinazohusiana hukuruhusu kutumia vipengele ambavyo ramani za kawaida zinaweza kuziba.
+[help account summary]
+Fungua chaguo zako za akaunti mtandaoni
+[help account details]
+Angalia ni akaunti gani unayotumia kabla ya kujiunga na ulinganifu. Fungua vitendo vya akaunti vinavyopatikana hapa ikiwa unataka kukagua wasifu wako au kubadilisha jinsi unavyoingia.
+[help match page summary]
+Fungua ukurasa wa mechi mtandaoni
+[help match page details]
+Tazama rekodi ya mtandaoni ya mechi hii maalum kwenye kivinjari chako. Angalia tarehe na wachezaji kwenye orodha ya historia kwanza ili kufungua mchezo uliokusudia.
+[help back summary]
+Rudi kwenye skrini iliyotangulia
+[help back details]
+Rudi nyuma hatua moja ili kukagua chaguo la awali au rudi kwenye orodha uliyotoka. Angalia mabadiliko yoyote ambayo hayajakamilika kabla ya kuondoka kwenye skrini ya sasa.
+[help refresh summary]
+Pata taarifa mpya mtandaoni
+[help refresh details]
+Omba orodha iliyosasishwa kutoka kwa huduma ya mtandaoni. Tumia hii ikiwa chumba au matokeo ya hivi karibuni hayapo, kisha angalia muunganisho wako ikiwa orodha haitabadilika.
+[help like summary]
+Weka alama kwenye ramani unayopenda
+[help like details]
+Ingia ukitumia akaunti ili upende ramani ya jumuiya. Kura yako huwasaidia wachezaji wengine kupata ramani maarufu. Tumia moyo tena kubadilisha chaguo lako.
+[help room kick summary]
+Ondoa mchezaji kutoka chumbani
+[help room kick details]
+Angalia kiti na jina la mchezaji kabla ya kumtoa mtu kwenye ukumbi wa mazoezi. Kagua timu zilizobaki na viti vilivyo wazi kabla ya kuanza mechi na wachezaji wengine.
+[help room seat summary]
+Kagua chaguo za kiti hiki
+[help room seat details]
+Fungua vidhibiti vya nafasi hii katika mechi. Vitendo vinavyopatikana hutegemea ni nani anayekaa ndani yake na kama unakaribisha au unajiunga na chumba.
+[help send summary]
+Tuma ujumbe wako kwenye chumba
+[help send details]
+Chapisha maandishi uliyoingiza ili wachezaji wengine chumbani waweze kuyasoma. Angalia ujumbe kabla ya kutuma na weka taarifa za faragha nje ya gumzo la chumba.
+[help room leave summary]
+Ondoka kwenye chumba cha wachezaji wengi
+[help room leave details]
+Toka kwenye ukumbi kabla ya mchezo kuanza. Ikiwa bado unataka kucheza na kikundi hiki, weka maelezo ya mwaliko au chumba ili uweze kukipata tena.
+[help room start summary]
+Anzisha mechi kwa kila mtu
+[help room start details]
+Anza mchezo na ramani, timu na sheria za sasa. Ikiwa kitufe hakipatikani, angalia hali ya chumba na usubiri wachezaji wengine wawe tayari.
+[help ready summary]
+Ishara kwamba uko tayari
+[help ready details]
+Pitia sheria za kiti chako, timu na mechi kabla ya kujiweka tayari. Ikiwa kitu kitabadilika, futa hali yako ya kuwa tayari unapoangalia mpangilio mpya.
+[help find summary]
+Tafuta pambano linalokufaa
+[help find details]
+Jiunge na foleni kwa hali iliyochaguliwa. Fuatilia hali ya utafutaji na uwe tayari kujibu huduma itakapopata inayokufaa.
+[help stop search summary]
+Acha foleni ya kuoanisha
+[help stop search details]
+Acha kutafuta mechi katika foleni hii. Unaweza kukagua aina za mchezo zinazopatikana na kuanza utafutaji mwingine ukiwa tayari kucheza.
+[help accept summary]
+Kubali ulinganisho uliopendekezwa
+[help accept details]
+Thibitisha kwamba unaweza kucheza kabla ya muda wa majibu kuisha. Mchezo unaweza kuendelea mara tu wachezaji wanaohitajika wamekubali, kwa hivyo endelea kupatikana huku kila mtu akijibu.
+[help decline summary]
+Kataa mechi iliyopendekezwa
+[help decline details]
+Chagua hii ikiwa huwezi kucheza mechi iliyopatikana. Wachezaji wengine wanaweza kuendelea bila kusubiri kipima muda chako cha majibu kiishe.
+[help destination summary]
+Tafuta lengo la somo
+[help destination details]
+Sogeza kamera hadi mahali palipoangaziwa na somo la sasa. Tumia hii unapopoteza mwelekeo wa mahali unapoenda baada ya kuchunguza sehemu nyingine ya ramani.
+[help hint summary]
+Onyesha kidokezo kwa hatua hii
+[help hint details]
+Panua mwongozo wa kazi ya sasa ikiwa hujui jinsi ya kuendelea. Soma maagizo ya ziada na urudi kwenye ramani ili kujaribu hatua inayofuata.
+[help mission summary]
+Anza dhamira ya kampeni iliyochaguliwa
+[help mission details]
+Angalia jina la misheni na malengo, kisha uzindua hali hiyo. Rudi kwenye skrini ya kampeni baada ya kucheza ili kuona maendeleo yako na uchague misheni nyingine inayopatikana.
+[help launch summary]
+Tumia mpangilio wa sasa wa mechi
+[help launch details]
+Angalia ramani, wachezaji na sheria mara ya mwisho kabla ya kuendelea na chaguo hizi. Ikiwa kitendo kimezimwa, kagua ujumbe unaoelezea ni sharti gani la usanidi ambalo halijatimizwa.
+[help community summary]
+Tembelea jumuiya ya wachezaji
+[help community details]
+Fungua taarifa za jumuiya ili kupata wachezaji wengine, kuuliza maswali au kujadili mkakati. Kagua sehemu ya kwenda kabla ya kufuata kiungo cha huduma nje ya mchezo.
+[help privacy summary]
+Soma sera ya faragha ya mchezo
+[help privacy details]
+Fungua sera ya faragha ya toleo hili kwenye kivinjari chako. Kagua jinsi taarifa zinavyoshughulikiwa kabla ya kuamua ni vipengele gani vya mtandaoni au chaguo za kuripoti za kutumia.
+[help setup next summary]
+Endelea hadi hatua inayofuata ya usanidi
+[help setup next details]
+Weka chaguo zako za sasa na uende kwenye sehemu inayofuata ya kupanga ulinganifu. Unaweza kurudi kwenye hatua ya awali ili kuzipitia au kuzibadilisha.
+[help campaign load summary]
+Endelea na kampeni inayoendelea
+[help campaign load details]
+Chagua kampeni ambayo tayari umeanza ili kukagua misheni zilizokamilika na uone kinachofuata. Chagua misheni kutoka skrini ya kampeni ili kuicheza.
+[help editor zones summary]
+Oda za rangi kwa timu iliyochaguliwa
+[help editor zones details]
+Chagua eneo na upake rangi eneo ambalo linapaswa kufunika mwanzoni mwa mchezo. Angalia timu iliyochaguliwa na uache njia zikiwa wazi kuzunguka vikwazo.
+[help editor areas summary]
+Weka alama kwenye eneo kwa ajili ya tukio
+[help editor areas details]
+Chagua nambari ya eneo na uchore eneo kwenye ramani. Lipe eneo hilo jina linaloelezea ili uweze kulitambua unapofanyia kazi matukio ya matukio.
+[help editor tools summary]
+Chagua zana ya kuhariri
+[help editor tools details]
+Chagua zana ya kubadilisha ramani, kisha angalia alama yake na timu iliyochaguliwa kabla ya kuitumia. Hifadhi nakala kabla ya kufanya mabadiliko makubwa.
+[help setting buildings.tab.0 summary]
+Seti ya wafanyakazi kwa majengo yaliyomalizika
+[help setting buildings.tab.0 details]
+Chagua idadi ya viumbe ambavyo majengo yanapaswa kuomba mara tu ujenzi utakapokamilika. Linganisha viwango vya jengo ili kuamua kama utawapa wafanyakazi zaidi baada ya maboresho.
+[help setting buildings.tab.1 summary]
+Seti ya wafanyakazi kwa ajili ya ujenzi mpya
+[help setting buildings.tab.1 details]
+Chagua idadi ya wafanyakazi ambao tovuti mpya inaomba wakati inajengwa. Tumia lengo dogo ikiwa mara nyingi huanza miradi kadhaa kwa wakati mmoja.
+[help setting buildings.tab.2 summary]
+Weka wafanyakazi kwa ajili ya maboresho
+[help setting buildings.tab.2 details]
+Chagua idadi ya wafanyakazi wa kuomba wakati jengo lililopo linapoboreshwa. Jengo lililokamilika linaweza kutumia shabaha tofauti mara tu kazi itakapokamilika.
+[help setting buildings.tab.3 summary]
+Weka kazi za bendera mpya
+[help setting buildings.tab.3 details]
+Chagua idadi ya viumbe na radius ambayo kila bendera inapaswa kuanza nayo. Bado unaweza kurekebisha bendera fulani baada ya kuiweka kwenye ramani.
+[help motion summary]
+Punguza mwendo katika kiolesura
+[help motion details]
+Punguza athari za mwendo ikiwa mabadiliko au kusogeza kwa michoro huhisi vibaya. Jaribu hili kwanza, kisha urekebishe jinsi orodha na ramani zinavyosogea unapoinua kidole chako.
+[help setting controls.momentum summary]
+Rekebisha umbali ambao orodha huteleza
+[help setting controls.momentum details]
+Ongeza kasi ili kusafiri zaidi kupitia orodha ndefu baada ya kutelezesha kidole. Ishushe kwa ajili ya kusogeza kwa usahihi au iweke hadi sifuri ili isimame unapoinua kidole chako.
+[help setting controls.bounce summary]
+Rekebisha mwendo kwenye kingo za orodha
+[help setting controls.bounce details]
+Chagua ni kiasi gani orodha inasonga mbele kabla ya kutulia. Punguza thamani ikiwa harakati inahisi kuvuruga au iweke kwenye sifuri ili kuzima kuruka.
+[help setting controls.mapmomentum summary]
+Rekebisha umbali ambao ramani inateleza
+[help setting controls.mapmomentum details]
+Ongeza kasi ili kuvuka umbali mkubwa baada ya kutelezesha kidole. Punguza kwa nafasi sahihi au uweke hadi sifuri ili kusimamisha kamera unapoinua kidole chako.
+[help setting controls.edgefullscreen summary]
+Panua kwenye kingo za skrini nzima
+[help setting controls.edgefullscreen details]
+Sogeza kielekezi hadi ukingoni mwa skrini ili kusogeza ramani katika skrini nzima. Zima hii ikiwa kufikia vidhibiti mara nyingi husogeza mwonekano wako kwa bahati mbaya.
+[help setting controls.edgewindowed summary]
+Panda kwenye kingo za dirisha
+[help setting controls.edgewindowed details]
+Sogeza kielekezi kwenye ukingo wa dirisha la mchezo ili kusogeza ramani. Zima hii ikiwa kubadilisha kati ya madirisha mara nyingi huhamisha kamera bila kukusudia.
+[help setting keys.restore summary]
+Rejesha njia za mkato za kibodi asili
+[help setting keys.restore details]
+Kagua uthibitisho ili kubadilisha njia zako za mkato zilizobinafsishwa na chaguo-msingi za vidhibiti vilivyochaguliwa. Angalia kama unahariri mchezo au kihariri ramani kwanza.
+[help setting conflict.replace summary]
+Badilisha njia za mkato kwa kutumia funguo hizi
+[help setting conflict.replace details]
+Hifadhi kifungashio hiki na ubadilishe kile kinachokinzana kilichoorodheshwa hapa. Kagua vitendo vilivyoathiriwa kwanza ili ujue ni amri zipi zitahitaji njia ya mkato tofauti.
+[help setting binding.advanced summary]
+Onyesha chaguo za njia za mkato za hali ya juu
+[help setting binding.advanced details]
+Chagua kama amri inaendeshwa wakati ufunguo unashuka au unapouachilia. Unaweza pia kuhariri hatua moja moja katika mfuatano wa vitufe.
+[help setting binding.addkey summary]
+Panua mfuatano huu wa njia za mkato
+[help setting binding.addkey details]
+Ongeza kitufe kingine mwishoni mwa mfuatano. Bonyeza vitufe kwa mpangilio unaoonyeshwa unapotumia njia ya mkato. Ondoa hatua ya ziada ikiwa unataka amri fupi.
+[help setting binding.escape summary]
+Tumia Escape katika njia hii ya mkato
+[help setting binding.escape details]
+Mpe Escape kitufe unachokihariri kwa sasa. Tumia kitufe hiki unapobonyeza Escape moja kwa moja kutafunga kihariri au kughairi upigaji picha wa kitufe cha sasa.
+[help setting binding.save summary]
+Hifadhi njia hii ya mkato ya kibodi
+[help setting binding.save details]
+Weka mfuatano wa vitufe unaoonyeshwa hapa kwa amri iliyochaguliwa. Ikiwa inakinzana na njia nyingine ya mkato, kagua amri zilizoathiriwa kabla ya kuamua kama utazibadilisha.
+[help setting binding.delete summary]
+Ondoa njia hii ya mkato ya kibodi
+[help setting binding.delete details]
+Ondoa uunganishaji huu kutoka kwa amri iliyochaguliwa. Uunganishaji mwingine wa amri hiyo hiyo unabaki unapatikana. Unaweza kuongeza mfuatano mpya baadaye kutoka kwenye orodha ya vidhibiti.
+[help trigger summary]
+Inaendelea kwa vyombo vya habari au kutolewa
+[help trigger details]
+Chagua sehemu gani ya kitufe kinachohesabiwa kwa hatua hii. Bonyeza kitufe cha kujibu mara tu kitufe kinaposhuka. Fungua husubiri hadi uinue kidole chako.
+[help controller summary]
+Chagua ni nani anayedhibiti koloni hii
+[help controller details]
+Mpe mwanadamu, kompyuta au vyote viwili kwa koloni, au funga mahali pake. Udhibiti wa pamoja unahitaji nafasi ya mtawala wa ziada ndani ya kikomo cha ulinganisho.
+[help teams summary]
+Chagua kuanzisha miungano
+[help teams details]
+Weka makoloni kwenye timu moja ili kuanza kama washirika. Angalia nambari za timu baada ya kubadilisha mpangilio wa jumla, haswa ikiwa unataka wapinzani kadhaa wafanye kazi pamoja.
+[help ai summary]
+Chagua kichezaji cha kompyuta
+[help ai details]
+Chagua mkakati utakaodhibiti koloni hii. Fungua kitufe cha taarifa kando ya chaguo ili kuona jinsi kompyuta inavyocheza na cha kutarajia kutoka kwake.
+[help all ai summary]
+Weka mkakati mmoja kwa wachezaji wa kompyuta
+[help all ai details]
+Badilisha mkakati kwa kila koloni inayofanya kazi kwa udhibiti wa kompyuta, ikiwa ni pamoja na koloni zinazoshirikiwa. Bado unaweza kuzipa koloni tofauti mikakati kwa kutumia chaguo zilizo hapa chini.
+[help landscape summary]
+Chagua jenereta ya mandhari
+[help landscape details]
+Chagua njia inayotumika kuunda ramani. Mandhari tofauti hutoa udhibiti tofauti wa ardhi na rasilimali. Angalia hakikisho baada ya kubadilisha ili kuona jinsi nafasi za kuanzia zinavyobadilika.
+[help generator width summary]
+Weka ukubwa wa mlalo wa ramani
+[help generator width details]
+Chagua ni vigae vingapi ramani inazunguka kutoka upande mmoja hadi mwingine. Ramani pana hupa makoloni nafasi zaidi ya kuenea na inaweza kuongeza umbali wa kusafiri.
+[help generator height summary]
+Weka ukubwa wima wa ramani
+[help generator height details]
+Chagua ni vigae vingapi ramani inaanzia juu hadi chini. Linganisha hili na upana ili kutengeneza ramani ya mraba au eneo refu zaidi.
+[help generator teams summary]
+Weka idadi ya makoloni
+[help generator teams details]
+Chagua ni makoloni mangapi ambayo ramani inayozalishwa inapaswa kutoshea. Idadi kubwa huacha nafasi ndogo kwa kila koloni kwenye ramani hiyo hiyo. Wape wachezaji na miungano kwenye kichupo kinachofuata.
+[help generator reset summary]
+Rejesha mipangilio chaguo-msingi ya mandhari
+[help generator reset details]
+Rudisha vigezo vya jenereta hii kwenye thamani zake za kuanzia. Tumia hii kurejesha kutoka kwa mchanganyiko unaotoa ramani isiyofaa kabla ya kurekebisha mpangilio mmoja baada ya mwingine.
+[help generator random summary]
+Jaribu usanidi tofauti wa mandhari
+[help generator random details]
+Chagua thamani mpya za vigezo kwa mandhari hii na uangalie hakikisho linalotokana. Kagua ukubwa wa ramani na nafasi za kuanzia kabla ya kutumia matokeo kwa ulinganisho.
+[help generator parameter summary]
+Rekebisha mandhari iliyotengenezwa
+[help generator parameter details]
+Badilisha thamani hii ili kutoa hakikisho jipya na mandhari iliyochaguliwa. Jaribu marekebisho moja baada ya jingine na ulinganishe ardhi na rasilimali zilizo karibu na kila koloni.
+[help stats overview summary]
+Angalia koloni lako kwa haraka
+[help stats overview details]
+Anza na viashiria vikuu, kisha fungua kategoria ili kuchunguza mabadiliko. Chagua kipimo ili kuona jinsi yalivyoendelea baada ya muda wakati wa mechi.
+[help stats colony summary]
+Kagua mahitaji ya idadi ya watu na viumbe
+[help stats colony details]
+Angalia ni viumbe vingapi vilivyo hai, jinsi idadi yao inavyobadilika haraka na kama wanaweza kupata chakula na uponyaji. Fungua maelezo ya viumbe kwa ajili ya uchunguzi wa karibu.
+[help stats economy summary]
+Kagua vifaa na shughuli za wafanyakazi
+[help stats economy details]
+Linganisha uvunaji, usafirishaji na vifaa vilivyohifadhiwa ili kuona ni wapi vifaa vinapungua. Angalia shughuli za wafanyakazi na umbali wa usafiri kabla ya kuomba kundi la wafanyakazi litoe wafanyakazi zaidi.
+[help stats military summary]
+Linganisha vikosi na hasara za mapigano
+[help stats military details]
+Kagua nguvu, ulinzi na uharibifu wa shujaa wakati wa vita. Linganisha muda wa kushindwa na mafunzo na shughuli za adui ili kuamua ni wapi vikosi vya kuimarisha vina manufaa zaidi.
+[help stats world summary]
+Kagua rasilimali na eneo
+[help stats world details]
+Angalia kinachoendelea kwa rasilimali zilizo karibu na koloni lako na kwenye ramani. Linganisha ukuaji na uondoaji ili kuona mahali ambapo vifaa au njia zinaweza kubadilika.
+[help stats engine summary]
+Angalia jinsi mchezo unavyoendelea
+[help stats engine details]
+Kagua utendaji wa injini wakati mechi inapoendelea. Ikiwa mchezo unahisi polepole, linganisha kiwango cha simulizi na mara ngapi mchezo huchora fremu mpya.
+[help stats history summary]
+Chunguza kipimo hiki baada ya muda
+[help stats history details]
+Fungua chati kubwa zaidi ya kipimo kilichochaguliwa. Fuata mwelekeo kupitia kielelezo ili kupata wakati ulibadilika, kisha linganisha sehemu hiyo na matukio katika koloni lako.
+[help stats breakdown summary]
+Kagua hesabu za viumbe na ujuzi
+[help stats breakdown details]
+Panua uchanganuzi ili kulinganisha viumbe vya wanaopatikana, mahitaji ya dharura, viwango vya mafunzo na kazi ambazo hazijajazwa. Tumia hesabu hizi kuamua kama utabadilisha kazi au kuwekeza katika mafunzo.
+[help stats free summary]
+Hesabu viumbe vinavyopatikana kwa kazi
+[help stats free details]
+Viumbe hivi vinapatikana kwa kazi mpya. Idadi ya wafanyakazi bila malipo hapa huweka kando wafanyakazi wanaohitajika kwa maombi yaliyopo, kwa hivyo haianguki chini ya sifuri.
+[help stats seeking summary]
+Hesabu wafanyakazi wanaotafuta kazi
+[help stats seeking details]
+Hii inahesabu wafanyakazi huru ambao wanaweza kujaza maombi yasiyolipwa, hadi idadi ya kazi zinazosubiri. Angalia ujuzi na njia zinazohitajika ikiwa maombi yaleyale yanabaki wazi.
+[help stats healthy summary]
+Hesabu viumbe bila mahitaji ya haraka
+[help stats healthy details]
+Viumbe hivi kwa sasa havihitaji chakula wala matibabu. Linganisha idadi hii na jumla ya idadi ya watu ili kuona ni kiasi gani cha koloni kinaweza kuzingatia kazi zake za kawaida.
+[help stats critical summary]
+Hesabu viumbe vilivyo karibu na njaa
+[help stats critical details]
+Vyumba hivi vina upungufu mkubwa wa chakula. Hakikisha kwamba nyumba za wageni zilizo karibu zinaweza kutoa milo na kwamba vyumba vyenye njaa vina njia iliyo wazi ya kuwafikia.
+[help stats skills summary]
+Linganisha viumbe kwa kiwango cha ujuzi
+[help stats skills details]
+Kila nambari huhesabu viumbe katika ngazi moja ya ujuzi huu, kuanzia na kiwango cha chini kabisa kilichoonyeshwa. Linganisha hesabu ili kuona kama viumbe vya kutosha vina mafunzo ya hali ya juu.
+[help stats jobs summary]
+Hesabu kazi kwa kiwango kinachohitajika cha ujuzi
+[help stats jobs details]
+Maombi haya yanahitaji wafanyakazi wenye kiwango kilichoonyeshwa cha mafunzo. Ikiwa kazi zinabaki wazi licha ya wafanyakazi huru, angalia kama shule zako zinaweza kufundisha ujuzi unaohitajika.
+[help stats happiness summary]
+Linganisha viumbe kwa kiwango cha furaha
+[help stats happiness details]
+Nambari huweka viumbe katika makundi kulingana na kiwango cha furaha. Angalia aina ya matunda yanayopatikana pamoja na milo na uangalie mabadiliko katika ubadilishaji wakati makoloni mengine yanatoa chakula bora.
+[stat overview summary]
+Linganisha makoloni katika mechi nzima
+[stat population details]
+Ni viumbe vingapi vilivyokuwa hai katika koloni: wafanyakazi, wapelelezi na wapiganaji pamoja. Linganisha jumla hii na akiba ya chakula na milo inayotolewa ili kuona kama koloni lingeweza kuendeleza ukuaji wake.
+[stat population summary]
+Hesabu viumbe vyote vya kuishi
+[stat births details]
+Jinsi makundi yalivyokuwa yakizalisha vikosi vipya kwa kasi. Gawanya ili kuona wafanyakazi, wapelelezi na wapiganaji tofauti. Linganisha kiwango cha vifo ili kuona kama waajiriwa wapya walikuwa wakichukua nafasi ya waliopotea.
+[stat births summary]
+Kasi ya uzalishaji wa viumbe kwenye viota
+[stat deaths details]
+Jinsi koloni lilivyokuwa likipoteza vikosi kwa kasi, bila kujali sababu: mapigano, njaa, majeraha wakati wa kusafisha, au kukwama. Chunguza sababu za vifo kabla ya kuamua kama chakula zaidi au ulinzi bora ungesaidia.
+[stat deaths summary]
+Fuatilia jinsi viumbe vinavyokufa haraka
+[stat net growth details]
+Viumbe vilivyozaliwa bila viumbe vilipotea. Zaidi ya sifuri koloni lilikuwa likikua; chini ya sifuri lilikuwa likipungua. Linganisha muda wa kupungua na vita na uhaba ili kupata chanzo chake.
+[stat net growth summary]
+Linganisha kuzaliwa na vifo
+[stat death causes details]
+Kile ambacho viumbe vya koloni vilikufa nacho: mapigano, njaa, majeraha wakati wa kusafisha rasilimali, kunaswa bila njia ya kutokea, au sababu zingine. Tafuta sababu kubwa zaidi kabla ya kubadilisha mkakati.
+[stat death causes summary]
+Tafuta ni kwa nini viumbe vilikufa
+[stat conversions details]
+Viumbe vilivyoshinda kutoka kwa makoloni mengine bila kuvipoteza. Viumbe hubadilisha pande wakati koloni nyingine inawalisha vizuri zaidi. Angalia upatikanaji wa chakula wakati uwiano unabadilika sana.
+[stat conversions summary]
+Linganisha viumbe vilivyopatikana na vilivyopotea
+[stat hunger details]
+Viumbe vimepangwa kulingana na kiasi cha chakula kilichobaki, kuanzia karibu tupu hadi kula vizuri. Baadhi ya viumbe vitakuwa na njaa kila wakati wanapoelekea kwenye nyumba ya wageni. Tazama sehemu inayoongezeka ikiwa na robo au chini ya iliyobaki.
+[stat hunger summary]
+Angalia chakula kilichobaki ndani ya viumbe
+[stat health summary]
+Linganisha viumbe kwa afya iliyobaki
+[stat seeking food details]
+Viumbe vilivyokuwa vimesimama kazini ili kutafuta nyumba ya wageni. Vile ambavyo pia vina afya duni vinahesabiwa kuwa dhaifu. Kupanda kwa muda mrefu kunaweza kumaanisha safari ndefu au milo michache sana.
+[stat seeking food summary]
+Hesabu viumbe vinavyotafuta nyumba ya wageni
+[stat in care details]
+Vyumba ndani ya nyumba ya wageni vinakula au ndani ya hospitali vinaponywa, na hivyo havifanyi kazi. Linganisha na idadi ya watu ili kuona ni vyumba vingapi vilikuwa mbali na kazi zao za kawaida.
+[stat in care summary]
+Hesabu viumbe vya kula au kupokea matibabu
+[stat wheat harvested details]
+Chakula kingi kinachovunwa na wafanyakazi kutoka kwa rasilimali zinazozalisha chakula. Nyumba za wageni hubadilisha chakula kuwa milo. Linganisha uvunaji na milo inayotolewa ili kubaini upungufu kabla ya chakula kilichohifadhiwa kuisha.
+[stat wheat harvested summary]
+Fuatilia chakula kilicholetwa kutoka kwa mavuno
+[stat wheat stored details]
+Chakula kikiwa kimekaa katika majengo ya koloni, tayari kuhudumiwa au kutumika. Kupungua kwa kasi huku idadi ya watu ikiongezeka ni onyo la kuangalia njia za uvunaji na usafirishaji.
+[stat wheat stored summary]
+Angalia chakula kinachopatikana katika majengo
+[stat meals details]
+Milo ambayo nyumba za wageni za koloni zilihudumia, kwa viumbe vyake na kwa wageni kutoka makoloni mengine. Linganisha na akiba ya chakula ili kuona kama usambazaji uliendana na mahitaji.
+[stat meals summary]
+Hesabu milo inayotolewa katika nyumba za wageni
+[stat starvation details]
+Viumbe vilivyokufa kwa sababu havikuweza kupata chakula kwa wakati. Angalia akiba ya chakula na umbali wa kusafiri ili kutofautisha nyumba ya wageni tupu na ile yenye njaa ambayo haikuweza kufika.
+[stat starvation summary]
+Hesabu vifo kutokana na njaa
+[stat healing details]
+Pointi muhimu ambazo hospitali za koloni zilirudisha kwa viumbe vilivyojeruhiwa. Linganisha na uharibifu uliochukuliwa ili kuona ni kiasi gani cha shinikizo kwenye koloni hospitali zake zingeweza kupunguza.
+[stat healing summary]
+Pima afya iliyorejeshwa na hospitali
+[stat gathered details]
+Mizigo mingi ya kila nyenzo iliyovunwa na wafanyakazi. Igawanye ili kuona kila nyenzo. Linganisha hii na usafirishaji ili kuona kama usafiri uliendelea na uvunaji.
+[stat gathered summary]
+Fuatilia nyenzo zilizovunwa na wafanyakazi
+[stat stored details]
+Vifaa vilivyowekwa katika majengo ya koloni. Gawanya ili kuona kila nyenzo. Kuongezeka kwa akiba pamoja na ujenzi uliosimama kunaweza kumaanisha kuwa vifaa hivyo vinashikiliwa mahali pengine.
+[stat stored summary]
+Angalia vifaa vilivyohifadhiwa katika majengo
+[stat spending details]
+Mahali ambapo vifaa vilivyowasilishwa vilipelekwa: milo, viumbe vipya, risasi za mnara, majengo mapya au maboresho. Tafuta matumizi yanayoshindana wakati aina moja ya jengo inasubiri vifaa.
+[stat spending summary]
+Tazama kile kilichotumika katika vifaa vilivyowasilishwa
+[stat delivered details]
+Wafanyakazi wa mizigo walibeba hadi majengo. Linganisha hili na vifaa vilivyovunwa ili kuona kama wafanyakazi waliendelea na usafiri au walitumia muda mrefu kubeba vifaa kwenye ramani.
+[stat delivered summary]
+Hesabu mizigo iliyowasilishwa kwa majengo
+[stat traded details]
+Nyenzo zilizopokelewa kupitia masoko ukiondoa nyenzo zilizotolewa. Salio chanya linamaanisha koloni ilipokea zaidi ya iliyotuma. Angalia uchanganuzi wa nyenzo ili kuona ni nini kilibadilisha mikono.
+[stat traded summary]
+Linganisha uagizaji na usafirishaji wa soko
+[stat buildings details]
+Majengo yaliyokamilika ambayo koloni ilikuwa nayo. Gawanya ili kuona kila aina ya jengo. Angalia ujenzi na hasara pamoja ili kuelezea kwa nini idadi ilipanda au kupungua.
+[stat buildings summary]
+Hesabu majengo yaliyokamilishwa kwa aina
+[stat construction details]
+Kazi ya ujenzi iliyokamilika: majengo mapya, uboreshaji na matengenezo. Ukarabati au uboreshaji unaweza kuongeza kipimo hiki bila kuongeza jengo. Linganisha na idadi ya majengo yaliyokamilika.
+[stat construction summary]
+Fuatilia miradi ya ujenzi iliyokamilika
+[stat buildings lost details]
+Majengo yaliyoharibiwa na maadui au kubomolewa na koloni lenyewe. Linganisha hasara na uharibifu uliochukuliwa na ujenzi mpya ili kuona kama koloni lilikuwa likishambuliwa au kujengwa upya.
+[stat buildings lost summary]
+Hesabu majengo yaliyoharibiwa na kubomolewa
+[stat blocked buildings details]
+Majengo ambayo milango yake ilikuwa imefungwa, hivyo viumbe havikuweza kuingia au kutoka. Angalia kuta, rasilimali au ujenzi uliojaa watu kuzunguka milango wakati hesabu hii inapoongezeka.
+[stat blocked buildings summary]
+Tafuta majengo yenye milango iliyozuiwa
+[stat attack details]
+Alama ya nguvu ya mapigano ya pamoja ya wapiganaji wa koloni: jinsi walivyopiga kwa nguvu na kwa kasi. Linganisha hii na nambari za wapiganaji ili kuhukumu mchango wa mafunzo.
+[stat attack summary]
+Kadiria nguvu ya pamoja ya shujaa
+[stat defence details]
+Alama ya nguvu ya pamoja ya minara ya ulinzi ya koloni. Angalia ramani pia, kwani hata minara yenye nguvu inaweza kuacha baadhi ya njia za kuelekea koloni zikiwa wazi.
+[stat defence summary]
+Kadiria nguvu ya mnara uliounganishwa
+[stat hit points details]
+Sehemu za kugonga za viumbe na majengo yote ya koloni yakiongezwa pamoja. Ukuaji unaweza kuongeza jumla hii hata wakati wa vita, kwa hivyo linganisha na uharibifu uliochukuliwa.
+[stat hit points summary]
+Pima afya kamili katika koloni lote
+[stat damage dealt details]
+Uharibifu ambao koloni ilisababisha kwa viumbe na majengo ya adui. Gawanya ili kuona wapiganaji, uchawi na minara. Linganisha vyanzo ili kuona ni vipi vilivyochangia zaidi wakati wa vita.
+[stat damage dealt summary]
+Pima uharibifu unaosababishwa na maadui
+[stat damage taken details]
+Uharibifu ambao maadui walifanya kwa viumbe na majengo ya koloni. Linganisha muda na vifo vya mapigano, uponyaji na hasara za majengo ili kuona ni mashambulizi gani yalikuwa na athari za kudumu.
+[stat damage taken summary]
+Pima uharibifu uliosababishwa na koloni
+[stat damage traded details]
+Uharibifu ulisababisha uharibifu uliochukuliwa. Zaidi ya sifuri, koloni lilikuwa likishinda mapambano yake. Angalia hasara pia, kwani uharibifu unaweza kutengenezwa au kuponywa baada ya mapigano.
+[stat damage traded summary]
+Linganisha uharibifu ulioshughulikiwa na uliopokelewa
+[stat combat deaths details]
+Vikosi vya koloni hili vimeuawa na maadui. Vigawanye ili kuona wafanyakazi, wapelelezi na wapiganaji tofauti. Tumia uchanganuzi ili kuona kama mapigano yaliwafikia wafanyakazi nyuma ya mstari wa mbele.
+[stat combat deaths summary]
+Hesabu ya viumbe vilivyouawa katika mapigano
+[stat accuracy details]
+Sehemu ya risasi zilizopigwa na minara na wagunduzi wa koloni hilo zilizogonga shabaha yao. Linganisha na uharibifu uliopatikana ili kuhukumu jinsi mashambulizi hayo yalivyokuwa na ufanisi katika mapigano.
+[stat accuracy summary]
+Angalia ni mara ngapi mashambulizi ya masafa yalipigwa
+[stat training details]
+Ziara za viumbe kwenye shule, kambi za jeshi, viwanja vya mbio za magari na mabwawa ya kuogelea ili kujifunza ujuzi. Linganisha hili na ujuzi uliopatikana ili kuona ni kiasi gani mafunzo yaliboresha viumbe vya koloni.
+[stat training summary]
+Hesabu ziara kwenye majengo ya mafunzo
+[stat skills details]
+Ujuzi hupima viumbe vya koloni vilivyopatikana kupitia mafunzo. Linganisha na vizazi na vifo ili kuona kama waajiriwa wapya walikuwa wakipata uzoefu haraka vya kutosha kuchukua nafasi ya viumbe vilivyofunzwa.
+[stat skills summary]
+Hesabu viwango vya ujuzi vilivyopatikana
+[stat growth nearby summary]
+Pima ukuaji wa rasilimali karibu na majengo
+[stat growth map summary]
+Pima ukuaji wa rasilimali katika ramani nzima
+[stat stranded details]
+Viumbe vimefungwa ndani bila mraba wa kuingia. Tafuta njia za kutokea zilizoziba au nafasi zilizofungwa na kuta na rasilimali zinazokua wakati hesabu inapoanza kuongezeka.
+[stat stranded summary]
+Tafuta viumbe vilivyonaswa na vikwazo
+[stat cleared details]
+Rasilimali zilizoondolewa na wafanyakazi katika maeneo ya kusafisha ili kutoa nafasi. Linganisha muda na ujenzi ili kuona wakati wafanyakazi walifungua nafasi kwa majengo mapya au njia zilizosafishwa kupitia vikwazo.
+[stat cleared summary]
+Hesabu rasilimali zilizoondolewa kwa kufuta
+[stat win probability summary]
+Kadiria nafasi ya ushindi ya muungano
+[stat prestige details]
+Heshima ya koloni, inayopatikana na majengo ya kiwango cha juu. Mechi yenye lengo la heshima huisha inapofikiwa. Angalia sharti lililobaki na uongozi juu ya makoloni pinzani.
+[stat prestige summary]
+Fuatilia ufahari unaopatikana kutokana na majengo
+[stat prestige needed summary]
+Angalia ufahari unaohitajika ili kushinda
+[stat prestige lead summary]
+Linganisha ufahari na mpinzani wa karibu zaidi
+[stat school levels summary]
+Fuatilia ujenzi na uboreshaji wa shule
+[stat worker time summary]
+Tazama jinsi wafanyakazi wanavyotumia muda wao
+[stat idle workers summary]
+Pima muda ambao wafanyakazi hutumia bila kufanya kazi
+[stat work by job summary]
+Linganisha kazi za wafanyakazi kwa kujenga
+[stat haul distance details]
+Kwa wastani, mfanyakazi wa kuvuna alikuwa umbali gani kutoka kwa jengo alilokuwa akisambaza, katika viwanja vya ramani katika mstari ulionyooka. Safari ndefu huacha muda mfupi wa kuvuna.
+[stat haul distance summary]
+Pima umbali kutoka maeneo ya kukusanyika
+[stat hauling summary]
+Angalia muda wa usafirishaji unaenda wapi
+[stat eating time summary]
+Pima muda wa kazi unaotumika kutafuta milo
+[stat inn distance summary]
+Pima umbali ambao wafanyakazi wenye njaa husafiri
+[stat warriors summary]
+Hesabu wapiganaji na upate nafasi zao
+[stat warrior level summary]
+Linganisha mafunzo ya wastani ya kushambulia shujaa
+[stat warrior duties summary]
+Angalia wapiganaji gani wanapatikana
+[stat intruders details]
+Idadi ya wapiganaji wa adui waliokuwa ndani ya mraba 16 wa majengo ya koloni. Ambapo makoloni mawili yapo karibu, kila moja huhesabu watetezi wa lingine. Angalia eneo lililo karibu kabla ya kuchukua shambulio.
+[stat intruders summary]
+Hesabu wapiganaji wa adui karibu na nyumbani
+[stat home defence summary]
+Linganisha nguvu ya shujaa karibu na nyumbani
+[stat combat death places summary]
+Tafuta hasara zinazohusiana na kila koloni
+[stat ground movement details]
+Viumbe vya kuishi chini kwa uwiano wa kasi unaokadiriwa. 'Kuogelea mara 2' inamaanisha kuogelea kwa kasi mara mbili zaidi ya kukimbia. Viumbe vya kuruka na visivyoweza kusogea havijajumuishwa. Tumia hii kuhukumu thamani ya mafunzo ya kuogelea kwenye ramani zenye maji.
+[stat ground movement summary]
+Linganisha kasi ya kuogelea na kukimbia
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Nchi ya Bonde la Ufa inahitaji ramani yenye upande mfupi wa angalau vigae 256.

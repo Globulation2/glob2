@@ -7374,5 +7374,1271 @@ Riftna dežela
 Velikost plošče
 [Glacier width]
 Širina ledenika
+[library More info]
+Več informacij
+[library Selected unit]
+Izbrana enota
+[help building inn summary]
+Nahranite lačne enote v restavraciji
+[help building inn details]
+Delavci sem prinašajo pšenico za pripravo obrokov. Restavracije zgradite blizu živahnih delovišč, da lačnim enotam ne bo treba hoditi daleč. Če restavracija ostaja prazna, preverite dodeljene delavce in zaloge pšenice v bližini.
+[help building swarm summary]
+Ustvarite nove enote v porodnišnici
+[help building swarm details]
+Delavci prinašajo hrano v porodnišnico za vzrejo novih delavcev, raziskovalcev in vojakov. Prilagodite razmerje med vrstami enot, če želite več enot določene vrste. Ko kolonija raste, prihranite dovolj pšenice za restavracije.
+[help building hospital summary]
+Zdravljenje ranjenih enot v bolnišnici
+[help building hospital details]
+Ranjene enote potujejo sem, da si opomorejo, preden se vrnejo na dolžnost. Bolnišnice postavite v dosegu bojnih območij in poskrbite, da so vhodi v njih prosti, da lahko ranjeni vojaki vstopijo noter.
+[help building racetrack summary]
+Usposobite enote za hitrejše delovanje
+[help building racetrack details]
+Enote se tukaj urijo za hitrejše premikanje po kopnem. Hitrejši delavci porabijo manj časa za prenašanje zalog po zemljevidu, še posebej, če so viri daleč od stavb, ki jih potrebujejo.
+[help building swimmingpool summary]
+Naučite enote plavati
+[help building swimmingpool details]
+Kopenske enote se tukaj urijo za prečkanje vode. Boljše plavanje odpira poti do otokov in oddaljenih virov. Pred začetkom usposabljanja se prepričajte, da lahko vaše enote dosežejo bazen po kopnem.
+[help building barracks summary]
+Vadite bojevnike za boj
+[help building barracks details]
+Vojaki obiskujejo vojašnice, da bi izboljšali svoje bojne sposobnosti. Usposabljanje jih začasno oddalji od fronte, zato dajte novim rekrutom čas za urjenje, preden jih pošljete v boj.
+[help building school summary]
+Usposabljanje delavcev za gradnjo in nadgradnjo
+[help building school details]
+Delavci se tukaj učijo, da bi izboljšali svoje gradbene spretnosti. Če ima nadgradnja materiale, vendar nima usposobljenih delavcev, preverite raven svoje šole in dajte delavcem čas za usposabljanje.
+[help building defencetower summary]
+Ogenj na bližnje sovražnike
+[help building defencetower details]
+Stolp napada sovražne enote in zgradbe v dosegu. Postavite ga tja, kjer se sovražniki približujejo vaši koloniji, in imejte na voljo delavce za dopolnitev streliva med bojem.
+[help building explorationflag summary]
+Pošljite raziskovalce, da izvidijo območje
+[help building explorationflag details]
+Postavite to zastavo tja, kjer potrebujete vidljivost. Določite, koliko raziskovalcev želite privabiti in kako daleč se lahko premikajo. Zahteva po napadu s kopnega omejuje, kateri raziskovalci se lahko odzovejo.
+[help building warflag summary]
+Zberite bojevnike okoli zastave
+[help building warflag details]
+Postavite vojno zastavo blizu ogrožene stavbe ali sovražnikovega položaja. Izberite, koliko bojevnikov želite privabiti, nato pa prilagodite radij, da jih skoncentrirate ali pokrijete več ozemlja.
+[help building clearingflag summary]
+Počisti izbrane vire okoli zastavice
+[help building clearingflag details]
+Izberite, katere vire naj delavci odstranijo znotraj radija zastave. Uporabite majhen radij v bližini dragocenih zalog, da delavci očistijo gradbišče, hkrati pa pustijo bližnje vire nedotaknjene.
+[help building stonewall summary]
+Zaprite talne poti z zidovi
+[help building stonewall details]
+Zgradite zid, da preusmerite kopenske enote ali zožite dostop do svoje kolonije. Pustite vrzeli za svoje delavce in preverite, ali so vhodi v bližnje stavbe še vedno dostopni.
+[help building market summary]
+Izmenjajte blago z drugimi kolonijami
+[help building market details]
+Tržnice omogočajo kolonijam izmenjavo sadja. Preden začnete trgovati, preverite, kaj ima vaša kolonija na voljo in kaj potrebuje. Materiali, ki jih lahko tržnica obdela, so odvisni od pravil tekmovanja.
+[help unit worker summary]
+Zbirajte zaloge in gradite stavbe
+[help unit worker details]
+Delavci izbirajo delovna mesta med zahtevami za gradnjo in zastavami. Če delo čaka, preverite pot, zahtevano znanje in konkurenčne naloge, preden porodnišnico prosite za več delavcev.
+[help unit warrior summary]
+Branite ozemlje in napadajte sovražnike
+[help unit warrior details]
+Vojaki se borijo proti bližnjim sovražnikom in se odzivajo na vojne zastave. Preden jih pošljete na boj, preverite napadalno usposobljenost in zdravje. Ranjeni vojaki lahko zapustijo fronto, da bi poiskali zdravljenje.
+[help unit explorer summary]
+Izvidniški teren iz zraka
+[help unit explorer details]
+Raziskovalci letijo čez ovire, da odkrijejo zemljevid. Postavite raziskovalno zastavico, da ostanejo blizu določenega območja. Preverite njihove sposobnosti, preden od raziskovalcev zahtevate napad s kopnega.
+[help unit summary]
+Preverite trenutno aktivnost enote
+[help unit details]
+Preverite zdravje, hrano in trenutno nalogo enote, da ugotovite, zakaj je zapustila delo. Enote si same izberejo naloge kot odgovor na zahteve za gradnjo in zastave.
+[help resources summary]
+Preverite preostalo lokalno zalogo
+[help resources details]
+Vsak material prikazuje, koliko ga še ostane in koliko ga ploščica lahko zadrži. Znak za neskončnost pomeni, da ga zbiranje ne izčrpa. Preden razširite proizvodnjo, preverite bližnje zaloge.
+[help counter worker-count summary]
+Bilanca in skupno število delavcev
+[help counter worker-count details]
+Prva številka predstavlja število prostih delavcev minus število še potrebnih delavcev. Negativno število pomeni, da čakajo delovna mesta. Druga številka šteje vse vaše žive delavce.
+[help counter explorer-count summary]
+Prosti raziskovalci in skupno število
+[help counter explorer-count details]
+Prva številka šteje razpoložljive raziskovalce. Druga vključuje že dodeljene raziskovalce. Če noben ni prost, zmanjšajte zahteve pri drugih zastavah ali povečajte proizvodnjo raziskovalcev pri roju.
+[help counter warrior-count summary]
+Prosti vojaki in skupno število
+[help counter warrior-count details]
+Prva številka šteje razpoložljive bojevnike. Druga šteje vse žive bojevnike. Preden zahtevate okrepitve za novo fronto, preverite obstoječe vojne zastave in ranjene enote.
+[help counter prestige summary]
+Sledite prestižu iz naprednih zgradb
+[help counter prestige details]
+Vaše najnaprednejše zgradbe zaslužijo prestiž. V tekmi s ciljem prestiža primerjajte svoj rezultat z drugimi kolonijami in preverite preostalo zahtevo v statistiki.
+[help counter win-chance summary]
+Ocenite svoje možnosti za zmago
+[help counter win-chance details]
+Ta odstotek ocenjuje verjeten izid na podlagi zabeležene statistike tekme. Model ne more videti vaših načrtov ali vsake taktične prednosti. Opazujte, kako se ocena spreminja z razvojem tekme.
+[help counter converted-in summary]
+Štetje enot, ki se pridružujejo vaši koloniji
+[help counter converted-in details]
+Te enote so prešle na stran zvestobe vaši koloniji. Boljši obroki lahko privabijo enote iz drugih kolonij. Primerjajte to število z odhodi, da vidite, ali preobrazbe povečujejo vašo populacijo.
+[help counter converted-out summary]
+Štejte enote, ki zapuščajo vašo kolonijo
+[help counter converted-out details]
+Te enote so prešle v drugo kolonijo. Če število odhodov še naprej narašča, preverite, ali imajo vaše restavracije hrano, ali jih enote lahko dosežejo in kakšno sadje ponujajo druge kolonije.
+[help counter converted-pair summary]
+Primerjajte pridobljene in izgubljene enote
+[help counter converted-pair details]
+Obe številki prikazujeta enote, ki se pridružujejo in odhajajo s spreobrnitvijo. Boljši obroki lahko prepričajo enote, da zamenjajo strani. Preverite svoje restavracije in zaloge sadja, če odhodov je več kot prihodov.
+[help counter rate summary]
+Preverite korake simulacije na sekundo
+[help counter rate details]
+To prikazuje, koliko korakov igra obdela vsako sekundo. Če se hitrost zmanjša, enote in gradnja napredujejo počasneje, tudi če je zaslon še vedno videti gladek.
+[help counter population summary]
+Preštejte vse bivalne enote
+[help counter population details]
+To število vključuje delavce, bojevnike in raziskovalce. Primerjajte ga s številom iskalcev hrane, da vidite, ali lahko vaše restavracije sledijo rastočemu prebivalstvu.
+[help counter buildings summary]
+Preštejte stavbe v svoji koloniji
+[help counter buildings details]
+S tem skupnim zneskom lahko spremljate velikost svojega naselja. Odprite Statistiko za razčlenitev po vrstah stavb in za ogled, kako so se gradnja in izgube spremenile.
+[help counter food summary]
+Primerjajte zaloge hrane z zmogljivostjo
+[help counter food details]
+Prva številka prikazuje zaloge hrane, druga pa, koliko ustreza. Če zaloge ostanejo nizke, medtem ko enote stradajo, preverite zaloge pšenice in dostavne poti.
+[help counter hungry summary]
+Preštejte enote, ki potrebujejo hrano
+[help counter hungry details]
+Lačne enote zapustijo svoje naloge, da bi si našle obroke. Če to število ostane visoko, preverite, ali so vaše restavracije dosegljive, ali imate prostor in ali prejemate dovolj pšenice.
+[help counter hurt summary]
+Število enot, ki potrebujejo zdravljenje
+[help counter hurt details]
+Ranjene enote lahko zapustijo svoje naloge, da si opomorejo. Naraščajoče število med bojem je razlog za preverjanje zmogljivosti bolnišnice in poti nazaj s fronte.
+[help counter attack summary]
+Ocenite bojno moč svojih bojevnikov
+[help counter attack details]
+Ta rezultat združuje moč in hitrost napadov vaših bojevnikov. Primerjajte ga s številom bojevnikov, da vidite, kako usposabljanje prispeva k bojni moči vaše kolonije.
+[help counter defence summary]
+Ocenite ognjeno moč svojih stolpov
+[help counter defence details]
+Ta rezultat združuje ognjeno moč vaših obrambnih stolpov. Preverite tudi njihove položaje in strelivo, saj lahko tudi močni stolpi zaščitijo le cilje v dosegu.
+[help speed summary]
+Spremenite hitrost simulacije
+[help speed details]
+Izberite, kako hitro bo tekma napredovala. Upočasnite, da boste med bojem oddali več ukazov, ali pospešite, medtem ko delavci gradijo. Večja hitrost pusti manj časa za reakcijo.
+[help menu summary]
+Odpri meni tekem
+[help menu details]
+Vrnite se v igro, spremenite nastavitve ali zapustite tekmo od tukaj. Razpoložljive možnosti so odvisne od tega, ali igrate lokalno, igrate na spletu ali gledate posnetek.
+[help objectives summary]
+Preverite cilje scenarija
+[help objectives details]
+Preglejte, kaj morate v scenariju doseči. Če naslednji korak ni jasen, primerjajte cilje z najnovejšimi navodili in preverite, kateri cilji so ostali nedokončani.
+[help alliance summary]
+Preglejte zaveznike in deljene informacije
+[help alliance details]
+Preverite svoj odnos z drugimi ekipami in katere informacije delite. Preden uskladite napad ali delite podrobnosti o svoji koloniji, preglejte nastavitve vida in klepeta.
+[help buildings summary]
+Izberite stavbo za postavitev
+[help buildings details]
+Izberite stavbo in nato na zemljevidu izberite prosto mesto. Preverite bližnje vire in pustite pot, po kateri bodo delavci lahko prišli do lokacije z materiali.
+[help flags summary]
+Usmerjajte enote in označite območja
+[help flags details]
+Postavite zastavice, da privabite enote na lokacijo, ali pobarvajte območja, ki usmerjajo njihovo vedenje. Izberite obstoječo zastavico, da spremenite njene dodelitve in doseg.
+[help statistics summary]
+Primerjajte statistiko kolonij skozi čas
+[help statistics details]
+Izberite mero, da vidite, kako se je vaša kolonija spremenila. Primerjajte povezane trende, kot sta populacija in zaloge hrane, da ugotovite, kdaj se je začelo pomanjkanje.
+[help graphs summary]
+Ogled trendov in prekrivnih slojev zemljevida
+[help graphs details]
+Preverite, kako kolonija napreduje, in vklopite zemljevid, da poiščete težave. Na primer, uporabite zemljevid lakote, da najdete enote daleč od hrane.
+[help tools summary]
+Odpri orodja in statistiko zemljevida
+[help tools details]
+Izberite prekrivni sloj za označevanje težav, pregled statistike kolonije ali pregled sporočil. Držite minizemljevid, da ga povečate, ko potrebujete širši pogled na dogajanje.
+[help event summary]
+Poiščite ta dogodek na zemljevidu
+[help event details]
+Izberite obvestilo, da premaknete kamero na lokacijo dogodka. Ponavljajoči se dogodki se lahko pojavijo skupaj, zato preverite število, ko hkrati prispe več opozoril.
+[help minimap summary]
+Premaknite kamero po zemljevidu
+[help minimap details]
+Izberite lokacijo na mini zemljevidu, da jo poiščete. Uporabite pregled za preskakovanje med kolonijo in oddaljenimi enotami, ne da bi morali vleči miško čez celoten zemljevid.
+[help zoom summary]
+Spremenite merilo zemljevida
+[help zoom details]
+Pomanjšajte sliko, da boste lahko sledili gibanju na več frontah. Povečajte sliko, da si ogledate vhod v natrpano stavbo ali pa postavite zastavo natančno med bližnje enote in vire.
+[help fit summary]
+Preklapljanje med pregledom in dejansko velikostjo
+[help fit details]
+Celoten zemljevid prilagodite razpoložljivemu prostoru, da boste skupaj videli oddaljene kolonije. Za ogled posameznih zgradb in enot preklopite nazaj na običajno merilo.
+[help workers summary]
+Nastavite zahtevano število enot
+[help workers details]
+Tukaj prilagodite, koliko enot naj bi delovalo. Dodeljeno število je lahko manjše, ko so enote zasedene, na poti ali niso na voljo. Zmanjšajte cilj, da sprostite enote za druga dela.
+[help priority summary]
+Izberite, katera delovna mesta najprej dobijo delavce
+[help priority details]
+Višja prioriteta daje tej stavbi prednost, ko se za delavce poteguje več delovnih mest. Zvišajte jo za nujne zaloge ali gradnjo, nato pa jo znižajte, ko pomanjkanje mine.
+[help range summary]
+Nastavite delovni radij zastavice
+[help range details]
+Polmer omejuje, kako daleč se lahko dodeljene enote gibljejo od zastave. Zožite ga, da osredotočite delo na eno mesto, ali pa ga razširite, da pokrijete bližnje cilje.
+[help production summary]
+Prilagodite mešanico novih enot
+[help production details]
+Vsaka številka predstavlja delež proizvodnje roja. Če daste delavcem dvakrat več bojevnikov, dajete prednost dvema delavcema na bojevnika. Če želite izključiti to vrsto, nastavite delež na nič.
+[help clear summary]
+Izberite, katere vire želite odstraniti
+[help clear details]
+Delavci, dodeljeni tej zastavici, odstranijo izbrane materiale znotraj njenega radija. Če morate odstraniti le eno vrsto ovire, pustite dragocene materiale neoznačene.
+[help level summary]
+Zahtevajte minimalno raven usposabljanja
+[help level details]
+Samo enote z vsaj toliko usposabljanja se lahko odzovejo na zastavo. Znižajte zahtevo, če se jih premalo kvalificira, ali pa usposobite več enot, preden jo zvišate.
+[help bombing summary]
+Izberite, kateri raziskovalci lahko odgovorijo
+[help bombing details]
+Dovoli kateremukoli raziskovalcu izvidovanje ali zahtevaj raziskovalce, ki so sposobni napadati kopenske cilje. Če zastava ne privabi nikogar, preveri, ali kateri od razpoložljivih raziskovalcev izpolnjuje zahtevo.
+[help construction summary]
+Upravljajte popravila in nadgradnje
+[help construction details]
+Popravite škodo ali izboljšajte stavbo, ko je akcija na voljo. Preverite okoliški prostor, spretnosti delavcev in zaloge, če delo zastane. Preklic konča trenutni projekt.
+[help destroy summary]
+Upravljajte odstranitev te strukture
+[help destroy details]
+Rušenje odstrani to stavbo ali zastavo in sprosti dodeljene enote. Najprej preverite, kaj je od nje odvisno. Medtem ko je odstranitev v teku, dejanje prekliči ustavi rušenje.
+[help cancel summary]
+Prekliči čakajoče dejanje
+[help cancel details]
+Zavrzite to čakajočo izbiro in se vrnite na prejšnje kontrole. Preden znova začnete isto dejanje, si lahko ogledate zemljevid ali prilagodite svoj načrt.
+[help confirm summary]
+Postavite predogled na zemljevid
+[help confirm details]
+Pred potrditvijo preverite položaj in odtis predogleda. Če je postavitev blokirana, ga premaknite na prosto zemljo in pustite prostor za približevanje enot.
+[help placement summary]
+Izberite, kje boste gradi
+[help placement details]
+Premaknite predogled po praznem terenu, da preverite, kam se bo struktura prilegala. Preden se odločite za lokacijo, si oglejte poti do virov in bližnjih zgradb.
+[help zone 0 summary]
+Enote Mark na tleh naj se izogibajo
+[help zone 0 details]
+Prepovedano območje pobarvajte čez nevarno pot ali območje, ki ga želite ohraniti prosto. Pustite pot okoli njega, da lahko delavci še vedno dosežejo zaloge.
+[help zone 1 summary]
+Označi ozemlje, ki ga bodo vojaki varovali
+[help zone 1 details]
+Pobarvaj pristope, ki jih želiš, da vojaki varujejo. Začni z vhodi in prometnimi potmi v bližini svoje kolonije, nato pa območje prilagajaj, ko tvoje naselje raste.
+[help zone 2 summary]
+Označi vire za čiščenje
+[help zone 2 details]
+Prebarvajte vire, ki blokirajo pot ali gradbišče. Delavci očistijo označeno območje, zato čopič držite stran od zalog, ki jih želite ohraniti.
+[help zone 3 summary]
+Označi zemljišče za kmetovanje
+[help zone 3 details]
+Pobarvajte območje, kjer želite, da delavci kmetujejo. Naj bo blizu kolonije in pustite proste poti do sosednjih stavb, da ga delavci lahko dosežejo.
+[help brush summary]
+Prilagodite način barvanja ozemlja
+[help brush details]
+Izberite velikost čopiča in pobarvajte ali izbrišite oznake tako, da jih povlečete po zemljevidu. V bližini vhodov uporabite majhen čopič, da ohranite pomembne poti odprte.
+[help pan summary]
+Premikanje zemljevida med slikanjem
+[help pan details]
+Vklopite način pomikanja, da povlečete zemljevid, ne da bi spremenili označeno območje. Izklopite ga, ko bo na vidiku naslednji del meje.
+[help undo summary]
+Obrni zadnji poteg čopiča
+[help undo details]
+Razveljavite zadnjo potezo, če je prečkala mejo ali prekrila preveč tal. Pri ponovnem barvanju blizu stavb ali poti poskusite z manjšim čopičem.
+[help done summary]
+Dokončaj označevanje tega območja
+[help done details]
+Pustite čopič in se vrnite na paleto. Oznake, ki ste jih narisali, ostanejo na zemljevidu. Ponovno izberite orodje za območje, da jih razširite ali izbrišete.
+[help normal summary]
+Skrij aktivno prekrivno plast zemljevida
+[help normal details]
+Po preverjanju težave se vrnite na običajne barve zemljevida. Če skrijete prekrivno plast, ohranite ukaze na mestu in olajšate pregled barv terena in enot.
+[help starving summary]
+Poiščite lačne enote na zemljevidu
+[help starving details]
+Poiščite skupine lačnih enot. Če je isto območje vedno označeno, preverite poti do najbližjih restavracij, hrano, ki jo imajo na zalogi, in razpoložljiv prostor.
+[help damaged summary]
+Poiščite poškodovane enote na zemljevidu
+[help damaged details]
+Okoli bojišča poiščite skupine ranjenih enot. Preverite, ali lahko dosežejo bolnišnico in ali so v bližini tega dela zemljevida potrebne dodatne oskrbovalne zmogljivosti.
+[help defense summary]
+Preverite lokalno obrambno pokritost
+[help defense details]
+Označite branjena območja, da poiščete vrzeli okoli svoje kolonije. Preden se odločite, kje boste zgradili še en stolp, primerjajte pokritost s potmi, po katerih lahko uberejo sovražniki.
+[help fertility summary]
+Poiščite rodovitno zemljo na zemljevidu
+[help fertility details]
+S senčenjem primerjajte rastne pogoje na zemljevidu. Preden se odločite, kam boste razširili svojo kolonijo, preverite bližnje vire in razdaljo, ki jo morajo delavci prepotovati.
+[help bars summary]
+Prikaži zdravstvene in prehranske rezerve
+[help bars details]
+Ob enotah prikažite črtice, da boste med spremljanjem dogajanja opazili poškodbe in lakoto. Ko gneča oteži pregled terena, jih spet skrijte.
+[help history summary]
+Preberite prejšnja sporočila o tekmah
+[help history details]
+Preglejte obvestila o klepetu in igri, ki ste jih spregledali med iskanjem drugje. Preverite najnovejše vnose za zahteve zaveznikov ali opozorila o dogodkih v vaši koloniji.
+[help mark summary]
+Pokažite lokacijo zaveznikom
+[help mark details]
+Izberi točko na zemljevidu, da pritegneš pozornost zaveznikov. V klepetu jim razloži, ali potrebuješ okrepitve ali si opazil/a grožnjo.
+[help chat summary]
+Napišite sporočilo drugim igralcem
+[help chat details]
+Odprite polje za sporočila, da se uskladite z drugimi igralci. Preden delite zbirališče ali podrobnosti o svoji koloniji, preverite, kdo lahko prejme vaša sporočila.
+[help replay play summary]
+Nadaljujte z običajnim predvajanjem
+[help replay play details]
+Nadaljujte z gledanjem posnete tekme z normalno hitrostjo. Spremljajte dogajanje, kot se je zgodilo, in ponovno začasno ustavite, ko želite preveriti določeno odločitev.
+[help replay pause summary]
+Začasno ustavi posneto tekmo
+[help replay pause details]
+Predvajanje ustavite v trenutnem trenutku, da si lahko ogledate položaje ali primerjate ekipe. Ko ste pripravljeni ponovno spremljati dogajanje, uporabite Predvajaj.
+[help replay fast-forward summary]
+Hitreje si oglejte posnetek
+[help replay fast-forward details]
+Prehitro predvajajte tihe dele posnetka, da pridete do bitke ali razširitve. Vrnite se na običajno predvajanje, ko želite natančno slediti posameznim gibom.
+[help progress summary]
+Preverite napredek s posnetkom
+[help progress details]
+Primerjajte trenutni položaj z dolžino posnetka. S kontrolniki predvajanja upočasnite ključne dogodke ali pa se pospešite skozi tihe dele.
+[help spectator summary]
+Izberite, kaj želite gledati
+[help spectator details]
+Izberite ekipo, ki ji boste sledili, in se odločite, katere dele zemljevida boste razkrili. Spremenite vidnost zastav in območij, da boste lahko pregledali ukaze za gibanje enot.
+[help spectator fog summary]
+Pokažite meje vida
+[help spectator fog details]
+Vklopite meglo, da vidite, kje izbrana ekipa nima informacij. Izklopite jo za širšo sliko sovražnikovih gibanj in groženj zunaj vidnega polja te ekipe.
+[help spectator vision summary]
+Združite vidna polja ekip
+[help spectator vision details]
+Pokažite, kaj lahko vidijo vse ekipe skupaj. Preklopite nazaj na eno ekipo, da preverite, kaj je vedela, ko so se njene enote premaknile ali se je približal nasprotnik.
+[help spectator areas summary]
+Prikaži označena območja na zemljevidu
+[help spectator areas details]
+Razkrijte naslikane ukaze, da boste razumeli, zakaj se enote izogibajo določenim potem ali se osredotočajo na čiščenje in varovanje območja. Skrijte oznake za neoviran pogled.
+[help spectator flags summary]
+Prikaži zastave na zemljevidu
+[help spectator flags details]
+Prikažite zastave, da vidite, kam so ekipe usmerile svoje enote. Ponovno jih skrijte, da boste lahko sledili gibanju skozi gosto naseljen del zemljevida, ne da bi pri tem prekrili teren.
+[help team summary]
+Sledite perspektivi te ekipe
+[help team details]
+Izberite kolonijo, katere podatke želite pregledati. Z omogočeno meglo in izklopljenim kombiniranim vidom lahko tekmo spremljate z vidnim poljem te ekipe.
+[help message summary]
+Navodila za scenarij razširitve ali prepognitve
+[help message details]
+Odprite celotno sporočilo, da si ogledate trenutna navodila. Zložite ga, ko potrebujete več prostora za ogled zemljevida med izvajanjem naloge.
+[help continue summary]
+Nadaljujte mimo teh navodil
+[help continue details]
+Preden nadaljujete, preberite trenutno sporočilo. Scenarij se lahko nadaljuje, ko ga potrdite, zato si vzemite trenutek in preverite vse lokacije ali cilje, ki jih omenja.
+[help close summary]
+Zapri to ploščo
+[help close details]
+Po pregledu informacij se vrnite na zemljevid. Z zaprtjem plošče ostanejo obstoječi ukazi v veljavi, tako da lahko enote nadaljujejo z nalogami, ki ste jim jih dodelili.
+[help custom summary]
+Nastavite ujemanje po meri
+[help custom details]
+Izberite zemljevid, dodajte nasprotnike in prilagodite pravila, preden se igra začne. Začnite z majhnim zemljevidom in enim samim nasprotnikom, da preizkusite novo strategijo.
+[help campaign summary]
+Igrajte serijo misij
+[help campaign details]
+Izberite kampanjo in odprite razpoložljivo misijo, da si ogledate njene cilje. Po zmagi se vrnite sem, da preverite svoj napredek in izberete naslednji izziv.
+[help load summary]
+Nadaljevanje shranjene igre
+[help load details]
+Izberite shranjeno ujemanje, da nadaljujete od trenutka snemanja. Pred nalaganjem preverite zemljevid in shranite ime, da se vrnete v želeno kolonijo.
+[help tutorial summary]
+Naučite se upravljati kolonijo
+[help tutorial details]
+Delajte po vodenih lekcijah o gradnji, hranjenju enot in dajanju ukazov. Sledite trenutnemu cilju na zemljevidu in uporabite namige lekcije, kadar koli se zataknete.
+[help online summary]
+Igrajte prek interneta
+[help online details]
+Odprite spletno preddverje, da poiščete druge igralce in se pridružite tekmi. Preden se označite kot pripravljeni, preverite zemljevid, ekipe in pravila tekme v sobi.
+[help lan summary]
+Igrajte v lokalnem omrežju
+[help lan details]
+Priredite tekmo ali se ji pridružite v istem lokalnem omrežju. Če se igra prijatelja ne prikaže, preverite, ali sta obe napravi povezani v isto omrežje.
+[help settings summary]
+Prilagodite igro svoji napravi
+[help settings details]
+Spremenite postavitev, velikost besedila, grafiko, zvok in kontrole. Poskusite z večjo velikostjo besedila za težko berljive nalepke ali z dotikalno postavitvijo za večje cilje na majhnem zaslonu.
+[help editor summary]
+Ustvarjanje ali spreminjanje zemljevida
+[help editor details]
+Za oblikovanje terena, razporeditev virov in razporeditev začetnih položajev začnite nov zemljevid ali odprite obstoječega. Preden eksperimentirate s priljubljenim zemljevidom, shranite ločeno kopijo.
+[help credits summary]
+Spoznajte ljudi, ki stojijo za Globulation 2
+[help credits details]
+Prebrskajte zasluge ljudi, ki so prispevali k igri, od programiranja in umetniških del do glasbe in prevodov. Ko končate, se vrnite v glavni meni.
+[help quit summary]
+Tesna globulacija 2
+[help quit details]
+Ko končate z igranjem, zapustite igro. Če želite naslednjič nadaljevati prejšnjo kolonijo, odprite zaslon za nalaganje in izberite shranjevanje, ki ga želite nadaljevati.
+[help report summary]
+Prijavi težavo z igro
+[help report details]
+Opišite, kaj se je zgodilo, kaj ste pričakovali in korake, ki so privedli do težave. Vključite postavitev in napravo, ki ste jo uporabili, če je bil kontrolnik težko dosegljiv.
+[help more summary]
+Poiščite dodatne možnosti menija
+[help more details]
+Odprite preostali del glavnega menija za dodatne načine igranja, orodja za urejanje in povezave do skupnosti. Za glavne možnosti igranja se vrnite na prvo stran.
+[help save summary]
+Shrani trenutno tekmo
+[help save details]
+Na tej točki shranite kopijo tekme, da se boste lahko vrnili pozneje. Izberite posebno ime, da bo na voljo tudi prejšnja shranjena različica.
+[help load replay summary]
+Odpri posnetek tekme
+[help load replay details]
+Izberite ponovitev, da si ogledate tekmo od začetka. S kontrolniki predvajanja lahko začasno ustavite predvajanje pri odločitvi ali preskočite naprej skozi obdobja tišine.
+[help options summary]
+Prilagajanje možnosti med predvajanjem
+[help options details]
+Odprite možnosti tekme, da med igranjem spremenite nastavitve. Za več možnosti glede grafike, postavitve in načina upravljanja igre uporabite celoten zaslon z nastavitvami.
+[help telemetry summary]
+Preglejte odločitve računalniških igralcev
+[help telemetry details]
+Preglejte informacije o tem, kaj počnejo računalniški igralci. Primerjajte njihove prioritete s stavbami in enotami na zemljevidu, da boste razumeli, zakaj so izbrali določeno dejanje.
+[help hive summary]
+Dajte ukaze poveljniku
+[help hive details]
+Opišite nalogo za svojo kolonijo ali preglejte obstoječa trajna naročila. Trajna naročila lahko posamezno začasno ustavite ali prekličete ter spremenite bližnjice poveljnika v Nadzorih.
+[help pause summary]
+Začasna ustavitev ali nadaljevanje dejanja
+[help pause details]
+Prekinite akcijo, da pregledate situacijo, ali nadaljujte, ko ste pripravljeni. V omrežni tekmi preverite razpoložljive premore, preden se zanesete na odmor.
+[help restart summary]
+Začni to lekcijo znova
+[help restart details]
+Vrnite se na začetek trenutne lekcije, da ponovite navodila in ponovno vadite korake. Napredek v trenutnem poskusu bo izgubljen.
+[help leave summary]
+Zapusti trenutno tekmo
+[help leave details]
+Pred odhodom preglejte potrditev. Če želite nadaljevati pozneje, najprej shranite lokalno igro. Drugi igralci lahko nadaljujejo z igranjem, ko zapustite spletno tekmo.
+[help return summary]
+Nazaj na zemljevid
+[help return details]
+Zaprite meni tekme in se vrnite na trenutno igro ali ponovitev. Preverite indikator premora, če ste pričakovali nadaljevanje igre, pa se nič ne premika.
+[help share A summary]
+Ustvarite zavezništvo s to ekipo
+[help share A details]
+Izberi, ali bo tvoja kolonija to ekipo obravnavala kot zaveznika. Preden se zaneseš na sodelovanje, preveri namere druge ekipe in preglej ločene možnosti vizije in klepeta.
+[help share V summary]
+Delite vizijo zemljevida s to ekipo
+[help share V details]
+Dovolite tej ekipi, da vidi, kar vidi vaša kolonija. Skupna vizija pomaga pri usklajevanju napadov in obrambe, lahko pa tudi razkrije položaje vaših enot.
+[help share fV summary]
+Delite informacije o hrani s to ekipo
+[help share fV details]
+Naj si ta ekipa ogleda vaše prehranske objekte, da lahko njihove enote najdejo mesta za prehranjevanje. Preden daste obroke na voljo več obiskovalcem, preverite zaloge pšenice.
+[help share mV summary]
+Delite tržne informacije s to ekipo
+[help share mV details]
+Naj si ta ekipa ogleda vaše trge, da vam pomaga pri organizaciji menjav. Preverite, s katerim blagom želite trgovati in ali lahko delavci dosežejo zadevne trge.
+[help share C summary]
+Vključi to ekipo v klepet
+[help share C details]
+Izberite, ali bo ta ekipa prejemala vaša sporočila. Preden pošljete načrte za napad ali prosite zaveznike, naj branijo določeno lokacijo, preglejte izbrane ekipe.
+[help setting graphics.artwork summary]
+Izberite raven podrobnosti umetniškega dela
+[help setting graphics.artwork details]
+Umetniško delo z višjo ločljivostjo prikazuje več podrobnosti pri povečavi. Izberite izvirno umetniško delo, da zmanjšate obremenitev naprave. Sprememba velja, ko naslednjič odprete igro ali urejevalnik.
+[help setting graphics.artwork.keep summary]
+Ohranite originalno umetniško delo
+[help setting graphics.artwork.keep details]
+Za prihodnje igre uporabite originalne sprite namesto samodejnega poskusa z višjimi podrobnostmi. Izberite to možnost, če je igra po prehodu na originalno umetniško delo postala bolj tekoča.
+[help setting display.mode summary]
+Preklapljanje med oknom in celozaslonskim načinom
+[help setting display.mode details]
+Uporabite okno, da bodo druge aplikacije vidne, ali pa zapolnite zaslon, da bo zemljevidu na voljo več prostora. Če so kontrolniki videti premajhni, prilagodite merilo vmesnika posebej.
+[help setting display.uiscale summary]
+Spremenite velikost celotnega vmesnika
+[help setting display.uiscale details]
+Povečajte merilo, da bodo kontrolniki lažje berljivi in izbirni. Manjša merila pustijo več prostora za zemljevid. Za povečavo samo črk uporabite Velikost besedila.
+[help setting graphics.skins summary]
+Prikaži videz kolonij po meri
+[help setting graphics.skins details]
+Prikažite preobleke kolonij, ki so jih igralci izbrali za svoje enote in zgradbe. Izklopite to možnost v napravi, da uporabite znane klasične umetniške elemente in barve ekip.
+[help setting graphics.clouds summary]
+Prikaži oblake na zemljevidu
+[help setting graphics.clouds details]
+Nad terenom narišite oblake. Izklopite jih za jasnejši pogled na majhne enote in vire. Sence oblakov imajo svojo nastavitev, če jih želite obdržati.
+[help setting graphics.shadows summary]
+Prikaži sence oblakov na terenu
+[help setting graphics.shadows details]
+Prikažite senčne lise na tleh, ko oblaki prehajajo nad vami. Te sence lahko skrijete neodvisno, če zaradi njih so barve zemljevida ali prekrivni sloji težje berljivi.
+[help setting graphics.particles summary]
+Prikaži učinke dima in stavb
+[help setting graphics.particles details]
+Prikažite manjše učinke, kot je dim okoli stavb. Izklopite jih, da zmanjšate vizualno nered v velikih naseljih ali če se prikaz upočasni v bližini prometnih stavb.
+[help setting graphics.magic summary]
+Izberite, kako bodo uroki videti
+[help setting graphics.magic details]
+Polni učinki animirajo magijo med bojem. Izberite preproste učinke, če je animacija moteča ali otežuje sledenje bitkam. Še vedno lahko vidite, kdaj se izvede urok.
+[help setting graphics.torus summary]
+Samodejno preklopi na pogled torusa
+[help setting graphics.torus details]
+Zemljevid se ovije na robovih. Ta pogled pomaga prikazati, kako se nasprotne strani povezujejo, ko pomanjšate. Vaš upodabljalnik mora to podpirati, da izbira začne veljati.
+[help setting display.menutheme summary]
+Spremenite barve menija in preddverja
+[help setting display.menutheme details]
+Izberite barve in ozadje, ki se bodo uporabljala v menijih, sobah za več igralcev in rezultatih. Poskusite z drugo temo, če se oznake zlijejo z ozadjem. Pogovorna okna za ujemanje imajo ločeno temo.
+[help setting display.gametheme summary]
+Spreminjajte barve med igro
+[help setting display.gametheme details]
+Izberite barve za dialoge in tipke na dotik v tekmah in urejevalniku. Poskusite s temo, ki izstopa na terenu, na katerem najpogosteje igrate.
+[help setting graphics.panels summary]
+Izberite trdne ali prosojne plošče
+[help setting graphics.panels details]
+Prosojne plošče omogočajo, da vidite del zemljevida za krmilnimi elementi. Izberite neprozorne plošče, če je zaradi premikajočih se enot ali vzorčastega terena besedilo težko berljivo.
+[help setting display.textsize summary]
+Povečaj besedilo neodvisno od povečave zemljevida
+[help setting display.textsize details]
+Povečajte velikost črk v celotnem vmesniku. Večje besedilo se lahko prelomi v več vrstic, zato bo morda treba nekatere plošče pomikati. Zemljevid ostane v enakem merilu.
+[help setting display.presentation summary]
+Izberite postavitev vmesnika
+[help setting display.presentation details]
+Izberite postavitev, ki ustreza vašemu zaslonu in načinu vnosa. Postavitve na telefonu omogočajo, da so pogosta dejanja na dosegu palca, medtem ko večji zasloni omogočajo, da je več kontrolnikov vidnih ob zemljevidu.
+[help setting graphics.fps summary]
+Nastavite ciljno hitrost sličic
+[help setting graphics.fps details]
+Višje število sličic na sekundo lahko poskrbi za bolj gladko pomikanje in animacijo, vendar porabi več energije. Znižajte ciljno vrednost, da prihranite baterijo. Hitrost igre nadzoruje, kako hitro igra napreduje.
+[help setting graphics.paths summary]
+Spremeni videz črt poti
+[help setting graphics.paths details]
+Neprekinjene črte izstopajo na prometnem terenu. Prosojne črte pustijo večji del zemljevida viden pod njimi, kar je lahko koristno, kadar več poti prečka isto območje.
+[help setting graphics.indicators summary]
+Zgladite robove vrstic napredka
+[help setting graphics.indicators details]
+Zmehčajte premikajoče se robove, ko se indikatorji polnijo ali praznijo. Izklopite glajenje, če želite ostrejše robove pri preverjanju več majhnih stolpcev pri nizki ločljivosti zaslona.
+[help setting graphics.animation summary]
+Animirajte dekorativno umetniško delo vmesnika
+[help setting graphics.animation details]
+Dovoli gibanje v dekorativnih elementih, kot so zmagovalne slike. Izklopi ga za mirujočo sliko po tekmi. Zmanjšano gibanje lahko prav tako izklopi to animacijo.
+[help setting graphics.zoomdetail summary]
+Prilagodi podrobnosti povečavi zemljevida
+[help setting graphics.zoomdetail details]
+Med pomanjševanjem poenostavite enote, teren, cone in kazalnike, da bo pregled berljiv. Povečajte sliko, da boste posamezne enote in bližnje značilnosti videli jasneje.
+[help setting graphics.unitmotion summary]
+Gladko gibanje med koraki igre
+[help setting graphics.unitmotion details]
+Med koraki simulacije narišite vmesne položaje, da se zdi, kot da se enote premikajo neprekinjeno. Izklopite to možnost, če želite videti gibanje v ločenih korakih ali zmanjšati delo z risanjem na počasnejši napravi.
+[help setting graphics.smoothfog summary]
+Postopno zbledevanje sprememb v vidljivosti zemljevida
+[help setting graphics.smoothfog details]
+Teren postopoma zbledi, ko ga enote razkrijejo ali izgubijo izpred oči. Izklopite to možnost za takojšnjo vizualno spremembo, ko se rob raziskanega ozemlja premakne.
+[help setting graphics.renderer summary]
+Izberite, kako igra riše okvirje
+[help setting graphics.renderer details]
+Izberite upodabljalnik, ki ga vaša naprava podpira. Sprememba začne veljati po naslednjem zaključenem okvirju, tako da lahko primerjate videz zemljevida, medtem ko se ujemanje nadaljuje.
+[help setting display.zoomdrag summary]
+Povečava z enim prstom
+[help setting display.zoomdrag details]
+Dvakrat se dotaknite zemljevida in pri drugem dotiku držite prst pritisnjen. Povlecite, da spremenite merilo, nato pa dvignite prst, ko se vam zdi pogled pravi.
+[help setting display.thumb summary]
+Premaknite krmilne elemente proti svoji najljubši roki
+[help setting display.thumb details]
+Izberite spodnji kot, ki je najbližje palcu, ki ga uporabljate za pogosta dejanja. Postavitev telefona združuje kontrolnike na tej strani, da se zmanjša doseganje čez zaslon.
+[help setting audio.mute summary]
+Utišaj glasbo in glasove
+[help setting audio.mute details]
+Izklopite zvok igre, ne da bi pri tem izgubili želene ravni glasnosti. Izklopite zvok, da ponovno slišite prejšnji miks, ali pa ločeno prilagodite glasbo in glas.
+[help setting audio.set summary]
+Izberite glasbo za vsako tekmo
+[help setting audio.set details]
+Izberite zvočni posnetek, ki ga želite poslušati med igranjem. Za raznolikost med tekmami izberite naključni izbor. Razpoložljive možnosti so odvisne od nameščenih glasbenih kompletov.
+[help setting audio.music summary]
+Prilagodite glasnost glasbe
+[help setting audio.music details]
+Zvišajte ali znižajte glasnost zvočnega posnetka neodvisno od glasov. Če je sporočila med tekmo težko slišati, najprej znižajte glasbo in preverite, ali je zvok vklopljen.
+[help setting audio.voice summary]
+Prilagodite glasnost glasu
+[help setting audio.voice details]
+Nastavite glasnost predvajanja glasov glede na zvočni posnetek. Zvišajte to glasnost ali znižajte glasnost glasbe, če je govor med tekmo težko slišati.
+[help setting audio.library summary]
+Upravljanje razpoložljivih glasbenih sklopov
+[help setting audio.library details]
+Brskajte po zvočnih posnetkih, ki so na voljo v tej napravi, namestite dodatne komplete ali uvozite glasbo. Vrnite se v nastavitve glasbe, da izberete, kateri komplet se predvaja med tekmo.
+[help setting gameplay.gradientBackend summary]
+Izberite, kje poteka iskanje poti
+[help setting gameplay.gradientBackend details]
+Izberite procesor, ki izračunava zemljevide za iskanje poti enot. Nepodprta opravila prevzame osrednji procesor (CPU). Sprememba začne veljati ob naslednjem koraku simulacije.
+[help setting gameplay.gradientAlgorithm summary]
+Izberite način izračuna poti
+[help setting gameplay.gradientAlgorithm details]
+Izberite metodo za izračun razdalj na zemljevidu. Vsaka metoda ustvari isto polje za enote, ki jim sledijo, čeprav se čas izračuna lahko razlikuje glede na napravo.
+[help setting gameplay.speed summary]
+Izberite privzeto hitrost igre
+[help setting gameplay.speed details]
+Nastavite hitrost napredovanja časa simulacije. Izberite počasnejši tempo med učenjem kontrol ali hitrejši, da skrajšate čakanje na gradnjo in usposabljanje enot.
+[help setting gameplay.autosave summary]
+Samodejno shranite svoj napredek
+[help setting gameplay.autosave details]
+Nedavno kopijo igre shranite približno enkrat na minuto. Če želite pozneje znova pregledati določen trenutek, ustvarite ločeno poimenovano shranjevanje.
+[help setting player.name summary]
+Izberite svoje vidno ime igralca
+[help setting player.name details]
+Vnesite ime, ki ga morajo videti drugi igralci. Pritisnite Enter ali zapustite polje, da takoj shranite. Med urejanjem pritisnite Escape, da obnovite prejšnje ime.
+[help setting player.language summary]
+Izberite jezik vmesnika
+[help setting player.language details]
+Izberite jezik, ki se uporablja za menije, upravljanje in pomoč v igri. Kjer prevoda še vedno ni, boste morda videli angleško besedilo.
+[help setting controls.cursor summary]
+Uporabite kazalec miške v igri
+[help setting controls.cursor details]
+Med igranjem prikažite kazalec Globulation 2. Izklopite to možnost, če vam je ljubši sistemski kazalec ali če vam je lažje slediti na zemljevidu.
+[help setting controls.wheel summary]
+Pomikanje po menijih s kolescem
+[help setting controls.wheel details]
+Omogočite pomikanje s kolescem za dolge menije in sezname nastavitev. Kolo še naprej povečuje zemljevid v igri in urejevalniku ne glede na to nastavitev.
+[help setting buildings.remember summary]
+Med igrami nosite izbire nalog
+[help setting buildings.remember details]
+Zapomnite si, koliko enot dodelite stavbam med tekmami. To možnost izklopite, če želite po spremembi dodelitve za določen zemljevid začeti znova.
+[help setting hive.enabled summary]
+Omogoči bližnjice za ukaze poveljnika
+[help setting hive.enabled details]
+Uporabite bližnjice na tipkovnici, da poveljniku dodelite nalogo ali ustavite njegovo delo, ne da bi odprli meni. Če obstaja konflikt med drugimi bližnjicami, preverite povezave v razdelku Kontrolniki.
+[help setting hive.supervision summary]
+Dovoli nadaljnje ukrepanje za nova naročila
+[help setting hive.supervision details]
+Naj poveljnik preveri nova trajna naročila in po potrebi ukrepa. Za nadaljnje ukrepe se uporabljajo krediti. Že nameščena naročila se lahko izvajajo brez nadaljnjih kreditov.
+[help setting mcp.enabled summary]
+Dovoli povezave s strežnikom MCP
+[help setting mcp.enabled details]
+Omogočite ta vmesnik, če želite, da združljiv odjemalec komunicira z igro. Preverite nastavitve povezave in ga pustite izklopljenega, če nimate odjemalca za povezavo.
+[help setting mcp.port summary]
+Nastavite vrata za povezavo strežnika
+[help setting mcp.port details]
+Izberite vrata, prek katerih se bo odjemalec MCP povezal z igro. V odjemalcu nastavite isto številko. Če so vrata že zasedena, izberite druga.
+[help setting privacy.crashReports summary]
+Samodejno pošiljanje poročil o zrušitvah
+[help setting privacy.crashReports details]
+Izberite, ali želite po sesutju samodejno poslati diagnostično poročilo. Preden to omogočite, preglejte podatke o poročilu, če želite vedeti, katere podrobnosti so vključene.
+[help assignment summary]
+Nastavite začetno zahtevo za enoto
+[help assignment details]
+Izberite število enot, ki jih mora zahtevati nova stavba ali zastava te vrste. Gradbišča in dokončane stavbe imajo lahko različne potrebe, zato preverite izbrano fazo.
+[help radius summary]
+Nastavite začetni polmer zastavice
+[help radius details]
+Ko prvič postavite to vrsto zastave, izberite, kako daleč se lahko enote premikajo. Posamezno zastavo lahko med igro prilagodite terenu.
+[help binding summary]
+Uredi to bližnjico na tipkovnici
+[help binding details]
+Izberite kombinacijo tipk za to dejanje. Preverite, ali jo že uporablja drug ukaz, in poskusite novo bližnjico v igri ali urejevalniku, kjer se dejanje uporablja.
+[help rule victory summary]
+Izberite, kako bo kolonija zmagala
+[help rule victory details]
+Dovolite koloniji, da zmaga z zaslužkom prestiža ali pa zahtevate osvojitev. Izbira osvajanja odstrani pogoj zmage zaradi prestiža, vendar se scenarij še vedno lahko konča po svojem lastnem scenariju.
+[help rule timeLimit summary]
+Določite si rok za zmago
+[help rule timeLimit details]
+Izberite, kako dolgo lahko igra traja. Ko časovnik poteče, zmaga kolonija z najvišjim prestižem. Izklopite časovnik, če želite igrati brez roka.
+[help rule winProbability summary]
+Predčasno končati odločilno tekmo
+[help rule winProbability details]
+Izberite prag zaupanja za zaključek igre na podlagi predvidenega rezultata. Višji prag zahteva močnejšo napoved. Izklopite ga, da se tekma odigra.
+[help rule alliancesChange summary]
+Dovoli spremembo zavezništev
+[help rule alliancesChange details]
+Med igro omogočite diplomacijo, da lahko kolonije zamenjajo strani ali sklenejo nova zavezništva. Izklopite jo, da ekipe ostanejo takšne, kot so bile na začetku.
+[help rule speed summary]
+Nastavite tempo igre
+[help rule speed details]
+Spremenite hitrost celotne simulacije, vključno z gibanjem, gradnjo in bojem. Počasnejša hitrost daje igralcem več časa za reakcijo, ko se hkrati zgodi več dogodkov.
+[help rule revealTerrain summary]
+Prikaži teren od začetka
+[help rule revealTerrain details]
+Ko se igra začne, vsem omogočite pregled terena. Igralci lahko takoj načrtujejo poti, vendar morajo še vedno izvidovati, da bi našli skrite sovražne enote.
+[help rule workers summary]
+Izberite začetno delovno silo
+[help rule workers details]
+Na ustvarjenem zemljevidu določite, s koliko delavci se vsaka kolonija začne. Dodatni delavci pospešijo zgodnjo širitev in povečajo število ust, ki jih je treba nahraniti.
+[help rule unitLevel summary]
+Določi raven usposabljanja začetnih enot
+[help rule unitLevel details]
+Dajte enotam na ustvarjenem zemljevidu prednost pri urjenju. Višje ravni jim omogočajo prejšnjo uporabo naprednih veščin. Vnaprej pripravljeni zemljevidi ohranijo svoje začetne enote.
+[help rule stockpile summary]
+Dajte ekipam dodatne začetne potrebščine
+[help rule stockpile details]
+Ko se tekma začne, dodajte vire v skupni nabor virov vsake ekipe. Večja zaloga daje kolonijam več zalog, ki jih lahko uporabljajo, medtem ko vzpostavljajo lastno proizvodnjo.
+[help rule regrowth summary]
+Prilagodite hitrost vrnitve virov
+[help rule regrowth details]
+Izberite, kako hitro se pridobljeni viri vračajo in širijo. Počasnejša rast otežuje izčrpavanje bližnjih zalog in lahko delavce prisili, da potujejo dlje po materiale.
+[help rule instantConstruction summary]
+Takojšnja dokončanja gradbišč
+[help rule instantConstruction details]
+Preskočite običajno čakanje, da delavci pripeljejo materiale na gradbišča. Stavbe so takoj končane, tako da se lahko igralci hitro širijo in preusmerijo delavce na druga dela.
+[help rule hunger summary]
+Zahtevajte enote za iskanje obrokov
+[help rule hunger details]
+Ko je vklopljena lakota, morajo enote zapustiti službo, da bi jedle, in potrebujejo zanesljivo zalogo hrane. Izklopite jo, da vadite druge dele upravljanja kolonije.
+[help rule combat summary]
+Dovolite ekipam, da se borijo
+[help rule combat details]
+Naj nasprotne ekipe napadajo druga drugo. Izklopite boj za mirno igro, medtem ko vadite gradnjo in upravljanje virov. Druge nastavitve boja potem nimajo učinka.
+[help rule glassCannon summary]
+Zamenjajte vzdržljivost za močnejše napade
+[help rule glassCannon details]
+Enote povzročijo več škode, vendar imajo manj točk zadetkov in manj oklepa. Bitke se lahko hitro končajo, zato sta pozicioniranje in čas prihoda okrepitev še posebej pomembna.
+[help rule buildingStrength summary]
+Prilagodite, koliko škode prenesejo stavbe
+[help rule buildingStrength details]
+Povečajte točke zadetkov stavb, da boste branilcem dali več časa za odziv na napade. Močnejše stavbe napadalci potrebujejo tudi dlje časa, da jih porušijo.
+[help rule woundedRetreat summary]
+Naj poškodovane enote poiščejo zdravljenje
+[help rule woundedRetreat details]
+Ranjenim enotam omogočite umik na zdravljenje, dokler imajo še preostalo zdravje. Ko je umik onemogočen, lahko enote ostanejo v boju, dokler niso ubite.
+[help rule unitsCanDie summary]
+Izberite, ali lahko enote umrejo
+[help rule unitsCanDie details]
+Običajno enote umrejo, ko njihovo zdravje pade na nič. Izklopite to možnost, da ostanejo žive na eni točki zadetka, tudi če bi sicer utrpele smrtno škodo.
+[help rule unitTraining summary]
+Omogoči usposabljanje in nadgradnje stavb
+[help rule unitTraining details]
+Omogočite enotam, da pridobivajo ravni v vadbenih stavbah, in koloniji omogočite nadgradnjo svojih stavb. Če je ta možnost izklopljena, je mogoče stavbe po poškodbah še vedno popravljati.
+[help setup map summary]
+Izberite ali ustvarite zemljevid
+[help setup map details]
+Izberite obstoječi zemljevid ali ustvarite novega z generatorjem. Preden izberete igralce, si oglejte predogled začetnih položajev, bližnjih virov in poti med kolonijami.
+[help setup players summary]
+Razporedi igralce in ekipe
+[help setup players details]
+Izberite, kdo bo igral in katere kolonije začnejo skupaj. Preden preidete na pravila za to tekmo, preverite število nasprotnikov in njihovih ekip.
+[help setup rules summary]
+Izberite pravila za to tekmo
+[help setup rules details]
+Začnite s pravili, nato prilagodite posamezne možnosti, da spremenite pogoje zmage, gospodarstvo ali boj. Pred začetkom preglejte morebitne razlike od prvotnega pravil.
+[help quality summary]
+Primerjajte začetne položaje za pravičnost
+[help quality details]
+Odprite razčlenitev začetnih pogojev, da si ogledate, kako se ustvarjeni zemljevid primerja med kolonijami. Preden se odločite, ali boste ustvarili nov zemljevid, preverite razlike med začetki.
+[help strategy summary]
+Preglejte strategijo tega računalniškega nasprotnika
+[help strategy details]
+Preberite, kako izbrani računalniški igralec pristopi k tekmi. Uporabite njegove prednosti in prioritete, da izberete primernega nasprotnika ali pa soigralcem dodelite različne vloge v igri.
+[help reset summary]
+Obnovi prvotno vrednost pravila
+[help reset details]
+Razveljavite spremembo tega pravila in uporabite vrednost, ki jo je zagotovil izbrani nabor pravil. Druga pravila, ki ste jih spremenili, ohranijo trenutne vrednosti za to tekmo.
+[help editor menu summary]
+Odprite meni urejevalnika zemljevidov
+[help editor menu details]
+Za upravljanje zemljevida odprite glavne ukaze urejevalnika ali zapustite urejevalnik. Preden odprete drug zemljevid ali končate sejo urejanja, shranite svoje delo.
+[help editor terrain summary]
+Oblikujte zemljo in vodo
+[help editor terrain details]
+Izberite čopič za teren in pobarvajte na zemljevidu, da spremenite teren. Preden postavite začetne položaje in vire, preverite, kje lahko enote hodijo ali plavajo.
+[help editor resources summary]
+Postavite vire na primeren teren
+[help editor resources details]
+Pred barvanjem izberite material in preverite, kateri teren ga podpira. Vsaki začetni koloniji omogočite dostop do zalog in pustite poti, da jih lahko delavci dosežejo.
+[help editor buildings summary]
+Postavite stavbe za ekipo
+[help editor buildings details]
+Izberite ekipo, ki naj bi bila lastnica stavbe, nato pa izberite stavbo in prosto lokacijo. Preden dodate bližnje ovire, preverite, ali lahko enote dosežejo vhod.
+[help editor flags summary]
+Postavite zastave in enote
+[help editor flags details]
+Najprej izberite ekipo, nato pa zastavo ali enoto, ki jo želite postaviti. Preden v isto skupino dodate več predmetov, preverite barvo ekipe na zemljevidu.
+[help editor teams summary]
+Upravljajte ekipe na zemljevidu
+[help editor teams details]
+Izberite ekipo, katere objekte želite urediti ali spremeniti ekipe, ki so na voljo na zemljevidu. Po dodajanju ali odstranjevanju ekipe preverite začetne položaje.
+[help editor team summary]
+Izberite, kdo je lastnik novih predmetov
+[help editor team details]
+Izberite ekipo, ki jo boste uporabili pri postavljanju enot, zgradb in zastav. Pred barvanjem preverite aktivno barvo, da novi predmeti pripadajo koloniji, ki jo nameravate postaviti.
+[help editor shape summary]
+Izberite odtis čopiča
+[help editor shape details]
+Izberite obliko in velikost območja, na katerega vpliva vsaka poteza. Za odprt teren uporabite širok čopič, blizu podrobnih meja pa majhnega.
+[help editor rename summary]
+Poimenujte izbrano območje zemljevida
+[help editor rename details]
+Temu oštevilčenemu območju dajte ime, ki opisuje njegov namen. Najprej preverite številko območja, da boste lahko med urejanjem scenarija ponovno našli isto regijo.
+[help editor refresh summary]
+Preračunajte prikaz plodnosti
+[help editor refresh details]
+Osvežite podatke o rodovitnosti po spremembi zemljevida. Preden postavite več virov ali terena, uporabite posodobljen pogled za primerjavo rastnih razmer okoli začetnih položajev.
+[help editor experiment summary]
+Omogočanje eksperimentalne funkcije urejanja
+[help editor experiment details]
+Preden omogočite zahtevani poskus za ta zemljevid, ga preglejte. Ko so povezana orodja na voljo, lahko uporabite funkcije, ki jih običajni zemljevidi morda ne omogočajo.
+[help account summary]
+Odprite možnosti spletnega računa
+[help account details]
+Preden se pridružiš tekmi, preveri, kateri račun uporabljaš. Če želiš pregledati svoj profil ali spremeniti način prijave, odpri razpoložljiva dejanja računa.
+[help match page summary]
+Odprite stran tekme na spletu
+[help match page details]
+Oglejte si spletni zapis te tekme v brskalniku. Najprej preverite datum in igralce v seznamu zgodovine, da odprete želeno tekmo.
+[help back summary]
+Vrnitev na prejšnji zaslon
+[help back details]
+Vrnite se en korak nazaj, da pregledate prejšnjo izbiro ali se vrnete na seznam, s katerega ste prišli. Preden zapustite trenutni zaslon, preverite morebitne nedokončane spremembe.
+[help refresh summary]
+Pridobite najnovejše informacije na spletu
+[help refresh details]
+Zahtevajte posodobljen seznam prek spletne storitve. To uporabite, če manjka soba ali nedavni rezultat, nato pa preverite svojo povezavo, če seznam ostane nespremenjen.
+[help like summary]
+Označi zemljevid, ki ti je všeč
+[help like details]
+Prijavite se z računom, če želite všečkati zemljevid skupnosti. Vaš glas pomaga drugim igralcem najti priljubljene zemljevide. Za spremembo izbire ponovno uporabite srček.
+[help room kick summary]
+Odstranite igralca iz sobe
+[help room kick details]
+Preden nekoga odstranite iz preddverja, preverite sedež in ime igralca. Preden začnete tekmo z drugimi igralci, preglejte preostale ekipe in proste sedeže.
+[help room seat summary]
+Možnosti ocenjevanja za ta sedež
+[help room seat details]
+Odprite kontrole za to mesto v tekmi. Razpoložljiva dejanja so odvisna od tega, kdo ga zaseda in ali ste gostitelj ali se pridružujete sobi.
+[help send summary]
+Pošljite sporočilo v sobo
+[help send details]
+Objavite vneseno besedilo, da ga lahko preberejo tudi drugi igralci v sobi. Pred pošiljanjem preverite sporočilo in v klepet v sobi ne vključujte zasebnih podatkov.
+[help room leave summary]
+Zapustite sobo za več igralcev
+[help room leave details]
+Pred začetkom igre zapustite preddverje. Če še vedno želite igrati s to skupino, shranite povabilo ali podrobnosti sobe, da jo boste lahko spet našli.
+[help room start summary]
+Začni tekmo za vse
+[help room start details]
+Začni igro s trenutnim zemljevidom, ekipami in pravili. Če gumb ni na voljo, preveri stanje sobe in počakaj, da so drugi igralci pripravljeni.
+[help ready summary]
+Signaliziraj, da si pripravljen/a
+[help ready details]
+Preden se označite kot pripravljen, preglejte svoj sedež, ekipo in pravila tekme. Če se kaj spremeni, počistite svoj status pripravljenosti, medtem ko preverjate novo postavitev.
+[help find summary]
+Iskanje združljivega ujemanja
+[help find details]
+Pridružite se čakalni vrsti za izbrani način. Spremljajte stanje iskanja in bodite pripravljeni odgovoriti, ko storitev najde ujemanje za vas.
+[help stop search summary]
+Zapustite čakalno vrsto za iskanje partnerjev
+[help stop search details]
+Nehajte iskati ujemanje v tej čakalni vrsti. Ko boste pripravljeni na igro, si lahko ogledate razpoložljive načine igre in začnete novo iskanje.
+[help accept summary]
+Sprejmi predlagano ujemanje
+[help accept details]
+Preden se izteče odzivni čas, potrdite, da lahko igrate. Igra se lahko nadaljuje, ko zahtevani igralci sprejmejo zahtevo, zato ostanite na voljo, medtem ko se vsi odzovejo.
+[help decline summary]
+Zavrni predlagano ujemanje
+[help decline details]
+Izberite to možnost, če ne morete igrati najdene tekme. Drugi igralci lahko nadaljujejo, ne da bi čakali, da se izteče vaš odzivni čas.
+[help destination summary]
+Poiščite cilj lekcije
+[help destination details]
+Premaknite kamero na lokacijo, ki jo označuje trenutna lekcija. To uporabite, ko po raziskovanju drugega dela zemljevida izgubite sled cilja.
+[help hint summary]
+Prikaži namig za ta korak
+[help hint details]
+Če niste prepričani, kako nadaljevati, razširite navodila za trenutno nalogo. Preberite dodatna navodila in se vrnite na zemljevid, da poskusite naslednje dejanje.
+[help mission summary]
+Začni izbrano misijo kampanje
+[help mission details]
+Preverite ime misije in cilje, nato pa zaženite scenarij. Po igranju se vrnite na zaslon kampanje, da si ogledate svoj napredek in izberete drugo razpoložljivo misijo.
+[help launch summary]
+Uporabi trenutno nastavitev tekme
+[help launch details]
+Preden nadaljujete s temi možnostmi, še enkrat preverite zemljevid, igralce in pravila. Če je dejanje onemogočeno, preglejte sporočilo, ki pojasnjuje, kateri pogoj za nastavitev ostaja neizpolnjen.
+[help community summary]
+Obiščite skupnost igralcev
+[help community details]
+Odprite informacije o skupnosti, da poiščete druge igralce, postavite vprašanja ali razpravljate o strategiji. Preden sledite povezavi do storitve zunaj igre, preglejte cilj.
+[help privacy summary]
+Preberite pravilnik o zasebnosti igre
+[help privacy details]
+Odprite pravilnik o zasebnosti za to izdajo v brskalniku. Preden se odločite, katere spletne funkcije ali možnosti poročanja boste uporabili, preglejte, kako se ravna z informacijami.
+[help setup next summary]
+Nadaljujte z naslednjim korakom nastavitve
+[help setup next details]
+Obdržite trenutne izbire in nadaljujte z naslednjim delom nastavitve tekme. Za pregled ali spremembo se lahko vrnete na prejšnji korak.
+[help campaign load summary]
+Nadaljevanje tekoče kampanje
+[help campaign load details]
+Izberite kampanjo, ki ste jo že začeli, da pregledate opravljene misije in vidite, kaj je na voljo naprej. Na zaslonu kampanje izberite misijo, da jo zaženete.
+[help editor zones summary]
+Naročila za barvanje za izbrano ekipo
+[help editor zones details]
+Na začetku igre izberite cono in pobarvajte območje, ki ga mora pokrivati. Preverite izbrano ekipo in pustite poti odprte okoli ovir.
+[help editor areas summary]
+Označi območje za scenarij
+[help editor areas details]
+Izberite številko območja in ga narišite na zemljevidu. Območju dajte opisno ime, da ga boste lažje prepoznali pri delu na dogodkih v scenariju.
+[help editor tools summary]
+Izberite orodje za urejanje
+[help editor tools details]
+Izberite orodje za spremembo zemljevida, nato pa pred uporabo preverite njegov odtis in izbrano ekipo. Pred obsežnejšimi spremembami shranite kopijo.
+[help setting buildings.tab.0 summary]
+Določite osebje za dokončane stavbe
+[help setting buildings.tab.0 details]
+Izberite število enot, ki jih morajo stavbe zahtevati po končani gradnji. Primerjajte ravni stavbe, da se odločite, ali boste po nadgradnjah dodelili več delavcev.
+[help setting buildings.tab.1 summary]
+Določite osebje za novogradnje
+[help setting buildings.tab.1 details]
+Izberite, koliko delavcev novo spletno mesto zahteva med gradnjo. Uporabite manjši cilj, če pogosto začnete več projektov hkrati.
+[help setting buildings.tab.2 summary]
+Določite osebje za nadgradnje
+[help setting buildings.tab.2 details]
+Izberite, koliko delavcev želite zahtevati med izboljševanjem obstoječe stavbe. Dokončana stavba lahko po koncu dela uporabi drug cilj.
+[help setting buildings.tab.3 summary]
+Določite dodelitve za nove zastavice
+[help setting buildings.tab.3 details]
+Izberite število enot in polmer, s katerim naj se vsaka zastava začne. Zastavo lahko še vedno prilagodite, ko jo postavite na zemljevid.
+[help motion summary]
+Zmanjšajte gibanje v vmesniku
+[help motion details]
+Omejite učinke gibanja, če se vam animirani prehodi ali pomikanje zdijo neprijetni. Najprej poskusite to, nato pa prilagodite, kako se seznami in zemljevid premikajo, ko dvignete prst.
+[help setting controls.momentum summary]
+Prilagodi, kako daleč se seznami premikajo
+[help setting controls.momentum details]
+Povečajte zagon, da se po potegu premaknete dlje po dolgem seznamu. Zmanjšajte ga za natančno pomikanje ali ga nastavite na nič, da se pomikanje ustavi, ko dvignete prst.
+[help setting controls.bounce summary]
+Prilagodi gibanje na robovih seznama
+[help setting controls.bounce details]
+Izberite, koliko se seznam premakne čez svoj konec, preden se umiri. Znižajte vrednost, če se vam gibanje zdi moteče, ali pa jo nastavite na nič, da onemogočite odbijanje.
+[help setting controls.mapmomentum summary]
+Prilagodite, kako daleč naj zemljevid drsi
+[help setting controls.mapmomentum details]
+Povečajte zagon za premagovanje velikih razdalj po potegu. Zmanjšajte ga za natančno pozicioniranje ali pa ga nastavite na nič, da ustavite kamero, ko dvignete prst.
+[help setting controls.edgefullscreen summary]
+Pomikanje po robovih celotnega zaslona
+[help setting controls.edgefullscreen details]
+Za pomikanje po zemljevidu v celozaslonskem načinu premaknite kazalec na rob zaslona. To možnost izklopite, če se s seganjem po kontrolnih elementih pogosto po nesreči premaknete.
+[help setting controls.edgewindowed summary]
+Pomikanje po robovih okna
+[help setting controls.edgewindowed details]
+Za pomikanje po zemljevidu premaknite kazalec na rob igralnega okna. To možnost izklopite, če preklapljanje med okni pogosto nenamerno premakne kamero.
+[help setting keys.restore summary]
+Obnovite prvotne bližnjice na tipkovnici
+[help setting keys.restore details]
+Preglejte potrditev, da boste prilagojene bližnjice zamenjali s privzetimi nastavitvami za izbrane kontrole. Najprej preverite, ali urejate igro ali urejevalnik zemljevidov.
+[help setting conflict.replace summary]
+Zamenjajte bližnjice s temi tipkami
+[help setting conflict.replace details]
+Shranite to vezavo in zamenjajte nasprotujoče si povezave, navedene tukaj. Najprej preglejte dejanja, na katera to vpliva, da boste vedeli, kateri ukazi bodo potrebovali drugačno bližnjico.
+[help setting binding.advanced summary]
+Prikaži napredne možnosti bližnjic
+[help setting binding.advanced details]
+Izberite, ali se ukaz izvede, ko pritisnete tipko ali ko jo spustite. Urejate lahko tudi posamezne korake v zaporedju tipk.
+[help setting binding.addkey summary]
+Razširi to zaporedje bližnjic
+[help setting binding.addkey details]
+Na konec zaporedja dodajte še eno tipko. Tipke pritisnite v prikazanem vrstnem redu pri uporabi bližnjice. Odstranite dodaten korak, če želite krajši ukaz.
+[help setting binding.escape summary]
+V tej bližnjici uporabite Escape
+[help setting binding.escape details]
+Dodelite tipko Escape tipki, ki jo trenutno urejate. Ta gumb uporabite, ko želite z neposrednim pritiskom tipke Escape zapreti urejevalnik ali preklicati trenutno zajemanje tipke.
+[help setting binding.save summary]
+Shrani to bližnjico na tipkovnici
+[help setting binding.save details]
+Za izbrani ukaz obdržite prikazano zaporedje tipk. Če je v konfliktu z drugo bližnjico, preglejte zadevne ukaze, preden se odločite, ali jih boste zamenjali.
+[help setting binding.delete summary]
+Odstrani to bližnjico na tipkovnici
+[help setting binding.delete details]
+Odstranite to vezavo iz izbranega ukaza. Druge vezave za isti ukaz ostanejo na voljo. Novo zaporedje lahko dodate pozneje s seznama kontrolnikov.
+[help trigger summary]
+Zažene se ob pritisku ali sprostitvi
+[help trigger details]
+Izberite, kateri del pritiska tipke šteje za ta korak. Pritisk se odzove takoj, ko pritisnete tipko. Spuščanje počaka, dokler ne dvignete prsta.
+[help controller summary]
+Izberite, kdo nadzoruje to kolonijo
+[help controller details]
+Koloniji dodelite človeka, računalnik ali oboje ali pa njeno mesto zaprite. Skupni nadzor potrebuje prostor za dodatnega upravljavca znotraj omejitve tekme.
+[help teams summary]
+Izberite začetna zavezništva
+[help teams details]
+Kolonije postavite v isto ekipo, da začnejo kot zavezniki. Preverite številke ekip po spremembi celotne postavitve, še posebej, če želite, da več nasprotnikov sodeluje.
+[help ai summary]
+Izberite računalniški predvajalnik
+[help ai details]
+Izberite strategijo, s katero boste nadzorovali to kolonijo. Odprite gumb z informacijami poleg izbire, da vidite, kako računalnik igra in kaj lahko od njega pričakujete.
+[help all ai summary]
+Določite eno strategijo za računalniške igralce
+[help all ai details]
+Spremenite strategijo za vsako aktivno kolonijo z računalniškim nadzorom, vključno z deljenimi kolonijami. Posameznim kolonijam lahko še vedno dodelite različne strategije z uporabo spodnjih možnosti.
+[help landscape summary]
+Izberite generator krajine
+[help landscape details]
+Izberite metodo oblikovanja zemljevida. Različne pokrajine ponujajo različne možnosti upravljanja terena in virov. Po preklopu si oglejte predogled, da vidite, kako se spreminjajo začetni položaji.
+[help generator width summary]
+Nastavitev vodoravne velikosti zemljevida
+[help generator width details]
+Izberite, koliko ploščic naj zemljevid pokriva od ene strani do druge. Širši zemljevid daje kolonijam več prostora za širjenje in lahko poveča razdalje potovanja.
+[help generator height summary]
+Nastavite navpično velikost zemljevida
+[help generator height details]
+Izberite, koliko ploščic naj zemljevid obsega od zgoraj navzdol. To primerjajte s širino, da ustvarite kvadratni zemljevid ali daljši odsek ozemlja.
+[help generator teams summary]
+Določite število kolonij
+[help generator teams details]
+Izberite, koliko kolonij naj bo na ustvarjenem zemljevidu. Večje število pusti manj prostora na kolonijo na istem zemljevidu. Igralce in zavezništva dodelite v naslednjem zavihku.
+[help generator reset summary]
+Obnovi privzete nastavitve ležečega prikaza
+[help generator reset details]
+Vrnite parametre tega generatorja na njihove začetne vrednosti. To uporabite za okrevanje po kombinaciji, ki ustvari neprimeren zemljevid, preden prilagodite eno nastavitev naenkrat.
+[help generator random summary]
+Poskusite z drugačno konfiguracijo ležeče postavitve
+[help generator random details]
+Izberite nove vrednosti parametrov za to pokrajino in preverite nastali predogled. Preden rezultat uporabite za ujemanje, preglejte velikost zemljevida in začetne položaje.
+[help generator parameter summary]
+Prilagodite ustvarjeno pokrajino
+[help generator parameter details]
+Spremenite to vrednost, da ustvarite nov predogled z izbrano pokrajino. Poskusite z eno prilagoditvijo naenkrat in primerjajte teren in vire v bližini vsake kolonije.
+[help stats overview summary]
+Preverite svojo kolonijo na prvi pogled
+[help stats overview details]
+Začnite z glavnimi kazalniki, nato pa odprite kategorijo, da raziščete spremembo. Izberite merilo, da vidite, kako se je razvijalo skozi čas med tekmo.
+[help stats colony summary]
+Preverjanje potreb prebivalstva in enot
+[help stats colony details]
+Preverite, koliko enot je živih, kako hitro se njihovo število spreminja in ali lahko najdejo hrano in zdravljenje. Za podrobnejši ogled odprite podrobnosti enote.
+[help stats economy summary]
+Pregled zalog in dejavnosti delavcev
+[help stats economy details]
+Primerjajte žetev, dostave in skladiščene materiale, da ugotovite, kje primanjkuje zalog. Preden porodnišnico prosite za več delavcev, preverite aktivnost delavcev in prepotovane razdalje.
+[help stats military summary]
+Primerjajte sile in bojne izgube
+[help stats military details]
+Preglejte moč, obrambo in škodo bojevnikov med bitko. Primerjajte čas izgub z urjenjem in aktivnostjo sovražnika, da ugotovite, kje so okrepitve najbolj uporabne.
+[help stats world summary]
+Preglejte vire in ozemlje
+[help stats world details]
+Preverite, kaj se dogaja z viri v bližini vaše kolonije in na zemljevidu. Primerjajte rast s čiščenjem, da vidite, kje se zaloge ali poti morda spreminjajo.
+[help stats engine summary]
+Preverite, kako igra teče
+[help stats engine details]
+Med tekmo preverite delovanje mehanizma. Če se vam zdi igra počasna, primerjajte hitrost simulacije s tem, kako pogosto igra nariše nov okvir.
+[help stats history summary]
+Raziščite to merilo skozi čas
+[help stats history details]
+Odprite večji grafikon izbrane mere. Sledite trendu skozi ujemanje, da ugotovite, kdaj se je spremenil, nato pa to točko primerjajte z dogodki v vaši koloniji.
+[help stats breakdown summary]
+Preverite število enot in spretnosti
+[help stats breakdown details]
+Razširite razčlenitev, da primerjate proste enote, nujne potrebe, stopnje usposabljanja in nezasedena delovna mesta. Na podlagi teh podatkov se odločite, ali boste spremenili naloge ali investirali v usposabljanje.
+[help stats free summary]
+Preštejte enote, ki so na voljo za naloge
+[help stats free details]
+Te enote so na voljo za nova opravila. Število prostih delavcev tukaj rezervira delavce, potrebne za obstoječe zahteve, tako da nikoli ne pade pod ničlo.
+[help stats seeking summary]
+Število delavcev, ki iščejo zaposlitev
+[help stats seeking details]
+To šteje proste delavce, ki bi lahko izpolnili odprte zahteve, do števila čakajočih delovnih mest. Preverite zahtevane spretnosti in poti, če so iste zahteve še vedno odprte.
+[help stats healthy summary]
+Štetje enot brez takojšnjih potreb
+[help stats healthy details]
+Te enote trenutno ne potrebujejo ne hrane ne zdravljenja. Primerjajte to število s celotno populacijo, da vidite, koliko kolonije se lahko osredotoči na svoje običajne naloge.
+[help stats critical summary]
+Štetje enot blizu lakote
+[help stats critical details]
+Tem enotam nevarno primanjkuje hrane. Preverite, ali lahko bližnje restavracije strežejo obroke in ali imajo lačne enote prosto pot do njih.
+[help stats skills summary]
+Primerjaj enote glede na raven spretnosti
+[help stats skills details]
+Vsaka številka šteje enote na eni ravni te spretnosti, začenši z najnižjo prikazano ravnijo. Primerjajte štetja, da vidite, ali ima dovolj enot napredno usposabljanje.
+[help stats jobs summary]
+Štetje delovnih mest glede na zahtevano raven znanja in spretnosti
+[help stats jobs details]
+Za te zahteve so potrebni delavci z navedeno stopnjo usposobljenosti. Če so delovna mesta kljub prostim delavcem še vedno odprta, preverite, ali lahko vaše šole poučujejo zahtevane veščine.
+[help stats happiness summary]
+Primerjajte enote glede na stopnjo sreče
+[help stats happiness details]
+Številke združujejo enote glede na stopnjo sreče. Preverite raznolikost sadja, ki je na voljo ob obrokih, in bodite pozorni na spremembe v konverzijah, ko druge kolonije ponujajo boljšo hrano.
+[stat overview summary]
+Primerjajte kolonije skozi celotno tekmo
+[stat population details]
+Koliko enot je imela kolonija živih: delavcev, raziskovalcev in bojevnikov skupaj. Primerjajte to število z zalogami hrane in postreženimi obroki, da ugotovite, ali je kolonija lahko vzdrževala svojo rast.
+[stat population summary]
+Preštejte vse bivalne enote
+[stat births details]
+Kako hitro so roji proizvajali nove enote. Razdelite ga, da si ločeno ogledate delavce, raziskovalce in bojevnike. Primerjajte hitrost s smrtnimi žrtvami, da vidite, ali so novi rekruti nadomeščali izgube.
+[stat births summary]
+Hitrost nastajanja enot v porodnišnicah
+[stat deaths details]
+Kako hitro je kolonija izgubljala enote, ne glede na vzrok: boj, stradanje, poškodbe med čiščenjem ali ujetost. Preverite vzroke smrti, preden se odločite, ali bi pomagalo več hrane ali boljša obramba.
+[stat deaths summary]
+Spremljajte, kako hitro enote umrejo
+[stat net growth details]
+Število rojenih enot minus število izgubljenih enot. Nad ničlo je kolonija rasla; pod ničlo se je krčila. Primerjajte čas upada z bitkami in pomanjkanjem, da ugotovite njegov vzrok.
+[stat net growth summary]
+Primerjajte rojstva z izgubami
+[stat death causes details]
+Zaradi česa so umrle enote kolonije: boji, lakota, poškodbe pri čiščenju virov, ujetost brez izhoda ali drugi vzroki. Preden spremenite strategijo, poiščite največji vzrok.
+[stat death causes summary]
+Ugotovite, zakaj so enote umrle
+[stat conversions details]
+Enote, pridobljene od drugih kolonij, zmanjšane za enote, ki so jih izgubile. Enote zamenjajo strani, ko jih druga kolonija bolje hrani. Preverite razpoložljivost hrane, ko se ravnovesje močno spremeni.
+[stat conversions summary]
+Primerjajte pridobljene in izgubljene enote
+[stat hunger details]
+Enote so razvrščene glede na količino hrane, ki jim je ostala, od skoraj praznih do dobro sitih. Nekatere enote bodo vedno lačne, ko se bodo odpravljale v gostilno. Bodite pozorni na naraščajoči delež, ko jim bo ostala četrtina ali manj.
+[stat hunger summary]
+Preverite preostalo hrano v enotah
+[stat health summary]
+Primerjaj enote glede na preostalo zdravje
+[stat seeking food details]
+Enote, ki so prenehale z delom, da bi našle gostilno. Tiste, ki so tudi pod polnim zdravjem, se štejejo kot oslabljene. Vztrajno naraščanje lahko pomeni dolga potovanja ali premalo obrokov.
+[stat seeking food summary]
+Preštejte enote, ki iščejo gostilno
+[stat in care details]
+Enote v gostilni, ki jedo, ali v bolnišnici, ki se zdravijo in zato ne delajo. Primerjajte s populacijo, da vidite, koliko enot je bilo odsotno od svojih običajnih nalog.
+[stat in care summary]
+Štetje enot, ki jedo ali prejemajo zdravljenje
+[stat wheat harvested details]
+Toliko hrane, ki jo delavci pridelajo iz virov za proizvodnjo hrane. Restavracije spremenijo hrano v obroke. Primerjajte žetev s postreženimi obroki, da odkrijete pomanjkanje, preden zmanjka zalog hrane.
+[stat wheat harvested summary]
+Sledenje hrani, pripeljani iz žetve
+[stat wheat stored details]
+Hrana, ki stoji v stavbah kolonije, pripravljena za postrežbo ali uporabo. Stalni upad, medtem ko populacija narašča, je opozorilo, da je treba preveriti poti za nabiranje in dostavo.
+[stat wheat stored summary]
+Preverite razpoložljivost hrane v stavbah
+[stat meals details]
+Obroki, ki so jih restavracije kolonije stregle svojim enotam in obiskovalcem iz drugih kolonij. Primerjajte z rezervami hrane, da vidite, ali je ponudba sledila povpraševanju.
+[stat meals summary]
+Štetje obrokov, postreženih v restavracijah
+[stat starvation details]
+Enote, ki so umrle, ker niso pravočasno našle hrane. Preverite zaloge hrane in razdalje potovanja, da ločite prazno gostilno od tiste, do katere lačne enote niso mogle priti.
+[stat starvation summary]
+Štetje smrti zaradi lakote
+[stat healing details]
+Točke življenja, ki so jih bolnišnice kolonije dale ranjenim enotam. Primerjajte jih s škodo, ki jo je kolonija utrpela, da vidite, koliko pritiska na kolonijo so lahko njene bolnišnice zmanjšale.
+[stat healing summary]
+Izmerite zdravje, ki so ga obnovile bolnišnice
+[stat gathered details]
+Tovor vsakega materiala, ki so ga delavci pobrali. Razdelite ga, da vidite vsak material posebej. Primerjajte to z dobavami, da vidite, ali je prevoz sledil žetvi.
+[stat gathered summary]
+Sledilni materiali, ki jih delavci poberejo
+[stat stored details]
+Materiali, ki se nahajajo v stavbah kolonije. Razdelite ga, da si ogledate vsak material posebej. Naraščajoče zaloge ob zastoju v gradnji lahko pomenijo, da so materiali shranjeni nekje drugje.
+[stat stored summary]
+Preverite materiale, ki so shranjeni v stavbah
+[stat spending details]
+Kam so šli dostavljeni materiali: obroki, nove enote, strelivo za stolpe, nove stavbe ali nadgradnje. Poiščite konkurenčne načine uporabe, ko ena vrsta stavbe čaka na zaloge.
+[stat spending summary]
+Oglejte si, koliko je bilo dostavljenih materialov porabljenih
+[stat delivered details]
+Tovor, ki so ga delavci prenašali v stavbe. Primerjajte to z materiali, ki so jih pridelali, da vidite, ali so delavci sledili prevozu ali pa so dolgo časa prenašali zaloge po zemljevidu.
+[stat delivered summary]
+Štetje tovorov, dostavljenih v stavbe
+[stat traded details]
+Materiali, prejeti na tržnicah, minus materiali, ki so bili oddani. Pozitivno stanje pomeni, da je kolonija prejela več, kot jih je poslala. Preverite razčlenitev materialov, da vidite, kaj je menjalo lastnika.
+[stat traded summary]
+Primerjajte uvoz in izvoz na trgu
+[stat buildings details]
+Dokončane stavbe, ki jih je imela kolonija. Razdelite jih, da vidite posamezne vrste stavb. Skupaj preverite gradnjo in izgube, da pojasnite, zakaj se je število povečalo ali zmanjšalo.
+[stat buildings summary]
+Štetje dokončanih stavb po vrsti
+[stat construction details]
+Dokončana gradbena dela: nove stavbe, nadgradnje in popravila. Popravilo ali nadgradnja lahko poveča to merilo brez dodajanja stavbe. Primerjajte s številom dokončanih stavb.
+[stat construction summary]
+Sledenje dokončanim gradbenim projektom
+[stat buildings lost details]
+Stavbe, ki so jih uničili sovražniki ali jih je porušila kolonija sama. Primerjajte izgube s škodo, ki jo je povzročila kolonija, in novogradnjo, da ugotovite, ali je bila kolonija napadena ali obnovljena.
+[stat buildings lost summary]
+Štetje uničenih in porušenih stavb
+[stat blocked buildings details]
+Stavbe, katerih vhodi so bili blokirani, zato enote niso mogle vstopiti ali izstopiti. Ko se to število poveča, preverite, ali so okoli vhodov zidovi, viri ali gneča gradbena dela.
+[stat blocked buildings summary]
+Poiščite stavbe z blokiranimi vhodi
+[stat attack details]
+Rezultat za skupno bojno moč bojevnikov kolonije: kako močno in kako hitro udarjajo. Primerjajte to s številom bojevnikov, da presodite prispevek usposabljanja.
+[stat attack summary]
+Ocenite skupno moč bojevnikov
+[stat defence details]
+Točka za skupno ognjeno moč obrambnih stolpov kolonije. Preverite tudi zemljevid, saj lahko tudi močni stolpi pustijo nekatere pristope do kolonije odkrite.
+[stat defence summary]
+Ocenite skupno trdnost stolpa
+[stat hit points details]
+Seštevek točk življenja vseh enot in zgradb kolonije. Rast lahko poveča to vsoto tudi med bitko, zato jo primerjajte s prejeto škodo.
+[stat hit points summary]
+Izmerite skupno zdravje v celotni koloniji
+[stat damage dealt details]
+Škodo, ki jo je kolonija povzročila sovražnim enotam in zgradbam. Razdelite jo, da vidite bojevnike, magijo in stolpe. Primerjajte vire, da vidite, kateri so največ prispevali med bitko.
+[stat damage dealt summary]
+Merjenje škode, povzročene sovražnikom
+[stat damage taken details]
+Škoda, ki so jo sovražniki povzročili enotam in zgradbam kolonije. Primerjajte čas s smrtnimi žrtvami v bojih, izgubami pri zdravljenju in izgubami zgradb, da vidite, kateri napadi so imeli trajne posledice.
+[stat damage taken summary]
+Izmerite škodo, ki jo je utrpela kolonija
+[stat damage traded details]
+Povzročena škoda minus prejeta škoda. Kolonija je nad ničlo zmagovala v svojih bitkah. Preverite tudi izgube, saj je škodo mogoče popraviti ali pozdraviti po boju.
+[stat damage traded summary]
+Primerjajte povzročeno in prejeto škodo
+[stat combat deaths details]
+Enote te kolonije, ki so jih ubili sovražniki. Razdelite jo, da si ločeno ogledate delavce, raziskovalce in bojevnike. Uporabite razčlenitev, da vidite, ali so boji dosegli delavce za fronto.
+[stat combat deaths summary]
+Štetje enot, ubitih v boju
+[stat accuracy details]
+Delež strelov, ki so jih izstrelili stolpi in raziskovalci kolonije, ki so zadeli cilj. Primerjajte s povzročeno škodo, da presodite, kako učinkoviti so bili ti zadetki v boju.
+[stat accuracy summary]
+Preverite, kako pogosto udarijo napadi na daljavo
+[stat training details]
+Obiski enot v šolah, vojašnicah, na dirkališčih in v bazenih za učenje veščin. Primerjajte to s pridobljenimi veščinami, da vidite, koliko je usposabljanje izboljšalo enote kolonije.
+[stat training summary]
+Štetje obiskov vadbenih stavb
+[stat skills details]
+Stopnje spretnosti, ki so jih enote kolonije pridobile z usposabljanjem. Primerjajte z rojstvi in smrtmi, da vidite, ali so novi rekruti dovolj hitro pridobivali izkušnje, da bi nadomestili izurjene enote.
+[stat skills summary]
+Štetje pridobljenih stopenj spretnosti
+[stat growth nearby summary]
+Merjenje rasti virov v bližini stavb
+[stat growth map summary]
+Merite rast virov na zemljevidu
+[stat stranded details]
+Enote so zaprte brez prostega polja, na katerega bi lahko stopili. Ko število začne naraščati, bodite pozorni na blokirane izhode ali prostore, omejene z zidovi in rastočimi viri.
+[stat stranded summary]
+Poiščite enote, ujete med ovirami
+[stat cleared details]
+Viri, ki so jih delavci odstranili pri čiščenju območij, da bi naredili prostor. Primerjajte čas z gradnjo, da vidite, kdaj so delavci odprli prostor za nove stavbe ali očistili poti skozi ovire.
+[stat cleared summary]
+Štetje virov, odstranjenih z brisanjem
+[stat win probability summary]
+Ocenite možnosti za zmago zavezništva
+[stat prestige details]
+Prestiž kolonije, ki ga zaslužijo zgradbe najvišje ravni. Tekma s ciljem prestiža se konča, ko je ta dosežen. Preverite preostalo zahtevo in prednost pred konkurenčnimi kolonijami.
+[stat prestige summary]
+Sledi ugledu, ki ga zaslužijo zgradbe
+[stat prestige needed summary]
+Preveri prestiž, ki ga še potrebuješ za zmago
+[stat prestige lead summary]
+Primerjajte prestiž z najbližjim tekmecem
+[stat school levels summary]
+Gradnja in nadgradnje šolskih tirov
+[stat worker time summary]
+Oglejte si, kako delavci preživljajo svoj čas
+[stat idle workers summary]
+Merjenje časa, ki ga delavci preživijo v mirovanju
+[stat work by job summary]
+Primerjava dodelitev delavcev po stavbah
+[stat haul distance details]
+Kako daleč je bil v povprečju delavec, ki je žal, od stavbe, ki jo je oskrboval, v kvadratih zemljevida v ravni črti. Daljša potovanja imajo manj časa za žetev.
+[stat haul distance summary]
+Izmerite razdaljo do zbirališč
+[stat hauling summary]
+Oglejte si, kam gre čas dostave
+[stat eating time summary]
+Merjenje delovnega časa, porabljenega za iskanje obrokov
+[stat inn distance summary]
+Izmerite, kako daleč potujejo lačni delavci
+[stat warriors summary]
+Preštejte bojevnike in poiščite njihove položaje
+[stat warrior level summary]
+Primerjajte povprečni trening napada bojevnika
+[stat warrior duties summary]
+Preverite, kateri vojaki so na voljo
+[stat intruders details]
+Koliko sovražnih bojevnikov je bilo v 16 kvadratkih okoli zgradb kolonije. Kjer sta dve koloniji blizu skupaj, vsaka šteje branilce druge. Preden se lotite napada, preverite bližnje ozemlje.
+[stat intruders summary]
+Preštejte sovražne bojevnike blizu doma
+[stat home defence summary]
+Primerjajte moč bojevnika v bližini doma
+[stat combat death places summary]
+Poiščite izgube glede na vsako kolonijo
+[stat ground movement details]
+Žive zemeljske enote glede na približno razmerje hitrosti. »Plavanje 2x« pomeni plavanje dvakrat hitreje kot tek. Leteče in nepremične enote so izključene. To uporabite za oceno vrednosti plavalne vadbe na zemljevidih z vodo.
+[stat ground movement summary]
+Primerjajte hitrost plavanja in teka
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Riftna dežela potrebuje zemljevid s krajšo stranico vsaj 256 polj.

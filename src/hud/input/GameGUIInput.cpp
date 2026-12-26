@@ -210,6 +210,8 @@ void GameGUI::processEvent(SDL_Event *event)
 		mouseY = event->wheel.mouse_y;
 	}
 	inputState.observe(*event);
+	if ((hudHelp.open || hudHelp.dismissing || hudHelp.pressed) && hudHelpEvent(*event)) return;
+	if (statisticsVisible() && statisticsHost().tooltipOpen() && handleStatisticsEvent(*event)) return;
 	if (hiveCardsVisible() && hiveCards->handle(*event))
 		return;
     if (connectionOverlay && !activeDialog() && !inGameMenu)
@@ -220,6 +222,7 @@ void GameGUI::processEvent(SDL_Event *event)
     if (tutorialGuidance && !activeDialog() && !typingInputScreen &&
         (!touch || !touch->obscuresTutorial()) && tutorialGuidance->handle(*event)) return;
     if (handleStatisticsEvent(*event)) return;
+    if (!hudHelp.pressed && inputState.accepts(*event) && hudHelpEvent(*event)) return;
     if (touch && !activeDialog() && touch->process(*event)) return;
     if ((event->type == SDL_EVENT_MOUSE_BUTTON_UP && event->button.button == SDL_BUTTON_MIDDLE) ||
         ((event->type >= SDL_EVENT_WINDOW_FIRST && event->type <= SDL_EVENT_WINDOW_LAST) && event->type == SDL_EVENT_WINDOW_FOCUS_LOST))

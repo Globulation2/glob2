@@ -7374,5 +7374,1271 @@ Xứ khe nứt
 Kích thước mảng
 [Glacier width]
 Bề rộng sông băng
+[library More info]
+Xem thêm
+[library Selected unit]
+Đơn vị đã chọn
+[help building inn summary]
+Cho đơn vị đói ăn tại quán trọ
+[help building inn details]
+Công nhân mang lúa mì đến đây để nấu ăn. Hãy xây dựng các quán trọ gần những nơi làm việc đông đúc để những người đói bụng không phải mất nhiều thời gian đi bộ. Nếu quán trọ vẫn trống, hãy kiểm tra công nhân và lúa mì gần đó.
+[help building swarm summary]
+Tạo đơn vị mới tại tổ
+[help building swarm details]
+Công nhân mang thức ăn về tổ để nuôi thêm công nhân, trinh sát và chiến binh. Điều chỉnh tỉ lệ sản xuất để ưu tiên một loại đơn vị. Khi thuộc địa phát triển, hãy dành đủ lúa mì cho các quán trọ.
+[help building hospital summary]
+Chữa trị các đơn vị bị thương tại bệnh viện
+[help building hospital details]
+Các đơn vị bị thương sẽ được đưa đến đây để hồi phục trước khi trở lại làm nhiệm vụ. Hãy bố trí bệnh viện gần khu vực giao tranh và giữ cho lối vào luôn thông thoáng để binh lính bị thương có thể vào bên trong.
+[help building racetrack summary]
+Huấn luyện các đơn vị chạy nhanh hơn
+[help building racetrack details]
+Các đơn vị được huấn luyện ở đây để di chuyển nhanh hơn trên bộ. Những người lao động nhanh hơn sẽ dành ít thời gian hơn để vận chuyển vật tư trên bản đồ, đặc biệt là khi các nguồn tài nguyên nằm xa các công trình cần chúng.
+[help building swimmingpool summary]
+Dạy các đơn vị bơi lội
+[help building swimmingpool details]
+Các đơn vị bộ binh huấn luyện vượt sông tại đây. Kỹ năng bơi lội tốt hơn sẽ mở ra các tuyến đường đến các hòn đảo và nguồn tài nguyên ở xa. Hãy đảm bảo các đơn vị của bạn có thể tiếp cận hồ bơi bằng đường bộ để bắt đầu huấn luyện.
+[help building barracks summary]
+Huấn luyện chiến binh cho chiến đấu
+[help building barracks details]
+Các chiến binh đến doanh trại để nâng cao kỹ năng chiến đấu. Việc huấn luyện tạm thời đưa họ rời khỏi tiền tuyến, vì vậy hãy cho tân binh thời gian huấn luyện trước khi đưa họ ra chiến trường.
+[help building school summary]
+Đào tạo công nhân để xây dựng và nâng cấp.
+[help building school details]
+Công nhân học tập tại đây để nâng cao kỹ năng xây dựng. Nếu dự án nâng cấp có vật liệu nhưng thiếu công nhân lành nghề, hãy kiểm tra trình độ của trường đào tạo và cho công nhân thời gian để được huấn luyện.
+[help building defencetower summary]
+Bắn vào kẻ địch gần đó
+[help building defencetower details]
+Tháp phòng thủ tấn công các đơn vị và công trình của kẻ thù trong tầm bắn. Hãy đặt nó ở nơi kẻ thù tiếp cận thuộc địa của bạn và đảm bảo luôn có công nhân để bổ sung đạn dược trong suốt trận chiến.
+[help building explorationflag summary]
+Cử người đi thám hiểm khu vực đó.
+[help building explorationflag details]
+Đặt lá cờ này ở vị trí bạn cần quan sát. Thiết lập số lượng nhà thám hiểm cần thu hút và phạm vi di chuyển của họ. Yêu cầu tấn công trên mặt đất sẽ giới hạn những nhà thám hiểm nào có thể phản hồi.
+[help building warflag summary]
+Tập hợp các chiến binh xung quanh một lá cờ.
+[help building warflag details]
+Đặt cờ chiến gần một tòa nhà bị đe dọa hoặc vị trí của kẻ thù. Chọn số lượng chiến binh muốn thu hút, sau đó điều chỉnh bán kính để tập trung họ lại hoặc bao phủ diện tích rộng hơn.
+[help building clearingflag summary]
+Xóa các tài nguyên đã chọn xung quanh một lá cờ.
+[help building clearingflag details]
+Chọn những nguồn tài nguyên mà công nhân nên loại bỏ trong phạm vi bán kính của lá cờ. Sử dụng bán kính nhỏ gần các nguồn cung cấp có giá trị để công nhân dọn dẹp công trường mà vẫn giữ nguyên các nguồn tài nguyên gần đó.
+[help building stonewall summary]
+Chặn các tuyến đường bộ bằng tường.
+[help building stonewall details]
+Xây tường để chuyển hướng các đơn vị bộ binh hoặc thu hẹp lối tiếp cận thuộc địa của bạn. Để lại khoảng trống cho công nhân của bạn và kiểm tra xem các lối vào tòa nhà gần đó vẫn có thể tiếp cận được.
+[help building market summary]
+Trao đổi hàng hóa với các thuộc địa khác
+[help building market details]
+Các chợ cho phép các thuộc địa trao đổi trái cây. Hãy kiểm tra xem thuộc địa của bạn có những gì và cần gì trước khi giao dịch. Các loại vật phẩm mà chợ có thể xử lý phụ thuộc vào luật chơi.
+[help unit worker summary]
+Thu thập vật tư và xây dựng các công trình.
+[help unit worker details]
+Công nhân chọn công việc từ các yêu cầu xây dựng và cờ hiệu. Nếu có công việc đang chờ, hãy kiểm tra tuyến đường, kỹ năng cần thiết và các nhiệm vụ cạnh tranh trước khi yêu cầu tổ tạo thêm công nhân.
+[help unit warrior summary]
+Bảo vệ lãnh thổ và tấn công kẻ thù.
+[help unit warrior details]
+Các chiến binh sẽ chiến đấu với kẻ thù gần đó và phản ứng với các hiệu lệnh chiến tranh. Kiểm tra khả năng tấn công và sức khỏe của họ trước khi đưa ra trận. Chiến binh bị thương có thể rời tiền tuyến để tìm kiếm sự điều trị.
+[help unit explorer summary]
+Khảo sát địa hình từ trên không
+[help unit explorer details]
+Những nhà thám hiểm sẽ bay qua các chướng ngại vật để khám phá bản đồ. Hãy cắm cờ thám hiểm để giữ họ ở gần một khu vực cụ thể. Kiểm tra khả năng của họ trước khi yêu cầu các nhà thám hiểm tấn công trên mặt đất.
+[help unit summary]
+Kiểm tra hoạt động hiện tại của một đơn vị.
+[help unit details]
+Kiểm tra sức khỏe, thức ăn và nhiệm vụ hiện tại của đơn vị để tìm hiểu lý do tại sao nó rời khỏi nơi làm việc. Các đơn vị tự chọn nhiệm vụ của mình dựa trên yêu cầu và tín hiệu từ tòa nhà.
+[help resources summary]
+Kiểm tra nguồn cung cấp còn lại tại địa phương.
+[help resources details]
+Mỗi loại vật liệu cho biết còn lại bao nhiêu và mỗi ô có thể chứa được bao nhiêu. Biểu tượng vô cực có nghĩa là việc thu thập không làm cạn kiệt vật liệu. Kiểm tra nguồn cung cấp gần đó trước khi mở rộng sản xuất.
+[help counter worker-count summary]
+Số công nhân thừa hoặc thiếu và tổng số
+[help counter worker-count details]
+Con số đầu tiên là số công nhân đang rảnh trừ đi số công nhân vẫn cần tuyển. Số âm có nghĩa là vẫn còn việc làm đang chờ. Con số thứ hai đếm tổng số công nhân hiện có của bạn.
+[help counter explorer-count summary]
+Trinh sát rảnh và tổng số
+[help counter explorer-count details]
+Con số đầu tiên thể hiện số lượng nhà thám hiểm có sẵn. Con số thứ hai bao gồm các nhà thám hiểm đã được chỉ định. Nếu không có nhà thám hiểm nào rảnh, hãy giảm yêu cầu ở các cờ khác hoặc tăng sản lượng nhà thám hiểm tại một cụm.
+[help counter warrior-count summary]
+Chiến binh rảnh và tổng số
+[help counter warrior-count details]
+Con số đầu tiên thể hiện số lượng chiến binh hiện có. Con số thứ hai thể hiện tổng số chiến binh còn sống. Kiểm tra cờ hiệu chiến tranh hiện có và các đơn vị bị thương trước khi yêu cầu tăng viện cho mặt trận mới.
+[help counter prestige summary]
+Theo dõi uy tín từ các công trình tiên tiến
+[help counter prestige details]
+Các công trình tiên tiến nhất của bạn sẽ mang lại điểm uy tín. Trong một trận đấu có mục tiêu uy tín, hãy so sánh điểm số của bạn với các thuộc địa khác và kiểm tra yêu cầu còn lại trong phần Thống kê.
+[help counter win-chance summary]
+Ước tính cơ hội chiến thắng của bạn
+[help counter win-chance details]
+Tỷ lệ phần trăm này ước tính kết quả có thể xảy ra dựa trên số liệu thống kê trận đấu đã được ghi nhận. Mô hình không thể nắm bắt được kế hoạch của bạn hoặc mọi lợi thế chiến thuật. Hãy theo dõi sự thay đổi của ước tính này khi trận đấu diễn ra.
+[help counter converted-in summary]
+Đếm số đơn vị gia nhập thuộc địa của bạn.
+[help counter converted-in details]
+Những đơn vị này đã chuyển lòng trung thành sang thuộc địa của bạn. Bữa ăn ngon hơn có thể thu hút các đơn vị từ các thuộc địa khác. Hãy so sánh số lượng này với số lượng rời đi để xem liệu việc chuyển đổi có làm tăng dân số của bạn hay không.
+[help counter converted-out summary]
+Đếm số đơn vị rời khỏi thuộc địa của bạn
+[help counter converted-out details]
+Những đơn vị này đã chuyển đến thuộc địa khác. Nếu số lượng người rời đi tiếp tục tăng, hãy kiểm tra xem các quán trọ của bạn có đủ thức ăn không, các đơn vị có thể đến đó được không và các thuộc địa khác cung cấp loại trái cây gì.
+[help counter converted-pair summary]
+So sánh số đơn vị tăng và giảm
+[help counter converted-pair details]
+Hai số liệu thống kê cho thấy các đơn vị tham gia và rời đi thông qua việc chuyển đổi. Bữa ăn ngon hơn có thể thuyết phục các đơn vị thay đổi phe. Hãy kiểm tra các nhà trọ và nguồn cung cấp trái cây nếu số lượng đơn vị rời đi nhiều hơn số lượng đơn vị đến.
+[help counter rate summary]
+Kiểm tra số bước mô phỏng mỗi giây
+[help counter rate details]
+Điều này cho thấy trò chơi đang xử lý bao nhiêu bước mỗi giây. Nếu tốc độ giảm, các đơn vị và công trình sẽ tiến triển chậm hơn ngay cả khi màn hình vẫn trông mượt mà.
+[help counter population summary]
+Đếm tất cả các đơn vị nhà ở
+[help counter population details]
+Tổng số này bao gồm công nhân, chiến binh và nhà thám hiểm. Hãy so sánh nó với số người đi tìm lương thực để xem liệu các quán trọ của bạn có thể đáp ứng được nhu cầu của một thuộc địa đang phát triển hay không.
+[help counter buildings summary]
+Hãy đếm số lượng công trình trong thuộc địa của bạn.
+[help counter buildings details]
+Sử dụng tổng số này để theo dõi quy mô khu định cư của bạn. Mở Thống kê để xem chi tiết theo loại công trình và xem việc xây dựng và thiệt hại đã làm thay đổi số liệu như thế nào.
+[help counter food summary]
+So sánh lượng thức ăn với sức chứa
+[help counter food details]
+Con số đầu tiên thể hiện lượng thực phẩm dự trữ và con số thứ hai cho biết lượng thực phẩm có thể chứa. Nếu lượng dự trữ thấp trong khi các đơn vị vẫn thiếu lương thực, hãy kiểm tra nguồn cung lúa mì và các tuyến đường vận chuyển.
+[help counter hungry summary]
+Đếm số đơn vị cần thực phẩm
+[help counter hungry details]
+Các đơn vị đói bụng sẽ bỏ dở nhiệm vụ để tìm kiếm thức ăn. Nếu số lượng này vẫn cao, hãy kiểm tra xem các quán trọ của bạn có thể tiếp cận được không, có đủ chỗ trống và nhận đủ lúa mì hay không.
+[help counter hurt summary]
+Đếm số đơn vị cần điều trị
+[help counter hurt details]
+Các đơn vị bị thương có thể rời bỏ nhiệm vụ để hồi phục. Số lượng thương vong tăng lên trong chiến đấu là lý do cần kiểm tra năng lực của bệnh viện và tuyến đường trở về từ tiền tuyến.
+[help counter attack summary]
+Đánh giá sức mạnh chiến đấu của các chiến binh.
+[help counter attack details]
+Điểm số này kết hợp sức mạnh và tốc độ tấn công của các chiến binh. Hãy so sánh nó với số lượng chiến binh để xem việc huấn luyện đóng góp như thế nào vào sức mạnh chiến đấu của thuộc địa bạn.
+[help counter defence summary]
+Ước tính hỏa lực của các tháp phòng thủ của bạn.
+[help counter defence details]
+Điểm số này thể hiện tổng hỏa lực của các tháp phòng thủ của bạn. Hãy kiểm tra vị trí và lượng đạn dược của chúng, vì ngay cả những tháp mạnh cũng chỉ có thể bảo vệ mục tiêu trong tầm bắn.
+[help speed summary]
+Thay đổi tốc độ mô phỏng
+[help speed details]
+Hãy lựa chọn tốc độ diễn tiến của trận đấu. Giảm tốc độ để đặt nhiều lệnh hơn trong khi giao tranh hoặc tăng tốc độ trong khi công nhân xây dựng. Tốc độ nhanh hơn sẽ khiến bạn có ít thời gian phản ứng hơn.
+[help menu summary]
+Mở menu trận đấu
+[help menu details]
+Quay lại chơi, thay đổi cài đặt hoặc rời khỏi trận đấu từ đây. Các tùy chọn khả dụng tùy thuộc vào việc bạn đang chơi cục bộ, chơi trực tuyến hay xem lại trận đấu.
+[help objectives summary]
+Kiểm tra mục tiêu của kịch bản
+[help objectives details]
+Hãy xem lại những gì tình huống yêu cầu bạn phải hoàn thành. Nếu bước tiếp theo không rõ ràng, hãy so sánh các mục tiêu với hướng dẫn mới nhất và kiểm tra xem mục tiêu nào vẫn chưa hoàn thành.
+[help alliance summary]
+Xem xét lại các đồng minh và thông tin được chia sẻ.
+[help alliance details]
+Kiểm tra mối quan hệ của bạn với các đội khác và những thông tin bạn chia sẻ. Xem lại cài đặt tầm nhìn và trò chuyện trước khi phối hợp tấn công hoặc chia sẻ chi tiết về thuộc địa của bạn.
+[help buildings summary]
+Chọn một tòa nhà để đặt
+[help buildings details]
+Chọn một tòa nhà, sau đó chọn một vị trí trống trên bản đồ. Kiểm tra các nguồn tài nguyên gần đó và vạch ra tuyến đường để công nhân có thể vận chuyển vật liệu đến địa điểm đó.
+[help flags summary]
+Chỉ định các đơn vị và đánh dấu các khu vực
+[help flags details]
+Đặt cờ để thu hút các đơn vị đến một vị trí hoặc tô màu các khu vực để hướng dẫn hành vi của chúng. Chọn một lá cờ hiện có để thay đổi nhiệm vụ và phạm vi của nó.
+[help statistics summary]
+So sánh số liệu thống kê của đàn gia súc theo thời gian
+[help statistics details]
+Hãy chọn một chỉ số để xem thuộc địa của bạn đã thay đổi như thế nào. So sánh các xu hướng liên quan, chẳng hạn như dân số và nguồn cung cấp lương thực, để tìm ra thời điểm bắt đầu tình trạng thiếu hụt.
+[help graphs summary]
+Xem xu hướng và lớp phủ bản đồ
+[help graphs details]
+Kiểm tra tình hình của thuộc địa và bật lớp phủ bản đồ để xác định các vấn đề. Ví dụ, sử dụng lớp phủ về nạn đói để tìm các đơn vị ở xa nguồn thức ăn.
+[help tools summary]
+Công cụ bản đồ mở và số liệu thống kê
+[help tools details]
+Chọn một lớp phủ để làm nổi bật các vấn đề, kiểm tra số liệu thống kê thuộc địa hoặc xem lại tin nhắn. Giữ bản đồ thu nhỏ để phóng to khi bạn cần tầm nhìn rộng hơn về diễn biến.
+[help event summary]
+Tìm sự kiện này trên bản đồ
+[help event details]
+Chọn thông báo để di chuyển camera đến vị trí sự kiện. Các sự kiện lặp lại có thể xuất hiện cùng nhau, vì vậy hãy kiểm tra số lượng khi có nhiều cảnh báo đến cùng lúc.
+[help minimap summary]
+Di chuyển camera trên bản đồ.
+[help minimap details]
+Chọn một vị trí trên bản đồ thu nhỏ để xem tại đó. Sử dụng chế độ xem tổng quan để chuyển đổi giữa thuộc địa của bạn và các đơn vị ở xa mà không cần kéo chuột khắp bản đồ.
+[help zoom summary]
+Thay đổi tỷ lệ bản đồ
+[help zoom details]
+Thu nhỏ để theo dõi chuyển động trên nhiều mặt trận. Phóng to để quan sát lối vào một tòa nhà đông đúc hoặc đặt cờ chính xác giữa các đơn vị và tài nguyên gần đó.
+[help fit summary]
+Chuyển đổi giữa chế độ xem tổng quan và kích thước thực tế
+[help fit details]
+Thu nhỏ toàn bộ bản đồ vào không gian có sẵn để xem các thuộc địa xa xôi cùng nhau. Chuyển về tỷ lệ bình thường để xem xét từng tòa nhà và công trình riêng lẻ.
+[help workers summary]
+Đặt số lượng đơn vị yêu cầu
+[help workers details]
+Điều chỉnh số lượng đơn vị cần làm việc tại đây. Số lượng được chỉ định có thể thấp hơn khi các đơn vị đang bận, di chuyển hoặc không hoạt động. Giảm chỉ tiêu để giải phóng các đơn vị cho các công việc khác.
+[help priority summary]
+Hãy ưu tiên lựa chọn những công việc nào thu hút được người lao động trước tiên.
+[help priority details]
+Mức độ ưu tiên cao hơn sẽ giúp tòa nhà này được ưu tiên khi có nhiều công việc cạnh tranh nhau về nhân công. Hãy nâng mức độ ưu tiên lên để cung cấp vật tư hoặc xây dựng khẩn cấp, sau đó hạ xuống khi tình trạng thiếu hụt nhân lực qua đi.
+[help range summary]
+Đặt bán kính hoạt động của cờ.
+[help range details]
+Bán kính này giới hạn phạm vi hoạt động của các đơn vị được chỉ định so với vị trí cờ. Thu hẹp bán kính để tập trung hoạt động xung quanh một điểm hoặc mở rộng bán kính để bao phủ các mục tiêu gần đó.
+[help production summary]
+Điều chỉnh tỷ lệ các đơn vị mới.
+[help production details]
+Mỗi con số thể hiện tỷ lệ sản lượng của đàn. Việc cho công nhân trọng lượng gấp đôi chiến binh sẽ ưu tiên hai công nhân cho mỗi chiến binh. Đặt tỷ lệ bằng không để loại trừ loại đó.
+[help clear summary]
+Chọn những tài nguyên cần xóa
+[help clear details]
+Những người lao động được giao nhiệm vụ tại vị trí có cờ này sẽ loại bỏ các vật liệu đã chọn trong phạm vi bán kính của nó. Hãy bỏ qua các vật liệu có giá trị nếu bạn chỉ cần loại bỏ một loại chướng ngại vật duy nhất.
+[help level summary]
+Yêu cầu trình độ đào tạo tối thiểu
+[help level details]
+Chỉ những đơn vị được huấn luyện tối thiểu ở mức độ này mới đủ điều kiện nhận nhiệm vụ. Hạ thấp yêu cầu nếu có quá ít đơn vị đủ điều kiện, hoặc huấn luyện thêm đơn vị trước khi nâng yêu cầu.
+[help bombing summary]
+Hãy chọn những nhà thám hiểm nào có thể phản hồi.
+[help bombing details]
+Cho phép bất kỳ nhà thám hiểm nào cũng có thể trinh sát, hoặc yêu cầu các nhà thám hiểm có khả năng tấn công mục tiêu trên mặt đất. Nếu lá cờ không thu hút được ai, hãy kiểm tra xem có nhà thám hiểm nào đáp ứng yêu cầu hay không.
+[help construction summary]
+Quản lý việc sửa chữa và nâng cấp.
+[help construction details]
+Sửa chữa hư hỏng hoặc cải thiện công trình khi có thể thực hiện. Kiểm tra không gian xung quanh, kỹ năng của công nhân và vật tư nếu công việc bị đình trệ. Việc hủy bỏ sẽ kết thúc dự án hiện tại.
+[help destroy summary]
+Quản lý việc tháo dỡ cấu trúc này
+[help destroy details]
+Phá dỡ sẽ loại bỏ tòa nhà hoặc lá cờ này và giải phóng các đơn vị được chỉ định. Trước tiên hãy kiểm tra xem những gì phụ thuộc vào nó. Trong khi chờ xử lý việc loại bỏ, thao tác hủy sẽ tạm dừng việc phá dỡ.
+[help cancel summary]
+Hủy bỏ hành động đang chờ xử lý
+[help cancel details]
+Hãy hủy bỏ lựa chọn đang chờ xử lý này và quay lại các điều khiển trước đó. Bạn có thể xem lại bản đồ hoặc điều chỉnh kế hoạch của mình trước khi bắt đầu lại hành động tương tự.
+[help confirm summary]
+Đặt bản xem trước lên bản đồ
+[help confirm details]
+Trước khi xác nhận, hãy kiểm tra vị trí và diện tích công trình trong hình xem trước. Nếu vị trí bị chặn, hãy chuyển sang đất trống và chừa lối cho các đơn vị tiếp cận.
+[help placement summary]
+Chọn địa điểm xây dựng
+[help placement details]
+Di chuyển bản xem trước trên khu vực trống để kiểm tra xem công trình sẽ phù hợp ở đâu. Chừa đường đến các nguồn tài nguyên và các tòa nhà gần đó trước khi quyết định vị trí.
+[help zone 0 summary]
+Các đơn vị mặt đất cần tránh
+[help zone 0 details]
+Vẽ biển báo khu vực cấm trên tuyến đường nguy hiểm hoặc khu vực bạn muốn giữ thông thoáng. Để lại lối đi vòng để công nhân vẫn có thể lấy được vật tư.
+[help zone 1 summary]
+Đánh dấu lãnh thổ để các chiến binh canh giữ.
+[help zone 1 details]
+Hãy tô màu những khu vực bạn muốn các chiến binh bảo vệ. Bắt đầu với các lối vào và những tuyến đường đông đúc gần thuộc địa của bạn, sau đó điều chỉnh khu vực khi khu định cư của bạn phát triển.
+[help zone 2 summary]
+Đánh dấu các nguồn tài nguyên để dọn dẹp
+[help zone 2 details]
+Sơn phủ lên những vật dụng cản trở lối đi hoặc công trường. Công nhân sẽ dọn dẹp khu vực đã được đánh dấu, vì vậy hãy giữ cọ sơn tránh xa những vật dụng bạn muốn bảo tồn.
+[help zone 3 summary]
+Đánh dấu khu đất để canh tác
+[help zone 3 details]
+Hãy tô màu khu vực bạn muốn công nhân canh tác. Giữ khu vực đó gần khu định cư và để lại những lối đi thông thoáng đến các tòa nhà lân cận để công nhân có thể đến được.
+[help brush summary]
+Hãy điều chỉnh cách bạn phân định lãnh thổ.
+[help brush details]
+Chọn kích thước cọ và vẽ hoặc xóa các dấu bằng cách kéo chuột trên bản đồ. Sử dụng cọ nhỏ gần lối vào để giữ cho các tuyến đường quan trọng luôn thông thoáng.
+[help pan summary]
+Di chuyển bản đồ trong khi vẽ
+[help pan details]
+Bật chế độ kéo để di chuyển bản đồ mà không làm thay đổi khu vực đã đánh dấu. Tắt chế độ này khi phần tiếp theo của đường biên giới đã hiển thị.
+[help undo summary]
+Đảo ngược nét vẽ cuối cùng
+[help undo details]
+Hoàn tác nét vẽ gần nhất nếu nó vượt qua ranh giới hoặc bao phủ quá nhiều diện tích. Hãy thử dùng cọ nhỏ hơn khi vẽ lại gần các tòa nhà hoặc lối đi.
+[help done summary]
+Hoàn tất việc đánh dấu khu vực này.
+[help done details]
+Thả cọ vẽ và quay lại bảng màu. Các dấu bạn đã vẽ vẫn còn trên bản đồ. Chọn lại công cụ vùng để mở rộng hoặc xóa chúng.
+[help normal summary]
+Ẩn lớp phủ bản đồ đang hoạt động
+[help normal details]
+Sau khi kiểm tra sự cố, hãy quay lại màu sắc bản đồ thông thường. Ẩn lớp phủ giúp giữ nguyên vị trí các mệnh lệnh của bạn và giúp dễ dàng nhìn thấy màu sắc địa hình và đơn vị hơn.
+[help starving summary]
+Xác định vị trí các đơn vị đang đói trên bản đồ
+[help starving details]
+Hãy tìm kiếm những khu vực tập trung nhiều đơn vị đang đói. Nếu cùng một khu vực vẫn được đánh dấu, hãy kiểm tra đường đi đến các quán trọ gần nhất, lượng thức ăn họ có và chỗ trống còn lại.
+[help damaged summary]
+Xác định vị trí các đơn vị bị thương trên bản đồ
+[help damaged details]
+Hãy tìm kiếm các nhóm đơn vị bị thương xung quanh khu vực giao tranh. Kiểm tra xem họ có thể đến bệnh viện được không và liệu khu vực đó trên bản đồ có cần thêm năng lực điều trị hay không.
+[help defense summary]
+Kiểm tra phạm vi phòng thủ địa phương
+[help defense details]
+Đánh dấu các khu vực được phòng thủ để tìm kiếm những khoảng trống xung quanh thuộc địa của bạn. So sánh phạm vi bao phủ với các tuyến đường mà kẻ thù có thể đi qua trước khi quyết định xây dựng tháp phòng thủ khác ở đâu.
+[help fertility summary]
+Tìm vùng đất màu mỡ trên bản đồ
+[help fertility details]
+Sử dụng màu sắc để so sánh điều kiện canh tác trên bản đồ. Kiểm tra các nguồn tài nguyên gần đó và khoảng cách mà công nhân phải di chuyển trước khi quyết định nơi mở rộng thuộc địa của bạn.
+[help bars summary]
+Thể hiện sức khỏe và dự trữ lương thực.
+[help bars details]
+Hiển thị các thanh chắn bên cạnh các đơn vị để phát hiện thương tích và tình trạng đói trong khi theo dõi diễn biến. Ẩn chúng đi khi các nhóm đông người khiến địa hình bên dưới khó quan sát.
+[help history summary]
+Đọc tin nhắn trận đấu trước đó
+[help history details]
+Xem lại các thông báo trò chuyện và trò chơi mà bạn đã bỏ lỡ khi đang chú ý đến việc khác. Kiểm tra các mục gần đây nhất để xem có yêu cầu từ đồng minh hoặc cảnh báo về các sự kiện trong thuộc địa của bạn hay không.
+[help mark summary]
+Chỉ ra vị trí cho đồng minh
+[help mark details]
+Chọn một vị trí trên bản đồ để thu hút sự chú ý của đồng minh. Sử dụng khung chat để giải thích xem bạn cần tiếp viện hay đã phát hiện ra mối đe dọa.
+[help chat summary]
+Viết tin nhắn cho những người chơi khác
+[help chat details]
+Mở khung tin nhắn để phối hợp với những người chơi khác. Kiểm tra xem ai có thể nhận được tin nhắn của bạn trước khi chia sẻ điểm tập kết hoặc thông tin chi tiết về thuộc địa của bạn.
+[help replay play summary]
+Tiếp tục phát lại bình thường
+[help replay play details]
+Tiếp tục xem lại trận đấu đã được ghi hình ở tốc độ bình thường. Theo dõi diễn biến trận đấu và tạm dừng khi bạn muốn xem xét kỹ một quyết định cụ thể.
+[help replay pause summary]
+Tạm dừng trận đấu đã ghi hình
+[help replay pause details]
+Dừng phát lại tại thời điểm hiện tại để bạn có thể xem xét vị trí hoặc so sánh các đội. Sử dụng nút Phát lại khi bạn sẵn sàng theo dõi diễn biến trận đấu tiếp tục.
+[help replay fast-forward summary]
+Xem lại nhanh hơn
+[help replay fast-forward details]
+Bạn có thể tua nhanh qua những đoạn yên tĩnh của bản ghi âm để đến gần cảnh giao tranh hoặc bành trướng. Quay lại chế độ phát lại bình thường khi muốn theo dõi sát sao từng chuyển động riêng lẻ.
+[help progress summary]
+Kiểm tra tiến độ thông qua bản phát lại
+[help progress details]
+So sánh vị trí hiện tại với thời lượng bản ghi. Sử dụng các nút điều khiển phát lại để làm chậm lại ở các sự kiện quan trọng hoặc tua nhanh hơn qua các đoạn yên tĩnh.
+[help spectator summary]
+Hãy chọn nội dung để xem.
+[help spectator details]
+Chọn một đội để theo dõi và quyết định những khu vực nào trên bản đồ sẽ được hiển thị. Thay đổi độ hiển thị của cờ và khu vực để kiểm tra mệnh lệnh đằng sau sự di chuyển của đơn vị.
+[help spectator fog summary]
+Thể hiện giới hạn của thị giác
+[help spectator fog details]
+Bật chế độ sương mù để xem đội được chọn thiếu thông tin ở những khu vực nào. Tắt chế độ này để có cái nhìn tổng quát hơn về các chuyển động và mối đe dọa của kẻ địch nằm ngoài tầm nhìn của đội đó.
+[help spectator vision summary]
+Kết hợp tầm nhìn của các đội.
+[help spectator vision details]
+Hiển thị những gì tất cả các đội có thể nhìn thấy cùng nhau. Chuyển về chế độ xem một đội duy nhất để kiểm tra xem đội đó biết được những gì khi các đơn vị của họ di chuyển hoặc đối thủ tiếp cận.
+[help spectator areas summary]
+Hiển thị các khu vực đã được đánh dấu trên bản đồ
+[help spectator areas details]
+Hé lộ các mệnh lệnh được sơn để hiểu lý do tại sao các đơn vị tránh những tuyến đường nhất định hoặc tập trung vào việc dọn dẹp và bảo vệ một khu vực. Ẩn các dấu hiệu để có tầm nhìn không bị cản trở.
+[help spectator flags summary]
+Hiển thị cờ trên bản đồ
+[help spectator flags details]
+Hiển thị cờ để xem các đội đã điều động đơn vị của họ đến đâu. Ẩn chúng đi để theo dõi chuyển động qua khu vực đông đúc trên bản đồ mà không che khuất địa hình.
+[help team summary]
+Hãy theo quan điểm của đội này.
+[help team details]
+Chọn thuộc địa mà bạn muốn xem thông tin. Khi bật chế độ sương mù và tắt chế độ nhìn kết hợp, bạn có thể theo dõi trận đấu bằng tầm nhìn của đội đó.
+[help message summary]
+Mở rộng hoặc thu gọn hướng dẫn kịch bản
+[help message details]
+Mở toàn bộ tin nhắn để xem lại hướng dẫn hiện tại. Gấp lại khi cần thêm không gian để xem bản đồ trong khi thực hiện nhiệm vụ.
+[help continue summary]
+Hãy bỏ qua các hướng dẫn này.
+[help continue details]
+Hãy đọc hết tin nhắn hiện tại trước khi tiếp tục. Tình huống có thể tiếp diễn sau khi bạn xác nhận, vì vậy hãy dành chút thời gian để kiểm tra bất kỳ địa điểm hoặc mục tiêu nào được đề cập.
+[help close summary]
+Đóng bảng điều khiển này
+[help close details]
+Quay lại bản đồ sau khi xem xong thông tin ở đây. Việc đóng bảng điều khiển sẽ giữ nguyên các mệnh lệnh hiện có, vì vậy các đơn vị có thể tiếp tục thực hiện các nhiệm vụ bạn đã giao.
+[help custom summary]
+Thiết lập trận đấu tùy chỉnh
+[help custom details]
+Chọn bản đồ, thêm đối thủ và điều chỉnh luật chơi trước khi bắt đầu. Bắt đầu với bản đồ nhỏ và một đối thủ duy nhất để thử chiến lược mới.
+[help campaign summary]
+Chơi một loạt nhiệm vụ
+[help campaign details]
+Chọn một chiến dịch và mở một nhiệm vụ có sẵn để xem mục tiêu của nó. Quay lại đây sau khi giành chiến thắng để kiểm tra tiến độ và chọn thử thách tiếp theo.
+[help load summary]
+Tiếp tục trò chơi đã lưu
+[help load details]
+Chọn một trận đấu đã lưu để tiếp tục từ thời điểm nó được ghi lại. Kiểm tra bản đồ và tên tệp lưu trước khi tải để bạn quay lại thuộc địa dự định.
+[help tutorial summary]
+Học cách quản lý một đàn gia súc
+[help tutorial details]
+Hãy làm theo các bài học hướng dẫn về việc xây dựng, cho ăn các đơn vị và ra lệnh. Theo dõi mục tiêu hiện tại trên bản đồ và sử dụng gợi ý bài học bất cứ khi nào bạn gặp khó khăn.
+[help online summary]
+Chơi qua internet
+[help online details]
+Mở sảnh chờ trực tuyến để tìm người chơi khác và tham gia trận đấu. Kiểm tra bản đồ, đội và luật chơi trong phòng trước khi đánh dấu mình sẵn sàng.
+[help lan summary]
+Chơi trên mạng cục bộ
+[help lan details]
+Tạo hoặc tham gia một trận đấu trên cùng mạng cục bộ. Nếu trận đấu của bạn bè không hiển thị, hãy kiểm tra xem cả hai thiết bị có được kết nối với cùng một mạng hay không.
+[help settings summary]
+Điều chỉnh trò chơi cho phù hợp với thiết bị của bạn.
+[help settings details]
+Thay đổi bố cục, kích thước chữ, đồ họa, âm thanh và các nút điều khiển. Thử kích thước chữ lớn hơn cho các nhãn khó đọc hoặc bố cục cảm ứng cho các mục tiêu lớn hơn trên màn hình nhỏ.
+[help editor summary]
+Tạo hoặc thay đổi bản đồ
+[help editor details]
+Tạo bản đồ mới hoặc mở bản đồ hiện có để định hình địa hình, đặt tài nguyên và sắp xếp vị trí bắt đầu. Hãy lưu một bản sao riêng trước khi thử nghiệm với bản đồ yêu thích.
+[help credits summary]
+Gặp gỡ những người đứng sau Globulin 2
+[help credits details]
+Xem danh sách những người đã đóng góp cho trò chơi, từ lập trình và thiết kế đồ họa đến âm nhạc và dịch thuật. Quay lại menu chính khi bạn xem xong.
+[help quit summary]
+Sự hình thành cầu kín 2
+[help quit details]
+Thoát khỏi trò chơi khi bạn chơi xong. Để tiếp tục thuộc địa đã chơi trước đó vào lần sau, hãy mở màn hình tải và chọn bản lưu bạn muốn tiếp tục.
+[help report summary]
+Báo cáo sự cố với trò chơi
+[help report details]
+Hãy mô tả những gì đã xảy ra, những gì bạn mong đợi và các bước dẫn đến vấn đề. Bao gồm cả bố cục và thiết bị bạn đã sử dụng nếu nút điều khiển khó tiếp cận.
+[help more summary]
+Tìm thêm các tùy chọn thực đơn
+[help more details]
+Mở phần còn lại của menu chính để khám phá thêm các cách chơi, công cụ chỉnh sửa và liên kết cộng đồng. Quay lại trang đầu tiên để xem các tùy chọn chơi chính.
+[help save summary]
+Lưu trận đấu hiện tại
+[help save details]
+Hãy lưu lại bản sao của trận đấu ở bước này để bạn có thể quay lại sau. Chọn một tên khác biệt để giữ lại bản lưu trước đó.
+[help load replay summary]
+Mở một trận đấu đã được ghi lại
+[help load replay details]
+Chọn chế độ xem lại để xem trận đấu diễn ra từ đầu. Sử dụng các nút điều khiển để tạm dừng ở một quyết định hoặc tua nhanh qua các khoảng thời gian yên tĩnh.
+[help options summary]
+Điều chỉnh các tùy chọn trong khi chơi
+[help options details]
+Mở tùy chọn trận đấu để thay đổi cài đặt trong khi chơi. Sử dụng màn hình cài đặt đầy đủ để có thêm nhiều lựa chọn về đồ họa, bố cục và cách điều khiển trò chơi.
+[help telemetry summary]
+Kiểm tra quyết định của người chơi máy tính.
+[help telemetry details]
+Xem xét thông tin về những gì người chơi máy tính đang làm. So sánh các ưu tiên của họ với các công trình và đơn vị trên bản đồ để hiểu lý do tại sao họ chọn một hành động cụ thể.
+[help hive summary]
+Truyền lệnh cho chỉ huy.
+[help hive details]
+Mô tả nhiệm vụ cho thuộc địa của bạn hoặc xem lại các mệnh lệnh thường trực hiện có. Bạn có thể tạm dừng hoặc hủy bỏ từng mệnh lệnh thường trực và thay đổi các phím tắt của chỉ huy trong mục Điều khiển.
+[help pause summary]
+Tạm dừng hoặc tiếp tục hành động
+[help pause details]
+Dừng trận đấu để xem xét tình hình hoặc tiếp tục khi bạn đã sẵn sàng. Trong một trận đấu trực tuyến, hãy kiểm tra các khoảng thời gian tạm dừng có sẵn trước khi dựa vào thời gian nghỉ.
+[help restart summary]
+Bắt đầu lại bài học này
+[help restart details]
+Hãy quay lại đầu bài học hiện tại để xem lại hướng dẫn và thực hành lại các bước. Tiến độ của lần thực hiện hiện tại sẽ bị mất.
+[help leave summary]
+Rời khỏi trận đấu hiện tại
+[help leave details]
+Hãy xem lại thông báo xác nhận trước khi rời đi. Hãy lưu trò chơi cục bộ trước nếu bạn muốn tiếp tục sau này. Những người chơi khác có thể tiếp tục chơi sau khi bạn rời khỏi trận đấu trực tuyến.
+[help return summary]
+Quay lại bản đồ
+[help return details]
+Đóng menu trận đấu và quay lại trận đấu hiện tại hoặc xem lại. Kiểm tra chỉ báo tạm dừng nếu bạn mong muốn trận đấu tiếp tục nhưng không có gì chuyển động.
+[help share A summary]
+Hãy thiết lập liên minh của bạn với đội này.
+[help share A details]
+Hãy chọn xem thuộc địa của bạn có coi đội này là đồng minh hay không. Kiểm tra ý định của đội kia trước khi dựa vào sự hợp tác, và xem xét kỹ các tùy chọn tầm nhìn và trò chuyện riêng biệt.
+[help share V summary]
+Chia sẻ tầm nhìn về bản đồ với nhóm này.
+[help share V details]
+Hãy cho phép đội này nhìn thấy những gì thuộc địa của bạn có thể thấy. Tầm nhìn chung giúp phối hợp các cuộc tấn công và phòng thủ, nhưng cũng có thể tiết lộ vị trí của các đơn vị của bạn.
+[help share fV summary]
+Chia sẻ thông tin về thực phẩm với nhóm này.
+[help share fV details]
+Hãy cho nhóm này xem cơ sở vật chất phục vụ ăn uống của bạn để các đơn vị của họ có thể tìm được nơi ăn uống. Kiểm tra nguồn cung cấp lúa mì của bạn trước khi cung cấp bữa ăn cho nhiều khách tham quan hơn.
+[help share mV summary]
+Chia sẻ thông tin thị trường với nhóm này.
+[help share mV details]
+Hãy để nhóm này khảo sát thị trường của bạn để giúp sắp xếp các giao dịch. Kiểm tra xem bạn muốn giao dịch những mặt hàng nào và liệu người lao động có thể tiếp cận được các thị trường liên quan hay không.
+[help share C summary]
+Thêm nhóm này vào cuộc trò chuyện
+[help share C details]
+Hãy chọn xem nhóm này có nhận được tin nhắn của bạn hay không. Xem xét lại các nhóm đã chọn trước khi gửi kế hoạch tấn công hoặc yêu cầu đồng minh bảo vệ một địa điểm cụ thể.
+[help setting graphics.artwork summary]
+Chọn mức độ chi tiết của tác phẩm nghệ thuật
+[help setting graphics.artwork details]
+Hình ảnh có độ phân giải cao hơn sẽ hiển thị nhiều chi tiết hơn khi bạn phóng to. Chọn hình ảnh gốc để giảm tải cho thiết bị của bạn. Thay đổi này sẽ được áp dụng khi bạn mở trò chơi hoặc trình chỉnh sửa lần sau.
+[help setting graphics.artwork.keep summary]
+Hãy giữ lại tác phẩm nghệ thuật gốc.
+[help setting graphics.artwork.keep details]
+Hãy sử dụng các hình ảnh gốc cho các trò chơi trong tương lai thay vì tự động cố gắng tăng độ chi tiết. Chọn tùy chọn này nếu trò chơi trở nên mượt mà hơn sau khi chuyển sang sử dụng hình ảnh gốc.
+[help setting display.mode summary]
+Chuyển đổi giữa chế độ cửa sổ và toàn màn hình
+[help setting display.mode details]
+Sử dụng cửa sổ để giữ cho các ứng dụng khác vẫn hiển thị hoặc lấp đầy màn hình để có thêm không gian cho bản đồ. Điều chỉnh tỷ lệ giao diện riêng nếu các điều khiển trông quá nhỏ.
+[help setting display.uiscale summary]
+Thay đổi kích thước toàn bộ giao diện
+[help setting display.uiscale details]
+Tăng tỷ lệ để dễ đọc và chọn các nút điều khiển hơn. Tỷ lệ nhỏ hơn sẽ dành nhiều không gian hơn cho bản đồ. Sử dụng kích thước văn bản để chỉ phóng to chữ viết.
+[help setting graphics.skins summary]
+Hiển thị hình dạng thuộc địa tùy chỉnh
+[help setting graphics.skins details]
+Hiển thị giao diện thuộc địa mà người chơi đã chọn cho các đơn vị và công trình của họ. Tắt tùy chọn này trên thiết bị của bạn để sử dụng hình ảnh quen thuộc cổ điển và màu sắc của đội.
+[help setting graphics.clouds summary]
+Hiển thị các đám mây trên bản đồ
+[help setting graphics.clouds details]
+Vẽ mây phía trên địa hình. Tắt chúng đi để có tầm nhìn rõ hơn về các đơn vị và tài nguyên nhỏ. Bóng mây có thiết lập riêng nếu bạn muốn giữ chúng.
+[help setting graphics.shadows summary]
+Hiển thị bóng mây trên địa hình
+[help setting graphics.shadows details]
+Hiển thị các mảng bóng râm trên mặt đất khi mây trôi qua. Bạn có thể ẩn các bóng râm này một cách độc lập nếu chúng làm cho màu sắc hoặc lớp phủ trên bản đồ khó đọc hơn.
+[help setting graphics.particles summary]
+Hiển thị hiệu ứng khói và tòa nhà
+[help setting graphics.particles details]
+Hiển thị các hiệu ứng nhỏ như khói xung quanh các tòa nhà. Tắt chúng để giảm sự rối mắt trong các khu dân cư lớn hoặc nếu màn hình hiển thị chậm lại gần các tòa nhà đông đúc.
+[help setting graphics.magic summary]
+Chọn cách hiển thị của phép thuật
+[help setting graphics.magic details]
+Hiệu ứng đầy đủ sẽ làm cho phép thuật trở nên sống động hơn trong trận chiến. Chọn hiệu ứng đơn giản nếu hoạt ảnh gây mất tập trung hoặc khiến trận chiến khó theo dõi hơn. Bạn vẫn có thể thấy khi nào một phép thuật được thi triển.
+[help setting graphics.torus summary]
+Tự động chuyển sang chế độ xem hình xuyến
+[help setting graphics.torus details]
+Bản đồ sẽ tự động cuộn tròn ở các cạnh. Chế độ xem này giúp hiển thị cách các phía đối diện kết nối khi bạn thu nhỏ. Trình hiển thị của bạn phải hỗ trợ tính năng này thì tùy chọn mới có hiệu lực.
+[help setting display.menutheme summary]
+Thay đổi màu sắc menu và sảnh chờ
+[help setting display.menutheme details]
+Chọn màu sắc và hình nền được sử dụng trong menu, phòng chơi nhiều người và kết quả. Hãy thử một chủ đề khác nếu nhãn bị lẫn vào nền. Hộp thoại trận đấu có một chủ đề riêng biệt.
+[help setting display.gametheme summary]
+Thay đổi màu sắc trong khi chơi
+[help setting display.gametheme details]
+Hãy chọn màu sắc được sử dụng cho hộp thoại và điều khiển cảm ứng trong các trận đấu và trình chỉnh sửa. Thử một chủ đề nổi bật so với địa hình bạn thường chơi nhất.
+[help setting graphics.panels summary]
+Chọn tấm panel đặc hoặc trong suốt
+[help setting graphics.panels details]
+Các tấm trong suốt cho phép bạn nhìn thấy một phần bản đồ phía sau các nút điều khiển. Chọn các tấm mờ nếu các đơn vị di chuyển hoặc địa hình phức tạp khiến văn bản khó đọc.
+[help setting display.textsize summary]
+Phóng to văn bản độc lập với việc thu phóng bản đồ.
+[help setting display.textsize details]
+Tăng kích thước chữ trên toàn bộ giao diện. Văn bản lớn hơn có thể xuống dòng nhiều hơn, vì vậy một số bảng có thể cần cuộn. Bản đồ vẫn giữ nguyên tỷ lệ.
+[help setting display.presentation summary]
+Chọn bố cục giao diện
+[help setting display.presentation details]
+Hãy chọn bố cục phù hợp với màn hình và phương thức nhập liệu của bạn. Bố cục dành cho điện thoại giúp các thao tác thường xuyên được thực hiện dễ dàng với ngón tay cái, trong khi màn hình lớn hơn có thể hiển thị nhiều nút điều khiển hơn bên cạnh bản đồ.
+[help setting graphics.fps summary]
+Đặt tốc độ khung hình mục tiêu
+[help setting graphics.fps details]
+Tốc độ khung hình cao hơn có thể giúp cuộn trang và hoạt ảnh mượt mà hơn nhưng sẽ tiêu hao nhiều năng lượng hơn. Hãy giảm tốc độ khung hình để tiết kiệm pin. Tốc độ trò chơi điều khiển tốc độ diễn tiến của trận đấu.
+[help setting graphics.paths summary]
+Thay đổi hình thức của các đường dẫn.
+[help setting graphics.paths details]
+Các đường kẻ đậm nổi bật trên nền địa hình phức tạp. Các đường kẻ mờ cho phép nhìn thấy nhiều phần bản đồ bên dưới hơn, điều này rất hữu ích khi nhiều tuyến đường giao nhau trong cùng một khu vực.
+[help setting graphics.indicators summary]
+Làm mịn các cạnh của thanh tiến độ
+[help setting graphics.indicators details]
+Làm mềm các cạnh chuyển động khi các chỉ báo đầy hoặc cạn. Tắt tính năng làm mềm nếu bạn thích các cạnh sắc nét hơn khi kiểm tra nhiều thanh nhỏ ở độ phân giải màn hình thấp.
+[help setting graphics.animation summary]
+Tác phẩm nghệ thuật giao diện trang trí động
+[help setting graphics.animation details]
+Cho phép chuyển động trong các yếu tố trang trí như hình ảnh chiến thắng. Tắt chuyển động để có hình ảnh tĩnh sau khi trận đấu kết thúc. Giảm chuyển động cũng có thể tắt hoạt ảnh này.
+[help setting graphics.zoomdetail summary]
+Điều chỉnh độ chi tiết cho phù hợp với mức độ phóng to bản đồ.
+[help setting graphics.zoomdetail details]
+Đơn giản hóa các đơn vị, địa hình, khu vực và chỉ báo khi bạn thu nhỏ để giữ cho tổng quan dễ đọc. Phóng to lại để xem rõ hơn từng đơn vị và các đối tượng lân cận.
+[help setting graphics.unitmotion summary]
+Chuyển động mượt mà giữa các bước trong trò chơi
+[help setting graphics.unitmotion details]
+Vẽ các vị trí trung gian giữa các bước mô phỏng để các đơn vị có vẻ di chuyển liên tục. Tắt chức năng này để xem chuyển động theo từng bước riêng biệt hoặc giảm bớt công việc vẽ trên thiết bị có cấu hình chậm hơn.
+[help setting graphics.smoothfog summary]
+Hiệu ứng mờ dần làm giảm khả năng hiển thị trên bản đồ.
+[help setting graphics.smoothfog details]
+Địa hình sẽ mờ dần khi các đơn vị phát hiện hoặc mất tầm nhìn. Tắt tùy chọn này để có sự thay đổi hình ảnh tức thì khi ranh giới của khu vực đã khám phá di chuyển.
+[help setting graphics.renderer summary]
+Chọn cách trò chơi vẽ khung hình
+[help setting graphics.renderer details]
+Hãy chọn trình kết xuất được thiết bị của bạn hỗ trợ. Thay đổi sẽ có hiệu lực sau khi khung hình tiếp theo hoàn tất, vì vậy bạn có thể so sánh giao diện bản đồ trong khi trận đấu vẫn tiếp diễn.
+[help setting display.zoomdrag summary]
+Phóng to thu nhỏ chỉ bằng một ngón tay
+[help setting display.zoomdrag details]
+Nhấn đúp vào bản đồ và giữ ngón tay ở lần nhấn thứ hai. Kéo để thay đổi tỷ lệ, sau đó nhả ngón tay khi thấy góc nhìn phù hợp.
+[help setting display.thumb summary]
+Di chuyển các nút điều khiển về phía tay thuận của bạn.
+[help setting display.thumb details]
+Hãy chọn góc dưới cùng gần ngón cái nhất với các thao tác thường dùng. Bố cục điện thoại tập trung các nút điều khiển ở phía đó để giảm thiểu việc phải với tay qua màn hình.
+[help setting audio.mute summary]
+Âm nhạc tĩnh lặng và những giọng nói
+[help setting audio.mute details]
+Tắt âm thanh trò chơi mà không làm mất mức âm lượng ưa thích của bạn. Tắt chế độ im lặng để nghe lại bản phối âm trước đó hoặc điều chỉnh âm thanh nhạc và giọng nói riêng biệt.
+[help setting audio.set summary]
+Chọn nhạc cho mỗi trận đấu
+[help setting audio.set details]
+Chọn một bản nhạc để nghe trong khi chơi. Chọn ngẫu nhiên để có sự đa dạng giữa các trận đấu. Các lựa chọn có sẵn phụ thuộc vào bộ nhạc đã được cài đặt.
+[help setting audio.music summary]
+Điều chỉnh âm lượng nhạc
+[help setting audio.music details]
+Tăng hoặc giảm âm lượng nhạc nền độc lập với giọng nói. Nếu khó nghe tin nhắn trong trận đấu, hãy giảm âm lượng nhạc trước và kiểm tra xem âm thanh đã được bật chưa.
+[help setting audio.voice summary]
+Điều chỉnh âm lượng giọng nói
+[help setting audio.voice details]
+Điều chỉnh âm lượng giọng nói so với nhạc nền. Tăng hoặc giảm âm lượng nhạc nếu khó nghe lời thoại trong khi trận đấu đang diễn ra.
+[help setting audio.library summary]
+Quản lý các bộ nhạc có sẵn
+[help setting audio.library details]
+Duyệt qua các bản nhạc có sẵn trên thiết bị này, cài đặt thêm các bộ nhạc hoặc nhập nhạc. Quay lại cài đặt nhạc để chọn bộ nhạc nào sẽ phát trong trận đấu.
+[help setting gameplay.gradientBackend summary]
+Chọn vị trí mà thuật toán tìm đường chạy
+[help setting gameplay.gradientBackend details]
+Chọn bộ xử lý tính toán bản đồ để các đơn vị tìm đường. CPU sẽ đảm nhận các tác vụ không được hỗ trợ. Thay đổi có hiệu lực từ bước mô phỏng tiếp theo.
+[help setting gameplay.gradientAlgorithm summary]
+Chọn cách tính toán tuyến đường
+[help setting gameplay.gradientAlgorithm details]
+Hãy chọn phương pháp được sử dụng để tính khoảng cách trên bản đồ. Mỗi phương pháp đều tạo ra cùng một trường dữ liệu để đơn vị đo lường theo dõi, mặc dù thời gian tính toán có thể khác nhau tùy thuộc vào thiết bị.
+[help setting gameplay.speed summary]
+Chọn tốc độ trò chơi mặc định
+[help setting gameplay.speed details]
+Thiết lập tốc độ diễn tiến của thời gian mô phỏng. Chọn tốc độ chậm hơn trong khi làm quen với các thao tác hoặc tốc độ nhanh hơn để rút ngắn thời gian chờ đợi trong quá trình xây dựng và huấn luyện đơn vị.
+[help setting gameplay.autosave summary]
+Tự động lưu tiến trình của bạn
+[help setting gameplay.autosave details]
+Hãy luôn lưu lại bản sao trò chơi gần nhất bằng cách lưu khoảng một phút một lần. Tạo một bản lưu riêng biệt có tên nếu bạn muốn chơi lại một khoảnh khắc cụ thể nào đó sau này.
+[help setting player.name summary]
+Chọn tên người chơi hiển thị
+[help setting player.name details]
+Nhập tên mà những người chơi khác muốn thấy. Nhấn Enter hoặc thoát khỏi ô nhập liệu để lưu ngay lập tức. Nhấn Escape khi đang chỉnh sửa để khôi phục tên trước đó.
+[help setting player.language summary]
+Chọn ngôn ngữ giao diện
+[help setting player.language details]
+Chọn ngôn ngữ được sử dụng cho menu, điều khiển và trợ giúp trong suốt trò chơi. Nếu vẫn chưa có bản dịch, bạn có thể thấy văn bản tiếng Anh thay thế.
+[help setting controls.cursor summary]
+Sử dụng con trỏ chuột của trò chơi
+[help setting controls.cursor details]
+Hiển thị con trỏ Globulation 2 trong khi chơi. Tắt tùy chọn này nếu bạn thích sử dụng con trỏ hệ thống hơn hoặc thấy dễ theo dõi hơn trên bản đồ.
+[help setting controls.wheel summary]
+Cuộn menu bằng con lăn chuột
+[help setting controls.wheel details]
+Bật tính năng cuộn bằng con lăn chuột cho các menu dài và danh sách cài đặt. Con lăn chuột vẫn tiếp tục phóng to bản đồ trong trò chơi và trình chỉnh sửa bất kể tùy chọn này được bật.
+[help setting buildings.remember summary]
+Giữ nguyên lựa chọn bài tập giữa các trận đấu.
+[help setting buildings.remember details]
+Hãy nhớ số lượng đơn vị bạn đã phân bổ cho các công trình giữa các trận đấu. Tắt chức năng này nếu bạn muốn bắt đầu lại từ đầu sau khi thay đổi phân bổ cho một bản đồ cụ thể.
+[help setting hive.enabled summary]
+Cho phép sử dụng phím tắt cho lệnh của chỉ huy.
+[help setting hive.enabled details]
+Sử dụng các phím tắt để giao nhiệm vụ cho chỉ huy hoặc dừng hoạt động của nó mà không cần mở menu. Kiểm tra lại các thiết lập phím tắt trong mục Điều khiển nếu có phím tắt khác xung đột.
+[help setting hive.supervision summary]
+Cho phép theo dõi các đơn hàng mới
+[help setting hive.supervision details]
+Hãy để chỉ huy kiểm tra các mệnh lệnh thường trực mới và theo dõi khi cần thiết. Việc theo dõi sẽ tiêu tốn điểm tín dụng. Các mệnh lệnh đã được thiết lập có thể tiếp tục thực hiện mà không cần thêm điểm tín dụng.
+[help setting mcp.enabled summary]
+Cho phép kết nối đến máy chủ MCP
+[help setting mcp.enabled details]
+Hãy bật giao diện này khi bạn muốn một máy khách tương thích tương tác với trò chơi. Kiểm tra cài đặt kết nối và tắt nó đi khi bạn không có máy khách nào để kết nối.
+[help setting mcp.port summary]
+Thiết lập cổng kết nối của máy chủ.
+[help setting mcp.port details]
+Chọn cổng mà ứng dụng khách MCP sẽ dùng để kết nối với trò chơi. Nhập cùng số cổng trong ứng dụng khách. Nếu cổng đó đang được dùng, hãy chọn cổng khác.
+[help setting privacy.crashReports summary]
+Tự động gửi báo cáo sự cố
+[help setting privacy.crashReports details]
+Chọn xem bạn có muốn tự động gửi báo cáo chẩn đoán sau khi xảy ra sự cố hay không. Hãy xem lại thông tin báo cáo trước khi bật tùy chọn này nếu bạn muốn biết chi tiết nào được bao gồm.
+[help assignment summary]
+Đặt yêu cầu đơn vị ban đầu
+[help assignment details]
+Chọn số lượng đơn vị mà một công trình xây dựng mới hoặc công trình thuộc loại này cần. Các công trường xây dựng và các công trình đã hoàn thành có thể có nhu cầu khác nhau, vì vậy hãy kiểm tra giai đoạn đã chọn.
+[help radius summary]
+Đặt bán kính cờ ban đầu
+[help radius details]
+Chọn phạm vi di chuyển của các đơn vị khi bạn đặt loại cờ này lần đầu tiên. Bạn có thể điều chỉnh từng lá cờ trong quá trình chơi để phù hợp với địa hình.
+[help binding summary]
+Chỉnh sửa phím tắt này
+[help binding details]
+Chọn tổ hợp phím cho thao tác này. Kiểm tra xem lệnh nào khác đã sử dụng tổ hợp phím đó chưa, và thử phím tắt mới trong trò chơi hoặc trình chỉnh sửa nơi áp dụng thao tác đó.
+[help rule victory summary]
+Hãy chọn cách thức mà một thuộc địa giành chiến thắng.
+[help rule victory details]
+Cho phép một thuộc địa giành chiến thắng bằng cách đạt được uy tín hoặc yêu cầu chinh phục. Chọn chinh phục sẽ loại bỏ điều kiện chiến thắng bằng uy tín, nhưng kịch bản vẫn có thể kết thúc theo kịch bản riêng của nó.
+[help rule timeLimit summary]
+Đặt ra thời hạn cho chiến thắng
+[help rule timeLimit details]
+Chọn thời gian tối đa cho trận đấu. Khi hết thời gian, thuộc địa có uy tín cao nhất sẽ thắng. Tắt bộ đếm thời gian để chơi mà không có giới hạn thời gian.
+[help rule winProbability summary]
+Kết thúc trận đấu quyết định sớm
+[help rule winProbability details]
+Chọn ngưỡng độ tin cậy để kết thúc trận đấu dựa trên kết quả dự đoán. Ngưỡng càng cao thì dự đoán càng chính xác. Tắt tùy chọn này để tiếp tục trận đấu.
+[help rule alliancesChange summary]
+Cho phép các liên minh thay đổi
+[help rule alliancesChange details]
+Kích hoạt chế độ ngoại giao trong khi chơi để các thuộc địa có thể thay đổi phe hoặc thành lập liên minh mới. Tắt chế độ này để giữ nguyên các phe như lúc bắt đầu.
+[help rule speed summary]
+Thiết lập nhịp độ chơi
+[help rule speed details]
+Thay đổi tốc độ chạy toàn bộ mô phỏng, bao gồm chuyển động, xây dựng và chiến đấu. Tốc độ chậm hơn sẽ cho người chơi nhiều thời gian hơn để phản ứng khi nhiều sự kiện xảy ra cùng lúc.
+[help rule revealTerrain summary]
+Hiển thị địa hình từ điểm bắt đầu
+[help rule revealTerrain details]
+Hãy cho mọi người thấy địa hình khi trận đấu bắt đầu. Người chơi có thể lên kế hoạch lộ trình ngay lập tức nhưng vẫn cần do thám để tìm kiếm các đơn vị địch ẩn nấp.
+[help rule workers summary]
+Chọn lực lượng lao động ban đầu
+[help rule workers details]
+Thiết lập số lượng công nhân mà mỗi thuộc địa bắt đầu với trên bản đồ được tạo ngẫu nhiên. Thêm công nhân sẽ đẩy nhanh quá trình mở rộng ban đầu và tăng số lượng người cần nuôi sống.
+[help rule unitLevel summary]
+Thiết lập cấp độ huấn luyện cho các đơn vị khởi đầu.
+[help rule unitLevel details]
+Cho phép các đơn vị trên bản đồ được tạo ngẫu nhiên có lợi thế ban đầu trong quá trình huấn luyện. Cấp độ cao hơn cho phép họ sử dụng các kỹ năng nâng cao sớm hơn. Bản đồ được tạo sẵn giữ nguyên các đơn vị khởi đầu của riêng nó.
+[help rule stockpile summary]
+Cung cấp thêm vật tư khởi đầu cho các đội.
+[help rule stockpile details]
+Hãy bổ sung tài nguyên vào kho chung của mỗi đội khi trận đấu bắt đầu. Kho dự trữ lớn hơn sẽ cung cấp cho các thuộc địa nhiều vật tư hơn để sử dụng trong khi họ thiết lập sản xuất riêng của mình.
+[help rule regrowth summary]
+Điều chỉnh tốc độ hồi phục tài nguyên.
+[help rule regrowth details]
+Hãy lựa chọn tốc độ tái sinh và lan rộng của các nguồn tài nguyên đã thu hoạch. Tốc độ tăng trưởng chậm hơn sẽ khiến nguồn cung cấp gần đó dễ bị cạn kiệt và có thể buộc công nhân phải di chuyển xa hơn để tìm kiếm nguyên liệu.
+[help rule instantConstruction summary]
+Hoàn thiện các công trường xây dựng ngay lập tức
+[help rule instantConstruction details]
+Không cần chờ đợi công nhân mang vật liệu đến công trường như thường lệ. Các công trình hoàn thành ngay lập tức, vì vậy người chơi có thể mở rộng nhanh chóng và điều chuyển công nhân sang các công việc khác.
+[help rule hunger summary]
+Yêu cầu các đơn vị tìm kiếm bữa ăn
+[help rule hunger details]
+Khi chế độ đói được kích hoạt, các đơn vị phải rời bỏ công việc để ăn và cần nguồn cung cấp thực phẩm ổn định. Hãy tắt chế độ này để thực hành các phần khác của việc quản lý thuộc địa.
+[help rule combat summary]
+Cho phép các đội thi đấu
+[help rule combat details]
+Hãy để các đội đối địch tấn công lẫn nhau. Tắt chế độ chiến đấu để chơi hòa bình trong khi bạn luyện tập xây dựng và quản lý tài nguyên. Các thiết lập chiến đấu khác sau đó sẽ không có tác dụng.
+[help rule glassCannon summary]
+Đánh đổi độ bền lấy sức tấn công mạnh mẽ hơn.
+[help rule glassCannon details]
+Các đơn vị gây sát thương nhiều hơn nhưng có ít điểm máu và giáp hơn. Trận chiến có thể kết thúc nhanh chóng, khiến việc bố trí vị trí và thời điểm tăng viện trở nên đặc biệt quan trọng.
+[help rule buildingStrength summary]
+Điều chỉnh mức độ thiệt hại mà các tòa nhà có thể chịu được.
+[help rule buildingStrength details]
+Tăng điểm máu của các công trình để giúp quân phòng thủ có thêm thời gian phản ứng lại các cuộc tấn công. Các công trình mạnh hơn cũng cần nhiều thời gian hơn để quân tấn công phá hủy.
+[help rule woundedRetreat summary]
+Hãy để những đơn vị bị thương tìm cách hồi phục.
+[help rule woundedRetreat details]
+Cho phép các đơn vị bị thương rút lui để điều trị trong khi vẫn còn đủ sức khỏe. Nếu tắt chế độ rút lui, các đơn vị có thể tiếp tục chiến đấu cho đến khi bị tiêu diệt.
+[help rule unitsCanDie summary]
+Chọn xem các đơn vị có thể chết hay không.
+[help rule unitsCanDie details]
+Thông thường, các đơn vị sẽ chết khi máu của chúng về 0. Hãy tắt tùy chọn này để giữ cho chúng sống sót ở mức 1 điểm máu, ngay cả khi lẽ ra chúng sẽ bị sát thương chí mạng.
+[help rule unitTraining summary]
+Cho phép đào tạo và nâng cấp cơ sở vật chất.
+[help rule unitTraining details]
+Cho phép các đơn vị tăng cấp tại các công trình huấn luyện và cho phép thuộc địa nâng cấp các công trình của mình. Nếu tắt tùy chọn này, các công trình vẫn có thể được sửa chữa sau khi bị hư hại.
+[help setup map summary]
+Chọn hoặc tạo bản đồ
+[help setup map details]
+Chọn một bản đồ có sẵn hoặc tạo một bản đồ mới bằng công cụ tạo bản đồ. Kiểm tra bản xem trước để biết vị trí bắt đầu, tài nguyên gần đó và các tuyến đường giữa các thuộc địa trước khi chọn người chơi.
+[help setup players summary]
+Sắp xếp người chơi và đội
+[help setup players details]
+Chọn ai sẽ chơi và thuộc địa nào sẽ bắt đầu cùng nhau. Kiểm tra số lượng đối thủ và đội của họ trước khi chuyển sang phần luật chơi của trận đấu này.
+[help setup rules summary]
+Chọn luật chơi cho trận đấu này
+[help setup rules details]
+Hãy bắt đầu với một bộ quy tắc, sau đó điều chỉnh các tùy chọn riêng lẻ để thay đổi điều kiện chiến thắng, nền kinh tế hoặc chiến đấu. Xem xét lại bất kỳ sự khác biệt nào so với bộ quy tắc ban đầu trước khi bắt đầu.
+[help quality summary]
+So sánh vị trí xuất phát để đảm bảo tính công bằng.
+[help quality details]
+Mở phần mô tả chi tiết các điều kiện ban đầu để xem bản đồ được tạo ra so sánh như thế nào giữa các thuộc địa. Kiểm tra sự khác biệt giữa các lần khởi đầu trước khi quyết định có nên tạo bản đồ khác hay không.
+[help strategy summary]
+Hãy xem xét chiến lược của đối thủ máy tính này.
+[help strategy details]
+Hãy đọc cách người chơi máy tính được chọn tiếp cận trận đấu. Sử dụng điểm mạnh và ưu tiên của nó để chọn đối thủ phù hợp hoặc phân công vai trò khác nhau cho các đồng đội trong trận đấu.
+[help reset summary]
+Khôi phục giá trị quy tắc ban đầu
+[help reset details]
+Hoàn tác thay đổi đối với quy tắc này và sử dụng giá trị được cung cấp bởi bộ quy tắc đã chọn. Các quy tắc khác mà bạn đã thay đổi sẽ giữ nguyên giá trị hiện tại cho trận đấu này.
+[help editor menu summary]
+Mở menu chỉnh sửa bản đồ
+[help editor menu details]
+Mở các lệnh chính của trình chỉnh sửa để quản lý bản đồ hoặc thoát khỏi trình chỉnh sửa. Hãy lưu công việc của bạn trước khi mở bản đồ khác hoặc kết thúc phiên chỉnh sửa.
+[help editor terrain summary]
+Định hình đất và nước
+[help editor terrain details]
+Chọn một công cụ vẽ địa hình và tô lên bản đồ để thay đổi mặt đất. Kiểm tra xem các đơn vị có thể đi bộ hoặc bơi đến những khu vực nào trước khi đặt vị trí bắt đầu và tài nguyên.
+[help editor resources summary]
+Đặt tài nguyên trên địa hình phù hợp.
+[help editor resources details]
+Chọn chất liệu và kiểm tra xem địa hình nào phù hợp trước khi sơn. Cung cấp cho mỗi thuộc địa ban đầu nguồn cung cấp và để lại đường đi cho công nhân tiếp cận chúng.
+[help editor buildings summary]
+Sắp xếp các tòa nhà cho một đội.
+[help editor buildings details]
+Chọn đội sẽ sở hữu tòa nhà, sau đó chọn một tòa nhà và một vị trí rõ ràng. Kiểm tra xem các đơn vị có thể tiếp cận lối vào của tòa nhà trước khi thêm các chướng ngại vật gần đó.
+[help editor flags summary]
+Đặt cờ và đơn vị.
+[help editor flags details]
+Trước tiên hãy chọn đội, sau đó chọn cờ hoặc đơn vị để đặt. Kiểm tra màu sắc của đội trên bản đồ trước khi thêm các đối tượng khác vào cùng một nhóm.
+[help editor teams summary]
+Quản lý các nhóm trên bản đồ
+[help editor teams details]
+Chọn đội mà bạn muốn chỉnh sửa đối tượng hoặc thay đổi các đội hiện có trên bản đồ. Kiểm tra vị trí xuất phát sau khi thêm hoặc xóa một đội.
+[help editor team summary]
+Chọn người sở hữu các đồ vật mới
+[help editor team details]
+Chọn đội bạn muốn sử dụng khi đặt các đơn vị, công trình và cờ. Kiểm tra màu sắc đang hoạt động trước khi tô màu để đảm bảo các đối tượng mới thuộc về thuộc địa mà bạn muốn.
+[help editor shape summary]
+Chọn kiểu dấu chân cọ
+[help editor shape details]
+Chọn hình dạng và kích thước của vùng bị ảnh hưởng bởi mỗi nét vẽ. Sử dụng cọ rộng cho địa hình trống trải và cọ nhỏ gần các đường viền chi tiết.
+[help editor rename summary]
+Đặt tên cho khu vực bản đồ đã chọn
+[help editor rename details]
+Hãy đặt tên cho khu vực được đánh số này sao cho mô tả được mục đích của nó. Trước tiên, hãy kiểm tra số khu vực để bạn có thể tìm lại khu vực đó khi chỉnh sửa kịch bản.
+[help editor refresh summary]
+Tính toán lại hiển thị khả năng sinh sản
+[help editor refresh details]
+Cập nhật thông tin về độ màu mỡ của đất sau khi thay đổi bản đồ. Sử dụng chế độ xem đã cập nhật để so sánh điều kiện canh tác xung quanh vị trí ban đầu trước khi đặt thêm tài nguyên hoặc địa hình.
+[help editor experiment summary]
+Kích hoạt tính năng chỉnh sửa thử nghiệm
+[help editor experiment details]
+Hãy xem lại các bước thực hiện thí nghiệm cần thiết trước khi kích hoạt chúng cho bản đồ này. Sau khi được kích hoạt, các công cụ liên quan sẽ cho phép bạn sử dụng các tính năng mà các bản đồ thông thường có thể để ở trạng thái vô hiệu hóa.
+[help account summary]
+Mở các tùy chọn tài khoản trực tuyến của bạn
+[help account details]
+Hãy kiểm tra xem bạn đang sử dụng tài khoản nào trước khi tham gia trận đấu. Mở các tùy chọn tài khoản có sẵn tại đây nếu bạn muốn xem lại hồ sơ hoặc thay đổi cách đăng nhập.
+[help match page summary]
+Mở trang trận đấu trực tuyến
+[help match page details]
+Xem bản ghi trực tuyến của trận đấu cụ thể này trên trình duyệt của bạn. Trước tiên, hãy kiểm tra ngày và tên cầu thủ trong danh sách lịch sử để mở trận đấu bạn muốn xem.
+[help back summary]
+Quay lại màn hình trước
+[help back details]
+Quay lại bước trước để xem lại lựa chọn trước đó hoặc trở về danh sách bạn vừa xem. Kiểm tra lại mọi chỉnh sửa chưa hoàn tất trước khi rời khỏi màn hình hiện tại.
+[help refresh summary]
+Tìm kiếm thông tin trực tuyến mới nhất
+[help refresh details]
+Hãy yêu cầu danh sách cập nhật từ dịch vụ trực tuyến. Sử dụng chức năng này nếu thiếu phòng hoặc kết quả gần đây, sau đó kiểm tra kết nối của bạn nếu danh sách vẫn không thay đổi.
+[help like summary]
+Đánh dấu bản đồ bạn thích
+[help like details]
+Đăng nhập bằng tài khoản để thích một bản đồ cộng đồng. Lá phiếu của bạn giúp những người chơi khác tìm thấy những bản đồ phổ biến. Sử dụng biểu tượng trái tim một lần nữa để thay đổi lựa chọn của bạn.
+[help room kick summary]
+Loại bỏ một người chơi khỏi phòng
+[help room kick details]
+Kiểm tra chỗ ngồi và tên người chơi trước khi loại bỏ ai đó khỏi phòng chờ. Xem xét các đội còn lại và chỗ ngồi còn trống trước khi bắt đầu trận đấu với những người chơi khác.
+[help room seat summary]
+Xem các tùy chọn cho chỗ ngồi này
+[help room seat details]
+Mở phần điều khiển cho vị trí này trong trận đấu. Các hành động khả dụng phụ thuộc vào người đang ở vị trí đó và liệu bạn đang chủ trì hay tham gia phòng.
+[help send summary]
+Gửi tin nhắn của bạn đến phòng
+[help send details]
+Hãy đăng đoạn văn bạn đã nhập để những người chơi khác trong phòng có thể đọc được. Kiểm tra lại tin nhắn trước khi gửi và tránh chia sẻ thông tin riêng tư trong cuộc trò chuyện nhóm.
+[help room leave summary]
+Rời khỏi phòng chơi nhiều người
+[help room leave details]
+Hãy rời khỏi sảnh chờ trước khi trò chơi bắt đầu. Nếu bạn vẫn muốn chơi với nhóm này, hãy giữ lại thư mời hoặc thông tin phòng để có thể tìm lại nhóm sau này.
+[help room start summary]
+Khởi động trận đấu cho tất cả mọi người
+[help room start details]
+Bắt đầu trò chơi với bản đồ, đội và luật chơi hiện tại. Nếu nút không khả dụng, hãy kiểm tra trạng thái phòng và chờ những người chơi khác sẵn sàng.
+[help ready summary]
+Ra hiệu cho biết bạn đã sẵn sàng
+[help ready details]
+Hãy xem lại vị trí ngồi, đội của bạn và luật trận đấu trước khi đánh dấu trạng thái sẵn sàng. Nếu có thay đổi, hãy hủy trạng thái sẵn sàng trong khi kiểm tra thiết lập mới.
+[help find summary]
+Tìm kiếm người phù hợp
+[help find details]
+Hãy xếp hàng chờ cho chế độ đã chọn. Theo dõi trạng thái tìm kiếm và sẵn sàng phản hồi khi dịch vụ tìm thấy kết quả phù hợp cho bạn.
+[help stop search summary]
+Rời khỏi hàng chờ ghép trận
+[help stop search details]
+Đừng tìm trận đấu trong hàng chờ này nữa. Bạn có thể xem lại các chế độ chơi có sẵn và bắt đầu tìm kiếm khác khi bạn sẵn sàng chơi.
+[help accept summary]
+Chấp nhận đề xuất ghép cặp
+[help accept details]
+Hãy xác nhận rằng bạn có thể tham gia trước khi hết thời gian phản hồi. Trò chơi sẽ bắt đầu khi đủ số người chơi cần thiết đã xác nhận, vì vậy hãy luôn sẵn sàng trong khi mọi người phản hồi.
+[help decline summary]
+Từ chối trận đấu được đề xuất
+[help decline details]
+Chọn tùy chọn này nếu bạn không thể tham gia trận đấu đã được tìm thấy. Những người chơi khác có thể tiếp tục mà không cần chờ hết thời gian phản hồi của bạn.
+[help destination summary]
+Tìm mục tiêu bài học
+[help destination details]
+Di chuyển camera đến vị trí được đánh dấu trong bài học hiện tại. Sử dụng chức năng này khi bạn bị lạc mất điểm đến sau khi khám phá một phần khác của bản đồ.
+[help hint summary]
+Hiển thị gợi ý cho bước này
+[help hint details]
+Nếu bạn không chắc chắn phải làm thế nào, hãy mở rộng hướng dẫn cho nhiệm vụ hiện tại. Đọc thêm hướng dẫn và quay lại bản đồ để thử hành động tiếp theo.
+[help mission summary]
+Bắt đầu nhiệm vụ chiến dịch đã chọn
+[help mission details]
+Kiểm tra tên nhiệm vụ và mục tiêu, sau đó bắt đầu kịch bản. Quay lại màn hình chiến dịch sau khi chơi để xem tiến độ và chọn nhiệm vụ khác có sẵn.
+[help launch summary]
+Sử dụng thiết lập trận đấu hiện tại
+[help launch details]
+Hãy kiểm tra lại bản đồ, người chơi và luật chơi lần cuối trước khi tiếp tục với các lựa chọn này. Nếu hành động bị vô hiệu hóa, hãy xem lại thông báo giải thích điều kiện thiết lập nào chưa được đáp ứng.
+[help community summary]
+Ghé thăm cộng đồng người chơi
+[help community details]
+Mở thông tin cộng đồng để tìm người chơi khác, đặt câu hỏi hoặc thảo luận chiến lược. Kiểm tra kỹ điểm đến trước khi nhấp vào liên kết đến dịch vụ bên ngoài trò chơi.
+[help privacy summary]
+Vui lòng đọc chính sách bảo mật của trò chơi.
+[help privacy details]
+Mở chính sách bảo mật của phiên bản này trong trình duyệt của bạn. Xem xét cách thức xử lý thông tin trước khi quyết định sử dụng các tính năng trực tuyến hoặc tùy chọn báo cáo nào.
+[help setup next summary]
+Tiếp tục bước thiết lập tiếp theo
+[help setup next details]
+Hãy giữ nguyên các lựa chọn hiện tại và chuyển sang bước tiếp theo trong quá trình thiết lập trận đấu. Bạn có thể quay lại bước trước đó để xem lại hoặc thay đổi chúng.
+[help campaign load summary]
+Tiếp tục chiến dịch đang diễn ra
+[help campaign load details]
+Chọn một chiến dịch bạn đã bắt đầu để xem lại các nhiệm vụ đã hoàn thành và xem nhiệm vụ tiếp theo là gì. Chọn một nhiệm vụ từ màn hình chiến dịch để chơi.
+[help editor zones summary]
+Đơn đặt hàng sơn cho đội được chọn
+[help editor zones details]
+Chọn một khu vực và tô màu vùng mà khu vực đó sẽ bao phủ khi bắt đầu trò chơi. Kiểm tra đội đã chọn và để lại các lối đi thông thoáng xung quanh các chướng ngại vật.
+[help editor areas summary]
+Chọn một khu vực cho một kịch bản.
+[help editor areas details]
+Chọn số khu vực và tô màu vùng đó trên bản đồ. Đặt cho khu vực đó một cái tên mô tả để bạn có thể nhận ra nó khi làm việc với các tình huống giả định.
+[help editor tools summary]
+Chọn một công cụ chỉnh sửa
+[help editor tools details]
+Chọn công cụ để thay đổi bản đồ, sau đó kiểm tra phạm vi ảnh hưởng và nhóm đã chọn trước khi áp dụng. Lưu bản sao trước khi thực hiện các thay đổi trên diện rộng.
+[help setting buildings.tab.0 summary]
+Lên kế hoạch bố trí nhân sự cho các tòa nhà đã hoàn thành.
+[help setting buildings.tab.0 details]
+Chọn số lượng nhân công cần thiết cho mỗi tòa nhà sau khi hoàn thành xây dựng. So sánh các tầng của một tòa nhà để quyết định xem có nên phân bổ thêm nhân công sau khi nâng cấp hay không.
+[help setting buildings.tab.1 summary]
+Lập kế hoạch nhân sự cho công trình xây dựng mới.
+[help setting buildings.tab.1 details]
+Hãy chọn số lượng nhân công mà một trang web mới cần trong quá trình xây dựng. Sử dụng mục tiêu nhỏ hơn nếu bạn thường bắt đầu nhiều dự án cùng một lúc.
+[help setting buildings.tab.2 summary]
+Lên kế hoạch nhân sự cho việc nâng cấp.
+[help setting buildings.tab.2 details]
+Chọn số lượng công nhân cần yêu cầu trong quá trình cải tạo một tòa nhà hiện có. Tòa nhà hoàn thiện có thể sử dụng mục tiêu số lượng công nhân khác sau khi công việc kết thúc.
+[help setting buildings.tab.3 summary]
+Phân công nhiệm vụ cho các cờ mới
+[help setting buildings.tab.3 details]
+Chọn số lượng đơn vị và bán kính mà mỗi lá cờ sẽ bắt đầu. Bạn vẫn có thể điều chỉnh một lá cờ cụ thể sau khi đã đặt nó trên bản đồ.
+[help motion summary]
+Giảm thiểu chuyển động trên giao diện
+[help motion details]
+Hãy hạn chế hiệu ứng chuyển động nếu bạn cảm thấy khó chịu với các hiệu ứng chuyển tiếp hoạt hình hoặc cuộn trang. Hãy thử cách này trước, sau đó điều chỉnh cách danh sách và bản đồ di chuyển khi bạn nhấc ngón tay lên.
+[help setting controls.momentum summary]
+Điều chỉnh khoảng cách trượt của danh sách
+[help setting controls.momentum details]
+Tăng tốc độ cuộn để di chuyển xa hơn trong danh sách dài sau khi vuốt. Giảm tốc độ để cuộn chính xác hơn hoặc đặt về 0 để dừng khi bạn nhấc ngón tay lên.
+[help setting controls.bounce summary]
+Điều chỉnh chuyển động ở các cạnh của danh sách
+[help setting controls.bounce details]
+Chọn khoảng cách mà danh sách di chuyển vượt quá vị trí cuối cùng trước khi trở lại vị trí ban đầu. Giảm giá trị nếu chuyển động gây khó chịu hoặc đặt về 0 để tắt tính năng nảy.
+[help setting controls.mapmomentum summary]
+Điều chỉnh khoảng cách bản đồ trượt
+[help setting controls.mapmomentum details]
+Tăng quán tính để di chuyển quãng đường dài sau khi vuốt. Giảm quán tính để định vị chính xác hoặc đặt về 0 để dừng camera khi bạn nhấc ngón tay lên.
+[help setting controls.edgefullscreen summary]
+Di chuyển chuột ở các cạnh toàn màn hình
+[help setting controls.edgefullscreen details]
+Di chuyển con trỏ đến cạnh màn hình để cuộn bản đồ ở chế độ toàn màn hình. Tắt chức năng này nếu việc vô tình di chuyển tầm nhìn của bạn bằng cách với tay vào các nút điều khiển.
+[help setting controls.edgewindowed summary]
+Quay camera dọc theo các cạnh cửa sổ
+[help setting controls.edgewindowed details]
+Di chuyển con trỏ đến cạnh cửa sổ trò chơi để cuộn bản đồ. Tắt chức năng này nếu việc chuyển đổi giữa các cửa sổ thường xuyên vô tình làm dịch chuyển camera.
+[help setting keys.restore summary]
+Khôi phục các phím tắt ban đầu
+[help setting keys.restore details]
+Hãy xem lại bước xác nhận để thay thế các phím tắt tùy chỉnh của bạn bằng các phím tắt mặc định cho các điều khiển đã chọn. Trước tiên, hãy kiểm tra xem bạn đang chỉnh sửa trò chơi hay trình chỉnh sửa bản đồ.
+[help setting conflict.replace summary]
+Thay thế các phím tắt bằng các phím này
+[help setting conflict.replace details]
+Lưu lại thiết lập phím tắt này và thay thế các thiết lập xung đột được liệt kê ở đây. Trước tiên, hãy xem xét các thao tác bị ảnh hưởng để biết lệnh nào cần phím tắt khác.
+[help setting binding.advanced summary]
+Hiển thị các tùy chọn phím tắt nâng cao
+[help setting binding.advanced details]
+Bạn có thể chọn xem lệnh sẽ chạy khi bạn nhấn phím xuống hay khi bạn nhả phím ra. Bạn cũng có thể chỉnh sửa từng bước riêng lẻ trong một chuỗi các thao tác nhấn phím.
+[help setting binding.addkey summary]
+Mở rộng chuỗi phím tắt này
+[help setting binding.addkey details]
+Thêm một phím khác vào cuối chuỗi. Nhấn các phím theo đúng thứ tự hiển thị khi sử dụng phím tắt. Bỏ bớt một bước nếu bạn muốn lệnh ngắn gọn hơn.
+[help setting binding.escape summary]
+Sử dụng phím Escape trong phím tắt này.
+[help setting binding.escape details]
+Gán phím Escape cho phím bạn đang chỉnh sửa. Sử dụng nút này khi việc nhấn phím Escape trực tiếp sẽ đóng trình chỉnh sửa hoặc hủy bỏ thao tác ghi phím hiện tại.
+[help setting binding.save summary]
+Lưu phím tắt này
+[help setting binding.save details]
+Hãy giữ nguyên chuỗi phím được hiển thị ở đây cho lệnh đã chọn. Nếu nó xung đột với phím tắt khác, hãy xem xét các lệnh bị ảnh hưởng trước khi quyết định có nên thay thế chúng hay không.
+[help setting binding.delete summary]
+Xóa phím tắt này
+[help setting binding.delete details]
+Xóa liên kết này khỏi lệnh đã chọn. Các liên kết khác cho cùng lệnh đó vẫn khả dụng. Bạn có thể thêm chuỗi mới sau này từ danh sách điều khiển.
+[help trigger summary]
+Đăng tải trên báo chí hoặc thông cáo báo chí
+[help trigger details]
+Hãy chọn phần nào của thao tác nhấn phím được tính cho bước này. Nhấn sẽ phản hồi ngay khi phím được nhấn xuống. Thả phím sẽ đợi cho đến khi bạn nhấc ngón tay lên.
+[help controller summary]
+Hãy chọn người sẽ kiểm soát thuộc địa này.
+[help controller details]
+Hãy chỉ định một người, một máy tính hoặc cả hai cho thuộc địa đó, hoặc đóng cửa nơi đó. Việc điều khiển chung cần có chỗ cho một người điều khiển bổ sung trong giới hạn phù hợp.
+[help teams summary]
+Chọn liên minh ban đầu
+[help teams details]
+Hãy đặt các thuộc địa vào cùng một đội để bắt đầu với tư cách là đồng minh. Kiểm tra lại số đội sau khi thay đổi bố cục tổng thể, đặc biệt nếu bạn muốn nhiều đối thủ hợp tác với nhau.
+[help ai summary]
+Chọn một trình phát trên máy tính
+[help ai details]
+Hãy chọn chiến lược sẽ điều khiển thuộc địa này. Mở nút thông tin bên cạnh lựa chọn để xem máy tính chơi như thế nào và bạn có thể mong đợi điều gì từ nó.
+[help all ai summary]
+Thiết lập một chiến lược dành cho người chơi máy tính.
+[help all ai details]
+Thay đổi chiến lược cho mọi thuộc địa đang hoạt động được điều khiển bằng máy tính, bao gồm cả các thuộc địa dùng chung. Bạn vẫn có thể gán các chiến lược khác nhau cho từng thuộc địa riêng lẻ bằng cách sử dụng các lựa chọn bên dưới.
+[help landscape summary]
+Chọn một công cụ tạo cảnh quan
+[help landscape details]
+Hãy chọn phương pháp được sử dụng để định hình bản đồ. Các cảnh quan khác nhau sẽ cung cấp các điều khiển địa hình và tài nguyên khác nhau. Kiểm tra bản xem trước sau khi chuyển đổi để xem vị trí bắt đầu thay đổi như thế nào.
+[help generator width summary]
+Đặt kích thước chiều ngang của bản đồ
+[help generator width details]
+Hãy chọn số ô mà bản đồ trải rộng từ cạnh này sang cạnh kia. Bản đồ rộng hơn sẽ cho phép các thuộc địa có nhiều không gian hơn để mở rộng và có thể tăng khoảng cách di chuyển.
+[help generator height summary]
+Đặt kích thước chiều dọc của bản đồ.
+[help generator height details]
+Chọn số ô mà bản đồ trải dài từ trên xuống dưới. So sánh con số này với chiều rộng để tạo bản đồ hình vuông hoặc một vùng lãnh thổ dài hơn.
+[help generator teams summary]
+Đặt số lượng thuộc địa
+[help generator teams details]
+Chọn số lượng thuộc địa mà bản đồ được tạo ra nên chứa. Số lượng càng lớn thì diện tích mỗi thuộc địa trên cùng một bản đồ càng ít. Phân công người chơi và liên minh ở tab tiếp theo.
+[help generator reset summary]
+Khôi phục cài đặt mặc định cho chế độ ngang
+[help generator reset details]
+Khôi phục các tham số của trình tạo này về giá trị ban đầu. Sử dụng chức năng này để khắc phục sự cố khi kết hợp các tham số tạo ra bản đồ không phù hợp trước khi điều chỉnh từng thiết lập một.
+[help generator random summary]
+Hãy thử cấu hình ngang khác.
+[help generator random details]
+Chọn các giá trị tham số mới cho cảnh quan này và kiểm tra bản xem trước kết quả. Xem lại kích thước bản đồ và vị trí bắt đầu trước khi sử dụng kết quả để tìm đối sánh.
+[help generator parameter summary]
+Điều chỉnh cảnh quan đã tạo
+[help generator parameter details]
+Thay đổi giá trị này để tạo bản xem trước mới với cảnh quan đã chọn. Hãy thử điều chỉnh từng cái một và so sánh địa hình cũng như tài nguyên gần mỗi thuộc địa.
+[help stats overview summary]
+Kiểm tra đàn ong của bạn nhanh chóng
+[help stats overview details]
+Hãy bắt đầu với các chỉ số chính, sau đó mở một danh mục để điều tra sự thay đổi. Chọn một chỉ số để xem nó phát triển như thế nào theo thời gian trong suốt trận đấu.
+[help stats colony summary]
+Kiểm tra nhu cầu dân số và đơn vị.
+[help stats colony details]
+Kiểm tra xem còn bao nhiêu đơn vị còn sống, tốc độ thay đổi số lượng của chúng và liệu chúng có tìm được thức ăn và vật phẩm chữa trị hay không. Mở chi tiết đơn vị để xem kỹ hơn.
+[help stats economy summary]
+Xem xét nguồn cung ứng và hoạt động của người lao động.
+[help stats economy details]
+So sánh sản lượng thu hoạch, lượng hàng giao và lượng vật liệu dự trữ để xem nguồn cung đang thiếu hụt ở đâu. Kiểm tra hoạt động của công nhân và khoảng cách di chuyển trước khi yêu cầu đàn công nhân bổ sung.
+[help stats military summary]
+So sánh lực lượng và tổn thất trong chiến đấu.
+[help stats military details]
+Xem xét sức mạnh, khả năng phòng thủ và thiệt hại của chiến binh trong trận chiến. So sánh thời điểm tổn thất với quá trình huấn luyện và hoạt động của địch để quyết định nơi nào cần tăng viện nhất.
+[help stats world summary]
+Kiểm tra tài nguyên và lãnh thổ
+[help stats world details]
+Kiểm tra xem điều gì đang xảy ra với các nguồn tài nguyên gần thuộc địa của bạn và trên toàn bản đồ. So sánh sự phát triển với việc khai phá để xem nguồn cung hoặc tuyến đường có thể đang thay đổi ở đâu.
+[help stats engine summary]
+Kiểm tra xem trò chơi đang hoạt động như thế nào.
+[help stats engine details]
+Kiểm tra hiệu năng của engine trong khi trận đấu đang diễn ra. Nếu cảm thấy chơi chậm, hãy so sánh tốc độ mô phỏng với tần suất trò chơi vẽ ra một khung hình mới.
+[help stats history summary]
+Khám phá biện pháp này theo thời gian
+[help stats history details]
+Mở biểu đồ lớn hơn của chỉ số đã chọn. Theo dõi xu hướng xuyên suốt trận đấu để tìm ra thời điểm thay đổi, sau đó so sánh điểm đó với các sự kiện trong thuộc địa của bạn.
+[help stats breakdown summary]
+Kiểm tra số lượng đơn vị và kỹ năng.
+[help stats breakdown details]
+Mở rộng bảng phân tích để so sánh các đơn vị còn trống, nhu cầu cấp thiết, trình độ đào tạo và các vị trí chưa được lấp đầy. Sử dụng các số liệu này để quyết định xem nên thay đổi nhiệm vụ hay đầu tư vào đào tạo.
+[help stats free summary]
+Đếm số lượng đơn vị có sẵn để phân bổ
+[help stats free details]
+Các đơn vị này sẵn sàng cho các nhiệm vụ mới. Số lượng nhân công rảnh rỗi ở đây được dành riêng cho các nhân công cần thiết cho các yêu cầu hiện có, vì vậy nó không bao giờ giảm xuống dưới không.
+[help stats seeking summary]
+Thống kê số lượng người lao động đang tìm việc
+[help stats seeking details]
+Số lượng này bao gồm cả những người lao động rảnh rỗi có thể đáp ứng các yêu cầu còn tồn đọng, tối đa bằng số lượng công việc đang chờ xử lý. Kiểm tra các kỹ năng và tuyến đường cần thiết nếu các yêu cầu tương tự vẫn còn trống.
+[help stats healthy summary]
+Đếm số lượng đơn vị không có nhu cầu cấp thiết.
+[help stats healthy details]
+Những cá thể này hiện không cần thức ăn cũng không cần điều trị. Hãy so sánh con số này với tổng số cá thể trong đàn để xem bao nhiêu cá thể có thể tập trung vào các nhiệm vụ thường nhật của mình.
+[help stats critical summary]
+Đếm số đơn vị sắp chết đói.
+[help stats critical details]
+Các đơn vị này đang thiếu lương thực trầm trọng. Hãy kiểm tra xem các quán trọ gần đó có phục vụ bữa ăn hay không và các đơn vị đang đói có đường đi thông thoáng đến đó không.
+[help stats skills summary]
+So sánh các đơn vị theo trình độ kỹ năng.
+[help stats skills details]
+Mỗi con số thể hiện số lượng học viên ở một cấp độ kỹ năng nhất định, bắt đầu từ cấp độ thấp nhất được hiển thị. So sánh số lượng để xem liệu đã có đủ học viên được đào tạo nâng cao hay chưa.
+[help stats jobs summary]
+Thống kê số lượng việc làm theo trình độ kỹ năng yêu cầu.
+[help stats jobs details]
+Những yêu cầu này cần người lao động có trình độ đào tạo như đã nêu. Nếu vẫn còn việc làm trống dù có người lao động rảnh rỗi, hãy kiểm tra xem trường học của bạn có thể đào tạo các kỹ năng cần thiết hay không.
+[help stats happiness summary]
+So sánh các đơn vị theo mức độ hạnh phúc.
+[help stats happiness details]
+Các con số phân nhóm các đơn vị theo mức độ hạnh phúc. Kiểm tra sự đa dạng của các loại trái cây có sẵn trong bữa ăn và theo dõi sự thay đổi trong tỷ lệ chuyển đổi khi các thuộc địa khác cung cấp thức ăn tốt hơn.
+[stat overview summary]
+So sánh các thuộc địa trên toàn bộ trận đấu
+[stat population details]
+Thuộc địa có bao nhiêu người còn sống: công nhân, nhà thám hiểm và chiến binh cộng lại? So sánh tổng số này với lượng dự trữ lương thực và số bữa ăn đã phục vụ để xem thuộc địa có thể duy trì sự tăng trưởng của mình hay không.
+[stat population summary]
+Đếm tất cả các đơn vị nhà ở
+[stat births details]
+Tốc độ sản sinh đơn vị mới của bầy đàn nhanh như thế nào? Chia nhỏ biểu đồ để xem riêng công nhân, nhà thám hiểm và chiến binh. So sánh tốc độ này với số lượng tử vong để xem liệu tân binh có thay thế được số lượng đã mất hay không.
+[stat births summary]
+Tốc độ tạo đơn vị tại tổ
+[stat deaths details]
+Tốc độ mất quân của thuộc địa diễn ra nhanh như thế nào, bất kể nguyên nhân là gì: chiến đấu, đói kém, thương tích trong khi dọn dẹp, hay bị mắc kẹt. Hãy kiểm tra nguyên nhân tử vong trước khi quyết định xem việc cung cấp thêm lương thực hay tăng cường phòng thủ sẽ giúp ích.
+[stat deaths summary]
+Theo dõi tốc độ hỏng hóc của các thiết bị.
+[stat net growth details]
+Số đơn vị sinh ra trừ đi số đơn vị bị mất đi. Trên mức 0, thuộc địa đang phát triển; dưới mức 0, thuộc địa đang thu hẹp lại. So sánh thời điểm suy giảm với các trận chiến và tình trạng thiếu hụt để tìm ra nguyên nhân.
+[stat net growth summary]
+So sánh số ca sinh với số ca tử vong
+[stat death causes details]
+Nguyên nhân tử vong của các đơn vị thuộc địa: chiến đấu, đói kém, thương tích trong khi khai thác tài nguyên, bị mắc kẹt không lối thoát, hoặc các nguyên nhân khác. Hãy tìm nguyên nhân chính trước khi thay đổi chiến lược.
+[stat death causes summary]
+Tìm hiểu lý do tại sao các thiết bị bị hỏng.
+[stat conversions details]
+Số đơn vị giành được từ các thuộc địa khác trừ đi số đơn vị bị mất vào tay chúng. Các đơn vị sẽ đổi phe khi thuộc địa khác cung cấp thức ăn tốt hơn. Kiểm tra nguồn cung cấp thức ăn khi cán cân thay đổi đột ngột.
+[stat conversions summary]
+So sánh số đơn vị tăng và giảm
+[stat hunger details]
+Các đơn vị được phân loại theo lượng thức ăn còn lại, từ gần như cạn kiệt đến no nê. Một số đơn vị sẽ luôn đói khi tiến về quán trọ. Hãy chú ý đến tỷ lệ thức ăn còn lại chỉ còn một phần tư hoặc ít hơn.
+[stat hunger summary]
+Kiểm tra lượng thức ăn còn lại bên trong các thiết bị.
+[stat health summary]
+So sánh các thiết bị dựa trên tình trạng sức khỏe còn lại.
+[stat seeking food details]
+Những đơn vị đã ngừng làm việc để tìm quán trọ. Những người có sức khỏe không tốt cũng được tính là đang suy yếu. Tình trạng sức khỏe suy giảm kéo dài có thể do những chuyến đi dài hoặc ăn quá ít.
+[stat seeking food summary]
+Đếm số lượng đơn vị đang tìm kiếm nhà trọ
+[stat in care details]
+Các đơn vị đang ở trong quán trọ ăn uống hoặc đang được điều trị tại bệnh viện, và do đó không làm việc. Hãy so sánh với dân số để xem có bao nhiêu đơn vị không thực hiện nhiệm vụ thường ngày của họ.
+[stat in care summary]
+Đếm số đơn vị đang ăn hoặc đang được điều trị
+[stat wheat harvested details]
+Lượng lớn lương thực được công nhân thu hoạch từ các nguồn tài nguyên sản xuất thực phẩm. Các quán trọ biến lương thực thành các bữa ăn. So sánh lượng lương thực thu hoạch được với số bữa ăn được phục vụ để phát hiện tình trạng thiếu hụt trước khi lương thực dự trữ cạn kiệt.
+[stat wheat harvested summary]
+Theo dõi lượng thức ăn thu hoạch được.
+[stat wheat stored details]
+Lương thực được cất giữ trong các tòa nhà của thuộc địa, sẵn sàng để phục vụ hoặc sử dụng. Sự suy giảm đều đặn trong khi dân số tăng lên là một lời cảnh báo cần kiểm tra lại các tuyến đường thu hoạch và vận chuyển.
+[stat wheat stored summary]
+Kiểm tra xem có đồ ăn trong các tòa nhà hay không.
+[stat meals details]
+Các bữa ăn mà các quán trọ trong thuộc địa phục vụ, cho cư dân của thuộc địa và cho du khách từ các thuộc địa khác. So sánh với lượng dự trữ lương thực để xem nguồn cung có đáp ứng kịp nhu cầu hay không.
+[stat meals summary]
+Đếm số bữa ăn được phục vụ tại các quán trọ
+[stat starvation details]
+Các đơn vị đã chết vì không tìm được thức ăn kịp thời. Kiểm tra lượng lương thực dự trữ và khoảng cách di chuyển để phân biệt một quán trọ trống rỗng với một quán trọ mà các đơn vị đói không thể đến được.
+[stat starvation summary]
+Thống kê số người chết vì đói
+[stat healing details]
+Điểm máu mà các bệnh viện của thuộc địa hồi phục cho các đơn vị bị thương. Hãy so sánh với thiệt hại phải gánh chịu để xem các bệnh viện của thuộc địa có thể giảm bớt áp lực lên thuộc địa đến mức nào.
+[stat healing summary]
+Đo lường mức độ phục hồi sức khỏe do bệnh viện mang lại
+[stat gathered details]
+Hàng loạt các loại nguyên liệu được công nhân thu hoạch. Phân loại để xem từng loại nguyên liệu. So sánh với lượng hàng giao nhận để xem liệu vận chuyển có theo kịp tốc độ thu hoạch hay không.
+[stat gathered summary]
+Theo dõi vật liệu do công nhân thu hoạch
+[stat stored details]
+Vật liệu đang được lưu trữ trong các tòa nhà của thuộc địa. Hãy tách riêng để xem từng loại vật liệu. Lượng hàng tồn kho tăng lên trong khi việc xây dựng bị đình trệ có thể có nghĩa là vật liệu đang được cất giữ ở nơi khác.
+[stat stored summary]
+Kiểm tra các vật liệu được lưu trữ trong các tòa nhà
+[stat spending details]
+Vật liệu được giao đã được sử dụng vào mục đích gì: lương thực, đơn vị mới, đạn dược cho tháp pháo, các công trình mới hoặc nâng cấp. Hãy tìm kiếm các mục đích sử dụng cạnh tranh khi một loại công trình đang chờ được cung cấp vật tư.
+[stat spending summary]
+Xem những vật liệu nào đã được giao và tiêu thụ những vật liệu nào.
+[stat delivered details]
+Khối lượng công nhân mang vào các tòa nhà. Hãy so sánh điều này với lượng vật liệu thu hoạch để xem liệu công nhân có theo kịp việc vận chuyển hay phải dành nhiều thời gian mang vác vật tư khắp bản đồ.
+[stat delivered summary]
+Đếm số lượng hàng hóa đã được giao đến các tòa nhà.
+[stat traded details]
+Vật liệu nhận được qua thị trường trừ đi vật liệu đã cho đi. Số dư dương có nghĩa là thuộc địa nhận được nhiều hơn số lượng đã cho đi. Kiểm tra bảng phân tích vật liệu để xem những gì đã được trao đổi.
+[stat traded summary]
+So sánh nhập khẩu và xuất khẩu của thị trường.
+[stat buildings details]
+Số lượng công trình đã hoàn thành của thuộc địa. Chia nhỏ để xem từng loại công trình. So sánh số lượng công trình được xây dựng và số lượng công trình bị mất để giải thích tại sao con số này tăng hoặc giảm.
+[stat buildings summary]
+Đếm số lượng công trình đã hoàn thành theo loại
+[stat construction details]
+Công trình xây dựng đã hoàn thành: các công trình mới, nâng cấp và sửa chữa. Việc sửa chữa hoặc nâng cấp có thể làm tăng chỉ số này mà không cần xây thêm công trình mới. Hãy so sánh nó với số lượng công trình đã hoàn thành.
+[stat construction summary]
+Theo dõi các dự án xây dựng đã hoàn thành
+[stat buildings lost details]
+Các công trình bị kẻ thù phá hủy hoặc bị chính thuộc địa phá bỏ. So sánh thiệt hại với tổn thất đã gánh chịu và công trình xây dựng mới để xem thuộc địa đang bị tấn công hay đang trong quá trình tái thiết.
+[stat buildings lost summary]
+Đếm số lượng các tòa nhà bị phá hủy và san bằng.
+[stat blocked buildings details]
+Các tòa nhà có lối vào bị chặn, khiến các đơn vị không thể ra vào. Kiểm tra xem có tường, vật cản hoặc công trình xây dựng dày đặc xung quanh lối vào khi số lượng này tăng lên.
+[stat blocked buildings summary]
+Tìm những tòa nhà có lối vào bị chặn.
+[stat attack details]
+Điểm số đánh giá sức mạnh chiến đấu tổng hợp của các chiến binh trong thuộc địa: mức độ mạnh và tốc độ ra đòn. So sánh điểm số này với số lượng chiến binh để đánh giá đóng góp của quá trình huấn luyện.
+[stat attack summary]
+Ước tính sức mạnh tổng hợp của các chiến binh.
+[stat defence details]
+Điểm số thể hiện sức mạnh hỏa lực tổng hợp của các tháp phòng thủ thuộc địa. Hãy kiểm tra cả bản đồ, vì ngay cả những tháp phòng thủ mạnh mẽ cũng có thể để lộ một số đường tiếp cận thuộc địa.
+[stat defence summary]
+Ước tính tổng sức mạnh của tháp
+[stat hit points details]
+Tổng điểm máu của tất cả các đơn vị và công trình trong thuộc địa cộng lại. Sự phát triển có thể làm tăng tổng điểm này ngay cả trong trận chiến, vì vậy hãy so sánh nó với lượng sát thương phải chịu.
+[stat hit points summary]
+Đánh giá tổng thể sức khỏe của toàn bộ đàn.
+[stat damage dealt details]
+Thiệt hại mà thuộc địa gây ra cho các đơn vị và công trình của kẻ thù. Phân tích để xem thiệt hại đến từ chiến binh, phép thuật và tháp phòng thủ. So sánh các nguồn để xem yếu tố nào đóng góp nhiều nhất trong trận chiến.
+[stat damage dealt summary]
+Đo lường sát thương gây ra cho kẻ thù
+[stat damage taken details]
+Thiệt hại mà kẻ thù gây ra cho các đơn vị và công trình của thuộc địa. So sánh thời điểm xảy ra thiệt hại với số người chết trong chiến đấu, số người được hồi phục và số công trình bị phá hủy để xem cuộc tấn công nào có ảnh hưởng lâu dài.
+[stat damage taken summary]
+Đánh giá mức độ thiệt hại mà đàn gia súc phải gánh chịu.
+[stat damage traded details]
+Sát thương gây ra trừ đi sát thương nhận vào. Nếu sát thương trên 0, thuộc địa đang thắng thế trong các trận chiến. Cũng cần kiểm tra cả tổn thất, vì sát thương có thể được sửa chữa hoặc chữa lành sau trận chiến.
+[stat damage traded summary]
+So sánh thiệt hại gây ra và thiệt hại nhận được
+[stat combat deaths details]
+Các đơn vị của thuộc địa này bị đối phương tiêu diệt. Xem riêng số công nhân, trinh sát và chiến binh thiệt mạng để biết giao tranh có lan đến công nhân phía sau chiến tuyến hay không.
+[stat combat deaths summary]
+Đếm số đơn vị bị tiêu diệt trong chiến đấu
+[stat accuracy details]
+Tỷ lệ các phát bắn từ tháp canh và tàu thám hiểm của thuộc địa trúng mục tiêu. So sánh với lượng sát thương gây ra để đánh giá hiệu quả của những phát bắn đó trong trận chiến.
+[stat accuracy summary]
+Kiểm tra tần suất trúng đích của các đòn tấn công tầm xa.
+[stat training details]
+Các chuyến thăm của các đơn vị đến trường học, doanh trại, đường đua và bể bơi để học một kỹ năng. So sánh điều này với các kỹ năng đạt được để xem việc huấn luyện đã cải thiện các đơn vị trong thuộc địa đến mức nào.
+[stat training summary]
+Đếm số lượt ghé thăm các tòa nhà đào tạo
+[stat skills details]
+Trình độ kỹ năng mà các đơn vị thuộc địa đạt được thông qua huấn luyện. So sánh với số ca sinh và tử để xem liệu tân binh có tích lũy kinh nghiệm đủ nhanh để thay thế các đơn vị đã được huấn luyện hay không.
+[stat skills summary]
+Tính số cấp độ kỹ năng đã đạt được
+[stat growth nearby summary]
+Đo lường sự tăng trưởng tài nguyên gần các tòa nhà
+[stat growth map summary]
+Đo lường sự tăng trưởng tài nguyên trên toàn bản đồ.
+[stat stranded details]
+Các đơn vị bị bao vây, không có ô trống để bước vào. Hãy tìm kiếm các lối thoát bị chặn hoặc các không gian bị bao quanh bởi tường và nguồn tài nguyên đang gia tăng khi số lượng bắt đầu tăng lên.
+[stat stranded summary]
+Tìm các đơn vị bị mắc kẹt bởi chướng ngại vật
+[stat cleared details]
+Các công trình bị công nhân loại bỏ trong quá trình dọn dẹp khu vực để tạo không gian. So sánh thời gian với quá trình xây dựng để xem khi nào công nhân đã dọn dẹp không gian cho các tòa nhà mới hoặc dọn đường vượt qua các chướng ngại vật.
+[stat cleared summary]
+Đếm số lượng tài nguyên bị loại bỏ bằng cách dọn dẹp
+[stat win probability summary]
+Ước tính cơ hội chiến thắng của một liên minh.
+[stat prestige details]
+Uy tín của thuộc địa được tạo dựng bằng các công trình cấp cao. Một trận đấu có mục tiêu uy tín sẽ kết thúc khi đạt được mục tiêu đó. Kiểm tra yêu cầu còn lại và khoảng cách dẫn trước so với các thuộc địa đối thủ.
+[stat prestige summary]
+Theo dõi điểm uy tín mà các tòa nhà đạt được.
+[stat prestige needed summary]
+Kiểm tra xem độ uy tín có còn cần thiết để chiến thắng hay không.
+[stat prestige lead summary]
+So sánh uy tín với đối thủ cạnh tranh gần nhất
+[stat school levels summary]
+Theo dõi tiến độ xây dựng và nâng cấp trường học.
+[stat worker time summary]
+Hãy xem cách người lao động dành thời gian của họ.
+[stat idle workers summary]
+Đo thời gian người lao động nhàn rỗi
+[stat work by job summary]
+So sánh việc phân công công việc theo từng tòa nhà
+[stat haul distance details]
+Khoảng cách trung bình mà một công nhân thu hoạch phải đi từ nơi họ cung cấp hàng đến tòa nhà, được thể hiện bằng các ô vuông trên bản đồ theo đường thẳng. Những chuyến đi càng dài thì thời gian thu hoạch càng ít.
+[stat haul distance summary]
+Đo khoảng cách đến các địa điểm tụ tập
+[stat hauling summary]
+Xem thời gian giao hàng diễn ra như thế nào.
+[stat eating time summary]
+Đo thời gian làm việc dành cho việc tìm kiếm bữa ăn.
+[stat inn distance summary]
+Đo lường quãng đường mà những người lao động đói phải di chuyển
+[stat warriors summary]
+Đếm số lượng chiến binh và xác định vị trí của họ.
+[stat warrior level summary]
+So sánh huấn luyện tấn công chiến binh trung bình
+[stat warrior duties summary]
+Kiểm tra xem những chiến binh nào đang có sẵn.
+[stat intruders details]
+Có bao nhiêu chiến binh địch trong phạm vi 16 ô vuông xung quanh các công trình của thuộc địa? Khi hai thuộc địa nằm gần nhau, mỗi bên sẽ tính số lượng lính phòng thủ của bên kia. Kiểm tra lãnh thổ lân cận trước khi tiến hành tấn công.
+[stat intruders summary]
+Đếm số lượng chiến binh địch gần nhà
+[stat home defence summary]
+So sánh sức mạnh chiến binh gần nhà
+[stat combat death places summary]
+Xác định tổn thất liên quan đến từng thuộc địa.
+[stat ground movement details]
+Các đơn vị di chuyển trên mặt đất được xác định bằng tỷ lệ tốc độ xấp xỉ. 'Bơi 2x' nghĩa là bơi nhanh gấp đôi chạy. Các đơn vị bay và bất động không được tính vào. Sử dụng điều này để đánh giá giá trị của việc luyện tập bơi lội trên bản đồ có vùng nước.
+[stat ground movement summary]
+So sánh tốc độ bơi và tốc độ chạy
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Xứ khe nứt cần bản đồ có cạnh ngắn ít nhất 256 ô.

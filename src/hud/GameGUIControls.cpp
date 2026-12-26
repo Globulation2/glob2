@@ -14,6 +14,9 @@
 #include "ConnectionOverlay.h"
 #include "tutorial/TutorialGuidance.h"
 #include <ui/Host.h>
+#include "ui/LibraryText.h"
+#include "ui/Help.h"
+#include <utility>
 #include <Toolkit.h>
 #include <StringTable.h>
 #include <algorithm>
@@ -41,7 +44,170 @@ std::optional<int> scrollBoxValue(int local, int current, int maximum)
 			   (SCROLLBOX_BAR_WIDTH - 2 * SCROLLBOX_ARROW_WIDTH);
 	return current < maximum ? std::optional<int>(current + 1) : std::nullopt;
 }
+
 } // namespace
+
+// The HUD owns its gestures. Only the card layout and painting are shared with GAG.
+bool GameGUI::hudHelpEvent(const SDL_Event &event)
+{
+	auto &h = hudHelp;
+	if (activeDialog() || typingInputScreen || scrollableText || event.type == SDL_EVENT_WINDOW_FOCUS_LOST ||
+		(connectionOverlay && connectionOverlay->blocksGameplay()))
+	{
+		h = {};
+		return false;
+	}
+	const bool compact = touch && touch->usesHUD();
+	const bool finger = event.type == SDL_EVENT_FINGER_DOWN || event.type == SDL_EVENT_FINGER_UP ||
+						event.type == SDL_EVENT_FINGER_MOTION;
+	if ((event.type == SDL_EVENT_MOUSE_MOTION && event.motion.which == SDL_TOUCH_MOUSEID) ||
+		((event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_UP) &&
+		 event.button.which == SDL_TOUCH_MOUSEID)) return true;
+	const bool down = event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_FINGER_DOWN;
+	const bool up = event.type == SDL_EVENT_MOUSE_BUTTON_UP || event.type == SDL_EVENT_FINGER_UP;
+	const bool motion = event.type == SDL_EVENT_MOUSE_MOTION || event.type == SDL_EVENT_FINGER_MOTION;
+	const auto now = SDL_GetTicks();
+	if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat && event.key.key == SDLK_F1 && !h.open && compact)
+	{
+		const auto key = touch->focusedControlKey();
+		if (key.empty()) return false;
+		h = {};
+		h.key = key;
+		h.open = true;
+		return true;
+	}
+	if (!down && !up && !motion)
+	{
+		if (h.open && event.type == SDL_EVENT_KEY_DOWN)
+		{
+			if (event.key.key == SDLK_ESCAPE || event.key.key == SDLK_AC_BACK) h = {};
+			else if (!event.key.repeat && !h.more.empty() && (event.key.key == SDLK_RETURN || event.key.key == SDLK_F1))
+			{
+				++h.page;
+				h.more = {};
+			}
+			return true;
+		}
+		return h.open && (event.type == SDL_EVENT_MOUSE_WHEEL || GAGCore::scrollGesture(event));
+	}
+	const Point at = finger ? Point{int(event.tfinger.x * globalContainer->gfx->getW()),
+									int(event.tfinger.y * globalContainer->gfx->getH())}
+							: motion ? Point{int(event.motion.x), int(event.motion.y)}
+									 : Point{int(event.button.x), int(event.button.y)};
+	if (h.open || h.dismissing)
+	{
+		if (down && h.open)
+		{
+			if (h.more.contains(at))
+			{
+				++h.page;
+				h.more = {};
+			}
+			else
+			{
+				h = {};
+				h.dismissing = true;
+			}
+		}
+		if (up) h.dismissing = false;
+		return true;
+	}
+	if (finger || compact) return false; // Compact controls already activate on release.
+	if (motion)
+	{
+		if (h.pressed)
+		{
+			if (std::hypot(at.x - h.at.x, at.y - h.at.y) >= TouchInput::slop) h.key.clear();
+			return true;
+		}
+		h.at = at;
+		h.hover = event.motion.state == 0;
+		return false;
+	}
+	if (event.button.button != SDL_BUTTON_LEFT) return false;
+	if (up && !h.pressed) return false;
+	const auto controls = describeHudControls();
+	const auto target = std::find_if(controls.rbegin(), controls.rend(), [&](const auto &c) {
+		return c.contains(at) && c.role != "scroll" && !c.key.ends_with("/scroll");
+	});
+	if (up)
+	{
+		const auto press = std::exchange(h, {});
+		if (target != controls.rend() && press.key == target->key && press.identity == target->identity &&
+			target->enabled && target->tap)
+		{
+			if (target->key == "game/menu" || target->key == "game/objectives" || target->key == "game/alliance")
+				handleMenuIconClick(event.button);
+			else
+				activateHudControlAt(at, target->key);
+		}
+		return true;
+	}
+	h = {};
+	if (target == controls.rend() || target->role == "slider" || target->role == "canvas" ||
+		target->key == "game/placement" || (!target->tap && target->role != "label")) return false;
+	h.key = target->key;
+	h.identity = target->identity;
+	h.at = at;
+	h.since = now;
+	h.pressed = true;
+	return true;
+}
+
+void GameGUI::drawHudHelp()
+{
+	auto &h = hudHelp;
+	if (activeDialog() || typingInputScreen || scrollableText ||
+		(statisticsVisible() && statisticsHost().tooltipOpen()) ||
+		(connectionOverlay && connectionOverlay->blocksGameplay()))
+	{
+		h = {};
+		return;
+	}
+	const auto now = SDL_GetTicks();
+	const auto &controls = *hudPaintControls;
+	const auto focus = touch->focusedControlKey();
+	if (!h.open && !h.pressed)
+	{
+		const auto it = std::find_if(controls.rbegin(), controls.rend(), [&](const auto &c) {
+			return !focus.empty() ? c.key == focus : h.hover && c.contains(h.at);
+		});
+		const auto key = it == controls.rend() ? std::string{} : it->key;
+		if (key != h.key)
+		{
+			h.key = key;
+			h.since = now;
+		}
+	}
+	if (h.key.empty() || (!h.open && now - h.since < 600)) return;
+	const auto it = std::find_if(controls.begin(), controls.end(), [&](const auto &c) { return c.key == h.key; });
+	if (it == controls.end() || it->key == "game/map" || it->key.ends_with("/scroll") ||
+		(h.pressed && (!it->contains(h.at) || h.identity != it->identity)))
+	{
+		h = {};
+		return;
+	}
+	const auto anchor = it->clip ? it->bounds.intersect(*it->clip) : it->bounds;
+	if (anchor.empty() || (hudHost && hudHost->inputBlockedAt(anchor.center())))
+	{
+		h = {};
+		return;
+	}
+	if (h.pressed)
+	{
+		h.open = true;
+		h.pressed = false;
+	}
+	const auto &theme = Glob2UI::inGameTheme();
+	auto &surface = *globalContainer->gfx;
+	const auto p = resolvePresentation(surface, theme.touchTextScale);
+	SurfaceCanvas canvas(surface, theme, p);
+	auto tip = it->help;
+	if (tip.summary.empty()) tip.summary = it->label;
+	if (!it->disabledReason.empty()) tip.details = it->disabledReason;
+	h.more = paintTooltip(canvas, theme, p, p.safe, anchor, tip, h.open, h.page);
+}
+
 Host &GameGUI::hudInspectionHost()
 {
 	updateCamera();
@@ -124,7 +290,7 @@ void GameGUI::prepareHudOwnership()
         auto &host = statisticsHost();
         host.setBlockedRegions(std::move(statisticsAbove));
         if (!modal)
-            hudAbove.push_back(host.popupOpen() ? viewport : statisticsBounds());
+            hudAbove.push_back((host.popupOpen() || host.tooltipOpen()) ? viewport : statisticsBounds());
     } else if (statisticsPanel) {
         statisticsPanel->cancelEmbeddedInput();
         statisticsPanel->host().setBlockedRegions({viewport});
@@ -188,6 +354,7 @@ std::vector<PositionedControl> GameGUI::describeEventControls()
 		control.key = "game/events/" + std::to_string(entry.event.id);
 		control.identity = std::to_string(entry.event.x) + ":" + std::to_string(entry.event.y);
 		control.label = entry.event.label;
+		control.help = Glob2UI::tooltip("event");
 		if (entry.event.count > 1)
 			control.label += " ×" + std::to_string(entry.event.count);
 		control.bounds = entry.bounds;
@@ -248,10 +415,11 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 	const int width = globalContainer->gfx->getW(), height = globalContainer->gfx->getH();
 	const int left = width - RIGHT_MENU_WIDTH, content = width - RIGHT_MENU_RIGHT_OFFSET;
 	auto tr = [](const char *key) { return Toolkit::getStringTable()->getString(key); };
-	auto button = [&](std::string key, std::string label, Rect bounds, std::function<void()> action,
+	auto hudButton = [&](Tooltip help, std::string key, std::string label, Rect bounds, std::function<void()> action,
 					  bool enabled = true, bool selected = false)
 	{
 		PositionedControl c;
+		c.help = std::move(help);
 		c.key = std::move(key);
 		c.label = std::move(label);
 		c.bounds = bounds;
@@ -278,11 +446,25 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 						std::make_move_iterator(compact.end()));
 		return compose();
 	}
+	if (selectionMode == UNIT_SELECTION || selectionMode == RESOURCE_SELECTION)
+	{
+		const bool unit = selectionMode == UNIT_SELECTION;
+		PositionedControl info;
+		info.key = unit ? "game/unit-info" : "game/resource-info";
+		info.label = unit ? Glob2UI::libraryText("Selected unit") : tr("[Resources]");
+		info.role = "label";
+		info.help = Glob2UI::tooltip(unit ? unitHelpTopic(drawnScene().panels.unit.state().typeNum) : "resources");
+		info.actions.clear();
+		const int y = unit ? YPOS_BASE_UNIT : YPOS_BASE_RESOURCE;
+		info.bounds = {left, y, RIGHT_MENU_WIDTH, std::max(0, height - y)};
+		controls.push_back(std::move(info));
+	}
 	auto eventControls = describeEventControls();
 	controls.insert(controls.end(), std::make_move_iterator(eventControls.begin()),
 					std::make_move_iterator(eventControls.end()));
 	PositionedControl mini;
 	mini.key = "game/minimap";
+	mini.help = Glob2UI::tooltip("minimap");
 	mini.label = "Minimap";
 	mini.role = "canvas";
 	minimap.setMapSize(drawnScene().map.getW(), drawnScene().map.getH());
@@ -309,14 +491,14 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 		c.enabled = c.enabled && (torusView.enabled() || !torusView.active());
 	controls.insert(controls.end(), std::make_move_iterator(zoom.begin()),
 					std::make_move_iterator(zoom.end()));
-	button("game/menu", tr("[Menu]"),
+	hudButton(Glob2UI::tooltip("menu"), "game/menu", tr("[Menu]"),
 		   {left - IGM_ICON_HEIGHT / 2, IGM_MAIN_MENU_ICON_Y, IGM_ICON_HEIGHT, IGM_ICON_HEIGHT},
 		   [this] { openMainMenu(); });
 	if (!(hiddenGUIElements & HIDABLE_ALLIANCE))
-		button("game/alliance", tr("[Alliance]"),
+		hudButton(Glob2UI::tooltip("alliance"), "game/alliance", tr("[Alliance]"),
 			   {left - IGM_ICON_HEIGHT / 2, IGM_ALLIANCE_ICON_Y, IGM_ICON_HEIGHT, IGM_ICON_HEIGHT},
 			   [this] { openDialog(IGM_ALLIANCE, std::make_unique<InGameAllianceScreen>(this)); });
-	button("game/objectives", tr("[Objectives]"),
+	hudButton(Glob2UI::tooltip("objectives"), "game/objectives", tr("[Objectives]"),
 		   {left - IGM_ICON_HEIGHT / 2, IGM_OBJECTIVES_ICON_Y, IGM_ICON_HEIGHT, IGM_ICON_HEIGHT},
 		   [this]
 		   { openDialog(IGM_OBJECTIVES, std::make_unique<InGameObjectivesScreen>(this, false)); });
@@ -324,6 +506,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 	{
 		PositionedControl speed;
 		speed.key = "game/speed";
+		speed.help = Glob2UI::tooltip("speed");
 		speed.label = "Game speed";
 		speed.role = "stepper";
 		speed.bounds = {topBarSpeedX() - 4, 0, TOP_BAR_SPEED_WIDTH, 16};
@@ -366,6 +549,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 			stat.key = std::string("game/stats/") + keys[i];
 			stat.role = "label";
 			stat.label = labels[i];
+			stat.help = Glob2UI::tooltip(std::string("counter ") + keys[i]);
 			const int x = int(layout.x[i]);
 			const int next = int(layout.x[i + 1]);
 			stat.bounds = {x, 0, std::max(1, next - x), 16};
@@ -380,6 +564,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 		PositionedControl placement;
 		placement.key = "game/placement";
 		placement.role = "label";
+		placement.help = Glob2UI::tooltip("placement");
 		placement.label = "Placement tool";
 		std::string value = "none";
 		if (selectionMode == TOOL_SELECTION && !toolManager.getBuildingName().empty())
@@ -405,6 +590,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 		PositionedControl track;
 		track.key = "replay/progress";
 		track.role = "canvas";
+		track.help = Glob2UI::tooltip("progress");
 		track.label = "Replay progress";
 		track.bounds = {0, REPLAY_BAR_Y, REPLAY_BAR_WIDTH, REPLAY_BAR_HEIGHT};
 		track.actions.clear();
@@ -413,7 +599,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 		const char *keys[] = {"play", "pause", "fast-forward"};
 		const char *labels[] = {"Play", "Pause", "Fast forward"};
 		for (int i = 0; i < 3; ++i)
-			button(std::string("replay/") + keys[i], labels[i], bounds[i],
+			hudButton(Glob2UI::tooltip(std::string("replay ") + keys[i]), std::string("replay/") + keys[i], labels[i], bounds[i],
 				   [this, r = bounds[i]]
 				   {
 					   const auto p = r.center();
@@ -422,13 +608,15 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 	}
 	const bool viewing = globalContainer->isViewingGame();
 	const int count = viewing ? int(RDM_NB_VIEWS) : int(NB_VIEWS);
+	const char *playTopics[] = {"buildings", "flags", "statistics", "graphs"};
+	const char *watchTopics[] = {"spectator", "statistics", "graphs"};
 	const char *playLabels[] = {"Construction", "Flags and areas", "Statistics", "Graphs"};
 	const char *watchLabels[] = {"Spectator options", "Statistics", "Graphs"};
 	for (int i = 0; i < count; ++i)
 	{
 		if (!viewing && ((1 << i) & hiddenGUIElements))
 			continue;
-		button(
+		hudButton(Glob2UI::tooltip(viewing ? watchTopics[i] : playTopics[i]),
 			"game/panel/" + std::to_string(i), viewing ? watchLabels[i] : playLabels[i],
 			{left + (RIGHT_MENU_WIDTH - count * PANEL_BUTTON_WIDTH) / 2 + i * PANEL_BUTTON_WIDTH,
 			 YPOS_BASE_DEFAULT - 32, PANEL_BUTTON_WIDTH, 32},
@@ -461,12 +649,13 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 			const auto *p = inputBuildingPanel();
 			return p && p->state().identity == ref ? p : nullptr;
 		};
-		auto numeric = [&](std::string key, std::string label, Rect rect, int value, int minimum,
+		auto numeric = [&](const char *topic, std::string key, std::string label, Rect rect, int value, int minimum,
 						   int maximum, std::function<int(const SceneBuildingPanel &)> readValue,
 						   std::function<bool(const SceneBuildingPanel &, int)> change)
 		{
 			PositionedControl c;
 			c.key = prefix + key;
+			c.help = Glob2UI::tooltip(topic);
 			c.identity = std::to_string(b->state().typeNum) + ":" + std::to_string(minimum) + ":" +
 						 std::to_string(maximum);
 			c.role = "slider";
@@ -503,10 +692,10 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 			};
 			controls.push_back(std::move(c));
 		};
-		auto option = [&](std::string key, std::string label, Rect rect, bool selected,
+		auto option = [&](const char *topic, std::string key, std::string label, Rect rect, bool selected,
 						  std::function<void(const SceneBuildingPanel &)> change)
 		{
-			button(
+			hudButton(Glob2UI::tooltip(topic),
 				prefix + key, std::move(label), rect,
 				[current, change]
 				{
@@ -528,7 +717,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 		{
 			if (allied && b->state().buildingState == Building::ALIVE)
 				// Flags request the unit type they attract; name it, not "workers".
-				numeric("workers",
+				numeric("workers", "workers",
 						!type->isVirtual		  ? "Assigned workers"
 						: type->zonable[WARRIOR]  ? "Assigned warriors"
 						: type->zonable[EXPLORER] ? "Assigned explorers"
@@ -543,7 +732,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 			{
 				const auto layout = buildingPriorityLayout();
 				for (int i = -1; i <= 1; ++i)
-					option("priority/" + std::to_string(i),
+					option("priority", "priority/" + std::to_string(i),
 						   i < 0 ? "Low priority"
 						   : i   ? "High priority"
 								 : "Medium priority",
@@ -559,7 +748,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 			(type->zonable[WORKER] || type->zonable[EXPLORER] || type->zonable[WARRIOR]))
 		{
 			if (allied)
-				numeric("range", "Flag range", bar(), displayedUnitStayRange(*b), 0,
+				numeric("range", "range", "Flag range", bar(), displayedUnitStayRange(*b), 0,
 						type->maxUnitStayRange,
 						[this](const auto &p) { return displayedUnitStayRange(p); },
 						[this](const auto &p, int v) { return requestFlagRange(p, v); });
@@ -581,7 +770,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 				MaterialCount, [&](int i) { return drawnScene().clearableMaterial(i); },
 				[&](int i, Rect r)
 				{
-					option("clear/" + std::to_string(i), getMaterialName(i), r,
+					option("clear", "clear/" + std::to_string(i), getMaterialName(i), r,
 						   displayedClearingResource(*b, i),
 						   [this, i](const auto &p)
 						   {
@@ -598,7 +787,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 				NB_UNIT_LEVELS, [](int) { return true; },
 				[&](int i, Rect r)
 				{
-					option("worker-level/" + std::to_string(i),
+					option("level", "worker-level/" + std::to_string(i),
 						   "Minimum worker level " + std::to_string(i + 1), r,
 						   displayedMinWorkerLevelToFlag(*b) == i,
 						   [this, i](const auto &p)
@@ -614,7 +803,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 				NB_UNIT_LEVELS, [](int) { return true; },
 				[&](int i, Rect r)
 				{
-					option("warrior-level/" + std::to_string(i),
+					option("level", "warrior-level/" + std::to_string(i),
 						   "Minimum warrior level " + std::to_string(i + 1), r,
 						   displayedMinLevelToFlag(*b) == i,
 						   [this, i](const auto &p)
@@ -629,7 +818,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 				EXPLORATION_FLAG_OPTION_COUNT, [](int) { return true; },
 				[&](int i, Rect r)
 				{
-					option("explorer/" + std::to_string(i),
+					option("bombing", "explorer/" + std::to_string(i),
 						   i ? "Ground attack explorers" : "Any explorer", r,
 						   displayedExplorersRequireBombing(*b) == bool(i),
 						   [this, i](const auto &p)
@@ -663,7 +852,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 			for (int i = 0; i < NB_UNIT_TYPE; ++i)
 				if (type->semantics.production.recipes[i].enabled)
 				{
-					numeric("production/" + std::to_string(i),
+					numeric("production", "production/" + std::to_string(i),
 							std::string(getUnitName(i)) + " production ratio",
 							{content, y - buildingInfoScroll, SCROLLBOX_BAR_WIDTH, 16},
 							displayedRatio(*b)[i], 0, MAX_RATIO_RANGE,
@@ -719,7 +908,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 					primary = tr("[upgrade]");
 			}
 			if (!primary.empty())
-				button(
+				hudButton(Glob2UI::tooltip("construction"),
 					prefix + "construction", primary,
 					{content, height - BOTTOM_BUTTON_PRIMARY_YOFFSET, 128, BOTTOM_BUTTON_HEIGHT},
 					[this, current]
@@ -730,7 +919,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 					own);
 			if (b->state().buildingState == Building::ALIVE ||
 				b->state().buildingState == Building::WAITING_FOR_DESTRUCTION)
-				button(
+				hudButton(Glob2UI::tooltip("destroy"),
 					prefix + "destroy",
 					tr(b->state().buildingState == Building::ALIVE ? "[destroy]" : "[cancel destroy]"),
 					{content, height - BOTTOM_BUTTON_SECONDARY_YOFFSET, 128, BOTTOM_BUTTON_HEIGHT},
@@ -769,7 +958,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 				if (const int placeable = catalog.getPlaceableTypeNum(names[i]); placeable >= 0)
 					label = buildingDisplayName(*catalog.get(placeable));
 			}
-			button(
+			hudButton(Glob2UI::tooltip(buildingHelpTopic(names[i])),
 				std::string(flags ? "game/flags/" : "game/buildings/") + names[i], label, r,
 				[this, name = names[i]] { setSelection(TOOL_SELECTION, (void *)name.c_str()); },
 				states[i]);
@@ -780,7 +969,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 			const int zoneCount = toolManager.zoneTypeCount();
 			const char *names[] = {"Forbidden area", "Guard area", "Clearing area", "Farm area"};
 			for (int i = 0; i < zoneCount; ++i)
-				button(
+				hudButton(Glob2UI::tooltip("zone " + std::to_string(i)),
 					"game/zone/" + std::to_string(i), names[i],
 					{left + zoneStripButtonX(i, zoneCount), YPOS_BASE_FLAG + YOFFSET_BRUSH,
 					 ZONE_STRIP_BUTTON_SIZE, ZONE_STRIP_BUTTON_SIZE},
@@ -796,7 +985,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 					  by = YPOS_BASE_FLAG + YOFFSET_BRUSH + ZONE_STRIP_HEIGHT;
 			auto brushButton = [&](std::string key, std::string label, Rect r, bool selected)
 			{
-				button(
+				hudButton(Glob2UI::tooltip("brush"),
 					std::move(key), std::move(label), r,
 					[this, r, bx, by]
 					{
@@ -853,7 +1042,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 		const char *labels[] = {"Starving Map", "Damaged Map", "Defense Map", "Fertility Map"};
 		const bool values[] = {showStarvingMap, showDamagedMap, showDefenseMap, showFertilityMap};
 		for (int i = 0; i < 4; ++i)
-			button(
+			hudButton(Glob2UI::tooltip(keys[i]),
 				std::string("game/overlay/") + keys[i], labels[i],
 				{left + 8, YPOS_BASE_STAT + 28 + i * 24 + (viewing ? 15 : 0), 16, 16},
 				[this, i, selected = values[i]]
@@ -874,6 +1063,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 		{
 			PositionedControl c;
 			c.key = "spectator/" + key;
+			c.help = Glob2UI::tooltip("spectator " + key);
 			c.role = "toggle";
 			c.label = std::move(label);
 			c.bounds = {x, y + row * inc, 20, 20};
@@ -913,7 +1103,7 @@ std::vector<PositionedControl> GameGUI::describeHudControls()
 		toggle("flags", "Show flags", 4, globalContainer->replayShowFlags,
 			   [](bool v) { globalContainer->replayShowFlags = v; });
 		for (int i = 0; i < drawnScene().entities.teamCount; ++i)
-			button(
+			hudButton(Glob2UI::tooltip("team"),
 				"spectator/team/" + std::to_string(i),
 				displayPlayerName(drawnScene().entities.teams[i].firstPlayerName),
 				{x, y + REPLAY_PANEL_PLAYERLIST_YOFFSET + (i + 1) * inc, 20, 20},

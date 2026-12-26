@@ -7374,5 +7374,1271 @@ Rift Country
 Plate size
 [Glacier width]
 Glacier width
+[library More info]
+More info
+[library Selected unit]
+Selected unit
+[help building inn summary]
+Feed hungry units at an inn
+[help building inn details]
+Workers bring wheat here to make meals. Build inns near busy workplaces so hungry units spend less time walking. If the inn stays empty, check its workers and nearby wheat.
+[help building swarm summary]
+Produce new units at a swarm
+[help building swarm details]
+Workers supply the swarm with food to raise workers, explorers and warriors. Adjust the production ratios to favour a unit type. Leave enough wheat for your inns as the colony grows.
+[help building hospital summary]
+Heal wounded units at a hospital
+[help building hospital details]
+Injured units travel here to recover before returning to duty. Place hospitals within reach of fighting and keep their entrances clear so wounded warriors can get inside.
+[help building racetrack summary]
+Train units to run faster
+[help building racetrack details]
+Units train here to move faster over land. Faster workers spend less time carrying supplies across the map, especially when resources are far from the buildings that need them.
+[help building swimmingpool summary]
+Teach units to swim
+[help building swimmingpool details]
+Ground units train here to cross water. Better swimming opens routes to islands and distant resources. Make sure your units can reach the pool by land to start training.
+[help building barracks summary]
+Train warriors for combat
+[help building barracks details]
+Warriors visit the barracks to improve their fighting skills. Training takes them away from the front temporarily, so give new recruits time to train before sending them into battle.
+[help building school summary]
+Train workers to build and upgrade
+[help building school details]
+Workers study here to improve their construction skills. If an upgrade has materials but no qualified workers, check the level of your school and give workers time to train.
+[help building defencetower summary]
+Fire on nearby enemies
+[help building defencetower details]
+A tower attacks enemy units and buildings within range. Place it where enemies approach your colony and keep workers available to replenish its ammunition during a fight.
+[help building explorationflag summary]
+Send explorers to scout an area
+[help building explorationflag details]
+Place this flag where you need vision. Set how many explorers to attract and how far they can roam. Requiring ground attack limits which explorers can answer.
+[help building warflag summary]
+Gather warriors around a flag
+[help building warflag details]
+Place a war flag near a threatened building or an enemy position. Choose how many warriors to attract, then adjust the radius to concentrate them or cover more ground.
+[help building clearingflag summary]
+Clear selected resources around a flag
+[help building clearingflag details]
+Choose which resources workers should remove within the flag’s radius. Use a small radius near valuable supplies so workers clear the building site while leaving nearby resources intact.
+[help building stonewall summary]
+Block ground routes with walls
+[help building stonewall details]
+Build a wall to redirect ground units or narrow an approach to your colony. Leave gaps for your own workers and check that nearby building entrances remain accessible.
+[help building market summary]
+Exchange goods with other colonies
+[help building market details]
+Markets let colonies exchange fruit. Check what your colony has available and what it needs before trading. The materials a market can handle depend on the match rules.
+[help unit worker summary]
+Gather supplies and construct buildings
+[help unit worker details]
+Workers choose jobs from building requests and flags. If a job is waiting, check the route, required skill and competing assignments before asking the swarm for more workers.
+[help unit warrior summary]
+Defend territory and attack enemies
+[help unit warrior details]
+Warriors fight nearby enemies and respond to war flags. Check attack training and health before sending them out. Injured warriors may leave the front to seek treatment.
+[help unit explorer summary]
+Scout terrain from the air
+[help unit explorer details]
+Explorers fly over obstacles to uncover the map. Place an exploration flag to keep them near a particular area. Check their abilities before requesting explorers with ground attack.
+[help unit summary]
+Inspect a unit’s current activity
+[help unit details]
+Check the unit’s health, food and current task to see why it left work. Units choose their own tasks in response to building requests and flags.
+[help resources summary]
+Check the remaining local supply
+[help resources details]
+Each material shows how much remains and how much the tile can hold. An infinity sign means gathering does not deplete it. Check nearby supplies before expanding production.
+[help counter worker-count summary]
+Check worker surplus and total
+[help counter worker-count details]
+The first number is free workers minus workers still needed. A negative number means jobs are waiting. The second number counts all your living workers.
+[help counter explorer-count summary]
+Check free and total explorers
+[help counter explorer-count details]
+The first number counts available explorers. The second includes explorers already assigned. If none are free, reduce requests at other flags or raise explorer production at a swarm.
+[help counter warrior-count summary]
+Check free and total warriors
+[help counter warrior-count details]
+The first number counts available warriors. The second counts all living warriors. Check existing war flags and injured units before requesting reinforcements for a new front.
+[help counter prestige summary]
+Track prestige from advanced buildings
+[help counter prestige details]
+Your most advanced buildings earn prestige. In a match with a prestige goal, compare your score with the other colonies and check the remaining requirement in Statistics.
+[help counter win-chance summary]
+Estimate your chances of winning
+[help counter win-chance details]
+This percentage estimates the likely outcome from recorded match statistics. The model cannot see your plans or every tactical advantage. Watch how the estimate changes as the match develops.
+[help counter converted-in summary]
+Count units joining your colony
+[help counter converted-in details]
+These units switched allegiance to your colony. Better meals can attract units from other colonies. Compare this count with departures to see whether conversions are increasing your population.
+[help counter converted-out summary]
+Count units leaving your colony
+[help counter converted-out details]
+These units switched to another colony. If departures keep rising, check whether your inns have food, whether units can reach them and what fruit other colonies offer.
+[help counter converted-pair summary]
+Compare units gained and lost
+[help counter converted-pair details]
+The two counts show units joining and leaving through conversion. Better meals can persuade units to change sides. Check your inns and fruit supply if departures outpace arrivals.
+[help counter rate summary]
+Check simulation steps per second
+[help counter rate details]
+This shows how many steps the game is processing each second. If the rate falls, units and construction progress more slowly even when the screen still looks smooth.
+[help counter population summary]
+Count all living units
+[help counter population details]
+This total includes workers, warriors and explorers. Compare it with the number seeking food to see whether your inns can keep up with a growing colony.
+[help counter buildings summary]
+Count buildings in your colony
+[help counter buildings details]
+Use this total to track the size of your settlement. Open Statistics for a breakdown by building type and to see how construction and losses changed it.
+[help counter food summary]
+Compare food stocks with capacity
+[help counter food details]
+The first number shows stored food and the second shows how much fits. If stocks stay low while units go hungry, check wheat supplies and delivery routes.
+[help counter hungry summary]
+Count units needing food
+[help counter hungry details]
+Hungry units leave their tasks to find meals. If this count stays high, check whether your inns are reachable, have room and receive enough wheat.
+[help counter hurt summary]
+Count units needing treatment
+[help counter hurt details]
+Wounded units may leave their tasks to recover. A rising count during combat is a reason to check hospital capacity and the route back from the front.
+[help counter attack summary]
+Estimate your warriors’ fighting power
+[help counter attack details]
+This score combines how hard and how quickly your warriors strike. Compare it with warrior numbers to see how training contributes to your colony’s fighting strength.
+[help counter defence summary]
+Estimate your towers’ firepower
+[help counter defence details]
+This score combines the firepower of your defence towers. Check their positions and ammunition as well, since even strong towers can only protect targets within range.
+[help speed summary]
+Change the simulation speed
+[help speed details]
+Choose how fast the match advances. Slow down to place several orders during a fight or speed up while workers build. Faster speeds leave less time to react.
+[help menu summary]
+Open the match menu
+[help menu details]
+Return to play, change settings or leave the match from here. Available options depend on whether you are playing locally, playing online or watching a replay.
+[help objectives summary]
+Check the scenario goals
+[help objectives details]
+Review what the scenario asks you to accomplish. If the next step is unclear, compare the objectives with the latest instructions and check which goals remain unfinished.
+[help alliance summary]
+Review allies and shared information
+[help alliance details]
+Check your relationship with other teams and which information you share. Review vision and chat settings before coordinating an attack or sharing details about your colony.
+[help buildings summary]
+Choose a building to place
+[help buildings details]
+Select a building, then choose a clear spot on the map. Check nearby resources and leave a route for workers to reach the site with materials.
+[help flags summary]
+Direct units and mark areas
+[help flags details]
+Place flags to draw units to a location or paint areas to guide their behaviour. Select an existing flag to change its assignments and range.
+[help statistics summary]
+Compare colony statistics over time
+[help statistics details]
+Pick a measure to see how your colony has changed. Compare related trends, such as population and food supplies, to find when a shortage began.
+[help graphs summary]
+View trends and map overlays
+[help graphs details]
+Inspect how the colony is doing and switch on a map overlay to locate problems. For example, use the hunger overlay to find units far from food.
+[help tools summary]
+Open map tools and statistics
+[help tools details]
+Choose an overlay to highlight problems, inspect colony statistics or review messages. Hold the minimap to enlarge it when you need a wider view of the action.
+[help event summary]
+Find this event on the map
+[help event details]
+Select a notification to move the camera to the event’s location. Repeated events may appear together, so check the count when several alerts arrive at once.
+[help minimap summary]
+Move the camera across the map
+[help minimap details]
+Select a location on the minimap to look there. Use the overview to jump between your colony and distant units without dragging across the whole map.
+[help zoom summary]
+Change the map scale
+[help zoom details]
+Zoom out to follow movement across several fronts. Zoom in to inspect a crowded building entrance or place a flag precisely among nearby units and resources.
+[help fit summary]
+Switch between overview and actual size
+[help fit details]
+Fit the whole map into the available space to see distant colonies together. Switch back to the normal scale to inspect individual buildings and units.
+[help workers summary]
+Set the requested unit count
+[help workers details]
+Adjust how many units should work here. The assigned count may be lower while units are busy, travelling or unavailable. Reduce the target to release units for other jobs.
+[help priority summary]
+Choose which jobs get workers first
+[help priority details]
+Higher priority gives this building preference when several jobs compete for workers. Raise it for urgent supplies or construction, then lower it once the shortage passes.
+[help range summary]
+Set the flag’s working radius
+[help range details]
+The radius limits how far assigned units can roam from the flag. Narrow it to concentrate work around one spot or widen it to cover nearby targets.
+[help production summary]
+Adjust the mix of new units
+[help production details]
+Each number is a share of the swarm’s production. Giving workers twice the weight of warriors favours two workers for each warrior. Set a share to zero to exclude that type.
+[help clear summary]
+Choose which resources to remove
+[help clear details]
+Workers assigned to this flag remove the selected materials within its radius. Leave valuable materials unchecked if you only need to clear one kind of obstacle.
+[help level summary]
+Require a minimum training level
+[help level details]
+Only units with at least this much training can answer the flag. Lower the requirement if too few qualify, or train more units before raising it.
+[help bombing summary]
+Choose which explorers can respond
+[help bombing details]
+Allow any explorer for scouting, or require explorers capable of attacking ground targets. If the flag attracts nobody, check whether any available explorers meet the requirement.
+[help construction summary]
+Manage repairs and upgrades
+[help construction details]
+Repair damage or improve a building when the action is available. Check surrounding space, worker skills and supplies if work stalls. A cancellation ends the current project.
+[help destroy summary]
+Manage removal of this structure
+[help destroy details]
+Demolition removes this building or flag and releases its assigned units. Check what depends on it first. While removal is pending, the cancel action stops demolition.
+[help cancel summary]
+Cancel the pending action
+[help cancel details]
+Discard this pending choice and return to the previous controls. You can review the map or adjust your plan before starting the same action again.
+[help confirm summary]
+Place the preview on the map
+[help confirm details]
+Check the position and footprint of the preview before confirming. If placement is blocked, move it to clear ground and leave space for units to approach.
+[help placement summary]
+Choose where to build
+[help placement details]
+Move the preview over clear ground to check where the structure will fit. Leave routes to resources and nearby buildings before committing to the location.
+[help zone 0 summary]
+Mark ground units should avoid
+[help zone 0 details]
+Paint forbidden ground across a dangerous route or an area you want to keep clear. Leave a way around it so workers can still reach supplies.
+[help zone 1 summary]
+Mark territory for warriors to guard
+[help zone 1 details]
+Paint the approaches you want warriors to protect. Start with entrances and busy routes near your colony, then adjust the area as your settlement grows.
+[help zone 2 summary]
+Mark resources for clearing
+[help zone 2 details]
+Paint over resources that block a path or building site. Workers clear the marked area, so keep the brush away from supplies you want to preserve.
+[help zone 3 summary]
+Mark ground for farming
+[help zone 3 details]
+Paint the area where you want workers to farm. Keep it near the colony and leave clear routes to neighbouring buildings so workers can reach it.
+[help brush summary]
+Adjust how you paint territory
+[help brush details]
+Choose a brush size and paint or erase marks by dragging over the map. Use a small brush near entrances to keep important routes open.
+[help pan summary]
+Move the map while painting
+[help pan details]
+Turn on pan mode to drag the map without changing the marked area. Turn it off again when the next part of the boundary is in view.
+[help undo summary]
+Reverse the last brush stroke
+[help undo details]
+Undo the most recent stroke if it crossed a boundary or covered too much ground. Try a smaller brush when repainting close to buildings or paths.
+[help done summary]
+Finish marking this area
+[help done details]
+Leave the brush and return to the palette. The marks you painted remain on the map. Select the area tool again to extend or erase them.
+[help normal summary]
+Hide the active map overlay
+[help normal details]
+Return to the ordinary map colours after checking a problem. Hiding the overlay keeps your orders in place and makes terrain and unit colours easier to see.
+[help starving summary]
+Locate hungry units on the map
+[help starving details]
+Look for clusters of hungry units. If the same area stays highlighted, check routes to the nearest inns, the food they have in stock and their available space.
+[help damaged summary]
+Locate injured units on the map
+[help damaged details]
+Look for groups of injured units around a fight. Check whether they can reach a hospital and whether more treatment capacity is needed near that part of the map.
+[help defense summary]
+Inspect local defensive coverage
+[help defense details]
+Highlight defended areas to look for gaps around your colony. Compare the coverage with paths enemies can take before deciding where to build another tower.
+[help fertility summary]
+Find fertile ground on the map
+[help fertility details]
+Use the shading to compare growing conditions across the map. Check nearby resources and the distance workers must travel before deciding where to expand your colony.
+[help bars summary]
+Show health and food reserves
+[help bars details]
+Display bars beside units to spot injuries and hunger while following the action. Hide them again when crowded groups make the underlying terrain difficult to see.
+[help history summary]
+Read earlier match messages
+[help history details]
+Review chat and game notifications you missed while looking elsewhere. Check the most recent entries for requests from allies or alerts about events in your colony.
+[help mark summary]
+Point out a location to allies
+[help mark details]
+Choose a spot on the map to draw your allies’ attention to it. Use chat to explain whether you need reinforcements or have spotted a threat.
+[help chat summary]
+Write a message to other players
+[help chat details]
+Open the message field to coordinate with other players. Check who can receive your messages before sharing a rally point or details about your colony.
+[help replay play summary]
+Resume normal replay playback
+[help replay play details]
+Continue watching the recorded match at normal speed. Follow the action as it happened and pause again when you want to inspect a particular decision.
+[help replay pause summary]
+Pause the recorded match
+[help replay pause details]
+Stop playback at the current moment so you can inspect positions or compare teams. Use Play when you are ready to follow the action again.
+[help replay fast-forward summary]
+Watch the replay faster
+[help replay fast-forward details]
+Speed through quiet stretches of the recording to reach a battle or expansion. Return to normal playback when you want to follow individual movements closely.
+[help progress summary]
+Check progress through the replay
+[help progress details]
+Compare the current position with the length of the recording. Use the playback controls to slow down for key events or move through quiet stretches faster.
+[help spectator summary]
+Choose what to watch
+[help spectator details]
+Select a team to follow and decide which parts of the map to reveal. Change the visibility of flags and areas to inspect the orders behind unit movement.
+[help spectator fog summary]
+Show the limits of vision
+[help spectator fog details]
+Turn fog on to see where the chosen team lacks information. Turn it off for a wider picture of enemy movements and threats outside that team’s sight.
+[help spectator vision summary]
+Combine the teams’ fields of view
+[help spectator vision details]
+Show what all teams can see together. Switch back to a single team to check what it knew when its units moved or an opponent approached.
+[help spectator areas summary]
+Show marked areas on the map
+[help spectator areas details]
+Reveal painted orders to understand why units avoid certain routes or concentrate on clearing and guarding an area. Hide the marks for an unobstructed view.
+[help spectator flags summary]
+Show flags on the map
+[help spectator flags details]
+Display flags to see where teams directed their units. Hide them again to follow movement through a crowded part of the map without covering the terrain.
+[help team summary]
+Follow this team’s perspective
+[help team details]
+Choose the colony whose information you want to inspect. With fog enabled and combined vision off, you can follow the match using that team’s field of view.
+[help message summary]
+Expand or fold scenario instructions
+[help message details]
+Open the full message to review the current instructions. Fold it away when you need more space to see the map while carrying out the task.
+[help continue summary]
+Advance past these instructions
+[help continue details]
+Finish reading the current message before continuing. The scenario can advance once you acknowledge it, so take a moment to check any locations or goals it mentions.
+[help close summary]
+Close this panel
+[help close details]
+Return to the map after reviewing the information here. Closing the panel leaves existing orders in place, so units can continue with the tasks you assigned.
+[help custom summary]
+Set up a custom match
+[help custom details]
+Choose a map, add opponents and adjust the rules before play begins. Start with a small map and a single opponent to try a new strategy.
+[help campaign summary]
+Play a series of missions
+[help campaign details]
+Choose a campaign and open an available mission to see its objectives. Return here after a victory to check your progress and choose the next challenge.
+[help load summary]
+Resume a saved game
+[help load details]
+Choose a saved match to continue from the moment it was recorded. Check the map and save name before loading so you return to the intended colony.
+[help tutorial summary]
+Learn to manage a colony
+[help tutorial details]
+Work through guided lessons on building, feeding units and giving orders. Follow the current objective on the map and use the lesson hints whenever you get stuck.
+[help online summary]
+Play over the internet
+[help online details]
+Open the online lobby to find other players and join a match. Check the map, teams and match rules in the room before marking yourself ready.
+[help lan summary]
+Play on a local network
+[help lan details]
+Host a match or join one on the same local network. If a friend’s game does not appear, check that both devices are connected to the same network.
+[help settings summary]
+Adjust the game to your device
+[help settings details]
+Change the layout, text size, graphics, sound and controls. Try a larger text size for hard-to-read labels or a touch layout for larger targets on a small screen.
+[help editor summary]
+Create or change a map
+[help editor details]
+Start a new map or open an existing one to shape terrain, place resources and arrange starting positions. Save a separate copy before experimenting with a favourite map.
+[help credits summary]
+Meet the people behind Globulation 2
+[help credits details]
+Browse the credits for the people who contributed to the game, from programming and artwork to music and translations. Return to the main menu when you finish.
+[help quit summary]
+Close Globulation 2
+[help quit details]
+Exit the game when you have finished playing. To continue a previous colony next time, open the load screen and choose the save you want to resume.
+[help report summary]
+Report a problem with the game
+[help report details]
+Describe what happened, what you expected and the steps that led to the problem. Include the layout and device you used if a control was hard to reach.
+[help more summary]
+Find additional menu options
+[help more details]
+Open the rest of the main menu for additional ways to play, editing tools and community links. Return to the first page for the main play options.
+[help save summary]
+Save the current match
+[help save details]
+Store a copy of the match at this point so you can come back later. Choose a distinct name to keep an earlier save available too.
+[help load replay summary]
+Open a recorded match
+[help load replay details]
+Choose a replay to watch the match unfold from the beginning. Use the playback controls to pause at a decision or skip ahead through quiet periods.
+[help options summary]
+Adjust options during play
+[help options details]
+Open the match options to change preferences while you play. Use the full settings screen for more choices about graphics, layout and how you control the game.
+[help telemetry summary]
+Inspect computer players’ decisions
+[help telemetry details]
+Review information about what computer players are doing. Compare their priorities with the buildings and units on the map to understand why they chose a particular action.
+[help hive summary]
+Give orders to the commander
+[help hive details]
+Describe a task for your colony or review existing standing orders. You can pause or cancel standing orders individually and change commander shortcuts in Controls.
+[help pause summary]
+Pause or resume the action
+[help pause details]
+Stop the action to review the situation or resume when you are ready. In a network match, check the available pauses before relying on a break.
+[help restart summary]
+Start this lesson again
+[help restart details]
+Return to the beginning of the current lesson to repeat its instructions and practise the steps again. Progress in the current attempt will be lost.
+[help leave summary]
+Leave the current match
+[help leave details]
+Review the confirmation before leaving. Save a local game first if you want to continue later. Other players may keep playing after you leave an online match.
+[help return summary]
+Return to the map
+[help return details]
+Close the match menu and go back to the current game or replay. Check the pause indicator if you expected play to continue and nothing is moving.
+[help share A summary]
+Set your alliance with this team
+[help share A details]
+Choose whether your colony treats this team as an ally. Check the other team’s intentions before relying on cooperation, and review the separate vision and chat options.
+[help share V summary]
+Share map vision with this team
+[help share V details]
+Allow this team to see what your colony can see. Shared vision helps coordinate attacks and defence but can also reveal the positions of your units.
+[help share fV summary]
+Share food information with this team
+[help share fV details]
+Let this team see your food facilities so its units can find places to eat. Check your wheat supply before making meals available to more visitors.
+[help share mV summary]
+Share market information with this team
+[help share mV details]
+Let this team see your markets to help arrange exchanges. Check which goods you want to trade and whether workers can reach the markets involved.
+[help share C summary]
+Include this team in chat
+[help share C details]
+Choose whether this team receives your messages. Review the selected teams before sending plans for an attack or asking allies to defend a particular location.
+[help setting graphics.artwork summary]
+Choose the level of artwork detail
+[help setting graphics.artwork details]
+Higher resolution artwork shows more detail when you zoom in. Choose original artwork to reduce the load on your device. The change applies when you next open a game or editor.
+[help setting graphics.artwork.keep summary]
+Keep the original artwork
+[help setting graphics.artwork.keep details]
+Use the original sprites for future games instead of trying higher detail automatically. Choose this if the game became smoother after switching to original artwork.
+[help setting display.mode summary]
+Switch between window and fullscreen
+[help setting display.mode details]
+Use a window to keep other applications visible or fill the screen to give the map more room. Adjust interface scale separately if controls look too small.
+[help setting display.uiscale summary]
+Resize the whole interface
+[help setting display.uiscale details]
+Increase the scale to make controls easier to read and select. Smaller scales leave more room for the map. Use Text size to enlarge lettering alone.
+[help setting graphics.skins summary]
+Show custom colony appearances
+[help setting graphics.skins details]
+Display the colony skins players chose for their units and buildings. Switch this off on your device to use the familiar classic artwork and team colours.
+[help setting graphics.clouds summary]
+Show clouds over the map
+[help setting graphics.clouds details]
+Draw clouds above the terrain. Switch them off for a clearer view of small units and resources. Cloud shadows have their own setting if you want to keep them.
+[help setting graphics.shadows summary]
+Show cloud shadows on terrain
+[help setting graphics.shadows details]
+Display patches of shade on the ground as clouds pass overhead. You can hide these shadows independently if they make map colours or overlays harder to read.
+[help setting graphics.particles summary]
+Show smoke and building effects
+[help setting graphics.particles details]
+Display small effects such as smoke around buildings. Turn them off to reduce visual clutter in large settlements or if the display slows down near busy buildings.
+[help setting graphics.magic summary]
+Choose how spells look
+[help setting graphics.magic details]
+Full effects animate magic during combat. Choose simple effects if the animation is distracting or makes battles harder to follow. You can still see when a spell occurs.
+[help setting graphics.torus summary]
+Switch automatically to a torus view
+[help setting graphics.torus details]
+The map wraps around at its edges. This view helps show how opposite sides connect as you zoom out. Your renderer must support it for the choice to take effect.
+[help setting display.menutheme summary]
+Change menu and lobby colours
+[help setting display.menutheme details]
+Choose the colours and backdrop used in menus, multiplayer rooms and results. Try another theme if labels blend into the background. Match dialogs have a separate theme.
+[help setting display.gametheme summary]
+Change colours during play
+[help setting display.gametheme details]
+Choose the colours used for dialogs and touch controls in matches and the editor. Try a theme that stands out against the terrain you play on most often.
+[help setting graphics.panels summary]
+Choose solid or translucent panels
+[help setting graphics.panels details]
+Translucent panels let you see some of the map behind the controls. Choose opaque panels if moving units or patterned terrain make the text difficult to read.
+[help setting display.textsize summary]
+Enlarge text independently of map zoom
+[help setting display.textsize details]
+Increase the size of letters throughout the interface. Larger text can wrap onto more lines, so some panels may need scrolling. The map stays at the same scale.
+[help setting display.presentation summary]
+Choose the interface layout
+[help setting display.presentation details]
+Pick a layout suited to your screen and input method. Phone layouts keep frequent actions within thumb reach while larger screens can leave more controls visible alongside the map.
+[help setting graphics.fps summary]
+Set the target frame rate
+[help setting graphics.fps details]
+Higher frame rates can make scrolling and animation smoother but use more power. Lower the target to conserve battery. Game speed controls how quickly the match advances.
+[help setting graphics.paths summary]
+Change how path lines look
+[help setting graphics.paths details]
+Solid lines stand out against busy terrain. Translucent lines leave more of the map visible underneath, which can help when many routes cross the same area.
+[help setting graphics.indicators summary]
+Smooth the edges of progress bars
+[help setting graphics.indicators details]
+Soften moving edges as indicators fill or empty. Turn smoothing off if you prefer harder edges when checking several small bars at a low screen resolution.
+[help setting graphics.animation summary]
+Animate decorative interface artwork
+[help setting graphics.animation details]
+Allow motion in decorative elements such as victory artwork. Switch it off for a still image after a match. Reduced motion can also turn this animation off.
+[help setting graphics.zoomdetail summary]
+Adapt detail to map zoom
+[help setting graphics.zoomdetail details]
+Simplify units, terrain, zones and indicators as you zoom out to keep the overview legible. Zoom back in to see individual units and nearby features more clearly.
+[help setting graphics.unitmotion summary]
+Smooth movement between game steps
+[help setting graphics.unitmotion details]
+Draw intermediate positions between simulation steps so units appear to travel continuously. Switch this off to see movement in distinct steps or reduce drawing work on a slower device.
+[help setting graphics.smoothfog summary]
+Fade changes in map visibility
+[help setting graphics.smoothfog details]
+Gradually fade terrain as units reveal it or lose sight of it. Turn this off for an immediate visual change when the edge of explored territory moves.
+[help setting graphics.renderer summary]
+Choose how the game draws frames
+[help setting graphics.renderer details]
+Select a renderer supported by your device. The change takes effect after the next completed frame, so you can compare how the map looks while the match continues.
+[help setting display.zoomdrag summary]
+Zoom with a single finger
+[help setting display.zoomdrag details]
+Double-tap the map and keep your finger down on the second tap. Drag to change the scale, then lift your finger when the view feels right.
+[help setting display.thumb summary]
+Move controls toward your preferred hand
+[help setting display.thumb details]
+Choose the bottom corner closest to the thumb you use for common actions. The phone layout gathers controls on that side to reduce reaching across the screen.
+[help setting audio.mute summary]
+Silence music and voices
+[help setting audio.mute details]
+Turn off game audio without losing your preferred volume levels. Switch mute off to hear the previous mix again or adjust music and voice separately.
+[help setting audio.set summary]
+Choose music for each match
+[help setting audio.set details]
+Pick a soundtrack to hear while you play. Choose random selection for variety between matches. The available choices depend on which music sets are installed.
+[help setting audio.music summary]
+Adjust the music volume
+[help setting audio.music details]
+Raise or lower the soundtrack independently of voices. If messages are hard to hear during a match, lower the music first and check that audio is unmuted.
+[help setting audio.voice summary]
+Adjust the voice volume
+[help setting audio.voice details]
+Set how loudly voices play relative to the soundtrack. Raise this level or lower the music if speech is hard to hear while a match is running.
+[help setting audio.library summary]
+Manage available music sets
+[help setting audio.library details]
+Browse the soundtracks available on this device, install additional sets or import music. Return to the music setting to choose which set plays during a match.
+[help setting gameplay.gradientBackend summary]
+Choose where pathfinding runs
+[help setting gameplay.gradientBackend details]
+This controls which processor calculates the maps units use to find routes. Unsupported work falls back to the CPU. The change takes effect at the next simulation boundary.
+[help setting gameplay.gradientAlgorithm summary]
+Choose how routes are calculated
+[help setting gameplay.gradientAlgorithm details]
+Choose the method used to calculate distances across the map. Each method produces the same field for units to follow, though calculation time can vary by device.
+[help setting gameplay.speed summary]
+Choose the default game speed
+[help setting gameplay.speed details]
+Set how quickly simulation time advances. Choose a slower pace while learning the controls or a faster one to shorten waits for construction and unit training.
+[help setting gameplay.autosave summary]
+Save your progress automatically
+[help setting gameplay.autosave details]
+Keep a recent copy of the game by saving about once a minute. Make a separate named save if you want to revisit a particular moment later.
+[help setting player.name summary]
+Choose your visible player name
+[help setting player.name details]
+Enter the name other players should see. Press Enter or leave the field to save immediately. Press Escape while editing to restore the previous name.
+[help setting player.language summary]
+Choose the interface language
+[help setting player.language details]
+Select the language used for menus, controls and help throughout the game. Where a translation is still missing, you may see the English wording instead.
+[help setting controls.cursor summary]
+Use the game’s mouse pointer
+[help setting controls.cursor details]
+Display the Globulation 2 cursor while playing. Switch this off if you prefer your system pointer or find it easier to follow against the map.
+[help setting controls.wheel summary]
+Scroll menus with the wheel
+[help setting controls.wheel details]
+Enable wheel scrolling for long menus and settings lists. The wheel continues to zoom the map in the game and editor regardless of this preference.
+[help setting buildings.remember summary]
+Carry assignment choices between games
+[help setting buildings.remember details]
+Remember how many units you assign to buildings between matches. Switch this off if you prefer to start fresh after changing assignments for a particular map.
+[help setting hive.enabled summary]
+Enable shortcuts for commander orders
+[help setting hive.enabled details]
+Use keyboard shortcuts to give the commander a task or stop its work without opening a menu. Review the bindings under Controls if another shortcut conflicts.
+[help setting hive.supervision summary]
+Allow follow-ups on new orders
+[help setting hive.supervision details]
+Let the commander check on new standing orders and follow up when needed. Follow-ups use credits. Orders already installed can continue to run without further credits.
+[help setting mcp.enabled summary]
+Allow connections to the MCP server
+[help setting mcp.enabled details]
+Enable this interface when you want a compatible client to interact with the game. Check the connection settings and leave it off when you have no client to connect.
+[help setting mcp.port summary]
+Set the server’s connection port
+[help setting mcp.port details]
+Choose the port your MCP client will use to reach the game. Use the same number in the client and choose another port if it is already occupied.
+[help setting privacy.crashReports summary]
+Send crash reports automatically
+[help setting privacy.crashReports details]
+Choose whether to send a diagnostic report automatically after a crash. Review the reporting information before enabling this if you want to know what details are included.
+[help assignment summary]
+Set the initial unit request
+[help assignment details]
+Choose the number of units a new building or flag of this type should request. Construction sites and completed buildings can have different needs, so check the selected stage.
+[help radius summary]
+Set the initial flag radius
+[help radius details]
+Choose how far units may roam when you first place this type of flag. You can adjust an individual flag during play to suit the terrain.
+[help binding summary]
+Edit this keyboard shortcut
+[help binding details]
+Choose a key combination for this action. Check whether another command already uses it, and try the new shortcut in the game or editor where the action applies.
+[help rule victory summary]
+Choose how a colony wins
+[help rule victory details]
+Allow a colony to win by earning prestige or require conquest. Choosing conquest removes the prestige victory condition, but a scenario can still end through its own script.
+[help rule timeLimit summary]
+Set a deadline for victory
+[help rule timeLimit details]
+Choose how long the match can run. When the timer expires, the colony with the highest prestige wins. Turn the timer off to play without a deadline.
+[help rule winProbability summary]
+End a decisive match early
+[help rule winProbability details]
+Choose a confidence threshold for ending the game on a predicted result. A higher threshold requires a stronger prediction. Turn it off to play out the match.
+[help rule alliancesChange summary]
+Allow alliances to change
+[help rule alliancesChange details]
+Enable diplomacy during play so colonies can change sides or form new alliances. Turn it off to keep the teams fixed as they were at the start.
+[help rule speed summary]
+Set the pace of play
+[help rule speed details]
+Change how fast the whole simulation runs, including movement, construction and combat. A slower speed gives players more time to react when several events happen at once.
+[help rule revealTerrain summary]
+Show terrain from the start
+[help rule revealTerrain details]
+Give everyone a view of the terrain when the match begins. Players can plan routes immediately but still need to scout to find hidden enemy units.
+[help rule workers summary]
+Choose the starting workforce
+[help rule workers details]
+Set how many workers each colony starts with on a generated map. Extra workers speed up early expansion and increase the number of mouths to feed.
+[help rule unitLevel summary]
+Set starting units’ training level
+[help rule unitLevel details]
+Give units on a generated map a head start on training. Higher levels let them use advanced skills earlier. Premade maps keep their own starting units.
+[help rule stockpile summary]
+Give teams extra starting supplies
+[help rule stockpile details]
+Add resources to each team’s shared pool when the match begins. A larger stockpile gives colonies more supplies to draw on while they establish their own production.
+[help rule regrowth summary]
+Adjust how quickly resources return
+[help rule regrowth details]
+Choose how fast harvested resources grow back and spread. Slower growth makes nearby supplies easier to exhaust and can force workers to travel farther for materials.
+[help rule instantConstruction summary]
+Complete building sites immediately
+[help rule instantConstruction details]
+Skip the usual wait for workers to bring materials to construction sites. Buildings finish immediately, so players can expand quickly and redirect workers to other jobs.
+[help rule hunger summary]
+Require units to find meals
+[help rule hunger details]
+With hunger on, units must leave work to eat and need a reliable food supply. Turn it off to practise other parts of managing a colony.
+[help rule combat summary]
+Allow teams to fight
+[help rule combat details]
+Let opposing teams attack each other. Switch combat off for peaceful play while you practise building and managing resources. Other combat settings then have no effect.
+[help rule glassCannon summary]
+Trade durability for stronger attacks
+[help rule glassCannon details]
+Units deal more damage but have fewer hit points and less armour. Battles can end quickly, making positioning and the timing of reinforcements especially important.
+[help rule buildingStrength summary]
+Adjust how much damage buildings withstand
+[help rule buildingStrength details]
+Raise building hit points to give defenders more time to respond to attacks. Stronger buildings also take longer for an attacking force to bring down.
+[help rule woundedRetreat summary]
+Let injured units seek healing
+[help rule woundedRetreat details]
+Allow wounded units to withdraw for treatment while they still have health left. With retreat off, units can stay in combat until they are killed.
+[help rule unitsCanDie summary]
+Choose whether units can die
+[help rule unitsCanDie details]
+Normally units die when their health reaches zero. Turn this off to keep them alive at one hit point, even when they would otherwise take fatal damage.
+[help rule unitTraining summary]
+Allow training and building upgrades
+[help rule unitTraining details]
+Let units gain levels at training buildings and allow the colony to upgrade its buildings. With this off, buildings can still be repaired after taking damage.
+[help setup map summary]
+Choose or generate a map
+[help setup map details]
+Pick an existing map or create one with a generator. Check the preview for starting positions, nearby resources and routes between colonies before choosing the players.
+[help setup players summary]
+Arrange players and teams
+[help setup players details]
+Choose who will play and which colonies start together. Check the number of opponents and their teams before moving on to the rules for this match.
+[help setup rules summary]
+Choose rules for this match
+[help setup rules details]
+Start with a ruleset, then adjust individual options to change victory conditions, the economy or combat. Review any differences from the original ruleset before starting.
+[help quality summary]
+Compare starting positions for fairness
+[help quality details]
+Open the breakdown of starting conditions to see how the generated map compares across colonies. Check differences between starts before deciding whether to generate another map.
+[help strategy summary]
+Inspect this computer opponent’s strategy
+[help strategy details]
+Read how the selected computer player approaches a match. Use its strengths and priorities to choose a suitable opponent or give teammates different roles in the game.
+[help reset summary]
+Restore the original rule value
+[help reset details]
+Undo the change to this rule and use the value supplied by the selected ruleset. Other rules you changed keep their current values for this match.
+[help editor menu summary]
+Open the map editor menu
+[help editor menu details]
+Open the editor’s main commands to manage the map or leave the editor. Save your work before opening another map or ending the editing session.
+[help editor terrain summary]
+Shape land and water
+[help editor terrain details]
+Choose a terrain brush and paint on the map to change the ground. Check where units can walk or swim before placing starting positions and resources.
+[help editor resources summary]
+Place resources on suitable terrain
+[help editor resources details]
+Choose a material and check which terrain supports it before painting. Give each starting colony access to supplies and leave paths for workers to reach them.
+[help editor buildings summary]
+Place buildings for a team
+[help editor buildings details]
+Choose the team that should own the building, then pick a building and a clear location. Check that units can reach its entrance before adding nearby obstacles.
+[help editor flags summary]
+Place flags and units
+[help editor flags details]
+Select the team first, then choose a flag or unit to place. Check the team colour on the map before adding more objects to the same group.
+[help editor teams summary]
+Manage the map’s teams
+[help editor teams details]
+Select the team whose objects you want to edit or change the teams available on the map. Check starting positions after adding or removing a team.
+[help editor team summary]
+Choose who owns new objects
+[help editor team details]
+Select the team to use when placing units, buildings and flags. Check the active colour before painting so new objects belong to the colony you intend.
+[help editor shape summary]
+Choose the brush footprint
+[help editor shape details]
+Pick the shape and size of the area affected by each stroke. Use a wide brush for open terrain and a small one near detailed boundaries.
+[help editor rename summary]
+Name the selected map area
+[help editor rename details]
+Give this numbered area a name that describes its purpose. Check the area number first so you can find the same region again while editing a scenario.
+[help editor refresh summary]
+Recalculate the fertility display
+[help editor refresh details]
+Refresh the fertility information after changing the map. Use the updated view to compare growing conditions around the starting positions before placing more resources or terrain.
+[help editor experiment summary]
+Enable an experimental editing feature
+[help editor experiment details]
+Review the required experiment before enabling it for this map. Once available, the associated tools let you use features that ordinary maps may leave disabled.
+[help account summary]
+Open your online account options
+[help account details]
+Check which account you are using before joining a match. Open the available account actions here if you want to review your profile or change how you sign in.
+[help match page summary]
+Open the match page online
+[help match page details]
+View the online record for this particular match in your browser. Check the date and players in the history list first to open the game you intended.
+[help back summary]
+Return to the previous screen
+[help back details]
+Go back one step to review an earlier choice or return to the list you came from. Check any unfinished edits before leaving the current screen.
+[help refresh summary]
+Fetch the latest online information
+[help refresh details]
+Request an updated list from the online service. Use this if a room or recent result is missing, then check your connection if the list stays unchanged.
+[help like summary]
+Mark a map you like
+[help like details]
+Sign in with an account to like a community map. Your vote helps other players find popular maps. Use the heart again to change your choice.
+[help room kick summary]
+Remove a player from the room
+[help room kick details]
+Check the seat and player name before removing someone from the lobby. Review the remaining teams and open seats before starting the match with the other players.
+[help room seat summary]
+Review options for this seat
+[help room seat details]
+Open the controls for this place in the match. The available actions depend on who occupies it and whether you are hosting or joining the room.
+[help send summary]
+Send your message to the room
+[help send details]
+Post the text you entered so other players in the room can read it. Check the message before sending and keep private information out of room chat.
+[help room leave summary]
+Leave the multiplayer room
+[help room leave details]
+Exit the lobby before the game begins. If you still want to play with this group, keep the invitation or room details so you can find it again.
+[help room start summary]
+Launch the match for everyone
+[help room start details]
+Start the game with the current map, teams and rules. If the button is unavailable, check the room status and wait for the other players to be ready.
+[help ready summary]
+Signal that you are ready
+[help ready details]
+Review your seat, team and the match rules before marking yourself ready. If something changes, clear your ready status while you check the new setup.
+[help find summary]
+Search for a compatible match
+[help find details]
+Join the queue for the selected mode. Keep an eye on the search status and be ready to respond when the service finds a match for you.
+[help stop search summary]
+Leave the matchmaking queue
+[help stop search details]
+Stop looking for a match in this queue. You can review the available game modes and start another search when you are ready to play.
+[help accept summary]
+Accept the proposed match
+[help accept details]
+Confirm that you can play before the response timer expires. The game can proceed once the required players have accepted, so stay available while everyone responds.
+[help decline summary]
+Decline the proposed match
+[help decline details]
+Choose this if you cannot play the match that was found. The other players can move on without waiting for your response timer to run out.
+[help destination summary]
+Find the lesson target
+[help destination details]
+Move the camera to the location highlighted by the current lesson. Use this when you lose track of the destination after exploring another part of the map.
+[help hint summary]
+Show a hint for this step
+[help hint details]
+Expand the guidance for the current task if you are unsure how to proceed. Read the extra instructions and return to the map to try the next action.
+[help mission summary]
+Start the selected campaign mission
+[help mission details]
+Check the mission name and objectives, then launch the scenario. Return to the campaign screen after playing to see your progress and choose another available mission.
+[help launch summary]
+Use the current match setup
+[help launch details]
+Check the map, players and rules one last time before continuing with these choices. If the action is disabled, review the message explaining which setup condition remains unmet.
+[help community summary]
+Visit the player community
+[help community details]
+Open the community information to find other players, ask questions or discuss strategy. Review the destination before following a link to a service outside the game.
+[help privacy summary]
+Read the game’s privacy policy
+[help privacy details]
+Open the privacy policy for this edition in your browser. Review how information is handled before deciding which online features or reporting options to use.
+[help setup next summary]
+Continue to the next setup step
+[help setup next details]
+Keep your current selections and move to the next part of setting up the match. You can return to an earlier step to review or change them.
+[help campaign load summary]
+Continue a campaign in progress
+[help campaign load details]
+Select a campaign you have already started to review completed missions and see what is available next. Choose a mission from the campaign screen to play it.
+[help editor zones summary]
+Paint orders for the selected team
+[help editor zones details]
+Choose a zone and paint the area it should cover at the start of the game. Check the selected team and leave routes open around obstacles.
+[help editor areas summary]
+Mark an area for a scenario
+[help editor areas details]
+Choose the area number and paint the region on the map. Give the area a descriptive name so you can recognise it when working on scenario events.
+[help editor tools summary]
+Choose an editing tool
+[help editor tools details]
+Select a tool to change the map, then check its footprint and the selected team before applying it. Save a copy before making widespread changes.
+[help setting buildings.tab.0 summary]
+Set staffing for finished buildings
+[help setting buildings.tab.0 details]
+Choose the unit counts buildings should request once construction is complete. Compare the levels of a building to decide whether to assign more workers after upgrades.
+[help setting buildings.tab.1 summary]
+Set staffing for new construction
+[help setting buildings.tab.1 details]
+Choose how many workers a new site requests while it is being built. Use a smaller target if you often start several projects at once.
+[help setting buildings.tab.2 summary]
+Set staffing for upgrades
+[help setting buildings.tab.2 details]
+Choose how many workers to request while an existing building is being improved. The finished building can use a different target once the work ends.
+[help setting buildings.tab.3 summary]
+Set assignments for new flags
+[help setting buildings.tab.3 details]
+Choose the number of units and the radius each flag should start with. You can still adjust a particular flag after placing it on the map.
+[help motion summary]
+Reduce movement in the interface
+[help motion details]
+Limit motion effects if animated transitions or scrolling feel uncomfortable. Try this first, then adjust how lists and the map move when you lift your finger.
+[help setting controls.momentum summary]
+Adjust how far lists glide
+[help setting controls.momentum details]
+Increase momentum to travel farther through a long list after a swipe. Lower it for precise scrolling or set it to zero to stop when you lift your finger.
+[help setting controls.bounce summary]
+Adjust movement at list edges
+[help setting controls.bounce details]
+Choose how much a list moves past its end before settling back. Lower the value if the movement feels distracting or set it to zero to disable bounce.
+[help setting controls.mapmomentum summary]
+Adjust how far the map glides
+[help setting controls.mapmomentum details]
+Increase momentum to cross large distances after a swipe. Reduce it for precise positioning or set it to zero to stop the camera when you lift your finger.
+[help setting controls.edgefullscreen summary]
+Pan at fullscreen edges
+[help setting controls.edgefullscreen details]
+Move the pointer to the edge of the screen to scroll the map in fullscreen. Turn this off if reaching for controls often moves your view by accident.
+[help setting controls.edgewindowed summary]
+Pan at the window edges
+[help setting controls.edgewindowed details]
+Move the pointer to the edge of the game window to scroll the map. Turn this off if switching between windows often shifts the camera unintentionally.
+[help setting keys.restore summary]
+Restore the original keyboard shortcuts
+[help setting keys.restore details]
+Review the confirmation to replace your customised shortcuts with the defaults for the selected controls. Check whether you are editing the game or the map editor first.
+[help setting conflict.replace summary]
+Replace shortcuts using these keys
+[help setting conflict.replace details]
+Save this binding and replace the conflicting ones listed here. Review the affected actions first so you know which commands will need a different shortcut.
+[help setting binding.advanced summary]
+Show advanced shortcut options
+[help setting binding.advanced details]
+Choose whether a command runs when a key goes down or when you release it. You can also edit individual steps in a sequence of keys.
+[help setting binding.addkey summary]
+Extend this shortcut sequence
+[help setting binding.addkey details]
+Add another key to the end of the sequence. Press the keys in the order shown when using the shortcut. Remove an extra step if you want a shorter command.
+[help setting binding.escape summary]
+Use Escape in this shortcut
+[help setting binding.escape details]
+Assign Escape to the key you are currently editing. Use this button when pressing Escape directly would close the editor or cancel the current key capture.
+[help setting binding.save summary]
+Save this keyboard shortcut
+[help setting binding.save details]
+Keep the key sequence shown here for the selected command. If it conflicts with another shortcut, review the affected commands before deciding whether to replace them.
+[help setting binding.delete summary]
+Remove this keyboard shortcut
+[help setting binding.delete details]
+Remove this binding from the selected command. Other bindings for the same command remain available. You can add a new sequence later from the controls list.
+[help trigger summary]
+Run on press or release
+[help trigger details]
+Choose which part of a keystroke counts for this step. Press responds as soon as the key goes down. Release waits until you lift your finger.
+[help controller summary]
+Choose who controls this colony
+[help controller details]
+Assign a human, a computer or both to the colony, or close its place. Shared control needs room for an additional controller within the match limit.
+[help teams summary]
+Choose starting alliances
+[help teams details]
+Place colonies on the same team to start as allies. Check the team numbers after changing the overall layout, especially if you want several opponents to work together.
+[help ai summary]
+Choose a computer player
+[help ai details]
+Select the strategy that will control this colony. Open the information button beside the choice to see how the computer plays and what to expect from it.
+[help all ai summary]
+Set one strategy for computer players
+[help all ai details]
+Change the strategy for every active colony with computer control, including shared colonies. You can still give individual colonies different strategies using the choices below.
+[help landscape summary]
+Choose a landscape generator
+[help landscape details]
+Pick the method used to shape the map. Different landscapes offer different terrain and resource controls. Check the preview after switching to see how the starting positions change.
+[help generator width summary]
+Set the map’s horizontal size
+[help generator width details]
+Choose how many tiles the map spans from side to side. A wider map gives colonies more room to spread out and can increase travel distances.
+[help generator height summary]
+Set the map’s vertical size
+[help generator height details]
+Choose how many tiles the map spans from top to bottom. Compare this with the width to make a square map or a longer stretch of territory.
+[help generator teams summary]
+Set the number of colonies
+[help generator teams details]
+Choose how many colonies the generated map should accommodate. A larger number leaves less room per colony on the same map. Assign players and alliances in the next tab.
+[help generator reset summary]
+Restore default landscape settings
+[help generator reset details]
+Return this generator’s parameters to their starting values. Use this to recover from a combination that produces an unsuitable map before adjusting one setting at a time.
+[help generator random summary]
+Try a different landscape configuration
+[help generator random details]
+Choose new parameter values for this landscape and check the resulting preview. Review the map size and starting positions before using the result for a match.
+[help generator parameter summary]
+Adjust the generated landscape
+[help generator parameter details]
+Change this value to generate a new preview with the selected landscape. Try one adjustment at a time and compare the terrain and resources near each colony.
+[help stats overview summary]
+Check your colony at a glance
+[help stats overview details]
+Start with the main indicators, then open a category to investigate a change. Select a measure to see how it developed over time during the match.
+[help stats colony summary]
+Inspect population and unit needs
+[help stats colony details]
+Check how many units are alive, how quickly their numbers are changing and whether they can find food and healing. Open unit details for a closer look.
+[help stats economy summary]
+Review supplies and worker activity
+[help stats economy details]
+Compare harvesting, deliveries and stored materials to see where supplies are running short. Check worker activity and travel distances before asking the swarm for more workers.
+[help stats military summary]
+Compare forces and combat losses
+[help stats military details]
+Review warrior strength, defences and damage during battle. Compare the timing of losses with training and enemy activity to decide where reinforcements are most useful.
+[help stats world summary]
+Inspect resources and territory
+[help stats world details]
+Check what is happening to resources near your colony and across the map. Compare growth with clearing to see where supplies or routes may be changing.
+[help stats engine summary]
+Check how the game is running
+[help stats engine details]
+Inspect the engine’s performance while a match is running. If play feels slow, compare the simulation rate with how frequently the game draws a new frame.
+[help stats history summary]
+Explore this measure over time
+[help stats history details]
+Open a larger chart of the selected measure. Follow the trend through the match to find when it changed, then compare that point with events in your colony.
+[help stats breakdown summary]
+Inspect unit counts and skills
+[help stats breakdown details]
+Expand the breakdown to compare free units, urgent needs, training levels and unfilled jobs. Use these counts to decide whether to change assignments or invest in training.
+[help stats free summary]
+Count units available for assignments
+[help stats free details]
+These units are available for new tasks. The free worker count here sets aside workers needed for existing requests, so it never falls below zero.
+[help stats seeking summary]
+Count workers seeking a job
+[help stats seeking details]
+This counts free workers who could fill outstanding requests, up to the number of jobs waiting. Check required skills and routes if the same requests remain open.
+[help stats healthy summary]
+Count units with no immediate needs
+[help stats healthy details]
+These units currently need neither food nor treatment. Compare this number with the total population to see how much of the colony can concentrate on its usual tasks.
+[help stats critical summary]
+Count units close to starvation
+[help stats critical details]
+These units are running dangerously low on food. Check that nearby inns can serve meals and that hungry units have a clear path to reach them.
+[help stats skills summary]
+Compare units by skill level
+[help stats skills details]
+Each number counts units at one level of this skill, starting with the lowest level shown. Compare the counts to see whether enough units have advanced training.
+[help stats jobs summary]
+Count jobs by required skill level
+[help stats jobs details]
+These requests need workers with the indicated level of training. If jobs remain open despite free workers, check whether your schools can teach the required skills.
+[help stats happiness summary]
+Compare units by happiness level
+[help stats happiness details]
+The numbers group units by happiness level. Check the variety of fruit available with meals and watch for changes in conversions when other colonies offer better food.
+[stat overview summary]
+Compare colonies across the whole match
+[stat population details]
+How many units the colony had alive: workers, explorers and warriors together. Compare this total with food stocks and meals served to see whether the colony could sustain its growth.
+[stat population summary]
+Count all living units
+[stat births details]
+How fast swarms were producing new units. Split it to see workers, explorers and warriors separately. Compare the rate with deaths to see whether new recruits were replacing losses.
+[stat births summary]
+Track how quickly swarms produce units
+[stat deaths details]
+How fast the colony was losing units, whatever the cause: combat, starvation, injuries while clearing, or being trapped. Check death causes before deciding whether more food or better defences would help.
+[stat deaths summary]
+Track how quickly units die
+[stat net growth details]
+Units born minus units lost. Above zero the colony was growing; below zero it was shrinking. Compare the timing of a decline with battles and shortages to find its cause.
+[stat net growth summary]
+Compare births with losses
+[stat death causes details]
+What the colony's units died of: fighting, starvation, injuries while clearing resources, being trapped with no way out, or other causes. Look for the largest cause before changing strategy.
+[stat death causes summary]
+Find out why units died
+[stat conversions details]
+Units won over from other colonies minus units lost to them. Units change sides when another colony feeds them better. Check food availability when the balance changes sharply.
+[stat conversions summary]
+Compare units gained and lost
+[stat hunger details]
+Units are grouped by how much food they have left, from nearly empty to well fed. Some units will always be hungry as they head for an inn. Watch for a growing share with a quarter or less remaining.
+[stat hunger summary]
+Check remaining food inside units
+[stat health summary]
+Compare units by remaining health
+[stat seeking food details]
+Units that had stopped work to find an inn. Those that are also below full health are counted as weakening. A sustained rise can mean long journeys or too few meals.
+[stat seeking food summary]
+Count units looking for an inn
+[stat in care details]
+Units inside an inn eating or inside a hospital being healed, and so not working. Compare with the population to see how many units were away from their usual tasks.
+[stat in care summary]
+Count units eating or receiving treatment
+[stat wheat harvested details]
+Loads of food harvested by workers from food-producing resources. Inns turn food into meals. Compare harvesting with meals served to spot a shortage before stored food runs out.
+[stat wheat harvested summary]
+Track food brought in from harvesting
+[stat wheat stored details]
+Food sitting in the colony's buildings, ready to be served or used. A steady decline while population rises is a warning to check harvesting and delivery routes.
+[stat wheat stored summary]
+Check food available in buildings
+[stat meals details]
+Meals the colony's inns served, to its own units and to visitors from other colonies. Compare with food reserves to see whether supply kept pace with demand.
+[stat meals summary]
+Count meals served at inns
+[stat starvation details]
+Units that died because they could not find food in time. Check food stocks and travel distances to distinguish an empty inn from one hungry units could not reach.
+[stat starvation summary]
+Count deaths from hunger
+[stat healing details]
+Hit points the colony's hospitals gave back to wounded units. Compare with damage taken to see how much of the pressure on the colony its hospitals could relieve.
+[stat healing summary]
+Measure health restored by hospitals
+[stat gathered details]
+Loads of every material harvested by workers. Split it to see each material. Compare this with deliveries to see whether transport kept up with harvesting.
+[stat gathered summary]
+Track materials harvested by workers
+[stat stored details]
+Materials sitting in the colony's buildings. Split it to see each material. Rising stocks alongside stalled construction can mean the materials are being held somewhere else.
+[stat stored summary]
+Check materials held in buildings
+[stat spending details]
+Where delivered materials went: meals, new units, tower ammunition, new buildings or upgrades. Look for competing uses when one kind of building is waiting for supplies.
+[stat spending summary]
+See what consumed delivered materials
+[stat delivered details]
+Loads workers carried into buildings. Compare this with materials harvested to see whether workers kept up with transport or spent long periods carrying supplies across the map.
+[stat delivered summary]
+Count loads delivered to buildings
+[stat traded details]
+Materials received through markets minus materials given away. A positive balance means the colony received more than it sent. Check the material breakdown to see what changed hands.
+[stat traded summary]
+Compare market imports and exports
+[stat buildings details]
+Finished buildings the colony had. Split it to see each kind of building. Check construction and losses together to explain why the number rose or fell.
+[stat buildings summary]
+Count completed buildings by type
+[stat construction details]
+Building work completed: new buildings, upgrades and repairs. A repair or upgrade can increase this measure without adding a building. Compare it with the number of finished buildings.
+[stat construction summary]
+Track completed building projects
+[stat buildings lost details]
+Buildings destroyed by enemies or demolished by the colony itself. Compare losses with damage taken and new construction to see whether the colony was under attack or rebuilding.
+[stat buildings lost summary]
+Count destroyed and demolished buildings
+[stat blocked buildings details]
+Buildings whose entrances were blocked, so units could not get in or out. Check for walls, resources or crowded construction around the entrances when this count rises.
+[stat blocked buildings summary]
+Find buildings with blocked entrances
+[stat attack details]
+A score for the combined fighting power of the colony's warriors: how hard and how fast they hit. Compare this with warrior numbers to judge the contribution of training.
+[stat attack summary]
+Estimate combined warrior strength
+[stat defence details]
+A score for the combined firepower of the colony's defence towers. Check the map as well, since even powerful towers can leave some approaches to the colony uncovered.
+[stat defence summary]
+Estimate combined tower strength
+[stat hit points details]
+The hit points of all the colony's units and buildings added together. Growth can raise this total even during a battle, so compare it with damage taken.
+[stat hit points summary]
+Measure total health across the colony
+[stat damage dealt details]
+Damage the colony did to enemy units and buildings. Split it to see warriors, magic and towers. Compare the sources to see which contributed most during a battle.
+[stat damage dealt summary]
+Measure damage inflicted on enemies
+[stat damage taken details]
+Damage enemies did to the colony's units and buildings. Compare the timing with combat deaths, healing and building losses to see which attacks had lasting effects.
+[stat damage taken summary]
+Measure damage suffered by the colony
+[stat damage traded details]
+Damage dealt minus damage taken. Above zero the colony was winning its fights. Check losses too, since damage can be repaired or healed after combat.
+[stat damage traded summary]
+Compare damage dealt and received
+[stat combat deaths details]
+Units of this colony killed by enemies. Split it to see workers, explorers and warriors separately. Use the breakdown to see whether fighting reached workers behind the front.
+[stat combat deaths summary]
+Count units killed in combat
+[stat accuracy details]
+The share of shots fired by the colony's towers and explorers that hit their target. Compare with damage dealt to judge how effective those hits were in a fight.
+[stat accuracy summary]
+Check how often ranged attacks hit
+[stat training details]
+Visits by units to schools, barracks, racetracks and swimming pools to learn a skill. Compare this with skills gained to see how much training improved the colony’s units.
+[stat training summary]
+Count visits to training buildings
+[stat skills details]
+Skill levels the colony's units gained through training. Compare with births and deaths to see whether new recruits were gaining experience quickly enough to replace trained units.
+[stat skills summary]
+Count skill levels gained
+[stat growth nearby summary]
+Measure resource growth near buildings
+[stat growth map summary]
+Measure resource growth across the map
+[stat stranded details]
+Units boxed in with no free square to step onto. Look for blocked exits or spaces enclosed by walls and growing resources when the count starts to rise.
+[stat stranded summary]
+Find units trapped by obstacles
+[stat cleared details]
+Resources removed by workers in clearing areas to make room. Compare the timing with construction to see when workers opened space for new buildings or cleared routes through obstacles.
+[stat cleared summary]
+Count resources removed by clearing
+[stat win probability summary]
+Estimate an alliance’s chance of victory
+[stat prestige details]
+The colony's prestige, earned by top-level buildings. A match with a prestige goal ends when it is reached. Check the remaining requirement and the lead over rival colonies.
+[stat prestige summary]
+Track prestige earned by buildings
+[stat prestige needed summary]
+Check prestige still needed to win
+[stat prestige lead summary]
+Compare prestige with the closest rival
+[stat school levels summary]
+Track school construction and upgrades
+[stat worker time summary]
+See how workers spend their time
+[stat idle workers summary]
+Measure time workers spend idle
+[stat work by job summary]
+Compare worker assignments by building
+[stat haul distance details]
+How far, on average, a harvesting worker was from the building it was supplying, in map squares in a straight line. Longer trips leave less time for harvesting.
+[stat haul distance summary]
+Measure distance to gathering sites
+[stat hauling summary]
+See where delivery time goes
+[stat eating time summary]
+Measure work time spent finding meals
+[stat inn distance summary]
+Measure how far hungry workers travel
+[stat warriors summary]
+Count warriors and locate their positions
+[stat warrior level summary]
+Compare average warrior attack training
+[stat warrior duties summary]
+Check which warriors are available
+[stat intruders details]
+How many enemy warriors were within 16 squares of the colony's buildings. Where two colonies are close together, each counts the other's defenders. Check nearby territory before assuming an attack.
+[stat intruders summary]
+Count enemy warriors near home
+[stat home defence summary]
+Compare warrior strength near home
+[stat combat death places summary]
+Locate losses relative to each colony
+[stat ground movement details]
+Living ground units by approximate speed ratio. 'Swim 2x' means swimming twice as fast as running. Flying and immobile units are excluded. Use this to judge the value of swimming training on maps with water.
+[stat ground movement summary]
+Compare swimming and running speeds
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Rift Country needs a map at least 256 tiles on its shorter side.

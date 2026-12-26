@@ -50,6 +50,8 @@ class TeamStatChart
 							  int width, int height, const Options &options);
 	//! Translated name of a metric, and the longer explanation of what it measures.
 	static std::string title(const Stats::Metric &metric);
+	static std::string details(const Stats::Metric &metric);
+	static std::string summary(const Stats::Metric &metric);
 	static std::string about(const Stats::Metric &metric);
 	//! What the value axis shows under this view: "units per minute, 2 min average".
 	static std::string axisTitle(const Stats::Metric &metric, const Stats::View &view);

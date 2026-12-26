@@ -569,6 +569,17 @@ public:
 	/// Whether the menus offer Pause to this player now.
 	bool pauseAvailable() const;
 private:
+	struct HudHelp
+	{
+		std::string key, identity;
+		GAGGUI::ui::Point at;
+		GAGGUI::ui::Rect more;
+		Uint64 since = 0;
+		int page = 0;
+		bool pressed = false, hover = false, open = false, dismissing = false;
+	} hudHelp;
+	bool hudHelpEvent(const SDL_Event &event);
+	void drawHudHelp();
 	std::unique_ptr<GAGGUI::ui::Host> hudHost;
 	const std::vector<GAGGUI::ui::PositionedControl> *hudPaintControls = nullptr;
 	struct TopBarLayout

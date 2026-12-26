@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "UnitDisplayNames.h"
+#include "ui/Help.h"
 #include "InGameStatistics.h"
 #include "GameGUI.h"
 #include "TeamStatChart.h"
@@ -176,7 +178,7 @@ void InGameStatisticsPanel::suspend()
 }
 bool InGameStatisticsPanel::routeEvent(const SDL_Event &event)
 {
-    bool inside = host().popupOpen();
+    bool inside = host().popupOpen() || host().tooltipOpen();
     const auto area = host().rootBounds();
     if (const auto scroll = GAGCore::scrollGesture(event)) {
         inside = inside || area.contains(fe::Point{int(scroll->x), int(scroll->y)});
@@ -229,7 +231,8 @@ fe::Element InGameStatisticsPanel::metricRow(const Stats::Metric &m, const fe::P
     // The row reads "Idle workers: 3" in inspection; its key has no spaces.
     auto action = fe::button(metricKey(id), "", [this, id] { selectMetric(id); },
         {.selected = selectedMetric() == id, .flat = true, .alignLeft = true,
-         .tooltip = value.available ? TeamStatChart::about(m) : reading(m, view, history(), teamId),
+         .tooltip = TeamStatChart::summary(m),
+         .tooltipDetails = value.available ? TeamStatChart::details(m) : reading(m, view, history(), teamId),
          .accessibleLabel = name + ": " + number});
     auto label = fe::paragraph(name);
     auto numberText = fe::paragraph(number, {fe::FontRole::Body, false, fe::TextAlign::Right});
@@ -256,6 +259,7 @@ fe::Element InGameStatisticsPanel::inlineHistory(const fe::Presentation &p)
     options.accessibleText = TeamStatChart::title(*m) + ": " + fe::tr("[stats history]");
     options.hover = [this](fe::Point pt) { inlineHoverX = pt.x; inlineHoverY = pt.y; };
     options.tap = [this](fe::Point pt, fe::Host &) { inlineHoverX = pt.x; inlineHoverY = pt.y; };
+    const auto historyTip = fe::tooltip("stats history");
     return fe::column({fe::caption(TeamStatChart::title(*m)),
         fe::canvas("stats/inline/chart", {p.pt(240), p.pt(150)}, [this, id, inset = p.pt(4)](fe::Canvas &canvas, fe::Rect rect, const fe::Frame &) {
             auto *surface = canvas.surface();
@@ -280,7 +284,7 @@ fe::Element InGameStatisticsPanel::inlineHistory(const fe::Presentation &p)
             canvas.popClip();
         }, options),
         fe::button("stats/full-history/" + id, fe::tr("[stats full history]"), [this, id] { openMetric(id); },
-            {.flat = true, .role = fe::FontRole::Support})
+            {.flat = true, .role = fe::FontRole::Support, .tooltip = historyTip.summary, .tooltipDetails = historyTip.details})
     }, {p.pt(4)});
 }
 fe::Element InGameStatisticsPanel::unitDetails(const fe::Presentation &p)
@@ -288,23 +292,28 @@ fe::Element InGameStatisticsPanel::unitDetails(const fe::Presentation &p)
     std::vector<fe::Element> rows;
     rows.push_back(fe::button("stats/unit-details", fe::tr("[stats unit details]"), [this] { detailsOpen = !detailsOpen; invalidate(); },
                              {.selected = detailsOpen, .alignLeft = true}));
+    rows.back()->help = fe::tooltip("stats breakdown");
     if (!detailsOpen) return fe::column(std::move(rows));
     if (!latest) { rows.push_back(fe::paragraph(fe::tr("[stats waiting]"))); return fe::column(std::move(rows)); }
     const auto &s = *latest->getLatestStat();
-    auto line = [&](const std::string &label, const std::string &value) { rows.push_back(fe::paragraph(label + ": " + value)); };
-    auto count = [&](const char *key, int value) { line(fe::tr(key), std::to_string(value)); };
-    count("[Units]", s.totalUnit);
+    auto line = [&](const std::string &label, const std::string &value, const char *topic) {
+        auto row = fe::paragraph(label + ": " + value);
+        row->help = fe::tooltip(topic);
+        rows.push_back(row);
+    };
+    auto count = [&](const char *key, int value, const char *topic) { line(fe::tr(key), std::to_string(value), topic); };
+    count("[Units]", s.totalUnit, "counter population");
     const char *unitKeys[] = {"[workers]", "[explorers]", "[warriors]"};
     for (int type = 0; type < NB_UNIT_TYPE; ++type) {
         if (type < 3) {
-            count(unitKeys[type], s.numberUnitPerType[type]);
+            count(unitKeys[type], s.numberUnitPerType[type], unitHelpTopic(type));
             const int free = type == WORKER ? std::max(0, s.isFree[type] - s.totalNeeded) : s.isFree[type];
-            count("[free]", free);
-            if (type == WORKER) count("[seeking a job]", std::min(s.totalNeeded, s.isFree[type]));
+            count("[free]", free, "stats free");
+            if (type == WORKER) count("[seeking a job]", std::min(s.totalNeeded, s.isFree[type]), "stats seeking");
         }
     }
-    count("[are ok]", s.needNothing); count("[are hungry]", s.needFood);
-    count("[are dying hungry]", s.needFoodCritical); count("[are wonded]", s.needHeal);
+    count("[are ok]", s.needNothing, "stats healthy"); count("[are hungry]", s.needFood, "counter hungry");
+    count("[are dying hungry]", s.needFoodCritical, "stats critical"); count("[are wonded]", s.needHeal, "counter hurt");
     const std::pair<const char *, int> abilities[] = {{"[Walk]", WALK}, {"[Swim]", SWIM}, {"[Build]", BUILD},
         {"[Harvest]", HARVEST}, {"[At. speed]", ATTACK_SPEED}, {"[At. strength]", ATTACK_STRENGTH}};
     for (auto [key, ability] : abilities) {
@@ -313,13 +322,13 @@ fe::Element InGameStatisticsPanel::unitDetails(const fe::Presentation &p)
             if (!values.empty()) values += " / ";
             values += std::to_string(s.upgradeState[ability][level]);
         }
-        line(fe::tr(key), values);
+        line(fe::tr(key), values, "stats skills");
     }
     for (int level = 0; level < 3; ++level)
-        line(fe::tr("[level]") + " " + std::to_string(level + 1) + " " + fe::tr("[jobs]"), std::to_string(s.totalNeededPerLevel[level]));
+        line(fe::tr("[level]") + " " + std::to_string(level + 1) + " " + fe::tr("[jobs]"), std::to_string(s.totalNeededPerLevel[level]), "stats jobs");
     std::string happiness;
     for (int i = 0; i <= HAPPINESS_COUNT; ++i) { if (i) happiness += " / "; happiness += std::to_string(s.happiness[i]); }
-    line(fe::tr("[Happyness]"), happiness);
+    line(fe::tr("[Happyness]"), happiness, "stats happiness");
     return fe::column(std::move(rows), {p.pt(4)});
 }
 fe::Element InGameStatisticsPanel::build(const fe::Presentation &p)
@@ -328,8 +337,10 @@ fe::Element InGameStatisticsPanel::build(const fe::Presentation &p)
     const bool narrow = bounds.w < p.textPt(270);
     const int columns = narrow ? 2 : 3;
     for (int i = 0; i < 6; ++i) {
+        const char *topics[] = {"stats overview", "stats colony", "stats economy", "stats military", "stats world", "stats engine"};
+        const auto tip = fe::tooltip(topics[i]);
         buttons.push_back(fe::expanded(fe::button("stats/topic/" + std::to_string(i), fe::tr(topicKeys[i]),
-            [this, i] { selectTopic(Topic(i)); }, {.selected = selectedTopic == Topic(i), .role = fe::FontRole::Support})));
+            [this, i] { selectTopic(Topic(i)); }, {.selected = selectedTopic == Topic(i), .role = fe::FontRole::Support, .tooltip = tip.summary, .tooltipDetails = tip.details})));
         if ((narrow && i == 0) || int(buttons.size()) == columns || i == 5) {
             topicRows.push_back(fe::row(std::move(buttons), {p.pt(4)}));
             buttons.clear();
@@ -447,6 +458,7 @@ fe::Element InGameStatisticsHistory::build(const fe::Presentation &p)
     if (p.shortLandscape()) parts.push_back(controlRow);
     parts.push_back(fe::button("stats/history/details", fe::tr("[Details]"), [this] { detailsOpen = !detailsOpen; invalidate(); },
         {.selected = detailsOpen, .alignLeft = true, .icon = fe::uiIcon(fe::UIIcon::Info), .iconSize = 16}));
+    parts.back()->help = {TeamStatChart::summary(*m), TeamStatChart::details(*m)};
     if (detailsOpen) parts.push_back(fe::paragraph(TeamStatChart::about(*m)));
     return fe::footer(fe::scroll("stats/history/body", fe::column(std::move(parts), {p.pt(8)})),
         dialogActions({{"stats/history/close", fe::tr("[Close]"), [this] { finish(0); }, false, SDLK_ESCAPE}}, p));

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "ui/Help.h"
 #include "PortalPolicy.h"
 #include "ui/ApiErrorText.h"
 #include "EngineTiming.h"
@@ -384,7 +385,7 @@ Element OnlineProfileScreen::matchRow(int index, const Presentation &p, bool pho
 	ButtonOptions pageOptions;
 	pageOptions.icon = uiIcon(UIIcon::ExternalLink);
 	pageOptions.accessibleLabel = tr("[profile match page]");
-	pageOptions.tooltip = tr("[profile match page]");
+	Glob2UI::setHelp(pageOptions, "match page");
 	return row({mark, expanded(column({label(matchTitle(match)), caption(sub)}, {p.pt(2)}), 3),
 				expanded(caption(matchKind(match)), 1), width(p.pt(64), caption(minutes)),
 				width(p.pt(80), label(change, {FontRole::Body, false, TextAlign::Left, changeColor})),
@@ -494,6 +495,7 @@ Element OnlineProfileScreen::build(const Presentation &p)
 			replayOptions.icon = uiIcon(UIIcon::CustomGame);
 			replayOptions.primary = true;
 			ButtonOptions pageOptions;
+			Glob2UI::setHelp(pageOptions, "match page");
 			pageOptions.icon = uiIcon(UIIcon::ExternalLink);
 			panel.thumbBlock = column({label(matchTitle(match), {FontRole::Heading}), caption(matchKind(match)),
 									   row({backButton, PortalPolicy::externalLinks() ? expanded(button("profile/sheet/page", tr("[profile match page]"),

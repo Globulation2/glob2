@@ -13,6 +13,17 @@
 
 using namespace GAGCore;
 
+const char *unitHelpTopic(int type)
+{
+	switch (type)
+	{
+	case WORKER: return "unit worker";
+	case EXPLORER: return "unit explorer";
+	case WARRIOR: return "unit warrior";
+	default: return "unit";
+	}
+}
+
 std::string getUnitName(int type)
 {
 	switch(type)

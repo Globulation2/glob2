@@ -149,8 +149,68 @@ class GameGUITouchHarness
 			INFO(error);
 			CHECK(applied);
 		};
+		auto checkHelp = [&](const std::string &prefix)
+		{
+			int checked = 0;
+			for (const auto &control : touch.describeControls())
+			{
+				if (!control.key.starts_with(prefix) || control.role == "scroll") continue;
+				INFO(control.key);
+				CHECK_FALSE(control.help.summary.empty());
+				CHECK_FALSE(control.help.details.empty());
+				CHECK(control.help.summary != control.help.details);
+				++checked;
+			}
+			CHECK(checked > 0);
+		};
+		checkHelp("touch/navigation/");
+		checkHelp("touch/stats/");
+		const auto nav = gui.hudInspectionHost().bounds("touch/navigation/buildings").center();
+		SDL_Event pointer{};
+		pointer.type = SDL_EVENT_FINGER_DOWN;
+		pointer.tfinger.touchID = 1;
+		pointer.tfinger.fingerID = 1;
+		pointer.tfinger.x = float(nav.x) / globalContainer->gfx->getW();
+		pointer.tfinger.y = float(nav.y) / globalContainer->gfx->getH();
+		gui.processEvent(&pointer);
+		REQUIRE(touch.helpTarget == "touch/navigation/buildings");
+		touch.helpStarted -= 600;
+		glob2test::drawGUI(gui, 0);
+		REQUIRE(gui.hudHelp.open);
+		globalContainer->gfx->printScreen("hud-tooltip.bmp");
+		globalContainer->gfx->nextFrame();
+		REQUIRE(glob2test::retainFromProfile(".bmp") == 1);
+		pointer.type = SDL_EVENT_FINGER_UP;
+		gui.processEvent(&pointer);
+		CHECK_FALSE(touch.panelOpen);
+		CHECK(gui.hudHelp.open);
+		pointer.type = SDL_EVENT_FINGER_DOWN;
+		gui.processEvent(&pointer);
+		pointer.type = SDL_EVENT_FINGER_UP;
+		gui.processEvent(&pointer);
+		CHECK_FALSE(gui.hudHelp.open);
+		CHECK_FALSE(touch.panelOpen);
+		const auto workerCounter = gui.hudInspectionHost().bounds("touch/stats/worker-count");
+		REQUIRE_FALSE(workerCounter.empty());
+		pointer.tfinger.x = float(workerCounter.center().x) / globalContainer->gfx->getW();
+		pointer.tfinger.y = float(workerCounter.center().y) / globalContainer->gfx->getH();
+		pointer.type = SDL_EVENT_FINGER_DOWN;
+		gui.processEvent(&pointer);
+		REQUIRE(touch.helpTarget == "touch/stats/worker-count");
+		touch.helpStarted -= 600;
+		glob2test::drawGUI(gui, 0);
+		REQUIRE(gui.hudHelp.open);
+		pointer.type = SDL_EVENT_FINGER_UP;
+		gui.processEvent(&pointer);
+		SDL_Event escape{};
+		escape.type = SDL_EVENT_KEY_DOWN;
+		escape.key.key = SDLK_ESCAPE;
+		gui.processEvent(&escape);
+		CHECK_FALSE(gui.hudHelp.open);
+		CHECK_FALSE(gui.inGameMenu);
 		act("touch/navigation/buildings");
 		CHECK(touch.panelOpen);
+		checkHelp("touch/palette/");
 		std::string item;
 		for (const auto &control : touch.describeControls())
 			if (control.enabled && control.key.starts_with("touch/palette/") && control.role == "button")
@@ -163,6 +223,7 @@ class GameGUITouchHarness
 		act("touch/placement/cancel");
 		act("touch/navigation/tools");
 		REQUIRE(touch.lensVisible());
+		checkHelp("touch/lens/");
 		act("touch/lens/50");
 		CHECK(touch.peekOpen);
 		CHECK_FALSE(gui.hudInspectionHost().find("touch/navigation/menu"));
@@ -6565,7 +6626,10 @@ class GameGUITouchHarness
         std::unique_ptr<SDL_Surface,decltype(&SDL_DestroySurface)> pixels(SDL_LoadBMP(capture.string().c_str()),SDL_DestroySurface);
         REQUIRE(pixels);
         Uint8 r=0,g=0,b=0,a=0;
-        REQUIRE(SDL_ReadSurfacePixel(pixels.get(),int(overlap.x),int(overlap.y),&r,&g,&b,&a));
+        // The GPU readback is in drawable pixels, including on high-density displays.
+        const int sampleX = int(overlap.x * pixels->w / gfx->getW());
+        const int sampleY = int(overlap.y * pixels->h / gfx->getH());
+        REQUIRE(SDL_ReadSurfacePixel(pixels.get(),sampleX,sampleY,&r,&g,&b,&a));
         const auto paper=InGameTouchTheme::readout();
         const int tolerance=257-paper.a;
         CHECK(std::abs(int(r)-int(paper.r))<=tolerance);
@@ -6648,7 +6712,7 @@ TEST_SUITE("GameGUITouch")
 		GAGCore::setProcessEnvironment("GLOB2_MOBILE_UI", "0", 1);
 	}
 
-	TEST_CASE("compact semantic controls share navigation placement and building order validation [display]")
+	TEST_CASE("compact semantic controls share navigation placement and building order validation [display][artifacts]")
 	{
 		glob2test::HeadlessGlobals globals({.display = true, .loadStrings = true, .width = 700, .height = 520,
 			.screenFlags = GAGCore::GraphicContext::PORTABLEGPU});
