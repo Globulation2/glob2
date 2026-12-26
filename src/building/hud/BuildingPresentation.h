@@ -30,6 +30,12 @@ inline BuildingSpriteOffset buildingSpriteOffset(const BuildingType& type, GAGCo
     return {(type.width << 5) - sprite.getW(frame), (type.height << 5) - sprite.getH(frame)};
 }
 
+// Sites and completed levels share the family explanation.
+inline std::string buildingHelpTopic(const std::string &variant)
+{
+    return "building " + variant.substr(0, variant.find('.'));
+}
+
 inline std::string buildingDisplayName(const BuildingType& type)
 {
     const auto& name=type.presentation.displayName;

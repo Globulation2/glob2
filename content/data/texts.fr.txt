@@ -7380,5 +7380,1285 @@ Pays du rift
 Taille des plaques
 [Glacier width]
 Largeur des glaciers
+[library More info]
+En savoir plus
+[library Selected unit]
+Unité sélectionnée
+[help building inn summary]
+Nourrir les unités affamées à l’auberge
+[help building inn details]
+Les ouvrières apportent du blé pour préparer les repas. Construisez les auberges près des lieux de travail pour réduire les trajets. Si une auberge reste vide, vérifiez ses effectifs et le blé à proximité.
+[help building swarm summary]
+Créer de nouvelles unités dans la ruche
+[help building swarm details]
+Les ouvrières apportent à la ruche la nourriture nécessaire pour élever des ouvrières, des exploratrices et des guerrières. Ajustez les proportions pour favoriser un type d’unité. Quand la colonie grandit, gardez assez de blé pour les auberges.
+[help building hospital summary]
+Soigner les unités blessées à l'hôpital
+[help building hospital details]
+Les unités blessées sont acheminées ici pour se rétablir avant de reprendre le combat. Installez des hôpitaux à proximité des zones de combat et assurez-vous que leurs entrées soient dégagées afin que les soldats blessés puissent y accéder.
+[help building racetrack summary]
+Les trains circuleront plus vite
+[help building racetrack details]
+Les unités s'entraînent ici pour se déplacer plus rapidement sur terre. Des ouvrières plus rapides passent moins de temps à transporter des ressources à travers la carte, surtout lorsque celles-ci sont éloignées des bâtiments qui en ont besoin.
+[help building swimmingpool summary]
+Apprendre aux unités à nager
+[help building swimmingpool details]
+Les unités terrestres s'entraînent ici à la traversée des cours d'eau. Une meilleure maîtrise de la nage ouvre la voie vers les îles et les ressources éloignées. Assurez-vous que vos unités puissent rejoindre la piscine par voie terrestre pour commencer l'entraînement.
+[help building barracks summary]
+Entraîner les guerrières au combat
+[help building barracks details]
+Les guerrières se rendent à la caserne pour perfectionner leurs techniques de combat. L'entraînement les éloigne temporairement du front ; il faut donc laisser aux nouvelles recrues le temps de s'entraîner avant de les envoyer au combat.
+[help building school summary]
+Former les ouvrières à la construction
+[help building school details]
+Les ouvrières se forment ici pour perfectionner leurs compétences en construction. Si un projet d'amélioration nécessite des matériaux mais pas de main-d'œuvre qualifiée, vérifiez le niveau de votre école et donnez aux ouvrières le temps de se former.
+[help building defencetower summary]
+Tirez sur les ennemis proches
+[help building defencetower details]
+Une tourelle attaque les unités et bâtiments ennemis à portée. Placez-la là où les ennemis approchent de votre colonie et assurez-vous que des ouvrières soient disponibles pour réapprovisionner ses munitions pendant les combats.
+[help building explorationflag summary]
+Envoyer des exploratrices en reconnaissance
+[help building explorationflag details]
+Placez ce drapeau là où vous avez besoin de visibilité. Définissez le nombre d'exploratrices à attirer et leur rayon d'action. L'obligation d'une attaque au sol limite les exploratrices pouvant répondre.
+[help building warflag summary]
+Rassembler les guerrières autour d’un drapeau
+[help building warflag details]
+Placez un drapeau de guerre près d'un bâtiment menacé ou d'une position ennemie. Choisissez le nombre de guerrières à attirer, puis ajustez le rayon d'action pour les concentrer ou couvrir une zone plus étendue.
+[help building clearingflag summary]
+Effacer les ressources sélectionnées autour d'un drapeau
+[help building clearingflag details]
+Choisissez les ressources que les ouvrières doivent retirer dans le rayon d'action du drapeau. Utilisez un petit rayon près des ressources précieuses afin que les ouvrières déblayent le chantier tout en préservant les ressources environnantes.
+[help building stonewall summary]
+Bloquer les voies d'accès au sol avec des murs
+[help building stonewall details]
+Construisez un mur pour rediriger les unités terrestres ou restreindre l'accès à votre colonie. Laissez des passages pour vos ouvrières et assurez-vous que les entrées des bâtiments voisins restent accessibles.
+[help building market summary]
+Échanger des marchandises avec d'autres colonies
+[help building market details]
+Les marchés permettent aux colonies d'échanger des fruits. Avant de procéder à un échange, vérifiez les ressources disponibles et les besoins de votre colonie. Les matériaux qu'un marché peut gérer dépendent des règles de la partie.
+[help unit worker summary]
+Rassemblez les matériaux et construisez les bâtiments
+[help unit worker details]
+Les ouvrières choisissent leurs tâches selon les demandes des bâtiments et des drapeaux. Si une tâche reste en attente, vérifiez le trajet, le niveau requis et les autres affectations avant de demander plus d’ouvrières à la ruche.
+[help unit warrior summary]
+Défendre le territoire et attaquer les ennemis
+[help unit warrior details]
+Les guerrières combattent les ennemis proches et répondent aux drapeaux de guerre. Vérifiez leur entraînement et leur santé avant de les envoyer au combat. Les blessées peuvent quitter le front pour se faire soigner.
+[help unit explorer summary]
+Reconnaissance aérienne du terrain
+[help unit explorer details]
+Les exploratrices survolent les obstacles pour dévoiler la carte. Placez un drapeau d’exploration pour les garder dans une zone. Vérifiez leurs capacités avant d’exiger qu’elles puissent attaquer au sol.
+[help unit summary]
+Examiner l'activité actuelle d'une unité
+[help unit details]
+Vérifiez l'état de santé, l'alimentation et la tâche actuelle de l'unité pour comprendre pourquoi elle a quitté son poste. Les unités choisissent leurs propres tâches en fonction des demandes et des alertes du bâtiment.
+[help resources summary]
+Vérifiez les stocks locaux restants
+[help resources details]
+Chaque élément indique la quantité restante et la capacité maximale de la tuile. Un symbole infini signifie que la collecte ne l'épuise pas. Vérifiez vos réserves à proximité avant d'augmenter votre production.
+[help counter worker-count summary]
+Solde et effectif total des ouvrières
+[help counter worker-count details]
+Le premier nombre indique le nombre d’ouvrières libres moins celles qui manquent encore. S’il est négatif, des tâches sont en attente. Le second indique le nombre total d’ouvrières en vie.
+[help counter explorer-count summary]
+Exploratrices disponibles et effectif total
+[help counter explorer-count details]
+Le premier nombre indique les exploratrices disponibles. Le second les compte toutes, y compris celles déjà affectées. Si aucune n’est libre, réduisez les demandes des autres drapeaux ou augmentez la production d’exploratrices dans une ruche.
+[help counter warrior-count summary]
+Guerrières disponibles et effectif total
+[help counter warrior-count details]
+Le premier nombre indique les guerrières disponibles. Le second compte toutes les guerrières en vie. Vérifiez les drapeaux de guerre et les blessées avant de demander des renforts sur un nouveau front.
+[help counter prestige summary]
+Suivre le prestige des bâtiments avancés
+[help counter prestige details]
+Vos bâtiments les plus avancés vous rapportent du prestige. Lors d'une partie avec un objectif de prestige, comparez votre score avec celui des autres colonies et consultez les statistiques pour connaître l'objectif restant.
+[help counter win-chance summary]
+Évaluez vos chances de gagner
+[help counter win-chance details]
+Ce pourcentage estime l'issue probable du match à partir des statistiques enregistrées. Le modèle ne peut pas connaître vos plans ni tous vos avantages tactiques. Observez comment l'estimation évolue au fil du match.
+[help counter converted-in summary]
+Comptez les unités qui rejoignent votre colonie
+[help counter converted-in details]
+Ces unités ont rejoint votre colonie. Offrir de meilleurs repas peut attirer des unités d'autres colonies. Comparez ce nombre avec les départs pour déterminer si les conversions contribuent à l'augmentation de votre population.
+[help counter converted-out summary]
+Comptez les unités quittant votre colonie
+[help counter converted-out details]
+Ces unités ont rejoint une autre colonie. Si les départs continuent d'augmenter, vérifiez si vos auberges ont de la nourriture, si les unités peuvent y accéder et quels fruits proposent les autres colonies.
+[help counter converted-pair summary]
+Comparez les unités gagnées et perdues.
+[help counter converted-pair details]
+Ces deux décomptes indiquent les arrivées et les départs d'unités suite à des conversions. Des repas de meilleure qualité peuvent inciter les unités à changer de camp. Vérifiez vos réserves d'auberges et de fruits si les départs sont plus nombreux que les arrivées.
+[help counter rate summary]
+Vérifier les étapes de simulation par seconde
+[help counter rate details]
+Cela indique le nombre d'étapes traitées par le jeu chaque seconde. Si ce taux diminue, la progression des unités et des constructions est ralentie, même si l'affichage reste fluide.
+[help counter population summary]
+Comptez tous les logements
+[help counter population details]
+Ce total inclut les ouvrières, les guerrières et les exploratrices. Comparez-le au nombre de personnes en quête de nourriture pour vérifier si vos auberges peuvent subvenir aux besoins d'une colonie en pleine croissance.
+[help counter buildings summary]
+Comptez les bâtiments de votre colonie
+[help counter buildings details]
+Utilisez ce total pour suivre l'ampleur de votre colonie. Consultez les statistiques pour obtenir une ventilation par type de bâtiment et voir comment les constructions et les pertes l'ont influencée.
+[help counter food summary]
+Comparer les stocks alimentaires à la capacité
+[help counter food details]
+Le premier chiffre indique les réserves alimentaires et le second la quantité transportée. Si les stocks restent faibles alors que les unités souffrent de la faim, vérifiez les approvisionnements en blé et les itinéraires de livraison.
+[help counter hungry summary]
+Comptez les unités ayant besoin de nourriture
+[help counter hungry details]
+Les unités affamées interrompent leurs tâches pour trouver de quoi se nourrir. Si ce nombre reste élevé, vérifiez que vos auberges sont accessibles, disposent de places et reçoivent suffisamment de blé.
+[help counter hurt summary]
+Nombre d'unités nécessitant un traitement
+[help counter hurt details]
+Les unités blessées peuvent interrompre leurs missions pour se rétablir. Une augmentation du nombre de morts au combat justifie de vérifier la capacité hospitalière et l'itinéraire de retour du front.
+[help counter attack summary]
+Évaluez la puissance de combat de vos guerrières
+[help counter attack details]
+Ce score combine la puissance et la rapidité des frappes de vos guerrières. Comparez-le aux statistiques des guerrières pour voir comment l'entraînement contribue à la force de combat de votre colonie.
+[help counter defence summary]
+Évaluez la puissance de feu de vos tours
+[help counter defence details]
+Ce score combine la puissance de feu de vos tours de défense. Vérifiez également leur position et leurs munitions, car même les tours les plus puissantes ne peuvent protéger que les cibles à portée.
+[help speed summary]
+Modifier la vitesse de simulation
+[help speed details]
+Choisissez la vitesse d'avancement du match. Ralentissez pour donner plusieurs ordres pendant un combat ou accélérez pendant la construction des ouvrières. Une vitesse plus élevée laisse moins de temps pour réagir.
+[help menu summary]
+Ouvrir le menu du match
+[help menu details]
+Reprenez la partie, modifiez les paramètres ou quittez le match depuis cette page. Les options disponibles varient selon que vous jouiez en local, en ligne ou en rediffusion.
+[help objectives summary]
+Vérifiez les objectifs du scénario
+[help objectives details]
+Examinez attentivement les objectifs du scénario. Si l'étape suivante n'est pas claire, comparez-les aux dernières instructions et vérifiez quels objectifs restent à atteindre.
+[help alliance summary]
+Examiner les alliés et les informations partagées
+[help alliance details]
+Vérifiez vos relations avec les autres équipes et les informations que vous partagez. Revoyez les paramètres de vision et de chat avant de coordonner une attaque ou de partager des détails sur votre colonie.
+[help buildings summary]
+Choisissez un bâtiment à placer
+[help buildings details]
+Sélectionnez un bâtiment, puis choisissez un emplacement dégagé sur la carte. Vérifiez les ressources à proximité et prévoyez un itinéraire pour que les ouvrières puissent accéder au chantier avec les matériaux.
+[help flags summary]
+Unités directes et zones de marquage
+[help flags details]
+Placez des drapeaux pour attirer des unités à un endroit précis ou peignez des zones pour guider leurs déplacements. Sélectionnez un drapeau existant pour modifier ses affectations et sa portée.
+[help statistics summary]
+Comparer les statistiques de la colonie au fil du temps
+[help statistics details]
+Choisissez un indicateur pour observer l'évolution de votre colonie. Comparez les tendances connexes, comme la population et les ressources alimentaires, pour déterminer le début d'une pénurie.
+[help graphs summary]
+Afficher les tendances et les superpositions cartographiques
+[help graphs details]
+Examinez l'état de la colonie et activez la superposition de la carte pour repérer les problèmes. Par exemple, utilisez la superposition de la faim pour trouver les unités éloignées des sources de nourriture.
+[help tools summary]
+Outils et statistiques cartographiques ouverts
+[help tools details]
+Choisissez une superposition pour mettre en évidence les problèmes, consulter les statistiques de la colonie ou lire les messages. Maintenez la mini-carte enfoncée pour l'agrandir et obtenir une vue d'ensemble.
+[help event summary]
+Trouvez cet événement sur la carte
+[help event details]
+Sélectionnez une notification pour déplacer la caméra vers le lieu de l'événement. Des événements répétés peuvent apparaître simultanément ; vérifiez donc le nombre d'alertes lorsque plusieurs arrivent en même temps.
+[help minimap summary]
+Déplacez la caméra sur la carte
+[help minimap details]
+Sélectionnez un emplacement sur la mini-carte pour l'observer. Utilisez la vue d'ensemble pour passer facilement de votre colonie aux unités éloignées sans avoir à parcourir toute la carte.
+[help zoom summary]
+Modifier l'échelle de la carte
+[help zoom details]
+Dézoomez pour suivre les mouvements sur plusieurs fronts. Zoomez pour inspecter l'entrée d'un bâtiment encombré ou placer un repère précis parmi les unités et ressources environnantes.
+[help fit summary]
+Basculer entre la vue d'ensemble et la taille réelle
+[help fit details]
+Affichez la carte entière dans l'espace disponible pour visualiser les colonies éloignées ensemble. Revenez à l'échelle normale pour examiner les bâtiments et les unités individuellement.
+[help workers summary]
+Définissez le nombre d'unités demandé
+[help workers details]
+Ajustez ici le nombre d'unités affectées. Le nombre prévu peut être inférieur si des unités sont occupées, en déplacement ou indisponibles. Réduisez l'objectif pour libérer des unités pour d'autres tâches.
+[help priority summary]
+Choisir les tâches prioritaires des ouvrières
+[help priority details]
+Une priorité plus élevée confère à ce bâtiment la priorité lorsque plusieurs emplois se disputent la main-d'œuvre. Augmentez-la pour les approvisionnements urgents ou les travaux de construction, puis diminuez-la une fois la pénurie passée.
+[help range summary]
+Définir le rayon d'action du drapeau
+[help range details]
+Le rayon limite la distance à laquelle les unités assignées peuvent se déplacer autour du drapeau. Réduisez-le pour concentrer les efforts autour d'un point précis ou élargissez-le pour couvrir les cibles proches.
+[help production summary]
+Ajuster la composition des nouvelles unités
+[help production details]
+Chaque nombre représente une part de la production de la ruche. Attribuer aux ouvrières le double du poids des guerrières favorise deux ouvrières pour chaque guerrier. Attribuer une part nulle permet d'exclure ce type d'individu.
+[help clear summary]
+Choisissez les ressources à supprimer
+[help clear details]
+Les ouvrières affectés à ce drapeau retirent les matériaux sélectionnés dans son rayon d'action. Laissez les matériaux précieux non sélectionnés si vous n'avez besoin de dégager qu'un seul type d'obstacle.
+[help level summary]
+Exiger un niveau de formation minimum
+[help level details]
+Seules les unités ayant au moins ce niveau d'entraînement peuvent répondre au drapeau. Abaissez le seuil requis si trop peu d'unités y répondent, ou entraînez davantage d'unités avant de le relever.
+[help bombing summary]
+Choisissez les exploratrices qui peuvent répondre
+[help bombing details]
+Autorisez tout explorateur à effectuer des missions de reconnaissance, ou exigez des exploratrices capables d'attaquer des cibles terrestres. Si le drapeau n'attire personne, vérifiez si des exploratrices disponibles répondent aux exigences.
+[help construction summary]
+Gérer les réparations et les mises à niveau
+[help construction details]
+Réparer les dégâts ou améliorer un bâtiment dès que possible. En cas d'arrêt des travaux, vérifier l'espace environnant, les compétences des ouvrières et les fournitures. Une annulation met fin au projet en cours.
+[help destroy summary]
+Gérer la suppression de cette structure
+[help destroy details]
+La démolition supprime ce bâtiment ou ce drapeau et libère les unités qui lui sont assignées. Vérifiez d'abord ce qui en dépend. Tant que la suppression est en cours, l'action d'annulation interrompt la démolition.
+[help cancel summary]
+Annuler l'action en cours
+[help cancel details]
+Annulez ce choix en attente et revenez aux commandes précédentes. Vous pouvez consulter la carte ou modifier votre plan avant de recommencer la même action.
+[help confirm summary]
+Placer l'aperçu sur la carte
+[help confirm details]
+Vérifiez la position et l'encombrement de l'aperçu avant de confirmer. Si le placement est bloqué, déplacez-le pour dégager le terrain et laisser de l'espace pour l'approche des unités.
+[help placement summary]
+Choisissez où construire
+[help placement details]
+Déplacez l'aperçu sur un terrain dégagé pour vérifier l'emplacement de la structure. Prévoyez des voies d'accès aux ressources et aux bâtiments voisins avant de choisir l'emplacement définitif.
+[help zone 0 summary]
+Les unités au sol de Mark doivent éviter
+[help zone 0 details]
+Peignez une zone interdite le long d'un itinéraire dangereux ou d'une zone que vous souhaitez maintenir dégagée. Prévoyez un passage pour que les ouvrières puissent toujours accéder aux fournitures.
+[help zone 1 summary]
+Délimiter le territoire pour que les guerrières le gardent
+[help zone 1 details]
+Délimitez les accès que vous souhaitez faire protéger par vos guerrières. Commencez par les entrées et les axes principaux près de votre colonie, puis ajustez la zone au fur et à mesure que votre établissement se développe.
+[help zone 2 summary]
+Marquer les ressources pour le débroussaillage
+[help zone 2 details]
+Peignez les ressources qui bloquent un chemin ou un chantier. Les ouvrières dégagent la zone marquée ; veillez donc à tenir le pinceau éloigné des matériaux que vous souhaitez préserver.
+[help zone 3 summary]
+Marquer le terrain pour l'agriculture
+[help zone 3 details]
+Délimitez la zone où vous souhaitez que les ouvrières cultivent les terres. Placez-la près de la colonie et assurez-vous que les voies d'accès aux bâtiments voisins soient dégagées.
+[help brush summary]
+Modifiez votre façon de peindre le territoire
+[help brush details]
+Choisissez la taille du pinceau et peignez ou effacez les marques en le faisant glisser sur la carte. Utilisez un petit pinceau près des entrées pour maintenir les voies importantes ouvertes.
+[help pan summary]
+Déplacez la carte pendant que vous peignez
+[help pan details]
+Activez le mode panoramique pour déplacer la carte sans modifier la zone sélectionnée. Désactivez-le lorsque la partie suivante de la limite est visible.
+[help undo summary]
+Inversez le dernier coup de pinceau
+[help undo details]
+Annulez le dernier coup de pinceau s'il a dépassé une limite ou recouvert une trop grande surface. Utilisez un pinceau plus fin pour repeindre près des bâtiments ou des chemins.
+[help done summary]
+Terminez le marquage de cette zone
+[help done details]
+Quittez le pinceau et retournez à la palette. Les marques que vous avez peintes restent sur la carte. Sélectionnez à nouveau l'outil Zone pour les étendre ou les effacer.
+[help normal summary]
+Masquer la superposition de carte active
+[help normal details]
+Après avoir vérifié un problème, rétablissez les couleurs normales de la carte. Masquer la superposition permet de conserver vos ordres et facilite la lecture des couleurs du terrain et des unités.
+[help starving summary]
+Localisez les unités affamées sur la carte
+[help starving details]
+Repérez les zones où les unités affamées se regroupent. Si la même zone reste souvent en évidence, vérifiez les itinéraires vers les auberges les plus proches, les provisions qu'elles proposent et les places disponibles.
+[help damaged summary]
+Localisez les unités blessées sur la carte
+[help damaged details]
+Repérez les groupes d'unités blessées aux alentours d'un combat. Vérifiez si elles peuvent atteindre un hôpital et si des renforts sont nécessaires à proximité.
+[help defense summary]
+Examinez la couverture défensive locale
+[help defense details]
+Mettez en évidence les zones défendues pour repérer les failles autour de votre colonie. Comparez la couverture avec les itinéraires possibles pour les ennemis avant de décider où construire une autre tour.
+[help fertility summary]
+Trouvez des terres fertiles sur la carte
+[help fertility details]
+Utilisez les zones ombrées pour comparer les conditions de croissance sur la carte. Consultez les ressources à proximité et la distance que doivent parcourir les ouvrières avant de décider où étendre votre colonie.
+[help bars summary]
+Afficher les réserves sanitaires et alimentaires
+[help bars details]
+Afficher des barres d'information à côté des unités pour repérer les blessures et la faim pendant le suivi de l'action. Les masquer lorsque des groupes importants rendent le terrain difficilement visible.
+[help history summary]
+Lire les messages des matchs précédents
+[help history details]
+Consultez les notifications de chat et de jeu que vous avez manquées. Vérifiez les messages les plus récents pour les demandes d'alliés ou les alertes concernant les événements de votre colonie.
+[help mark summary]
+Indiquez un emplacement aux alliés
+[help mark details]
+Choisissez un point précis sur la carte pour attirer l'attention de vos alliés. Utilisez le chat pour indiquer si vous avez besoin de renforts ou si vous avez repéré une menace.
+[help chat summary]
+Écrivez un message aux autres joueurs
+[help chat details]
+Ouvrez le champ de messagerie pour communiquer avec les autres joueurs. Vérifiez qui peut recevoir vos messages avant de partager un point de ralliement ou des informations sur votre colonie.
+[help replay play summary]
+Reprise de la lecture normale
+[help replay play details]
+Continuez à regarder le match enregistré à vitesse normale. Suivez le déroulement de l'action et mettez-la en pause lorsque vous souhaitez examiner une décision particulière.
+[help replay pause summary]
+Mettez en pause le match enregistré
+[help replay pause details]
+Interrompez la lecture à l'instant présent pour analyser les positions ou comparer les équipes. Reprenez la lecture lorsque vous serez prêt à suivre à nouveau le match.
+[help replay fast-forward summary]
+Regardez la rediffusion plus rapidement
+[help replay fast-forward details]
+Passez rapidement les passages calmes de l'enregistrement pour atteindre une bataille ou une phase d'expansion. Revenez à la lecture normale lorsque vous souhaitez suivre de près les mouvements individuels.
+[help progress summary]
+Suivez votre progression grâce à la rediffusion.
+[help progress details]
+Comparez la position actuelle avec la durée de l'enregistrement. Utilisez les commandes de lecture pour ralentir la lecture lors des moments clés ou accélérer le passage des séquences calmes.
+[help spectator summary]
+Choisissez ce que vous voulez regarder
+[help spectator details]
+Choisissez une équipe à suivre et décidez des zones de la carte à révéler. Modifiez la visibilité des drapeaux et des zones pour examiner les ordres de déplacement des unités.
+[help spectator fog summary]
+Montrer les limites de la vision
+[help spectator fog details]
+Activez le brouillard pour repérer les zones où l'équipe sélectionnée manque d'informations. Désactivez-le pour obtenir une vue d'ensemble des mouvements ennemis et des menaces hors de son champ de vision.
+[help spectator vision summary]
+Combinez les champs de vision des équipes
+[help spectator vision details]
+Afficher ce que toutes les équipes peuvent voir ensemble. Revenir à une seule équipe pour vérifier ce qu'elle savait lorsque ses unités se déplaçaient ou qu'un adversaire s'approchait.
+[help spectator areas summary]
+Afficher les zones marquées sur la carte
+[help spectator areas details]
+Afficher les ordres peints permet de comprendre pourquoi les unités évitent certains itinéraires ou se concentrent sur le déminage et la surveillance d'une zone. Masquer les marques permet d'avoir une vue dégagée.
+[help spectator flags summary]
+Afficher les drapeaux sur la carte
+[help spectator flags details]
+Affichez les drapeaux pour voir où les équipes ont déployé leurs unités. Masquez-les à nouveau pour suivre les mouvements dans une zone encombrée de la carte sans couvrir le terrain.
+[help team summary]
+Suivez le point de vue de cette équipe
+[help team details]
+Choisissez la colonie dont vous souhaitez consulter les informations. Avec le brouillard activé et la vision combinée désactivée, vous pouvez suivre le match en utilisant le champ de vision de cette équipe.
+[help message summary]
+Instructions pour développer ou replier le scénario
+[help message details]
+Ouvrez le message complet pour consulter les instructions actuelles. Repliez-le lorsque vous avez besoin de plus d'espace pour voir la carte pendant que vous effectuez la tâche.
+[help continue summary]
+Passez outre ces instructions
+[help continue details]
+Veuillez terminer la lecture du message actuel avant de continuer. Le scénario peut progresser une fois que vous l'aurez validé ; prenez donc un instant pour vérifier les lieux et les objectifs mentionnés.
+[help close summary]
+Fermer ce panneau
+[help close details]
+Retournez à la carte après avoir consulté les informations ci-dessous. La fermeture de ce panneau laisse les ordres en cours, permettant ainsi aux unités de poursuivre les tâches que vous leur avez assignées.
+[help custom summary]
+Configurer une partie personnalisée
+[help custom details]
+Choisissez une carte, ajoutez des adversaires et ajustez les règles avant de commencer la partie. Commencez par une petite carte et un seul adversaire pour tester une nouvelle stratégie.
+[help campaign summary]
+Jouez à une série de missions
+[help campaign details]
+Choisissez une campagne et ouvrez une mission disponible pour en consulter les objectifs. Revenez ici après une victoire pour vérifier votre progression et choisir le prochain défi.
+[help load summary]
+Reprendre une partie sauvegardée
+[help load details]
+Choisissez une partie sauvegardée pour reprendre là où elle s'est arrêtée. Vérifiez la carte et le nom de la sauvegarde avant de la charger afin de retourner à la colonie souhaitée.
+[help tutorial summary]
+Apprenez à gérer une colonie
+[help tutorial details]
+Suivez les leçons guidées sur la construction, l'alimentation des unités et la transmission d'ordres. Repérez l'objectif actuel sur la carte et utilisez les indices de la leçon si vous êtes bloqué.
+[help online summary]
+Jouez en ligne
+[help online details]
+Ouvrez le lobby en ligne pour trouver d'autres joueurs et rejoindre une partie. Consultez la carte, les équipes et les règles du match dans la salle avant de vous indiquer que vous êtes prêt.
+[help lan summary]
+Jouez sur un réseau local
+[help lan details]
+Créez une partie ou rejoignez-en une sur le même réseau local. Si la partie de votre ami n’apparaît pas, vérifiez que les deux appareils sont bien connectés au même réseau.
+[help settings summary]
+Adaptez le jeu à votre appareil
+[help settings details]
+Modifiez la mise en page, la taille du texte, les graphismes, le son et les commandes. Essayez une taille de texte plus grande pour les étiquettes difficiles à lire ou une interface tactile pour les grandes cibles sur un petit écran.
+[help editor summary]
+Créer ou modifier une carte
+[help editor details]
+Créez une nouvelle carte ou ouvrez-en une existante pour modeler le terrain, placer les ressources et définir les positions de départ. Pensez à sauvegarder une copie avant de retravailler votre carte préférée.
+[help credits summary]
+Découvrez les personnes à l'origine de Globulation 2
+[help credits details]
+Consultez la liste des crédits pour découvrir les personnes qui ont contribué au jeu, de la programmation aux graphismes en passant par la musique et les traductions. Retournez au menu principal une fois terminé.
+[help quit summary]
+Globulation fermée 2
+[help quit details]
+Quittez le jeu une fois votre partie terminée. Pour reprendre une colonie précédente la prochaine fois, ouvrez l'écran de chargement et sélectionnez la sauvegarde souhaitée.
+[help report summary]
+Signaler un problème avec le jeu
+[help report details]
+Décrivez ce qui s'est passé, ce à quoi vous vous attendiez et les étapes qui ont mené au problème. Si une commande était difficile d'accès, indiquez la configuration de votre poste de travail et l'appareil que vous avez utilisé.
+[help more summary]
+Trouver des options de menu supplémentaires
+[help more details]
+Ouvrez le reste du menu principal pour accéder à d'autres modes de jeu, aux outils d'édition et aux liens communautaires. Retournez à la première page pour les principales options de jeu.
+[help save summary]
+Sauvegarder la partie en cours
+[help save details]
+Enregistrez une copie du match à ce stade afin de pouvoir y revenir plus tard. Choisissez un nom distinct pour conserver également une sauvegarde antérieure.
+[help load replay summary]
+Ouvrir un match enregistré
+[help load replay details]
+Choisissez une rediffusion pour revoir le match depuis le début. Utilisez les commandes de lecture pour mettre en pause sur une décision ou passer les moments calmes.
+[help options summary]
+Ajustez les options pendant le jeu
+[help options details]
+Ouvrez les options de match pour modifier vos préférences en cours de partie. Utilisez l'écran des paramètres complets pour accéder à davantage d'options concernant les graphismes, la disposition et les commandes du jeu.
+[help telemetry summary]
+Analysez les décisions des joueurs informatiques
+[help telemetry details]
+Analysez les informations relatives aux actions des joueurs contrôlés par l'ordinateur. Comparez leurs priorités avec les bâtiments et les unités présents sur la carte afin de comprendre les raisons de leurs choix.
+[help hive summary]
+Donnez des ordres au commandant
+[help hive details]
+Décrivez une tâche pour votre colonie ou consultez les ordres permanents existants. Vous pouvez suspendre ou annuler les ordres permanents individuellement et modifier les raccourcis des commandants dans les commandes.
+[help pause summary]
+Mettre en pause ou reprendre l'action
+[help pause details]
+Interrompez l'action pour analyser la situation ou reprenez-la lorsque vous serez prêt. Lors d'une partie en réseau, vérifiez les pauses disponibles avant d'en demander une.
+[help restart summary]
+Recommencer cette leçon
+[help restart details]
+Retournez au début de la leçon en cours pour réviser les instructions et vous entraîner à nouveau. Votre progression dans la tentative actuelle sera perdue.
+[help leave summary]
+Quitter la partie en cours
+[help leave details]
+Vérifiez la confirmation avant de quitter. Sauvegardez d'abord une partie locale si vous souhaitez la reprendre plus tard. D'autres joueurs peuvent continuer à jouer après votre départ d'une partie en ligne.
+[help return summary]
+Retour à la carte
+[help return details]
+Fermez le menu du match et retournez à la partie en cours ou au replay. Vérifiez l'indicateur de pause si vous vous attendiez à ce que le jeu reprenne et que rien ne bouge.
+[help share A summary]
+Formez une alliance avec cette équipe
+[help share A details]
+Choisissez si votre colonie considère cette équipe comme une alliée. Avant de coopérer, vérifiez les intentions de l'autre équipe et consultez les options de vision et de communication distinctes.
+[help share V summary]
+Partagez votre vision cartographique avec cette équipe
+[help share V details]
+Autorisez cette équipe à voir ce que votre colonie peut voir. La vision partagée facilite la coordination des attaques et de la défense, mais peut aussi révéler la position de vos unités.
+[help share fV summary]
+Partagez des informations sur les aliments avec cette équipe
+[help share fV details]
+Laissez cette équipe visiter vos installations de restauration afin que ses membres puissent trouver des endroits où se restaurer. Vérifiez vos stocks de blé avant de proposer des repas à davantage de visiteurs.
+[help share mV summary]
+Partagez les informations du marché avec cette équipe
+[help share mV details]
+Laissez cette équipe visiter vos marchés pour faciliter les échanges. Indiquez les biens que vous souhaitez échanger et vérifiez si les ouvrières peuvent se rendre sur les marchés concernés.
+[help share C summary]
+Incluez cette équipe dans la conversation.
+[help share C details]
+Choisissez les équipes qui recevront vos messages. Vérifiez les équipes sélectionnées avant d'envoyer des plans d'attaque ou de demander à vos alliés de défendre un lieu précis.
+[help setting graphics.artwork summary]
+Choisissez le niveau de détail de l'œuvre d'art
+[help setting graphics.artwork details]
+Les illustrations en haute résolution affichent plus de détails lorsque vous zoomez. Choisissez l'illustration originale pour réduire la charge sur votre appareil. Ce changement sera effectif lors de votre prochaine ouverture d'un jeu ou d'un éditeur.
+[help setting graphics.artwork.keep summary]
+Conservez l'œuvre originale
+[help setting graphics.artwork.keep details]
+Utilisez les sprites originaux pour les prochains jeux au lieu d'essayer automatiquement une résolution plus élevée. Choisissez cette option si le jeu est devenu plus fluide après le passage aux graphismes originaux.
+[help setting display.mode summary]
+Basculer entre le mode fenêtré et le mode plein écran
+[help setting display.mode details]
+Utilisez une fenêtre pour garder les autres applications visibles ou remplissez l'écran pour agrandir la carte. Ajustez l'échelle de l'interface séparément si les commandes semblent trop petites.
+[help setting display.uiscale summary]
+Redimensionner l'interface entière
+[help setting display.uiscale details]
+Augmentez l'échelle pour faciliter la lecture et la sélection des commandes. Une échelle plus petite laisse plus de place à la carte. Utilisez la taille du texte pour agrandir uniquement les caractères.
+[help setting graphics.skins summary]
+Afficher les apparences personnalisées de la colonie
+[help setting graphics.skins details]
+Affichez les apparences de colonie choisies par les joueurs pour leurs unités et bâtiments. Désactivez cette option sur votre appareil pour utiliser les illustrations classiques et les couleurs d'équipe.
+[help setting graphics.clouds summary]
+Afficher les nuages au-dessus de la carte
+[help setting graphics.clouds details]
+Dessinez des nuages au-dessus du terrain. Désactivez-les pour une meilleure visibilité des petites unités et des ressources. Les ombres des nuages sont activables ou désactivables.
+[help setting graphics.shadows summary]
+Afficher les ombres des nuages sur le terrain
+[help setting graphics.shadows details]
+Des zones d'ombre apparaissent au sol lorsque les nuages passent. Vous pouvez masquer ces ombres individuellement si elles rendent les couleurs ou les superpositions de la carte plus difficiles à lire.
+[help setting graphics.particles summary]
+Effets spéciaux de fumée et de construction
+[help setting graphics.particles details]
+Affichez de petits effets comme de la fumée autour des bâtiments. Désactivez-les pour réduire l'encombrement visuel dans les grandes agglomérations ou si l'affichage ralentit près des bâtiments très fréquentés.
+[help setting graphics.magic summary]
+Choisissez l'apparence de vos sorts.
+[help setting graphics.magic details]
+Les effets complets animent la magie pendant les combats. Choisissez des effets simples si l'animation est distrayante ou rend les combats plus difficiles à suivre. Vous pourrez toujours voir quand un sort est lancé.
+[help setting graphics.torus summary]
+Passage automatique à une vue en tore
+[help setting graphics.torus details]
+La carte se prolonge sur ses bords. Cette vue permet de visualiser la connexion entre les côtés opposés lorsqu'on dézoome. Votre moteur de rendu doit être compatible pour que ce choix soit effectif.
+[help setting display.menutheme summary]
+Modifier les couleurs du menu et du hall
+[help setting display.menutheme details]
+Choisissez les couleurs et l'arrière-plan des menus, des salles multijoueurs et des résultats. Essayez un autre thème si les étiquettes se confondent avec l'arrière-plan. Les boîtes de dialogue des matchs ont un thème distinct.
+[help setting display.gametheme summary]
+Changer de couleur pendant le jeu
+[help setting display.gametheme details]
+Choisissez les couleurs des dialogues et des commandes tactiles, aussi bien en match que dans l'éditeur. Optez pour un thème qui contraste avec le terrain sur lequel vous jouez le plus souvent.
+[help setting graphics.panels summary]
+Choisissez des panneaux opaques ou translucides
+[help setting graphics.panels details]
+Les panneaux translucides permettent d'apercevoir une partie de la carte derrière les commandes. Choisissez des panneaux opaques si les unités en mouvement ou le relief rendent le texte difficile à lire.
+[help setting display.textsize summary]
+Agrandir le texte indépendamment du zoom de la carte
+[help setting display.textsize details]
+Augmentez la taille des caractères dans toute l'interface. Le texte plus grand s'affichera sur plusieurs lignes ; il faudra donc peut-être faire défiler certains panneaux. La carte conserve sa taille d'origine.
+[help setting display.presentation summary]
+Choisissez la disposition de l'interface
+[help setting display.presentation details]
+Choisissez une disposition adaptée à votre écran et à votre méthode de saisie. Sur téléphone, les actions fréquentes sont accessibles avec le pouce, tandis que sur les écrans plus grands, davantage de commandes peuvent être affichées à côté de la carte.
+[help setting graphics.fps summary]
+Définissez la fréquence d'images cible
+[help setting graphics.fps details]
+Un nombre d'images par seconde plus élevé améliore la fluidité du défilement et des animations, mais consomme davantage d'énergie. Réduisez la fréquence d'images cible pour économiser la batterie. La vitesse du jeu détermine la rapidité avec laquelle la partie avance.
+[help setting graphics.paths summary]
+Modifier l'apparence des lignes de tracé
+[help setting graphics.paths details]
+Les lignes continues se détachent nettement sur un terrain accidenté. Les lignes translucides laissent apparaître une plus grande partie de la carte en dessous, ce qui peut s'avérer utile lorsque de nombreux itinéraires traversent la même zone.
+[help setting graphics.indicators summary]
+Lisser les bords des barres de progression
+[help setting graphics.indicators details]
+Lissez les contours des indicateurs lorsqu'ils se remplissent ou se vident. Désactivez le lissage si vous préférez des contours plus nets lorsque vous consultez plusieurs petites barres à basse résolution.
+[help setting graphics.animation summary]
+Illustrations d'interface décorative animées
+[help setting graphics.animation details]
+Autorisez le mouvement pour les éléments décoratifs, comme les illustrations de victoire. Désactivez-le pour afficher une image fixe après un match. L'option « Mouvement réduit » permet également de désactiver cette animation.
+[help setting graphics.zoomdetail summary]
+Adapter le niveau de détail au zoom de la carte
+[help setting graphics.zoomdetail details]
+Simplifiez les unités, le terrain, les zones et les indicateurs en dézoomant pour une meilleure lisibilité de la vue d'ensemble. Zoomez à nouveau pour distinguer plus clairement les unités individuelles et les éléments environnants.
+[help setting graphics.unitmotion summary]
+Transition fluide entre les étapes du jeu
+[help setting graphics.unitmotion details]
+Dessinez les positions intermédiaires entre les étapes de la simulation pour donner l'impression d'un déplacement continu des unités. Désactivez cette option pour visualiser le mouvement par étapes distinctes ou pour réduire le travail de dessin sur un appareil moins performant.
+[help setting graphics.smoothfog summary]
+Changements de visibilité de la carte
+[help setting graphics.smoothfog details]
+Estompez progressivement le terrain à mesure que les unités le révèlent ou le perdent de vue. Désactivez cette option pour un changement visuel immédiat lorsque la limite du territoire exploré se déplace.
+[help setting graphics.renderer summary]
+Choisissez comment le jeu dessine les images
+[help setting graphics.renderer details]
+Sélectionnez un moteur de rendu compatible avec votre appareil. La modification sera effective après la prochaine image affichée, ce qui vous permettra de comparer l'apparence de la carte pendant la partie.
+[help setting display.zoomdrag summary]
+Zoomer avec un seul doigt
+[help setting display.zoomdrag details]
+Appuyez deux fois sur la carte et maintenez votre doigt appuyé lors du deuxième appui. Faites glisser le doigt pour modifier l'échelle, puis relâchez-le lorsque l'affichage vous convient.
+[help setting display.thumb summary]
+Déplacez les commandes vers votre main préférée
+[help setting display.thumb details]
+Choisissez le coin inférieur le plus proche du pouce que vous utilisez pour les actions courantes. La disposition du téléphone regroupe les commandes de ce côté afin de réduire le nombre de mouvements à effectuer sur l'écran.
+[help setting audio.mute summary]
+Silence, musique et voix
+[help setting audio.mute details]
+Désactivez le son du jeu sans perdre vos niveaux de volume préférés. Désactivez le mode muet pour réécouter le mixage précédent ou ajustez la musique et les voix séparément.
+[help setting audio.set summary]
+Choisissez une musique pour chaque match
+[help setting audio.set details]
+Choisissez une bande-son pour jouer. Optez pour une sélection aléatoire pour varier les plaisirs entre les parties. Les choix disponibles dépendent des ensembles musicaux installés.
+[help setting audio.music summary]
+Réglez le volume de la musique
+[help setting audio.music details]
+Augmentez ou baissez le volume de la musique indépendamment des voix. Si les messages sont difficiles à entendre pendant un match, baissez d'abord le volume de la musique et vérifiez que le son n'est pas coupé.
+[help setting audio.voice summary]
+Réglez le volume de la voix
+[help setting audio.voice details]
+Réglez le volume des voix par rapport à la bande son. Augmentez ce niveau ou baissez la musique si les dialogues sont difficiles à entendre pendant une partie.
+[help setting audio.library summary]
+Gérer les ensembles musicaux disponibles
+[help setting audio.library details]
+Parcourez les bandes son disponibles sur cet appareil, installez des ensembles supplémentaires ou importez de la musique. Retournez dans les paramètres musicaux pour choisir la bande son diffusée pendant un match.
+[help setting gameplay.gradientBackend summary]
+Choisissez où s'exécute le processus de recherche de chemin
+[help setting gameplay.gradientBackend details]
+Choisissez le processeur qui calcule les cartes de déplacement des unités. Le processeur central (CPU) exécute les tâches incompatibles avec votre choix. Le changement prend effet à la prochaine étape de simulation.
+[help setting gameplay.gradientAlgorithm summary]
+Choisissez le mode de calcul des itinéraires
+[help setting gameplay.gradientAlgorithm details]
+Choisissez la méthode de calcul des distances sur la carte. Chaque méthode produit le même champ pour les unités de mesure, mais le temps de calcul peut varier selon l'appareil.
+[help setting gameplay.speed summary]
+Choisissez la vitesse de jeu par défaut
+[help setting gameplay.speed details]
+Réglez la vitesse d'avancement du temps de simulation. Choisissez un rythme plus lent pour apprendre les commandes ou un rythme plus rapide pour réduire les temps d'attente liés à la construction et à l'entraînement des unités.
+[help setting gameplay.autosave summary]
+Votre progression est automatiquement sauvegardée.
+[help setting gameplay.autosave details]
+Conservez une copie récente de votre partie en sauvegardant environ toutes les minutes. Créez une sauvegarde distincte avec un nom si vous souhaitez revenir à un moment précis plus tard.
+[help setting player.name summary]
+Choisissez votre nom de joueur visible
+[help setting player.name details]
+Saisissez le nom qui s'affichera pour les autres joueurs. Appuyez sur Entrée ou quittez le champ pour enregistrer immédiatement. Appuyez sur Échap pendant la modification pour rétablir le nom précédent.
+[help setting player.language summary]
+Choisissez la langue de l'interface
+[help setting player.language details]
+Choisissez la langue des menus, des commandes et de l'aide dans le jeu. Si une traduction est manquante, le texte en anglais s'affichera.
+[help setting controls.cursor summary]
+Utilisez le pointeur de la souris du jeu.
+[help setting controls.cursor details]
+Afficher le curseur de Globulation 2 pendant le jeu. Désactivez cette option si vous préférez utiliser le pointeur système ou si vous trouvez plus facile de suivre le curseur sur la carte.
+[help setting controls.wheel summary]
+Défilez les menus avec la molette.
+[help setting controls.wheel details]
+Activez le défilement à la molette pour les menus et listes de paramètres longs. La molette continue de zoomer sur la carte dans le jeu et l'éditeur, quelle que soit cette préférence.
+[help setting buildings.remember summary]
+Effectuer des choix d'affectation entre les matchs
+[help setting buildings.remember details]
+N'oubliez pas le nombre d'unités affectées aux bâtiments entre les matchs. Désactivez cette option si vous préférez repartir de zéro après avoir modifié les affectations pour une carte donnée.
+[help setting hive.enabled summary]
+Activer les raccourcis pour les ordres du commandant
+[help setting hive.enabled details]
+Utilisez les raccourcis clavier pour donner une tâche au commandant ou interrompre son travail sans ouvrir de menu. Vérifiez les raccourcis dans les commandes si un autre raccourci entre en conflit.
+[help setting hive.supervision summary]
+Autoriser le suivi des nouvelles commandes
+[help setting hive.supervision details]
+Laissez le commandant vérifier les nouvelles consignes permanentes et assurer un suivi si nécessaire. Les suivis consomment des crédits. Les consignes déjà en place restent actives sans frais supplémentaires.
+[help setting mcp.enabled summary]
+Autoriser les connexions au serveur MCP
+[help setting mcp.enabled details]
+Activez cette interface si vous souhaitez qu'un client compatible interagisse avec le jeu. Vérifiez les paramètres de connexion et désactivez-la si aucun client n'est connecté.
+[help setting mcp.port summary]
+Configurez le port de connexion du serveur
+[help setting mcp.port details]
+Choisissez le port que le client MCP utilisera pour se connecter au jeu. Indiquez le même numéro dans le client. Si ce port est déjà utilisé, choisissez-en un autre.
+[help setting privacy.crashReports summary]
+Envoyer automatiquement les rapports d'incident
+[help setting privacy.crashReports details]
+Choisissez si vous souhaitez envoyer automatiquement un rapport de diagnostic après un plantage. Consultez les informations relatives à ce rapport avant de l'activer si vous voulez connaître le contenu exact.
+[help assignment summary]
+Définir la demande d'unité initiale
+[help assignment details]
+Choisissez le nombre d'unités requis pour un nouveau bâtiment ou un drapeau de ce type. Les besoins peuvent varier selon le chantier ou le bâtiment achevé ; vérifiez donc l'étape sélectionnée.
+[help radius summary]
+Définir le rayon initial du drapeau
+[help radius details]
+Choisissez la zone de déplacement des unités lors du placement initial de ce type de drapeau. Vous pouvez ajuster chaque drapeau en cours de partie en fonction du terrain.
+[help binding summary]
+Modifier ce raccourci clavier
+[help binding details]
+Choisissez une combinaison de touches pour cette action. Vérifiez si une autre commande l'utilise déjà, puis testez le nouveau raccourci dans le jeu ou l'éditeur où l'action s'applique.
+[help rule victory summary]
+Choisissez comment une colonie gagne
+[help rule victory details]
+Autoriser une colonie à gagner en acquérant du prestige ou exiger une conquête. Choisir la conquête supprime la condition de victoire liée au prestige, mais un scénario peut toujours se terminer par son propre script.
+[help rule timeLimit summary]
+Fixez une date limite pour la victoire
+[help rule timeLimit details]
+Choisissez la durée de la partie. À la fin du temps imparti, la colonie ayant le plus de prestige remporte la victoire. Désactivez le chronomètre pour jouer sans limite de temps.
+[help rule winProbability summary]
+Mettre fin à un match décisif plus tôt
+[help rule winProbability details]
+Choisissez un seuil de confiance pour arrêter la partie en fonction du résultat prédit. Un seuil plus élevé exige une prédiction plus fiable. Désactivez la fonction pour terminer le match.
+[help rule alliancesChange summary]
+Permettre aux alliances de changer
+[help rule alliancesChange details]
+Activez la diplomatie en cours de partie pour permettre aux colonies de changer de camp ou de former de nouvelles alliances. Désactivez-la pour conserver la composition des équipes telle qu'elle était au début.
+[help rule speed summary]
+Définir le rythme du jeu
+[help rule speed details]
+Modifiez la vitesse d'exécution de la simulation, y compris les déplacements, la construction et les combats. Une vitesse plus lente laisse aux joueurs plus de temps pour réagir lorsque plusieurs événements se produisent simultanément.
+[help rule revealTerrain summary]
+Afficher le terrain depuis le début
+[help rule revealTerrain details]
+Dès le début de la partie, offrez à tous une vue d'ensemble du terrain. Les joueurs peuvent ainsi planifier leurs itinéraires immédiatement, mais doivent tout de même explorer les environs pour repérer les unités ennemies dissimulées.
+[help rule workers summary]
+Choisir la main-d'œuvre de départ
+[help rule workers details]
+Définissez le nombre d'ouvrières de départ de chaque colonie sur une carte générée. Des ouvrières supplémentaires accélèrent l'expansion initiale et augmentent le nombre de bouches à nourrir.
+[help rule unitLevel summary]
+Définir le niveau d’entraînement des unités de départ
+[help rule unitLevel details]
+Sur une carte générée, les unités bénéficient d'un entraînement anticipé. À un niveau supérieur, elles peuvent utiliser des compétences avancées plus tôt. Les cartes prédéfinies conservent leurs unités de départ.
+[help rule stockpile summary]
+Fournir aux équipes des fournitures de départ supplémentaires
+[help rule stockpile details]
+Ajoutez des ressources à la réserve commune de chaque équipe au début de la partie. Un stock plus important permettra aux colonies de disposer de davantage de ressources pendant qu'elles mettent en place leur propre production.
+[help rule regrowth summary]
+Ajustez la vitesse à laquelle les ressources reviennent
+[help rule regrowth details]
+Choisissez la vitesse à laquelle les ressources récoltées repoussent et se propagent. Une croissance plus lente épuise plus rapidement les ressources à proximité et peut obliger les ouvrières à se déplacer plus loin pour s'approvisionner.
+[help rule instantConstruction summary]
+Achevez les chantiers immédiatement
+[help rule instantConstruction details]
+Plus besoin d'attendre que les ouvrières acheminent les matériaux sur les chantiers. Les bâtiments sont construits instantanément, ce qui permet aux joueurs de se développer rapidement et de réaffecter les ouvrières à d'autres tâches.
+[help rule hunger summary]
+Il faut des unités pour trouver des repas
+[help rule hunger details]
+Lorsque la faim est activée, les unités doivent interrompre leur travail pour se nourrir et ont besoin d'un approvisionnement alimentaire fiable. Désactivez-la pour vous concentrer sur d'autres aspects de la gestion d'une colonie.
+[help rule combat summary]
+Autoriser les équipes à se battre
+[help rule combat details]
+Laissez les équipes adverses s'affronter. Désactivez le mode combat pour un mode de jeu paisible, le temps de vous entraîner à construire et à gérer vos ressources. Les autres paramètres de combat seront alors sans effet.
+[help rule glassCannon summary]
+Échangez la durabilité contre des attaques plus puissantes.
+[help rule glassCannon details]
+Les unités infligent plus de dégâts, mais possèdent moins de points de vie et une armure réduite. Les batailles peuvent se terminer rapidement, ce qui rend le positionnement et le timing des renforts particulièrement importants.
+[help rule buildingStrength summary]
+Ajuster le niveau de résistance aux dommages des bâtiments
+[help rule buildingStrength details]
+Augmentez les points de vie des bâtiments pour donner aux défenseurs plus de temps pour réagir aux attaques. Des bâtiments plus résistants sont également plus longs à détruire pour les assaillants.
+[help rule woundedRetreat summary]
+Laissons les unités blessées se soigner.
+[help rule woundedRetreat details]
+Autoriser les unités blessées à se retirer pour se faire soigner tant qu'elles ont encore des points de vie. La retraite étant désactivée, les unités peuvent rester au combat jusqu'à leur mort.
+[help rule unitsCanDie summary]
+Choisissez si les unités peuvent mourir
+[help rule unitsCanDie details]
+Normalement, les unités meurent lorsque leurs points de vie atteignent zéro. Désactivez cette option pour les maintenir en vie avec un seul point de vie, même si elles subiraient autrement des dégâts mortels.
+[help rule unitTraining summary]
+Autoriser la formation et la modernisation des bâtiments
+[help rule unitTraining details]
+Autoriser les unités à gagner des niveaux dans les bâtiments d'entraînement et permettre à la colonie d'améliorer ses bâtiments. Même avec cette option désactivée, les bâtiments peuvent toujours être réparés après avoir subi des dégâts.
+[help setup map summary]
+Choisissez ou générez une carte
+[help setup map details]
+Choisissez une carte existante ou créez-en une avec un générateur. Consultez l'aperçu pour connaître les positions de départ, les ressources à proximité et les routes entre les colonies avant de choisir les joueurs.
+[help setup players summary]
+Organiser les joueurs et les équipes
+[help setup players details]
+Choisissez les participants et les colonies qui débuteront ensemble. Consultez le nombre d'adversaires et leurs équipes avant de passer aux règles de ce match.
+[help setup rules summary]
+Choisissez les règles de ce match
+[help setup rules details]
+Commencez par définir les règles, puis ajustez les options individuelles pour modifier les conditions de victoire, l'économie ou les combats. Consultez les différences avec les règles originales avant de commencer.
+[help quality summary]
+Comparer les positions de départ pour plus d'équité
+[help quality details]
+Consultez le détail des conditions initiales pour comparer la carte générée entre les différentes colonies. Examinez les différences entre les configurations initiales avant de décider de générer une nouvelle carte.
+[help strategy summary]
+Analysez la stratégie de cet adversaire informatique.
+[help strategy details]
+Analysez la stratégie du joueur contrôlé par l'ordinateur. Utilisez ses points forts et ses priorités pour choisir un adversaire adapté ou attribuer différents rôles à vos coéquipiers.
+[help reset summary]
+Rétablir la valeur de la règle d'origine
+[help reset details]
+Annulez la modification apportée à cette règle et utilisez la valeur fournie par l'ensemble de règles sélectionné. Les autres règles modifiées conservent leurs valeurs actuelles pour cette rencontre.
+[help editor menu summary]
+Ouvrir le menu de l'éditeur de cartes
+[help editor menu details]
+Ouvrez les commandes principales de l'éditeur pour gérer la carte ou quittez l'éditeur. Enregistrez votre travail avant d'ouvrir une autre carte ou de mettre fin à la session d'édition.
+[help editor terrain summary]
+Façonner la terre et l'eau
+[help editor terrain details]
+Choisissez un pinceau de terrain et peignez sur la carte pour modifier le sol. Vérifiez où les unités peuvent marcher ou nager avant de placer les positions de départ et les ressources.
+[help editor resources summary]
+Déposez les ressources sur un terrain approprié.
+[help editor resources details]
+Choisissez un matériau et vérifiez le type de terrain compatible avant de peindre. Assurez-vous que chaque colonie de départ ait accès à des ressources et prévoyez des chemins pour que les ouvrières puissent s'y rendre.
+[help editor buildings summary]
+Placer des bâtiments pour une équipe
+[help editor buildings details]
+Choisissez l'équipe qui contrôlera le bâtiment, puis sélectionnez un bâtiment et un emplacement dégagé. Vérifiez que les unités peuvent accéder à son entrée avant d'ajouter des obstacles à proximité.
+[help editor flags summary]
+Placez les drapeaux et les unités
+[help editor flags details]
+Sélectionnez d'abord l'équipe, puis choisissez un drapeau ou une unité à placer. Vérifiez la couleur de l'équipe sur la carte avant d'ajouter d'autres objets au même groupe.
+[help editor teams summary]
+Gérer les équipes de la carte
+[help editor teams details]
+Sélectionnez l'équipe dont vous souhaitez modifier les objets ou changez les équipes disponibles sur la carte. Vérifiez les positions de départ après avoir ajouté ou supprimé une équipe.
+[help editor team summary]
+Choisissez à qui appartiennent les nouveaux objets
+[help editor team details]
+Sélectionnez l'équipe à utiliser pour placer les unités, les bâtiments et les drapeaux. Vérifiez la couleur active avant de peindre afin que les nouveaux objets appartiennent à la colonie souhaitée.
+[help editor shape summary]
+Choisissez l'empreinte de pinceau
+[help editor shape details]
+Choisissez la forme et la taille de la zone affectée par chaque coup de pinceau. Utilisez un pinceau large pour les terrains dégagés et un pinceau fin près des contours détaillés.
+[help editor rename summary]
+Nommez la zone de carte sélectionnée.
+[help editor rename details]
+Attribuez à cette zone numérotée un nom descriptif. Vérifiez d'abord le numéro de la zone pour pouvoir la retrouver facilement lors de la modification d'un scénario.
+[help editor refresh summary]
+Recalculer l'affichage de la fertilité
+[help editor refresh details]
+Actualisez les informations de fertilité après avoir modifié la carte. Utilisez la vue mise à jour pour comparer les conditions de croissance autour des positions de départ avant d'ajouter des ressources ou du terrain.
+[help editor experiment summary]
+Activer une fonction d'édition expérimentale
+[help editor experiment details]
+Veuillez consulter l'expérience requise avant de l'activer pour cette carte. Une fois disponibles, les outils associés vous permettront d'utiliser des fonctionnalités que les cartes ordinaires peuvent désactiver.
+[help account summary]
+Ouvrez les options de votre compte en ligne
+[help account details]
+Vérifiez le compte que vous utilisez avant de rejoindre une partie. Accédez aux actions disponibles ici si vous souhaitez consulter votre profil ou modifier votre mode de connexion.
+[help match page summary]
+Ouvrir la page du match en ligne
+[help match page details]
+Consultez l'historique de ce match en ligne dans votre navigateur. Vérifiez d'abord la date et les joueurs dans la liste des matchs pour ouvrir la rencontre souhaitée.
+[help back summary]
+Retour à l'écran précédent
+[help back details]
+Revenez à l'étape précédente pour revoir un choix antérieur ou retournez à la liste d'origine. Vérifiez les modifications en cours avant de quitter l'écran actuel.
+[help refresh summary]
+Consultez les dernières informations en ligne
+[help refresh details]
+Demandez une liste mise à jour auprès du service en ligne. Utilisez cette option si une chambre ou un résultat récent est manquant, puis vérifiez votre connexion si la liste reste inchangée.
+[help like summary]
+Marquez une carte que vous aimez
+[help like details]
+Connectez-vous avec un compte pour aimer une carte de la communauté. Votre vote aide les autres joueurs à trouver des cartes populaires. Utilisez à nouveau le cœur pour changer de choix.
+[help room kick summary]
+Retirer un joueur de la pièce
+[help room kick details]
+Vérifiez le siège et le nom du joueur avant de le retirer du lobby. Consultez les équipes restantes et les sièges disponibles avant de commencer le match avec les autres joueurs.
+[help room seat summary]
+Examiner les options pour ce siège
+[help room seat details]
+Ouvrez les commandes de cet emplacement dans la partie. Les actions disponibles dépendent de qui s'y trouve et si vous êtes l'hôte ou un participant.
+[help send summary]
+Envoyez votre message à la salle
+[help send details]
+Publiez le texte que vous avez saisi afin que les autres joueurs du salon puissent le lire. Relisez votre message avant de l'envoyer et ne divulguez aucune information privée dans le chat du salon.
+[help room leave summary]
+Quittez la salle multijoueur
+[help room leave details]
+Quittez le lobby avant le début de la partie. Si vous souhaitez toujours jouer avec ce groupe, conservez l'invitation ou les informations de la salle pour pouvoir la retrouver.
+[help room start summary]
+Lancez le match pour tout le monde
+[help room start details]
+Lancez la partie avec la carte, les équipes et les règles actuelles. Si le bouton est indisponible, vérifiez l'état de la salle et attendez que les autres joueurs soient prêts.
+[help ready summary]
+Signalez que vous êtes prêt
+[help ready details]
+Vérifiez votre place, votre équipe et les règles du match avant de vous déclarer prêt. En cas de changement, annulez votre statut de prêt le temps de vérifier la nouvelle configuration.
+[help find summary]
+Rechercher un partenaire compatible
+[help find details]
+Rejoignez la file d'attente pour le mode sélectionné. Surveillez l'état de la recherche et soyez prêt à répondre dès qu'une correspondance est trouvée.
+[help stop search summary]
+Quitter la file d'attente de matchmaking
+[help stop search details]
+Arrêtez de chercher une partie dans cette file d'attente. Vous pouvez consulter les modes de jeu disponibles et lancer une nouvelle recherche lorsque vous serez prêt à jouer.
+[help accept summary]
+Accepter le match proposé
+[help accept details]
+Veuillez confirmer votre disponibilité avant l'expiration du compte à rebours. La partie pourra commencer une fois que tous les joueurs requis auront confirmé leur participation. Restez donc disponible pendant que chacun répond.
+[help decline summary]
+Refuser le match proposé
+[help decline details]
+Choisissez cette option si vous ne pouvez pas jouer la partie trouvée. Les autres joueurs pourront continuer sans attendre la fin de votre temps de réponse.
+[help destination summary]
+Trouver l'objectif de la leçon
+[help destination details]
+Déplacez la caméra vers l'emplacement indiqué par la leçon en cours. Utilisez cette fonction lorsque vous perdez votre destination après avoir exploré une autre partie de la carte.
+[help hint summary]
+Afficher un indice pour cette étape
+[help hint details]
+Si vous ne savez pas comment procéder, consultez les instructions détaillées de la tâche en cours. Lisez les instructions supplémentaires et retournez à la carte pour tenter l'action suivante.
+[help mission summary]
+Démarrer la mission de campagne sélectionnée
+[help mission details]
+Vérifiez le nom et les objectifs de la mission, puis lancez le scénario. Après avoir joué, retournez à l'écran de campagne pour consulter votre progression et choisir une autre mission disponible.
+[help launch summary]
+Utilisez la configuration de match actuelle
+[help launch details]
+Vérifiez une dernière fois la carte, les joueurs et les règles avant de poursuivre. Si l'action est désactivée, consultez le message expliquant quelle condition de configuration reste à remplir.
+[help community summary]
+Visitez la communauté des joueurs
+[help community details]
+Consultez les informations de la communauté pour trouver d'autres joueurs, poser des questions ou discuter de stratégie. Vérifiez la destination avant de suivre un lien vers un service externe au jeu.
+[help privacy summary]
+Veuillez lire la politique de confidentialité du jeu
+[help privacy details]
+Ouvrez la politique de confidentialité de cette édition dans votre navigateur. Prenez connaissance du traitement des données avant de choisir les fonctionnalités en ligne ou les options de signalement à utiliser.
+[help setup next summary]
+Passez à l'étape de configuration suivante
+[help setup next details]
+Conservez vos sélections actuelles et passez à l'étape suivante de la configuration du match. Vous pouvez revenir à une étape précédente pour les consulter ou les modifier.
+[help campaign load summary]
+Poursuivre une campagne en cours
+[help campaign load details]
+Sélectionnez une campagne que vous avez déjà commencée pour consulter les missions terminées et découvrir les suivantes. Choisissez une mission depuis l'écran de campagne pour y jouer.
+[help editor zones summary]
+Commandes de peinture pour l'équipe sélectionnée
+[help editor zones details]
+Choisissez une zone et peignez la surface qu'elle doit couvrir au début de la partie. Vérifiez l'équipe sélectionnée et laissez des passages libres autour des obstacles.
+[help editor areas summary]
+Délimitez une zone pour un scénario
+[help editor areas details]
+Choisissez le numéro de la zone et coloriez-la sur la carte. Donnez-lui un nom descriptif pour pouvoir la reconnaître facilement lors de la préparation des événements du scénario.
+[help editor tools summary]
+Choisissez un outil d'édition
+[help editor tools details]
+Sélectionnez un outil pour modifier la carte, puis vérifiez son impact et l'équipe sélectionnée avant de l'appliquer. Enregistrez une copie avant d'effectuer des modifications importantes.
+[help setting buildings.tab.0 summary]
+Affecter le personnel aux bâtiments achevés
+[help setting buildings.tab.0 details]
+Choisissez le nombre d'unités que les bâtiments devront demander une fois la construction terminée. Comparez les niveaux d'un bâtiment pour décider s'il convient d'affecter davantage d’ouvrières après les améliorations.
+[help setting buildings.tab.1 summary]
+Définir les effectifs pour la nouvelle construction
+[help setting buildings.tab.1 details]
+Choisissez le nombre de ressources nécessaires à un nouveau site pendant sa construction. Réduisez cette valeur si vous lancez souvent plusieurs projets simultanément.
+[help setting buildings.tab.2 summary]
+Prévoir les effectifs pour les mises à niveau
+[help setting buildings.tab.2 details]
+Choisissez le nombre d'ouvrières à mobiliser pendant les travaux de rénovation d'un bâtiment existant. Une fois les travaux terminés, le bâtiment rénové pourra utiliser une cible différente.
+[help setting buildings.tab.3 summary]
+Attribuer les nouveaux drapeaux
+[help setting buildings.tab.3 details]
+Choisissez le nombre d'unités et le rayon initial de chaque drapeau. Vous pouvez ajuster un drapeau après l'avoir placé sur la carte.
+[help motion summary]
+Réduire les mouvements dans l'interface
+[help motion details]
+Limitez les effets de mouvement si les transitions animées ou le défilement vous gênent. Commencez par essayer cette solution, puis ajustez le comportement des listes et de la carte lorsque vous levez le doigt.
+[help setting controls.momentum summary]
+Ajustez la distance de défilement des listes.
+[help setting controls.momentum details]
+Augmentez l'inertie pour parcourir une longue liste après un glissement. Diminuez-la pour un défilement précis ou mettez-la à zéro pour qu'elle s'arrête lorsque vous levez le doigt.
+[help setting controls.bounce summary]
+Ajuster le mouvement aux bords de la liste
+[help setting controls.bounce details]
+Choisissez la distance à laquelle une liste dépasse sa fin avant de revenir à sa position initiale. Diminuez cette valeur si le mouvement est gênant ou définissez-la sur zéro pour désactiver le rebond.
+[help setting controls.mapmomentum summary]
+Ajustez la distance de défilement de la carte
+[help setting controls.mapmomentum details]
+Augmentez l'élan pour parcourir de grandes distances après un glissement de doigt. Réduisez-le pour un positionnement précis ou mettez-le à zéro pour arrêter la caméra lorsque vous levez le doigt.
+[help setting controls.edgefullscreen summary]
+Déplacement sur les bords de l'écran plein écran
+[help setting controls.edgefullscreen details]
+Déplacez le pointeur vers le bord de l'écran pour faire défiler la carte en plein écran. Désactivez cette option si vous déplacez souvent votre vue par inadvertance en utilisant les commandes.
+[help setting controls.edgewindowed summary]
+Balayez les bords de la fenêtre
+[help setting controls.edgewindowed details]
+Déplacez le pointeur vers le bord de la fenêtre de jeu pour faire défiler la carte. Désactivez cette option si le passage d'une fenêtre à l'autre déplace souvent la caméra involontairement.
+[help setting keys.restore summary]
+Rétablir les raccourcis clavier d'origine
+[help setting keys.restore details]
+Vérifiez la confirmation pour remplacer vos raccourcis personnalisés par les raccourcis par défaut pour les commandes sélectionnées. Assurez-vous d'abord que vous modifiez bien le jeu ou l'éditeur de cartes.
+[help setting conflict.replace summary]
+Remplacez les raccourcis à l'aide de ces touches
+[help setting conflict.replace details]
+Enregistrez ce raccourci et remplacez ceux qui entrent en conflit et qui sont listés ici. Consultez d'abord les actions concernées afin de savoir quelles commandes nécessiteront un raccourci différent.
+[help setting binding.advanced summary]
+Afficher les options de raccourci avancées
+[help setting binding.advanced details]
+Choisissez si une commande s'exécute lorsqu'on appuie sur une touche ou lorsqu'on la relâche. Vous pouvez également modifier les étapes individuelles d'une séquence de touches.
+[help setting binding.addkey summary]
+Prolongez cette séquence de raccourcis
+[help setting binding.addkey details]
+Ajoutez une touche à la fin de la séquence. Appuyez sur les touches dans l'ordre indiqué lors de l'utilisation du raccourci. Supprimez une étape si vous souhaitez une commande plus courte.
+[help setting binding.escape summary]
+Utilisez la touche Échap dans ce raccourci
+[help setting binding.escape details]
+Attribuez la touche Échap à la touche que vous êtes en train de modifier. Utilisez ce bouton lorsque la touche Échap ferme l'éditeur ou annule la capture de touches en cours.
+[help setting binding.save summary]
+Enregistrer ce raccourci clavier
+[help setting binding.save details]
+Conservez la séquence de touches indiquée ici pour la commande sélectionnée. Si elle entre en conflit avec un autre raccourci, vérifiez les commandes concernées avant de décider de les remplacer.
+[help setting binding.delete summary]
+Supprimer ce raccourci clavier
+[help setting binding.delete details]
+Supprimez cette liaison de la commande sélectionnée. Les autres liaisons pour cette même commande restent disponibles. Vous pourrez ajouter une nouvelle séquence ultérieurement depuis la liste des commandes.
+[help trigger summary]
+Exécuter sur presse ou communiqué
+[help trigger details]
+Choisissez la partie de la frappe qui compte pour cette étape. « Appuyer » réagit dès que la touche est enfoncée. « Relâcher » attend que vous releviez le doigt.
+[help controller summary]
+Choisissez qui contrôle cette colonie
+[help controller details]
+Affectez un humain, un ordinateur ou les deux à la colonie, ou fermez son emplacement. Le contrôle partagé nécessite de la place pour un contrôleur supplémentaire dans la limite de la partie.
+[help teams summary]
+Choisissez vos alliances de départ
+[help teams details]
+Placez les colonies dans la même équipe pour qu'elles commencent comme alliées. Vérifiez la composition des équipes après avoir modifié la disposition générale, surtout si vous souhaitez que plusieurs adversaires collaborent.
+[help ai summary]
+Choisissez un joueur sur ordinateur
+[help ai details]
+Choisissez la stratégie qui contrôlera cette colonie. Cliquez sur le bouton d'information à côté de votre choix pour voir comment l'ordinateur joue et à quoi vous attendre.
+[help all ai summary]
+Définir une stratégie pour les joueurs informatiques
+[help all ai details]
+Modifiez la stratégie de chaque colonie active contrôlée par ordinateur, y compris les colonies partagées. Vous pouvez toujours attribuer des stratégies différentes à chaque colonie grâce aux options ci-dessous.
+[help landscape summary]
+Choisissez un générateur de paysage
+[help landscape details]
+Choisissez la méthode de création de la carte. Chaque type de paysage offre des possibilités différentes en matière de terrain et de gestion des ressources. Consultez l'aperçu après chaque changement pour observer l'évolution des positions de départ.
+[help generator width summary]
+Définir la taille horizontale de la carte
+[help generator width details]
+Choisissez la largeur de la carte (en nombre de cases). Une carte plus large offre plus d'espace aux colonies et peut augmenter les distances de déplacement.
+[help generator height summary]
+Définir la taille verticale de la carte
+[help generator height details]
+Choisissez le nombre de cases que la carte couvre de haut en bas. Comparez cette valeur à la largeur pour obtenir une carte carrée ou une zone plus étendue.
+[help generator teams summary]
+Définissez le nombre de colonies
+[help generator teams details]
+Choisissez le nombre de colonies que la carte générée doit accueillir. Plus ce nombre est élevé, moins il y a d'espace par colonie sur la même carte. Attribuez les joueurs et les alliances dans l'onglet suivant.
+[help generator reset summary]
+Rétablir les paramètres paysage par défaut
+[help generator reset details]
+Rétablissez les valeurs initiales des paramètres de ce générateur. Utilisez cette fonction pour corriger une combinaison produisant une carte inadaptée avant de modifier chaque paramètre un par un.
+[help generator random summary]
+Essayez une configuration de paysage différente
+[help generator random details]
+Choisissez de nouvelles valeurs de paramètres pour ce paysage et vérifiez l'aperçu. Avant d'utiliser le résultat pour une partie, assurez-vous de la taille de la carte et des positions de départ.
+[help generator parameter summary]
+Ajustez le paysage généré
+[help generator parameter details]
+Modifiez cette valeur pour générer un nouvel aperçu du paysage sélectionné. Procédez par étapes et comparez le terrain et les ressources à proximité de chaque colonie.
+[help stats overview summary]
+Consultez votre colonie en un coup d'œil
+[help stats overview details]
+Commencez par les indicateurs principaux, puis ouvrez une catégorie pour analyser une évolution. Sélectionnez une mesure pour observer son évolution au cours du match.
+[help stats colony summary]
+Analyser les besoins de la population et des unités
+[help stats colony details]
+Vérifiez le nombre d'unités en vie, la vitesse à laquelle leur nombre évolue et si elles peuvent se nourrir et se soigner. Consultez les détails de l'unité pour plus d'informations.
+[help stats economy summary]
+Examiner les fournitures et l'activité des ouvrières
+[help stats economy details]
+Comparez les récoltes, les livraisons et les stocks pour identifier les zones de pénurie. Vérifiez l'activité des ouvrières et les distances parcourues avant de demander des renforts.
+[help stats military summary]
+Comparer les forces et les pertes au combat
+[help stats military details]
+Analysez les forces, les défenses et les pertes subies par les guerrières au combat. Comparez le moment des pertes avec l'entraînement et l'activité ennemie afin de déterminer où les renforts sont les plus utiles.
+[help stats world summary]
+Inspecter les ressources et le territoire
+[help stats world details]
+Vérifiez l'évolution des ressources à proximité de votre colonie et sur l'ensemble de la carte. Comparez la croissance avec le défrichement pour identifier les zones où les approvisionnements ou les routes d'accès sont susceptibles d'évoluer.
+[help stats engine summary]
+Vérifiez comment le jeu fonctionne
+[help stats engine details]
+Analysez les performances du moteur pendant une partie. Si le jeu vous semble lent, comparez la fréquence de simulation avec la fréquence à laquelle le jeu affiche une nouvelle image.
+[help stats history summary]
+Explorez cette mesure au fil du temps
+[help stats history details]
+Ouvrez un graphique plus grand de la mesure sélectionnée. Suivez la tendance tout au long du match pour trouver le moment où elle a changé, puis comparez ce point avec les événements survenus dans votre colonie.
+[help stats breakdown summary]
+Vérifier le nombre d'unités et les compétences
+[help stats breakdown details]
+Détaillez l'analyse pour comparer les unités disponibles, les besoins urgents, les niveaux de formation et les postes vacants. Utilisez ces données pour décider s'il convient de modifier les affectations ou d'investir dans la formation.
+[help stats free summary]
+Compter les unités disponibles
+[help stats free details]
+Ces unités peuvent recevoir de nouvelles tâches. Le calcul réserve déjà les ouvrières nécessaires aux demandes en cours. Le nombre d’ouvrières disponibles affiché ici ne descend donc jamais sous zéro.
+[help stats seeking summary]
+Des employés du comté recherchent un emploi
+[help stats seeking details]
+Ce système comptabilise les ouvrières disponibles pouvant répondre aux demandes en attente, dans la limite du nombre de postes vacants. Vérifiez les compétences et les itinéraires requis si les mêmes demandes restent ouvertes.
+[help stats healthy summary]
+Comptez les unités sans besoins immédiats
+[help stats healthy details]
+Ces unités n'ont actuellement besoin ni de nourriture ni de soins. Comparez ce nombre à la population totale pour voir quelle proportion de la colonie peut se concentrer sur ses tâches habituelles.
+[help stats critical summary]
+Comptez les unités proches de la famine
+[help stats critical details]
+Ces unités sont à court de vivres. Vérifiez que les auberges avoisinantes peuvent servir des repas et que les unités affamées peuvent s'y rendre facilement.
+[help stats skills summary]
+Comparer les unités selon le niveau de compétence
+[help stats skills details]
+Chaque nombre indique le nombre d'unités ayant atteint un niveau de compétence donné, en commençant par le niveau le plus bas. Comparez ces nombres pour vérifier si suffisamment d'unités possèdent une formation avancée.
+[help stats jobs summary]
+Compter les emplois par niveau de compétence requis
+[help stats jobs details]
+Ces demandes nécessitent des ouvrières possédant le niveau de formation indiqué. Si des postes restent vacants malgré la disponibilité de main-d'œuvre, vérifiez si vos établissements d'enseignement peuvent dispenser les formations requises.
+[help stats happiness summary]
+Comparer les unités selon leur niveau de bonheur
+[help stats happiness details]
+Les unités sont regroupées par niveau de bonheur. Vérifiez la variété des fruits proposés aux repas et observez les variations de conversion lorsque d'autres colonies offrent une meilleure nourriture.
+[stat overview summary]
+Comparez les colonies sur l'ensemble du match
+[stat population details]
+Combien d'unités la colonie comptait-elle en vie : ouvrières, exploratrices et guerrières confondues ? Comparez ce total aux stocks de nourriture et aux repas servis afin de déterminer si la colonie pouvait maintenir sa croissance.
+[stat population summary]
+Comptez tous les logements
+[stat births details]
+Évaluer la vitesse de production des ruches. Analyser séparément les données relatives aux ouvrières, aux exploratrices et aux guerrières. Comparer ce taux avec celui des décès pour déterminer si les nouvelles recrues compensent les pertes.
+[stat births summary]
+Rythme de production des ruches
+[stat deaths details]
+Il est important d'évaluer la rapidité avec laquelle la colonie perd des unités, quelle qu'en soit la cause : combats, famine, blessures lors de la déminage ou encerclement. Il convient d'analyser les causes de décès avant de décider si un apport alimentaire accru ou de meilleures défenses seraient plus efficaces.
+[stat deaths summary]
+Suivre la vitesse à laquelle les unités meurent
+[stat net growth details]
+Unités nées moins unités perdues. Au-dessus de zéro, la colonie était en expansion ; en dessous de zéro, elle était en déclin. Comparez le moment du déclin avec les batailles et les pénuries pour en déterminer la cause.
+[stat net growth summary]
+Comparer les naissances aux pertes
+[stat death causes details]
+Les unités de la colonie sont mortes de diverses causes : combats, famine, blessures lors de la collecte de ressources, encerclement sans issue, ou autres. Identifiez la cause principale avant de modifier votre stratégie.
+[stat death causes summary]
+Découvrez pourquoi des unités ont été détruites.
+[stat conversions details]
+Unités gagnées sur les autres colonies moins unités perdues. Les unités changent de camp lorsqu'une autre colonie les nourrit mieux. Vérifiez la disponibilité des ressources alimentaires en cas de changement brutal de l'équilibre.
+[stat conversions summary]
+Comparez les unités gagnées et perdues.
+[stat hunger details]
+Les unités sont regroupées selon leurs réserves de nourriture, de presque vides à bien approvisionnées. Certaines unités auront toujours faim en se dirigeant vers une auberge. Surveillez le nombre d'unités qui n'auront plus qu'un quart de leurs provisions, voire moins.
+[stat hunger summary]
+Vérifiez les aliments restants dans les unités
+[stat health summary]
+Comparer les unités en fonction de l'état de santé restant
+[stat seeking food details]
+Les unités qui ont cessé de travailler pour trouver une auberge sont considérées comme affaiblies. Celles dont la santé est inférieure à la normale sont également considérées comme affaiblies. Une augmentation durable de leur état peut indiquer de longs voyages ou des repas insuffisants.
+[stat seeking food summary]
+Comptez les unités cherchant une auberge
+[stat in care details]
+Les unités se trouvant dans une auberge pour se restaurer ou dans un hôpital pour se soigner, et donc inactives, sont comparées à la population totale pour déterminer le nombre d'unités absentes de leurs tâches habituelles.
+[stat in care summary]
+Compter les unités qui mangent ou reçoivent un traitement
+[stat wheat harvested details]
+Les ouvrières récoltent d'importantes quantités de nourriture à partir des ressources agricoles. Les auberges transforment ces récoltes en repas. Comparez les quantités récoltées avec les repas servis pour anticiper une pénurie avant que les réserves ne soient épuisées.
+[stat wheat harvested summary]
+Suivre les aliments rapportés de la récolte
+[stat wheat stored details]
+Des vivres sont entreposés dans les bâtiments de la colonie, prêts à être servis ou utilisés. Une baisse constante de ces stocks, alors que la population augmente, est un signal d'alarme qui incite à vérifier les itinéraires de récolte et de livraison.
+[stat wheat stored summary]
+Vérifiez la disponibilité des aliments dans les bâtiments
+[stat meals details]
+Repas servis dans les auberges de la colonie, à ses propres unités et aux visiteurs des autres colonies. À comparer avec les réserves alimentaires pour vérifier si l'offre a suffi à la demande.
+[stat meals summary]
+Comptez les repas servis dans les auberges
+[stat starvation details]
+Des unités sont mortes faute d'avoir pu trouver de la nourriture à temps. Vérifiez les stocks de nourriture et les distances à parcourir pour distinguer une auberge vide d'une auberge inaccessible aux unités affamées.
+[stat starvation summary]
+Comptez les décès dus à la faim
+[stat healing details]
+Points de vie rendus aux unités blessées par les hôpitaux de la colonie. Comparez-les aux dégâts subis pour évaluer dans quelle mesure les hôpitaux ont pu soulager la pression sur la colonie.
+[stat healing summary]
+Mesurer la santé rétablie par les hôpitaux
+[stat gathered details]
+Chargements de chaque matériau récolté par les ouvrières. Détaillez-les pour connaître la composition de chaque matériau. Comparez ces données avec les livraisons afin de vérifier si le transport a suivi le rythme des récoltes.
+[stat gathered summary]
+Suivre les matériaux récoltés par les ouvrières
+[stat stored details]
+Matériaux entreposés dans les bâtiments de la colonie. Divisez la liste pour afficher chaque matériau. Une augmentation des stocks, concomitante à un arrêt des travaux, peut indiquer que les matériaux sont stockés ailleurs.
+[stat stored summary]
+Vérifier les matériaux stockés dans les bâtiments
+[stat spending details]
+Utilisation des matériaux livrés : repas, nouvelles unités, munitions pour tours de guet, nouveaux bâtiments ou améliorations. Recherchez les utilisations alternatives lorsqu’un type de bâtiment est en attente de ravitaillement.
+[stat spending summary]
+Consultez les matériaux livrés consommés.
+[stat delivered details]
+Charges transportées par les ouvrières dans les bâtiments. Comparez-les aux matériaux récoltés pour déterminer si les ouvrières ont pu assurer le transport ou si elles ont passé de longues périodes à transporter des provisions à travers la carte.
+[stat delivered summary]
+Compter les chargements livrés aux bâtiments
+[stat traded details]
+Matériaux reçus par le biais des marchés moins matériaux donnés. Un solde positif signifie que la colonie a reçu plus qu'elle n'a envoyé. Consultez le détail des matériaux pour voir ce qui a changé de mains.
+[stat traded summary]
+Comparer les importations et les exportations du marché
+[stat buildings details]
+Bâtiments achevés de la colonie. Divisez la liste pour voir chaque type de bâtiment. Analysez conjointement les constructions et les pertes pour expliquer les variations de leur nombre.
+[stat buildings summary]
+Nombre de bâtiments achevés par type
+[stat construction details]
+Travaux de construction achevés : nouvelles constructions, rénovations et réparations. Une réparation ou une rénovation peut augmenter ce chiffre sans pour autant ajouter une construction. À comparer avec le nombre de bâtiments achevés.
+[stat construction summary]
+Suivi des projets de construction achevés
+[stat buildings lost details]
+Bâtiments détruits par l'ennemi ou démolis par la colonie elle-même. Comparez les pertes aux dégâts subis et aux nouvelles constructions pour déterminer si la colonie était attaquée ou en reconstruction.
+[stat buildings lost summary]
+Comté de bâtiments détruits et démolis
+[stat blocked buildings details]
+Bâtiments dont les entrées étaient bloquées, empêchant les unités d'entrer ou de sortir. Lorsque ce nombre augmente, vérifiez la présence de murs, de ressources ou de chantiers denses aux abords des entrées.
+[stat blocked buildings summary]
+Trouver les bâtiments dont les entrées sont bloquées
+[stat attack details]
+Un score évaluant la puissance de combat combinée des guerrières de la colonie : la force et la rapidité de leurs coups. Comparer ce score au nombre de guerrières permet de juger de l’efficacité de l’entraînement.
+[stat attack summary]
+Estimer la force combinée des guerrières
+[stat defence details]
+Ce score reflète la puissance de feu combinée des tours de défense de la colonie. Consultez également la carte, car même les tours les plus puissantes peuvent laisser certains accès à la colonie non couverts.
+[stat defence summary]
+Estimer la force combinée des tours
+[stat hit points details]
+Les points de vie de toutes les unités et bâtiments de la colonie sont additionnés. La croissance peut augmenter ce total même pendant une bataille ; comparez-le donc aux dégâts subis.
+[stat hit points summary]
+Mesurer l'état de santé global de la colonie
+[stat damage dealt details]
+Dégâts infligés par la colonie aux unités et bâtiments ennemis. Analysez les dégâts causés par les guerrières, la magie et les tours. Comparez les sources pour déterminer l'élément le plus déterminant lors d'une bataille.
+[stat damage dealt summary]
+Mesurer les dégâts infligés aux ennemis
+[stat damage taken details]
+Les dégâts infligés par les ennemis aux unités et bâtiments de la colonie sont analysés. Comparez leur chronologie avec celle des pertes au combat, des soins et des bâtiments détruits afin de déterminer quelles attaques ont eu des effets durables.
+[stat damage taken summary]
+Mesurer les dommages subis par la colonie
+[stat damage traded details]
+Dégâts infligés moins dégâts subis. Au-dessus de zéro, la colonie remportait ses combats. Vérifiez également les pertes, car les dégâts peuvent être réparés ou soignés après un combat.
+[stat damage traded summary]
+Comparer les dommages infligés et reçus
+[stat combat deaths details]
+Unités de cette colonie tuées par l'ennemi. Divisez les données pour distinguer les ouvrières, les exploratrices et les guerrières. Utilisez cette ventilation pour déterminer si les combats ont atteint les ouvrières situées à l'arrière du front.
+[stat combat deaths summary]
+Compter les unités tuées au combat
+[stat accuracy details]
+Pourcentage de tirs des tours et exploratrices de la colonie ayant atteint leur cible. À comparer avec les dégâts infligés pour évaluer l'efficacité de ces tirs au combat.
+[stat accuracy summary]
+Vérifiez la fréquence à laquelle les attaques à distance touchent
+[stat training details]
+Visites d'unités dans les écoles, les casernes, les hippodromes et les piscines pour l'apprentissage de nouvelles compétences. Comparer ces acquis aux compétences obtenues afin de déterminer dans quelle mesure la formation a amélioré les unités de la colonie.
+[stat training summary]
+Compter les visites dans les bâtiments de formation
+[stat skills details]
+Niveaux de compétence acquis par les unités de la colonie grâce à l'entraînement. À comparer avec les naissances et les décès pour déterminer si les nouvelles recrues acquéraient suffisamment d'expérience pour remplacer les unités entraînées.
+[stat skills summary]
+Comptez les niveaux de compétence acquis
+[stat growth nearby summary]
+Mesurer la croissance des ressources à proximité des bâtiments
+[stat growth map summary]
+Mesurer la croissance des ressources sur la carte
+[stat stranded details]
+Des unités sont encerclées, sans aucun espace libre pour se déplacer. Cherchez les sorties bloquées ou les espaces entourés de murs et de ressources qui se multiplient lorsque le nombre d'unités augmente.
+[stat stranded summary]
+Trouver les unités piégées par des obstacles
+[stat cleared details]
+Les ressources déplacées par les ouvrières lors du déblaiement des zones pour créer de l'espace sont comparées au calendrier de construction afin de déterminer quand les ouvrières ont dégagé l'espace pour les nouveaux bâtiments ou ouvert des voies d'accès.
+[stat cleared summary]
+Compter les ressources supprimées par le nettoyage
+[stat win probability summary]
+Évaluer les chances de victoire d'une alliance
+[stat prestige details]
+Le prestige de la colonie, acquis grâce aux bâtiments de haut niveau, est déterminé par la construction de bâtiments de prestige. Une partie avec un objectif de prestige se termine lorsque celui-ci est atteint. Consultez les conditions restantes et votre avance sur les colonies rivales.
+[stat prestige summary]
+Suivre le prestige acquis par les bâtiments
+[stat prestige needed summary]
+Vérifiez le prestige encore nécessaire pour gagner
+[stat prestige lead summary]
+Comparez le prestige avec celui du rival le plus proche.
+[stat school levels summary]
+Construction et modernisation des écoles
+[stat worker time summary]
+Découvrez comment les ouvrières passent leur temps
+[stat idle workers summary]
+Mesurer le temps d'inactivité des ouvrières
+[stat work by job summary]
+Comparer les affectations des ouvrières par bâtiment
+[stat haul distance details]
+Distance moyenne à vol d’oiseau, en cases, entre une ouvrière qui récolte des ressources et le bâtiment qu’elle approvisionne. Plus le trajet est long, moins il reste de temps pour récolter.
+[stat haul distance summary]
+Mesurer la distance jusqu'aux sites de rassemblement
+[stat hauling summary]
+Découvrez l'évolution du délai de livraison
+[stat eating time summary]
+Mesurer le temps de travail consacré à la recherche de repas
+[stat inn distance summary]
+Mesurer la distance parcourue par les ouvrières affamées
+[stat warriors summary]
+Repérer et compter les guerrières
+[stat warrior level summary]
+Comparer l'entraînement moyen des guerrières à l'attaque
+[stat warrior duties summary]
+Voir quelles guerrières sont disponibles
+[stat intruders details]
+Combien de guerrières ennemies se trouvaient à moins de 16 cases des bâtiments de la colonie ? Lorsque deux colonies sont proches, chacune compte les défenseurs de l'autre. Vérifiez le territoire environnant avant d'attaquer.
+[stat intruders summary]
+Comptez les guerrières ennemies près de chez vous
+[stat home defence summary]
+Comparez la force des guerrières près de chez vous
+[stat combat death places summary]
+Localiser les pertes relatives à chaque colonie
+[stat ground movement details]
+Unités terrestres vivantes selon un rapport de vitesse approximatif. « Nager 2x » signifie nager deux fois plus vite que courir. Les unités volantes et immobiles sont exclues. Utilisez cette information pour évaluer l'intérêt de l'entraînement à la natation sur les cartes comportant de l'eau.
+[stat ground movement summary]
+Comparer les vitesses de nage et de course à pied
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Le Pays du rift nécessite une carte d'au moins 256 cases sur son côté le plus court.
+[settings Tooltips]
+Infobulles
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Retardé (2,5 s)
+[settings Manual only]
+Manuel uniquement
+[library Hold click for more info]
+Maintenez le clic pour en savoir plus
+[help setting display.tooltips summary]
+Choisissez quand afficher l’aide
+[help setting display.tooltips details]
+Maintenez le clic pour en savoir plus (F1)

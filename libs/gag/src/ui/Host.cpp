@@ -64,7 +64,7 @@ void Host::setBlockedRegions(std::vector<Rect> regions)
 }
 bool Host::inputBlockedAt(Point point) const
 {
-	return bool(popup) || std::any_of(blockedRegions.begin(), blockedRegions.end(),
+	return tooltipOpen() || bool(popup) || std::any_of(blockedRegions.begin(), blockedRegions.end(),
 									  [&](Rect region) { return region.contains(point); });
 }
 bool Host::obscures(Rect visible) const
@@ -324,8 +324,66 @@ void Host::endEditing(bool cancelled)
 		node->blur(*this, cancelled);
 }
 
+namespace
+{
+// Passive text need not have a focus or action key. Keep identity stable across rebuilds.
+std::string helpKey(const Node &node)
+{
+	if (!node.key.empty()) return node.key;
+	return "@" + std::to_string(node.bounds.x) + "," + std::to_string(node.bounds.y) + ":" + node.tooltipText();
+}
+}
+
+Tooltip Host::helpFor(const Node &node) const
+{
+	Tooltip tip{node.tooltipText(), node.help.details};
+	if (!node.enabled() && !node.disabledReason().empty())
+		tip.summary = tip.details = node.disabledReason();
+	if (tip.summary.empty() && !tip.details.empty())
+		tip.summary = tip.details;
+	return tip;
+}
+
+Node *Host::helpAt(Point point) const
+{
+	if (!tree || inputBlockedAt(point)) return nullptr;
+	return tree->hitTest(point, [&](const Node &n) {
+		return !externallyBlockedAt(n, point) && (n.interactive() || !helpFor(n).summary.empty());
+	});
+}
+
+void Host::closeHelp()
+{
+	pinned = {};
+	moreButton = {};
+	tipPage = 0;
+	holdKey.clear();
+	tooltipKey.clear();
+}
+
+void Host::pinHelp(Node &node)
+{
+	auto tip = helpFor(node);
+	if (tip.summary.empty() || externallyBlocked(node)) return;
+	const auto anchor = visibleRect(node);
+	cancelInput();
+	pinned = std::move(tip);
+	tipAnchor = anchor;
+	hoverValid = false;
+}
+
+void Host::checkHold(Uint32 tick)
+{
+	if (holdKey.empty() || Sint32(tick - holdSince) < 600) return;
+	auto *node = helpAt(downPoint);
+	if (node && helpKey(*node) == holdKey && !panning && !scrolling)
+		pinHelp(*node);
+	holdKey.clear();
+}
+
 void Host::cancelInput()
 {
+	closeHelp();
 	touch.cancel();
 	cancelGestures();
 	pressedKey.clear();
@@ -512,8 +570,26 @@ void Host::apply(const std::vector<GAGCore::TouchAction> &actions, Point point, 
 void Host::pointer(PointerPhase phase, Point point, std::uint64_t device, std::uint64_t finger, GAGCore::Ticks time)
 {
 	layoutIfNeeded();
+	if (!holdKey.empty() && (phase == PointerPhase::Move || phase == PointerPhase::Up) &&
+		std::hypot(point.x - downPoint.x, point.y - downPoint.y) >= GAGCore::TouchInput::slop)
+		holdKey.clear();
+	if (phase == PointerPhase::Up && time) checkHold(Uint32(time));
+	if (tooltipOpen())
+	{
+		if (phase == PointerPhase::Down)
+		{
+			if (moreButton.contains(point))
+			{
+				++tipPage;
+				moreButton = {};
+			}
+			else closeHelp();
+		}
+		return;
+	}
 	if (phase == PointerPhase::Down)
 	{
+		holdKey.clear();
 		downPoint = point;
 		panning = false;
 		swallowTap = false;
@@ -546,6 +622,12 @@ void Host::pointer(PointerPhase phase, Point point, std::uint64_t device, std::u
 			pressedKey = node->key;
 			pressedNode = node;
 		}
+		if (!swallowTap && !touch.hasPointers())
+			if (auto *target = helpAt(point); target && !helpFor(*target).summary.empty())
+			{
+				holdKey = helpKey(*target);
+				holdSince = time ? Uint32(time) : lastTick;
+			}
 		auto *scrollNode = scrollableAt(point);
 		panKey = scrollNode ? scrollNode->key : "";
 		apply(touch.down(device, finger, {double(point.x), double(point.y)}, time), point, device);
@@ -568,6 +650,7 @@ void Host::pointer(PointerPhase phase, Point point, std::uint64_t device, std::u
 		apply(touch.move(device, finger, {double(point.x), double(point.y)}, time), point, device);
 	else if (phase == PointerPhase::Up)
 	{
+		holdKey.clear();
 		apply(touch.up(device, finger, {double(point.x), double(point.y)}, time), point, device);
 		settleScroll(time);
 	}
@@ -612,6 +695,7 @@ bool Host::event(const SDL_Event &event)
 	if (touchMouse(event))
 		return true;
 	const GAGCore::Ticks time = (event.common.timestamp / SDL_NS_PER_MS);
+	if (tooltipOpen() && (event.type == SDL_EVENT_MOUSE_WHEEL || GAGCore::scrollGesture(event))) return true;
 	if (auto sample = GAGCore::scrollGesture(event))
 	{
 		if (sample->phase == GAGCore::ScrollGesturePhase::Began && sample->sequence != wheelGestureSequence)
@@ -659,7 +743,11 @@ bool Host::event(const SDL_Event &event)
 	case SDL_EVENT_MOUSE_BUTTON_DOWN:
 	case SDL_EVENT_MOUSE_BUTTON_UP:
 		if (event.button.button != SDL_BUTTON_LEFT)
-			return false;
+		{
+			if (!tooltipOpen()) return false;
+			if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) closeHelp();
+			return true;
+		}
 		hover = {int(event.button.x), int(event.button.y)};
 		hoverValid = true;
 		pointer(event.type == SDL_EVENT_MOUSE_BUTTON_DOWN ? PointerPhase::Down : PointerPhase::Up, hover,
@@ -767,6 +855,22 @@ void Host::moveFocus(int direction)
 
 bool Host::keyDown(const KeyEvent &key)
 {
+	if (tooltipOpen())
+	{
+		if (key.sym == SDLK_ESCAPE || key.sym == SDLK_AC_BACK) closeHelp();
+		else if (!key.repeat && !moreButton.empty() && (key.sym == SDLK_RETURN || key.sym == SDLK_SPACE || key.sym == SDLK_F1))
+		{
+			++tipPage;
+			moreButton = {};
+		}
+		return true;
+	}
+	if (!popup && !key.repeat && key.sym == SDLK_F1 && keyboardFocus)
+		if (auto *node = focusedNode())
+		{
+			pinHelp(*node);
+			if (tooltipOpen()) return true;
+		}
 	if (popup)
 		return popupKey(key);
 	auto *editing = editingKey.empty() ? nullptr : find(editingKey);
@@ -964,6 +1068,7 @@ void Host::update(Uint32 tick)
 {
 	lastTick = tick;
 	layoutIfNeeded();
+	checkHold(tick);
 	if (scrolling && (gestureScrolling || scrolling->axis.isAnimating()))
 	{
 		auto *node = find(scrolling->key);
@@ -992,6 +1097,8 @@ void Host::dismissTooltip(const std::string &key)
 void Host::paint(Canvas &canvas, Uint32 tick)
 {
 	layoutIfNeeded();
+	lastTick = tick;
+	checkHold(tick);
 	if (!tree)
 		return;
 	const auto ctx = context();
@@ -1001,7 +1108,7 @@ void Host::paint(Canvas &canvas, Uint32 tick)
 	frame.editingKey = editingKey;
 	frame.composition = preedit;
 	frame.keyboardFocus = keyboardFocus;
-	frame.hoverValid = hoverValid && !popup;
+	frame.hoverValid = hoverValid && !popup && !tooltipOpen();
 	frame.hover = hover;
 	frame.tick = tick;
 	tree->paint(frame);
@@ -1023,15 +1130,16 @@ void Host::paint(Canvas &canvas, Uint32 tick)
 	Node *tip = nullptr;
 	// No tooltip while content is dragged, coasting or springing back: the
 	// target moves under a still pointer, and the delay restarts once it settles.
-	if (!popup && pressedKey.empty() && !scrolling)
+	const unsigned delay = current.hover ? themeValue.tooltipDelayMs : 600;
+	if (delay && !tooltipOpen() && !popup && holdKey.empty() && pressedKey.empty() && !scrolling)
 	{
 		if (keyboardFocus)
 			tip = focusedNode();
 		else if (current.hover && hoverValid)
-			tip = interactiveAt(hover);
+			tip = helpAt(hover);
 	}
 	const std::string candidate =
-		tip && tip->enabled() && !tip->tooltipText().empty() ? tip->key : "";
+		tip && !helpFor(*tip).summary.empty() ? helpKey(*tip) : "";
 	if (candidate != tooltipSuppressedKey)
 		tooltipSuppressedKey.clear();
 	if (candidate != tooltipKey)
@@ -1039,40 +1147,12 @@ void Host::paint(Canvas &canvas, Uint32 tick)
 		tooltipKey = candidate;
 		tooltipSince = tick;
 	}
-	if (!candidate.empty() && candidate != tooltipSuppressedKey &&
-		Uint32(tick - tooltipSince) >= 600)
-	{
-		const auto &p = themeValue.palette;
-		const Rect area = tooltipArea.empty() ? current.safe : tooltipArea.intersect(current.safe);
-		// Anchor to what is shown of a target partly scrolled out of view.
-		Rect anchor = visibleRect(*tip);
-		if (anchor.empty())
-			anchor = tip->bounds;
-		const int pad = current.pt(8);
-		const int maxWidth = std::max(1, std::min(current.pt(280), area.w) - 2 * pad);
-		const auto text = layoutText(canvas.measurer(), FontRole::Support, tip->tooltipText(),
-									 maxWidth, metricsValue.lineGap);
-		int width = 0;
-		for (const auto &line : text.lines)
-			width = std::max(width, canvas.measurer().width(FontRole::Support, line));
-		const int w = std::min(area.w, width + 2 * pad),
-				  h = std::min(area.h, text.height + 2 * pad);
-		const int x = std::clamp(anchor.x, area.x, area.right() - w);
-		const int proposedY = anchor.bottom() + current.pt(4);
-		const int y = std::clamp(
-			proposedY + h <= area.bottom() ? proposedY : anchor.y - h - current.pt(4),
-			area.y, area.bottom() - h);
-		canvas.pushClip(area);
-		canvas.fillRounded({x, y, w, h}, metricsValue.radius, p.panel);
-		canvas.strokeRect({x, y, w, h}, p.line);
-		int lineY = y + pad;
-		for (const auto &line : text.lines)
-		{
-			canvas.text({x + pad, lineY}, FontRole::Support, line, p.ink);
-			lineY += canvas.measurer().lineHeight(FontRole::Support) + metricsValue.lineGap;
-		}
-		canvas.popClip();
-	}
+	const Rect area = tooltipArea.empty() ? current.safe : tooltipArea.intersect(current.safe);
+	if (tooltipOpen())
+		moreButton = paintTooltip(canvas, themeValue, current, current.safe, tipAnchor, pinned, true, tipPage);
+	else if (!candidate.empty() && candidate != tooltipSuppressedKey && Uint32(tick - tooltipSince) >= delay)
+		paintTooltip(canvas, themeValue, current, area, visibleRect(*tip), helpFor(*tip), false, 0,
+					 !keyboardFocus && !tip->capturesPointer(hover));
 	if (debugOverlay)
 		tree->visit(
 			[&](Node &node)

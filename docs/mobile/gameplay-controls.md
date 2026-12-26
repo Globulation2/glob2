@@ -4,6 +4,17 @@ Inspect colonies, manage work and use flags/zones through the compact gameplay i
 
 ## Gameplay controls
 
+### Read a tooltip
+
+Hold a toolbar button, a top-bar counter or a statistic still for 600 ms to
+read its explanation. Lift your finger to keep reading. Tap **More info** for
+the next part of a long explanation. Tap anywhere else, including on the text,
+to dismiss the tooltip without giving an order.
+
+Existing gestures still take precedence. Holding the minimap opens the larger
+map, and dragging a brush or allocation dial still adjusts it. The Tools button
+explains the minimap gesture.
+
 ### Inspect resources
 
 Tapping a resource in the touch HUD opens an information header with its

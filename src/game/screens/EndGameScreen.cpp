@@ -383,7 +383,8 @@ Element EndGameScreen::metricSidebar(const Presentation &p)
 		options.selected = selectedMetric == index;
 		options.minHeight = 22;
 		options.role = fe::FontRole::Support;
-		options.tooltip = about;
+		options.tooltip = index == OVERVIEW ? fe::tr("[stat overview summary]") : TeamStatChart::summary(gameMetrics[index]);
+		options.tooltipDetails = about;
 		rows.push_back(fe::button("metric/" + std::to_string(index), title, [this, index] { selectMetric(index); }, options));
 	};
 	entry(OVERVIEW, fe::tr("[stat overview]"), fe::tr("[stat overview about]"));
@@ -397,7 +398,7 @@ Element EndGameScreen::metricSidebar(const Presentation &p)
 			rows.push_back(fe::spacer(p.pt(6)));
 			rows.push_back(fe::caption(fe::tr(Stats::groupKey(group))));
 		}
-		entry(int(i), pickerTitle(int(i)), TeamStatChart::about(metrics[i]));
+		entry(int(i), pickerTitle(int(i)), TeamStatChart::details(metrics[i]));
 	}
 	fe::ScrollOptions scroll;
 	scroll.shrinkToContent = false;
@@ -436,7 +437,9 @@ Element EndGameScreen::metricChoices(const Presentation &p)
 		const int selected = int(std::find(indices.begin(), indices.end(), selectedMetric) - indices.begin());
 		fe::ChoiceOptions options;
 		options.help = TeamStatChart::about(*now);
-		controls.push_back(fe::expanded(fe::choice("metric", names, selected, [this, indices](int chosen) { selectMetric(indices[std::size_t(chosen)]); }, options), 2));
+		auto picker = fe::choice("metric", names, selected, [this, indices](int chosen) { selectMetric(indices[std::size_t(chosen)]); }, options);
+		picker->help = {TeamStatChart::summary(*now), TeamStatChart::details(*now)};
+		controls.push_back(fe::expanded(picker, 2));
 	}
 	// Side by side they would each be too narrow for their text on a phone.
 	if (p.dialog.w < p.pt(520))
@@ -552,7 +555,8 @@ Element EndGameScreen::overview(const Presentation &p, bool compact)
 		options.role = fe::FontRole::Support;
 		options.minHeight = 24;
 		const int index = Stats::findMetric(overviewColumns[c].metric);
-		options.tooltip = TeamStatChart::about(Stats::metricById(overviewColumns[c].metric));
+		options.tooltip = TeamStatChart::summary(Stats::metricById(overviewColumns[c].metric));
+		options.tooltipDetails = TeamStatChart::details(Stats::metricById(overviewColumns[c].metric));
 		header.push_back(fe::width(column, fe::button("overview/" + std::to_string(c), fe::tr(overviewColumns[c].key), [this, index] { selectMetric(index); }, options)));
 	}
 	std::vector<Element> rows;

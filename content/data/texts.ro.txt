@@ -7380,5 +7380,1285 @@ Grădini mozaic
 Mărimea plăcii
 [Glacier width]
 Lățimea ghețarului
+[library More info]
+Mai multe detalii
+[library Selected unit]
+Unitatea selectată
+[help building inn summary]
+Hrănește unitățile flămânde la popas
+[help building inn details]
+Lucrătorii aduc aici grâu pentru pregătirea meselor. Construiește popasuri lângă locurile de muncă aglomerate pentru a scurta drumul unităților flămânde. Dacă popasul rămâne gol, verifică lucrătorii repartizați și grâul din apropiere.
+[help building swarm summary]
+Creează unități noi în stup
+[help building swarm details]
+Lucrătorii aduc hrană la stup pentru a crește noi lucrători, exploratori și războinici. Ajustează proporțiile producției pentru a favoriza un tip de unitate. Pe măsură ce colonia crește, păstrează destul grâu pentru popasuri.
+[help building hospital summary]
+Vindecă unități rănite într-un spital
+[help building hospital details]
+Unitățile rănite călătoresc aici pentru a se recupera înainte de a se întoarce la datorie. Plasați spitalele în raza de acțiune a zonelor de luptă și păstrați-le intrările libere, astfel încât războinicii răniți să poată intra.
+[help building racetrack summary]
+Antrenează unități să alerge mai repede
+[help building racetrack details]
+Unitățile se antrenează aici pentru a se deplasa mai repede pe uscat. Lucrătorii mai rapizi petrec mai puțin timp cărând provizii pe hartă, mai ales când resursele sunt departe de clădirile care au nevoie de ele.
+[help building swimmingpool summary]
+Învățați unitățile să înoate
+[help building swimmingpool details]
+Unitățile terestre se antrenează aici pentru a traversa apele. O înot mai bună deschide rute către insule și resurse îndepărtate. Asigurați-vă că unitățile dvs. pot ajunge la bazin pe uscat pentru a începe antrenamentul.
+[help building barracks summary]
+Antrenează războinici pentru luptă
+[help building barracks details]
+Războinicii vizitează cazărmile pentru a-și îmbunătăți abilitățile de luptă. Antrenamentul îi îndepărtează temporar de front, așa că acordați-le noilor recruți timp să se antreneze înainte de a-i trimite în luptă.
+[help building school summary]
+Instruiți lucrătorii pentru a construi și moderniza
+[help building school details]
+Lucrătorii studiază aici pentru a-și îmbunătăți abilitățile de construcție. Dacă o modernizare are materiale, dar nu există lucrători calificați, verificați nivelul școlii dvs. și acordați muncitorilor timp să se instruiască.
+[help building defencetower summary]
+Trage asupra inamicilor din apropiere
+[help building defencetower details]
+Un turn atacă unitățile și clădirile inamice aflate în raza de acțiune. Plasează-l acolo unde inamicii se apropie de colonie și menține lucrătorii disponibili pentru a-i reface muniția în timpul unei lupte.
+[help building explorationflag summary]
+Trimite exploratori să cerceteze o zonă
+[help building explorationflag details]
+Plasează acest steag unde ai nevoie de vizibilitate. Setează câți exploratori să atragi și cât de departe pot călători. Solicitarea unui atac la sol limitează numărul exploratorilor la care pot răspunde.
+[help building warflag summary]
+Adună războinicii în jurul unui steag
+[help building warflag details]
+Plasează un steag de război lângă o clădire amenințată sau o poziție inamică. Alege câți războinici să atragi, apoi ajustează raza pentru a-i concentra sau a acoperi mai mult teren.
+[help building clearingflag summary]
+Ștergeți resursele selectate din jurul unui steag
+[help building clearingflag details]
+Alegeți ce resurse ar trebui să elimine lucrătorii din raza steagului. Folosiți o rază mică în apropierea proviziilor valoroase, astfel încât lucrătorii să curețe șantierul, lăsând în același timp resursele din apropiere intacte.
+[help building stonewall summary]
+Blocați rutele de acces la sol cu ziduri
+[help building stonewall details]
+Construiește un zid pentru a redirecționa unitățile terestre sau pentru a îngusta accesul la colonia ta. Lasă spații libere pentru propriii lucrători și verifică dacă intrările în clădirile din apropiere rămân accesibile.
+[help building market summary]
+Schimb de bunuri cu alte colonii
+[help building market details]
+Piețele permit coloniilor să facă schimb de fructe. Verifică ce are colonia ta disponibil și de ce are nevoie înainte de a face schimb. Materialele pe care le poate gestiona o piață depind de regulile de potrivire.
+[help unit worker summary]
+Adună provizii și construiește clădiri
+[help unit worker details]
+Lucrătorii aleg locuri de muncă din cererile și semnalizările clădirilor. Dacă o sarcină este în așteptare, verificați ruta, abilitățile necesare și sarcinile concurente înainte de a solicita stupului mai mulți lucrători.
+[help unit warrior summary]
+Apără teritoriul și atacă inamicii
+[help unit warrior details]
+Războinicii luptă împotriva inamicilor din apropiere și răspund la steagurile de război. Verifică antrenamentul de atac și starea de sănătate înainte de a-i trimite. Războinicii răniți pot părăsi frontul pentru a cere tratament.
+[help unit explorer summary]
+Cercetați terenul din aer
+[help unit explorer details]
+Exploratorii zboară peste obstacole pentru a descoperi harta. Plasează un steag de explorare pentru a-i ține aproape de o anumită zonă. Verifică-le abilitățile înainte de a solicita exploratori cu atac la sol.
+[help unit summary]
+Inspectarea activității curente a unei unități
+[help unit details]
+Verifică sănătatea, hrana și sarcina curentă a unității pentru a vedea de ce a părăsit locul de muncă. Unitățile își aleg propriile sarcini în funcție de solicitările de construcție și de steaguri.
+[help resources summary]
+Verificați aprovizionarea locală rămasă
+[help resources details]
+Fiecare material arată cât a mai rămas și cât poate conține placa. Un semn infinit înseamnă că adunarea nu îl epuizează. Verificați proviziile din apropiere înainte de a extinde producția.
+[help counter worker-count summary]
+Balanța și numărul total de lucrători
+[help counter worker-count details]
+Primul număr reprezintă lucrătorii liberi minus lucrătorii încă necesari. Un număr negativ înseamnă că locurile de muncă sunt în așteptare. Al doilea număr numără toți lucrătorii în viață.
+[help counter explorer-count summary]
+Exploratori disponibili și total
+[help counter explorer-count details]
+Primul număr numără exploratorii disponibili. Al doilea include exploratorii deja alocați. Dacă nu există niciunul liber, reduceți solicitările la alte steaguri sau creșteți producția de exploratori la un roi.
+[help counter warrior-count summary]
+Războinici disponibili și total
+[help counter warrior-count details]
+Primul număr numără războinicii disponibili. Al doilea numără toți războinicii în viață. Verificați steagurile de război existente și unitățile rănite înainte de a solicita întăriri pentru un nou front.
+[help counter prestige summary]
+Urmărește prestigiul din clădiri avansate
+[help counter prestige details]
+Clădirile tale cele mai avansate câștigă prestigiu. Într-un meci cu un obiectiv de prestigiu, compară-ți scorul cu cel al celorlalte colonii și verifică cerințele rămase în Statistici.
+[help counter win-chance summary]
+Estimați-vă șansele de câștig
+[help counter win-chance details]
+Acest procent estimează rezultatul probabil din statisticile înregistrate ale meciului. Modelul nu poate vedea planurile dvs. sau fiecare avantaj tactic. Observați cum se schimbă estimarea pe măsură ce meciul evoluează.
+[help counter converted-in summary]
+Numără unitățile care se alătură coloniei tale
+[help counter converted-in details]
+Aceste unități și-au schimbat loialitatea față de colonia ta. Mesele mai bune pot atrage unități din alte colonii. Compară acest număr cu plecările pentru a vedea dacă conversiile îți cresc populația.
+[help counter converted-out summary]
+Numără unitățile care părăsesc colonia ta
+[help counter converted-out details]
+Aceste unități s-au mutat în altă colonie. Dacă plecările continuă să crească, verifică dacă hanurile tale au mâncare, dacă unitățile pot ajunge la ele și ce fructe oferă alte colonii.
+[help counter converted-pair summary]
+Comparați unitățile câștigate și pierdute
+[help counter converted-pair details]
+Cele două numărători arată unități care se alătură și pleacă prin conversie. Mesele mai bune pot convinge unitățile să schimbe tabăra. Verificați-vă hanurile și proviziile de fructe dacă plecările depășesc sosirile.
+[help counter rate summary]
+Verificați pașii de simulare pe secundă
+[help counter rate details]
+Aceasta arată câți pași procesează jocul în fiecare secundă. Dacă rata scade, unitățile și construcția progresează mai lent, chiar și atunci când ecranul arată încă neted.
+[help counter population summary]
+Numără toate unitățile de locuit
+[help counter population details]
+Acest total include lucrători, războinici și exploratori. Compară-l cu numărul celor care caută hrană pentru a vedea dacă hanurile tale pot ține pasul cu o colonie în creștere.
+[help counter buildings summary]
+Numără clădirile din colonia ta
+[help counter buildings details]
+Folosește acest total pentru a urmări dimensiunea așezării tale. Deschide Statisticile pentru o defalcare în funcție de tipul clădirii și pentru a vedea cum au modificat-o construcțiile și pierderile.
+[help counter food summary]
+Comparați stocurile de alimente cu capacitatea
+[help counter food details]
+Primul număr arată alimentele depozitate, iar al doilea arată cât încăpea. Dacă stocurile rămân scăzute în timp ce unitățile suferă de foame, verificați proviziile de grâu și rutele de livrare.
+[help counter hungry summary]
+Numără unitățile care au nevoie de hrană
+[help counter hungry details]
+Unitățile flămânde își părăsesc sarcinile pentru a găsi mâncare. Dacă acest număr rămâne mare, verifică dacă hanurile tale sunt accesibile, dacă ai loc și dacă primești suficient grâu.
+[help counter hurt summary]
+Numără unitățile care necesită tratament
+[help counter hurt details]
+Unitățile rănite își pot abandona sarcinile pentru a se recupera. Un număr tot mai mare de răniți în timpul luptei este un motiv pentru a verifica capacitatea spitalului și ruta de întoarcere de pe front.
+[help counter attack summary]
+Estimează puterea de luptă a războinicilor tăi
+[help counter attack details]
+Acest scor combină intensitatea și viteza cu care luptă războinicii tăi. Compară-l cu numărul de războinici pentru a vedea cum contribuie antrenamentul la puterea de luptă a coloniei tale.
+[help counter defence summary]
+Estimați puterea de foc a turnurilor dvs.
+[help counter defence details]
+Acest scor combină puterea de foc a turnurilor tale de apărare. Verifică și pozițiile și muniția lor, deoarece chiar și turnurile puternice pot proteja doar țintele aflate în raza de acțiune.
+[help speed summary]
+Schimbați viteza de simulare
+[help speed details]
+Alege cât de repede avansează meciul. Încetinește pentru a plasa mai multe comenzi în timpul unei lupte sau accelerează în timp ce lucrătorii construiesc. Vitezele mai mari lasă mai puțin timp de reacție.
+[help menu summary]
+Deschide meniul de potrivire
+[help menu details]
+Reveniți la joc, modificați setările sau părăsiți meciul de aici. Opțiunile disponibile depind de jocul dvs.: jucați local, online sau vizionați o reluare.
+[help objectives summary]
+Verificați obiectivele scenariului
+[help objectives details]
+Revizuiți ce vă cere scenariul să realizați. Dacă următorul pas este neclar, comparați obiectivele cu cele mai recente instrucțiuni și verificați care obiective au rămas neterminate.
+[help alliance summary]
+Examinați aliații și informațiile partajate
+[help alliance details]
+Verifică-ți relația cu alte echipe și ce informații partajezi. Verifică setările de vedere și chat înainte de a coordona un atac sau de a împărtăși detalii despre colonia ta.
+[help buildings summary]
+Alegeți o clădire pe care să o amplasați
+[help buildings details]
+Selectați o clădire, apoi alegeți un loc liber pe hartă. Verificați resursele din apropiere și lăsați o rută pentru ca lucrătorii să ajungă la șantier cu materiale.
+[help flags summary]
+Unități direcționate și zone de marcare
+[help flags details]
+Plasați steaguri pentru a atrage unități într-o anumită locație sau pictați zone pentru a le ghida comportamentul. Selectați un steag existent pentru a-i schimba atribuțiile și raza de acțiune.
+[help statistics summary]
+Comparați statisticile coloniilor în timp
+[help statistics details]
+Alegeți o măsurătoare pentru a vedea cum s-a schimbat colonia dumneavoastră. Comparați tendințele conexe, cum ar fi populația și resursele alimentare, pentru a afla când a început o penurie.
+[help graphs summary]
+Vizualizați tendințele și suprapunerile hărților
+[help graphs details]
+Inspectează starea coloniei și activează o suprapunere a hărții pentru a localiza problemele. De exemplu, folosește suprapunerea hărții despre foame pentru a găsi unități departe de hrană.
+[help tools summary]
+Instrumente și statistici pentru hărți deschise
+[help tools details]
+Alegeți o suprapunere pentru a evidenția problemele, a inspecta statisticile coloniei sau a revizui mesajele. Țineți apăsată minimapa pentru a o mări atunci când aveți nevoie de o vedere mai largă a acțiunii.
+[help event summary]
+Găsește acest eveniment pe hartă
+[help event details]
+Selectați o notificare pentru a muta camera la locația evenimentului. Evenimentele repetate pot apărea împreună, așa că verificați numărul de alerte atunci când apar mai multe simultan.
+[help minimap summary]
+Mută camera pe hartă
+[help minimap details]
+Selectează o locație pe minimap pentru a o vizualiza. Folosește prezentarea generală pentru a trece de la colonie la unitățile îndepărtate fără a trage pe întreaga hartă.
+[help zoom summary]
+Schimbați scara hărții
+[help zoom details]
+Micșorați imaginea pentru a urmări mișcarea pe mai multe fronturi. Măriți imaginea pentru a inspecta intrarea unei clădiri aglomerate sau pentru a plasa un steag precis printre unitățile și resursele din apropiere.
+[help fit summary]
+Comutare între prezentare generală și dimensiunea reală
+[help fit details]
+Încadrați întreaga hartă în spațiul disponibil pentru a vedea coloniile îndepărtate împreună. Reveniți la scara normală pentru a inspecta clădirile și unitățile individuale.
+[help workers summary]
+Setați numărul de unități solicitat
+[help workers details]
+Ajustați câte unități ar trebui să funcționeze aici. Numărul atribuit poate fi mai mic cât timp unitățile sunt ocupate, în deplasare sau nu sunt disponibile. Reduceți ținta pentru a elibera unități pentru alte sarcini.
+[help priority summary]
+Alegeți care locuri de muncă atrag mai întâi lucrătorii
+[help priority details]
+Prioritatea mai mare oferă acestei clădiri preferință atunci când mai multe locuri de muncă concurează pentru lucrători. Crește-o pentru provizii urgente sau construcții, apoi scade-o odată ce penuria trece.
+[help range summary]
+Setați raza de lucru a steagului
+[help range details]
+Raza limitează cât de departe se pot deplasa unitățile alocate față de steag. Restrângeți-o pentru a concentra acțiunea într-un singur punct sau lărgiți-o pentru a acoperi țintele din apropiere.
+[help production summary]
+Ajustați combinația de unități noi
+[help production details]
+Fiecare număr reprezintă o parte din producția stupului. Dacă se acordă lucrători de două ori mai mulți decât războinici, se favorizează doi lucrători pentru fiecare războinic. Setează o parte la zero pentru a exclude acel tip.
+[help clear summary]
+Alegeți ce resurse să eliminați
+[help clear details]
+Lucrătorii desemnați acestui steag îndepărtează materialele selectate din raza sa. Lasă materialele valoroase nebifate dacă trebuie să depășești un singur tip de obstacol.
+[help level summary]
+Necesită un nivel minim de pregătire
+[help level details]
+Doar unitățile cu cel puțin acest nivel de antrenament pot răspunde la steag. Reduceți cerința dacă sunt prea puține unități calificate sau antrenați mai multe unități înainte de a o ridica.
+[help bombing summary]
+Alegeți ce exploratori pot răspunde
+[help bombing details]
+Permiteți oricărui explorator să efectueze recunoaștere sau solicitați exploratori capabili să atace ținte terestre. Dacă steagul nu atrage pe nimeni, verificați dacă vreun explorator disponibil îndeplinește cerința.
+[help construction summary]
+Gestionați reparațiile și modernizările
+[help construction details]
+Reparați daunele sau îmbunătățiți o clădire atunci când acțiunea este disponibilă. Verificați spațiul înconjurător, abilitățile muncitorilor și materialele dacă lucrările se opresc. O anulare pune capăt proiectului curent.
+[help destroy summary]
+Gestionați eliminarea acestei structuri
+[help destroy details]
+Demolarea elimină această clădire sau steag și eliberează unitățile sale atribuite. Verifică mai întâi ce depinde de acesta. În timp ce eliminarea este în așteptare, acțiunea de anulare oprește demolarea.
+[help cancel summary]
+Anulați acțiunea în așteptare
+[help cancel details]
+Renunță la această alegere în așteptare și revino la comenzile anterioare. Poți revizui harta sau ajusta planul înainte de a relua aceeași acțiune.
+[help confirm summary]
+Plasați previzualizarea pe hartă
+[help confirm details]
+Verificați poziția și amprenta previzualizării înainte de confirmare. Dacă amplasarea este blocată, mutați-o pe un teren liber și lăsați spațiu pentru apropierea unităților.
+[help placement summary]
+Alegeți unde să construiți
+[help placement details]
+Mută previzualizarea pe un teren liber pentru a verifica unde se va potrivi structura. Prevede rutele către resurse și clădirile din apropiere înainte de a te angaja la locație.
+[help zone 0 summary]
+Unitățile de la sol de marcare ar trebui să evite
+[help zone 0 details]
+Pictează teren interzis de-a lungul unui traseu periculos sau a unei zone pe care vrei să o păstrezi liberă. Lasă o cale de acces în jurul acestuia, astfel încât lucrătorii să poată ajunge în continuare la provizii.
+[help zone 1 summary]
+Marchează teritoriul pentru ca războinicii să-l păzească
+[help zone 1 details]
+Pictează căile de acces pe care vrei ca războinicii să le protejeze. Începe cu intrările și rutele aglomerate din apropierea coloniei tale, apoi ajustează zona pe măsură ce așezarea crește.
+[help zone 2 summary]
+Marcați resursele pentru curățare
+[help zone 2 details]
+Pictează peste resursele care blochează o cale sau un șantier. Lucrătorii curăță zona marcată, așa că ține pensula departe de materialele pe care vrei să le păstrezi.
+[help zone 3 summary]
+Marcați terenul pentru agricultură
+[help zone 3 details]
+Pictează zona în care vrei ca lucrătorii să cultive. Păstrează-o lângă colonie și lasă rute libere către clădirile învecinate, astfel încât lucrătorii să poată ajunge la ea.
+[help brush summary]
+Ajustați modul în care pictați teritoriul
+[help brush details]
+Alegeți o dimensiune a pensulei și pictați sau ștergeți marcajele trăgând peste hartă. Folosiți o pensulă mică lângă intrări pentru a menține deschise rutele importante.
+[help pan summary]
+Mută harta în timp ce pictezi
+[help pan details]
+Activați modul panoramare pentru a trage harta fără a modifica zona marcată. Dezactivați-l din nou când următoarea parte a limitei este vizibilă.
+[help undo summary]
+Inversați ultima tușă de pensulă
+[help undo details]
+Anulează cea mai recentă contur dacă a depășit o limită sau a acoperit prea mult teren. Încearcă o pensulă mai mică atunci când revopsești în apropierea clădirilor sau a cărărilor.
+[help done summary]
+Finalizați marcarea acestei zone
+[help done details]
+Lăsați pensula și reveniți la paletă. Marcajele pe care le-ați pictat rămân pe hartă. Selectați din nou instrumentul de zonă pentru a le extinde sau a le șterge.
+[help normal summary]
+Ascunde suprapunerea hărții active
+[help normal details]
+Reveniți la culorile obișnuite ale hărții după verificarea unei probleme. Ascunderea suprapunerii menține ordinele la locul lor și face culorile terenului și ale unităților mai ușor de văzut.
+[help starving summary]
+Localizează unitățile flămânde pe hartă
+[help starving details]
+Căutați grupuri de unități flămânde. Dacă aceeași zonă rămâne evidențiată, verificați rutele către cele mai apropiate popasuri, mâncarea pe care o au în stoc și spațiul disponibil.
+[help damaged summary]
+Localizează unitățile rănite pe hartă
+[help damaged details]
+Caută grupuri de unități rănite în jurul unei lupte. Verifică dacă pot ajunge la un spital și dacă este nevoie de mai multă capacitate de tratament în apropierea acelei părți a hărții.
+[help defense summary]
+Inspectați acoperirea defensivă locală
+[help defense details]
+Evidențiază zonele apărate pentru a căuta breșe în jurul coloniei tale. Compară acoperirea cu căile pe care le pot urma inamicii înainte de a decide unde să construiești un alt turn.
+[help fertility summary]
+Găsește teren fertil pe hartă
+[help fertility details]
+Folosește umbrirea pentru a compara condițiile de creștere pe hartă. Verifică resursele din apropiere și distanța pe care trebuie să o parcurgă lucrătorii înainte de a decide unde să-ți extinzi colonia.
+[help bars summary]
+Arată sănătatea și rezervele alimentare
+[help bars details]
+Afișează bare lângă unități pentru a identifica rănile și foamea în timp ce urmărești acțiunea. Ascunde-le din nou atunci când grupurile aglomerate fac terenul de dedesubt dificil de văzut.
+[help history summary]
+Citește mesajele anterioare ale meciurilor
+[help history details]
+Revizuiește notificările din chat și joc pe care le-ai ratat în timp ce căutai în altă parte. Verifică cele mai recente intrări pentru solicitări de la aliați sau alerte despre evenimentele din colonia ta.
+[help mark summary]
+Indică o locație aliaților
+[help mark details]
+Alege un loc pe hartă pentru a atrage atenția aliaților asupra lui. Folosește chat-ul pentru a explica dacă ai nevoie de întăriri sau ai observat o amenințare.
+[help chat summary]
+Scrie un mesaj pentru alți jucători
+[help chat details]
+Deschide câmpul de mesaje pentru a te coordona cu alți jucători. Verifică cine poate primi mesajele tale înainte de a partaja un punct de adunare sau detalii despre colonia ta.
+[help replay play summary]
+Reluați redarea normală în reluare
+[help replay play details]
+Continuă să urmărești meciul înregistrat la viteză normală. Urmărește acțiunea așa cum s-a desfășurat și întrerupe din nou jocul când dorești să inspecți o anumită decizie.
+[help replay pause summary]
+Întrerupe meciul înregistrat
+[help replay pause details]
+Oprește redarea în momentul curent pentru a putea inspecta pozițiile sau compara echipele. Folosește Redare când ești gata să urmărești din nou acțiunea.
+[help replay fast-forward summary]
+Urmărește reluarea mai repede
+[help replay fast-forward details]
+Parcurge rapid porțiunile liniștite ale înregistrării pentru a ajunge la o bătălie sau la o expansiune. Revino la redarea normală atunci când vrei să urmărești îndeaproape mișcările individuale.
+[help progress summary]
+Verificați progresul prin reluare
+[help progress details]
+Comparați poziția curentă cu durata înregistrării. Folosiți comenzile de redare pentru a încetini în timpul evenimentelor cheie sau pentru a parcurge mai rapid perioadele liniștite.
+[help spectator summary]
+Alege ce să urmărești
+[help spectator details]
+Selectează o echipă pe care să o urmărești și decide ce părți ale hărții să dezvălui. Schimbă vizibilitatea steagurilor și a zonelor pentru a inspecta ordinele din spatele mișcării unităților.
+[help spectator fog summary]
+Arată limitele vederii
+[help spectator fog details]
+Activează ceața pentru a vedea unde echipa aleasă are lipsă de informații. Dezactivează-o pentru o imagine mai amplă a mișcărilor și amenințărilor inamice din afara câmpului vizual al acelei echipe.
+[help spectator vision summary]
+Combinați câmpurile de vedere ale echipelor
+[help spectator vision details]
+Arătați ce pot vedea toate echipele împreună. Reveniți la o singură echipă pentru a verifica ce știa aceasta când unitățile sale s-au mișcat sau un adversar s-a apropiat.
+[help spectator areas summary]
+Afișați zonele marcate pe hartă
+[help spectator areas details]
+Dezvăluie ordinele pictate pentru a înțelege de ce unitățile evită anumite rute sau se concentrează pe curățarea și paza unei zone. Ascunde marcajele pentru o vizibilitate neobstrucționată.
+[help spectator flags summary]
+Afișați steagurile pe hartă
+[help spectator flags details]
+Afișează steaguri pentru a vedea unde și-au direcționat echipele unitățile. Ascunde-le din nou pentru a urmări mișcarea printr-o parte aglomerată a hărții fără a acoperi terenul.
+[help team summary]
+Urmăriți perspectiva acestei echipe
+[help team details]
+Alege colonia ale cărei informații vrei să le inspectezi. Cu ceața activată și vederea combinată dezactivată, poți urmări meciul folosind câmpul vizual al acelei echipe.
+[help message summary]
+Instrucțiuni de scenariu extinse sau pliate
+[help message details]
+Deschideți mesajul complet pentru a revedea instrucțiunile actuale. Îndoiți-l atunci când aveți nevoie de mai mult spațiu pentru a vedea harta în timp ce efectuați sarcina.
+[help continue summary]
+Treceți de aceste instrucțiuni
+[help continue details]
+Termină de citit mesajul curent înainte de a continua. Scenariul poate avansa după ce îl confirmi, așa că acordă-ți un moment pentru a verifica orice locații sau obiective pe care le menționează.
+[help close summary]
+Închideți acest panou
+[help close details]
+Reveniți la hartă după ce ați examinat informațiile de aici. Închiderea panoului lasă ordinele existente neschimbate, astfel încât unitățile pot continua sarcinile pe care le-ați atribuit.
+[help custom summary]
+Configurează o potrivire personalizată
+[help custom details]
+Alege o hartă, adaugă adversari și ajustează regulile înainte de începerea jocului. Începe cu o hartă mică și un singur adversar pentru a încerca o nouă strategie.
+[help campaign summary]
+Joacă o serie de misiuni
+[help campaign details]
+Alege o campanie și deschide o misiune disponibilă pentru a-i vedea obiectivele. Revino aici după o victorie pentru a-ți verifica progresul și a alege următoarea provocare.
+[help load summary]
+Reluarea unui joc salvat
+[help load details]
+Alege o potrivire salvată pentru a continua din momentul în care a fost înregistrată. Verifică harta și numele salvat înainte de încărcare, astfel încât să te întorci la colonia dorită.
+[help tutorial summary]
+Învață să gestionezi o colonie
+[help tutorial details]
+Lucrează prin lecții ghidate despre construirea, hrănirea unităților și darea de comenzi. Urmărește obiectivul curent de pe hartă și folosește indiciile lecției ori de câte ori te blochezi.
+[help online summary]
+Joacă pe internet
+[help online details]
+Deschide lobby-ul online pentru a găsi alți jucători și a te alătura unui meci. Verifică harta, echipele și regulile meciului în cameră înainte de a te marca ca pregătit.
+[help lan summary]
+Redați pe o rețea locală
+[help lan details]
+Găzduiește o partidă sau alătură-te uneia în aceeași rețea locală. Dacă partida unui prieten nu apare, verifică dacă ambele dispozitive sunt conectate la aceeași rețea.
+[help settings summary]
+Adaptează jocul la dispozitivul tău
+[help settings details]
+Schimbați aspectul, dimensiunea textului, grafica, sunetul și comenzile. Încercați o dimensiune mai mare a textului pentru etichetele greu de citit sau un aspect tactil pentru ținte mai mari pe un ecran mic.
+[help editor summary]
+Crearea sau modificarea unei hărți
+[help editor details]
+Începeți o hartă nouă sau deschideți una existentă pentru a modela terenul, a plasa resurse și a aranja pozițiile de pornire. Salvați o copie separată înainte de a experimenta cu o hartă preferată.
+[help credits summary]
+Faceți cunoștință cu oamenii din spatele Globulation 2
+[help credits details]
+Răsfoiți creditele persoanelor care au contribuit la joc, de la programare și grafică la muzică și traduceri. Reveniți la meniul principal când terminați.
+[help quit summary]
+Închide Globulația 2
+[help quit details]
+Ieși din joc când ai terminat. Pentru a continua o colonie anterioară data viitoare, deschide ecranul de încărcare și alege salvarea pe care dorești să o reiei.
+[help report summary]
+Raportează o problemă cu jocul
+[help report details]
+Descrieți ce s-a întâmplat, ce vă așteptați și pașii care au dus la problemă. Includeți aspectul și dispozitivul pe care l-ați folosit dacă o comandă a fost greu de accesat.
+[help more summary]
+Găsiți opțiuni suplimentare de meniu
+[help more details]
+Deschide restul meniului principal pentru modalități suplimentare de joc, instrumente de editare și linkuri către comunitate. Revino la prima pagină pentru opțiunile principale de joc.
+[help save summary]
+Salvează meciul curent
+[help save details]
+Stochează o copie a meciului în acest moment, ca să poți reveni mai târziu. Alege un nume distinct pentru a păstra disponibilă și o salvare anterioară.
+[help load replay summary]
+Deschide o partidă înregistrată
+[help load replay details]
+Alege o reluare pentru a urmări desfășurarea meciului de la început. Folosește comenzile de redare pentru a întrerupe o decizie sau pentru a trece peste perioadele liniștite.
+[help options summary]
+Ajustați opțiunile în timpul jocului
+[help options details]
+Deschide opțiunile de joc pentru a schimba preferințele în timp ce joci. Folosește ecranul complet de setări pentru mai multe opțiuni despre grafică, aspect și modul în care controlezi jocul.
+[help telemetry summary]
+Inspectați deciziile jucătorilor de pe calculator
+[help telemetry details]
+Revizuiește informațiile despre ce fac jucătorii de pe calculator. Compară prioritățile lor cu clădirile și unitățile de pe hartă pentru a înțelege de ce au ales o anumită acțiune.
+[help hive summary]
+Dă ordine comandantului
+[help hive details]
+Descrieți o sarcină pentru colonia dvs. sau revizuiți ordinele permanente existente. Puteți întrerupe sau anula ordinele permanente individual și puteți modifica comenzile rapide ale comandantului în Controale.
+[help pause summary]
+Întrerupeți sau reluați acțiunea
+[help pause details]
+Oprește acțiunea pentru a analiza situația sau reia-o când ești gata. Într-o potrivire în rețea, verifică pauzele disponibile înainte de a te baza pe o pauză.
+[help restart summary]
+Începeți din nou această lecție
+[help restart details]
+Reveniți la începutul lecției curente pentru a repeta instrucțiunile acesteia și a exersa din nou pașii. Progresul din încercarea curentă se va pierde.
+[help leave summary]
+Părăsește meciul curent
+[help leave details]
+Citește confirmarea înainte de a pleca. Salvează mai întâi un joc local dacă vrei să continui mai târziu. Alți jucători pot continua să joace după ce părăsești un meci online.
+[help return summary]
+Reveniți la hartă
+[help return details]
+Închide meniul meciului și revino la jocul curent sau la reluare. Verifică indicatorul de pauză dacă te așteptai ca jocul să continue și nimic nu se mișcă.
+[help share A summary]
+Stabilește-ți alianța cu această echipă
+[help share A details]
+Alege dacă colonia ta tratează această echipă ca pe un aliat. Verifică intențiile celeilalte echipe înainte de a te baza pe cooperare și examinează opțiunile separate de viziune și chat.
+[help share V summary]
+Împărtășește viziunea asupra hărții cu această echipă
+[help share V details]
+Permite acestei echipe să vadă ceea ce poate vedea colonia ta. Viziunea comună ajută la coordonarea atacurilor și a apărării, dar poate dezvălui și pozițiile unităților tale.
+[help share fV summary]
+Distribuiți informații despre alimente cu această echipă
+[help share fV details]
+Arătați acestei echipe că vă puteți vedea facilitățile alimentare, astfel încât unitățile lor să poată găsi locuri de mâncare. Verificați-vă proviziile de grâu înainte de a pune mesele la dispoziția mai multor vizitatori.
+[help share mV summary]
+Distribuiți informații de piață cu această echipă
+[help share mV details]
+Permiteți acestei echipe să vă vadă piețele pentru a vă ajuta să aranjați schimburile. Verificați ce bunuri doriți să comercializați și dacă lucrătorii pot ajunge la piețele implicate.
+[help share C summary]
+Include această echipă în chat
+[help share C details]
+Alege dacă această echipă primește mesajele tale. Verifică echipele selectate înainte de a trimite planuri pentru un atac sau de a cere aliaților să apere o anumită locație.
+[help setting graphics.artwork summary]
+Alegeți nivelul de detaliu al lucrării de artă
+[help setting graphics.artwork details]
+Grafica cu rezoluție mai mare arată mai multe detalii atunci când măriți imaginea. Alegeți grafica originală pentru a reduce încărcarea dispozitivului. Modificarea se aplică data viitoare când deschideți un joc sau un editor.
+[help setting graphics.artwork.keep summary]
+Păstrați opera de artă originală
+[help setting graphics.artwork.keep details]
+Folosește sprite-urile originale pentru jocurile viitoare în loc să încerci automat detalii mai mari. Alege această opțiune dacă jocul a devenit mai fluid după trecerea la grafica originală.
+[help setting display.mode summary]
+Comutare între fereastră și ecran complet
+[help setting display.mode details]
+Folosește o fereastră pentru a menține vizibile alte aplicații sau umple ecranul pentru a oferi hărții mai mult spațiu. Ajustează scara interfeței separat dacă comenzile par prea mici.
+[help setting display.uiscale summary]
+Redimensionează întreaga interfață
+[help setting display.uiscale details]
+Măriți scara pentru a face comenzile mai ușor de citit și de selectat. Scarile mai mici lasă mai mult spațiu pentru hartă. Folosiți Dimensiunea textului doar pentru a mări literele.
+[help setting graphics.skins summary]
+Afișează aspectul personalizat al coloniilor
+[help setting graphics.skins details]
+Afișează skin-urile coloniilor pe care jucătorii le-au ales pentru unitățile și clădirile lor. Dezactivează această opțiune pe dispozitiv pentru a utiliza grafica clasică familiară și culorile echipelor.
+[help setting graphics.clouds summary]
+Afișează nori peste hartă
+[help setting graphics.clouds details]
+Desenează nori deasupra terenului. Dezactivează-i pentru o vedere mai clară a unităților mici și a resurselor. Umbrele norilor au propriile setări dacă vrei să le păstrezi.
+[help setting graphics.shadows summary]
+Afișează umbrele norilor pe teren
+[help setting graphics.shadows details]
+Afișați zone de umbră pe sol pe măsură ce norii trec deasupra. Puteți ascunde aceste umbre independent dacă acestea fac culorile hărții sau suprapunerile mai greu de citit.
+[help setting graphics.particles summary]
+Afișează efectele fumului și ale clădirilor
+[help setting graphics.particles details]
+Afișați efecte minore, cum ar fi fumul în jurul clădirilor. Dezactivați-le pentru a reduce dezordinea vizuală în așezările mari sau dacă afișajul încetinește în apropierea clădirilor aglomerate.
+[help setting graphics.magic summary]
+Alege cum arată vrăjile
+[help setting graphics.magic details]
+Efectele complete animă magia în timpul luptei. Alege efecte simple dacă animația distrage atenția sau face luptele mai greu de urmărit. Poți totuși să vezi când are loc o vrajă.
+[help setting graphics.torus summary]
+Comutare automată la o vizualizare torus
+[help setting graphics.torus details]
+Harta se înfășoară la margini. Această vizualizare ajută la afișarea modului în care laturile opuse se conectează pe măsură ce micșorați imaginea. Randerul trebuie să o accepte pentru ca alegerea să aibă efect.
+[help setting display.menutheme summary]
+Schimbați culorile meniului și ale lobby-ului
+[help setting display.menutheme details]
+Alege culorile și fundalul folosite în meniuri, camere multiplayer și rezultate. Încearcă o altă temă dacă etichetele se îmbină cu fundalul. Dialogurile de potrivire au o temă separată.
+[help setting display.gametheme summary]
+Schimbă culorile în timpul jocului
+[help setting display.gametheme details]
+Alege culorile folosite pentru dialoguri și comenzi tactile în meciuri și în editor. Încearcă o temă care iese în evidență pe terenul pe care joci cel mai des.
+[help setting graphics.panels summary]
+Alegeți panouri solide sau translucide
+[help setting graphics.panels details]
+Panourile translucide vă permit să vedeți o parte din hartă în spatele comenzilor. Alegeți panouri opace dacă unitățile în mișcare sau terenul cu modele îngreunează citirea textului.
+[help setting display.textsize summary]
+Măriți textul independent de zoom-ul hărții
+[help setting display.textsize details]
+Măriți dimensiunea literelor în întreaga interfață. Textul mai mare se poate încadra pe mai multe rânduri, așa că este posibil să fie nevoie să derulați unele panouri. Harta rămâne la aceeași scară.
+[help setting display.presentation summary]
+Alegeți aspectul interfeței
+[help setting display.presentation details]
+Alegeți un aspect potrivit ecranului și metodei de introducere a datelor. Aspectele telefonului mențin acțiunile frecvente la îndemână, în timp ce ecranele mai mari pot lăsa mai multe comenzi vizibile alături de hartă.
+[help setting graphics.fps summary]
+Setați rata de cadre țintă
+[help setting graphics.fps details]
+Ratele de cadre mai mari pot face derularea și animația mai fluide, dar consumă mai multă energie. Coborâți ținta pentru a economisi bateria. Viteza jocului controlează cât de repede avansează meciul.
+[help setting graphics.paths summary]
+Schimbați aspectul liniilor de cale
+[help setting graphics.paths details]
+Liniile continue ies în evidență pe terenul aglomerat. Liniile translucide lasă o parte mai mare a hărții vizibilă dedesubt, ceea ce poate fi util atunci când mai multe rute traversează aceeași zonă.
+[help setting graphics.indicators summary]
+Netezirea marginilor barelor de progres
+[help setting graphics.indicators details]
+Atenuează marginile mobile pe măsură ce indicatorii se umplu sau se golesc. Dezactivează netezirea dacă preferi margini mai clare atunci când verifici mai multe bare mici la o rezoluție redusă a ecranului.
+[help setting graphics.animation summary]
+Animarea graficii decorative a interfeței
+[help setting graphics.animation details]
+Permite mișcarea în elementele decorative, cum ar fi ilustrațiile victoriei. Dezactivează această opțiune pentru o imagine statică după un meci. Mișcarea redusă poate, de asemenea, să dezactiveze această animație.
+[help setting graphics.zoomdetail summary]
+Adaptați detaliile la zoomul hărții
+[help setting graphics.zoomdetail details]
+Simplificați unitățile, terenul, zonele și indicatorii pe măsură ce micșorați imaginea pentru a menține imaginea de ansamblu lizibilă. Măriți din nou imaginea pentru a vedea mai clar unitățile individuale și elementele din apropiere.
+[help setting graphics.unitmotion summary]
+Mișcare lină între pașii de joc
+[help setting graphics.unitmotion details]
+Desenați poziții intermediare între pașii de simulare, astfel încât unitățile să pară că se deplasează continuu. Dezactivați această opțiune pentru a vedea mișcarea în pași distincti sau pentru a reduce volumul de lucru la desen pe un dispozitiv mai lent.
+[help setting graphics.smoothfog summary]
+Estomparea modificărilor vizibilității hărții
+[help setting graphics.smoothfog details]
+Terenul se estompează treptat pe măsură ce unitățile îl dezvăluie sau îl pierd din vedere. Dezactivați această opțiune pentru o schimbare vizuală imediată atunci când marginea teritoriului explorat se mișcă.
+[help setting graphics.renderer summary]
+Alegeți cum desenează jocul cadrele
+[help setting graphics.renderer details]
+Selectați un program de redare compatibil cu dispozitivul dvs. Modificarea intră în vigoare după următorul cadru complet, astfel încât să puteți compara aspectul hărții în timp ce potrivirea continuă.
+[help setting display.zoomdrag summary]
+Măriți cu un singur deget
+[help setting display.zoomdrag details]
+Atingeți harta de două ori și țineți degetul apăsat la a doua atingere. Trageți pentru a schimba scara, apoi ridicați degetul când vizualizarea vi se pare corectă.
+[help setting display.thumb summary]
+Mută comenzile spre mâna ta preferată
+[help setting display.thumb details]
+Alege colțul de jos cel mai apropiat de degetul mare pe care îl folosești pentru acțiuni comune. Aspectul telefonului adună comenzile pe acea parte pentru a reduce necesitatea de a întinde mâna pe ecran.
+[help setting audio.mute summary]
+Muzică și voci liniștite
+[help setting audio.mute details]
+Dezactivați sunetul jocului fără a pierde nivelurile de volum preferate. Dezactivați sunetul pentru a asculta din nou mixajul anterior sau ajustați muzica și vocea separat.
+[help setting audio.set summary]
+Alegeți muzică pentru fiecare meci
+[help setting audio.set details]
+Alege o coloană sonoră pe care să o asculți în timp ce joci. Alege o selecție aleatorie pentru varietate între meciuri. Opțiunile disponibile depind de seturile muzicale instalate.
+[help setting audio.music summary]
+Reglați volumul muzicii
+[help setting audio.music details]
+Ridicați sau reduceți volumul coloanei sonore independent de voci. Dacă mesajele sunt greu de auzit în timpul unui meci, reduceți mai întâi volumul muzicii și verificați dacă sunetul este activat.
+[help setting audio.voice summary]
+Reglați volumul vocii
+[help setting audio.voice details]
+Setează volumul vocilor în raport cu coloana sonoră. Măriți acest nivel sau reduceți volumul muzicii dacă vorbirea este greu de auzit în timp ce se desfășoară un meci.
+[help setting audio.library summary]
+Gestionați seturile de muzică disponibile
+[help setting audio.library details]
+Răsfoiți coloanele sonore disponibile pe acest dispozitiv, instalați seturi suplimentare sau importați muzică. Reveniți la setările de muzică pentru a alege ce set se redă în timpul unui meci.
+[help setting gameplay.gradientBackend summary]
+Alegeți unde se execută găsirea traseului
+[help setting gameplay.gradientBackend details]
+Alege procesorul care calculează hărțile folosite de unități pentru a găsi trasee. Procesorul central (CPU) preia sarcinile incompatibile. Modificarea se aplică la următorul pas al simulării.
+[help setting gameplay.gradientAlgorithm summary]
+Alegeți modul în care sunt calculate rutele
+[help setting gameplay.gradientAlgorithm details]
+Alegeți metoda utilizată pentru calcularea distanțelor pe hartă. Fiecare metodă produce același câmp pe care unitățile trebuie să îl urmeze, deși timpul de calcul poate varia în funcție de dispozitiv.
+[help setting gameplay.speed summary]
+Alegeți viteza implicită a jocului
+[help setting gameplay.speed details]
+Setați cât de repede avansează timpul de simulare. Alegeți un ritm mai lent în timp ce învățați comenzile sau unul mai rapid pentru a scurta timpul de așteptare pentru construcție și antrenamentul unităților.
+[help setting gameplay.autosave summary]
+Salvează-ți progresul automat
+[help setting gameplay.autosave details]
+Păstrează o copie recentă a jocului salvând-o cam o dată pe minut. Fă o salvare separată, denumită, dacă vrei să revii la un anumit moment ulterior.
+[help setting player.name summary]
+Alege numele tău de jucător vizibil
+[help setting player.name details]
+Introduceți numele pe care ceilalți jucători ar trebui să îl vadă. Apăsați Enter sau părăsiți câmpul pentru a salva imediat. Apăsați Escape în timp ce editați pentru a restaura numele anterior.
+[help setting player.language summary]
+Alegeți limba interfeței
+[help setting player.language details]
+Selectați limba utilizată pentru meniuri, comenzi și ajutor pe parcursul jocului. În cazul în care lipsește o traducere, este posibil să vedeți în schimb textul în engleză.
+[help setting controls.cursor summary]
+Folosește indicatorul mouse-ului din joc
+[help setting controls.cursor details]
+Afișează cursorul Globulation 2 în timpul redării. Dezactivează această opțiune dacă preferi indicatorul sistemului sau dacă ți se pare mai ușor să urmărești pe hartă.
+[help setting controls.wheel summary]
+Derulați meniurile cu rotița
+[help setting controls.wheel details]
+Activează derularea cu rotița pentru meniurile lungi și listele de setări. Rotița continuă să mărească harta în joc și în editor, indiferent de această preferință.
+[help setting buildings.remember summary]
+Purtați alegerile de sarcini între jocuri
+[help setting buildings.remember details]
+Reține câte unități atribui clădirilor între meciuri. Dezactivează această opțiune dacă preferi să o iei de la capăt după ce schimbi atribuțiile pentru o anumită hartă.
+[help setting hive.enabled summary]
+Activează comenzile rapide pentru ordinele comandantului
+[help setting hive.enabled details]
+Folosește scurtăturile de la tastatură pentru a atribui o sarcină dispozitivului de comandă sau pentru a-i opri activitatea fără a deschide un meniu. Verifică legăturile de sub Comenzi dacă există un conflict între o altă scurtătură.
+[help setting hive.supervision summary]
+Permiteți urmărirea comenzilor noi
+[help setting hive.supervision details]
+Permiteți comandantului să verifice noile ordine permanente și să le urmărească atunci când este necesar. Urmăririle utilizează credite. Ordinele deja instalate pot continua să fie executate fără credite suplimentare.
+[help setting mcp.enabled summary]
+Permite conexiuni la serverul MCP
+[help setting mcp.enabled details]
+Activează această interfață atunci când dorești ca un client compatibil să interacționeze cu jocul. Verifică setările de conexiune și las-o dezactivată atunci când nu ai niciun client la care să te conectezi.
+[help setting mcp.port summary]
+Setați portul de conexiune al serverului
+[help setting mcp.port details]
+Alege portul prin care clientul MCP se va conecta la joc. Folosește același număr în client. Dacă portul este deja ocupat, alege altul.
+[help setting privacy.crashReports summary]
+Trimiteți automat rapoarte de avarie
+[help setting privacy.crashReports details]
+Alegeți dacă doriți să trimiteți automat un raport de diagnosticare după o eroare. Verificați informațiile de raportare înainte de a activa această opțiune dacă doriți să știți ce detalii sunt incluse.
+[help assignment summary]
+Setați solicitarea inițială a unității
+[help assignment details]
+Alegeți numărul de unități pe care o clădire nouă sau un steag de acest tip ar trebui să le solicite. Șantierele de construcții și clădirile finalizate pot avea nevoi diferite, așa că verificați etapa selectată.
+[help radius summary]
+Setați raza inițială a steagului
+[help radius details]
+Alege cât de departe pot călători unitățile atunci când plasezi pentru prima dată acest tip de steag. Poți ajusta un steag individual în timpul jocului pentru a se potrivi terenului.
+[help binding summary]
+Editați această comandă rapidă de la tastatură
+[help binding details]
+Alegeți o combinație de taste pentru această acțiune. Verificați dacă o altă comandă o folosește deja și încercați noua comandă rapidă din joc sau din editor unde se aplică acțiunea.
+[help rule victory summary]
+Alege cum câștigă o colonie
+[help rule victory details]
+Permite unei colonii să câștige prin câștigarea de prestigiu sau prin necesitatea cuceririi. Alegerea cuceririi elimină condiția de victorie prin prestigiu, dar un scenariu se poate încheia în continuare prin propriul scenariu.
+[help rule timeLimit summary]
+Stabilește un termen limită pentru victorie
+[help rule timeLimit details]
+Alege cât timp poate dura meciul. Când cronometrul expiră, colonia cu cel mai mare prestigiu câștigă. Oprește cronometrul pentru a juca fără termen limită.
+[help rule winProbability summary]
+Încheie un meci decisiv mai devreme
+[help rule winProbability details]
+Alegeți un prag de încredere pentru încheierea jocului pe baza unui rezultat prezis. Un prag mai mare necesită o predicție mai puternică. Dezactivați opțiunea pentru a termina meciul.
+[help rule alliancesChange summary]
+Permiteți schimbarea alianțelor
+[help rule alliancesChange details]
+Activează diplomația în timpul jocului, astfel încât coloniile să își poată schimba tabăra sau să formeze noi alianțe. Dezactivează-o pentru a păstra echipele fixe așa cum erau la început.
+[help rule speed summary]
+Setați ritmul jocului
+[help rule speed details]
+Schimbă viteza de rulare a întregii simulări, inclusiv mișcarea, construcția și lupta. O viteză mai mică oferă jucătorilor mai mult timp de reacție atunci când se întâmplă mai multe evenimente simultan.
+[help rule revealTerrain summary]
+Afișează terenul de la început
+[help rule revealTerrain details]
+Oferă tuturor o vedere asupra terenului la începerea meciului. Jucătorii pot planifica rute imediat, dar trebuie totuși să cerceteze pentru a găsi unități inamice ascunse.
+[help rule workers summary]
+Alegeți forța de muncă inițială
+[help rule workers details]
+Setați numărul de lucrători cu care începe fiecare colonie pe o hartă generată. Lucrătorii suplimentari accelerează expansiunea timpurie și cresc numărul de guri de hrănit.
+[help rule unitLevel summary]
+Stabiliți nivelul de antrenament al unităților de pornire
+[help rule unitLevel details]
+Oferă unităților de pe o hartă generată un avantaj în antrenament. Nivelurile superioare le permit să folosească abilități avansate mai devreme. Hărțile predefinite își păstrează propriile unități de pornire.
+[help rule stockpile summary]
+Oferiți echipelor provizii suplimentare de pornire
+[help rule stockpile details]
+Adaugă resurse la rezerva comună a fiecărei echipe când începe meciul. Un stoc mai mare oferă coloniilor mai multe provizii din care să se folosească în timp ce își stabilesc propria producție.
+[help rule regrowth summary]
+Ajustați rapiditatea cu care resursele se returnează
+[help rule regrowth details]
+Alegeți cât de repede cresc și se răspândesc resursele recoltate. O creștere mai lentă face ca resursele din apropiere să fie mai ușor de epuizat și poate forța lucrătorii să călătorească mai departe pentru materiale.
+[help rule instantConstruction summary]
+Finalizați imediat șantierele de construcții
+[help rule instantConstruction details]
+Săriți peste așteptarea obișnuită a muncitorilor pentru a aduce materialele la șantiere. Clădirile se termină imediat, astfel încât jucătorii se pot extinde rapid și pot redirecționa lucrătorii către alte locuri de muncă.
+[help rule hunger summary]
+Necesită unități pentru a găsi mese
+[help rule hunger details]
+Când există foame, unitățile trebuie să părăsească locul de muncă pentru a mânca și au nevoie de o aprovizionare sigură cu hrană. Dezactivați modul pentru a exersa alte aspecte ale gestionării unei colonii.
+[help rule combat summary]
+Permite echipelor să lupte
+[help rule combat details]
+Permite echipelor adverse să se atace reciproc. Dezactivează lupta pentru joc pașnic în timp ce exersezi construirea și gestionarea resurselor. Celelalte setări de luptă nu au apoi niciun efect.
+[help rule glassCannon summary]
+Schimbă durabilitatea pentru atacuri mai puternice
+[help rule glassCannon details]
+Unitățile provoacă mai multe daune, dar au mai puține puncte de viață și mai puțină armură. Bătăliile se pot termina rapid, ceea ce face ca poziționarea și momentul trimiterii întăririlor să fie deosebit de importante.
+[help rule buildingStrength summary]
+Ajustați amploarea daunelor suportate de clădiri
+[help rule buildingStrength details]
+Crește punctele de viață ale clădirilor pentru a oferi apărătorilor mai mult timp să răspundă atacurilor. De asemenea, o forță de atac are nevoie de mai mult timp pentru a doborî clădirile mai puternice.
+[help rule woundedRetreat summary]
+Permiteți unităților rănite să caute vindecare
+[help rule woundedRetreat details]
+Permiteți unităților rănite să se retragă pentru tratament cât timp încă le mai rămâne viață. Cu retragerea dezactivată, unitățile pot rămâne în luptă până când sunt ucise.
+[help rule unitsCanDie summary]
+Alege dacă unitățile pot muri
+[help rule unitsCanDie details]
+În mod normal, unitățile mor când viața lor ajunge la zero. Dezactivați această opțiune pentru a le menține în viață la un anumit punct de viață, chiar dacă altfel ar suferi daune fatale.
+[help rule unitTraining summary]
+Permiteți instruirea și modernizarea clădirilor
+[help rule unitTraining details]
+Permite unităților să câștige niveluri la clădirile de antrenament și coloniei să își modernizeze clădirile. Chiar dacă această opțiune este dezactivată, clădirile pot fi reparate în continuare după ce au suferit daune.
+[help setup map summary]
+Alegeți sau generați o hartă
+[help setup map details]
+Alege o hartă existentă sau creează una cu un generator. Verifică previzualizarea pentru pozițiile de plecare, resursele din apropiere și rutele dintre colonii înainte de a alege jucătorii.
+[help setup players summary]
+Aranjează jucătorii și echipele
+[help setup players details]
+Alege cine va juca și ce colonii vor începe împreună. Verifică numărul de adversari și echipele lor înainte de a trece la regulile acestui meci.
+[help setup rules summary]
+Alege regulile pentru acest meci
+[help setup rules details]
+Începeți cu un set de reguli, apoi ajustați opțiunile individuale pentru a schimba condițiile de victorie, economia sau lupta. Revizuiți orice diferențe față de setul de reguli original înainte de a începe.
+[help quality summary]
+Comparați pozițiile de pornire pentru corectitudine
+[help quality details]
+Deschideți defalcarea condițiilor inițiale pentru a vedea cum se compară harta generată între colonii. Verificați diferențele dintre începuturi înainte de a decide dacă să generați o altă hartă.
+[help strategy summary]
+Inspectează strategia acestui adversar computerizat
+[help strategy details]
+Citește cum abordează jucătorul selectat de pe calculator un meci. Folosește-ți punctele forte și prioritățile pentru a alege un adversar potrivit sau pentru a oferi coechipierilor roluri diferite în joc.
+[help reset summary]
+Restaurați valoarea regulii originale
+[help reset details]
+Anulați modificarea acestei reguli și utilizați valoarea furnizată de setul de reguli selectat. Celelalte reguli pe care le-ați modificat își păstrează valorile actuale pentru această potrivire.
+[help editor menu summary]
+Deschideți meniul editorului de hartă
+[help editor menu details]
+Deschideți comenzile principale ale editorului pentru a gestiona harta sau părăsiți editorul. Salvați-vă lucrarea înainte de a deschide o altă hartă sau de a încheia sesiunea de editare.
+[help editor terrain summary]
+Modelează pământul și apa
+[help editor terrain details]
+Alege o pensulă de teren și pictează pe hartă pentru a schimba terenul. Verifică unde unitățile pot merge sau înota înainte de a plasa pozițiile de pornire și resursele.
+[help editor resources summary]
+Plasați resursele pe teren potrivit
+[help editor resources details]
+Alegeți un material și verificați ce teren îl susține înainte de a vopsi. Oferiți fiecărei colonii de început acces la provizii și lăsați căi pentru ca lucrătorii să ajungă la ele.
+[help editor buildings summary]
+Plasează clădiri pentru o echipă
+[help editor buildings details]
+Alege echipa care ar trebui să dețină clădirea, apoi alege o clădire și o locație liberă. Verifică dacă unitățile pot ajunge la intrarea acesteia înainte de a adăuga obstacole în apropiere.
+[help editor flags summary]
+Plasați steaguri și unități
+[help editor flags details]
+Selectează mai întâi echipa, apoi alege un steag sau o unitate pe care să o plasezi. Verifică culoarea echipei pe hartă înainte de a adăuga mai multe obiecte în același grup.
+[help editor teams summary]
+Gestionează echipele hărții
+[help editor teams details]
+Selectați echipa ale cărei obiecte doriți să le editați sau modificați echipele disponibile pe hartă. Verificați pozițiile de pornire după adăugarea sau eliminarea unei echipe.
+[help editor team summary]
+Alegeți cine deține obiectele noi
+[help editor team details]
+Selectați echipa de utilizat la plasarea unităților, clădirilor și steagurilor. Verificați culoarea activă înainte de a picta, astfel încât noile obiecte să aparțină coloniei pe care o doriți.
+[help editor shape summary]
+Alegeți amprenta pensulei
+[help editor shape details]
+Alegeți forma și dimensiunea zonei afectate de fiecare trasătură. Folosiți o pensulă lată pentru teren deschis și una mică în apropierea limitelor detaliate.
+[help editor rename summary]
+Denumiți zona selectată a hărții
+[help editor rename details]
+Dați acestei zone numerotate un nume care să descrie scopul său. Verificați mai întâi numărul zonei pentru a putea găsi din nou aceeași regiune în timp ce editați un scenariu.
+[help editor refresh summary]
+Recalculați afișajul fertilității
+[help editor refresh details]
+Reîmprospătați informațiile despre fertilitate după modificarea hărții. Folosiți vizualizarea actualizată pentru a compara condițiile de creștere din jurul pozițiilor de pornire înainte de a plasa mai multe resurse sau teren.
+[help editor experiment summary]
+Activează o funcție de editare experimentală
+[help editor experiment details]
+Verificați experimentul necesar înainte de a-l activa pentru această hartă. Odată ce este disponibil, instrumentele asociate vă permit să utilizați funcții pe care hărțile obișnuite le pot lăsa dezactivate.
+[help account summary]
+Deschideți opțiunile contului dvs. online
+[help account details]
+Verifică ce cont folosești înainte de a te alătura unei partide. Deschide acțiunile disponibile în cont aici dacă vrei să-ți revizuiești profilul sau să schimbi modul în care te conectezi.
+[help match page summary]
+Deschide pagina meciului online
+[help match page details]
+Vizualizați înregistrarea online pentru acest meci anume în browser. Verificați mai întâi data și jucătorii din lista istorică pentru a deschide jocul dorit.
+[help back summary]
+Reveniți la ecranul anterior
+[help back details]
+Reveniți cu un pas înapoi pentru a revizui o alegere anterioară sau pentru a reveni la lista din care ați pornit. Verificați orice modificări neterminate înainte de a părăsi ecranul curent.
+[help refresh summary]
+Obțineți cele mai recente informații online
+[help refresh details]
+Solicitați o listă actualizată de la serviciul online. Folosiți această opțiune dacă lipsește o cameră sau un rezultat recent, apoi verificați conexiunea dacă lista rămâne neschimbată.
+[help like summary]
+Marchează o hartă care îți place
+[help like details]
+Conectează-te cu un cont pentru a aprecia o hartă a comunității. Votul tău îi ajută pe alți jucători să găsească hărți populare. Folosește din nou inima pentru a-ți schimba alegerea.
+[help room kick summary]
+Eliminați un jucător din cameră
+[help room kick details]
+Verificați locul și numele jucătorului înainte de a elimina pe cineva din lobby. Verificați echipele rămase și locurile libere înainte de a începe meciul cu ceilalți jucători.
+[help room seat summary]
+Opțiuni de verificare pentru acest loc
+[help room seat details]
+Deschide comenzile pentru acest loc în meci. Acțiunile disponibile depind de cine îl ocupă și dacă găzduiești sau te alături camerei.
+[help send summary]
+Trimite mesajul tău în cameră
+[help send details]
+Publică textul introdus, astfel încât ceilalți jucători din cameră să îl poată citi. Verifică mesajul înainte de a-l trimite și nu permite accesul informațiilor private la chat-ul camerei.
+[help room leave summary]
+Părăsește camera multiplayer
+[help room leave details]
+Ieși din lobby înainte de începerea jocului. Dacă totuși vrei să joci cu acest grup, păstrează invitația sau detaliile camerei pentru a o putea găsi din nou.
+[help room start summary]
+Lansează meciul pentru toată lumea
+[help room start details]
+Începeți jocul cu harta, echipele și regulile actuale. Dacă butonul nu este disponibil, verificați starea camerei și așteptați ca ceilalți jucători să fie pregătiți.
+[help ready summary]
+Semnalează că ești pregătit/ă
+[help ready details]
+Verifică-ți locul, echipa și regulile meciului înainte de a te marca ca pregătit. Dacă se schimbă ceva, șterge-ți statusul ca pregătit în timp ce verifici noua configurație.
+[help find summary]
+Caută o potrivire
+[help find details]
+Alătură-te cozii pentru modul selectat. Urmărește starea căutării și fii pregătit să răspunzi atunci când serviciul găsește o potrivire pentru tine.
+[help stop search summary]
+Părăsește coada de potrivire
+[help stop search details]
+Nu mai căuta o potrivire în această coadă. Poți examina modurile de joc disponibile și începe o altă căutare când ești gata să joci.
+[help accept summary]
+Acceptă potrivirea propusă
+[help accept details]
+Confirmă că poți juca înainte de expirarea cronometrului de răspuns. Jocul poate continua odată ce jucătorii necesari au acceptat, așa că rămâi disponibil în timp ce toată lumea răspunde.
+[help decline summary]
+Refuzați potrivirea propusă
+[help decline details]
+Alegeți această opțiune dacă nu puteți juca meciul găsit. Ceilalți jucători pot continua fără a aștepta expirarea cronometrului de răspuns.
+[help destination summary]
+Găsiți ținta lecției
+[help destination details]
+Mută camera la locația evidențiată de lecția curentă. Folosește această funcție atunci când pierzi șirul destinației după ce explorezi o altă parte a hărții.
+[help hint summary]
+Afișează un indiciu pentru acest pas
+[help hint details]
+Extindeți instrucțiunile pentru sarcina curentă dacă nu sunteți sigur cum să continuați. Citiți instrucțiunile suplimentare și reveniți la hartă pentru a încerca următoarea acțiune.
+[help mission summary]
+Începeți misiunea de campanie selectată
+[help mission details]
+Verifică numele misiunii și obiectivele, apoi lansează scenariul. Revino la ecranul campaniei după ce joci pentru a-ți vedea progresul și a alege o altă misiune disponibilă.
+[help launch summary]
+Folosește configurația actuală a meciului
+[help launch details]
+Verifică harta, jucătorii și regulile pentru ultima dată înainte de a continua cu aceste opțiuni. Dacă acțiunea este dezactivată, citește mesajul care explică ce condiție de configurare rămâne neîndeplinită.
+[help community summary]
+Vizitați comunitatea jucătorilor
+[help community details]
+Deschide informațiile comunității pentru a găsi alți jucători, a pune întrebări sau a discuta despre strategii. Verifică destinația înainte de a accesa un link către un serviciu din afara jocului.
+[help privacy summary]
+Citește politica de confidențialitate a jocului
+[help privacy details]
+Deschideți politica de confidențialitate pentru această ediție în browser. Verificați modul în care sunt gestionate informațiile înainte de a decide ce funcții online sau opțiuni de raportare să utilizați.
+[help setup next summary]
+Continuați la următorul pas de configurare
+[help setup next details]
+Păstrează selecțiile actuale și treci la următoarea etapă a configurării meciului. Poți reveni la un pas anterior pentru a le revizui sau modifica.
+[help campaign load summary]
+Continuați o campanie în desfășurare
+[help campaign load details]
+Selectează o campanie pe care ai început-o deja pentru a revizui misiunile finalizate și a vedea ce este disponibil în continuare. Alege o misiune din ecranul campaniei pentru a o juca.
+[help editor zones summary]
+Comenzi de vopsire pentru echipa selectată
+[help editor zones details]
+Alege o zonă și pictează suprafața pe care ar trebui să o acopere la începutul jocului. Verifică echipa selectată și lasă rutele deschise în jurul obstacolelor.
+[help editor areas summary]
+Marcați o zonă pentru un scenariu
+[help editor areas details]
+Alegeți numărul zonei și pictați regiunea pe hartă. Dați zonei un nume descriptiv, astfel încât să o puteți recunoaște atunci când lucrați la evenimentele din scenariu.
+[help editor tools summary]
+Alegeți un instrument de editare
+[help editor tools details]
+Selectați un instrument pentru a modifica harta, apoi verificați amprenta acestuia și echipa selectată înainte de a-l aplica. Salvați o copie înainte de a face modificări extinse.
+[help setting buildings.tab.0 summary]
+Stabilirea personalului pentru clădirile finalizate
+[help setting buildings.tab.0 details]
+Alegeți numărul de unități pe care clădirile ar trebui să le solicite după finalizarea construcției. Comparați nivelurile unei clădiri pentru a decide dacă să alocați mai mulți lucrători după modernizări.
+[help setting buildings.tab.1 summary]
+Stabilirea personalului pentru construcții noi
+[help setting buildings.tab.1 details]
+Alegeți câți lucrători sunt necesari pentru un nou șantier în timpul construcției sale. Folosiți un obiectiv mai mic dacă începeți adesea mai multe proiecte simultan.
+[help setting buildings.tab.2 summary]
+Stabilirea personalului pentru upgrade-uri
+[help setting buildings.tab.2 details]
+Alegeți câți lucrători doriți să solicitați în timp ce o clădire existentă este îmbunătățită. Clădirea finalizată poate folosi o țintă diferită odată ce lucrările se termină.
+[help setting buildings.tab.3 summary]
+Setați atribuții pentru steagurile noi
+[help setting buildings.tab.3 details]
+Alegeți numărul de unități și raza cu care ar trebui să înceapă fiecare steag. Puteți totuși ajusta un anumit steag după ce l-ați plasat pe hartă.
+[help motion summary]
+Reduceți mișcarea în interfață
+[help motion details]
+Limitați efectele de mișcare dacă tranzițiile animate sau derularea sunt inconfortabile. Încercați mai întâi acest lucru, apoi ajustați modul în care se mișcă listele și harta atunci când ridicați degetul.
+[help setting controls.momentum summary]
+Ajustați distanța de alunecare a listelor
+[help setting controls.momentum details]
+Măriți impulsul pentru a parcurge mai departe o listă lungă după o glisare. Reduceți-l pentru o derulare precisă sau setați-l la zero pentru a opri derularea când ridicați degetul.
+[help setting controls.bounce summary]
+Ajustați mișcarea la marginile listei
+[help setting controls.bounce details]
+Alegeți cu cât se mișcă o listă după sfârșitul ei înainte de a reveni la poziția inițială. Reduceți valoarea dacă mișcarea vă distrage atenția sau setați-o la zero pentru a dezactiva mișcarea inversă.
+[help setting controls.mapmomentum summary]
+Ajustați distanța de alunecare a hărții
+[help setting controls.mapmomentum details]
+Crește impulsul pentru a parcurge distanțe mari după o glisare. Redu impulsul pentru o poziționare precisă sau setează-l la zero pentru a opri camera când ridici degetul.
+[help setting controls.edgefullscreen summary]
+Panoramare la marginile ecranului complet
+[help setting controls.edgefullscreen details]
+Mutați indicatorul la marginea ecranului pentru a derula harta în modul ecran complet. Dezactivați această opțiune dacă atingerea comenzilor vă mișcă adesea vizualizarea din greșeală.
+[help setting controls.edgewindowed summary]
+Panoramare la marginile ferestrei
+[help setting controls.edgewindowed details]
+Mută indicatorul la marginea ferestrei jocului pentru a derula harta. Dezactivează această opțiune dacă comutarea între ferestre deplasează adesea camera în mod neintenționat.
+[help setting keys.restore summary]
+Restaurați comenzile rapide originale de la tastatură
+[help setting keys.restore details]
+Verificați confirmarea pentru a înlocui comenzile rapide personalizate cu valorile implicite pentru comenzile selectate. Verificați dacă editați mai întâi jocul sau editorul de hartă.
+[help setting conflict.replace summary]
+Înlocuiți comenzile rapide folosind aceste taste
+[help setting conflict.replace details]
+Salvați această legătură și înlocuiți-le pe cele conflictuale listate aici. Verificați mai întâi acțiunile afectate pentru a ști care comenzi vor necesita o comandă rapidă diferită.
+[help setting binding.advanced summary]
+Afișați opțiunile avansate de comenzi rapide
+[help setting binding.advanced details]
+Alegeți dacă o comandă se execută atunci când o tastă este apăsată sau când o eliberați. De asemenea, puteți edita pași individuali dintr-o secvență de taste.
+[help setting binding.addkey summary]
+Extindeți această secvență de scurtături
+[help setting binding.addkey details]
+Adăugați o altă tastă la sfârșitul secvenței. Apăsați tastele în ordinea afișată atunci când utilizați comanda rapidă. Eliminați un pas suplimentar dacă doriți o comandă mai scurtă.
+[help setting binding.escape summary]
+Folosește Escape în această comandă rapidă
+[help setting binding.escape details]
+Atribuiți tasta Escape tastei pe care o editați în prezent. Folosiți acest buton atunci când apăsarea directă a tastei Escape închide editorul sau anulează captura curentă a tastei.
+[help setting binding.save summary]
+Salvați această comandă rapidă de la tastatură
+[help setting binding.save details]
+Păstrați secvența de taste afișată aici pentru comanda selectată. Dacă intră în conflict cu o altă comandă rapidă, examinați comenzile afectate înainte de a decide dacă le înlocuiți.
+[help setting binding.delete summary]
+Eliminați această comandă rapidă de la tastatură
+[help setting binding.delete details]
+Eliminați această legătură din comanda selectată. Alte legături pentru aceeași comandă rămân disponibile. Puteți adăuga o nouă secvență ulterior din lista de controale.
+[help trigger summary]
+Rulați la presă sau la comunicat
+[help trigger details]
+Alegeți ce parte a unei apăsări de tastă contează pentru acest pas. Apăsarea răspunde imediat ce tasta este apăsată. Eliberarea așteaptă până când ridicați degetul.
+[help controller summary]
+Alege cine controlează această colonie
+[help controller details]
+Atribuiți coloniei o ființă umană, un computer sau ambele sau închideți-i locul. Controlul partajat necesită spațiu pentru un controler suplimentar în limita de potrivire.
+[help teams summary]
+Alegeți alianțe de pornire
+[help teams details]
+Plasați coloniile în aceeași echipă pentru a începe ca aliați. Verificați numărul de membri ai echipelor după ce schimbați configurația generală, mai ales dacă doriți ca mai mulți adversari să lucreze împreună.
+[help ai summary]
+Alegeți un player pe calculator
+[help ai details]
+Selectați strategia care va controla această colonie. Deschideți butonul de informații de lângă opțiune pentru a vedea cum se joacă computerul și ce să vă așteptați de la el.
+[help all ai summary]
+Stabiliți o strategie pentru jucătorii de pe calculator
+[help all ai details]
+Schimbați strategia pentru fiecare colonie activă controlată de computer, inclusiv coloniile partajate. Puteți totuși să oferiți coloniilor individuale strategii diferite folosind opțiunile de mai jos.
+[help landscape summary]
+Alegeți un generator de peisaj
+[help landscape details]
+Alegeți metoda utilizată pentru modelarea hărții. Peisajele diferite oferă diferite controale ale terenului și resurselor. Verificați previzualizarea după schimbare pentru a vedea cum se schimbă pozițiile de pornire.
+[help generator width summary]
+Setați dimensiunea orizontală a hărții
+[help generator width details]
+Alegeți câte plăcuțe se întinde harta dintr-o parte în alta. O hartă mai lată oferă coloniilor mai mult spațiu pentru a se răspândi și poate crește distanțele de călătorie.
+[help generator height summary]
+Setați dimensiunea verticală a hărții
+[help generator height details]
+Alegeți câte dale se întinde harta de sus în jos. Comparați această valoare cu lățimea pentru a crea o hartă pătrată sau o porțiune mai lungă de teritoriu.
+[help generator teams summary]
+Setați numărul de colonii
+[help generator teams details]
+Alegeți câte colonii ar trebui să găzduiască harta generată. Un număr mai mare lasă mai puțin spațiu per colonie pe aceeași hartă. Alocați jucători și alianțe în fila următoare.
+[help generator reset summary]
+Restaurați setările implicite ale peisajului
+[help generator reset details]
+Reveniți la valorile inițiale ale parametrilor acestui generator. Folosiți această funcție pentru a recupera o combinație care produce o hartă nepotrivită înainte de a ajusta câte o setare pe rând.
+[help generator random summary]
+Încercați o configurație diferită a peisajului
+[help generator random details]
+Alegeți noi valori ale parametrilor pentru acest peisaj și verificați previzualizarea rezultată. Verificați dimensiunea hărții și pozițiile de pornire înainte de a utiliza rezultatul pentru o potrivire.
+[help generator parameter summary]
+Ajustați peisajul generat
+[help generator parameter details]
+Schimbați această valoare pentru a genera o nouă previzualizare cu peisajul selectat. Încercați câte o ajustare pe rând și comparați terenul și resursele din apropierea fiecărei colonii.
+[help stats overview summary]
+Verifică-ți colonia dintr-o privire
+[help stats overview details]
+Începeți cu principalii indicatori, apoi deschideți o categorie pentru a investiga o schimbare. Selectați o măsură pentru a vedea cum s-a dezvoltat aceasta în timp, pe parcursul meciului.
+[help stats colony summary]
+Inspectați populația și nevoile unității
+[help stats colony details]
+Verifică câte unități sunt în viață, cât de repede se schimbă numărul lor și dacă pot găsi hrană și vindecare. Deschide detaliile unității pentru o privire mai atentă.
+[help stats economy summary]
+Verificarea consumabilelor și a activității lucrătorilor
+[help stats economy details]
+Comparați recoltarea, livrările și materialele depozitate pentru a vedea unde se termină proviziile. Verificați activitatea lucrătorilor și distanțele de parcurs înainte de a cere stupului mai mulți lucrători.
+[help stats military summary]
+Comparați forțele și pierderile în luptă
+[help stats military details]
+Revizuiește puterea războinicului, apărarea și daunele provocate în timpul luptei. Compară momentul pierderilor cu antrenamentul și activitatea inamică pentru a decide unde sunt cele mai utile întăririle.
+[help stats world summary]
+Inspectați resursele și teritoriul
+[help stats world details]
+Verifică ce se întâmplă cu resursele din apropierea coloniei tale și pe hartă. Compară creșterea cu curățarea terenurilor pentru a vedea unde s-ar putea schimba proviziile sau rutele.
+[help stats engine summary]
+Verifică cum rulează jocul
+[help stats engine details]
+Inspectează performanța motorului în timp ce rulează un meci. Dacă jocul pare lent, compară rata de simulare cu frecvența cu care jocul desenează un nou cadru.
+[help stats history summary]
+Explorează această măsură în timp
+[help stats history details]
+Deschideți o diagramă mai mare a măsurii selectate. Urmăriți tendința pe parcursul potrivirii pentru a afla când s-a modificat, apoi comparați acel punct cu evenimentele din colonia dvs.
+[help stats breakdown summary]
+Inspectați numărul de unități și abilitățile
+[help stats breakdown details]
+Extindeți defalcarea pentru a compara unitățile libere, nevoile urgente, nivelurile de instruire și locurile de muncă neocupate. Folosiți aceste numărători pentru a decide dacă să schimbați atribuțiile sau să investiți în instruire.
+[help stats free summary]
+Numără unități disponibile pentru atribuiri
+[help stats free details]
+Aceste unități sunt disponibile pentru sarcini noi. Numărul de lucrători liberi de aici rezervă lucrătorii necesari pentru solicitările existente, astfel încât să nu scadă niciodată sub zero.
+[help stats seeking summary]
+Numără lucrătorii care caută un loc de muncă
+[help stats seeking details]
+Aceasta numără lucrătorii liberi care ar putea îndeplini cererile restante, până la numărul de locuri de muncă în așteptare. Verificați competențele și rutele necesare dacă aceleași cereri rămân deschise.
+[help stats healthy summary]
+Numără unități fără nevoi imediate
+[help stats healthy details]
+Aceste unități nu au nevoie în prezent nici de hrană, nici de tratament. Comparați acest număr cu populația totală pentru a vedea cât din colonie se poate concentra asupra sarcinilor sale obișnuite.
+[help stats critical summary]
+Numără unitățile aflate aproape de foame
+[help stats critical details]
+Aceste unități rămân periculos de puține cu mâncare. Verificați dacă hanurile din apropiere pot servi mese și dacă unitățile flămânde au o cale liberă de a ajunge la ele.
+[help stats skills summary]
+Comparați unitățile după nivelul de calificare
+[help stats skills details]
+Fiecare număr numără unități la un nivel al acestei abilități, începând cu cel mai scăzut nivel afișat. Comparați numărul pentru a vedea dacă există suficiente unități cu antrenament avansat.
+[help stats jobs summary]
+Numără locurile de muncă după nivelul de calificare necesar
+[help stats jobs details]
+Aceste solicitări necesită lucrători cu nivelul de pregătire indicat. Dacă locurile de muncă rămân disponibile în ciuda lucrătorilor disponibili, verificați dacă școlile din cadrul ședințelor dumneavoastră pot preda competențele necesare.
+[help stats happiness summary]
+Comparați unitățile după nivelul de fericire
+[help stats happiness details]
+Numerele grupează unitățile în funcție de nivelul de fericire. Verificați varietatea de fructe disponibile la mese și urmăriți modificările conversiilor atunci când alte colonii oferă hrană mai bună.
+[stat overview summary]
+Compară coloniile pe parcursul întregului meci
+[stat population details]
+Câte unități avea colonia în viață: lucrători, exploratori și războinici la un loc. Comparați acest total cu rezervele de alimente și mesele servite pentru a vedea dacă colonia își putea susține creșterea.
+[stat population summary]
+Numără toate unitățile de locuit
+[stat births details]
+Cât de repede produceau roiurile noi unități. Împarte rata pentru a vedea separat lucrătorii, exploratorii și războinicii. Compară rata cu decesele pentru a vedea dacă noii recruți înlocuiau pierderile.
+[stat births summary]
+Ritmul de producție al stupilor
+[stat deaths details]
+Cât de repede pierdea colonia unități, indiferent de cauză: luptă, înfometare, răni în timpul curățeniei sau blocare. Verifică cauzele deceselor înainte de a decide dacă mai multă hrană sau o apărare mai bună ar ajuta.
+[stat deaths summary]
+Urmărește cât de repede mor unitățile
+[stat net growth details]
+Unități născute minus unități pierdute. Peste zero, colonia creștea; sub zero, se micșora. Comparați momentul unui declin cu bătăliile și lipsurile pentru a-i găsi cauza.
+[stat net growth summary]
+Comparați nașterile cu pierderile
+[stat death causes details]
+Din ce au murit unitățile coloniei: lupte, foamete, răni în timpul recuperării resurselor, blocaje fără ieșire sau alte cauze. Caută cea mai importantă cauză înainte de a schimba strategia.
+[stat death causes summary]
+Află de ce au murit unitățile
+[stat conversions details]
+Unitățile câștigate de la alte colonii minus unitățile pierdute în fața lor. Unitățile își schimbă partea atunci când o altă colonie le hrănește mai bine. Verifică disponibilitatea hranei atunci când echilibrul se schimbă brusc.
+[stat conversions summary]
+Comparați unitățile câștigate și pierdute
+[stat hunger details]
+Unitățile sunt grupate în funcție de cantitatea de mâncare rămasă, de la aproape goale la bine hrănite. Unele unități vor fi mereu flămânde când se îndreaptă spre un han. Fiți atenți la o cotă tot mai mare, cu un sfert sau mai puțin rămase.
+[stat hunger summary]
+Verificați alimentele rămase în unități
+[stat health summary]
+Compară unitățile după starea de sănătate rămasă
+[stat seeking food details]
+Unitățile care au încetat să lucreze pentru a găsi un han. Cele care sunt, de asemenea, sub nivelul maxim de sănătate sunt considerate slăbite. O creștere susținută poate însemna călătorii lungi sau mese prea puține.
+[stat seeking food summary]
+Numără unități care caută un han
+[stat in care details]
+Unități dintr-un han care mănâncă sau dintr-un spital care sunt vindecate și, prin urmare, nu lucrează. Comparați cu populația pentru a vedea câte unități erau departe de sarcinile lor obișnuite.
+[stat in care summary]
+Numără unități care mănâncă sau primesc tratament
+[stat wheat harvested details]
+O mulțime de alimente recoltate de lucrători din resursele producătoare de alimente. Hanurile transformă mâncarea în mese. Comparați recoltarea cu mesele servite pentru a detecta o lipsă înainte ca alimentele stocate să se epuizeze.
+[stat wheat harvested summary]
+Urmăriți alimentele aduse de la recoltare
+[stat wheat stored details]
+Mâncarea stă în clădirile coloniei, gata de servit sau consumată. Un declin constant, în timp ce populația crește, este un avertisment pentru a verifica rutele de recoltare și livrare.
+[stat wheat stored summary]
+Verificați disponibilitatea alimentelor în clădiri
+[stat meals details]
+Mesele servite de hanurile coloniei, propriilor unități și vizitatorilor din alte colonii. Comparați cu rezervele de alimente pentru a vedea dacă oferta a ținut pasul cu cererea.
+[stat meals summary]
+Numără mesele servite la popasuri
+[stat starvation details]
+Unități care au murit pentru că nu au putut găsi hrană la timp. Verificați stocurile de alimente și parcurgeți distanțele pentru a distinge un han gol de unul flămând la care unitățile nu au putut ajunge.
+[stat starvation summary]
+Numără decesele cauzate de foamete
+[stat healing details]
+Puncte de viață pe care spitalele coloniei le-au returnat unităților rănite. Comparați cu daunele suferite pentru a vedea cât de multă presiune asupra coloniei ar putea ameliora spitalele.
+[stat healing summary]
+Măsurarea stării de sănătate restabilite de spitale
+[stat gathered details]
+Încărcături din fiecare material recoltat de lucrători. Împărțiți-l pentru a vedea fiecare material în parte. Comparați acest lucru cu livrările pentru a vedea dacă transportul a ținut pasul cu recoltarea.
+[stat gathered summary]
+Urmăriți materialele recoltate de lucrători
+[stat stored details]
+Materiale aflate în clădirile coloniei. Împărțiți-l pentru a vedea fiecare material în parte. Stocurile în creștere, împreună cu blocarea construcției, pot însemna că materialele sunt depozitate în altă parte.
+[stat stored summary]
+Verificarea materialelor deținute în clădiri
+[stat spending details]
+Unde au ajuns materialele livrate: mese, unități noi, muniție pentru turnuri, clădiri noi sau îmbunătățiri. Căutați utilizări concurente atunci când un tip de clădire așteaptă provizii.
+[stat spending summary]
+Vedeți ce materiale livrate au fost consumate
+[stat delivered details]
+Încărcăturile cu lucrătorii transportați în clădiri. Comparați acest lucru cu materialele recoltate pentru a vedea dacă lucrătorii au ținut pasul cu transportul sau au petrecut perioade lungi cărând provizii pe hartă.
+[stat delivered summary]
+Numără încărcăturile livrate clădirilor
+[stat traded details]
+Materiale primite prin piețe minus materialele donate. Un sold pozitiv înseamnă că colonia a primit mai mult decât a trimis. Verificați defalcarea materialelor pentru a vedea ce s-a mutat în posesor.
+[stat traded summary]
+Comparați importurile și exporturile de pe piață
+[stat buildings details]
+Clădirile terminate pe care le avea colonia. Împarte-l pentru a vedea fiecare tip de clădire. Verifică construcțiile și pierderile împreună pentru a explica de ce numărul a crescut sau a scăzut.
+[stat buildings summary]
+Numără clădirile finalizate după tip
+[stat construction details]
+Lucrări de construcție finalizate: clădiri noi, modernizări și reparații. O reparație sau o modernizare poate crește această măsură fără a adăuga o clădire. Comparați-o cu numărul de clădiri finalizate.
+[stat construction summary]
+Urmăriți proiectele de construcții finalizate
+[stat buildings lost details]
+Clădiri distruse de inamici sau demolate chiar de colonie. Comparați pierderile cu daunele suferite și cu noile construcții pentru a vedea dacă colonia a fost atacată sau în reconstrucție.
+[stat buildings lost summary]
+Numără clădiri distruse și demolate
+[stat blocked buildings details]
+Clădiri ale căror intrări au fost blocate, astfel încât unitățile nu au putut intra sau ieși. Verificați dacă există ziduri, resurse sau construcții aglomerate în jurul intrărilor atunci când acest număr crește.
+[stat blocked buildings summary]
+Găsiți clădiri cu intrări blocate
+[stat attack details]
+Un scor pentru puterea de luptă combinată a războinicilor coloniei: cât de tare și cât de repede lovesc. Comparați acest scor cu numărul de războinici pentru a evalua contribuția antrenamentului.
+[stat attack summary]
+Estimați puterea combinată a războinicilor
+[stat defence details]
+Un scor pentru puterea de foc combinată a turnurilor de apărare ale coloniei. Verificați și harta, deoarece chiar și turnurile puternice pot lăsa neacoperite unele căi de acces către colonie.
+[stat defence summary]
+Estimați rezistența combinată a turnului
+[stat hit points details]
+Punctele de viață ale tuturor unităților și clădirilor coloniei adunate. Creșterea poate crește acest total chiar și în timpul unei bătălii, așa că comparați-l cu daunele suferite.
+[stat hit points summary]
+Măsurați starea generală de sănătate a coloniei
+[stat damage dealt details]
+Daunele pe care colonia le-a provocat unităților și clădirilor inamice. Împarte-o pentru a vedea războinici, magie și turnuri. Compară sursele pentru a vedea care a contribuit cel mai mult în timpul unei bătălii.
+[stat damage dealt summary]
+Măsoară daunele provocate inamicilor
+[stat damage taken details]
+Daunele provocate de inamici unităților și clădirilor coloniei. Comparați momentul cu decesele în luptă, vindecarea și pierderile de clădiri pentru a vedea care atacuri au avut efecte de durată.
+[stat damage taken summary]
+Măsurați daunele suferite de colonie
+[stat damage traded details]
+Daune provocate minus daunele primite. Peste zero, colonia își câștiga luptele. Verificați și pierderile, deoarece daunele pot fi reparate sau vindecate după luptă.
+[stat damage traded summary]
+Compară daunele provocate și cele primite
+[stat combat deaths details]
+Unități ale acestei colonii ucise de inamici. Împarte-o pentru a vedea separat lucrătorii, exploratorii și războinicii. Folosește defalcarea pentru a vedea dacă luptele au ajuns și la lucrătorii din spatele frontului.
+[stat combat deaths summary]
+Numără unitățile ucise în luptă
+[stat accuracy details]
+Procentul de focuri de armă trase de turnurile coloniei și de exploratori care au atins ținta. Comparați cu daunele provocate pentru a evalua cât de eficiente au fost acele lovituri într-o luptă.
+[stat accuracy summary]
+Verifică cât de des lovesc atacurile la distanță
+[stat training details]
+Vizite ale unităților la școli, cazărmi, hipodromuri și piscine pentru a învăța o abilitate. Comparați acest lucru cu abilitățile dobândite pentru a vedea cât de mult au îmbunătățit antrenamentul unitățile coloniei.
+[stat training summary]
+Numără vizitele la clădirile de instruire
+[stat skills details]
+Nivelurile de calificare dobândite de unitățile coloniei prin antrenament. Comparați cu nașterile și decesele pentru a vedea dacă noii recruți câștigau experiență suficient de repede pentru a înlocui unitățile antrenate.
+[stat skills summary]
+Numără nivelurile de calificare dobândite
+[stat growth nearby summary]
+Măsurați creșterea resurselor în apropierea clădirilor
+[stat growth map summary]
+Măsurați creșterea resurselor pe hartă
+[stat stranded details]
+Unități încadrate într-un pătrat liber în care să pășească. Căutați ieșiri blocate sau spații închise de ziduri și resurse în creștere atunci când numărătoarea începe să crească.
+[stat stranded summary]
+Găsește unități prinse de obstacole
+[stat cleared details]
+Resurse îndepărtate de lucrători în timpul curățării zonelor pentru a face loc. Comparați momentul cu construcția pentru a vedea când lucrătorii au deschis spațiu pentru clădiri noi sau au curățat rute prin obstacole.
+[stat cleared summary]
+Numără resursele eliminate prin curățare
+[stat win probability summary]
+Estimați șansele de victorie ale unei alianțe
+[stat prestige details]
+Prestigiul coloniei, câștigat prin clădiri de nivel superior. O partidă cu un obiectiv de prestigiu se încheie atunci când acesta este atins. Verificați cerința rămasă și avansul față de coloniile rivale.
+[stat prestige summary]
+Urmărește prestigiul câștigat de clădiri
+[stat prestige needed summary]
+Prestigiul verificat este încă necesar pentru a câștiga
+[stat prestige lead summary]
+Compară prestigiul cu cel mai apropiat rival
+[stat school levels summary]
+Urmăriți construcția și modernizarea școlilor
+[stat worker time summary]
+Vezi cum își petrec timpul angajații
+[stat idle workers summary]
+Măsurați timpul petrecut de angajați în inactivitate
+[stat work by job summary]
+Comparați atribuirile lucrătorilor după clădire
+[stat haul distance details]
+Cât de departe, în medie, se afla un lucrător la recoltare de clădirea pe care o aproviziona, în pătratele de hartă în linie dreaptă. Călătoriile mai lungi lasă mai puțin timp pentru recoltare.
+[stat haul distance summary]
+Măsurați distanța până la locurile de adunare
+[stat hauling summary]
+Vezi cum se duce timpul de livrare
+[stat eating time summary]
+Măsurați timpul de lucru petrecut găsind mese
+[stat inn distance summary]
+Măsurați cât de departe călătoresc lucrătorii înfometați
+[stat warriors summary]
+Numără războinicii și localizează-le pozițiile
+[stat warrior level summary]
+Comparați antrenamentul mediu de atac al unui războinic
+[stat warrior duties summary]
+Verifică ce războinici sunt disponibili
+[stat intruders details]
+Câți războinici inamici se aflau în raza de 16 pătrate a clădirilor coloniei. În cazul în care două colonii sunt apropiate una de cealaltă, fiecare numără apărătorii celeilalte. Verificați teritoriul din apropiere înainte de a presupune un atac.
+[stat intruders summary]
+Numără războinicii inamici din apropierea casei
+[stat home defence summary]
+Compară puterea războinicului în apropierea casei
+[stat combat death places summary]
+Localizați pierderile în raport cu fiecare colonie
+[stat ground movement details]
+Unități terestre vii prin raport aproximativ de viteză. „Înoată 2x” înseamnă înotul de două ori mai repede decât alergatul. Unitățile zburătoare și cele imobile sunt excluse. Folosește această valoare pentru a evalua valoarea antrenamentului de înot pe hărți cu apă.
+[stat ground movement summary]
+Compară vitezele de înot și de alergare
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Ținutul riftului are nevoie de o hartă cu latura mai scurtă de cel puțin 256 de pătrate.
+[settings Tooltips]
+Indicații
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Întârziat (2,5 s)
+[settings Manual only]
+Doar manual
+[library Hold click for more info]
+Ține apăsat butonul mouse-ului pentru detalii
+[help setting display.tooltips summary]
+Alege când apare ajutorul
+[help setting display.tooltips details]
+Ține apăsat butonul mouse-ului pentru detalii (F1)

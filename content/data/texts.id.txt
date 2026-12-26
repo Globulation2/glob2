@@ -7380,5 +7380,1285 @@ Negeri Retakan
 Ukuran lempeng
 [Glacier width]
 Lebar gletser
+[library More info]
+Info selengkapnya
+[library Selected unit]
+Unit terpilih
+[help building inn summary]
+Beri makan unit lapar di penginapan
+[help building inn details]
+Para pekerja membawa gandum ke sini untuk membuat makanan. Bangun penginapan di dekat tempat kerja yang ramai agar unit yang lapar menghabiskan lebih sedikit waktu berjalan kaki. Jika penginapan tetap kosong, periksa para pekerjanya dan gandum di dekatnya.
+[help building swarm summary]
+Buat unit baru di sarang
+[help building swarm details]
+Pekerja membawa makanan ke sarang untuk membesarkan pekerja, penjelajah, dan prajurit baru. Sesuaikan rasio produksi untuk mengutamakan jenis unit tertentu. Saat koloni berkembang, sisakan cukup gandum untuk penginapan.
+[help building hospital summary]
+Merawat unit yang terluka di rumah sakit.
+[help building hospital details]
+Unit-unit yang terluka datang ke sini untuk memulihkan diri sebelum kembali bertugas. Tempatkan rumah sakit dalam jangkauan pertempuran dan jaga agar pintu masuknya tetap terbuka sehingga prajurit yang terluka dapat masuk ke dalam.
+[help building racetrack summary]
+Latih unit agar berjalan lebih cepat
+[help building racetrack details]
+Unit-unit berlatih di sini untuk bergerak lebih cepat di darat. Pekerja yang lebih cepat menghabiskan lebih sedikit waktu untuk membawa perbekalan melintasi peta, terutama ketika sumber daya berada jauh dari bangunan yang membutuhkannya.
+[help building swimmingpool summary]
+Ajarkan unit-unit tersebut cara berenang
+[help building swimmingpool details]
+Unit darat berlatih di sini untuk menyeberangi air. Kemampuan berenang yang lebih baik membuka rute ke pulau-pulau dan sumber daya yang jauh. Pastikan unit Anda dapat mencapai kolam melalui darat untuk memulai pelatihan.
+[help building barracks summary]
+Latih prajurit untuk berperang.
+[help building barracks details]
+Para prajurit mengunjungi barak untuk meningkatkan keterampilan bertempur mereka. Pelatihan menjauhkan mereka dari garis depan untuk sementara waktu, jadi berikan waktu kepada rekrutan baru untuk berlatih sebelum mengirim mereka ke medan perang.
+[help building school summary]
+Melatih pekerja untuk membangun dan meningkatkan
+[help building school details]
+Para pekerja belajar di sini untuk meningkatkan keterampilan konstruksi mereka. Jika suatu proyek peningkatan memiliki material tetapi tidak ada pekerja yang berkualifikasi, periksa level sekolah Anda dan berikan waktu kepada para pekerja untuk berlatih.
+[help building defencetower summary]
+Tembak musuh di dekatnya.
+[help building defencetower details]
+Menara ini menyerang unit dan bangunan musuh dalam jangkauannya. Tempatkan menara ini di tempat musuh mendekati koloni Anda dan sediakan pekerja untuk mengisi ulang amunisinya selama pertempuran.
+[help building explorationflag summary]
+Kirim para penjelajah untuk mengintai suatu daerah.
+[help building explorationflag details]
+Tempatkan bendera ini di tempat yang Anda butuhkan untuk pengawasan. Tetapkan berapa banyak penjelajah yang ingin Anda tarik dan seberapa jauh mereka dapat menjelajah. Persyaratan serangan darat membatasi penjelajah mana yang dapat merespons.
+[help building warflag summary]
+Kumpulkan para pejuang di sekitar bendera.
+[help building warflag details]
+Tempatkan bendera perang di dekat bangunan yang terancam atau posisi musuh. Pilih berapa banyak prajurit yang ingin Anda tarik, lalu sesuaikan radius untuk memusatkan mereka atau mencakup area yang lebih luas.
+[help building clearingflag summary]
+Hapus sumber daya terpilih di sekitar bendera.
+[help building clearingflag details]
+Pilih sumber daya mana yang harus dihilangkan oleh pekerja dalam radius bendera. Gunakan radius kecil di dekat persediaan berharga agar pekerja membersihkan lokasi pembangunan sambil membiarkan sumber daya di sekitarnya tetap utuh.
+[help building stonewall summary]
+Blokir jalur darat dengan tembok.
+[help building stonewall details]
+Bangun tembok untuk mengalihkan unit darat atau mempersempit jalur menuju koloni Anda. Sisakan celah untuk pekerja Anda sendiri dan pastikan pintu masuk bangunan di dekatnya tetap dapat diakses.
+[help building market summary]
+Bertukar barang dengan koloni lain
+[help building market details]
+Pasar memungkinkan koloni untuk bertukar buah. Periksa apa yang tersedia di koloni Anda dan apa yang dibutuhkan sebelum berdagang. Bahan-bahan yang dapat ditangani pasar bergantung pada aturan pertandingan.
+[help unit worker summary]
+Kumpulkan perlengkapan dan bangun bangunan.
+[help unit worker details]
+Para pekerja memilih pekerjaan dari permintaan dan bendera yang ada di gedung. Jika ada pekerjaan yang menunggu, periksa rute, keterampilan yang dibutuhkan, dan tugas-tugas lain yang bersaing sebelum meminta lebih banyak pekerja dari sarang.
+[help unit warrior summary]
+Pertahankan wilayah dan serang musuh.
+[help unit warrior details]
+Prajurit bertempur melawan musuh di dekatnya dan menanggapi bendera perang. Periksa pelatihan serangan dan kesehatan mereka sebelum mengirim mereka keluar. Prajurit yang terluka dapat meninggalkan garis depan untuk mencari perawatan.
+[help unit explorer summary]
+Mengamati medan dari udara.
+[help unit explorer details]
+Para penjelajah terbang melewati rintangan untuk mengungkap peta. Pasang bendera penjelajahan untuk menjaga mereka tetap berada di dekat area tertentu. Periksa kemampuan mereka sebelum meminta penjelajah dengan kemampuan serangan darat.
+[help unit summary]
+Periksa aktivitas terkini unit tersebut.
+[help unit details]
+Periksa kesehatan, makanan, dan tugas terkini unit untuk mengetahui alasan mereka meninggalkan pekerjaan. Unit memilih tugas mereka sendiri sebagai respons terhadap permintaan dan pemberitahuan dari gedung.
+[help resources summary]
+Periksa persediaan lokal yang tersisa.
+[help resources details]
+Setiap material menunjukkan berapa banyak yang tersisa dan berapa banyak yang dapat ditampung oleh ubin tersebut. Simbol tak terhingga berarti pengumpulan tidak akan mengurangi jumlahnya. Periksa persediaan di sekitar sebelum memperluas produksi.
+[help counter worker-count summary]
+Selisih dan jumlah total pekerja
+[help counter worker-count details]
+Angka pertama adalah jumlah pekerja yang menganggur dikurangi jumlah pekerja yang masih dibutuhkan. Angka negatif berarti ada pekerjaan yang menunggu. Angka kedua menghitung semua pekerja yang masih aktif.
+[help counter explorer-count summary]
+Penjelajah yang tersedia dan jumlah totalnya
+[help counter explorer-count details]
+Angka pertama menghitung jumlah penjelajah yang tersedia. Angka kedua mencakup penjelajah yang sudah ditugaskan. Jika tidak ada yang tersedia, kurangi permintaan pada flag lain atau tingkatkan produksi penjelajah di swarm.
+[help counter warrior-count summary]
+Prajurit yang tersedia dan jumlah totalnya
+[help counter warrior-count details]
+Angka pertama menghitung jumlah prajurit yang tersedia. Angka kedua menghitung semua prajurit yang masih hidup. Periksa bendera perang yang ada dan unit yang terluka sebelum meminta bala bantuan untuk front baru.
+[help counter prestige summary]
+Lacak prestise dari bangunan canggih.
+[help counter prestige details]
+Bangunan Anda yang paling canggih akan mendapatkan poin prestise. Dalam pertandingan dengan target prestise, bandingkan skor Anda dengan koloni lain dan periksa persyaratan yang tersisa di Statistik.
+[help counter win-chance summary]
+Perkirakan peluang Anda untuk menang
+[help counter win-chance details]
+Persentase ini memperkirakan kemungkinan hasil berdasarkan statistik pertandingan yang tercatat. Model ini tidak dapat melihat rencana Anda atau setiap keunggulan taktis. Perhatikan bagaimana perkiraan berubah seiring perkembangan pertandingan.
+[help counter converted-in summary]
+Hitung jumlah unit yang bergabung dengan koloni Anda.
+[help counter converted-in details]
+Unit-unit ini beralih kesetiaan ke koloni Anda. Makanan yang lebih baik dapat menarik unit dari koloni lain. Bandingkan jumlah ini dengan keberangkatan untuk melihat apakah konversi meningkatkan populasi Anda.
+[help counter converted-out summary]
+Hitung jumlah unit yang meninggalkan koloni Anda.
+[help counter converted-out details]
+Unit-unit ini dipindahkan ke koloni lain. Jika keberangkatan terus meningkat, periksa apakah penginapan Anda memiliki makanan, apakah unit dapat mencapainya, dan buah apa yang ditawarkan koloni lain.
+[help counter converted-pair summary]
+Bandingkan unit yang diperoleh dan hilang.
+[help counter converted-pair details]
+Kedua angka tersebut menunjukkan unit yang bergabung dan keluar melalui perpindahan pihak. Makanan yang lebih baik dapat membujuk unit untuk berganti pihak. Periksa penginapan dan persediaan buah Anda jika jumlah keberangkatan melebihi jumlah kedatangan.
+[help counter rate summary]
+Periksa langkah simulasi per detik
+[help counter rate details]
+Ini menunjukkan berapa banyak langkah yang diproses game setiap detiknya. Jika kecepatannya menurun, unit dan pembangunan akan berjalan lebih lambat meskipun tampilan layar masih terlihat mulus.
+[help counter population summary]
+Hitung semua unit tempat tinggal
+[help counter population details]
+Jumlah ini mencakup pekerja, prajurit, dan penjelajah. Bandingkan dengan jumlah yang mencari makanan untuk melihat apakah penginapan Anda dapat memenuhi kebutuhan koloni yang terus berkembang.
+[help counter buildings summary]
+Hitung bangunan di koloni Anda.
+[help counter buildings details]
+Gunakan total ini untuk melacak ukuran penyelesaian Anda. Buka Statistik untuk rincian berdasarkan jenis bangunan dan untuk melihat bagaimana konstruksi dan kerugian mengubahnya.
+[help counter food summary]
+Bandingkan stok makanan dengan kapasitas.
+[help counter food details]
+Angka pertama menunjukkan jumlah makanan yang disimpan dan angka kedua menunjukkan jumlah yang sesuai. Jika stok tetap rendah sementara unit-unit kekurangan makanan, periksa pasokan gandum dan rute pengiriman.
+[help counter hungry summary]
+Hitung jumlah unit yang membutuhkan makanan
+[help counter hungry details]
+Unit-unit yang kelaparan meninggalkan tugas mereka untuk mencari makanan. Jika jumlah ini tetap tinggi, periksa apakah penginapan Anda dapat dijangkau, memiliki ruang kosong, dan menerima cukup gandum.
+[help counter hurt summary]
+Hitung unit yang membutuhkan perawatan
+[help counter hurt details]
+Unit yang terluka mungkin meninggalkan tugas mereka untuk memulihkan diri. Meningkatnya jumlah korban luka selama pertempuran merupakan alasan untuk memeriksa kapasitas rumah sakit dan rute kembali dari garis depan.
+[help counter attack summary]
+Perkirakan kekuatan tempur prajurit Anda
+[help counter attack details]
+Skor ini menggabungkan seberapa keras dan seberapa cepat prajurit Anda menyerang. Bandingkan dengan jumlah prajurit untuk melihat bagaimana pelatihan berkontribusi pada kekuatan tempur koloni Anda.
+[help counter defence summary]
+Perkirakan daya tembak menara Anda
+[help counter defence details]
+Skor ini menggabungkan daya tembak menara pertahanan Anda. Periksa juga posisi dan amunisinya, karena menara yang kuat sekalipun hanya dapat melindungi target dalam jangkauannya.
+[help speed summary]
+Ubah kecepatan simulasi
+[help speed details]
+Pilih seberapa cepat jalannya pertandingan. Perlambat untuk menempatkan beberapa pesanan selama pertarungan atau percepat saat para pekerja membangun. Kecepatan yang lebih tinggi memberikan lebih sedikit waktu untuk bereaksi.
+[help menu summary]
+Buka menu pertandingan
+[help menu details]
+Anda dapat kembali bermain, mengubah pengaturan, atau meninggalkan pertandingan dari sini. Opsi yang tersedia bergantung pada apakah Anda bermain secara lokal, bermain online, atau menonton tayangan ulang.
+[help objectives summary]
+Periksa tujuan skenario.
+[help objectives details]
+Tinjau kembali apa yang diminta skenario untuk Anda capai. Jika langkah selanjutnya tidak jelas, bandingkan tujuan dengan instruksi terbaru dan periksa tujuan mana yang belum selesai.
+[help alliance summary]
+Tinjau sekutu dan informasi yang dibagikan
+[help alliance details]
+Periksa hubungan Anda dengan tim lain dan informasi apa yang Anda bagikan. Tinjau pengaturan visi dan obrolan sebelum mengoordinasikan serangan atau berbagi detail tentang koloni Anda.
+[help buildings summary]
+Pilih bangunan untuk ditempatkan
+[help buildings details]
+Pilih sebuah bangunan, lalu pilih lokasi yang jelas di peta. Periksa sumber daya di dekatnya dan sisakan jalur bagi pekerja untuk mencapai lokasi dengan membawa material.
+[help flags summary]
+Unit langsung dan area penanda
+[help flags details]
+Tempatkan bendera untuk menarik unit ke suatu lokasi atau warnai area untuk memandu perilaku mereka. Pilih bendera yang sudah ada untuk mengubah penugasan dan jangkauannya.
+[help statistics summary]
+Bandingkan statistik koloni dari waktu ke waktu.
+[help statistics details]
+Pilih salah satu ukuran untuk melihat bagaimana koloni Anda telah berubah. Bandingkan tren terkait, seperti populasi dan pasokan makanan, untuk mengetahui kapan kekurangan mulai terjadi.
+[help graphs summary]
+Lihat tren dan lapisan peta
+[help graphs details]
+Periksa kondisi koloni dan aktifkan lapisan peta untuk menemukan masalah. Misalnya, gunakan lapisan kelaparan untuk menemukan unit yang jauh dari makanan.
+[help tools summary]
+Buka alat peta dan statistik.
+[help tools details]
+Pilih lapisan overlay untuk menyoroti masalah, memeriksa statistik koloni, atau meninjau pesan. Tahan peta mini untuk memperbesarnya saat Anda membutuhkan tampilan aksi yang lebih luas.
+[help event summary]
+Temukan acara ini di peta
+[help event details]
+Pilih notifikasi untuk menggerakkan kamera ke lokasi kejadian. Kejadian berulang mungkin muncul bersamaan, jadi periksa jumlahnya ketika beberapa peringatan datang sekaligus.
+[help minimap summary]
+Gerakkan kamera melintasi peta.
+[help minimap details]
+Pilih lokasi di peta mini untuk melihat ke sana. Gunakan tampilan ringkasan untuk berpindah antara koloni Anda dan unit yang jauh tanpa harus menyeret kursor di seluruh peta.
+[help zoom summary]
+Ubah skala peta
+[help zoom details]
+Perbesar tampilan untuk mengikuti pergerakan di beberapa lini. Perkecil tampilan untuk memeriksa pintu masuk gedung yang ramai atau menempatkan bendera secara tepat di antara unit dan sumber daya di sekitarnya.
+[help fit summary]
+Beralih antara tampilan ringkasan dan ukuran sebenarnya.
+[help fit details]
+Sesuaikan seluruh peta ke ruang yang tersedia untuk melihat koloni-koloni yang berjauhan secara bersamaan. Beralih kembali ke skala normal untuk memeriksa bangunan dan unit secara individual.
+[help workers summary]
+Tetapkan jumlah unit yang diminta
+[help workers details]
+Sesuaikan jumlah unit yang harus bekerja di sini. Jumlah yang ditugaskan mungkin lebih rendah saat unit sedang sibuk, bepergian, atau tidak tersedia. Kurangi target untuk membebaskan unit agar dapat mengerjakan pekerjaan lain.
+[help priority summary]
+Pilih pekerjaan mana yang mendapatkan pekerja terlebih dahulu.
+[help priority details]
+Prioritas yang lebih tinggi memberikan keunggulan pada bangunan ini ketika beberapa pekerjaan bersaing untuk mendapatkan pekerja. Tingkatkan prioritasnya untuk pasokan mendesak atau konstruksi, lalu turunkan setelah kekurangan tersebut teratasi.
+[help range summary]
+Tetapkan radius kerja bendera.
+[help range details]
+Radius membatasi seberapa jauh unit yang ditugaskan dapat bergerak dari bendera. Persempit radius untuk memusatkan pekerjaan di sekitar satu titik atau perluas untuk mencakup target di dekatnya.
+[help production summary]
+Sesuaikan komposisi unit baru.
+[help production details]
+Setiap angka mewakili bagian dari produksi kawanan. Memberikan pekerja bobot dua kali lipat dari prajurit akan menguntungkan dua pekerja untuk setiap prajurit. Tetapkan bagian menjadi nol untuk mengecualikan jenis tersebut.
+[help clear summary]
+Pilih sumber daya mana yang akan dihapus.
+[help clear details]
+Pekerja yang ditugaskan pada bendera ini akan menghilangkan material yang dipilih dalam radiusnya. Biarkan material berharga tidak dicentang jika Anda hanya perlu membersihkan satu jenis rintangan.
+[help level summary]
+Membutuhkan tingkat pelatihan minimum
+[help level details]
+Hanya unit dengan pelatihan minimal seperti ini yang dapat mengibarkan bendera. Turunkan persyaratannya jika terlalu sedikit yang memenuhi syarat, atau latih lebih banyak unit sebelum mengibarkannya.
+[help bombing summary]
+Pilih penjelajah mana yang dapat merespons.
+[help bombing details]
+Izinkan penjelajah mana pun untuk melakukan pengintaian, atau wajibkan penjelajah yang mampu menyerang target darat. Jika bendera tersebut tidak menarik minat siapa pun, periksa apakah ada penjelajah yang tersedia yang memenuhi persyaratan.
+[help construction summary]
+Mengelola perbaikan dan peningkatan
+[help construction details]
+Perbaiki kerusakan atau tingkatkan bangunan jika tindakan tersebut tersedia. Periksa ruang sekitar, keterampilan pekerja, dan persediaan jika pekerjaan terhenti. Pembatalan mengakhiri proyek saat ini.
+[help destroy summary]
+Kelola pembongkaran struktur ini
+[help destroy details]
+Pembongkaran akan menghilangkan bangunan atau bendera ini dan melepaskan unit yang ditugaskan padanya. Periksa terlebih dahulu apa yang bergantung padanya. Selama proses penghapusan berlangsung, tindakan pembatalan akan menghentikan pembongkaran.
+[help cancel summary]
+Batalkan tindakan yang tertunda
+[help cancel details]
+Abaikan pilihan yang tertunda ini dan kembali ke kontrol sebelumnya. Anda dapat meninjau peta atau menyesuaikan rencana Anda sebelum memulai tindakan yang sama lagi.
+[help confirm summary]
+Tempatkan pratinjau di peta
+[help confirm details]
+Periksa posisi dan area pratinjau sebelum mengkonfirmasi. Jika penempatan terhalang, pindahkan ke area yang lebih terbuka dan beri ruang bagi unit untuk mendekat.
+[help placement summary]
+Pilih lokasi untuk membangun
+[help placement details]
+Gerakkan pratinjau di atas lahan kosong untuk memeriksa di mana struktur akan cocok. Sisakan jalur ke sumber daya dan bangunan terdekat sebelum menentukan lokasi.
+[help zone 0 summary]
+Unit darat yang ditandai harus menghindari
+[help zone 0 details]
+Tandai area terlarang di sepanjang rute berbahaya atau area yang ingin Anda jaga agar tetap bersih. Sisakan jalan alternatif agar pekerja tetap dapat mengakses persediaan.
+[help zone 1 summary]
+Tandai wilayah yang harus dijaga oleh para prajurit.
+[help zone 1 details]
+Warnai jalur-jalur yang ingin Anda lindungi dengan para prajurit. Mulailah dengan pintu masuk dan jalur-jalur sibuk di dekat koloni Anda, lalu sesuaikan area tersebut seiring pertumbuhan pemukiman Anda.
+[help zone 2 summary]
+Tandai sumber daya untuk dibersihkan.
+[help zone 2 details]
+Catlah bagian yang menghalangi jalan atau lokasi pembangunan. Para pekerja akan membersihkan area yang ditandai, jadi jauhkan kuas dari perlengkapan yang ingin Anda lindungi.
+[help zone 3 summary]
+Tandai lahan untuk pertanian
+[help zone 3 details]
+Tandai area tempat Anda ingin para pekerja bertani. Letakkan di dekat koloni dan sisakan jalur yang jelas ke bangunan tetangga agar para pekerja dapat mencapainya.
+[help brush summary]
+Sesuaikan cara Anda menandai wilayah.
+[help brush details]
+Pilih ukuran kuas dan lukis atau hapus tanda dengan menyeretnya di atas peta. Gunakan kuas kecil di dekat pintu masuk untuk menjaga agar jalur penting tetap terbuka.
+[help pan summary]
+Geser peta sambil melukis.
+[help pan details]
+Aktifkan mode geser untuk menyeret peta tanpa mengubah area yang ditandai. Matikan kembali mode geser saat bagian batas berikutnya terlihat.
+[help undo summary]
+Balikkan sapuan kuas terakhir
+[help undo details]
+Batalkan goresan terakhir jika melewati batas atau mencakup area yang terlalu luas. Cobalah kuas yang lebih kecil saat mengecat ulang di dekat bangunan atau jalan setapak.
+[help done summary]
+Selesaikan penandaan area ini
+[help done details]
+Lepaskan kuas dan kembali ke palet. Tanda yang Anda lukis tetap ada di peta. Pilih alat area lagi untuk memperluas atau menghapusnya.
+[help normal summary]
+Sembunyikan overlay peta aktif
+[help normal details]
+Kembali ke warna peta biasa setelah memeriksa suatu masalah. Menyembunyikan lapisan overlay akan mempertahankan perintah Anda dan membuat warna medan dan unit lebih mudah dilihat.
+[help starving summary]
+Temukan unit yang kelaparan di peta.
+[help starving details]
+Cari kelompok-kelompok tempat yang banyak terdapat orang yang membutuhkan. Jika area yang sama terus muncul, periksa rute ke penginapan terdekat, makanan yang mereka sediakan, dan ketersediaan kamar.
+[help damaged summary]
+Temukan unit yang terluka di peta.
+[help damaged details]
+Cari kelompok unit yang terluka di sekitar lokasi pertempuran. Periksa apakah mereka dapat mencapai rumah sakit dan apakah kapasitas perawatan lebih lanjut dibutuhkan di dekat bagian peta tersebut.
+[help defense summary]
+Periksa cakupan pertahanan lokal.
+[help defense details]
+Sorot area yang terlindungi untuk mencari celah di sekitar koloni Anda. Bandingkan cakupan pertahanan dengan jalur yang dapat dilalui musuh sebelum memutuskan di mana akan membangun menara lain.
+[help fertility summary]
+Temukan lahan subur di peta.
+[help fertility details]
+Gunakan bayangan untuk membandingkan kondisi pertumbuhan di seluruh peta. Periksa sumber daya terdekat dan jarak yang harus ditempuh pekerja sebelum memutuskan ke mana akan memperluas koloni Anda.
+[help bars summary]
+Menunjukkan kondisi kesehatan dan cadangan makanan.
+[help bars details]
+Tampilkan indikator di samping unit untuk mendeteksi cedera dan kelaparan saat mengikuti aksi. Sembunyikan kembali indikator tersebut ketika kelompok yang terlalu padat membuat medan di bawahnya sulit dilihat.
+[help history summary]
+Baca pesan pertandingan sebelumnya
+[help history details]
+Tinjau kembali notifikasi obrolan dan game yang Anda lewatkan saat melihat ke tempat lain. Periksa entri terbaru untuk permintaan dari sekutu atau peringatan tentang peristiwa di koloni Anda.
+[help mark summary]
+Tunjukkan lokasi kepada sekutu.
+[help mark details]
+Pilih sebuah titik di peta untuk menarik perhatian sekutu Anda. Gunakan obrolan untuk menjelaskan apakah Anda membutuhkan bala bantuan atau telah melihat ancaman.
+[help chat summary]
+Tulis pesan untuk pemain lain
+[help chat details]
+Buka kolom pesan untuk berkoordinasi dengan pemain lain. Periksa siapa yang dapat menerima pesan Anda sebelum membagikan titik kumpul atau detail tentang koloni Anda.
+[help replay play summary]
+Lanjutkan pemutaran ulang normal.
+[help replay play details]
+Lanjutkan menonton rekaman pertandingan dengan kecepatan normal. Ikuti jalannya pertandingan dan jeda lagi jika Anda ingin memeriksa keputusan tertentu.
+[help replay pause summary]
+Jeda pertandingan yang sedang direkam
+[help replay pause details]
+Hentikan pemutaran pada momen saat ini agar Anda dapat memeriksa posisi atau membandingkan tim. Gunakan tombol Putar saat Anda siap untuk mengikuti jalannya pertandingan lagi.
+[help replay fast-forward summary]
+Tonton tayangan ulangnya lebih cepat.
+[help replay fast-forward details]
+Percepat bagian rekaman yang tenang untuk mencapai adegan pertempuran atau ekspansi. Kembali ke pemutaran normal saat Anda ingin mengikuti pergerakan individu secara lebih detail.
+[help progress summary]
+Periksa kemajuan melalui tayangan ulang.
+[help progress details]
+Bandingkan posisi saat ini dengan durasi rekaman. Gunakan kontrol pemutaran untuk memperlambat momen penting atau mempercepat bagian yang tenang.
+[help spectator summary]
+Pilih apa yang ingin Anda tonton
+[help spectator details]
+Pilih tim yang ingin diikuti dan tentukan bagian peta mana yang ingin ditampilkan. Ubah visibilitas bendera dan area untuk memeriksa perintah di balik pergerakan unit.
+[help spectator fog summary]
+Tunjukkan batas-batas penglihatan
+[help spectator fog details]
+Aktifkan kabut untuk melihat di mana tim yang dipilih kekurangan informasi. Matikan untuk mendapatkan gambaran yang lebih luas tentang pergerakan musuh dan ancaman di luar jangkauan pandangan tim tersebut.
+[help spectator vision summary]
+Gabungkan bidang pandang tim
+[help spectator vision details]
+Tampilkan apa yang dapat dilihat semua tim secara bersamaan. Beralih kembali ke satu tim untuk memeriksa apa yang diketahui tim tersebut ketika unitnya bergerak atau lawan mendekat.
+[help spectator areas summary]
+Tampilkan area yang ditandai pada peta
+[help spectator areas details]
+Ungkapkan perintah yang dilukis untuk memahami mengapa unit menghindari rute tertentu atau berkonsentrasi pada pembersihan dan penjagaan suatu area. Sembunyikan tanda-tanda tersebut untuk tampilan yang tidak terhalang.
+[help spectator flags summary]
+Tampilkan bendera di peta
+[help spectator flags details]
+Tampilkan bendera untuk melihat ke mana tim mengarahkan unit mereka. Sembunyikan kembali bendera untuk mengikuti pergerakan melalui bagian peta yang ramai tanpa harus menutupi medan.
+[help team summary]
+Ikuti perspektif tim ini
+[help team details]
+Pilih koloni yang informasinya ingin Anda periksa. Dengan kabut diaktifkan dan penglihatan gabungan dimatikan, Anda dapat mengikuti pertandingan menggunakan bidang pandang tim tersebut.
+[help message summary]
+Perluas atau lipat instruksi skenario.
+[help message details]
+Buka pesan lengkap untuk meninjau instruksi saat ini. Lipat pesan tersebut saat Anda membutuhkan lebih banyak ruang untuk melihat peta saat melakukan tugas.
+[help continue summary]
+Lanjutkan melewati instruksi ini
+[help continue details]
+Selesaikan membaca pesan saat ini sebelum melanjutkan. Skenario dapat berlanjut setelah Anda memahaminya, jadi luangkan waktu sejenak untuk memeriksa lokasi atau tujuan yang disebutkan.
+[help close summary]
+Tutup panel ini
+[help close details]
+Kembali ke peta setelah meninjau informasi di sini. Menutup panel akan mempertahankan pesanan yang ada, sehingga unit dapat melanjutkan tugas yang telah Anda tetapkan.
+[help custom summary]
+Buat pertandingan khusus
+[help custom details]
+Pilih peta, tambahkan lawan, dan sesuaikan aturan sebelum permainan dimulai. Mulailah dengan peta kecil dan satu lawan untuk mencoba strategi baru.
+[help campaign summary]
+Mainkan serangkaian misi
+[help campaign details]
+Pilih kampanye dan buka misi yang tersedia untuk melihat tujuannya. Kembali ke sini setelah menang untuk memeriksa kemajuan Anda dan memilih tantangan berikutnya.
+[help load summary]
+Lanjutkan permainan yang tersimpan
+[help load details]
+Pilih pertandingan yang tersimpan untuk melanjutkan dari saat pertandingan direkam. Periksa peta dan nama penyimpanan sebelum memuat agar Anda kembali ke koloni yang dimaksud.
+[help tutorial summary]
+Pelajari cara mengelola koloni.
+[help tutorial details]
+Ikuti pelajaran terpandu tentang membangun, memberi makan unit, dan memberi perintah. Ikuti tujuan saat ini di peta dan gunakan petunjuk pelajaran setiap kali Anda mengalami kesulitan.
+[help online summary]
+Bermain melalui internet
+[help online details]
+Buka lobi online untuk menemukan pemain lain dan bergabung dalam pertandingan. Periksa peta, tim, dan aturan pertandingan di ruangan sebelum menandai diri Anda siap.
+[help lan summary]
+Bermain di jaringan lokal
+[help lan details]
+Buat pertandingan sendiri atau bergabunglah dengan pertandingan lain di jaringan lokal yang sama. Jika pertandingan teman Anda tidak muncul, periksa apakah kedua perangkat terhubung ke jaringan yang sama.
+[help settings summary]
+Sesuaikan game dengan perangkat Anda.
+[help settings details]
+Ubah tata letak, ukuran teks, grafik, suara, dan kontrol. Coba ukuran teks yang lebih besar untuk label yang sulit dibaca atau tata letak sentuh untuk target yang lebih besar pada layar kecil.
+[help editor summary]
+Buat atau ubah peta
+[help editor details]
+Buat peta baru atau buka peta yang sudah ada untuk membentuk medan, menempatkan sumber daya, dan mengatur posisi awal. Simpan salinan terpisah sebelum bereksperimen dengan peta favorit Anda.
+[help credits summary]
+Kenali orang-orang di balik Globulation 2
+[help credits details]
+Telusuri daftar orang-orang yang berkontribusi pada game ini, mulai dari pemrograman dan karya seni hingga musik dan terjemahan. Kembali ke menu utama setelah selesai.
+[help quit summary]
+Globulasi Tutup 2
+[help quit details]
+Keluar dari permainan setelah selesai bermain. Untuk melanjutkan koloni sebelumnya di lain waktu, buka layar pemuatan dan pilih penyimpanan yang ingin Anda lanjutkan.
+[help report summary]
+Laporkan masalah pada game
+[help report details]
+Jelaskan apa yang terjadi, apa yang Anda harapkan, dan langkah-langkah yang menyebabkan masalah tersebut. Sertakan tata letak dan perangkat yang Anda gunakan jika kontrol sulit dijangkau.
+[help more summary]
+Temukan opsi menu tambahan
+[help more details]
+Buka bagian lain dari menu utama untuk cara bermain tambahan, alat pengeditan, dan tautan komunitas. Kembali ke halaman pertama untuk opsi bermain utama.
+[help save summary]
+Simpan pertandingan saat ini
+[help save details]
+Simpan salinan pertandingan pada tahap ini agar Anda dapat kembali lagi nanti. Pilih nama yang berbeda agar simpanan sebelumnya juga tetap tersedia.
+[help load replay summary]
+Buka pertandingan yang direkam
+[help load replay details]
+Pilih tayangan ulang untuk menonton jalannya pertandingan dari awal. Gunakan kontrol pemutaran untuk menjeda pada suatu keputusan atau melewati periode tenang.
+[help options summary]
+Sesuaikan opsi selama bermain.
+[help options details]
+Buka opsi pertandingan untuk mengubah preferensi saat Anda bermain. Gunakan layar pengaturan lengkap untuk pilihan lebih banyak tentang grafis, tata letak, dan cara Anda mengontrol permainan.
+[help telemetry summary]
+Periksa keputusan pemain komputer.
+[help telemetry details]
+Tinjau informasi tentang apa yang dilakukan pemain komputer. Bandingkan prioritas mereka dengan bangunan dan unit di peta untuk memahami mengapa mereka memilih tindakan tertentu.
+[help hive summary]
+Berikan perintah kepada komandan.
+[help hive details]
+Jelaskan tugas untuk koloni Anda atau tinjau perintah tetap yang sudah ada. Anda dapat menjeda atau membatalkan perintah tetap satu per satu dan mengubah pintasan komandan di Kontrol.
+[help pause summary]
+Jeda atau lanjutkan tindakan
+[help pause details]
+Hentikan aksi untuk meninjau situasi atau lanjutkan saat Anda siap. Dalam pertandingan jaringan, periksa jeda yang tersedia sebelum mengandalkan istirahat.
+[help restart summary]
+Mulailah pelajaran ini lagi
+[help restart details]
+Kembali ke awal pelajaran saat ini untuk mengulangi instruksi dan berlatih langkah-langkahnya lagi. Kemajuan dalam percobaan saat ini akan hilang.
+[help leave summary]
+Tinggalkan pertandingan saat ini
+[help leave details]
+Periksa konfirmasi sebelum keluar. Simpan permainan lokal terlebih dahulu jika Anda ingin melanjutkannya nanti. Pemain lain mungkin akan terus bermain setelah Anda meninggalkan pertandingan daring.
+[help return summary]
+Kembali ke peta
+[help return details]
+Tutup menu pertandingan dan kembali ke permainan yang sedang berlangsung atau tayangan ulang. Periksa indikator jeda jika Anda mengharapkan permainan berlanjut dan tidak ada yang bergerak.
+[help share A summary]
+Jalin aliansi Anda dengan tim ini.
+[help share A details]
+Pilih apakah koloni Anda memperlakukan tim ini sebagai sekutu. Periksa niat tim lain sebelum mengandalkan kerja sama, dan tinjau opsi visi dan obrolan yang terpisah.
+[help share V summary]
+Bagikan visi peta ini dengan tim ini.
+[help share V details]
+Izinkan tim ini untuk melihat apa yang dapat dilihat koloni Anda. Penglihatan bersama membantu mengoordinasikan serangan dan pertahanan, tetapi juga dapat mengungkapkan posisi unit Anda.
+[help share fV summary]
+Bagikan informasi makanan dengan tim ini.
+[help share fV details]
+Biarkan tim ini melihat fasilitas makanan Anda agar unit-unit mereka dapat menemukan tempat untuk makan. Periksa persediaan gandum Anda sebelum menyediakan makanan untuk lebih banyak pengunjung.
+[help share mV summary]
+Bagikan informasi pasar dengan tim ini.
+[help share mV details]
+Biarkan tim ini meninjau pasar Anda untuk membantu mengatur pertukaran. Periksa barang apa yang ingin Anda perdagangkan dan apakah pekerja dapat mencapai pasar yang terlibat.
+[help share C summary]
+Sertakan tim ini dalam obrolan.
+[help share C details]
+Pilih apakah tim ini menerima pesan Anda. Tinjau tim yang dipilih sebelum mengirim rencana serangan atau meminta sekutu untuk mempertahankan lokasi tertentu.
+[help setting graphics.artwork summary]
+Pilih tingkat detail karya seni.
+[help setting graphics.artwork details]
+Gambar beresolusi lebih tinggi menampilkan detail lebih banyak saat Anda memperbesarnya. Pilih gambar asli untuk mengurangi beban pada perangkat Anda. Perubahan akan berlaku saat Anda membuka game atau editor berikutnya.
+[help setting graphics.artwork.keep summary]
+Simpan karya seni aslinya.
+[help setting graphics.artwork.keep details]
+Gunakan sprite asli untuk game selanjutnya daripada mencoba detail yang lebih tinggi secara otomatis. Pilih opsi ini jika game menjadi lebih lancar setelah beralih ke karya seni asli.
+[help setting display.mode summary]
+Beralih antara mode jendela dan layar penuh.
+[help setting display.mode details]
+Gunakan jendela agar aplikasi lain tetap terlihat atau penuhi layar untuk memberi peta lebih banyak ruang. Sesuaikan skala antarmuka secara terpisah jika kontrol terlihat terlalu kecil.
+[help setting display.uiscale summary]
+Ubah ukuran seluruh antarmuka
+[help setting display.uiscale details]
+Perbesar skala agar kontrol lebih mudah dibaca dan dipilih. Skala yang lebih kecil memberikan lebih banyak ruang untuk peta. Gunakan Ukuran teks untuk memperbesar huruf saja.
+[help setting graphics.skins summary]
+Tampilkan tampilan koloni khusus
+[help setting graphics.skins details]
+Tampilkan tampilan koloni yang dipilih pemain untuk unit dan bangunan mereka. Matikan fitur ini di perangkat Anda untuk menggunakan tampilan klasik dan warna tim yang sudah familiar.
+[help setting graphics.clouds summary]
+Tampilkan awan di atas peta
+[help setting graphics.clouds details]
+Gambarlah awan di atas medan. Matikan awan untuk tampilan unit kecil dan sumber daya yang lebih jelas. Bayangan awan memiliki pengaturan tersendiri jika Anda ingin mempertahankannya.
+[help setting graphics.shadows summary]
+Tampilkan bayangan awan di permukaan tanah.
+[help setting graphics.shadows details]
+Tampilkan area bayangan di permukaan tanah saat awan lewat di atas kepala. Anda dapat menyembunyikan bayangan ini secara terpisah jika bayangan tersebut menyulitkan pembacaan warna peta atau lapisan overlay.
+[help setting graphics.particles summary]
+Tampilkan efek asap dan bangunan.
+[help setting graphics.particles details]
+Tampilkan efek kecil seperti asap di sekitar bangunan. Matikan efek tersebut untuk mengurangi kekacauan visual di permukiman besar atau jika tampilan melambat di dekat bangunan yang ramai.
+[help setting graphics.magic summary]
+Pilih tampilan mantra
+[help setting graphics.magic details]
+Efek penuh akan menganimasikan sihir selama pertempuran. Pilih efek sederhana jika animasinya mengganggu atau membuat pertempuran lebih sulit diikuti. Anda tetap dapat melihat kapan mantra terjadi.
+[help setting graphics.torus summary]
+Beralih secara otomatis ke tampilan torus
+[help setting graphics.torus details]
+Peta tersebut melengkung di bagian tepinya. Tampilan ini membantu menunjukkan bagaimana sisi yang berlawanan terhubung saat Anda memperkecil tampilan. Renderer Anda harus mendukungnya agar pilihan ini berlaku.
+[help setting display.menutheme summary]
+Ubah warna menu dan lobi.
+[help setting display.menutheme details]
+Pilih warna dan latar belakang yang digunakan pada menu, ruang multipemain, dan hasil pertandingan. Coba tema lain jika label menyatu dengan latar belakang. Dialog pertandingan memiliki tema terpisah.
+[help setting display.gametheme summary]
+Berubah warna selama bermain
+[help setting display.gametheme details]
+Pilih warna yang digunakan untuk dialog dan kontrol sentuh dalam pertandingan dan editor. Cobalah tema yang menonjol dibandingkan dengan medan yang paling sering Anda mainkan.
+[help setting graphics.panels summary]
+Pilih panel padat atau tembus cahaya.
+[help setting graphics.panels details]
+Panel tembus cahaya memungkinkan Anda melihat sebagian peta di balik kontrol. Pilih panel buram jika unit yang bergerak atau medan berpola membuat teks sulit dibaca.
+[help setting display.textsize summary]
+Perbesar teks secara independen dari perbesaran peta.
+[help setting display.textsize details]
+Perbesar ukuran huruf di seluruh antarmuka. Teks yang lebih besar dapat meluas ke lebih banyak baris, sehingga beberapa panel mungkin perlu digulir. Peta tetap pada skala yang sama.
+[help setting display.presentation summary]
+Pilih tata letak antarmuka
+[help setting display.presentation details]
+Pilih tata letak yang sesuai dengan layar dan metode input Anda. Tata letak ponsel membuat tindakan yang sering dilakukan mudah dijangkau ibu jari, sementara layar yang lebih besar memungkinkan lebih banyak kontrol terlihat di samping peta.
+[help setting graphics.fps summary]
+Tetapkan kecepatan bingkai target.
+[help setting graphics.fps details]
+Kecepatan frame yang lebih tinggi dapat membuat pengguliran dan animasi lebih lancar tetapi menggunakan lebih banyak daya. Turunkan target untuk menghemat baterai. Kecepatan permainan mengontrol seberapa cepat pertandingan berlangsung.
+[help setting graphics.paths summary]
+Ubah tampilan garis jalur.
+[help setting graphics.paths details]
+Garis padat menonjol di tengah medan yang ramai. Garis tembus pandang memungkinkan lebih banyak bagian peta terlihat di bawahnya, yang dapat membantu ketika banyak rute melintasi area yang sama.
+[help setting graphics.indicators summary]
+Haluskan tepi bilah kemajuan
+[help setting graphics.indicators details]
+Haluskan tepi yang bergerak saat indikator terisi atau kosong. Matikan penghalusan jika Anda lebih menyukai tepi yang lebih tajam saat memeriksa beberapa bilah kecil pada resolusi layar rendah.
+[help setting graphics.animation summary]
+Animasi karya seni antarmuka dekoratif
+[help setting graphics.animation details]
+Izinkan gerakan pada elemen dekoratif seperti gambar kemenangan. Matikan untuk gambar statis setelah pertandingan. Pengurangan gerakan juga dapat mematikan animasi ini.
+[help setting graphics.zoomdetail summary]
+Sesuaikan detail dengan perbesaran peta.
+[help setting graphics.zoomdetail details]
+Sederhanakan unit, medan, zona, dan indikator saat Anda memperkecil tampilan agar gambaran umum tetap mudah dibaca. Perbesar kembali untuk melihat unit individual dan fitur di sekitarnya dengan lebih jelas.
+[help setting graphics.unitmotion summary]
+Pergerakan yang mulus antar tahapan permainan.
+[help setting graphics.unitmotion details]
+Gambarlah posisi perantara antara langkah-langkah simulasi sehingga unit tampak bergerak terus menerus. Matikan fitur ini untuk melihat pergerakan dalam langkah-langkah yang berbeda atau mengurangi beban penggambaran pada perangkat yang lebih lambat.
+[help setting graphics.smoothfog summary]
+Perubahan pudar pada visibilitas peta
+[help setting graphics.smoothfog details]
+Secara bertahap, medan akan memudar seiring unit menampakkannya atau kehilangan pandangan terhadapnya. Matikan fitur ini untuk perubahan visual instan saat batas wilayah yang dijelajahi bergerak.
+[help setting graphics.renderer summary]
+Pilih cara permainan menggambar frame.
+[help setting graphics.renderer details]
+Pilih renderer yang didukung oleh perangkat Anda. Perubahan akan berlaku setelah frame berikutnya selesai, sehingga Anda dapat membandingkan tampilan peta saat pertandingan berlangsung.
+[help setting display.zoomdrag summary]
+Perbesar dengan satu jari
+[help setting display.zoomdrag details]
+Ketuk peta dua kali dan tahan jari Anda pada ketukan kedua. Seret untuk mengubah skala, lalu angkat jari Anda saat tampilan terasa tepat.
+[help setting display.thumb summary]
+Geser kontrol ke arah tangan yang Anda sukai.
+[help setting display.thumb details]
+Pilih pojok bawah yang paling dekat dengan ibu jari yang Anda gunakan untuk tindakan umum. Tata letak ponsel mengumpulkan kontrol di sisi tersebut untuk mengurangi jangkauan di layar.
+[help setting audio.mute summary]
+Keheningan, musik, dan suara
+[help setting audio.mute details]
+Matikan audio game tanpa kehilangan level volume pilihan Anda. Matikan fitur bisu untuk mendengar kembali campuran suara sebelumnya atau sesuaikan musik dan suara secara terpisah.
+[help setting audio.set summary]
+Pilih musik untuk setiap pertandingan.
+[help setting audio.set details]
+Pilih musik latar untuk didengarkan saat bermain. Pilih secara acak untuk variasi antar pertandingan. Pilihan yang tersedia bergantung pada set musik mana yang terpasang.
+[help setting audio.music summary]
+Sesuaikan volume musik
+[help setting audio.music details]
+Naikkan atau turunkan volume musik latar secara independen dari suara. Jika pesan sulit didengar selama pertandingan, turunkan musik terlebih dahulu dan periksa apakah audio tidak dibisukan.
+[help setting audio.voice summary]
+Sesuaikan volume suara
+[help setting audio.voice details]
+Atur seberapa keras suara diputar relatif terhadap musik latar. Naikkan level ini atau turunkan musik jika suara sulit didengar saat pertandingan berlangsung.
+[help setting audio.library summary]
+Kelola set musik yang tersedia
+[help setting audio.library details]
+Jelajahi trek suara yang tersedia di perangkat ini, instal set tambahan, atau impor musik. Kembali ke pengaturan musik untuk memilih set mana yang diputar selama pertandingan.
+[help setting gameplay.gradientBackend summary]
+Pilih di mana pencarian jalur dijalankan
+[help setting gameplay.gradientBackend details]
+Pilih prosesor yang menghitung peta untuk pencarian jalur unit. CPU akan menangani tugas yang tidak didukung. Perubahan berlaku mulai langkah simulasi berikutnya.
+[help setting gameplay.gradientAlgorithm summary]
+Pilih cara penghitungan rute.
+[help setting gameplay.gradientAlgorithm details]
+Pilih metode yang digunakan untuk menghitung jarak di peta. Setiap metode menghasilkan kolom yang sama untuk satuan yang akan diikuti, meskipun waktu perhitungan dapat bervariasi tergantung perangkat.
+[help setting gameplay.speed summary]
+Pilih kecepatan permainan default
+[help setting gameplay.speed details]
+Atur seberapa cepat waktu simulasi berjalan. Pilih kecepatan yang lebih lambat saat mempelajari kontrol atau kecepatan yang lebih cepat untuk mempersingkat waktu tunggu pembangunan dan pelatihan unit.
+[help setting gameplay.autosave summary]
+Simpan kemajuan Anda secara otomatis.
+[help setting gameplay.autosave details]
+Simpan salinan permainan terbaru dengan menyimpan setiap sekitar satu menit. Buat file penyimpanan terpisah dengan nama tertentu jika Anda ingin kembali ke momen tertentu di kemudian hari.
+[help setting player.name summary]
+Pilih nama pemain Anda yang terlihat
+[help setting player.name details]
+Masukkan nama yang akan dilihat pemain lain. Tekan Enter atau tinggalkan kolom untuk menyimpan segera. Tekan Escape saat mengedit untuk mengembalikan nama sebelumnya.
+[help setting player.language summary]
+Pilih bahasa antarmuka
+[help setting player.language details]
+Pilih bahasa yang digunakan untuk menu, kontrol, dan bantuan di seluruh permainan. Jika terjemahan masih belum tersedia, Anda mungkin akan melihat teks dalam bahasa Inggris.
+[help setting controls.cursor summary]
+Gunakan penunjuk mouse dalam game.
+[help setting controls.cursor details]
+Tampilkan kursor Globulation 2 saat bermain. Matikan fitur ini jika Anda lebih menyukai penunjuk sistem atau merasa lebih mudah mengikuti peta.
+[help setting controls.wheel summary]
+Gulir menu dengan roda.
+[help setting controls.wheel details]
+Aktifkan pengguliran roda mouse untuk menu dan daftar pengaturan yang panjang. Roda mouse tetap berfungsi untuk memperbesar peta dalam game dan editor terlepas dari preferensi ini.
+[help setting buildings.remember summary]
+Bawa pilihan penugasan antar permainan
+[help setting buildings.remember details]
+Ingat berapa banyak unit yang Anda tugaskan ke bangunan di antara pertandingan. Matikan fitur ini jika Anda lebih suka memulai dari awal setelah mengubah penugasan untuk peta tertentu.
+[help setting hive.enabled summary]
+Aktifkan pintasan untuk perintah komandan.
+[help setting hive.enabled details]
+Gunakan pintasan keyboard untuk memberi tugas kepada komandan atau menghentikan pekerjaannya tanpa membuka menu. Periksa pengaturan pintasan di bawah Kontrol jika ada pintasan lain yang bertentangan.
+[help setting hive.supervision summary]
+Izinkan tindak lanjut untuk pesanan baru.
+[help setting hive.supervision details]
+Biarkan komandan memeriksa perintah tetap yang baru dan menindaklanjuti jika diperlukan. Tindak lanjut menggunakan kredit. Perintah yang sudah terpasang dapat terus berjalan tanpa kredit tambahan.
+[help setting mcp.enabled summary]
+Izinkan koneksi ke server MCP
+[help setting mcp.enabled details]
+Aktifkan antarmuka ini jika Anda ingin klien yang kompatibel berinteraksi dengan game. Periksa pengaturan koneksi dan biarkan nonaktif jika Anda tidak memiliki klien untuk dihubungkan.
+[help setting mcp.port summary]
+Atur port koneksi server.
+[help setting mcp.port details]
+Pilih porta yang akan digunakan klien MCP untuk terhubung ke permainan. Masukkan nomor yang sama di klien. Jika porta sudah digunakan, pilih porta lain.
+[help setting privacy.crashReports summary]
+Kirim laporan kerusakan secara otomatis.
+[help setting privacy.crashReports details]
+Pilih apakah akan mengirim laporan diagnostik secara otomatis setelah terjadi kerusakan. Tinjau informasi pelaporan sebelum mengaktifkannya jika Anda ingin mengetahui detail apa saja yang disertakan.
+[help assignment summary]
+Tetapkan permintaan unit awal
+[help assignment details]
+Pilih jumlah unit yang harus diminta oleh bangunan baru atau bendera jenis ini. Lokasi konstruksi dan bangunan yang sudah jadi dapat memiliki kebutuhan yang berbeda, jadi periksa tahap yang dipilih.
+[help radius summary]
+Tetapkan radius bendera awal.
+[help radius details]
+Pilih seberapa jauh unit dapat bergerak saat pertama kali Anda menempatkan jenis bendera ini. Anda dapat menyesuaikan bendera individual selama permainan agar sesuai dengan medan.
+[help binding summary]
+Edit pintasan keyboard ini
+[help binding details]
+Pilih kombinasi tombol untuk tindakan ini. Periksa apakah perintah lain sudah menggunakannya, dan coba pintasan baru tersebut di dalam game atau editor tempat tindakan tersebut berlaku.
+[help rule victory summary]
+Pilih bagaimana sebuah koloni menang.
+[help rule victory details]
+Izinkan koloni untuk menang dengan mendapatkan prestise atau mensyaratkan penaklukan. Memilih penaklukan akan menghilangkan kondisi kemenangan prestise, tetapi skenario masih dapat berakhir melalui skripnya sendiri.
+[help rule timeLimit summary]
+Tetapkan tenggat waktu untuk kemenangan
+[help rule timeLimit details]
+Pilih berapa lama pertandingan dapat berlangsung. Saat penghitung waktu habis, koloni dengan prestise tertinggi menang. Matikan penghitung waktu untuk bermain tanpa batas waktu.
+[help rule winProbability summary]
+Akhiri pertandingan penting lebih awal
+[help rule winProbability details]
+Pilih ambang batas kepercayaan untuk mengakhiri permainan berdasarkan hasil prediksi. Ambang batas yang lebih tinggi membutuhkan prediksi yang lebih kuat. Matikan fitur ini untuk melanjutkan pertandingan.
+[help rule alliancesChange summary]
+Izinkan aliansi untuk berubah.
+[help rule alliancesChange details]
+Aktifkan diplomasi selama permainan agar koloni dapat berganti pihak atau membentuk aliansi baru. Matikan fitur ini untuk mempertahankan susunan tim seperti di awal permainan.
+[help rule speed summary]
+Tetapkan tempo permainan
+[help rule speed details]
+Ubah kecepatan keseluruhan simulasi, termasuk pergerakan, pembangunan, dan pertempuran. Kecepatan yang lebih lambat memberi pemain lebih banyak waktu untuk bereaksi ketika beberapa peristiwa terjadi sekaligus.
+[help rule revealTerrain summary]
+Tampilkan medan dari awal
+[help rule revealTerrain details]
+Berikan gambaran medan kepada semua orang saat pertandingan dimulai. Pemain dapat merencanakan rute dengan segera, tetapi tetap perlu melakukan pengintaian untuk menemukan unit musuh yang tersembunyi.
+[help rule workers summary]
+Pilih tenaga kerja awal
+[help rule workers details]
+Tetapkan jumlah pekerja yang dimiliki setiap koloni pada peta yang dihasilkan. Pekerja tambahan mempercepat ekspansi awal dan meningkatkan jumlah penduduk yang perlu diberi makan.
+[help rule unitLevel summary]
+Tetapkan tingkat pelatihan unit awal.
+[help rule unitLevel details]
+Berikan unit-unit di peta yang dihasilkan kesempatan lebih awal untuk berlatih. Level yang lebih tinggi memungkinkan mereka menggunakan keterampilan tingkat lanjut lebih awal. Peta yang sudah jadi mempertahankan unit awal mereka sendiri.
+[help rule stockpile summary]
+Berikan tim perlengkapan awal tambahan.
+[help rule stockpile details]
+Tambahkan sumber daya ke kumpulan bersama setiap tim saat pertandingan dimulai. Persediaan yang lebih besar memberi koloni lebih banyak pasokan untuk digunakan saat mereka membangun produksi mereka sendiri.
+[help rule regrowth summary]
+Sesuaikan seberapa cepat sumber daya kembali
+[help rule regrowth details]
+Pilih seberapa cepat sumber daya yang dipanen tumbuh kembali dan menyebar. Pertumbuhan yang lebih lambat membuat persediaan di dekatnya lebih mudah habis dan dapat memaksa pekerja untuk melakukan perjalanan lebih jauh untuk mendapatkan bahan.
+[help rule instantConstruction summary]
+Selesaikan pembangunan lokasi dengan segera.
+[help rule instantConstruction details]
+Lewati waktu tunggu yang biasanya dibutuhkan pekerja untuk membawa material ke lokasi konstruksi. Bangunan selesai seketika, sehingga pemain dapat berekspansi dengan cepat dan mengalihkan pekerja ke pekerjaan lain.
+[help rule hunger summary]
+Unit-unit perlu mencari makanan.
+[help rule hunger details]
+Saat kelaparan terjadi, unit-unit harus meninggalkan pekerjaan untuk makan dan membutuhkan pasokan makanan yang andal. Matikan fitur ini untuk berlatih bagian lain dari pengelolaan koloni.
+[help rule combat summary]
+Izinkan tim untuk bertarung
+[help rule combat details]
+Biarkan tim yang berlawanan saling menyerang. Matikan pertempuran untuk permainan damai sambil Anda berlatih membangun dan mengelola sumber daya. Pengaturan pertempuran lainnya kemudian tidak akan berpengaruh.
+[help rule glassCannon summary]
+Tukarkan daya tahan dengan serangan yang lebih kuat.
+[help rule glassCannon details]
+Unit-unit memberikan kerusakan lebih besar tetapi memiliki poin kesehatan dan pelindung yang lebih sedikit. Pertempuran dapat berakhir dengan cepat, sehingga penempatan posisi dan waktu pengiriman bala bantuan menjadi sangat penting.
+[help rule buildingStrength summary]
+Sesuaikan seberapa besar kerusakan yang dapat ditahan bangunan.
+[help rule buildingStrength details]
+Tingkatkan poin daya tahan bangunan untuk memberi para pembela lebih banyak waktu untuk merespons serangan. Bangunan yang lebih kuat juga membutuhkan waktu lebih lama bagi pasukan penyerang untuk dihancurkan.
+[help rule woundedRetreat summary]
+Biarkan unit yang terluka mencari perawatan.
+[help rule woundedRetreat details]
+Izinkan unit yang terluka untuk mundur guna mendapatkan perawatan selagi mereka masih memiliki sisa kesehatan. Dengan opsi mundur dinonaktifkan, unit dapat tetap berada dalam pertempuran hingga mereka terbunuh.
+[help rule unitsCanDie summary]
+Pilih apakah unit dapat mati atau tidak.
+[help rule unitsCanDie details]
+Biasanya unit akan mati ketika kesehatannya mencapai nol. Matikan fitur ini untuk menjaga agar mereka tetap hidup dengan satu poin kesehatan, bahkan ketika mereka seharusnya menerima kerusakan fatal.
+[help rule unitTraining summary]
+Izinkan pelatihan dan peningkatan bangunan.
+[help rule unitTraining details]
+Izinkan unit untuk naik level di bangunan pelatihan dan izinkan koloni untuk meningkatkan bangunannya. Dengan opsi ini dimatikan, bangunan masih dapat diperbaiki setelah mengalami kerusakan.
+[help setup map summary]
+Pilih atau buat peta
+[help setup map details]
+Pilih peta yang sudah ada atau buat peta baru menggunakan generator. Periksa pratinjau untuk melihat posisi awal, sumber daya terdekat, dan rute antar koloni sebelum memilih pemain.
+[help setup players summary]
+Susun pemain dan tim.
+[help setup players details]
+Pilih siapa yang akan bermain dan koloni mana yang akan memulai pertandingan bersama. Periksa jumlah lawan dan tim mereka sebelum melanjutkan ke aturan pertandingan ini.
+[help setup rules summary]
+Pilih aturan untuk pertandingan ini
+[help setup rules details]
+Mulailah dengan seperangkat aturan, lalu sesuaikan opsi individual untuk mengubah kondisi kemenangan, ekonomi, atau pertempuran. Tinjau perbedaan apa pun dari seperangkat aturan asli sebelum memulai.
+[help quality summary]
+Bandingkan posisi awal untuk keadilan.
+[help quality details]
+Buka rincian kondisi awal untuk melihat perbandingan peta yang dihasilkan antar koloni. Periksa perbedaan antar kondisi awal sebelum memutuskan untuk membuat peta lain.
+[help strategy summary]
+Periksa strategi lawan komputer ini.
+[help strategy details]
+Bacalah bagaimana pemain komputer yang dipilih mendekati sebuah pertandingan. Gunakan kekuatan dan prioritasnya untuk memilih lawan yang sesuai atau memberikan peran yang berbeda kepada rekan satu tim dalam permainan.
+[help reset summary]
+Kembalikan nilai aturan semula
+[help reset details]
+Batalkan perubahan pada aturan ini dan gunakan nilai yang diberikan oleh kumpulan aturan yang dipilih. Aturan lain yang Anda ubah akan tetap mempertahankan nilai saat ini untuk pertandingan ini.
+[help editor menu summary]
+Buka menu editor peta
+[help editor menu details]
+Buka perintah utama editor untuk mengelola peta atau keluar dari editor. Simpan pekerjaan Anda sebelum membuka peta lain atau mengakhiri sesi pengeditan.
+[help editor terrain summary]
+Membentuk daratan dan perairan
+[help editor terrain details]
+Pilih kuas medan dan lukis di peta untuk mengubah permukaan tanah. Periksa di mana unit dapat berjalan atau berenang sebelum menempatkan posisi awal dan sumber daya.
+[help editor resources summary]
+Tempatkan sumber daya di medan yang sesuai.
+[help editor resources details]
+Pilih material dan periksa medan mana yang mendukungnya sebelum mengecat. Berikan setiap koloni awal akses ke persediaan dan sisakan jalur agar para pekerja dapat mencapainya.
+[help editor buildings summary]
+Tempatkan bangunan untuk sebuah tim.
+[help editor buildings details]
+Pilih tim yang seharusnya memiliki bangunan tersebut, lalu pilih bangunan dan lokasi yang jelas. Periksa apakah unit dapat mencapai pintu masuknya sebelum menambahkan rintangan di dekatnya.
+[help editor flags summary]
+Pasang bendera dan unit.
+[help editor flags details]
+Pilih tim terlebih dahulu, lalu pilih bendera atau unit yang ingin ditempatkan. Periksa warna tim di peta sebelum menambahkan objek lain ke grup yang sama.
+[help editor teams summary]
+Kelola tim peta
+[help editor teams details]
+Pilih tim yang objeknya ingin Anda edit atau ubah tim yang tersedia di peta. Periksa posisi awal setelah menambahkan atau menghapus tim.
+[help editor team summary]
+Pilih siapa yang memiliki objek baru.
+[help editor team details]
+Pilih tim yang akan digunakan saat menempatkan unit, bangunan, dan bendera. Periksa warna aktif sebelum mengecat agar objek baru termasuk ke koloni yang Anda inginkan.
+[help editor shape summary]
+Pilih jejak kuas
+[help editor shape details]
+Pilih bentuk dan ukuran area yang akan dipengaruhi oleh setiap sapuan kuas. Gunakan kuas lebar untuk medan terbuka dan kuas kecil di dekat batas-batas yang detail.
+[help editor rename summary]
+Sebutkan nama area peta yang dipilih
+[help editor rename details]
+Beri nama pada area bernomor ini yang menggambarkan tujuannya. Periksa nomor area terlebih dahulu agar Anda dapat menemukan wilayah yang sama lagi saat mengedit skenario.
+[help editor refresh summary]
+Hitung ulang tampilan kesuburan
+[help editor refresh details]
+Perbarui informasi kesuburan setelah mengubah peta. Gunakan tampilan yang diperbarui untuk membandingkan kondisi pertumbuhan di sekitar posisi awal sebelum menempatkan lebih banyak sumber daya atau lahan.
+[help editor experiment summary]
+Aktifkan fitur pengeditan eksperimental.
+[help editor experiment details]
+Tinjau eksperimen yang diperlukan sebelum mengaktifkannya untuk peta ini. Setelah tersedia, alat-alat terkait memungkinkan Anda menggunakan fitur-fitur yang mungkin dinonaktifkan pada peta biasa.
+[help account summary]
+Buka opsi akun online Anda
+[help account details]
+Periksa akun mana yang Anda gunakan sebelum bergabung dalam pertandingan. Buka tindakan akun yang tersedia di sini jika Anda ingin meninjau profil Anda atau mengubah cara Anda masuk.
+[help match page summary]
+Buka halaman pertandingan secara online.
+[help match page details]
+Lihat catatan online untuk pertandingan tertentu ini di browser Anda. Periksa tanggal dan pemain dalam daftar riwayat terlebih dahulu untuk membuka pertandingan yang Anda inginkan.
+[help back summary]
+Kembali ke layar sebelumnya
+[help back details]
+Kembali satu langkah untuk meninjau pilihan sebelumnya atau kembali ke daftar tempat Anda berasal. Periksa suntingan yang belum selesai sebelum meninggalkan layar saat ini.
+[help refresh summary]
+Dapatkan informasi online terbaru.
+[help refresh details]
+Mintalah daftar terbaru dari layanan online. Gunakan ini jika ruangan atau hasil terbaru hilang, lalu periksa koneksi Anda jika daftar tetap tidak berubah.
+[help like summary]
+Tandai peta yang Anda sukai
+[help like details]
+Masuk dengan akun untuk menyukai peta komunitas. Suara Anda membantu pemain lain menemukan peta populer. Gunakan ikon hati lagi untuk mengubah pilihan Anda.
+[help room kick summary]
+Keluarkan pemain dari ruangan
+[help room kick details]
+Periksa kursi dan nama pemain sebelum mengeluarkan seseorang dari lobi. Tinjau tim yang tersisa dan kursi yang tersedia sebelum memulai pertandingan dengan pemain lain.
+[help room seat summary]
+Tinjau opsi untuk kursi ini
+[help room seat details]
+Buka kontrol untuk posisi ini dalam pertandingan. Tindakan yang tersedia bergantung pada siapa yang menempati posisi tersebut dan apakah Anda menjadi host atau bergabung dalam ruangan.
+[help send summary]
+Kirim pesan Anda ke ruangan ini.
+[help send details]
+Unggah teks yang Anda masukkan agar pemain lain di ruangan dapat membacanya. Periksa pesan sebelum mengirim dan jangan sertakan informasi pribadi di obrolan ruangan.
+[help room leave summary]
+Keluar dari ruang multipemain
+[help room leave details]
+Keluar dari lobi sebelum permainan dimulai. Jika Anda masih ingin bermain dengan grup ini, simpan undangan atau detail ruangan agar Anda dapat menemukannya lagi.
+[help room start summary]
+Luncurkan pertandingan untuk semua orang
+[help room start details]
+Mulailah permainan dengan peta, tim, dan aturan yang berlaku saat ini. Jika tombol tidak tersedia, periksa status ruangan dan tunggu pemain lain siap.
+[help ready summary]
+Beri isyarat bahwa Anda sudah siap.
+[help ready details]
+Periksa kembali tempat duduk, tim, dan peraturan pertandingan sebelum menandai diri Anda siap. Jika ada perubahan, hapus status siap Anda sementara Anda memeriksa pengaturan baru.
+[help find summary]
+Cari pasangan yang cocok
+[help find details]
+Bergabunglah dalam antrean untuk mode yang dipilih. Pantau status pencarian dan bersiaplah untuk merespons ketika layanan menemukan kecocokan untuk Anda.
+[help stop search summary]
+Keluar dari antrean pencarian jodoh.
+[help stop search details]
+Berhenti mencari pertandingan di antrean ini. Anda dapat meninjau mode permainan yang tersedia dan memulai pencarian lain saat Anda siap bermain.
+[help accept summary]
+Terima pertandingan yang diusulkan
+[help accept details]
+Konfirmasikan bahwa Anda dapat bermain sebelum penghitung waktu respons berakhir. Permainan dapat dilanjutkan setelah pemain yang dibutuhkan menerima tawaran, jadi tetaplah tersedia saat semua orang merespons.
+[help decline summary]
+Tolak pertandingan yang diusulkan
+[help decline details]
+Pilih opsi ini jika Anda tidak dapat memainkan pertandingan yang ditemukan. Pemain lain dapat melanjutkan tanpa menunggu penghitung waktu respons Anda habis.
+[help destination summary]
+Temukan sasaran pembelajaran.
+[help destination details]
+Arahkan kamera ke lokasi yang ditandai oleh pelajaran saat ini. Gunakan ini ketika Anda kehilangan jejak tujuan setelah menjelajahi bagian lain dari peta.
+[help hint summary]
+Tampilkan petunjuk untuk langkah ini
+[help hint details]
+Perluas panduan untuk tugas saat ini jika Anda tidak yakin bagaimana melanjutkan. Baca instruksi tambahan dan kembali ke peta untuk mencoba tindakan selanjutnya.
+[help mission summary]
+Mulai misi kampanye yang dipilih
+[help mission details]
+Periksa nama misi dan tujuannya, lalu jalankan skenario. Kembali ke layar kampanye setelah bermain untuk melihat kemajuan Anda dan pilih misi lain yang tersedia.
+[help launch summary]
+Gunakan pengaturan pertandingan saat ini.
+[help launch details]
+Periksa peta, pemain, dan aturan sekali lagi sebelum melanjutkan dengan pilihan ini. Jika aksi dinonaktifkan, tinjau pesan yang menjelaskan kondisi pengaturan mana yang belum terpenuhi.
+[help community summary]
+Kunjungi komunitas pemain
+[help community details]
+Buka informasi komunitas untuk menemukan pemain lain, mengajukan pertanyaan, atau mendiskusikan strategi. Tinjau tujuan sebelum mengikuti tautan ke layanan di luar game.
+[help privacy summary]
+Baca kebijakan privasi game tersebut.
+[help privacy details]
+Buka kebijakan privasi untuk edisi ini di peramban Anda. Tinjau bagaimana informasi ditangani sebelum memutuskan fitur daring atau opsi pelaporan mana yang akan digunakan.
+[help setup next summary]
+Lanjutkan ke langkah pengaturan berikutnya
+[help setup next details]
+Pertahankan pilihan Anda saat ini dan lanjutkan ke bagian berikutnya dalam pengaturan pertandingan. Anda dapat kembali ke langkah sebelumnya untuk meninjau atau mengubahnya.
+[help campaign load summary]
+Lanjutkan kampanye yang sedang berlangsung
+[help campaign load details]
+Pilih kampanye yang sudah Anda mulai untuk meninjau misi yang telah selesai dan melihat apa yang tersedia selanjutnya. Pilih misi dari layar kampanye untuk memainkannya.
+[help editor zones summary]
+Pesanan cat untuk tim terpilih
+[help editor zones details]
+Pilih sebuah zona dan warnai area yang harus dicakupnya di awal permainan. Periksa tim yang dipilih dan sisakan jalur terbuka di sekitar rintangan.
+[help editor areas summary]
+Tandai area untuk sebuah skenario.
+[help editor areas details]
+Pilih nomor area dan warnai wilayah tersebut di peta. Beri nama deskriptif pada area tersebut agar Anda dapat mengenalinya saat mengerjakan peristiwa skenario.
+[help editor tools summary]
+Pilih alat pengeditan
+[help editor tools details]
+Pilih alat untuk mengubah peta, lalu periksa jejaknya dan tim yang dipilih sebelum menerapkannya. Simpan salinannya sebelum melakukan perubahan secara luas.
+[help setting buildings.tab.0 summary]
+Tetapkan jumlah staf untuk bangunan yang sudah jadi.
+[help setting buildings.tab.0 details]
+Pilih jumlah unit yang harus diminta bangunan setelah konstruksi selesai. Bandingkan level bangunan untuk memutuskan apakah akan menugaskan lebih banyak pekerja setelah peningkatan.
+[help setting buildings.tab.1 summary]
+Tetapkan jumlah staf untuk konstruksi baru.
+[help setting buildings.tab.1 details]
+Pilih berapa banyak pekerja yang dibutuhkan situs baru selama proses pembangunannya. Gunakan target yang lebih kecil jika Anda sering memulai beberapa proyek sekaligus.
+[help setting buildings.tab.2 summary]
+Tetapkan jumlah staf untuk peningkatan
+[help setting buildings.tab.2 details]
+Pilih jumlah pekerja yang akan diminta selama perbaikan bangunan yang sudah ada. Bangunan yang sudah selesai dapat menggunakan target yang berbeda setelah pekerjaan berakhir.
+[help setting buildings.tab.3 summary]
+Tetapkan penugasan untuk bendera baru
+[help setting buildings.tab.3 details]
+Pilih jumlah unit dan radius awal setiap bendera. Anda masih dapat menyesuaikan bendera tertentu setelah menempatkannya di peta.
+[help motion summary]
+Kurangi pergerakan pada antarmuka.
+[help motion details]
+Batasi efek gerakan jika transisi animasi atau pengguliran terasa tidak nyaman. Coba ini terlebih dahulu, lalu sesuaikan cara daftar dan peta bergerak saat Anda mengangkat jari.
+[help setting controls.momentum summary]
+Sesuaikan seberapa jauh daftar bergeser.
+[help setting controls.momentum details]
+Tingkatkan momentum untuk menelusuri daftar panjang lebih jauh setelah menggeser. Kurangi momentum untuk pengguliran yang lebih presisi atau atur ke nol agar berhenti saat Anda mengangkat jari.
+[help setting controls.bounce summary]
+Sesuaikan pergerakan di tepi daftar
+[help setting controls.bounce details]
+Pilih seberapa jauh daftar bergerak melewati ujungnya sebelum kembali ke posisi semula. Turunkan nilainya jika pergerakan terasa mengganggu atau atur ke nol untuk menonaktifkan efek pantulan.
+[help setting controls.mapmomentum summary]
+Sesuaikan seberapa jauh peta meluncur.
+[help setting controls.mapmomentum details]
+Tingkatkan momentum untuk menempuh jarak jauh setelah menggeser layar. Kurangi momentum untuk pen positioning yang tepat atau atur ke nol untuk menghentikan kamera saat Anda mengangkat jari.
+[help setting controls.edgefullscreen summary]
+Geser di tepi layar penuh
+[help setting controls.edgefullscreen details]
+Gerakkan penunjuk ke tepi layar untuk menggulir peta dalam mode layar penuh. Matikan fitur ini jika Anda sering secara tidak sengaja menggeser tampilan saat mengakses kontrol.
+[help setting controls.edgewindowed summary]
+Geser kamera di sepanjang tepi jendela.
+[help setting controls.edgewindowed details]
+Gerakkan penunjuk ke tepi jendela permainan untuk menggulir peta. Matikan fitur ini jika beralih antar jendela sering menggeser kamera secara tidak sengaja.
+[help setting keys.restore summary]
+Kembalikan pintasan keyboard asli
+[help setting keys.restore details]
+Periksa kembali konfirmasi untuk mengganti pintasan kustom Anda dengan pintasan default untuk kontrol yang dipilih. Periksa terlebih dahulu apakah Anda sedang mengedit game atau editor peta.
+[help setting conflict.replace summary]
+Ganti pintasan menggunakan tombol-tombol ini
+[help setting conflict.replace details]
+Simpan pengaturan ini dan ganti pengaturan yang bertentangan yang tercantum di sini. Tinjau tindakan yang terpengaruh terlebih dahulu agar Anda tahu perintah mana yang memerlukan pintasan berbeda.
+[help setting binding.advanced summary]
+Tampilkan opsi pintasan lanjutan
+[help setting binding.advanced details]
+Pilih apakah perintah dijalankan saat tombol ditekan atau saat Anda melepaskannya. Anda juga dapat mengedit langkah-langkah individual dalam urutan tombol.
+[help setting binding.addkey summary]
+Perpanjang urutan pintasan ini
+[help setting binding.addkey details]
+Tambahkan tombol lain di akhir urutan. Tekan tombol sesuai urutan yang ditampilkan saat menggunakan pintasan. Hapus langkah tambahan jika Anda menginginkan perintah yang lebih pendek.
+[help setting binding.escape summary]
+Gunakan tombol Escape pada pintasan ini.
+[help setting binding.escape details]
+Tetapkan tombol Escape ke tombol yang sedang Anda edit. Gunakan tombol ini ketika menekan Escape secara langsung akan menutup editor atau membatalkan perekaman tombol saat ini.
+[help setting binding.save summary]
+Simpan pintasan keyboard ini
+[help setting binding.save details]
+Pertahankan urutan tombol yang ditampilkan di sini untuk perintah yang dipilih. Jika bertentangan dengan pintasan lain, tinjau perintah yang terpengaruh sebelum memutuskan apakah akan menggantinya.
+[help setting binding.delete summary]
+Hapus pintasan keyboard ini
+[help setting binding.delete details]
+Hapus pengikatan ini dari perintah yang dipilih. Pengikatan lain untuk perintah yang sama tetap tersedia. Anda dapat menambahkan urutan baru nanti dari daftar kontrol.
+[help trigger summary]
+Tayangkan di siaran pers atau rilis
+[help trigger details]
+Pilih bagian mana dari penekanan tombol yang dihitung untuk langkah ini. Tekan akan merespons segera setelah tombol ditekan. Lepaskan akan menunggu hingga Anda mengangkat jari Anda.
+[help controller summary]
+Pilih siapa yang mengendalikan koloni ini.
+[help controller details]
+Tetapkan manusia, komputer, atau keduanya ke koloni tersebut, atau tutup tempatnya. Kontrol bersama membutuhkan ruang untuk pengendali tambahan dalam batas kecocokan.
+[help teams summary]
+Pilih aliansi awal
+[help teams details]
+Tempatkan koloni dalam tim yang sama untuk memulai sebagai sekutu. Periksa jumlah tim setelah mengubah tata letak keseluruhan, terutama jika Anda ingin beberapa lawan bekerja sama.
+[help ai summary]
+Pilih pemain komputer
+[help ai details]
+Pilih strategi yang akan mengendalikan koloni ini. Buka tombol informasi di samping pilihan untuk melihat cara komputer bermain dan apa yang dapat Anda harapkan darinya.
+[help all ai summary]
+Tetapkan satu strategi untuk pemain komputer.
+[help all ai details]
+Ubah strategi untuk setiap koloni aktif yang dikendalikan komputer, termasuk koloni bersama. Anda masih dapat memberikan strategi berbeda kepada masing-masing koloni menggunakan pilihan di bawah ini.
+[help landscape summary]
+Pilih generator lanskap
+[help landscape details]
+Pilih metode yang digunakan untuk membentuk peta. Lanskap yang berbeda menawarkan medan dan kontrol sumber daya yang berbeda. Periksa pratinjau setelah beralih untuk melihat bagaimana posisi awal berubah.
+[help generator width summary]
+Atur ukuran horizontal peta
+[help generator width details]
+Pilih berapa banyak ubin yang membentang peta dari sisi ke sisi. Peta yang lebih lebar memberi koloni lebih banyak ruang untuk menyebar dan dapat meningkatkan jarak perjalanan.
+[help generator height summary]
+Atur ukuran vertikal peta
+[help generator height details]
+Pilih berapa banyak ubin yang akan membentang di peta dari atas ke bawah. Bandingkan ini dengan lebarnya untuk membuat peta persegi atau bentangan wilayah yang lebih panjang.
+[help generator teams summary]
+Tetapkan jumlah koloni
+[help generator teams details]
+Pilih berapa banyak koloni yang harus ditampung oleh peta yang dihasilkan. Jumlah yang lebih besar akan menyisakan lebih sedikit ruang per koloni pada peta yang sama. Tetapkan pemain dan aliansi di tab berikutnya.
+[help generator reset summary]
+Pulihkan pengaturan lanskap default.
+[help generator reset details]
+Kembalikan parameter generator ini ke nilai awalnya. Gunakan ini untuk memulihkan diri dari kombinasi yang menghasilkan peta yang tidak sesuai sebelum menyesuaikan satu pengaturan pada satu waktu.
+[help generator random summary]
+Cobalah konfigurasi lanskap yang berbeda.
+[help generator random details]
+Pilih nilai parameter baru untuk bentang alam ini dan periksa pratinjau hasilnya. Tinjau ukuran peta dan posisi awal sebelum menggunakan hasilnya untuk pencocokan.
+[help generator parameter summary]
+Sesuaikan lanskap yang dihasilkan.
+[help generator parameter details]
+Ubah nilai ini untuk menghasilkan pratinjau baru dengan lanskap yang dipilih. Cobalah satu penyesuaian pada satu waktu dan bandingkan medan dan sumber daya di dekat setiap koloni.
+[help stats overview summary]
+Periksa koloni Anda sekilas
+[help stats overview details]
+Mulailah dengan indikator utama, lalu buka kategori untuk menyelidiki perubahan. Pilih sebuah ukuran untuk melihat bagaimana perkembangannya dari waktu ke waktu selama pertandingan.
+[help stats colony summary]
+Periksa kebutuhan populasi dan unit.
+[help stats colony details]
+Periksa berapa banyak unit yang masih hidup, seberapa cepat jumlahnya berubah, dan apakah mereka dapat menemukan makanan dan penyembuhan. Buka detail unit untuk melihat lebih dekat.
+[help stats economy summary]
+Tinjau persediaan dan aktivitas pekerja
+[help stats economy details]
+Bandingkan panen, pengiriman, dan bahan yang disimpan untuk melihat di mana persediaan menipis. Periksa aktivitas pekerja dan jarak tempuh sebelum meminta lebih banyak pekerja dari kawanan lebah.
+[help stats military summary]
+Bandingkan kekuatan dan kerugian pertempuran.
+[help stats military details]
+Tinjau kekuatan prajurit, pertahanan, dan kerusakan selama pertempuran. Bandingkan waktu terjadinya kerugian dengan pelatihan dan aktivitas musuh untuk menentukan di mana bala bantuan paling bermanfaat.
+[help stats world summary]
+Memeriksa sumber daya dan wilayah
+[help stats world details]
+Periksa apa yang terjadi pada sumber daya di dekat koloni Anda dan di seluruh peta. Bandingkan pertumbuhan dengan penebangan untuk melihat di mana pasokan atau rute mungkin berubah.
+[help stats engine summary]
+Periksa bagaimana permainan berjalan
+[help stats engine details]
+Periksa performa mesin grafis saat pertandingan sedang berlangsung. Jika permainan terasa lambat, bandingkan kecepatan simulasi dengan seberapa sering game menggambar frame baru.
+[help stats history summary]
+Jelajahi ukuran ini dari waktu ke waktu
+[help stats history details]
+Buka grafik yang lebih besar dari ukuran yang dipilih. Ikuti tren selama pertandingan untuk menemukan kapan terjadi perubahan, lalu bandingkan titik tersebut dengan kejadian di koloni Anda.
+[help stats breakdown summary]
+Periksa jumlah unit dan keterampilan.
+[help stats breakdown details]
+Perluas rinciannya untuk membandingkan unit yang tersedia, kebutuhan mendesak, tingkat pelatihan, dan pekerjaan yang belum terisi. Gunakan angka-angka ini untuk memutuskan apakah akan mengubah penugasan atau berinvestasi dalam pelatihan.
+[help stats free summary]
+Hitung unit yang tersedia untuk penugasan
+[help stats free details]
+Unit-unit ini tersedia untuk tugas-tugas baru. Jumlah pekerja yang tersedia di sini dialokasikan untuk pekerja yang dibutuhkan untuk permintaan yang sudah ada, sehingga jumlahnya tidak pernah kurang dari nol.
+[help stats seeking summary]
+Hitung jumlah pekerja yang mencari pekerjaan
+[help stats seeking details]
+Ini menghitung pekerja lepas yang dapat memenuhi permintaan yang belum terpenuhi, hingga jumlah pekerjaan yang menunggu. Periksa keterampilan dan rute yang dibutuhkan jika permintaan yang sama masih terbuka.
+[help stats healthy summary]
+Hitung unit yang tidak memiliki kebutuhan mendesak.
+[help stats healthy details]
+Unit-unit ini saat ini tidak membutuhkan makanan maupun perawatan. Bandingkan angka ini dengan total populasi untuk melihat berapa banyak anggota koloni yang dapat berkonsentrasi pada tugas-tugas rutinnya.
+[help stats critical summary]
+Jumlah unit yang hampir kelaparan
+[help stats critical details]
+Unit-unit ini mengalami kekurangan makanan yang sangat parah. Pastikan penginapan terdekat dapat menyediakan makanan dan unit-unit yang kelaparan memiliki jalur yang jelas untuk mencapainya.
+[help stats skills summary]
+Bandingkan unit berdasarkan tingkat keahlian
+[help stats skills details]
+Setiap angka menunjukkan jumlah unit pada satu tingkat keahlian ini, dimulai dari tingkat terendah yang ditampilkan. Bandingkan jumlah tersebut untuk melihat apakah cukup banyak unit yang memiliki pelatihan tingkat lanjut.
+[help stats jobs summary]
+Hitung jumlah pekerjaan berdasarkan tingkat keahlian yang dibutuhkan.
+[help stats jobs details]
+Permintaan ini membutuhkan pekerja dengan tingkat pelatihan yang ditentukan. Jika lowongan pekerjaan tetap terbuka meskipun ada pekerja lepas, periksa apakah sekolah Anda dapat mengajarkan keterampilan yang dibutuhkan.
+[help stats happiness summary]
+Bandingkan unit berdasarkan tingkat kebahagiaan
+[help stats happiness details]
+Angka-angka tersebut mengelompokkan unit berdasarkan tingkat kebahagiaan. Periksa variasi buah yang tersedia bersama makanan dan perhatikan perubahan konversi ketika koloni lain menawarkan makanan yang lebih baik.
+[stat overview summary]
+Bandingkan koloni di seluruh pertandingan.
+[stat population details]
+Berapa jumlah unit yang masih hidup di koloni tersebut: pekerja, penjelajah, dan prajurit secara bersamaan. Bandingkan jumlah total ini dengan persediaan makanan dan makanan yang disajikan untuk melihat apakah koloni tersebut dapat mempertahankan pertumbuhannya.
+[stat population summary]
+Hitung semua unit tempat tinggal
+[stat births details]
+Seberapa cepat kawanan tersebut menghasilkan unit baru. Pisahkan untuk melihat pekerja, penjelajah, dan prajurit secara terpisah. Bandingkan tingkatnya dengan kematian untuk melihat apakah rekrutan baru menggantikan kerugian.
+[stat births summary]
+Laju produksi unit di sarang
+[stat deaths details]
+Seberapa cepat koloni kehilangan unit, apa pun penyebabnya: pertempuran, kelaparan, cedera saat membersihkan wilayah, atau terjebak. Periksa penyebab kematian sebelum memutuskan apakah lebih banyak makanan atau pertahanan yang lebih baik akan membantu.
+[stat deaths summary]
+Lacak seberapa cepat unit-unit tersebut mati.
+[stat net growth details]
+Jumlah unit yang lahir dikurangi jumlah unit yang hilang. Di atas nol, koloni tersebut tumbuh; di bawah nol, koloni tersebut menyusut. Bandingkan waktu penurunan tersebut dengan pertempuran dan kekurangan untuk menemukan penyebabnya.
+[stat net growth summary]
+Bandingkan kelahiran dengan kehilangan.
+[stat death causes details]
+Penyebab kematian unit-unit koloni: pertempuran, kelaparan, cedera saat membersihkan sumber daya, terjebak tanpa jalan keluar, atau penyebab lainnya. Cari penyebab terbesar sebelum mengubah strategi.
+[stat death causes summary]
+Cari tahu mengapa unit-unit tersebut mati.
+[stat conversions details]
+Jumlah unit yang direbut dari koloni lain dikurangi jumlah unit yang hilang karena mereka. Unit berganti pihak ketika koloni lain memberi mereka makanan yang lebih baik. Periksa ketersediaan makanan ketika keseimbangan berubah secara tajam.
+[stat conversions summary]
+Bandingkan unit yang diperoleh dan hilang.
+[stat hunger details]
+Unit-unit dikelompokkan berdasarkan jumlah makanan yang tersisa, dari hampir habis hingga kenyang. Beberapa unit akan selalu lapar saat menuju penginapan. Perhatikan unit yang persediaannya semakin menipis hingga seperempat atau kurang.
+[stat hunger summary]
+Periksa sisa makanan di dalam kemasan.
+[stat health summary]
+Bandingkan unit berdasarkan sisa kesehatan.
+[stat seeking food details]
+Unit-unit yang berhenti bekerja untuk mencari penginapan. Mereka yang kesehatannya juga di bawah kondisi prima dihitung sebagai melemah. Peningkatan yang berkelanjutan dapat berarti perjalanan panjang atau kekurangan makanan.
+[stat seeking food summary]
+Hitung jumlah orang yang mencari penginapan
+[stat in care details]
+Unit-unit di dalam penginapan sedang makan atau di dalam rumah sakit sedang dirawat, sehingga tidak bekerja. Bandingkan dengan populasi untuk melihat berapa banyak unit yang tidak menjalankan tugas biasanya.
+[stat in care summary]
+Hitung jumlah unit yang makan atau menerima perawatan.
+[stat wheat harvested details]
+Banyak makanan dipanen oleh para pekerja dari sumber daya penghasil makanan. Penginapan mengolah makanan menjadi hidangan. Bandingkan panen dengan hidangan yang disajikan untuk mendeteksi kekurangan sebelum persediaan makanan habis.
+[stat wheat harvested summary]
+Melacak makanan yang dibawa dari hasil panen
+[stat wheat stored details]
+Makanan tersimpan di dalam bangunan koloni, siap disajikan atau digunakan. Penurunan yang terus-menerus sementara populasi meningkat merupakan peringatan untuk memeriksa jalur panen dan pengiriman.
+[stat wheat stored summary]
+Periksa ketersediaan makanan di dalam gedung.
+[stat meals details]
+Makanan yang disajikan di penginapan-penginapan koloni, baik untuk unit-unitnya sendiri maupun untuk pengunjung dari koloni lain. Bandingkan dengan cadangan makanan untuk melihat apakah pasokan seimbang dengan permintaan.
+[stat meals summary]
+Hitung jumlah makanan yang disajikan di penginapan.
+[stat starvation details]
+Unit-unit yang tewas karena tidak dapat menemukan makanan tepat waktu. Periksa persediaan makanan dan jarak tempuh untuk membedakan penginapan kosong dari penginapan yang tidak dapat dijangkau oleh unit-unit yang kelaparan.
+[stat starvation summary]
+Hitung kematian akibat kelaparan
+[stat healing details]
+Poin kesehatan yang diberikan rumah sakit koloni kepada unit yang terluka. Bandingkan dengan kerusakan yang diterima untuk melihat seberapa besar tekanan pada koloni dapat dikurangi oleh rumah sakitnya.
+[stat healing summary]
+Kesehatan yang dipulihkan diukur oleh rumah sakit.
+[stat gathered details]
+Banyak sekali berbagai macam material yang dipanen oleh para pekerja. Pisahkan untuk melihat setiap materialnya. Bandingkan ini dengan pengiriman untuk melihat apakah transportasi mampu mengimbangi panen.
+[stat gathered summary]
+Jejak material yang dipanen oleh pekerja
+[stat stored details]
+Material yang tersimpan di dalam bangunan koloni. Pisahkan untuk melihat setiap material. Meningkatnya stok di samping terhentinya pembangunan dapat berarti material tersebut disimpan di tempat lain.
+[stat stored summary]
+Periksa bahan-bahan yang disimpan di dalam gedung.
+[stat spending details]
+Ke mana material yang dikirim digunakan: makanan, unit baru, amunisi menara, bangunan baru, atau peningkatan. Cari penggunaan alternatif ketika satu jenis bangunan sedang menunggu pasokan.
+[stat spending summary]
+Lihat apa saja yang mengonsumsi material yang dikirim.
+[stat delivered details]
+Beban yang dibawa pekerja ke dalam bangunan. Bandingkan ini dengan bahan yang dipanen untuk melihat apakah pekerja mampu mengimbangi transportasi atau menghabiskan waktu lama membawa persediaan melintasi peta.
+[stat delivered summary]
+Hitung muatan yang dikirim ke gedung-gedung
+[stat traded details]
+Bahan yang diterima melalui pasar dikurangi bahan yang diberikan. Saldo positif berarti koloni menerima lebih banyak daripada yang dikirim. Periksa rincian bahan untuk melihat apa yang berpindah tangan.
+[stat traded summary]
+Bandingkan impor dan ekspor pasar.
+[stat buildings details]
+Bangunan-bangunan yang telah selesai dibangun di koloni tersebut. Pisahkan untuk melihat setiap jenis bangunan. Periksa konstruksi dan kerugian secara bersamaan untuk menjelaskan mengapa jumlahnya naik atau turun.
+[stat buildings summary]
+Hitung bangunan yang telah selesai berdasarkan jenisnya
+[stat construction details]
+Pekerjaan konstruksi yang telah selesai: bangunan baru, peningkatan, dan perbaikan. Perbaikan atau peningkatan dapat meningkatkan ukuran ini tanpa menambahkan bangunan baru. Bandingkan dengan jumlah bangunan yang telah selesai.
+[stat construction summary]
+Melacak proyek pembangunan yang telah selesai
+[stat buildings lost details]
+Bangunan-bangunan yang dihancurkan oleh musuh atau diruntuhkan oleh koloni itu sendiri. Bandingkan kerugian dengan kerusakan yang diderita dan pembangunan baru untuk melihat apakah koloni tersebut sedang diserang atau sedang membangun kembali.
+[stat buildings lost summary]
+Hitung bangunan yang hancur dan diruntuhkan
+[stat blocked buildings details]
+Bangunan yang pintu masuknya diblokir, sehingga unit tidak dapat masuk atau keluar. Periksa keberadaan tembok, sumber daya, atau konstruksi yang padat di sekitar pintu masuk ketika jumlah ini meningkat.
+[stat blocked buildings summary]
+Temukan bangunan dengan pintu masuk yang terblokir
+[stat attack details]
+Skor untuk kekuatan tempur gabungan para prajurit koloni: seberapa keras dan seberapa cepat mereka menyerang. Bandingkan ini dengan jumlah prajurit untuk menilai kontribusi pelatihan.
+[stat attack summary]
+Perkirakan kekuatan gabungan prajurit
+[stat defence details]
+Skor untuk daya tembak gabungan menara pertahanan koloni. Periksa juga peta, karena bahkan menara yang kuat pun dapat meninggalkan beberapa jalur menuju koloni tanpa perlindungan.
+[stat defence summary]
+Perkiraan kekuatan menara gabungan
+[stat hit points details]
+Jumlah poin kesehatan dari semua unit dan bangunan koloni. Pertumbuhan dapat meningkatkan total ini bahkan selama pertempuran, jadi bandingkan dengan kerusakan yang diterima.
+[stat hit points summary]
+Mengukur kesehatan secara keseluruhan di seluruh koloni.
+[stat damage dealt details]
+Kerusakan yang ditimbulkan koloni terhadap unit dan bangunan musuh. Pisahkan untuk melihat prajurit, sihir, dan menara. Bandingkan sumber-sumber tersebut untuk melihat mana yang paling berkontribusi selama pertempuran.
+[stat damage dealt summary]
+Mengukur kerusakan yang ditimbulkan pada musuh
+[stat damage taken details]
+Kerusakan yang ditimbulkan musuh pada unit dan bangunan koloni. Bandingkan waktunya dengan kematian dalam pertempuran, penyembuhan, dan kehilangan bangunan untuk melihat serangan mana yang memiliki efek jangka panjang.
+[stat damage taken summary]
+Mengukur kerusakan yang diderita oleh koloni
+[stat damage traded details]
+Kerusakan yang ditimbulkan dikurangi kerusakan yang diterima. Jika di atas nol, koloni tersebut memenangkan pertempurannya. Periksa juga kerugian, karena kerusakan dapat diperbaiki atau disembuhkan setelah pertempuran.
+[stat damage traded summary]
+Bandingkan kerusakan yang ditimbulkan dan diterima.
+[stat combat deaths details]
+Unit-unit koloni ini tewas oleh musuh. Pisahkan untuk melihat pekerja, penjelajah, dan prajurit secara terpisah. Gunakan rincian tersebut untuk melihat apakah pertempuran mencapai pekerja di belakang garis depan.
+[stat combat deaths summary]
+Hitung jumlah unit yang tewas dalam pertempuran.
+[stat accuracy details]
+Persentase tembakan yang dilepaskan oleh menara dan penjelajah koloni yang mengenai sasaran. Bandingkan dengan kerusakan yang ditimbulkan untuk menilai seberapa efektif tembakan tersebut dalam pertempuran.
+[stat accuracy summary]
+Periksa seberapa sering serangan jarak jauh mengenai sasaran.
+[stat training details]
+Kunjungan unit-unit ke sekolah, barak, arena pacuan kuda, dan kolam renang untuk mempelajari suatu keterampilan. Bandingkan hal ini dengan keterampilan yang diperoleh untuk melihat seberapa besar pelatihan meningkatkan kemampuan unit-unit di koloni tersebut.
+[stat training summary]
+Hitung jumlah kunjungan ke gedung pelatihan.
+[stat skills details]
+Tingkat keterampilan yang diperoleh unit-unit koloni melalui pelatihan. Bandingkan dengan angka kelahiran dan kematian untuk melihat apakah rekrutan baru memperoleh pengalaman dengan cukup cepat untuk menggantikan unit-unit yang telah terlatih.
+[stat skills summary]
+Hitung tingkat keterampilan yang diperoleh
+[stat growth nearby summary]
+Mengukur pertumbuhan sumber daya di dekat bangunan
+[stat growth map summary]
+Ukur pertumbuhan sumber daya di seluruh peta.
+[stat stranded details]
+Unit-unit terkepung tanpa ada ruang kosong untuk dilangkahi. Carilah jalan keluar yang terblokir atau ruang yang dikelilingi tembok dan sumber daya yang terus bertambah saat jumlahnya mulai meningkat.
+[stat stranded summary]
+Temukan unit yang terperangkap oleh rintangan.
+[stat cleared details]
+Sumber daya yang dipindahkan oleh pekerja dalam membersihkan area untuk membuat ruang. Bandingkan waktunya dengan konstruksi untuk melihat kapan pekerja membuka ruang untuk bangunan baru atau membersihkan jalur melalui rintangan.
+[stat cleared summary]
+Hitung sumber daya yang dihapus dengan cara membersihkan
+[stat win probability summary]
+Perkirakan peluang kemenangan suatu aliansi.
+[stat prestige details]
+Prestise koloni, yang diperoleh dari bangunan tingkat atas. Pertandingan dengan target prestise berakhir ketika target tersebut tercapai. Periksa persyaratan yang tersisa dan keunggulan atas koloni saingan.
+[stat prestige summary]
+Lacak prestise yang diperoleh oleh bangunan.
+[stat prestige needed summary]
+Periksa kembali prestise yang masih dibutuhkan untuk menang.
+[stat prestige lead summary]
+Bandingkan prestise dengan pesaing terdekatnya
+[stat school levels summary]
+Melacak pembangunan dan peningkatan sekolah
+[stat worker time summary]
+Lihat bagaimana para pekerja menghabiskan waktu mereka
+[stat idle workers summary]
+Ukur waktu yang dihabiskan pekerja dalam keadaan menganggur.
+[stat work by job summary]
+Bandingkan penugasan pekerja berdasarkan gedung
+[stat haul distance details]
+Jarak rata-rata seorang pekerja panen dari bangunan yang dipasoknya, dalam kotak peta pada garis lurus. Perjalanan yang lebih jauh mengurangi waktu untuk panen.
+[stat haul distance summary]
+Ukur jarak ke lokasi berkumpul.
+[stat hauling summary]
+Lihat ke mana waktu pengiriman pergi
+[stat eating time summary]
+Ukur waktu kerja yang dihabiskan untuk mencari makanan.
+[stat inn distance summary]
+Ukur seberapa jauh pekerja yang kelaparan melakukan perjalanan.
+[stat warriors summary]
+Hitung jumlah prajurit dan tentukan posisi mereka.
+[stat warrior level summary]
+Bandingkan pelatihan serangan prajurit rata-rata.
+[stat warrior duties summary]
+Periksa prajurit mana yang tersedia.
+[stat intruders details]
+Berapa banyak prajurit musuh yang berada dalam jarak 16 kotak dari bangunan koloni? Jika dua koloni berdekatan, masing-masing menghitung jumlah pembela koloni lainnya. Periksa wilayah terdekat sebelum melakukan serangan.
+[stat intruders summary]
+Hitung prajurit musuh di dekat rumah
+[stat home defence summary]
+Bandingkan kekuatan prajurit di dekat rumah
+[stat combat death places summary]
+Temukan kerugian yang terkait dengan setiap koloni.
+[stat ground movement details]
+Unit-unit darat yang hidup berdasarkan rasio kecepatan perkiraan. 'Berenang 2x' berarti berenang dua kali lebih cepat daripada berlari. Unit terbang dan unit yang tidak bergerak dikecualikan. Gunakan ini untuk menilai nilai pelatihan berenang pada peta yang memiliki air.
+[stat ground movement summary]
+Bandingkan kecepatan berenang dan berlari
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Negeri Retakan membutuhkan peta dengan sisi terpendek minimal 256 petak.
+[settings Tooltips]
+Kiat alat
+[settings Normal]
+Normal (1,2 dtk)
+[settings Delayed]
+Tertunda (2,5 dtk)
+[settings Manual only]
+Hanya manual
+[library Hold click for more info]
+Tahan tombol mouse untuk info lebih lanjut
+[help setting display.tooltips summary]
+Pilih kapan bantuan muncul
+[help setting display.tooltips details]
+Tahan tombol mouse untuk info lebih lanjut (F1)

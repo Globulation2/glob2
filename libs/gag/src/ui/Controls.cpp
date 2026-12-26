@@ -152,6 +152,7 @@ class Button : public Node
 		: text(std::move(text)), action(std::move(action)), options(options)
 	{
 		this->key = std::move(key);
+		help = {options.tooltip, options.tooltipDetails};
 		if (this->text.empty() && options.icon && options.accessibleLabel.empty())
 			throw std::invalid_argument("ui: icon-only button requires an accessible label");
 		if (options.icon && !options.icon->available() && this->text.empty())
@@ -161,7 +162,6 @@ class Button : public Node
 
 	const char *name() const override { return "button"; }
 	std::string accessibleText() const override { return text.empty() ? options.accessibleLabel : text; }
-	std::string tooltipText() const override { return options.tooltip; }
 	bool interactive() const override { return true; }
 	bool enabled() const override { return options.enabled; }
 	std::string disabledReason() const override { return options.disabledReason; }
@@ -273,6 +273,8 @@ class Toggle : public Node
 		: options(std::move(options)), text(std::move(text)), value(value), change(std::move(change)), enabledValue(enabled)
 	{
 		this->key = std::move(key);
+		if (!this->options.tooltip.summary.empty()) help = this->options.tooltip;
+		else if (!this->options.help.empty()) help = {this->text, this->options.help};
 		if (this->options.trailing)
 		{
 			std::vector<Element> captions{paragraph(this->text, {FontRole::Body, !enabled})};
@@ -446,6 +448,7 @@ class Choice : public Disclosure
 					 extra.compactLabel.empty() && selected >= 0 && selected < int(extra.icons.size()) ? extra.icons[selected] : IconRef{}),
 		  options(std::move(options)), selected(selected), change(std::move(change)), extra(std::move(extra))
 	{
+		if (!this->extra.help.empty()) help = {accessibleText(), this->extra.help};
 	}
 	ControlValue controlValue() const override { return selected; }
 	std::string semanticIdentity() const override { return catalogIdentity(options, extra.enabled); }

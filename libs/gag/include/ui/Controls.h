@@ -46,7 +46,7 @@ struct ButtonOptions
 	FontRole role = FontRole::Body;
 	// Minimum height in points; -1 uses the theme control height.
 	double minHeight = -1;
-	std::string tooltip;
+	std::string tooltip, tooltipDetails;
 	// Name of a button that shows no text of its own (a picture card), for
 	// diagnostics and harnesses.
 	std::string accessibleLabel;
@@ -74,6 +74,7 @@ struct ToggleOptions
 	// The name inspection reports for a toggle whose visible text is terse (an
 	// abbreviation): it then reads "<accessibleLabel>: on" or ": off".
 	std::string accessibleLabel;
+	Tooltip tooltip;
 };
 Element toggle(const std::string &key, const std::string &text, bool value,
 			   std::function<void(bool)> change, bool enabled = true, ToggleOptions options = {});

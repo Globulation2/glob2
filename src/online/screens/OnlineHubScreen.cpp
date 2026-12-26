@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 glob2 contributors
+#include "ui/Help.h"
 #include "PortalPolicy.h"
 #include "EngineTiming.h"
 #include "OnlineHubScreen.h"
@@ -856,12 +857,15 @@ Element OnlineHubScreen::accountChip(const Presentation &p)
 		c.text({r.x + (r.w - w) / 2, r.y + (r.h - c.measurer().lineHeight(FontRole::Body)) / 2}, FontRole::Body, letter, palette.paper);
 	}));
 	ButtonOptions chip;
+	Glob2UI::setHelp(chip, "account");
 	chip.flat = true;
 	chip.alignLeft = true;
+	ButtonOptions accountMenuOptions{.flat = true, .accessibleLabel = tr("[hub account menu]"), .icon = uiIcon(UIIcon::More)};
+	Glob2UI::setHelp(accountMenuOptions, "account");
 	// Narrow phones drop the initial so the menu button stays on screen.
 	std::vector<Element> cells{p.compact() ? nullptr : initial, column(std::move(words), {0}),
 							   button("account/menu", "", [this] { openAccountMenu(!accountMenu); },
-									  {.flat = true, .tooltip = tr("[hub account menu]"), .accessibleLabel = tr("[hub account menu]"), .icon = uiIcon(UIIcon::More)})};
+									  accountMenuOptions)};
 	if (guest && !p.compact() && (data.signedOut || !data.displayName.empty()))
 		// Secondary: Find match is the one primary action on the hub.
 		cells.push_back(button("account/signin", tr("[hub sign in]"), [this] { openSignIn(); }, {.icon = uiIcon(UIIcon::SignIn), .iconSize = 16}));
@@ -1025,7 +1029,7 @@ Element OnlineHubScreen::thumbBlock(const Presentation &p, bool withQueues)
 	ButtonOptions back;
 	back.icon = uiIcon(UIIcon::Back);
 	back.accessibleLabel = tr("[Back]");
-	back.tooltip = back.accessibleLabel;
+	Glob2UI::setHelp(back, "back");
 	back.shortcut = SDLK_ESCAPE;
 	std::vector<Element> line{width(p.pt(52), button("back", "", [this] { onEscape(); }, back)),
 							  expanded(button("join/open", tr(p.landscape() ? "[hub code]" : "[hub join code]"), [this] { joinField = !joinField; invalidate(); }, {.selected = joinField})),
@@ -1161,7 +1165,8 @@ Element OnlineHubScreen::lastMatchCard(const Presentation &p, bool phone)
 	if (const std::string id = match.value("id", ""); !id.empty() && !data.origin.empty() && PortalPolicy::externalLinks())
 	{
 		ButtonOptions page{.icon = uiIcon(UIIcon::ExternalLink), .iconSize = 16};
-		page.accessibleLabel = page.tooltip = tr("[profile match page]");
+		page.accessibleLabel = tr("[profile match page]");
+		Glob2UI::setHelp(page, "match page");
 		cells.push_back(phone ? width(p.pt(48), button("recent/0/page", "", [origin = data.origin, id] { openInstancePage(origin, "/matches/" + id); }, page))
 							  : button("recent/0/page", tr("[profile match page]"), [origin = data.origin, id] { openInstancePage(origin, "/matches/" + id); }, page));
 	}
@@ -1243,7 +1248,7 @@ Element OnlineHubScreen::roomsSection(const Presentation &p, bool phone)
 	ButtonOptions reload;
 	reload.icon = uiIcon(UIIcon::Refresh);
 	reload.accessibleLabel = tr("[hub refresh]");
-	reload.tooltip = reload.accessibleLabel;
+	Glob2UI::setHelp(reload, "refresh");
 	head.push_back(width(p.pt(p.touch ? 48 : 34), button("rooms/refresh", "", [this] { refresh(true); }, reload)));
 	std::vector<Element> parts{row(std::move(head), {p.pt(6), CrossAlign::Center}), column(std::move(rows), {p.pt(4)})};
 	if (!phone)

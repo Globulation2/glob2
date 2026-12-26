@@ -1830,7 +1830,7 @@ TEST_CASE("desktop statistics list stays inside its viewport and on the right me
         // Paint twice, longer apart than the tooltip delay, as a pointer
         // resting over the moving list would see it.
         capture(std::string("statistics-gesture-") + std::to_string(step) + "a");
-        SDL_Delay(650);
+        SDL_Delay(host.theme().tooltipDelayMs + 50);
         const auto frame = capture(std::string("statistics-gesture-") + std::to_string(step));
         CHECK(region(frame, above) == restAbove);
         CHECK(region(frame, below) == restBelow);
@@ -1872,7 +1872,7 @@ TEST_CASE("desktop statistics list stays inside its viewport and on the right me
     motion.motion.x = float(target.center().x); motion.motion.y = float(target.center().y);
     gui.processEvent(&motion);
     const auto hovered = capture("statistics-hover");
-    SDL_Delay(700);
+    SDL_Delay(host.theme().tooltipDelayMs + 50);
     const auto described = capture("statistics-tooltip");
     CHECK(region(described, root) != region(hovered, root));
     CHECK(region(described, beside) == restBeside);
@@ -2201,6 +2201,7 @@ TEST_CASE("desktop HUD top bar counters are readable through inspection [display
 	gui.localPlayer = 0;
 	gui.localTeam = world.team;
 	gui.prepareLocalPresentation(gui.frameScene);
+	gui.updateCamera();
 	const auto descriptors = gui.describeHudControls();
 	auto find = [&](const std::string &key)
 	{
@@ -2224,6 +2225,26 @@ TEST_CASE("desktop HUD top bar counters are readable through inspection [display
 		CHECK_FALSE(std::get<std::string>(stat->value).empty());
 		CHECK(stat->bounds.y + stat->bounds.h <= 16); // Inside the top bar, off the map.
 	}
+	// A normal click acts on release. Dragging off the same control cancels it.
+	const auto *zoom = find("game/zoom/in");
+	REQUIRE(zoom);
+	auto clickZoom = [&](Uint32 type, int offset) {
+		SDL_Event event{};
+		event.type = type;
+		event.button.button = SDL_BUTTON_LEFT;
+		event.button.x = zoom->bounds.center().x + offset;
+		event.button.y = zoom->bounds.center().y;
+		gui.processEvent(&event);
+	};
+	const double before = gui.camera.zoom;
+	clickZoom(SDL_EVENT_MOUSE_BUTTON_DOWN, 0);
+	CHECK(gui.camera.zoom == before);
+	clickZoom(SDL_EVENT_MOUSE_BUTTON_UP, -80);
+	CHECK(gui.camera.zoom == before);
+	clickZoom(SDL_EVENT_MOUSE_BUTTON_DOWN, 0);
+	CHECK(gui.camera.zoom == before);
+	clickZoom(SDL_EVENT_MOUSE_BUTTON_UP, 0);
+	CHECK(gui.camera.zoom > before);
 	const auto workers = std::get<std::string>(find("game/stats/worker-count")->value);
 	CHECK(workers.find('/') != std::string::npos);
 	const auto *map = find("game/map");

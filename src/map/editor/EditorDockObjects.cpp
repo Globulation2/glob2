@@ -2,6 +2,7 @@
 // The editor dock's Teams tab, active-team picker and the inspector shown while
 // a unit or building on the map is selected.
 
+#include "ui/Help.h"
 #include "EditorDock.h"
 #include "GlobalContainer.h"
 #include "MapEdit.h"
@@ -27,7 +28,7 @@ Element EditorDock::teamPicker(const Presentation &p)
 		options.selected = editor.team == i;
 		options.minHeight = p.touch ? 48 : 28;
 		options.accessibleLabel = GAGCore::FormattableString(fe::tr("[Team %0]")).arg(i + 1);
-		options.tooltip = options.accessibleLabel;
+		fe::setHelp(options, "editor team");
 		swatches.push_back(fe::stack({fe::button("dock/team/" + std::to_string(i), "",
 												 [this, i]
 												 {
@@ -69,6 +70,7 @@ Element EditorDock::teamsTab(const Presentation &p)
 											 {
 												 auto o = options;
 												 o.accessibleLabel = label;
+												 fe::setHelp(o, "editor team");
 												 return o;
 											 }()),
 								  fe::padding(fe::Insets::symmetric(p.pt(8), 0),
@@ -76,6 +78,7 @@ Element EditorDock::teamsTab(const Presentation &p)
 													  {p.pt(8), fe::CrossAlign::Center}))}));
 	}
 	fe::ButtonOptions add, remove, editTeams;
+	for (auto *options : {&add, &remove, &editTeams}) fe::setHelp(*options, "editor teams");
 	add.icon = fe::uiIcon(fe::UIIcon::Plus);
 	add.enabled = count < Team::MAX_COUNT;
 	remove.enabled = count > 1;
@@ -114,7 +117,7 @@ Element EditorDock::inspector(const Presentation &p)
 	fe::ButtonOptions close;
 	close.icon = fe::uiIcon(fe::UIIcon::Close);
 	close.accessibleLabel = fe::tr("[Close]");
-	close.tooltip = close.accessibleLabel;
+	fe::setHelp(close, "close");
 	close.shortcut = SDLK_UNKNOWN;
 	auto closeButton = fe::button("dock/inspect/close", "",
 								  [this]

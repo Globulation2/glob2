@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "ui/Help.h"
 #include "ui/FrontendUI.h"
 #include "TutorialModel.h"
 #include <ui/PositionedControls.h>
@@ -73,12 +74,14 @@ class Guidance : public Glob2UI::InGameDialog
         const auto &recovery=lesson->hint;
         const std::string title=lesson->complete() ? tr(lesson->completionTitle) :
             std::to_string(current+1)+" / "+std::to_string(lesson->count)+"  "+tr(lesson->title);
+        const auto fold=Glob2UI::tooltip("message");
         if (p.touch && !lesson->complete()) {
             // Keep actions outside the scroller: finding Help or the map target
             // must never require scrolling through the instructions first.
-            const auto action=[&](const char *key, const char *name, UIIcon icon, std::function<void()> callback) {
+            const auto action=[&](const char *key, const char *name, UIIcon icon, const char *topic, std::function<void()> callback) {
+                const auto tip=Glob2UI::tooltip(topic);
                 return width(p.pt(44),button(key,"",std::move(callback),{
-                    .flat=true,.minHeight=44,.tooltip=tr(name),.accessibleLabel=tr(name),
+                    .flat=true,.minHeight=44,.tooltip=tip.summary,.tooltipDetails=tip.details,.accessibleLabel=tr(name),
                     .icon=uiIcon(icon),.iconSize=18}));
             };
             // A collapsed title must not grow into a multi-line instruction card.
@@ -88,10 +91,10 @@ class Guidance : public Glob2UI::InGameDialog
                 paragraph(title,{FontRole::Support,true});
             headingTitle->key="intro/title";
             auto heading=row({expanded(headingTitle),
-                lesson->destination ? action("intro/destination","[intro show destination]",UIIcon::Map,[this]{navigate(ShowDestination);}) : Element{},
-                action("intro/help","[intro help]",UIIcon::Info,[this]{help=!help; collapsed=false; invalidate();}),
+                lesson->destination ? action("intro/destination","[intro show destination]",UIIcon::Map,"destination",[this]{navigate(ShowDestination);}) : Element{},
+                action("intro/help","[intro help]",UIIcon::Info,"hint",[this]{help=!help; collapsed=false; invalidate();}),
                 width(p.pt(44),button("intro/collapse",collapsed ? "+" : "−",[this]{collapsed=!collapsed; help=false; invalidate();},
-                    {.flat=true,.role=FontRole::Support,.minHeight=44}))}, {p.pt(2),CrossAlign::Center});
+                    {.flat=true,.role=FontRole::Support,.minHeight=44,.tooltip=fold.summary,.tooltipDetails=fold.details}))}, {p.pt(2),CrossAlign::Center});
             if (collapsed) return heading;
             auto instruction=paragraph(tr(lesson->touchInstruction),{FontRole::Support});
             instruction->key="intro/instruction";
@@ -112,21 +115,27 @@ class Guidance : public Glob2UI::InGameDialog
                 scroll("intro/body/"+std::to_string(current),column(std::move(details),{p.pt(8)})))},{p.pt(4)});
         }
         auto heading = row({expanded(p.touch ? paragraph(title,{FontRole::Support,true}) : label(title,{FontRole::Body,true})),
-            button("intro/collapse", collapsed ? "+" : "−", [this] { collapsed=!collapsed; invalidate(); }, {.minHeight=44})});
+            button("intro/collapse", collapsed ? "+" : "−", [this] { collapsed=!collapsed; invalidate(); }, {.minHeight=44,.tooltip=fold.summary,.tooltipDetails=fold.details})});
         if (collapsed) return heading;
         std::vector<Element> body;
         if (lesson->complete()) {
             const auto font=p.touch ? FontRole::Support : FontRole::Body;
-            const ButtonOptions options{.role=font,.minHeight=44};
+            ButtonOptions options{.role=font,.minHeight=44};
             body.push_back(paragraph(tr(lesson->completionBody),{font}));
+            Glob2UI::setHelp(options,"restart");
             body.push_back(button("intro/replay", tr("[intro play again]"), [this] { navigate(0); },options));
+            Glob2UI::setHelp(options,"tutorial");
             body.push_back(button("tutorial/lessons",tr("[tutorial lessons]"),[this]{navigate(Lessons);},options));
+            Glob2UI::setHelp(options,"back");
             body.push_back(button("intro/menu", tr("[goto main menu]"), [this] { navigate(MainMenu); },options));
         } else {
             body.push_back(paragraph(tr(lesson->instruction)));
-            if (lesson->destination) body.push_back(button("intro/destination",tr("[intro show destination]"),[this]{navigate(ShowDestination);}));
+            ButtonOptions extra;
+            Glob2UI::setHelp(extra,"destination");
+            if (lesson->destination) body.push_back(button("intro/destination",tr("[intro show destination]"),[this]{navigate(ShowDestination);},extra));
             if (!recovery.empty()) body.push_back(paragraph(tr(recovery)));
-            body.push_back(button("intro/help", tr("[intro help]"), [this] { help=!help; invalidate(); }));
+            Glob2UI::setHelp(extra,"hint");
+            body.push_back(button("intro/help", tr("[intro help]"), [this] { help=!help; invalidate(); },extra));
             if (help) { auto text=paragraph(tr(p.touch ? lesson->touchHelp : lesson->help)); text->key="intro/help-text"; body.push_back(std::move(text)); }
         }
         // The finished card shows its summary and all three exits without scrolling.
@@ -140,8 +149,9 @@ class Guidance : public Glob2UI::InGameDialog
     }
     bool handle(const SDL_Event &e)
     {
+        if (host().tooltipOpen() && e.type==SDL_EVENT_KEY_DOWN) return eventLogical(e);
         if (e.type==SDL_EVENT_KEY_DOWN && (e.key.key==SDLK_TAB ||
-            (host().keyboardFocused() && (e.key.key==SDLK_RETURN || e.key.key==SDLK_SPACE))))
+            (host().keyboardFocused() && (e.key.key==SDLK_RETURN || e.key.key==SDLK_SPACE || e.key.key==SDLK_F1))))
             return eventLogical(e);
         if (e.type==SDL_EVENT_KEY_DOWN && e.key.key==SDLK_ESCAPE) {
             if (help) { help=false; invalidate(); return true; }
@@ -156,7 +166,7 @@ class Guidance : public Glob2UI::InGameDialog
             const GAGGUI::ui::Point point{int(e.tfinger.x*presentation().viewport.w),int(e.tfinger.y*presentation().viewport.h)};
             if (e.type==SDL_EVENT_FINGER_DOWN) {
                 capturedFingers.erase(key);
-                if (panelBounds().contains(point)) capturedFingers.insert(key);
+                if (host().tooltipOpen() || panelBounds().contains(point)) capturedFingers.insert(key);
                 else host().focus("");
             }
             if (!capturedFingers.contains(key)) return false;
@@ -168,7 +178,7 @@ class Guidance : public Glob2UI::InGameDialog
             const GAGGUI::ui::Point point{int(e.button.x),int(e.button.y)};
             if (e.type==SDL_EVENT_MOUSE_BUTTON_DOWN) {
                 capturedMouseButtons.erase(key);
-                if (panelBounds().contains(point)) capturedMouseButtons.insert(key);
+                if (host().tooltipOpen() || panelBounds().contains(point)) capturedMouseButtons.insert(key);
                 else host().focus("");
             }
             if (!capturedMouseButtons.contains(key)) return false;

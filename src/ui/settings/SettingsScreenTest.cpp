@@ -293,6 +293,14 @@ static void run(int width,int height,bool gl,bool expanded)
         }
 
         {
+            for (int mode : {1, 2, 0}) {
+                REQUIRE(screen.changeSetting("display.tooltips", mode));
+                loaded.load();
+                const int delay = mode == 0 ? 1200 : mode == 1 ? 2500 : 0;
+                CHECK(loaded.tooltipDelayMs == delay);
+                CHECK(Glob2UI::frontendTheme().tooltipDelayMs == unsigned(delay));
+                CHECK(Glob2UI::inGameTheme().tooltipDelayMs == unsigned(delay));
+            }
             // The collapsed control shows the chosen entry, not the scale in use.
             auto scale=screen.row("display.uiscale");
             REQUIRE((scale.kind==SettingsScreen::Kind::Choice && scale.value.rfind("Match the desktop",0)==0));

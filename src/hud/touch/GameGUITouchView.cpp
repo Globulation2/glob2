@@ -1294,83 +1294,83 @@ void GameGUITouch::navigateMinimap(ViewPoint point)
 {
 	navigateMinimapIn(*hudMinimap, minimapRect(), 128, point);
 }
-std::vector<std::pair<std::string, int>> GameGUITouch::tacticalActions() const
+std::vector<GameGUITouch::TacticalAction> GameGUITouch::tacticalActions() const
 {
 	if (showStatistics)
 	{
 		const auto *stats = gui.teamStats->getLatestStat();
-		return {{GAGCore::Toolkit::getStringTable()->getString("[Back to tools]"), -1},
+		return {{GAGCore::Toolkit::getStringTable()->getString("[Back to tools]"), -1, "tools"},
 				{GAGCore::FormattableString(
 					 GAGCore::Toolkit::getStringTable()->getString("[Units: %0]"))
 					 .arg(stats->totalUnit),
-				 -2},
+				 -2, "counter population"},
 				{GAGCore::FormattableString(
 					 GAGCore::Toolkit::getStringTable()->getString("[Buildings: %0]"))
 					 .arg(stats->totalBuilding),
-				 -2},
+				 -2, "counter buildings"},
 				{GAGCore::FormattableString(
 					 GAGCore::Toolkit::getStringTable()->getString("[Food: %0 / %1]"))
 					 .arg(stats->totalFood)
 					 .arg(stats->totalFoodCapacity),
-				 -2},
+				 -2, "counter food"},
 				{GAGCore::FormattableString(
 					 GAGCore::Toolkit::getStringTable()->getString("[Need food: %0]"))
 					 .arg(stats->needFood),
-				 -2},
+				 -2, "counter hungry"},
 				{GAGCore::FormattableString(
 					 GAGCore::Toolkit::getStringTable()->getString("[Need healing: %0]"))
 					 .arg(stats->needHeal),
-				 -2},
+				 -2, "counter hurt"},
 				{GAGCore::FormattableString(
 					 GAGCore::Toolkit::getStringTable()->getString("[Attack: %0]"))
 					 .arg(stats->totalAttackPower),
-				 -2},
+				 -2, "counter attack"},
 				{GAGCore::FormattableString(
 					 GAGCore::Toolkit::getStringTable()->getString("[Defense: %0]"))
 					 .arg(stats->totalDefensePower),
-				 -2}};
+				 -2, "counter defence"}};
 	}
 	auto toggle = [](const std::string &label, bool selected)
 	{ return std::string(selected ? "[x] " : "[ ] ") + label; };
-	std::vector<std::pair<std::string, int>> result = {
-		{GAGCore::Toolkit::getStringTable()->getString("[Statistics]"), 3},
+	std::vector<TacticalAction> result = {
+		{GAGCore::Toolkit::getStringTable()->getString("[Statistics]"), 3, "statistics"},
 		{toggle(GAGCore::Toolkit::getStringTable()->getString("[Starvation overlay]"),
 				gui.showStarvingMap),
-		 20},
+		 20, "starving"},
 		{toggle(GAGCore::Toolkit::getStringTable()->getString("[Damage overlay]"),
 				gui.showDamagedMap),
-		 21},
+		 21, "damaged"},
 		{toggle(GAGCore::Toolkit::getStringTable()->getString("[Defense overlay]"),
 				gui.showDefenseMap),
-		 22},
+		 22, "defense"},
 		{toggle(GAGCore::Toolkit::getStringTable()->getString("[Fertility overlay]"),
 				gui.showFertilityMap),
-		 23},
+		 23, "fertility"},
 		{toggle(GAGCore::Toolkit::getStringTable()->getString("[Health and food bars]"),
 				gui.drawHealthFoodBar),
-		 6},
-		{GAGCore::Toolkit::getStringTable()->getString("[Message history]"), 4}};
+		 6, "bars"},
+		{GAGCore::Toolkit::getStringTable()->getString("[Message history]"), 4, "history"}};
 	if (!globalContainer->isViewingGame())
 	{
 		result.push_back(
-			{GAGCore::Toolkit::getStringTable()->getString("[Mark map for allies]"), 5});
-		result.push_back({GAGCore::Toolkit::getStringTable()->getString("[Chat]"), 1});
+			{GAGCore::Toolkit::getStringTable()->getString("[Mark map for allies]"), 5, "mark"});
+		result.push_back({GAGCore::Toolkit::getStringTable()->getString("[Chat]"), 1, "chat"});
 	}
 	else
 	{
-		std::vector<std::pair<std::string, int>> playback = {
+		std::vector<TacticalAction> playback = {
 			{toggle(GAGCore::Toolkit::getStringTable()->getString("[fog of war]"),
 					globalContainer->replayShowFog),
-			 31},
+			 31, "spectator fog"},
 			{toggle(GAGCore::Toolkit::getStringTable()->getString("[combined vision]"),
 					globalContainer->replayVisibleTeams == 0xffffffff),
-			 32},
+			 32, "spectator vision"},
 			{toggle(GAGCore::Toolkit::getStringTable()->getString("[Show zones]"),
 					globalContainer->replayShowAreas),
-			 33},
+			 33, "spectator areas"},
 			{toggle(GAGCore::Toolkit::getStringTable()->getString("[show flags]"),
 					globalContainer->replayShowFlags),
-			 34}};
+			 34, "spectator flags"}};
 		for (int i = 0; i < gui.drawnScene().entities.teamCount; ++i)
 			playback.push_back(
 				{toggle((GAGCore::FormattableString(
@@ -1378,7 +1378,7 @@ std::vector<std::pair<std::string, int>> GameGUITouch::tacticalActions() const
 							 .arg(i + 1))
 							.c_str(),
 						gui.localTeamNo == i),
-				 40 + i});
+				 40 + i, "team"});
 		playback.insert(playback.end(), result.begin(), result.end());
 		return playback;
 	}
@@ -1449,7 +1449,7 @@ void GameGUITouch::drawTacticalPanel()
 		gfx->setClipRect(int(panel.x), int(panel.y), int(panel.w), int(panel.h));
 		gfx->drawFilledRect(int(rect.x), int(rect.y), int(rect.w), int(rect.h),
 							InGameTouchTheme::field());
-		drawPointLabel(rect, rows[i].first, .9);
+		drawPointLabel(rect, rows[i].label, .9);
 	}
 	labelClip.reset();
 	gfx->setClipRect();

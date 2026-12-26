@@ -7380,5 +7380,1285 @@ Repeämämaa
 Laatan koko
 [Glacier width]
 Jäätikön leveys
+[library More info]
+Lisätietoja
+[library Selected unit]
+Valittu yksikkö
+[help building inn summary]
+Ruoki nälkäiset yksiköt majatalossa
+[help building inn details]
+Työläiset tuovat tänne vehnää aterioiden valmistamiseksi. Rakenna majataloja kiireisten työpaikkojen lähelle, jotta nälkäiset yksiköt käyttävät vähemmän aikaa kävelyyn. Jos majatalo pysyy tyhjänä, tarkista sen työntekijät ja lähellä oleva vehnä.
+[help building swarm summary]
+Luo uusia yksiköitä pesässä
+[help building swarm details]
+Työläiset tuovat pesään ruokaa uusien työläisten, tiedustelijoiden ja soturien kasvattamiseen. Säädä tuotantosuhteita, jos haluat suosia tiettyä yksikkötyyppiä. Jätä siirtokunnan kasvaessa tarpeeksi vehnää majataloille.
+[help building hospital summary]
+Paranna haavoittuneita yksiköitä sairaalassa
+[help building hospital details]
+Haavoittuneet yksiköt matkustavat tänne toipumaan ennen paluuta palvelukseen. Sijoita sairaalat taistelukenttien ulottuville ja pidä niiden sisäänkäynnit vapaina, jotta haavoittuneet soturit pääsevät sisään.
+[help building racetrack summary]
+Kouluttaa yksiköitä toimimaan nopeammin
+[help building racetrack details]
+Yksiköt harjoittelevat täällä liikkumaan nopeammin maalla. Nopeammat työntekijät käyttävät vähemmän aikaa tarvikkeiden kantamiseen kartan poikki, varsinkin kun resurssit ovat kaukana niitä tarvitsevista rakennuksista.
+[help building swimmingpool summary]
+Opeta yksiköitä uimaan
+[help building swimmingpool details]
+Maayksiköt harjoittelevat täällä veden ylittämistä varten. Parempi uinti avaa reittejä saarille ja kaukaisiin luonnonvaroihin. Varmista, että yksikkösi pääsevät altaalle maitse aloittaakseen koulutuksen.
+[help building barracks summary]
+Kouluttaa sotureita taisteluun
+[help building barracks details]
+Soturit vierailevat kasarmeilla parantaakseen taistelutaitojaan. Harjoittelu vie heidät tilapäisesti pois rintamalta, joten anna uusille alokkaille aikaa harjoitella ennen kuin lähetät heidät taisteluun.
+[help building school summary]
+Kouluttaa työntekijöitä rakentamaan ja päivittämään
+[help building school details]
+Työntekijät opiskelevat täällä parantaakseen rakennustaitojaan. Jos päivityksessä on materiaaleja, mutta ei päteviä työntekijöitä, tarkista koulusi taso ja anna työntekijöille aikaa koulutukseen.
+[help building defencetower summary]
+Tulta lähellä olevia vihollisia kohti
+[help building defencetower details]
+Torni hyökkää vihollisyksiköitä ja kantaman sisällä olevia rakennuksia vastaan. Aseta se paikkaan, jossa viholliset lähestyvät siirtokuntaasi, ja pidä työläisiä saatavilla ampumatarvikkeiden täydentämiseksi taistelun aikana.
+[help building explorationflag summary]
+Lähetä tutkimusmatkailijat tiedustelemaan aluetta
+[help building explorationflag details]
+Aseta tämä lippu sinne, missä tarvitset näkökykyä. Määritä, kuinka monta tutkimusmatkailijaa houkuttelet ja kuinka kauas he voivat vaeltaa. Vaatii maahyökkäysrajoituksia, joihin tutkimusmatkailijat voivat vastata.
+[help building warflag summary]
+Kokoa soturit lipun ympärille
+[help building warflag details]
+Aseta sotalippu uhanalaisen rakennuksen tai vihollisaseman lähelle. Valitse, kuinka monta soturia houkuttelet, ja säädä sitten sädettä keskittääksesi heidät tai peittääksesi laajemman alueen.
+[help building clearingflag summary]
+Tyhjennä valitut resurssit lipun ympäriltä
+[help building clearingflag details]
+Valitse, mitkä resurssit työntekijöiden tulisi poistaa lipun säteen sisältä. Käytä pientä sädettä arvokkaiden tarvikkeiden lähellä, jotta työntekijät tyhjentävät rakennustyömaan ja jättävät lähellä olevat resurssit koskemattomiksi.
+[help building stonewall summary]
+Estä maanpäälliset reitit muureilla
+[help building stonewall details]
+Rakenna muuri ohjataksesi maalla olevia yksiköitä tai kaventaaksesi pääsyä yhdyskuntaasi. Jätä rakoja omille työntekijöillesi ja tarkista, että lähellä olevien rakennusten sisäänkäynnit ovat edelleen esteettömät.
+[help building market summary]
+Vaihda tavaroita muiden siirtokuntien kanssa
+[help building market details]
+Toreilla yhdyskunnat voivat vaihtaa hedelmiä. Tarkista, mitä yhdyskunnallasi on saatavilla ja mitä se tarvitsee ennen kaupankäyntiä. Torin käsittelemät materiaalit riippuvat ottelun säännöistä.
+[help unit worker summary]
+Kerää tarvikkeita ja rakenna rakennuksia
+[help unit worker details]
+Työntekijät valitsevat töitä rakennuspyynnöistä ja lipuista. Jos työ odottaa, tarkista reitti, vaadittu taito ja kilpailevat tehtävät ennen kuin pyydät pesältä lisää työntekijöitä.
+[help unit warrior summary]
+Puolusta aluetta ja hyökkää vihollisia vastaan
+[help unit warrior details]
+Soturit taistelevat lähellä olevia vihollisia vastaan ja reagoivat sotalippuihin. Tarkista hyökkäyskoulutus ja terveys ennen kuin lähetät heidät liikkeelle. Haavoittuneet soturit voivat lähteä rintamalta hakeutumaan hoitoon.
+[help unit explorer summary]
+Tiedustelu maastosta ilmasta käsin
+[help unit explorer details]
+Tutkijat lentävät esteiden yli paljastaakseen kartan. Aseta tutkimukselippu pitääksesi heidät tietyn alueen lähellä. Tarkista heidän kykynsä ennen kuin pyydät tutkijoita tekemään maahyökkäyksen.
+[help unit summary]
+Tarkasta yksikön nykyinen toiminta
+[help unit details]
+Tarkista yksikön terveys, ruoka ja nykyinen tehtävä nähdäksesi, miksi se lähti töistä. Yksiköt valitsevat omat tehtävänsä rakennuspyyntöjen ja lippujen perusteella.
+[help resources summary]
+Tarkista jäljellä oleva paikallinen syöttö
+[help resources details]
+Jokainen materiaali osoittaa, kuinka paljon materiaalia on jäljellä ja kuinka paljon laatta voi pidättää. Ääretön merkki tarkoittaa, että kerääminen ei kuluta materiaalia loppuun. Tarkista lähellä olevat materiaalit ennen tuotannon laajentamista.
+[help counter worker-count summary]
+Työläisten yli- tai alijäämä ja kokonaismäärä
+[help counter worker-count details]
+Ensimmäinen luku on vapaat työntekijät vähennettynä vielä tarvittavilla työntekijöillä. Negatiivinen luku tarkoittaa, että työpaikkoja on odottamassa. Toinen luku laskee kaikki elossa olevat työntekijäsi.
+[help counter explorer-count summary]
+Vapaat tiedustelijat ja kokonaismäärä
+[help counter explorer-count details]
+Ensimmäinen luku laskee käytettävissä olevat tutkimusmatkailijat. Toinen luku sisältää jo määritetyt tutkimusmatkailijat. Jos kukaan ei ole vapaa, vähennä pyyntöjä muilla lipuilla tai lisää tutkimusmatkailijoiden tuotantoa parvella.
+[help counter warrior-count summary]
+Vapaat soturit ja kokonaismäärä
+[help counter warrior-count details]
+Ensimmäinen numero laskee käytettävissä olevat soturit. Toinen laskee kaikki elävät soturit. Tarkista olemassa olevat sotaliput ja loukkaantuneet yksiköt ennen kuin pyydät vahvistuksia uudelle rintamalle.
+[help counter prestige summary]
+Seuraa arvovaltaa edistyneistä rakennuksista
+[help counter prestige details]
+Kehittyneimmät rakennuksesi kerryttävät arvovaltaa. Ottelussa, jossa on arvovaltatavoite, vertaa pisteitäsi muiden yhdyskuntien pisteisiin ja tarkista jäljellä oleva vaatimus tilastoista.
+[help counter win-chance summary]
+Arvioi voittomahdollisuutesi
+[help counter win-chance details]
+Tämä prosenttiosuus arvioi todennäköisen lopputuloksen tallennettujen ottelutilastojen perusteella. Malli ei voi nähdä suunnitelmiasi tai kaikkia taktisia etujasi. Seuraa, miten arvio muuttuu ottelun edetessä.
+[help counter converted-in summary]
+Laske siirtokuntaasi liittyvät yksiköt
+[help counter converted-in details]
+Nämä yksiköt siirtyivät uskollisiksi siirtokunnallesi. Paremmat ateriat voivat houkutella yksiköitä muista siirtokunnista. Vertaa tätä määrää lähtöihin nähdäksesi, lisäävätkö käännökset väestöäsi.
+[help counter converted-out summary]
+Laske siirtokunnastasi lähtevät yksiköt
+[help counter converted-out details]
+Nämä yksiköt siirtyivät toiseen siirtokuntaan. Jos lähtöjen määrä jatkaa kasvuaan, tarkista, onko majataloissasi ruokaa, pääsevätkö yksiköt niihin ja mitä hedelmiä muut siirtokunnat tarjoavat.
+[help counter converted-pair summary]
+Vertaa saatuja ja menetettyjä yksiköitä
+[help counter converted-pair details]
+Nämä kaksi laskua osoittavat yksiköiden liittymisen ja lähtemisen muuntamisen kautta. Paremmat ateriat voivat saada yksiköt vaihtamaan puolta. Tarkista majatalosi ja hedelmävarastosi, jos lähtöjä on enemmän kuin saapumisia.
+[help counter rate summary]
+Tarkista simulaation askeleet sekunnissa
+[help counter rate details]
+Tämä näyttää kuinka monta vaihetta peli käsittelee sekunnissa. Jos nopeus laskee, yksiköt ja rakentaminen etenevät hitaammin, vaikka näyttö näyttäisi edelleen tasaiselta.
+[help counter population summary]
+Laske kaikki asuinyksiköt
+[help counter population details]
+Tämä kokonaismäärä sisältää työläiset, soturit ja tutkimusmatkailijat. Vertaa sitä ruokaa etsivien määrään nähdäksesi, pystyvätkö majatalosi pysymään kasvavan siirtokunnan vauhdissa.
+[help counter buildings summary]
+Laske rakennukset siirtokunnassasi
+[help counter buildings details]
+Käytä tätä kokonaissummaa seurataksesi asutuskeskuksesi kokoa. Avaa Tilastot nähdäksesi erittelyn rakennustyypeittäin ja miten rakentaminen ja tappiot muuttivat sitä.
+[help counter food summary]
+Vertaa ruokavarastoja niiden kapasiteettiin
+[help counter food details]
+Ensimmäinen numero näyttää varastoidun ruoan ja toinen näyttää, kuinka paljon mahtuu. Jos varastot pysyvät alhaisina ja yksiköt näkevät nälkää, tarkista vehnävarastot ja toimitusreitit.
+[help counter hungry summary]
+Laske ruokaa tarvitsevat yksiköt
+[help counter hungry details]
+Nälkäiset yksiköt jättävät tehtävänsä etsimään ruokaa. Jos tämä luku pysyy korkeana, tarkista, ovatko majatalosi saavutettavissa, onko niissä tilaa ja saatko riittävästi vehnää.
+[help counter hurt summary]
+Laske hoitoa tarvitsevat yksiköt
+[help counter hurt details]
+Haavoittuneet yksiköt voivat jättää tehtävänsä toipuakseen. Haavoittuneiden lukumäärän kasvu taistelun aikana on syy tarkistaa sairaalan kapasiteetti ja paluureitti rintamalta.
+[help counter attack summary]
+Arvioi sotureidesi taisteluvoimaa
+[help counter attack details]
+Tämä pistemäärä yhdistää soturiesi iskun voiman ja nopeuden. Vertaa sitä soturien lukumäärään nähdäksesi, miten koulutus vaikuttaa yhdyskuntasi taisteluvoimaan.
+[help counter defence summary]
+Arvioi torniesi tulivoima
+[help counter defence details]
+Tämä pistemäärä yhdistää puolustustorneidesi tulivoiman. Tarkista myös niiden sijainnit ja ammukset, koska vahvatkin tornit voivat suojata vain kantaman sisällä olevia kohteita.
+[help speed summary]
+Muuta simulaationopeutta
+[help speed details]
+Valitse ottelun edetessä nopeus. Hidasta vauhtia antaaksesi useita käskyjä taistelun aikana tai nopeuta vauhtia työläisten rakentaessa. Nopeammat nopeudet jättävät vähemmän aikaa reagoida.
+[help menu summary]
+Avaa otteluvalikko
+[help menu details]
+Palaa pelaamaan, muuta asetuksia tai poistu ottelusta täältä. Käytettävissä olevat vaihtoehdot riippuvat siitä, pelaatko paikallisesti, verkossa vai katsotko uusintaa.
+[help objectives summary]
+Tarkista skenaarion tavoitteet
+[help objectives details]
+Tarkista, mitä skenaariossa pyydetään sinulta saavuttamaan. Jos seuraava vaihe on epäselvä, vertaa tavoitteita uusimpiin ohjeisiin ja tarkista, mitkä tavoitteet ovat vielä kesken.
+[help alliance summary]
+Tarkista liittolaiset ja jaetut tiedot
+[help alliance details]
+Tarkista suhteesi muihin joukkueisiin ja mitä tietoja jaat. Tarkista visio- ja chat-asetukset ennen hyökkäyksen koordinointia tai yhdyskuntasi tietojen jakamista.
+[help buildings summary]
+Valitse sijoitettava rakennus
+[help buildings details]
+Valitse rakennus ja sitten selkeä paikka kartalta. Tarkista lähellä olevat resurssit ja jätä reitti, jota pitkin työntekijät pääsevät työmaalle materiaalien kanssa.
+[help flags summary]
+Ohjaa yksiköt ja merkitse alueet
+[help flags details]
+Aseta lippuja vetääksesi yksiköitä tiettyyn paikkaan tai maalaa alueita ohjataksesi niiden käyttäytymistä. Valitse olemassa oleva lippu muuttaaksesi sen tehtäviä ja kantamaa.
+[help statistics summary]
+Vertaile yhdyskuntien tilastoja ajan kuluessa
+[help statistics details]
+Valitse mittari nähdäksesi, miten yhdyskuntasi on muuttunut. Vertaile toisiinsa liittyviä trendejä, kuten väestöä ja ruokavaroja, selvittääksesi, milloin pula alkoi.
+[help graphs summary]
+Näytä trendit ja karttapeittokuvat
+[help graphs details]
+Tarkasta siirtokunnan tilanne ja kytke päälle karttanäkymä ongelmien paikantamiseksi. Käytä esimerkiksi nälkänäkymää löytääksesi yksiköitä, jotka ovat kaukana ruoasta.
+[help tools summary]
+Avaa karttatyökalut ja tilastot
+[help tools details]
+Valitse päällekkäiskuva korostaaksesi ongelmia, tarkastellaksesi yhdyskunnan tilastoja tai tarkastellaksesi viestejä. Pidä minikarttaa painettuna suurentaaksesi sitä, kun tarvitset laajemman näkymän toimintaan.
+[help event summary]
+Etsi tämä tapahtuma kartalta
+[help event details]
+Valitse ilmoitus siirtääksesi kameran tapahtuman sijaintiin. Toistuvat tapahtumat voivat näkyä yhdessä, joten tarkista laskuri, kun useita ilmoituksia saapuu kerralla.
+[help minimap summary]
+Liikuta kameraa kartan poikki
+[help minimap details]
+Valitse sijainti minikartalta etsiäksesi sitä. Käytä yleiskatsausta siirtyäksesi siirtokuntasi ja kaukaisten yksiköiden välillä vetämättä koko kartan poikki.
+[help zoom summary]
+Muuta kartan mittakaavaa
+[help zoom details]
+Zoomaa ulos seurataksesi liikettä useilla rintamilla. Zoomaa sisään tutkiaksesi ruuhkaisen rakennuksen sisäänkäyntiä tai asettaaksesi lipun tarkasti lähellä olevien yksiköiden ja resurssien keskelle.
+[help fit summary]
+Vaihda yleiskuvan ja todellisen koon välillä
+[help fit details]
+Sovita koko kartta käytettävissä olevaan tilaan nähdäksesi kaukaiset siirtokunnat yhdessä. Vaihda takaisin normaaliin mittakaavaan tarkastellaksesi yksittäisiä rakennuksia ja yksiköitä.
+[help workers summary]
+Aseta pyydetty yksikkömäärä
+[help workers details]
+Säädä työssä olevien yksiköiden määrää. Määrätty määrä voi olla pienempi, kun yksiköt ovat kiireisiä, matkustavat tai eivät ole käytettävissä. Pienennä tavoitetta vapauttaaksesi yksiköitä muihin töihin.
+[help priority summary]
+Valitse, mitkä työpaikat tuovat työntekijöitä ensin
+[help priority details]
+Korkeampi prioriteetti antaa tälle rakennukselle etusijan, kun useat työpaikat kilpailevat työntekijöistä. Nosta sitä kiireellisten tarvikkeiden tai rakennustöiden yhteydessä ja laske sitä, kun pula on ohi.
+[help range summary]
+Aseta lipun työskentelysäde
+[help range details]
+Säde rajoittaa sitä, kuinka kauas lipusta määrätyt yksiköt voivat liikkua. Kavenna sitä keskittääksesi työnsä yhden pisteen ympärille tai levennä sitä kattaaksesi lähellä olevat kohteet.
+[help production summary]
+Säädä uusien yksiköiden yhdistelmää
+[help production details]
+Jokainen numero on osuus pesän tuotannosta. Jos työntekijöille annetaan kaksinkertainen määrä sotureita, jokaista soturia kohden annetaan kaksi työntekijää. Aseta osuus nollaksi, jos haluat sulkea pois kyseisen tyypin.
+[help clear summary]
+Valitse poistettavat resurssit
+[help clear details]
+Tälle lipulle määrätyt työntekijät poistavat valitut materiaalit sen säteeltä. Jätä arvokkaat materiaalit valitsematta, jos sinun tarvitsee poistaa vain yhdenlainen este.
+[help level summary]
+Vaaditaan vähimmäiskoulutustaso
+[help level details]
+Vain yksiköt, joilla on vähintään tämä määrä koulutusta, voivat vastata kutsuun. Laske vaatimusta, jos liian harvat täyttävät vaatimukset, tai kouluta enemmän yksiköitä ennen kutsun nostamista.
+[help bombing summary]
+Valitse, ketkä tutkijat voivat vastata
+[help bombing details]
+Salli minkä tahansa tutkimusmatkailijan tiedustelu tai vaadi tutkimusmatkailijoita, jotka pystyvät hyökkäämään maakohteita vastaan. Jos lippu ei houkuttele ketään, tarkista, täyttääkö kukaan saatavilla olevista tutkimusmatkailijoista vaatimuksen.
+[help construction summary]
+Hallitse korjauksia ja päivityksiä
+[help construction details]
+Korjaa vauriot tai paranna rakennusta, kun toiminto on käytettävissä. Tarkista ympäröivä tila, työntekijöiden taidot ja tarvikkeet, jos työ pysähtyy. Peruutus lopettaa meneillään olevan projektin.
+[help destroy summary]
+Hallitse tämän rakenteen poistamista
+[help destroy details]
+Purkaminen poistaa tämän rakennuksen tai lipun ja vapauttaa sille osoitetut yksiköt. Tarkista ensin, mikä siitä riippuu. Purkamisen ollessa odottamassa peruutustoiminto pysäyttää purkamisen.
+[help cancel summary]
+Peruuta odottava toiminto
+[help cancel details]
+Hylkää tämä odottava valinta ja palaa edellisiin säätimiin. Voit tarkastella karttaa tai muokata suunnitelmaasi ennen kuin aloitat saman toiminnon uudelleen.
+[help confirm summary]
+Aseta esikatselu kartalle
+[help confirm details]
+Tarkista esikatselun sijainti ja peittoalue ennen vahvistamista. Jos sijoittelu on estetty, siirrä se vapaalle maalle ja jätä tilaa yksiköiden lähestymiselle.
+[help placement summary]
+Valitse minne rakentaa
+[help placement details]
+Siirrä esikatselua selkeän maan päälle tarkistaaksesi, mihin rakenne sopii. Jätä reitit resursseihin ja lähellä oleviin rakennuksiin ennen sijainnin määrittämistä.
+[help zone 0 summary]
+Merkitse maayksiköiden vältettäväksi
+[help zone 0 details]
+Maalaa kielletty alue vaarallisen reitin tai alueen poikki, jonka haluat pitää vapaana. Jätä sen ympärille tie, jotta työntekijät pääsevät edelleen tarvikkeisiin.
+[help zone 1 summary]
+Merkitse alue sotureiden vartioitavaksi
+[help zone 1 details]
+Maalaa lähestymisreitit, joita haluat sotureiden suojelevan. Aloita sisäänkäynneistä ja vilkkaista reiteistä yhdyskuntasi lähellä ja säädä aluetta sitten asutuksesi kasvaessa.
+[help zone 2 summary]
+Merkitse resurssit tyhjentämistä varten
+[help zone 2 details]
+Maalaa päälle resursseja, jotka tukkivat polun tai rakennustyömaan. Työntekijät tyhjentävät merkityn alueen, joten pidä sivellin poissa tarvikkeista, jotka haluat säilyttää.
+[help zone 3 summary]
+Merkitse maa viljelyä varten
+[help zone 3 details]
+Maalaa alue, jolle haluat työntekijöiden viljelevän maata. Pidä se lähellä yhdyskuntaa ja jätä esteettömät reitit naapuriin kuuluviin rakennuksiin, jotta työntekijät pääsevät sinne.
+[help brush summary]
+Säädä, miten maalaat alueen
+[help brush details]
+Valitse siveltimen koko ja maalaa tai pyyhi merkkejä vetämällä niitä kartan yli. Käytä pientä sivellintä sisäänkäyntien lähellä pitääksesi tärkeät reitit auki.
+[help pan summary]
+Siirrä karttaa maalaamisen aikana
+[help pan details]
+Ota panorointitila käyttöön vetääksesi karttaa muuttamatta merkittyä aluetta. Poista se käytöstä, kun rajan seuraava osa on näkyvissä.
+[help undo summary]
+Käännä viimeinen siveltimenveto taaksepäin
+[help undo details]
+Peruuta viimeisin piirto, jos se ylitti rajan tai peitti liikaa maata. Kokeile pienempää sivellintä, kun maalaat uudelleen rakennusten tai polkujen lähellä.
+[help done summary]
+Viimeistele tämän alueen merkitseminen
+[help done details]
+Jätä sivellin pois ja palaa palettiin. Maalaamasi merkit pysyvät kartalla. Valitse aluetyökalu uudelleen laajentaaksesi tai poistaaksesi niitä.
+[help normal summary]
+Piilota aktiivinen karttanäkymä
+[help normal details]
+Palaa tavallisiin karttaväreihin ongelman tarkistamisen jälkeen. Päällekkäiskuvan piilottaminen pitää käskysi paikoillaan ja helpottaa maaston ja yksiköiden värien näkemistä.
+[help starving summary]
+Paikanna nälkäiset yksiköt kartalta
+[help starving details]
+Etsi nälkäisten yksiköiden ryppäitä. Jos sama alue pysyy korostettuna, tarkista reitit lähimpiin majataloihin, niiden varastossa oleva ruoka ja käytettävissä oleva tila.
+[help damaged summary]
+Paikanna haavoittuneet yksiköt kartalla
+[help damaged details]
+Etsi taistelun läheltä haavoittuneiden yksiköiden ryhmiä. Tarkista, pääsevätkö he sairaalaan ja tarvitaanko lisää hoitokapasiteettia kyseisen kartan osan lähellä.
+[help defense summary]
+Tarkista paikallinen puolustusverkosto
+[help defense details]
+Korosta puolustetut alueet etsiäksesi aukkoja siirtokuntasi ympärillä. Vertaa peittoaluetta vihollisten kulkemiin polkuihin ennen kuin päätät, minne rakennat uuden tornin.
+[help fertility summary]
+Etsi hedelmällistä maaperää kartalta
+[help fertility details]
+Käytä varjostusta vertaillaksesi kasvuolosuhteita kartalla. Tarkista lähellä olevat resurssit ja työntekijöiden kulkema matka ennen kuin päätät, minne laajentaa siirtokuntaasi.
+[help bars summary]
+Näytä terveys ja ruokavarastot
+[help bars details]
+Näytä palkkeja yksiköiden vieressä havaitaksesi vammat ja nälän seuratessasi toimintaa. Piilota ne uudelleen, kun tiheät ryhmät vaikeuttavat alla olevan maaston näkemistä.
+[help history summary]
+Lue aiemmat otteluviestit
+[help history details]
+Tarkista keskustelu- ja peli-ilmoitukset, jotka jäit huomaamatta etsiessäsi muualta. Tarkista uusimmat merkinnät liittolaisten pyynnöistä tai hälytyksistä siirtokuntasi tapahtumista.
+[help mark summary]
+Osoita sijainti liittolaisille
+[help mark details]
+Valitse kartalta paikka, johon haluat kiinnittää liittolaistesi huomion. Keskustelun avulla voit selittää, tarvitsetko vahvistuksia tai oletko havainnut uhan.
+[help chat summary]
+Kirjoita viesti muille pelaajille
+[help chat details]
+Avaa viestikenttä koordinoidaksesi asioita muiden pelaajien kanssa. Tarkista, ketkä voivat vastaanottaa viestisi, ennen kuin jaat kokoontumispaikan tai tietoja yhdyskunnastasi.
+[help replay play summary]
+Jatka normaalia toistoa
+[help replay play details]
+Jatka tallennetun ottelun katselua normaalinopeudella. Seuraa tapahtumia ja pysäytä uudelleen, kun haluat tarkastella tiettyä päätöstä.
+[help replay pause summary]
+Keskeytä tallennettu ottelu
+[help replay pause details]
+Pysäytä toisto nykyiseen hetkeen, jotta voit tarkastella sijoituksia tai vertailla joukkueita. Käytä Toista-painiketta, kun olet valmis seuraamaan toimintoa uudelleen.
+[help replay fast-forward summary]
+Katso uusinta nopeammin
+[help replay fast-forward details]
+Selaa äänitteen hiljaisia kohtia nopeasti päästäksesi taisteluun tai laajennukseen. Palaa normaaliin toistoon, kun haluat seurata yksittäisiä liikkeitä tarkasti.
+[help progress summary]
+Tarkista edistyminen toiston kautta
+[help progress details]
+Vertaa nykyistä sijaintia tallenteen pituuteen. Käytä toiston säätimiä hidastaaksesi tärkeiden tapahtumien kohdalla tai siirtyäksesi hiljaisten kohtien läpi nopeammin.
+[help spectator summary]
+Valitse mitä katsot
+[help spectator details]
+Valitse seurattava joukkue ja päätä, mitkä kartan osat paljastat. Muuta lippujen ja alueiden näkyvyyttä tarkistaaksesi yksiköiden liikkumiseen liittyvät käskyt.
+[help spectator fog summary]
+Näytä näkökyvyn rajat
+[help spectator fog details]
+Laita sumu päälle nähdäksesi, mistä valitulla tiimillä on puutteellista tietoa. Laita se pois päältä saadaksesi laajemman kuvan vihollisen liikkeistä ja uhkista kyseisen tiimin näkökentän ulkopuolella.
+[help spectator vision summary]
+Yhdistä joukkueiden näkökentät
+[help spectator vision details]
+Näytä, mitä kaikki joukkueet näkevät yhdessä. Vaihda takaisin yhteen joukkueeseen tarkistaaksesi, mitä se tiesi yksiköiden liikkuessa tai vastustajan lähestyessä.
+[help spectator areas summary]
+Näytä merkityt alueet kartalla
+[help spectator areas details]
+Paljasta maalatut käskyt ymmärtääksesi, miksi yksiköt välttävät tiettyjä reittejä tai keskittyvät alueen raivaamiseen ja vartiointiin. Piilota merkit esteettömän näkymän saamiseksi.
+[help spectator flags summary]
+Näytä liput kartalla
+[help spectator flags details]
+Näytä lippuja nähdäksesi, mihin joukkueet ohjasivat yksikkönsä. Piilota ne uudelleen seurataksesi liikettä kartan ruuhkaisessa osassa peittämättä maastoa.
+[help team summary]
+Seuraa tämän tiimin näkökulmaa
+[help team details]
+Valitse yhdyskunta, jonka tiedot haluat tarkastella. Kun sumu on käytössä ja yhdistetty näkö on pois päältä, voit seurata ottelua kyseisen joukkueen näkökentän kautta.
+[help message summary]
+Laajenna tai taita skenaario-ohjeet
+[help message details]
+Avaa koko viesti tarkastellaksesi nykyisiä ohjeita. Taita se sivuun, kun tarvitset enemmän tilaa kartan näkemiseen tehtävää suorittaessasi.
+[help continue summary]
+Siirry näiden ohjeiden ohi
+[help continue details]
+Lue nykyinen viesti loppuun ennen kuin jatkat. Skenaario voi edetä, kun olet kuitannut sen, joten tarkista hetki siinä mainitut sijainnit tai tavoitteet.
+[help close summary]
+Sulje tämä paneeli
+[help close details]
+Palaa karttaan tarkasteltuasi tässä olevia tietoja. Paneelin sulkeminen jättää olemassa olevat käskyt voimaan, joten yksiköt voivat jatkaa antamiasi tehtäviä.
+[help custom summary]
+Määritä mukautettu osuma
+[help custom details]
+Valitse kartta, lisää vastustajat ja muuta sääntöjä ennen pelin alkua. Aloita pienellä kartalla ja yhdellä vastustajalla kokeillaksesi uutta strategiaa.
+[help campaign summary]
+Pelaa sarja tehtäviä
+[help campaign details]
+Valitse kampanja ja avaa käytettävissä oleva tehtävä nähdäksesi sen tavoitteet. Palaa tänne voiton jälkeen tarkistaaksesi edistymisesi ja valitaksesi seuraavan haasteen.
+[help load summary]
+Jatka tallennettua peliä
+[help load details]
+Valitse tallennettu osuma jatkaaksesi tallennushetkestä. Tarkista kartta ja tallenna nimi ennen lataamista, jotta palaat aiottuun siirtokuntaan.
+[help tutorial summary]
+Opi hallitsemaan siirtokuntaa
+[help tutorial details]
+Käy läpi ohjattuja oppitunteja rakentamisesta, yksiköiden ruokkimisesta ja käskyjen antamisesta. Seuraa nykyistä tavoitetta kartalla ja käytä oppituntien vinkkejä aina, kun jäät jumiin.
+[help online summary]
+Pelaa internetin kautta
+[help online details]
+Avaa online-aula löytääksesi muita pelaajia ja liittyäksesi otteluun. Tarkista kartta, joukkueet ja ottelun säännöt huoneessa ennen kuin merkitset itsesi valmiiksi.
+[help lan summary]
+Pelaa paikallisverkossa
+[help lan details]
+Isännöi ottelua tai liity sellaiseen samassa lähiverkossa. Jos ystäväsi peli ei tule näkyviin, tarkista, että molemmat laitteet on yhdistetty samaan verkkoon.
+[help settings summary]
+Säädä peli laitteellesi sopivaksi
+[help settings details]
+Muuta asettelua, tekstin kokoa, grafiikkaa, ääntä ja ohjaimia. Kokeile suurempaa tekstikokoa vaikeasti luettaville otsikoille tai kosketusnäyttöasettelua suuremmille kohteille pienellä näytöllä.
+[help editor summary]
+Luo tai muuta karttaa
+[help editor details]
+Aloita uusi kartta tai avaa olemassa oleva kartta muokataksesi maastoa, sijoittaaksesi resursseja ja järjestääksesi lähtöasemat. Tallenna erillinen kopio ennen kuin kokeilet suosikkikartallasi.
+[help credits summary]
+Tapaa Globulation 2:n takana olevat ihmiset
+[help credits details]
+Selaa peliin osallistuneiden henkilöiden tekijöitä, aina ohjelmoinnista ja taiteesta musiikkiin ja käännöksiin. Palaa päävalikkoon, kun olet valmis.
+[help quit summary]
+Sulje globulaatio 2
+[help quit details]
+Poistu pelistä, kun olet lopettanut pelaamisen. Jatkaaksesi edellistä siirtokuntaa seuraavalla kerralla, avaa latausnäyttö ja valitse tallennus, jota haluat jatkaa.
+[help report summary]
+Ilmoita peliin liittyvästä ongelmasta
+[help report details]
+Kuvaile, mitä tapahtui, mitä odotit ja mitkä vaiheet johtivat ongelmaan. Jos hallintalaitteeseen oli vaikea päästä, mainitse asettelu ja käyttämäsi laite.
+[help more summary]
+Etsi lisää valikkovaihtoehtoja
+[help more details]
+Avaa päävalikon loppuosa nähdäksesi lisää pelitapoja, muokkaustyökaluja ja yhteisölinkkejä. Palaa ensimmäiselle sivulle nähdäksesi pääpelivaihtoehdot.
+[help save summary]
+Tallenna nykyinen ottelu
+[help save details]
+Tallenna kopio ottelusta tässä vaiheessa, jotta voit palata myöhemmin. Valitse erillinen nimi pitääksesi myös aiemman tallennuksen saatavilla.
+[help load replay summary]
+Avaa tallennettu ottelu
+[help load replay details]
+Valitse uusinta ja katso ottelun kulku alusta alkaen. Käytä toiston säätimiä keskeyttääksesi toiston ratkaisuhetkellä tai siirtyäksesi eteenpäin hiljaisten kohtien läpi.
+[help options summary]
+Säädä asetuksia toiston aikana
+[help options details]
+Avaa otteluasetukset muuttaaksesi asetuksiasi pelatessasi. Käytä koko asetusnäyttöä saadaksesi lisää vaihtoehtoja grafiikkaan, asetteluun ja pelin hallintaan liittyen.
+[help telemetry summary]
+Tarkista tietokonepelaajien päätökset
+[help telemetry details]
+Käy läpi tietoja tietokonepelaajien toimista. Vertaa heidän prioriteettejaan kartan rakennuksiin ja yksiköihin ymmärtääksesi, miksi he valitsivat tietyn toiminnon.
+[help hive summary]
+Anna käskyt komentajalle
+[help hive details]
+Kuvaile siirtokuntasi tehtävä tai tarkastele olemassa olevia pysyviä käskyjä. Voit keskeyttää tai peruuttaa pysyviä käskyjä yksitellen ja muuttaa komentajan pikanäppäimiä ohjaimissa.
+[help pause summary]
+Keskeytä tai jatka toimintoa
+[help pause details]
+Pysäytä toiminta tarkastellaksesi tilannetta tai jatka sitä, kun olet valmis. Verkko-ottelussa tarkista käytettävissä olevat tauot ennen kuin turvaudut taukoon.
+[help restart summary]
+Aloita tämä oppitunti uudelleen
+[help restart details]
+Palaa nykyisen oppitunnin alkuun toistaaksesi sen ohjeet ja harjoitellaksesi vaiheita uudelleen. Nykyisessä yrityksessä edistyminen menetetään.
+[help leave summary]
+Poistu nykyisestä ottelusta
+[help leave details]
+Tarkista vahvistus ennen poistumista. Tallenna ensin paikallinen peli, jos haluat jatkaa myöhemmin. Muut pelaajat saattavat jatkaa pelaamista sen jälkeen, kun olet poistunut online-ottelusta.
+[help return summary]
+Palaa karttaan
+[help return details]
+Sulje otteluvalikko ja palaa nykyiseen peliin tai uusintaan. Tarkista tauko-osoitin, jos odotit pelin jatkuvan, mutta mikään ei liiku.
+[help share A summary]
+Luo liittouma tämän joukkueen kanssa
+[help share A details]
+Valitse, kohteleeko siirtokuntasi tätä joukkuetta liittolaisena. Tarkista toisen joukkueen aikomukset ennen kuin luotat yhteistyöhön, ja tutustu erillisiin visio- ja keskusteluvaihtoehtoihin.
+[help share V summary]
+Jaa karttavisio tämän tiimin kanssa
+[help share V details]
+Anna tämän tiimin nähdä, mitä oma siirtokuntasi näkee. Jaettu näkökyky auttaa koordinoimaan hyökkäyksiä ja puolustusta, mutta se voi myös paljastaa yksiköidesi sijainnit.
+[help share fV summary]
+Jaa ruokatietoja tämän tiimin kanssa
+[help share fV details]
+Anna tämän tiimin nähdä ruokatilasi, jotta sen yksiköt voivat löytää ruokapaikkoja. Tarkista vehnävarastosi ennen kuin tarjoat aterioita useammille vierailijoille.
+[help share mV summary]
+Jaa markkinatietoja tämän tiimin kanssa
+[help share mV details]
+Anna tämän tiimin nähdä markkinasi, jotta he voivat järjestää vaihtoja. Tarkista, millä tavaroilla haluat käydä kauppaa ja pääsevätkö työntekijät kyseisille markkinoille.
+[help share C summary]
+Sisällytä tämä tiimi keskusteluun
+[help share C details]
+Valitse, vastaanottaako tämä joukkue viestisi. Tarkista valitut joukkueet ennen kuin lähetät hyökkäyssuunnitelmia tai pyydät liittolaisia puolustamaan tiettyä sijaintia.
+[help setting graphics.artwork summary]
+Valitse taideteoksen yksityiskohtien taso
+[help setting graphics.artwork details]
+Korkeamman resoluution kuvissa näkyy enemmän yksityiskohtia zoomattaessa. Valitse alkuperäinen kuvitus vähentääksesi laitteesi kuormitusta. Muutos tulee voimaan, kun seuraavan kerran avaat pelin tai editorin.
+[help setting graphics.artwork.keep summary]
+Säilytä alkuperäinen taideteos
+[help setting graphics.artwork.keep details]
+Käytä tulevissa peleissä alkuperäisiä spritejä sen sijaan, että kokeilisit automaattisesti suurempia yksityiskohtia. Valitse tämä, jos pelistä tuli sujuvampi alkuperäiseen kuvamateriaaliin siirtymisen jälkeen.
+[help setting display.mode summary]
+Vaihda ikkunan ja koko näytön välillä
+[help setting display.mode details]
+Käytä ikkunaa pitääksesi muut sovellukset näkyvissä tai täytä näyttö antaaksesi kartalle enemmän tilaa. Säädä käyttöliittymän mittakaavaa erikseen, jos säätimet näyttävät liian pieniltä.
+[help setting display.uiscale summary]
+Muuta koko käyttöliittymän kokoa
+[help setting display.uiscale details]
+Suurenna mittakaavaa, jotta ohjausobjekteja on helpompi lukea ja valita. Pienempi mittakaava jättää enemmän tilaa kartalle. Käytä tekstin kokoa suurentaaksesi pelkästään kirjaimia.
+[help setting graphics.skins summary]
+Näytä mukautetut siirtokuntien ulkoasut
+[help setting graphics.skins details]
+Näytä pelaajien yksiköilleen ja rakennuksilleen valitsemat siirtokunnan ulkoasut. Poista tämä käytöstä laitteellasi käyttääksesi tuttua klassista taidetta ja joukkueiden värejä.
+[help setting graphics.clouds summary]
+Näytä pilvet kartalla
+[help setting graphics.clouds details]
+Piirrä pilviä maaston yläpuolelle. Poista ne käytöstä, jotta pienet yksiköt ja resurssit näkyvät selkeämmin. Pilvien varjoilla on omat asetuksensa, jos haluat säilyttää ne.
+[help setting graphics.shadows summary]
+Näytä pilvien varjot maastossa
+[help setting graphics.shadows details]
+Näytä maassa varjoisia kohtia pilvien liikkuessa yläpuolellasi. Voit piilottaa nämä varjot erikseen, jos ne vaikeuttavat kartan värejä tai peittokuvia.
+[help setting graphics.particles summary]
+Näytä savu- ja rakennustehosteet
+[help setting graphics.particles details]
+Näytä pieniä tehosteita, kuten savua, rakennusten ympärillä. Sammuta ne vähentääksesi visuaalista häiriötä suurissa asutuksissa tai jos näyttö hidastuu vilkkaiden rakennusten lähellä.
+[help setting graphics.magic summary]
+Valitse loitsujen ulkoasu
+[help setting graphics.magic details]
+Täydet tehosteet animoivat taikuutta taistelun aikana. Valitse yksinkertaisia tehosteita, jos animaatio häiritsee tai vaikeuttaa taisteluiden seuraamista. Voit silti nähdä, milloin loitsu tapahtuu.
+[help setting graphics.torus summary]
+Vaihda automaattisesti torusnäkymään
+[help setting graphics.torus details]
+Kartta kiertää reunojaan. Tämä näkymä auttaa havainnollistamaan, miten vastakkaiset sivut yhdistyvät loittonnettaessa. Renderöijän on tuettava tätä, jotta valinta tulee voimaan.
+[help setting display.menutheme summary]
+Vaihda ruokalistan ja aulan värejä
+[help setting display.menutheme details]
+Valitse valikoissa, moninpelihuoneissa ja tuloksissa käytettävät värit ja tausta. Kokeile toista teemaa, jos otsikot sulautuvat taustaan. Otteluikkunoilla on erillinen teema.
+[help setting display.gametheme summary]
+Vaihda värejä pelin aikana
+[help setting display.gametheme details]
+Valitse otteluiden ja editorin valintaikkunoiden ja kosketusohjainten värit. Kokeile teemaa, joka erottuu useimmiten pelaamastasi maastosta.
+[help setting graphics.panels summary]
+Valitse kiinteät tai läpikuultavat paneelit
+[help setting graphics.panels details]
+Läpikuultavat paneelit näyttävät osan kartasta ohjainten takana. Valitse läpinäkymättömät paneelit, jos liikkuvat yksiköt tai kuviollinen maasto vaikeuttaa tekstin lukemista.
+[help setting display.textsize summary]
+Suurenna tekstiä kartan zoomauksesta riippumatta
+[help setting display.textsize details]
+Suurenna kirjainten kokoa koko käyttöliittymässä. Suurempi teksti voi rivittyä useammalle riville, joten joitakin paneeleja voi joutua vierittämään. Kartta pysyy samassa mittakaavassa.
+[help setting display.presentation summary]
+Valitse käyttöliittymän asettelu
+[help setting display.presentation details]
+Valitse näytöllesi ja syöttötavallesi sopiva asettelu. Puhelimen asettelut pitävät usein käytetyt toiminnot peukalon ulottuvilla, kun taas suuremmilla näytöillä kartan vieressä näkyy enemmän säätimiä.
+[help setting graphics.fps summary]
+Aseta kohdekuvataajuus
+[help setting graphics.fps details]
+Korkeampi kuvataajuus voi tehdä vierityksestä ja animaatiosta sulavampaa, mutta se kuluttaa enemmän virtaa. Säästä akkua laskemalla tavoitetta. Pelin nopeus hallitsee ottelun etenemisen nopeutta.
+[help setting graphics.paths summary]
+Muuta polkuviivojen ulkoasua
+[help setting graphics.paths details]
+Yhtenäiset viivat erottuvat vilkkaasta maastosta. Läpikuultavat viivat jättävät suuremman osan kartasta näkyviin alta, mikä voi olla hyödyllistä, kun useita reittejä kulkee saman alueen läpi.
+[help setting graphics.indicators summary]
+Tasoita edistymispalkkien reunat
+[help setting graphics.indicators details]
+Pehmennä liikkuvia reunoja indikaattoreiden täyttyessä tai tyhjentyessä. Poista pehmennys käytöstä, jos haluat terävämpiä reunoja tarkistaessasi useita pieniä palkkeja matalalla näytön resoluutiolla.
+[help setting graphics.animation summary]
+Animoi koristeellista käyttöliittymän taidetta
+[help setting graphics.animation details]
+Salli liike koriste-elementeissä, kuten voittokuvissa. Poista käytöstä, jos haluat nähdä pysäytyskuvan ottelun jälkeen. Myös liikkeen vähentäminen voi poistaa tämän animaation käytöstä.
+[help setting graphics.zoomdetail summary]
+Sovita yksityiskohdat kartan zoomaukseen
+[help setting graphics.zoomdetail details]
+Yksinkertaista yksiköitä, maastoa, vyöhykkeitä ja indikaattoreita loittontaessasi, jotta yleiskatsaus pysyy luettavana. Lähennä takaisin nähdäksesi yksittäiset yksiköt ja lähellä olevat ominaisuudet selkeämmin.
+[help setting graphics.unitmotion summary]
+Sujuva liike pelin vaiheiden välillä
+[help setting graphics.unitmotion details]
+Piirrä simulaatiovaiheiden väliin väliasemia, jotta yksiköt näyttävät liikkuvan jatkuvasti. Poista tämä käytöstä nähdäksesi liikkeen erillisissä vaiheissa tai vähentääksesi piirtotyötä hitaammalla laitteella.
+[help setting graphics.smoothfog summary]
+Häivytä kartan näkyvyyden muutokset
+[help setting graphics.smoothfog details]
+Maasto häipyy vähitellen yksiköiden paljastaessa sitä tai kadottaessa sitä näkyvistä. Poista tämä käytöstä, jos haluat välittömän visuaalisen muutoksen, kun tutkitun alueen reuna liikkuu.
+[help setting graphics.renderer summary]
+Valitse, miten peli piirtää kehykset
+[help setting graphics.renderer details]
+Valitse laitteesi tukema renderöintiohjelma. Muutos tulee voimaan seuraavan valmistuneen ruudun jälkeen, joten voit verrata kartan ulkoasua vastaavuuden jatkuessa.
+[help setting display.zoomdrag summary]
+Zoomaa yhdellä sormella
+[help setting display.zoomdrag details]
+Kaksoisnapauta karttaa ja pidä sormeasi painettuna toisella napautuksella. Vedä muuttaaksesi mittakaavaa ja nosta sitten sormesi, kun näkymä tuntuu oikealta.
+[help setting display.thumb summary]
+Siirrä ohjaimia haluamaasi kättä kohti
+[help setting display.thumb details]
+Valitse yleisimpiin toimintoihin käyttämääsi peukaloa lähimpänä oleva alakulma. Puhelimen asettelussa säätimet on koottu tälle puolelle, jotta näytön poikki kurottelua olisi vähemmän.
+[help setting audio.mute summary]
+Hiljennä musiikki ja äänet
+[help setting audio.mute details]
+Sammuta pelin äänet menettämättä haluamiasi äänenvoimakkuustasoja. Poista mykistys kuullaksesi edellisen miksauksen uudelleen tai säädä musiikkia ja ääntä erikseen.
+[help setting audio.set summary]
+Valitse musiikki jokaiseen otteluun
+[help setting audio.set details]
+Valitse kuunneltava ääniraita pelatessasi. Valitse satunnainen ääniraita vaihtelua varten otteluiden välillä. Käytettävissä olevat vaihtoehdot riippuvat asennetuista musiikkisetistä.
+[help setting audio.music summary]
+Säädä musiikin äänenvoimakkuutta
+[help setting audio.music details]
+Nosta tai laske ääniraitaa puheista riippumatta. Jos viestejä on vaikea kuulla ottelun aikana, laske ensin musiikin äänenvoimakkuutta ja tarkista, että äänen mykistys on poistettu.
+[help setting audio.voice summary]
+Säädä äänenvoimakkuutta
+[help setting audio.voice details]
+Aseta, kuinka kovaäänisesti äänet soivat suhteessa ääniraitaan. Nosta tätä tasoa tai laske musiikkia, jos puhetta on vaikea kuulla ottelun aikana.
+[help setting audio.library summary]
+Hallinnoi saatavilla olevia musiikkisarjoja
+[help setting audio.library details]
+Selaa tällä laitteella saatavilla olevia ääniraitoja, asenna lisää ääniraitoja tai tuo musiikkia. Palaa musiikkiasetuksiin valitaksesi ottelun aikana toistettavan ääniraidan.
+[help setting gameplay.gradientBackend summary]
+Valitse, mihin reitinetsintä kulkee
+[help setting gameplay.gradientBackend details]
+Valitse, mikä suoritin laskee yksiköiden reitinhaussa käytettävät kartat. Keskussuoritin (CPU) hoitaa tehtävät, joita valittu suoritin ei tue. Muutos tulee voimaan seuraavassa simulaatiovaiheessa.
+[help setting gameplay.gradientAlgorithm summary]
+Valitse reittien laskentatapa
+[help setting gameplay.gradientAlgorithm details]
+Valitse menetelmä, jota käytetään etäisyyksien laskemiseen kartalla. Jokainen menetelmä tuottaa saman kentän yksiköiden seurattavaksi, vaikka laskenta-aika voi vaihdella laitteen mukaan.
+[help setting gameplay.speed summary]
+Valitse oletuspelinopeus
+[help setting gameplay.speed details]
+Aseta simulaatioajan nopeus. Valitse hitaampi tahti ohjainten opettelua varten tai nopeampi tahti lyhentääksesi odotusaikoja rakentamisessa ja yksiköiden koulutuksessa.
+[help setting gameplay.autosave summary]
+Tallenna edistymisesi automaattisesti
+[help setting gameplay.autosave details]
+Pidä peli ajan tasalla tallentamalla se noin kerran minuutissa. Tee erillinen nimetty tallennus, jos haluat palata tiettyyn hetkeen myöhemmin.
+[help setting player.name summary]
+Valitse näkyvä pelaajanimesi
+[help setting player.name details]
+Syötä nimi, jonka muiden pelaajien tulisi nähdä. Tallenna heti painamalla Enter-näppäintä tai poistu kentästä. Palauta edellinen nimi painamalla Esc-näppäintä muokkauksen aikana.
+[help setting player.language summary]
+Valitse käyttöliittymän kieli
+[help setting player.language details]
+Valitse pelin valikoissa, ohjaimissa ja ohjeessa käytettävä kieli. Jos käännös puuttuu, saatat nähdä englanninkielisen sanamuodon.
+[help setting controls.cursor summary]
+Käytä pelin hiiren osoitinta
+[help setting controls.cursor details]
+Näytä Globulation 2 -kursori pelatessasi. Poista tämä käytöstä, jos haluat käyttää järjestelmäosoitinta tai jos karttaa on helpompi seurata.
+[help setting controls.wheel summary]
+Vieritä valikoita rullalla
+[help setting controls.wheel details]
+Ota rullavieritys käyttöön pitkissä valikoissa ja asetusluetteloissa. Rulla jatkaa kartan zoomaamista pelissä ja editorissa tästä asetuksesta riippumatta.
+[help setting buildings.remember summary]
+Tehtävävalintojen suorittaminen pelien välillä
+[help setting buildings.remember details]
+Muista, kuinka monta yksikköä olet määrittänyt rakennuksiin otteluiden välillä. Poista tämä käytöstä, jos haluat aloittaa alusta vaihdettuasi yksiköitä tietyllä kartalla.
+[help setting hive.enabled summary]
+Ota komentajan käskyjen pikanäppäimet käyttöön
+[help setting hive.enabled details]
+Käytä pikanäppäimiä antaaksesi komentoriville tehtäviä tai pysäyttääksesi niiden toiminnan avaamatta valikkoa. Tarkista sidokset kohdassa Ohjausobjektit, jos jokin toinen pikanäppäin on ristiriidassa.
+[help setting hive.supervision summary]
+Salli uusien tilausten seuranta
+[help setting hive.supervision details]
+Anna komentajan tarkistaa uudet pysyväiskäskyt ja seurata niitä tarvittaessa. Seurantakäskyt käyttävät krediittejä. Jo asennetut käskyt voivat jatkaa voimassaoloaan ilman lisäkrediittejä.
+[help setting mcp.enabled summary]
+Salli yhteydet MCP-palvelimeen
+[help setting mcp.enabled details]
+Ota tämä käyttöliittymä käyttöön, kun haluat yhteensopivan asiakasohjelman toimivan pelin kanssa. Tarkista yhteysasetukset ja jätä se pois päältä, kun sinulla ei ole asiakasohjelmaa, johon yhdistää.
+[help setting mcp.port summary]
+Aseta palvelimen yhteysportti
+[help setting mcp.port details]
+Valitse portti, jonka kautta MCP-asiakas muodostaa yhteyden peliin. Anna sama numero asiakasohjelmassa. Jos portti on jo käytössä, valitse toinen portti.
+[help setting privacy.crashReports summary]
+Lähetä virheraportit automaattisesti
+[help setting privacy.crashReports details]
+Valitse, lähetetäänkö diagnostiikkaraportti automaattisesti kaatumisen jälkeen. Tarkista raportointitiedot ennen tämän asetuksen käyttöönottoa, jos haluat tietää, mitä tietoja raportti sisältää.
+[help assignment summary]
+Aseta alkuperäinen yksikköpyyntö
+[help assignment details]
+Valitse uuden rakennuksen tai tällaisen lipun asuntoon tarvittavien yksiköiden määrä. Rakennustyömailla ja valmiilla rakennuksilla voi olla erilaisia tarpeita, joten tarkista valittu vaihe.
+[help radius summary]
+Aseta lipun alkuperäinen säde
+[help radius details]
+Valitse, kuinka pitkälle yksiköt voivat vaeltaa, kun asetat tämän tyyppisen lipun ensimmäisen kerran. Voit säätää yksittäistä lippua pelin aikana maaston mukaan.
+[help binding summary]
+Muokkaa tätä pikanäppäintä
+[help binding details]
+Valitse tälle toiminnolle näppäinyhdistelmä. Tarkista, käyttääkö jokin toinen komento sitä, ja kokeile uutta oikotietä pelissä tai editorissa, johon toiminto liittyy.
+[help rule victory summary]
+Valitse, miten siirtokunta voittaa
+[help rule victory details]
+Salli siirtokunnan voittaa ansaitsemalla arvovaltaa tai vaadi valloitusta. Valloituksen valitseminen poistaa arvovaltavoiton ehdon, mutta skenaario voi silti päättyä oman käsikirjoituksensa kautta.
+[help rule timeLimit summary]
+Aseta määräaika voitolle
+[help rule timeLimit details]
+Valitse ottelun kesto. Kun ajastin umpeutuu, korkeimman arvovallan omaava siirtokunta voittaa. Sammuta ajastin pelataksesi ilman määräaikaa.
+[help rule winProbability summary]
+Lopeta ratkaiseva ottelu ennenaikaisesti
+[help rule winProbability details]
+Valitse luottamuskynnys pelin päättämiselle ennustetulla tuloksella. Korkeampi kynnys vaatii vahvemman ennusteen. Poista se käytöstä pelataksesi ottelun loppuun.
+[help rule alliancesChange summary]
+Salli allianssien muuttumisen
+[help rule alliancesChange details]
+Ota diplomatia käyttöön pelin aikana, jotta siirtokunnat voivat vaihtaa puolta tai muodostaa uusia liittoja. Poista se käytöstä, jos haluat joukkueiden pysyvän samanlaisina kuin alussa.
+[help rule speed summary]
+Aseta pelin vauhti
+[help rule speed details]
+Muuta koko simulaation nopeutta, mukaan lukien liikkuminen, rakentaminen ja taistelu. Hitaampi nopeus antaa pelaajille enemmän aikaa reagoida, kun useita tapahtumia tapahtuu samanaikaisesti.
+[help rule revealTerrain summary]
+Näytä maasto alusta alkaen
+[help rule revealTerrain details]
+Anna kaikille näkymä maastoon ottelun alkaessa. Pelaajat voivat suunnitella reittejä välittömästi, mutta heidän on silti tehtävä tiedusteluja löytääkseen piilossa olevia vihollisyksiköitä.
+[help rule workers summary]
+Valitse aloitustyövoima
+[help rule workers details]
+Aseta luodulla kartalla, kuinka monta työntekijää kukin siirtokunta aloittaa. Lisätyöntekijät nopeuttavat alkuvaiheen laajentumista ja lisäävät ruokittavien suiden määrää.
+[help rule unitLevel summary]
+Aseta aloitusyksiköiden koulutustaso
+[help rule unitLevel details]
+Anna luodun kartan yksiköille etumatkaa koulutukseen. Korkeammat tasot antavat niiden käyttää edistyneitä taitoja aikaisemmin. Valmiit kartat säilyttävät omat aloitusyksikkönsä.
+[help rule stockpile summary]
+Anna joukkueille ylimääräisiä aloitustarvikkeita
+[help rule stockpile details]
+Lisää resursseja kummankin joukkueen jaettuun pooliin ottelun alkaessa. Suurempi varasto antaa yhdyskunnille enemmän tarvikkeita käytettäväksi, kun ne perustavat oman tuotantonsa.
+[help rule regrowth summary]
+Säädä resurssien palautusnopeutta
+[help rule regrowth details]
+Valitse, kuinka nopeasti korjatut luonnonvarat kasvavat takaisin ja leviävät. Hitaampi kasvu helpottaa lähellä olevien resurssien ehtymistä ja voi pakottaa työntekijät matkustamaan pidemmälle materiaalien perässä.
+[help rule instantConstruction summary]
+Rakennustyömaat saatettu valmiiksi välittömästi
+[help rule instantConstruction details]
+Ohita tavanomainen odotus työntekijöiden materiaalien tuomiseksi rakennustyömaille. Rakennukset valmistuvat välittömästi, joten pelaajat voivat laajentaa toimintaansa nopeasti ja ohjata työntekijöitä muihin töihin.
+[help rule hunger summary]
+Vaadi yksiköitä aterioiden löytämiseksi
+[help rule hunger details]
+Nälän vallassa yksiköiden on lähdettävä töistä syödäkseen ja ne tarvitsevat luotettavan ruokahuollon. Sammuta se harjoitellaksesi muita yhdyskunnan hallinnan osa-alueita.
+[help rule combat summary]
+Annetaan joukkueiden taistella
+[help rule combat details]
+Anna vastustajajoukkueiden hyökätä toisiaan vastaan. Sammuta taistelu rauhallista pelaamista varten, kun harjoittelet resurssien rakentamista ja hallintaa. Muilla taisteluasetuksilla ei ole tällöin vaikutusta.
+[help rule glassCannon summary]
+Vaihda kestävyyttä vahvempiin hyökkäyksiin
+[help rule glassCannon details]
+Yksiköt tekevät enemmän vahinkoa, mutta niillä on vähemmän osumapisteitä ja vähemmän panssaria. Taistelut voivat päättyä nopeasti, joten vahvistusten sijoittuminen ja ajoitus ovat erityisen tärkeitä.
+[help rule buildingStrength summary]
+Säädä rakennusten kestävyyttä vaurioille
+[help rule buildingStrength details]
+Nosta rakennusten osumapisteitä antaaksesi puolustajille enemmän aikaa vastata hyökkäyksiin. Vahvempien rakennusten kaataminen kestää myös kauemmin hyökkääjillä.
+[help rule woundedRetreat summary]
+Anna haavoittuneiden yksiköiden parantua
+[help rule woundedRetreat details]
+Salli haavoittuneiden yksiköiden vetäytyä hoitoon, kun niillä on vielä terveyttä jäljellä. Kun vetäytyminen on pois päältä, yksiköt voivat pysyä taistelussa, kunnes ne tapetaan.
+[help rule unitsCanDie summary]
+Valitse, voivatko yksiköt kuolla
+[help rule unitsCanDie details]
+Normaalisti yksiköt kuolevat, kun niiden terveys laskee nollaan. Poista tämä käytöstä pitääksesi ne hengissä yhden osumapisteen jälkeen, vaikka ne muuten saisivat kuolettavaa vahinkoa.
+[help rule unitTraining summary]
+Salli koulutus ja rakennusten päivitykset
+[help rule unitTraining details]
+Antaa yksiköiden nousta tasoja koulutusrakennuksissa ja sallia siirtokunnan päivittää rakennuksiaan. Kun tämä ei ole käytössä, rakennuksia voidaan edelleen korjata vaurioiden jälkeen.
+[help setup map summary]
+Valitse tai luo kartta
+[help setup map details]
+Valitse olemassa oleva kartta tai luo uusi generaattorilla. Tarkista esikatselusta aloituspaikat, lähellä olevat resurssit ja reitit siirtokuntien välillä ennen pelaajien valitsemista.
+[help setup players summary]
+Järjestä pelaajat ja joukkueet
+[help setup players details]
+Valitse ketkä pelaavat ja mitkä yhdyskunnat aloittavat yhdessä. Tarkista vastustajien ja heidän joukkueidensa lukumäärä ennen kuin siirryt tämän ottelun sääntöihin.
+[help setup rules summary]
+Valitse tämän ottelun säännöt
+[help setup rules details]
+Aloita säännöstöllä ja säädä sitten yksittäisiä asetuksia muuttaaksesi voittoehtoja, taloutta tai taistelua. Tarkista mahdolliset erot alkuperäiseen sääntökokonaisuuteen verrattuna ennen aloittamista.
+[help quality summary]
+Vertaile lähtöasemia oikeudenmukaisuuden varmistamiseksi
+[help quality details]
+Avaa lähtötilanteiden erittely nähdäksesi, miten luotu kartta vertautuu eri yhdyskuntien välillä. Tarkista aloitusten väliset erot ennen kuin päätät, luotko uuden kartan.
+[help strategy summary]
+Tarkista tämän tietokonevastustajan strategia
+[help strategy details]
+Lue, miten valittu tietokonepelaaja lähestyy ottelua. Käytä sen vahvuuksia ja prioriteetteja valitaksesi sopivan vastustajan tai anna joukkuetovereille eri rooleja pelissä.
+[help reset summary]
+Palauta alkuperäinen säännön arvo
+[help reset details]
+Kumoa tähän sääntöön tehty muutos ja käytä valitun sääntöjoukon antamaa arvoa. Muut muuttamasi säännöt säilyttävät nykyiset arvonsa tälle osumalle.
+[help editor menu summary]
+Avaa karttaeditorin valikko
+[help editor menu details]
+Avaa editorin pääkomennot kartan hallintaan tai poistu editorista. Tallenna työsi ennen uuden kartan avaamista tai muokkaussession lopettamista.
+[help editor terrain summary]
+Muotoile maata ja vettä
+[help editor terrain details]
+Valitse maastosivellin ja maalaa kartalle muuttaaksesi maastoa. Tarkista, missä yksiköt voivat kävellä tai uida ennen lähtöasemien ja resurssien asettamista.
+[help editor resources summary]
+Sijoita resurssit sopivalle maastolle
+[help editor resources details]
+Valitse materiaali ja tarkista, mikä maasto tukee sitä ennen maalaamista. Anna jokaiselle aloittavalle yhdyskunnalle pääsy tarvikkeisiin ja jätä työntekijöille polkuja niiden saavuttamiseksi.
+[help editor buildings summary]
+Aseta rakennuksia tiimille
+[help editor buildings details]
+Valitse joukkue, jonka tulisi omistaa rakennus, ja valitse sitten rakennus ja esteetön sijainti. Tarkista, että yksiköt pääsevät sisäänkäynnille ennen kuin lisäät lähellä olevia esteitä.
+[help editor flags summary]
+Aseta liput ja yksiköt
+[help editor flags details]
+Valitse ensin joukkue ja sitten sijoitettava lippu tai yksikkö. Tarkista joukkueen väri kartalta ennen kuin lisäät lisää kohteita samaan ryhmään.
+[help editor teams summary]
+Hallitse kartan joukkueita
+[help editor teams details]
+Valitse joukkue, jonka kohteita haluat muokata tai muuttaa kartalla näkyvissä olevia joukkueita. Tarkista lähtöasemat joukkueen lisäämisen tai poistamisen jälkeen.
+[help editor team summary]
+Valitse, kuka omistaa uudet objektit
+[help editor team details]
+Valitse joukkue, jota käytät yksiköiden, rakennusten ja lippujen sijoittamiseen. Tarkista aktiivinen väri ennen maalaamista, jotta uudet objektit kuuluvat haluamaasi siirtokuntaan.
+[help editor shape summary]
+Valitse siveltimen jalanjälki
+[help editor shape details]
+Valitse kunkin vedon vaikutusalueen muoto ja koko. Käytä leveää sivellintä avoimeen maastoon ja pientä sivellintä yksityiskohtaisten rajojen lähellä.
+[help editor rename summary]
+Nimeä valittu kartta-alue
+[help editor rename details]
+Anna tälle numeroidulle alueelle nimi, joka kuvaa sen tarkoitusta. Tarkista ensin alueen numero, jotta löydät saman alueen uudelleen skenaariota muokattaessa.
+[help editor refresh summary]
+Laske hedelmällisyysnäyttö uudelleen
+[help editor refresh details]
+Päivitä hedelmällisyystiedot kartan vaihtamisen jälkeen. Käytä päivitettyä näkymää vertaillaksesi kasvuolosuhteita lähtöasemien ympärillä ennen kuin sijoitat lisää resursseja tai maastoa.
+[help editor experiment summary]
+Ota kokeellinen muokkaustoiminto käyttöön
+[help editor experiment details]
+Tarkista vaadittu koe ennen sen käyttöönottoa tälle kartalle. Kun se on käytettävissä, työkalut mahdollistavat ominaisuuksien käytön, jotka tavalliset kartat saattavat jättää pois käytöstä.
+[help account summary]
+Avaa verkkotilisi asetukset
+[help account details]
+Tarkista käyttämäsi tili ennen matsiin liittymistä. Avaa käytettävissä olevat tilitoiminnot täältä, jos haluat tarkastella profiiliasi tai muuttaa sisäänkirjautumistapaasi.
+[help match page summary]
+Avaa ottelusivu verkossa
+[help match page details]
+Katso kyseisen ottelun online-ennätys selaimessasi. Tarkista ensin päivämäärä ja pelaajat historialuettelosta avataksesi haluamasi ottelun.
+[help back summary]
+Palaa edelliseen näyttöön
+[help back details]
+Palaa edelliseen vaiheeseen tarkastellaksesi aiempaa valintaa tai palataksesi lähtölistaan. Tarkista mahdolliset keskeneräiset muokkaukset ennen nykyisestä näytöstä poistumista.
+[help refresh summary]
+Hae uusimmat tiedot verkosta
+[help refresh details]
+Pyydä päivitettyä listaa verkkopalvelusta. Käytä tätä, jos huone tai viimeisin tulos puuttuu, ja tarkista sitten yhteytesi, jos lista pysyy muuttumattomana.
+[help like summary]
+Merkitse kartta, josta pidät
+[help like details]
+Kirjaudu sisään tililläsi tykätäksesi yhteisökartasta. Äänesi auttaa muita pelaajia löytämään suosittuja karttoja. Käytä sydäntä uudelleen muuttaaksesi valintaasi.
+[help room kick summary]
+Poista pelaaja huoneesta
+[help room kick details]
+Tarkista paikka ja pelaajan nimi ennen kuin poistat jonkun aulasta. Tarkista jäljellä olevat joukkueet ja avoimet paikat ennen kuin aloitat ottelun muiden pelaajien kanssa.
+[help room seat summary]
+Arvostele tämän istuimen vaihtoehdot
+[help room seat details]
+Avaa tämän paikan ohjaimet ottelussa. Käytettävissä olevat toiminnot riippuvat siitä, kuka siellä on ja oletko huoneen isäntä vai liitytkö siihen.
+[help send summary]
+Lähetä viestisi huoneeseen
+[help send details]
+Lähetä kirjoittamasi teksti, jotta muut huoneen pelaajat voivat lukea sen. Tarkista viesti ennen lähettämistä ja pidä yksityiset tiedot poissa huoneen keskustelusta.
+[help room leave summary]
+Poistu moninpelihuoneesta
+[help room leave details]
+Poistu aulasta ennen pelin alkua. Jos haluat edelleen pelata tässä ryhmässä, säilytä kutsu tai huoneen tiedot, jotta löydät sen uudelleen.
+[help room start summary]
+Käynnistä ottelu kaikille
+[help room start details]
+Aloita peli nykyisellä kartalla, joukkueilla ja säännöillä. Jos painike ei ole käytettävissä, tarkista huoneen tila ja odota, että muut pelaajat ovat valmiita.
+[help ready summary]
+Signaali, että olet valmis
+[help ready details]
+Tarkista paikkasi, joukkueesi ja ottelun säännöt ennen kuin merkitset itsesi valmiiksi. Jos jokin muuttuu, tyhjennä valmiustilasi, kun tarkistat uudet asetukset.
+[help find summary]
+Etsi yhteensopivaa kumppania
+[help find details]
+Liity jonoon valitsemaasi tilaan. Pidä silmällä haun tilaa ja ole valmis vastaamaan, kun palvelu löytää sinulle sopivan vaihtoehdon.
+[help stop search summary]
+Poistu parinhakujonosta
+[help stop search details]
+Lopeta ottelun etsiminen tästä jonosta. Voit tarkastella käytettävissä olevia pelitiloja ja aloittaa uuden haun, kun olet valmis pelaamaan.
+[help accept summary]
+Hyväksy ehdotettu ottelu
+[help accept details]
+Varmista, että voit pelata ennen kuin vastausajastin umpeutuu. Peli voi jatkua, kun tarvittava määrä pelaajia on hyväksynyt kutsun, joten pysy tavoitettavissa kaikkien vastaajien ajan.
+[help decline summary]
+Hylkää ehdotettu ottelu
+[help decline details]
+Valitse tämä, jos et voi pelata löydettyä ottelua. Muut pelaajat voivat jatkaa odottamatta vastausajastimen loppumista.
+[help destination summary]
+Etsi oppitunnin tavoite
+[help destination details]
+Siirrä kamera nykyisen oppitunnin korostamaan paikkaan. Käytä tätä, kun kadotat määränpään seurannan tutkittuasi kartan toista osaa.
+[help hint summary]
+Näytä vihje tälle vaiheelle
+[help hint details]
+Laajenna nykyisen tehtävän ohjeita, jos et ole varma, miten edetä. Lue lisäohjeet ja palaa kartalle kokeillaksesi seuraavaa toimintoa.
+[help mission summary]
+Aloita valittu kampanjatehtävä
+[help mission details]
+Tarkista tehtävän nimi ja tavoitteet ja käynnistä sitten skenaario. Palaa kampanjanäyttöön pelaamisen jälkeen nähdäksesi edistymisesi ja valitaksesi toisen käytettävissä olevan tehtävän.
+[help launch summary]
+Käytä nykyistä otteluasetusta
+[help launch details]
+Tarkista kartta, pelaajat ja säännöt vielä kerran ennen kuin jatkat näillä valinnoilla. Jos toiminto on poistettu käytöstä, tarkista viesti, jossa selitetään, mikä asetusehto on edelleen täyttymättä.
+[help community summary]
+Vieraile pelaajayhteisössä
+[help community details]
+Avaa yhteisön tiedot löytääksesi muita pelaajia, esittääksesi kysymyksiä tai keskustellaksesi strategiasta. Tarkista kohde ennen kuin seuraat linkkiä pelin ulkopuoliseen palveluun.
+[help privacy summary]
+Lue pelin tietosuojakäytäntö
+[help privacy details]
+Avaa tämän version tietosuojakäytäntö selaimessasi. Tarkista, miten tietoja käsitellään, ennen kuin päätät, mitä verkko-ominaisuuksia tai raportointivaihtoehtoja käytät.
+[help setup next summary]
+Jatka seuraavaan asennusvaiheeseen
+[help setup next details]
+Säilytä nykyiset valintasi ja siirry ottelun asetusten seuraavaan vaiheeseen. Voit palata aiempaan vaiheeseen tarkastellaksesi tai muuttaaksesi niitä.
+[help campaign load summary]
+Jatka käynnissä olevaa kampanjaa
+[help campaign load details]
+Valitse jo aloittamasi kampanja tarkastellaksesi suoritettuja tehtäviä ja nähdäksesi, mitä on seuraavaksi saatavilla. Valitse tehtävä kampanjanäytöltä pelataksesi sitä.
+[help editor zones summary]
+Valitun joukkueen maalaustilaukset
+[help editor zones details]
+Valitse vyöhyke ja maalaa sen peittämä alue pelin alussa. Tarkista valittu joukkue ja jätä reitit avoimiksi esteiden ympärille.
+[help editor areas summary]
+Merkitse alue skenaariolle
+[help editor areas details]
+Valitse alueen numero ja piirrä alue kartalle. Anna alueelle kuvaava nimi, jotta tunnistat sen työskennellessäsi skenaariotapahtumien parissa.
+[help editor tools summary]
+Valitse muokkaustyökalu
+[help editor tools details]
+Valitse työkalu kartan muuttamiseksi ja tarkista sitten sen jalanjälki ja valittu tiimi ennen sen käyttöönottoa. Tallenna kopio ennen laajojen muutosten tekemistä.
+[help setting buildings.tab.0 summary]
+Määritä valmiiden rakennusten henkilöstö
+[help setting buildings.tab.0 details]
+Valitse yksiköiden määrä, jota rakennusten tulisi pyytää rakentamisen valmistuttua. Vertaile rakennuksen tasoja päättääksesi, lisätäänkö työläisiä päivitysten jälkeen.
+[help setting buildings.tab.1 summary]
+Määrää henkilöstö uudisrakennusta varten
+[help setting buildings.tab.1 details]
+Valitse, kuinka monta työntekijää uusi työmaa pyytää rakennusvaiheessa. Käytä pienempää tavoitetta, jos aloitat usein useita projekteja samanaikaisesti.
+[help setting buildings.tab.2 summary]
+Määritä henkilöstö päivityksiä varten
+[help setting buildings.tab.2 details]
+Valitse, kuinka monta työntekijää pyydät olemassa olevan rakennuksen parannusvaiheessa. Valmiin rakennuksen kohde voi vaihdella työn päätyttyä.
+[help setting buildings.tab.3 summary]
+Aseta uusien lippujen määritykset
+[help setting buildings.tab.3 details]
+Valitse yksiköiden lukumäärä ja säde, jolla kukin lippu alkaa. Voit silti säätää tiettyä lippua sen sijoittamisen jälkeen kartalle.
+[help motion summary]
+Vähennä liikettä käyttöliittymässä
+[help motion details]
+Rajoita liiketehosteita, jos animoidut siirtymät tai vieritys tuntuvat epämukavilta. Kokeile tätä ensin ja säädä sitten, miten luettelot ja kartta liikkuvat, kun nostat sormesi.
+[help setting controls.momentum summary]
+Säädä listojen liukumatkaa
+[help setting controls.momentum details]
+Lisää vauhtia siirtyäksesi pidemmälle pitkässä listassa pyyhkäisyn jälkeen. Vähennä sitä tarkkaa vieritystä varten tai aseta se nollaan pysähtyäksesi, kun nostat sormesi.
+[help setting controls.bounce summary]
+Säädä liikettä listan reunoilla
+[help setting controls.bounce details]
+Valitse, kuinka paljon lista liikkuu lopun jälkeen ennen kuin se palautuu takaisin. Laske arvoa, jos liike tuntuu häiritsevältä, tai aseta se nollaksi poistaaksesi pomppimisen käytöstä.
+[help setting controls.mapmomentum summary]
+Säädä kartan liukumismatkaa
+[help setting controls.mapmomentum details]
+Lisää vauhtia ylittääksesi pitkiä matkoja pyyhkäisyn jälkeen. Vähennä sitä tarkkaa paikannusta varten tai aseta se nollaan pysäyttääksesi kameran, kun nostat sormesi.
+[help setting controls.edgefullscreen summary]
+Panoroi koko näytön reunoilla
+[help setting controls.edgefullscreen details]
+Siirrä osoitin näytön reunaan vierittääksesi karttaa koko näytön tilassa. Poista tämä käytöstä, jos ohjaimiin tarttuminen usein siirtää näkymää vahingossa.
+[help setting controls.edgewindowed summary]
+Panoroi ikkunan reunoilla
+[help setting controls.edgewindowed details]
+Siirrä osoitin peli-ikkunan reunaan vierittääksesi karttaa. Poista tämä käytöstä, jos ikkunasta toiseen vaihtaminen usein siirtää kameraa tahattomasti.
+[help setting keys.restore summary]
+Palauta alkuperäiset pikanäppäimet
+[help setting keys.restore details]
+Tarkista vahvistus, jos haluat korvata mukautetut pikavalinnat valittujen ohjainten oletusarvoilla. Tarkista ensin, muokkaatko peliä vai karttaeditoria.
+[help setting conflict.replace summary]
+Korvaa pikanäppäimet näillä näppäimillä
+[help setting conflict.replace details]
+Tallenna tämä sidonta ja korvaa tässä luetellut ristiriitaiset toiminnot. Tarkista ensin kyseiset toiminnot, jotta tiedät, mitkä komennot tarvitsevat eri pikanäppäimen.
+[help setting binding.advanced summary]
+Näytä pikanäppäinten lisäasetukset
+[help setting binding.advanced details]
+Valitse, suoritetaanko komento näppäimen painamisen vai vapauttamisen yhteydessä. Voit myös muokata näppäinsarjan yksittäisiä vaiheita.
+[help setting binding.addkey summary]
+Laajenna tätä pikanäppäinsarjaa
+[help setting binding.addkey details]
+Lisää toinen näppäin sarjan loppuun. Paina näppäimiä siinä järjestyksessä kuin pikanäppäintä käytettäessä näkyy. Poista ylimääräinen vaihe, jos haluat lyhyemmän komennon.
+[help setting binding.escape summary]
+Käytä Esc-näppäintä tässä pikanäppäimessä
+[help setting binding.escape details]
+Määritä Esc-näppäin muokkaamallesi näppäimelle. Käytä tätä painiketta, kun Esc-näppäimen suora painaminen sulkee editorin tai peruuttaa nykyisen näppäimen kaappauksen.
+[help setting binding.save summary]
+Tallenna tämä pikanäppäin
+[help setting binding.save details]
+Säilytä tässä näkyvä näppäinsarja valitulle komennolle. Jos se on ristiriidassa toisen pikanäppäimen kanssa, tarkista kyseiset komennot ennen kuin päätät, korvataanko ne.
+[help setting binding.delete summary]
+Poista tämä pikanäppäin
+[help setting binding.delete details]
+Poista tämä sidonta valitusta komennosta. Saman komennon muut sidonnat ovat edelleen käytettävissä. Voit lisätä uuden sekvenssin myöhemmin ohjausobjektien luettelosta.
+[help trigger summary]
+Suorita painamalla tai vapauttamalla
+[help trigger details]
+Valitse, mikä osa näppäinpainalluksesta lasketaan tähän vaiheeseen. Painaminen reagoi heti, kun näppäin lasketaan alas. Vapauttaminen odottaa, kunnes nostat sormen.
+[help controller summary]
+Valitse kuka hallitsee tätä siirtokuntaa
+[help controller details]
+Määrää siirtokuntaan ihminen, tietokone tai molemmat, tai sulje sen paikka. Jaettu ohjaus tarvitsee tilaa ylimääräiselle ohjaimelle ottelurajoituksen sisällä.
+[help teams summary]
+Valitse aloitusliittoumat
+[help teams details]
+Aseta siirtokunnat samaan joukkueeseen aloittaaksesi liittolaisina. Tarkista joukkueiden numerot yleisen asettelun muuttamisen jälkeen, varsinkin jos haluat useiden vastustajien työskentelevän yhdessä.
+[help ai summary]
+Valitse tietokonepelaaja
+[help ai details]
+Valitse strategia, jolla tätä siirtokuntaa hallitaan. Avaa vaihtoehdon vieressä oleva tietopainike nähdäksesi, miten tietokone pelaa ja mitä siltä voi odottaa.
+[help all ai summary]
+Aseta yksi strategia tietokonepelaajille
+[help all ai details]
+Muuta strategiaa jokaiselle aktiiviselle yhdyskunnalle tietokoneohjauksella, mukaan lukien jaetut yhdyskunnat. Voit silti antaa yksittäisille yhdyskunnille erilaisia strategioita alla olevien vaihtoehtojen avulla.
+[help landscape summary]
+Valitse maisemageneraattori
+[help landscape details]
+Valitse kartan muotoiluun käytetty menetelmä. Eri maisemat tarjoavat erilaisia maasto- ja resurssiasetuksia. Tarkista esikatselusta vaihtamisen jälkeen, miten lähtöasemat muuttuvat.
+[help generator width summary]
+Aseta kartan vaakasuuntainen koko
+[help generator width details]
+Valitse, kuinka monta ruutua kartta kattaa puolelta toiselle. Leveämpi kartta antaa yhdyskunnille enemmän tilaa levittäytyä ja voi pidentää matkamatkoja.
+[help generator height summary]
+Aseta kartan pystysuuntainen koko
+[help generator height details]
+Valitse, kuinka monta ruutua kartta kattaa ylhäältä alas. Vertaa tätä leveyteen luodaksesi neliönmuotoisen kartan tai pidemmän aluealueen.
+[help generator teams summary]
+Aseta pesäkkeiden lukumäärä
+[help generator teams details]
+Valitse, kuinka monta siirtokuntaa luotu kartta sisältää. Suurempi lukumäärä jättää vähemmän tilaa siirtokuntaa kohden samalle kartalle. Määritä pelaajat ja liittoumat seuraavalla välilehdellä.
+[help generator reset summary]
+Palauta oletusmaisema-asetukset
+[help generator reset details]
+Palauta generaattorin parametrit lähtöarvoihinsa. Käytä tätä palauttaaksesi yhdistelmän, joka tuottaa sopimattoman kartan, ennen kuin säädät yhtä asetusta kerrallaan.
+[help generator random summary]
+Kokeile eri vaakasuuntaista asetusta
+[help generator random details]
+Valitse tälle maisemalle uudet parametriarvot ja tarkista tuloksena oleva esikatselu. Tarkista kartan koko ja lähtösijainnit ennen kuin käytät tulosta osumaan.
+[help generator parameter summary]
+Säädä luotua maisemaa
+[help generator parameter details]
+Muuta tätä arvoa luodaksesi uuden esikatselun valitusta maisemasta. Kokeile yhtä säätöä kerrallaan ja vertaa maastoa ja resursseja kunkin siirtokunnan lähellä.
+[help stats overview summary]
+Tarkista yhdyskuntasi yhdellä silmäyksellä
+[help stats overview details]
+Aloita pääindikaattoreista ja avaa sitten kategoria tutkiaksesi muutosta. Valitse mittari nähdäksesi, miten se kehittyi ajan kuluessa ottelun aikana.
+[help stats colony summary]
+Tarkasta väestön ja yksiköiden tarpeet
+[help stats colony details]
+Tarkista, kuinka monta yksikköä on elossa, kuinka nopeasti niiden lukumäärä muuttuu ja löytävätkö ne ruokaa ja parannuskeinoja. Avaa yksikön tiedot nähdäksesi tarkemmin.
+[help stats economy summary]
+Tarkista tarvikkeet ja työntekijöiden toiminta
+[help stats economy details]
+Vertaile sadonkorjuuta, toimituksia ja varastoituja materiaaleja nähdäksesi, mistä tarvikkeet ovat vähissä. Tarkista työntekijöiden aktiivisuus ja matkat ennen kuin pyydät pesältä lisää työntekijöitä.
+[help stats military summary]
+Vertaa joukkoja ja taistelutappioita
+[help stats military details]
+Tarkastele soturin voimaa, puolustuskykyä ja vahinkoja taistelun aikana. Vertaa tappioiden ajoitusta koulutukseen ja vihollisen toimintaan päättääksesi, missä vahvistuksista on eniten hyötyä.
+[help stats world summary]
+Tarkasta resurssit ja alue
+[help stats world details]
+Tarkista, mitä resursseille tapahtuu siirtokuntasi lähellä ja kartalla. Vertaa kasvua raivaukseen nähdäksesi, missä tarvikkeet tai reitit saattavat muuttua.
+[help stats engine summary]
+Tarkista, miten peli toimii
+[help stats engine details]
+Tarkista pelimoottorin suorituskykyä pelin ollessa käynnissä. Jos pelaaminen tuntuu hitaalta, vertaa simulaationopeutta siihen, kuinka usein peli piirtää uuden ruudun.
+[help stats history summary]
+Tutki tätä mittaria ajan kuluessa
+[help stats history details]
+Avaa valitun mittarin suurempi kaavio. Seuraa trendiä osuman läpi löytääksesi muutoksen ajankohdan ja vertaa sitten kyseistä pistettä siirtokuntasi tapahtumiin.
+[help stats breakdown summary]
+Tarkista yksiköiden lukumäärä ja taidot
+[help stats breakdown details]
+Laajenna erittelyä vertaillaksesi vapaita yksiköitä, kiireellisiä tarpeita, koulutustasoja ja täyttämättömiä työpaikkoja. Käytä näitä lukumääriä päättääksesi, kannattaako työtehtäviä muuttaa vai investoida koulutukseen.
+[help stats free summary]
+Tehtäviin käytettävissä olevat laskentayksiköt
+[help stats free details]
+Nämä yksiköt ovat käytettävissä uusiin tehtäviin. Vapaiden työntekijöiden määrä varaa tässä olemassa oleviin pyyntöihin tarvittavat työntekijät, joten se ei koskaan putoa alle nollan.
+[help stats seeking summary]
+Työntekijöitä, jotka etsivät työtä
+[help stats seeking details]
+Tämä laskee mukaan vapaat työntekijät, jotka voisivat täyttää keskeneräisiä pyyntöjä, odottavien töiden määrään asti. Tarkista vaaditut taidot ja reitit, jos samat pyynnöt ovat edelleen avoinna.
+[help stats healthy summary]
+Laske yksiköt, joilla ei ole välittömiä tarpeita
+[help stats healthy details]
+Nämä yksiköt eivät tällä hetkellä tarvitse ruokaa eivätkä hoitoa. Vertaa tätä lukua kokonaisväestöön nähdäksesi, kuinka suuri osa yhdyskunnasta voi keskittyä tavallisiin tehtäviinsä.
+[help stats critical summary]
+Laske nälkäkuoleman lähellä olevat yksiköt
+[help stats critical details]
+Näiden yksiköiden ruoka on käymässä vaarallisen vähiin. Tarkista, että lähellä olevat majatalot voivat tarjoilla aterioita ja että nälkäisillä yksiköillä on esteetön reitti niiden luo.
+[help stats skills summary]
+Vertaile yksiköitä taitotason mukaan
+[help stats skills details]
+Jokainen numero laskee yksiköitä yhdellä taitotasolla alkaen alimmasta näytetystä tasosta. Vertaa lukumääriä nähdäksesi, onko riittävän monella yksiköllä edistynyttä koulutusta.
+[help stats jobs summary]
+Laske työpaikat vaaditun taitotason mukaan
+[help stats jobs details]
+Näihin pyyntöihin tarvitaan työntekijöitä, joilla on ilmoitettu koulutustaso. Jos työpaikkoja on edelleen avoimia vapaista työntekijöistä huolimatta, tarkista, voivatko koulusi opettaa vaadittuja taitoja.
+[help stats happiness summary]
+Vertaile yksiköitä onnellisuustason mukaan
+[help stats happiness details]
+Numerot ryhmittelevät yksiköt onnellisuustason mukaan. Tarkista aterioiden yhteydessä saatavilla olevien hedelmien valikoima ja tarkkaile konversioiden muutoksia, kun muut yhdyskunnat tarjoavat parempaa ruokaa.
+[stat overview summary]
+Vertaile siirtokuntia koko ottelun ajan
+[stat population details]
+Kuinka monta yksikköä siirtokunnassa oli elossa: työläisiä, tutkimusmatkailijoita ja sotureita yhteensä? Vertaa tätä kokonaismäärää ruokavarastoihin ja tarjottuihin aterioihin nähdäksesi, pystyikö siirtokunta ylläpitämään kasvuaan.
+[stat population summary]
+Laske kaikki asuinyksiköt
+[stat births details]
+Kuinka nopeasti parvet tuottivat uusia yksiköitä. Jaa luku nähdäksesi työläiset, tutkimusmatkailijat ja soturit erikseen. Vertaa nopeutta kuolemiin nähdäksesi, korvasivatko uudet rekrytit tappioita.
+[stat births summary]
+Pesien yksikkötuotannon nopeus
+[stat deaths details]
+Kuinka nopeasti siirtokunta menetti yksiköitään, olipa syy mikä tahansa: taistelu, nälkiintyminen, raivauksessa loukkaantumiset tai ansaan jääminen. Tarkista kuolinsyyt ennen kuin päätät, auttaisiko enemmän ruokaa tai parempi puolustus.
+[stat deaths summary]
+Seuraa yksiköiden kuolemisen nopeutta
+[stat net growth details]
+Syntyneet yksiköt miinus menetetyt yksiköt. Nollan yläpuolella siirtokunta kasvoi; nollan alapuolella se kutistui. Vertaa taantumisen ajoitusta taisteluihin ja pulaan löytääksesi sen syyn.
+[stat net growth summary]
+Vertaa syntymiä ja menetyksiä
+[stat death causes details]
+Mihin siirtokunnan yksiköt kuolivat: taisteluihin, nälkään, resursseja raivatessa saatuihin vammoihin, pakoon jäämiseen tai muihin syihin. Etsi suurin syy ennen strategian muuttamista.
+[stat death causes summary]
+Selvitä, miksi yksiköt kuolivat
+[stat conversions details]
+Muilta yhdyskunnilta voitetut yksiköt vähennettynä niille menetetyillä yksiköillä. Yksiköt vaihtavat puolta, kun toinen yhdyskunta ruokkii niitä paremmin. Tarkista ruoan saatavuus, kun tasapaino muuttuu jyrkästi.
+[stat conversions summary]
+Vertaa saatuja ja menetettyjä yksiköitä
+[stat hunger details]
+Yksiköt on ryhmitelty jäljellä olevan ruoan määrän mukaan lähes tyhjistä hyvin ruokittuihin. Jotkut yksiköt ovat aina nälkäisiä matkatessaan majataloon. Tarkkaile kasvavaa osuutta, jossa jäljellä on enintään neljännes.
+[stat hunger summary]
+Tarkista yksiköiden sisällä olevat ruoat
+[stat health summary]
+Vertaile yksiköitä jäljellä olevan terveyden mukaan
+[stat seeking food details]
+Yksiköt, jotka olivat lopettaneet työnsä löytääkseen majatalon. Ne, joiden terveys on myös alle täyden, lasketaan heikentyneiksi. Jatkuva nousu voi tarkoittaa pitkiä matkoja tai liian vähäisiä aterioita.
+[stat seeking food summary]
+Laske majataloa etsivät yksiköt
+[stat in care details]
+Majatalossa olevat syövät tai sairaalassa olevat yksiköt parantuvat, eivätkä siksi työskentele. Vertaa väestöön nähdäksesi, kuinka monta yksikköä oli poissa tavallisista tehtävistään.
+[stat in care summary]
+Laske syövien tai hoitoa saavien yksiköiden määrä
+[stat wheat harvested details]
+Työntekijät korjaavat valtavasti ruokaa ruoantuotantoresursseista. Majatalot muuttavat ruoan aterioiksi. Vertaa sadonkorjuuta tarjoiltuihin aterioihin ja havaitse pula ennen kuin varastoitu ruoka loppuu.
+[stat wheat harvested summary]
+Seuraa sadonkorjuusta tuotua ruokaa
+[stat wheat stored details]
+Yhdyskunnan rakennuksissa on ruokaa valmiina tarjoiltavaksi tai käytettäväksi. Tasainen lasku samaan aikaan kun väestö kasvaa, on varoitus tarkistaa sadonkorjuu- ja toimitusreitit.
+[stat wheat stored summary]
+Tarkista rakennuksissa saatavilla olevat ruoat
+[stat meals details]
+Yhdyskunnan majatalojen tarjoamat ateriat sen omille yksiköille ja muista yhdyskunnista tuleville vierailijoille. Vertaa ruokavarastoihin nähdäksesi, pysyikö tarjonta kysynnän tasalla.
+[stat meals summary]
+Laske majataloissa tarjotut ateriat
+[stat starvation details]
+Yksiköt, jotka kuolivat, koska ne eivät löytäneet ruokaa ajoissa. Tarkista ruokavarastot ja matkaetäisyydet erottaaksesi tyhjän majatalon sellaisesta, johon nälkäiset yksiköt eivät päässeet.
+[stat starvation summary]
+Laske nälkään kuolleet
+[stat healing details]
+Yhdyskunnan sairaaloiden haavoittuneille yksiköille palauttamat osumapisteet. Vertaa niitä saatuihin vahinkoihin nähdäksesi, kuinka paljon siirtokunnan painetta sen sairaalat voisivat lievittää.
+[stat healing summary]
+Mittaa sairaaloiden palauttamaa terveyttä
+[stat gathered details]
+Kuormia jokaista työntekijöiden korjaamaa materiaalia. Jaa se nähdäksesi kunkin materiaalin erikseen. Vertaa tätä toimituksiin nähdäksesi, pysyivätkö kuljetukset hakkuun tahdissa.
+[stat gathered summary]
+Työntekijöiden korjaamien materiaalien seuranta
+[stat stored details]
+Yhdyskunnan rakennuksissa olevat materiaalit. Jaa ne nähdäksesi kunkin materiaalin. Kasvavat varastot pysähtyneiden rakennustöiden ohella voivat tarkoittaa, että materiaalit säilytetään jossain muualla.
+[stat stored summary]
+Tarkista rakennuksissa säilytettävät materiaalit
+[stat spending details]
+Minne toimitetut materiaalit menivät: aterioihin, uusiin yksiköihin, tornien ammuksiin, uusiin rakennuksiin tai päivityksiin. Etsi kilpailevia käyttötarkoituksia, kun yhden tyyppinen rakennus odottaa tarvikkeita.
+[stat spending summary]
+Katso, mitä toimitettuja materiaaleja kulutettiin
+[stat delivered details]
+Työläisten rakennuksiin kantamat kuormat. Vertaa tätä korjattuihin materiaaleihin nähdäksesi, pysyivätkö työntekijät kuljetuksen vauhdissa vai käyttivätkö he pitkiä aikoja tarvikkeiden kantamiseen kartan poikki.
+[stat delivered summary]
+Laske rakennuksiin toimitetut kuormat
+[stat traded details]
+Markkinoilta vastaanotetut materiaalit vähennettynä pois annetuista materiaaleista. Positiivinen saldo tarkoittaa, että siirtokunta sai enemmän kuin lähetti. Tarkista materiaalien erittely nähdäksesi, mikä vaihtoi omistajaa.
+[stat traded summary]
+Vertaa markkinoiden tuontia ja vientiä
+[stat buildings details]
+Yhdyskunnan valmiit rakennukset. Jaa ne nähdäksesi rakennustyypit. Vertaile rakentamista ja tappioita yhdessä selittääksesi, miksi lukumäärä nousi tai laski.
+[stat buildings summary]
+Laske valmiit rakennukset tyypin mukaan
+[stat construction details]
+Valmistuneet rakennustyöt: uudet rakennukset, päivitykset ja korjaukset. Korjaus tai päivitys voi kasvattaa tätä lukua lisäämättä rakennusta. Vertaa sitä valmiiden rakennusten määrään.
+[stat construction summary]
+Seuraa valmiita rakennusprojekteja
+[stat buildings lost details]
+Vihollisten tuhoamat tai siirtokunnan itsensä purkamat rakennukset. Vertaa tappioita kärsittyihin vahinkoihin ja uudisrakennuksiin nähdäksesi, oliko siirtokunta hyökkäyksen kohteena vai uudelleenrakennuksessa.
+[stat buildings lost summary]
+Kreivi tuhosi ja purki rakennuksia
+[stat blocked buildings details]
+Rakennukset, joiden sisäänkäynnit oli tukittu, jotta yksiköt eivät päässeet sisään tai ulos. Tarkista sisäänkäyntien ympärillä olevat seinät, resurssit tai ahtaat rakenteet, kun tämä luku nousee.
+[stat blocked buildings summary]
+Etsi rakennuksia, joiden sisäänkäynnit on estetty
+[stat attack details]
+Yhdyskunnan sotureiden yhdistetyn taisteluvoiman pisteytys: kuinka kovaa ja kuinka nopeasti he iskivät. Vertaa tätä soturien lukumäärään arvioidaksesi koulutuksen osuutta.
+[stat attack summary]
+Arvioi sotureiden yhteenlaskettu vahvuus
+[stat defence details]
+Yhdyskunnan puolustustornien yhdistetyn tulivoiman pisteet. Tarkista myös kartta, sillä jopa voimakkaat tornit voivat jättää joitakin yhdyskunnan lähestymisreittejä paljastamatta.
+[stat defence summary]
+Arvioi yhdistetty tornin lujuus
+[stat hit points details]
+Yhdyskunnan kaikkien yksiköiden ja rakennusten yhteenlaskettu osumapistemäärä. Kasvu voi nostaa tätä kokonaismäärää jopa taistelun aikana, joten vertaa sitä saatuun vahinkoon.
+[stat hit points summary]
+Mittaa yhdyskunnan kokonaisterveyttä
+[stat damage dealt details]
+Yhdyskunnan vihollisen yksiköille ja rakennuksille aiheuttamat vahingot. Jaa se nähdäksesi soturit, magian ja tornit. Vertaile lähteitä nähdäksesi, mitkä vaikuttivat eniten taistelun aikana.
+[stat damage dealt summary]
+Mittaa vihollisille aiheutunutta vahinkoa
+[stat damage taken details]
+Vihollisten siirtokunnan yksiköille ja rakennuksille aiheuttama vahinko. Vertaa ajoitusta taisteluissa kuolemiin, paranemiseen ja rakennusten tappioihin nähdäksesi, millä hyökkäyksillä oli pysyviä vaikutuksia.
+[stat damage taken summary]
+Mittaa yhdyskunnan kärsimät vahingot
+[stat damage traded details]
+Aiheutettu vahinko miinus otettu vahinko. Yli nollan siirtokunta voitti taisteluitaan. Tarkista myös tappiot, koska vaurioita voidaan korjata tai parantaa taistelun jälkeen.
+[stat damage traded summary]
+Vertaa aiheutettua ja saatua vahinkoa
+[stat combat deaths details]
+Viholliset tappoivat tämän siirtokunnan yksiköitä. Jaa se nähdäksesi työläiset, tutkimusmatkailijat ja soturit erikseen. Käytä erittelyä nähdäksesi, ulottuivatko taistelut rintaman takana oleviin työläisiin.
+[stat combat deaths summary]
+Laske taistelussa kaatuneet yksiköt
+[stat accuracy details]
+Yhdyskunnan tornien ja tutkimusmatkailijoiden ampumien laukausten osuus, jotka osuivat kohteeseensa. Vertaa tätä aiheutettuun vahinkoon arvioidaksesi osumien tehokkuutta taistelussa.
+[stat accuracy summary]
+Tarkista kuinka usein etähyökkäykset osuvat
+[stat training details]
+Yksiköiden vierailut kouluissa, kasarmeilla, raviradoilla ja uima-altailla taidon oppimiseksi. Vertaa tätä saatuihin taitoihin nähdäksesi, kuinka paljon koulutus paransi yhdyskunnan yksiköitä.
+[stat training summary]
+Laske vierailut koulutusrakennuksissa
+[stat skills details]
+Yhdyskunnan yksiköiden koulutuksen kautta saavuttamat taitotasot. Vertaa syntymiin ja kuolemiin nähdäksesi, saivatko uudet rekrytit kokemusta riittävän nopeasti korvatakseen koulutetut yksiköt.
+[stat skills summary]
+Laske saavutetut taitotasot
+[stat growth nearby summary]
+Mittaa resurssien kasvua rakennusten lähellä
+[stat growth map summary]
+Mittaa resurssien kasvua kartalla
+[stat stranded details]
+Yksiköt ovat laatikoituja ilman vapaata neliötä, jolle astua. Etsi tukkeutuneita uloskäyntejä tai muurien ympäröimiä tiloja ja kasvavia resursseja, kun yksiköiden määrä alkaa nousta.
+[stat stranded summary]
+Etsi esteiden taakse jääneitä yksiköitä
+[stat cleared details]
+Työntekijöiden poistamat resurssit alueiden raivauksessa tilan tekemiseksi. Vertaa ajoitusta rakennustöiden ajoitukseen nähdäksesi, milloin työntekijät avasivat tilaa uusille rakennuksille tai raivasivat reittejä esteiden läpi.
+[stat cleared summary]
+Laske tyhjentämällä poistetut resurssit
+[stat win probability summary]
+Arvioi allianssin voittomahdollisuudet
+[stat prestige details]
+Yhdyskunnan arvovalta, joka ansaitaan ylimmän tason rakennuksista. Ottelu, jossa on arvovaltatavoite, päättyy, kun se saavutetaan. Tarkista jäljellä oleva vaatimus ja johto kilpaileviin yhdyskuntiin nähden.
+[stat prestige summary]
+Seuraa rakennusten ansaitsemaa arvovaltaa
+[stat prestige needed summary]
+Voittoon tarvitaan vielä arvovaltatarkistus
+[stat prestige lead summary]
+Vertaa arvovaltaa lähimpään kilpailijaan
+[stat school levels summary]
+Ratakoulun rakentaminen ja päivitykset
+[stat worker time summary]
+Katso, miten työntekijät viettävät aikaansa
+[stat idle workers summary]
+Mittaa työntekijöiden käyttämää aikaa
+[stat work by job summary]
+Vertaile työntekijöiden määrityksiä rakennuksen mukaan
+[stat haul distance details]
+Kuinka kaukana sadonkorjuutyöntekijä keskimäärin oli toimittamastaan rakennuksesta, karttaruuduissa suorassa linjassa. Pidemmät matkat jättävät vähemmän aikaa sadonkorjuulle.
+[stat haul distance summary]
+Mittaa etäisyys kokoontumispaikkoihin
+[stat hauling summary]
+Katso, mihin toimitusaika kuluu
+[stat eating time summary]
+Mittaa aterioiden etsimiseen käytettyä työaikaa
+[stat inn distance summary]
+Mittaa kuinka pitkälle nälkäiset työntekijät matkustavat
+[stat warriors summary]
+Laske soturit ja paikanna heidän asemansa
+[stat warrior level summary]
+Vertaa keskimääräisen soturin hyökkäyskoulutusta
+[stat warrior duties summary]
+Tarkista, mitkä soturit ovat käytettävissä
+[stat intruders details]
+Kuinka monta vihollisen soturia oli 16 ruudun säteellä siirtokunnan rakennuksista? Jos kaksi siirtokuntaa on lähellä toisiaan, kumpikin laskee toistensa puolustajat. Tarkista lähialue ennen hyökkäyksen olettamista.
+[stat intruders summary]
+Laske vihollisen soturit lähellä kotia
+[stat home defence summary]
+Vertaa soturin voimaa lähellä kotia
+[stat combat death places summary]
+Paikanna tappiot suhteessa kuhunkin yhdyskuntaan
+[stat ground movement details]
+Elävät maayksiköt likimääräisen nopeussuhteen mukaan. 'Uinti 2x' tarkoittaa kaksi kertaa nopeampaa uintia kuin juoksua. Lentävät ja liikkumattomat yksiköt on suljettu pois. Käytä tätä arvioidaksesi uintiharjoittelun arvoa kartoilla, joissa on vettä.
+[stat ground movement summary]
+Vertaa uinti- ja juoksunopeuksia
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Repeämämaa tarvitsee kartan, jonka lyhyempi sivu on vähintään 256 ruutua.
+[settings Tooltips]
+Työkaluvihjeet
+[settings Normal]
+Normaali (1,2 s)
+[settings Delayed]
+Viivästetty (2,5 s)
+[settings Manual only]
+Vain pyydettäessä
+[library Hold click for more info]
+Saat lisätietoja pitämällä hiiren painiketta pohjassa
+[help setting display.tooltips summary]
+Valitse milloin ohje näytetään
+[help setting display.tooltips details]
+Saat lisätietoja pitämällä hiiren painiketta pohjassa (F1)

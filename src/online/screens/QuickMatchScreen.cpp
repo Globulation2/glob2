@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "ui/Help.h"
 #include "ui/ApiErrorText.h"
 #include "QuickMatchScreen.h"
 
@@ -296,6 +297,7 @@ Element QuickMatchScreen::queueCard(const Online::QueueInfo &queue, const Presen
 {
 	const UIIcon glyph = queue.mode == "2v2" ? UIIcon::Users : queue.rated ? UIIcon::Bolt : UIIcon::Robot;
 	ButtonOptions findOptions;
+	Glob2UI::setHelp(findOptions, "find");
 	findOptions.enabled = enabled;
 	findOptions.primary = enabled && queue.rated;
 	auto content = column({row({icon(uiIcon(glyph), {20}), expanded(label(queueTitle(queue), {FontRole::Heading}))},
@@ -375,6 +377,7 @@ Element QuickMatchScreen::searchPanel(const Presentation &p, bool phone)
 						  [this](bool value) { setAllowAi(value); }, bool(queue.aiBackfillSeconds));
 	// Escape is Back (the search keeps running); cancelling is this button only.
 	ButtonOptions cancelOptions;
+	Glob2UI::setHelp(cancelOptions, "stop search");
 	auto cancel = button("qm/cancel", phone ? tr("[qm cancel]") : tr("[qm cancel search]"),
 						 [this] { cancelSearch(); }, cancelOptions);
 
@@ -487,6 +490,7 @@ Element QuickMatchScreen::build(const Presentation &p)
 			for (const auto &queue : queues)
 			{
 				ButtonOptions options;
+				Glob2UI::setHelp(options, "find");
 				options.primary = queue.rated;
 				rows.push_back(row({expanded(column({label(queueTitle(queue)), caption(queueDetail(queue))}, {p.pt(2)})),
 									button("qm/queue/" + queue.id + "/find", tr("[qm find match]"),
@@ -512,7 +516,7 @@ Element QuickMatchScreen::build(const Presentation &p)
 		// The account chip, as on the hub: it opens sign-in or the account menu there.
 		ButtonOptions chip;
 		chip.icon = uiIcon(UIIcon::Player);
-		chip.tooltip = tr("[hub account menu]");
+		Glob2UI::setHelp(chip, "account");
 		panel.headerRight = button("qm/account", account, [this] { openAccount(); }, chip);
 	}
 	panel.body = scroll("qm/body", column(std::move(body), {p.pt(10)}));
@@ -776,12 +780,14 @@ Element MatchFoundScreen::build(const Presentation &p)
 		const auto remaining = model.acceptInMs().value_or(0);
 		const bool accepted = model.answer().value_or(false);
 		ButtonOptions acceptOptions;
+		Glob2UI::setHelp(acceptOptions, "accept");
 		acceptOptions.primary = true;
 		acceptOptions.selected = accepted;
 		acceptOptions.enabled = !model.answer().has_value();
 		acceptOptions.shortcut = SDLK_RETURN;
 		acceptOptions.icon = uiIcon(UIIcon::Check);
 		ButtonOptions declineOptions;
+		Glob2UI::setHelp(declineOptions, "decline");
 		declineOptions.enabled = !model.answer().has_value();
 		auto acceptButton = button("found/accept", accepted ? tr("[qm accepted button]") : tr("[qm accept]"),
 								   [this] { accept(); }, acceptOptions);
@@ -806,6 +812,7 @@ Element MatchFoundScreen::build(const Presentation &p)
 										 ? std::string(FormattableString(tr("[qm starting in %0]")).arg(int((remaining + 999) / 1000)))
 										 : tr("[qm preparing match]");
 		ButtonOptions cancelOptions;
+		Glob2UI::setHelp(cancelOptions, "cancel");
 		cancelOptions.shortcut = SDLK_ESCAPE;
 		bottom = row({expanded(label(starting, {FontRole::Body, true})),
 					  width(p.pt(phone ? 140 : 150), button("found/cancel", tr("[qm cancel]"), [this] { cancel(); }, cancelOptions))},

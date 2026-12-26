@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2007-2026 Bradley Arsenault
 // Copyright (C) 2001-2004 Stephane Magnenat & Luc-Olivier de Charrière
+#include "ui/Help.h"
+#include "BuildingPresentation.h"
 #include "SettingsScreen.h"
 #include "GlobalContainer.h"
 #include "BuildingType.h"
@@ -57,6 +59,7 @@ void SettingsScreen::buildBuildings()
                 FormattableString(tr("%0 · %1 Units")).arg(buildingName(shown)).arg(settings.buildingAssignment(fingerprint,shown)),
                 [this,i] {selectedBuilding=int(i);resetScroll();});
             form.back().buildingIcon=completed;
+            form.back().tooltip=Glob2UI::tooltip(buildingHelpTopic(type.key));
         }
         remember();
         return;
@@ -90,12 +93,12 @@ void SettingsScreen::buildBuildings()
         auto& title=add("",table?Kind::Info:Kind::Section,variantName(type));
         if(table) {title.columns=columns;title.column=0;}
         number("units."+type.key,table?"":tr("Units"),settings.buildingAssignment(fingerprint,type),0,type.semantics.assignmentLimit,
-            [this,i,fingerprint](int value) {globalContainer->settings.setBuildingAssignment(fingerprint,*globalContainer->buildingsTypes.get(i),value);commit();});
+            [this,i,fingerprint](int value) {globalContainer->settings.setBuildingAssignment(fingerprint,*globalContainer->buildingsTypes.get(i),value);commit();}, "assignment");
         if(table) {form.back().columns=columns;form.back().column=1;}
         if(buildingTab==3)
         {
             number("radius."+type.key,table?"":tr("Radius"),settings.buildingRadius(fingerprint,type),0,type.maxUnitStayRange,
-                [this,i,fingerprint](int value) {globalContainer->settings.setBuildingRadius(fingerprint,*globalContainer->buildingsTypes.get(i),value);commit();});
+                [this,i,fingerprint](int value) {globalContainer->settings.setBuildingRadius(fingerprint,*globalContainer->buildingsTypes.get(i),value);commit();}, "radius");
             if(table) {form.back().columns=columns;form.back().column=2;}
         }
     }
@@ -117,10 +120,10 @@ void SettingsScreen::buildBuildingDetail(int id)
             if(type.isBuildingSite) info(tr(type.semantics.placeable ? "Construction" : "Upgrades"));
             else info(tr("Completed"));
             number("units."+type.key,tr("Units"),settings.buildingAssignment(fingerprint,type),0,type.semantics.assignmentLimit,
-                [this,id,fingerprint](int value) {globalContainer->settings.setBuildingAssignment(fingerprint,*globalContainer->buildingsTypes.get(id),value);commit();});
+                [this,id,fingerprint](int value) {globalContainer->settings.setBuildingAssignment(fingerprint,*globalContainer->buildingsTypes.get(id),value);commit();}, "assignment");
             if(attracts(type) && type.semantics.placeable)
                 number("radius."+type.key,tr("Radius"),settings.buildingRadius(fingerprint,type),0,type.maxUnitStayRange,
-                    [this,id,fingerprint](int value) {globalContainer->settings.setBuildingRadius(fingerprint,*globalContainer->buildingsTypes.get(id),value);commit();});
+                    [this,id,fingerprint](int value) {globalContainer->settings.setBuildingRadius(fingerprint,*globalContainer->buildingsTypes.get(id),value);commit();}, "radius");
         }
         id=type.nextLevel;
     }

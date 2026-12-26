@@ -10,6 +10,7 @@
 #include "ThumbSide.h"
 #include "BrushCoverage.h"
 #include <map>
+#include <utility>
 #include <set>
 #include "GameGUI.h"
 #include "GameGUIDialog.h"
@@ -518,6 +519,7 @@ GAGGUI::ui::UIDialog *GameGUITouch::activeDialog() const
 
 void GameGUITouch::cancel(bool preservePreview)
 {
+	helpTarget.clear();
 	if (placement)
 	{
 		gui.clearSelection();
@@ -584,6 +586,8 @@ int GameGUITouch::interfaceRegion(ViewPoint point) const
 			return 8;
 		if (speedRect().contains(point))
 			return 49;
+		for (auto cell : hudLayout(layout()).cells)
+			if (cell.contains(point)) return 50;
 		const auto navigation = layout();
 		if (navigation.tablet && navigation.rail.contains(point))
 		{
@@ -876,6 +880,28 @@ bool GameGUITouch::process(SDL_Event &event)
 	const ViewPoint pointerPoint{event.tfinger.x * globalContainer->gfx->getW(),
 								 event.tfinger.y * globalContainer->gfx->getH()};
 	const bool blocked = usesHUD() && inputBlocked(pointerPoint);
+	if (event.type == SDL_EVENT_FINGER_DOWN)
+	{
+		helpTarget.clear();
+		if (usesHUD() && !blocked && !activeDialog() && !ignoreTouchSequence && fingers.empty() &&
+			!placement && !allocation && gui.inputState.hasFocus())
+		{
+			const auto key = pointerControlKey(pointerPoint);
+			// The minimap, brush detents and allocation dials own sustained touches.
+			if (!key.empty() && key != "touch/minimap" && key != "touch/peek/backdrop" &&
+				!key.starts_with("touch/brush/shape/") && !key.ends_with("/scroll") &&
+				!(key.starts_with("touch/building/") && usesDial()))
+			{
+				helpTarget = key;
+				helpOrigin = pointerPoint;
+				helpStarted = SDL_GetTicks();
+			}
+		}
+	}
+	else if (event.type == SDL_EVENT_FINGER_UP || blocked ||
+			 std::hypot(pointerPoint.x - helpOrigin.x, pointerPoint.y - helpOrigin.y) >=
+				 TouchInput::slop * globalContainer->gfx->logicalUnitsPerPoint())
+		helpTarget.clear();
 	const GAGGUI::ui::Point pixel{int(pointerPoint.x), int(pointerPoint.y)};
 	// Keep a captured header pull when it enters its own statistics body.
 	// The header and body hosts must still permit it: popups, modals and
@@ -888,7 +914,10 @@ bool GameGUITouch::process(SDL_Event &event)
 	if (usesHUD() && ((blocked && !ownStatisticsBody) ||
 		(event.type == SDL_EVENT_FINGER_DOWN && !pointerControlAllowed(pointerPoint))))
 	{
+		// A disabled control can explain itself without accepting an action.
+		auto disabledHelp = blocked ? std::string{} : helpTarget;
 		cancel();
+		helpTarget = std::move(disabledHelp);
 		if (event.type != SDL_EVENT_FINGER_UP)
 		{
 			fingers.emplace_back(event.tfinger.touchID, event.tfinger.fingerID);
@@ -1707,6 +1736,22 @@ void GameGUITouch::select(ViewPoint point)
 	}
 }
 
+void GameGUITouch::checkHelpHold()
+{
+	if (helpTarget.empty() || SDL_GetTicks() - helpStarted < 600) return;
+	const auto key = std::exchange(helpTarget, {});
+	if (activeDialog() || inputBlocked(helpOrigin) || pointerControlKey(helpOrigin) != key ||
+		(placement && placement->dragging) || allocation || fingers.size() > 1) return;
+	// Retire the pending tap without cancelling the selected tool or closing the inspector.
+	gesture.cancel();
+	fingers.clear();
+	ignoreTouchSequence = false;
+	placement.reset();
+	gui.hudHelp = {};
+	gui.hudHelp.key = key;
+	gui.hudHelp.open = true;
+}
+
 void GameGUITouch::prepareDraw()
 {
 	if (!active())
@@ -1717,6 +1762,7 @@ void GameGUITouch::prepareDraw()
 	if (readOnlyPanelShown && gui.selectionMode == GameGUI::NO_SELECTION)
 		dismissMapPanels();
 	readOnlyPanelShown = inspectingReadOnly();
+	checkHelpHold();
 	advancePlacement();
 	advanceFlagDrag();
 	if (deferredStroke &&

@@ -7380,5 +7380,1285 @@ Terra del Rift
 Mida de la placa
 [Glacier width]
 Amplada de la glacera
+[library More info]
+Més informació
+[library Selected unit]
+Unitat seleccionada
+[help building inn summary]
+Alimenta les unitats afamades a la despensa
+[help building inn details]
+Els treballadors hi porten blat per preparar els àpats. Construeix les despenses prop dels llocs de feina més concorreguts perquè les unitats afamades caminin menys. Si la despensa continua buida, comprova els treballadors assignats i el blat que hi ha a prop.
+[help building swarm summary]
+Crea unitats noves a la granja
+[help building swarm details]
+Els treballadors porten menjar a la granja per criar treballadors, exploradors i guerrers. Ajusta les proporcions de producció per afavorir un tipus d’unitat. A mesura que la colònia creixi, reserva prou blat per a les despenses.
+[help building hospital summary]
+Cura les unitats ferides d'un hospital
+[help building hospital details]
+Les unitats ferides viatgen aquí per recuperar-se abans de tornar al servei. Col·loca els hospitals a l'abast dels combats i mantén les seves entrades netes perquè els guerrers ferits puguin entrar.
+[help building racetrack summary]
+Entrena les unitats per córrer més ràpid
+[help building racetrack details]
+Les unitats s'entrenen aquí per moure's més ràpid per terra. Els treballadors més ràpids dediquen menys temps a transportar subministraments pel mapa, sobretot quan els recursos són lluny dels edificis que els necessiten.
+[help building swimmingpool summary]
+Ensenyar a nedar a les unitats
+[help building swimmingpool details]
+Les unitats terrestres s'entrenen aquí per creuar l'aigua. Una millor natació obre rutes cap a illes i recursos distants. Assegureu-vos que les vostres unitats puguin arribar a la piscina per terra per començar l'entrenament.
+[help building barracks summary]
+Entrena guerrers per al combat
+[help building barracks details]
+Els guerrers visiten els quarters per millorar les seves habilitats de combat. L'entrenament els allunya temporalment del front, així que doneu temps als nous reclutes per entrenar-se abans d'enviar-los a la batalla.
+[help building school summary]
+Formar treballadors per construir i millorar
+[help building school details]
+Els treballadors estudien aquí per millorar les seves habilitats de construcció. Si una millora té materials però no treballadors qualificats, comproveu el nivell de la vostra escola i doneu temps als treballadors per formar-se.
+[help building defencetower summary]
+Dispara als enemics propers
+[help building defencetower details]
+Una torre ataca les unitats i edificis enemics que es troben a l'abast. Col·loca-la on els enemics s'acostin a la teva colònia i mantén els treballadors disponibles per reposar les seves municions durant un combat.
+[help building explorationflag summary]
+Enviar exploradors a explorar una zona
+[help building explorationflag details]
+Col·loca aquesta bandera on necessitis visió. Defineix quants exploradors vols atreure i fins on poden recórrer. Exigir un atac terrestre limita els límits als quals els exploradors poden respondre.
+[help building warflag summary]
+Reuneix els guerrers al voltant d'una bandera
+[help building warflag details]
+Col·loca una bandera de guerra a prop d'un edifici amenaçat o d'una posició enemiga. Tria quants guerrers vols atraure i ajusta el radi per concentrar-los o cobrir més terreny.
+[help building clearingflag summary]
+Esborra els recursos seleccionats al voltant d'una bandera
+[help building clearingflag details]
+Trieu quins recursos han de retirar els treballadors dins del radi de la bandera. Utilitzeu un radi petit a prop de subministraments valuosos perquè els treballadors netegin l'obra i deixin intactes els recursos propers.
+[help building stonewall summary]
+Bloqueja les rutes terrestres amb murs
+[help building stonewall details]
+Construeix un mur per redirigir les unitats terrestres o estrènyer l'accés a la teva colònia. Deixa espais lliures per als teus propis treballadors i comprova que les entrades dels edificis propers continuïn sent accessibles.
+[help building market summary]
+Intercanvi de béns amb altres colònies
+[help building market details]
+Els mercats permeten que les colònies intercanviïn fruita. Comproveu què té disponible la vostra colònia i què necessita abans d'intercanviar. Els materials que pot gestionar un mercat depenen de les regles de la partida.
+[help unit worker summary]
+Recollir subministraments i construir edificis
+[help unit worker details]
+Els treballadors trien les feines a partir de sol·licituds i indicadors d'edificis. Si hi ha una feina en espera, comproveu la ruta, l'habilitat requerida i les tasques concurrents abans de demanar a la granja més treballadors.
+[help unit warrior summary]
+Defensa el territori i ataca els enemics
+[help unit warrior details]
+Els guerrers lluiten contra els enemics propers i responen a les banderes de guerra. Comproveu l'entrenament d'atac i la salut abans d'enviar-los. Els guerrers ferits poden abandonar el front per buscar tractament.
+[help unit explorer summary]
+Explora el terreny des de l'aire
+[help unit explorer details]
+Els exploradors volen per sobre dels obstacles per descobrir el mapa. Col·loca una bandera d'exploració per mantenir-los a prop d'una zona concreta. Comprova les seves habilitats abans de sol·licitar exploradors amb atac terrestre.
+[help unit summary]
+Inspeccionar l'activitat actual d'una unitat
+[help unit details]
+Comproveu la salut, el menjar i la tasca actual de la unitat per veure per què ha deixat la feina. Les unitats trien les seves pròpies tasques en resposta a les sol·licituds de construcció i les banderes.
+[help resources summary]
+Comproveu el subministrament local restant
+[help resources details]
+Cada material indica quant queda i quant pot contenir la rajola. Un signe d'infinit significa que la recol·lecció no l'esgota. Comproveu els subministraments propers abans d'ampliar la producció.
+[help counter worker-count summary]
+Saldo i total de treballadors
+[help counter worker-count details]
+El primer número són els treballadors lliures menys els treballadors que encara es necessiten. Un número negatiu significa que hi ha llocs de treball en espera. El segon número compta tots els treballadors vius.
+[help counter explorer-count summary]
+Exploradors disponibles i totals
+[help counter explorer-count details]
+El primer número compta els exploradors disponibles. El segon inclou els exploradors ja assignats. Si no n'hi ha cap de lliure, reduïu les sol·licituds a altres banderes o augmenteu la producció d'exploradors en una granja.
+[help counter warrior-count summary]
+Guerrers disponibles i totals
+[help counter warrior-count details]
+El primer número compta els guerrers disponibles. El segon compta tots els guerrers vius. Comproveu les banderes de guerra existents i les unitats ferides abans de sol·licitar reforços per a un nou front.
+[help counter prestige summary]
+Seguiment del prestigi des d'edificis avançats
+[help counter prestige details]
+Els teus edificis més avançats guanyen prestigi. En una partida amb un objectiu de prestigi, compara la teva puntuació amb les altres colònies i comprova el requisit restant a Estadístiques.
+[help counter win-chance summary]
+Calcula les teves possibilitats de guanyar
+[help counter win-chance details]
+Aquest percentatge estima el resultat probable a partir de les estadístiques del partit enregistrades. El model no pot veure els vostres plans ni tots els avantatges tàctics. Observeu com canvia l'estimació a mesura que es desenvolupa el partit.
+[help counter converted-in summary]
+Compta les unitats que s'uneixen a la teva colònia
+[help counter converted-in details]
+Aquestes unitats van canviar de lleialtat a la teva colònia. Uns àpats millors poden atraure unitats d'altres colònies. Compara aquest recompte amb les sortides per veure si les conversions estan augmentant la teva població.
+[help counter converted-out summary]
+Compta les unitats que surten de la teva colònia
+[help counter converted-out details]
+Aquestes unitats han canviat a una altra colònia. Si les sortides continuen augmentant, comproveu si les vostres despenses tenen menjar, si les unitats hi poden arribar i quina fruita ofereixen altres colònies.
+[help counter converted-pair summary]
+Comparar unitats guanyades i perdudes
+[help counter converted-pair details]
+Els dos recomptes mostren unitats que s'uneixen i surten a través de la conversió. Uns àpats millors poden persuadir les unitats de canviar de bàndol. Reviseu les vostres despenses i el subministrament de fruita si les sortides superen les arribades.
+[help counter rate summary]
+Comprova els passos de simulació per segon
+[help counter rate details]
+Això mostra quants passos processa el joc cada segon. Si el ritme baixa, les unitats i la construcció progressen més lentament, fins i tot quan la pantalla encara es veu fluida.
+[help counter population summary]
+Compta totes les unitats habitables
+[help counter population details]
+Aquest total inclou treballadors, guerrers i exploradors. Compareu-lo amb el nombre que busca menjar per veure si les vostres despenses poden fer front a una colònia creixent.
+[help counter buildings summary]
+Compta els edificis de la teva colònia
+[help counter buildings details]
+Feu servir aquest total per fer un seguiment de la mida del vostre assentament. Obriu Estadístiques per obtenir un desglossament per tipus d'edifici i veure com la construcció i les pèrdues l'han canviat.
+[help counter food summary]
+Comparar les reserves d'aliments amb la capacitat
+[help counter food details]
+El primer número mostra els aliments emmagatzemats i el segon mostra quant en caben. Si les existències es mantenen baixes mentre les unitats passen gana, comproveu els subministraments de blat i les rutes de lliurament.
+[help counter hungry summary]
+Compta les unitats que necessiten menjar
+[help counter hungry details]
+Les unitats afamades abandonen les seves tasques per buscar menjar. Si aquest recompte es manté alt, comproveu si les vostres despenses són accessibles, teniu espai i rebeu prou blat.
+[help counter hurt summary]
+Comptar unitats que necessiten tractament
+[help counter hurt details]
+Les unitats ferides poden deixar les seves tasques per recuperar-se. Un augment del recompte durant el combat és un motiu per comprovar la capacitat de l'hospital i la ruta de tornada des del front.
+[help counter attack summary]
+Estima el poder de combat dels teus guerrers
+[help counter attack details]
+Aquesta puntuació combina la força i la rapidesa amb què ataquen els vostres guerrers. Compareu-la amb el nombre de guerrers per veure com l'entrenament contribueix a la força de combat de la vostra colònia.
+[help counter defence summary]
+Calcula la potència de foc de les teves torres
+[help counter defence details]
+Aquesta puntuació combina la potència de foc de les teves torres de defensa. Comprova també les seves posicions i municions, ja que fins i tot les torres fortes només poden protegir objectius dins del seu abast.
+[help speed summary]
+Canvia la velocitat de simulació
+[help speed details]
+Tria la velocitat amb què avança la partida. Redueix la velocitat per fer diverses ordres durant una baralla o accelera mentre els treballadors construeixen. Les velocitats més ràpides deixen menys temps per reaccionar.
+[help menu summary]
+Obre el menú de coincidències
+[help menu details]
+Torna a jugar, canvia la configuració o surt de la partida des d'aquí. Les opcions disponibles depenen de si jugues localment, en línia o mires una repetició.
+[help objectives summary]
+Reviseu els objectius de l'escenari
+[help objectives details]
+Revisa què et demana que aconsegueixis a l'escenari. Si el següent pas no està clar, compara els objectius amb les darreres instruccions i comprova quins objectius queden inacabats.
+[help alliance summary]
+Revisar els aliats i la informació compartida
+[help alliance details]
+Comproveu la vostra relació amb altres equips i quina informació compartiu. Reviseu la configuració de la visió i del xat abans de coordinar un atac o compartir detalls sobre la vostra colònia.
+[help buildings summary]
+Trieu un edifici per col·locar-hi
+[help buildings details]
+Selecciona un edifici i després tria un punt net al mapa. Comprova els recursos propers i deixa una ruta perquè els treballadors puguin arribar al lloc amb materials.
+[help flags summary]
+Unitats dirigides i zones de marcatge
+[help flags details]
+Col·loca banderes per dibuixar unitats a una ubicació o pinta zones per guiar el seu comportament. Selecciona una bandera existent per canviar-ne les assignacions i l'abast.
+[help statistics summary]
+Comparar les estadístiques de les colònies al llarg del temps
+[help statistics details]
+Trieu una mesura per veure com ha canviat la vostra colònia. Compareu tendències relacionades, com ara la població i el subministrament d'aliments, per esbrinar quan va començar l'escassetat.
+[help graphs summary]
+Veure tendències i superposicions de mapes
+[help graphs details]
+Inspecciona com està la colònia i activa una superposició de mapa per localitzar problemes. Per exemple, utilitza la superposició de fam per trobar unitats lluny del menjar.
+[help tools summary]
+Eines i estadístiques de mapes oberts
+[help tools details]
+Trieu una superposició per ressaltar problemes, inspeccionar estadístiques de la colònia o revisar missatges. Mantingueu premut el minimapa per ampliar-lo quan necessiteu una vista més àmplia de l'acció.
+[help event summary]
+Troba aquest esdeveniment al mapa
+[help event details]
+Selecciona una notificació per moure la càmera a la ubicació de l'esdeveniment. Els esdeveniments repetits poden aparèixer junts, així que comprova el recompte quan arriben diverses alertes alhora.
+[help minimap summary]
+Mou la càmera pel mapa
+[help minimap details]
+Selecciona una ubicació al minimap per veure-hi. Fes servir la vista general per anar entre la teva colònia i les unitats distants sense haver d'arrossegar per tot el mapa.
+[help zoom summary]
+Canviar l'escala del mapa
+[help zoom details]
+Allunya la imatge per seguir el moviment en diversos fronts. Acosta la imatge per inspeccionar l'entrada d'un edifici ple de gent o col·loca una bandera amb precisió entre les unitats i els recursos propers.
+[help fit summary]
+Canvia entre la vista general i la mida real
+[help fit details]
+Ajusta tot el mapa a l'espai disponible per veure les colònies distants juntes. Torna a l'escala normal per inspeccionar edificis i unitats individuals.
+[help workers summary]
+Estableix el nombre d'unitats sol·licitat
+[help workers details]
+Ajusteu quantes unitats haurien de treballar aquí. El recompte assignat pot ser inferior mentre les unitats estiguin ocupades, viatjant o no estiguin disponibles. Reduïu l'objectiu per alliberar unitats per a altres tasques.
+[help priority summary]
+Trieu quines feines aconsegueixen treballadors primer
+[help priority details]
+Una prioritat més alta dóna preferència a aquest edifici quan diverses feines competeixen pels treballadors. Augmenta-la per a subministraments o obres urgents i després baixa-la un cop passada l'escassetat.
+[help range summary]
+Defineix el radi de treball de la bandera
+[help range details]
+El radi limita la distància que les unitats assignades poden desplaçar-se des de la bandera. Reduïu-lo per concentrar el treball al voltant d'un punt o amplieu-lo per cobrir objectius propers.
+[help production summary]
+Ajusta la combinació de noves unitats
+[help production details]
+Cada número és una part de la producció de la granja. Donar treballadors el doble del pes dels guerrers afavoreix dos treballadors per cada guerrer. Estableix una part a zero per excloure aquest tipus.
+[help clear summary]
+Trieu quins recursos voleu eliminar
+[help clear details]
+Els treballadors assignats a aquesta bandera retiren els materials seleccionats dins del seu radi. Deixeu els materials valuosos sense marcar si només necessiteu superar un tipus d'obstacle.
+[help level summary]
+Requereix un nivell mínim de formació
+[help level details]
+Només les unitats amb almenys aquest nivell d'entrenament poden respondre a la bandera. Reduïu el requisit si massa poques qualificades o entreneu més unitats abans d'aixecar-lo.
+[help bombing summary]
+Trieu quins exploradors poden respondre
+[help bombing details]
+Permeteu que qualsevol explorador faci exploració o que hi hagi exploradors capaços d'atacar objectius terrestres. Si la bandera no atrau ningú, comproveu si algun explorador disponible compleix el requisit.
+[help construction summary]
+Gestionar reparacions i millores
+[help construction details]
+Reparar danys o millorar un edifici quan l'acció estigui disponible. Comprovar l'espai circumdant, les habilitats dels treballadors i els subministraments si la feina s'atura. Una cancel·lació finalitza el projecte actual.
+[help destroy summary]
+Gestiona l'eliminació d'aquesta estructura
+[help destroy details]
+La demolició elimina aquest edifici o bandera i allibera les unitats que li han estat assignades. Primer comproveu què en depèn. Mentre la demolició està pendent, l'acció de cancel·lació atura la demolició.
+[help cancel summary]
+Cancel·la l'acció pendent
+[help cancel details]
+Descarta aquesta opció pendent i torna als controls anteriors. Pots revisar el mapa o ajustar el teu pla abans de tornar a iniciar la mateixa acció.
+[help confirm summary]
+Col·loca la vista prèvia al mapa
+[help confirm details]
+Comproveu la posició i la petjada de la vista prèvia abans de confirmar. Si la col·locació està bloquejada, moveu-la a terreny lliure i deixeu espai perquè les unitats s'hi puguin acostar.
+[help placement summary]
+Trieu on construir
+[help placement details]
+Mou la vista prèvia sobre terreny lliure per comprovar on encaixarà l'estructura. Deixa les rutes cap als recursos i els edificis propers abans de comprometre't amb la ubicació.
+[help zone 0 summary]
+Les unitats terrestres de marcatge haurien d'evitar
+[help zone 0 details]
+Pinta terreny prohibit a través d'una ruta perillosa o una zona que vulguis mantenir neta. Deixa un camí al voltant perquè els treballadors puguin arribar als subministraments.
+[help zone 1 summary]
+Marca el territori perquè els guerrers el guardin
+[help zone 1 details]
+Pinta els enfocaments que vols que els guerrers protegeixin. Comença amb entrades i rutes transitades prop de la teva colònia i després ajusta la zona a mesura que el teu assentament creixi.
+[help zone 2 summary]
+Marcar recursos per a la neteja
+[help zone 2 details]
+Pinta sobre els recursos que bloquegen un camí o una obra. Els treballadors netegen la zona marcada, així que mantén el pinzell allunyat dels materials que vols conservar.
+[help zone 3 summary]
+Marcar el terreny per al conreu
+[help zone 3 details]
+Pinta la zona on vols que els treballadors conreïn. Mantén-la a prop de la colònia i deixa rutes clares cap als edificis veïns perquè els treballadors hi puguin arribar.
+[help brush summary]
+Ajusta la manera com pintes el territori
+[help brush details]
+Trieu una mida de pinzell i pinteu o esborreu marques arrossegant el cursor sobre el mapa. Feu servir un pinzell petit a prop de les entrades per mantenir obertes les rutes importants.
+[help pan summary]
+Mou el mapa mentre pintes
+[help pan details]
+Activeu el mode panoràmic per arrossegar el mapa sense canviar l'àrea marcada. Torneu-lo a desactivar quan la següent part del límit estigui a la vista.
+[help undo summary]
+Inverteix l'última pinzellada
+[help undo details]
+Desfés el traç més recent si ha creuat un límit o ha cobrit massa terreny. Prova un pinzell més petit quan tornis a pintar a prop d'edificis o camins.
+[help done summary]
+Acabeu de marcar aquesta zona
+[help done details]
+Deixa el pinzell i torna a la paleta. Les marques que has pintat romanen al mapa. Selecciona de nou l'eina d'àrea per ampliar-les o esborrar-les.
+[help normal summary]
+Amaga la superposició del mapa actiu
+[help normal details]
+Torna als colors habituals del mapa després de comprovar un problema. Amagar la superposició manté les ordres al seu lloc i fa que els colors del terreny i de les unitats siguin més fàcils de veure.
+[help starving summary]
+Localitza unitats famolenques al mapa
+[help starving details]
+Busca grups d'unitats famolenques. Si la mateixa zona roman marcada, comprova les rutes cap a les despenses més properes, el menjar que tenen en estoc i l'espai disponible.
+[help damaged summary]
+Localitza les unitats ferides al mapa
+[help damaged details]
+Busca grups d'unitats ferides al voltant d'una baralla. Comprova si poden arribar a un hospital i si es necessita més capacitat de tractament a prop d'aquella part del mapa.
+[help defense summary]
+Inspeccioneu la cobertura defensiva local
+[help defense details]
+Destaca les zones defensades per buscar buits al voltant de la teva colònia. Compara la cobertura amb els camins que poden prendre els enemics abans de decidir on construir una altra torre.
+[help fertility summary]
+Troba terreny fèrtil al mapa
+[help fertility details]
+Utilitzeu l'ombrejat per comparar les condicions de creixement al mapa. Comproveu els recursos propers i la distància que han de recórrer els treballadors abans de decidir on expandir la vostra colònia.
+[help bars summary]
+Mostrar salut i reserves d'aliments
+[help bars details]
+Mostra barres al costat de les unitats per detectar lesions i gana mentre segueixes l'acció. Amaga-les de nou quan els grups concorreguts dificultin la visió del terreny subjacent.
+[help history summary]
+Llegeix els missatges anteriors del partit
+[help history details]
+Revisa les notificacions del xat i del joc que t'has perdut mentre buscaves en altres llocs. Consulta les entrades més recents per a sol·licituds d'aliats o alertes sobre esdeveniments a la teva colònia.
+[help mark summary]
+Assenyala una ubicació als aliats
+[help mark details]
+Trieu un punt del mapa per cridar-hi l'atenció dels vostres aliats. Feu servir el xat per explicar si necessiteu reforços o si heu detectat una amenaça.
+[help chat summary]
+Escriu un missatge als altres jugadors
+[help chat details]
+Obre el camp de missatges per coordinar-te amb altres jugadors. Comprova qui pot rebre els teus missatges abans de compartir un punt de reunió o detalls sobre la teva colònia.
+[help replay play summary]
+Reprendre la reproducció normal
+[help replay play details]
+Continua mirant el partit enregistrat a velocitat normal. Segueix l'acció tal com va succeir i torna a fer una pausa quan vulguis inspeccionar una decisió en particular.
+[help replay pause summary]
+Pausa la partida enregistrada
+[help replay pause details]
+Atura la reproducció en el moment actual per poder inspeccionar posicions o comparar equips. Fes servir Reprodueix quan estiguis a punt per tornar a seguir l'acció.
+[help replay fast-forward summary]
+Mira la repetició més ràpid
+[help replay fast-forward details]
+Recorre ràpidament els trams tranquils de la gravació per arribar a una batalla o expansió. Torna a la reproducció normal quan vulguis seguir els moviments individuals de prop.
+[help progress summary]
+Consulta el progrés a través de la repetició
+[help progress details]
+Compara la posició actual amb la durada de la gravació. Fes servir els controls de reproducció per alentir els esdeveniments clau o per avançar més ràpidament pels trams tranquils.
+[help spectator summary]
+Tria què vols mirar
+[help spectator details]
+Selecciona un equip per seguir i decideix quines parts del mapa vols revelar. Canvia la visibilitat de les banderes i les zones per inspeccionar les ordres que hi ha darrere del moviment de les unitats.
+[help spectator fog summary]
+Mostra els límits de la visió
+[help spectator fog details]
+Activa la boira per veure on l'equip escollit té poca informació. Desactiva-la per obtenir una visió més àmplia dels moviments i les amenaces enemigues fora de la vista d'aquest equip.
+[help spectator vision summary]
+Combinar els camps de visió dels equips
+[help spectator vision details]
+Mostra què poden veure tots els equips junts. Torna a un sol equip per comprovar què sabia quan les seves unitats es van moure o un oponent es va acostar.
+[help spectator areas summary]
+Mostra les zones marcades al mapa
+[help spectator areas details]
+Revela ordres pintades per entendre per què les unitats eviten certes rutes o es concentren en netejar i protegir una zona. Amaga les marques per a una vista sense obstacles.
+[help spectator flags summary]
+Mostra banderes al mapa
+[help spectator flags details]
+Mostra banderes per veure cap a on els equips van dirigir les seves unitats. Amaga-les de nou per seguir el moviment a través d'una part concorreguda del mapa sense cobrir el terreny.
+[help team summary]
+Segueix la perspectiva d'aquest equip
+[help team details]
+Trieu la colònia la informació de la qual voleu inspeccionar. Amb la boira activada i la visió combinada desactivada, podeu seguir el partit utilitzant el camp de visió d'aquest equip.
+[help message summary]
+Instruccions d'escenari per ampliar o plegar
+[help message details]
+Obre el missatge complet per revisar les instruccions actuals. Plega'l quan necessitis més espai per veure el mapa mentre duu a terme la tasca.
+[help continue summary]
+Avança més enllà d'aquestes instruccions
+[help continue details]
+Acabeu de llegir el missatge actual abans de continuar. L'escenari pot avançar un cop el confirmeu, així que preneu-vos un moment per comprovar qualsevol ubicació o objectiu que esmenti.
+[help close summary]
+Tanca aquest panell
+[help close details]
+Torna al mapa després de revisar la informació que hi ha aquí. En tancar el panell, les ordres existents es mantenen, de manera que les unitats poden continuar amb les tasques que has assignat.
+[help custom summary]
+Configura una coincidència personalitzada
+[help custom details]
+Trieu un mapa, afegiu oponents i ajusteu les regles abans que comenci el joc. Comenceu amb un mapa petit i un sol oponent per provar una nova estratègia.
+[help campaign summary]
+Juga una sèrie de missions
+[help campaign details]
+Trieu una campanya i obriu una missió disponible per veure'n els objectius. Torneu aquí després d'una victòria per comprovar el vostre progrés i triar el següent repte.
+[help load summary]
+Reprendre una partida guardada
+[help load details]
+Trieu una coincidència desada per continuar des del moment en què es va enregistrar. Reviseu el mapa i el nom de la coincidència desada abans de carregar-la per tal de tornar a la colònia prevista.
+[help tutorial summary]
+Aprèn a gestionar una colònia
+[help tutorial details]
+Treballa amb lliçons guiades sobre com construir, alimentar unitats i donar ordres. Segueix l'objectiu actual al mapa i utilitza els consells de la lliçó sempre que et quedis encallat.
+[help online summary]
+Juga per Internet
+[help online details]
+Obre la sala d'espera en línia per trobar altres jugadors i unir-te a una partida. Consulta el mapa, els equips i les regles de la partida a la sala abans de marcar-te com a preparat.
+[help lan summary]
+Juga en una xarxa local
+[help lan details]
+Organitza una partida o uneix-te'n a una a la mateixa xarxa local. Si la partida d'un amic no apareix, comprova que tots dos dispositius estiguin connectats a la mateixa xarxa.
+[help settings summary]
+Ajusta el joc al teu dispositiu
+[help settings details]
+Canvieu el disseny, la mida del text, els gràfics, el so i els controls. Proveu una mida de text més gran per a etiquetes difícils de llegir o un disseny tàctil per a objectius més grans en una pantalla petita.
+[help editor summary]
+Crear o canviar un mapa
+[help editor details]
+Comença un mapa nou o obre'n un d'existent per donar forma al terreny, col·locar recursos i organitzar les posicions inicials. Desa una còpia separada abans d'experimentar amb un mapa preferit.
+[help credits summary]
+Coneix la gent que hi ha darrere de Globulation 2
+[help credits details]
+Navega pels crèdits de les persones que han contribuït al joc, des de la programació i el disseny fins a la música i les traduccions. Torna al menú principal quan acabis.
+[help quit summary]
+Tanca la Globulació 2
+[help quit details]
+Surt del joc quan hagis acabat de jugar. Per continuar una colònia anterior la propera vegada, obre la pantalla de càrrega i tria la partida desada que vols reprendre.
+[help report summary]
+Informa d'un problema amb el joc
+[help report details]
+Descriviu què va passar, què esperàveu i els passos que van portar al problema. Incloeu la disposició i el dispositiu que vau utilitzar si un control era difícil d'arribar.
+[help more summary]
+Troba opcions de menú addicionals
+[help more details]
+Obre la resta del menú principal per a més maneres de jugar, eines d'edició i enllaços de la comunitat. Torna a la primera pàgina per a les opcions de joc principals.
+[help save summary]
+Desa la partida actual
+[help save details]
+Guarda una còpia de la partida en aquest punt per poder tornar-hi més tard. Tria un nom diferent per mantenir disponible també una partida guardada anteriorment.
+[help load replay summary]
+Obrir una partida enregistrada
+[help load replay details]
+Trieu una repetició per veure com es desenvolupa el partit des del principi. Utilitzeu els controls de reproducció per fer una pausa en una decisió o avançar durant els períodes de silenci.
+[help options summary]
+Ajusta les opcions durant el joc
+[help options details]
+Obre les opcions de coincidència per canviar les preferències mentre jugues. Fes servir la pantalla de configuració completa per obtenir més opcions sobre gràfics, disseny i com controles el joc.
+[help telemetry summary]
+Inspecciona les decisions dels jugadors de l'ordinador
+[help telemetry details]
+Revisa la informació sobre el que fan els jugadors de l'ordinador. Compara les seves prioritats amb els edificis i les unitats del mapa per entendre per què han triat una acció en particular.
+[help hive summary]
+Donar ordres al comandant
+[help hive details]
+Descriviu una tasca per a la vostra colònia o reviseu les ordres permanents existents. Podeu pausar o cancel·lar les ordres permanents individualment i canviar les dreceres del comandant a Controls.
+[help pause summary]
+Pausa o reprèn l'acció
+[help pause details]
+Atura l'acció per revisar la situació o reprèn-la quan estiguis a punt. En una coincidència en xarxa, comprova les pauses disponibles abans de confiar en una pausa.
+[help restart summary]
+Torna a començar aquesta lliçó
+[help restart details]
+Torna al principi de la lliçó actual per repetir-ne les instruccions i practicar els passos de nou. Es perdrà el progrés de l'intent actual.
+[help leave summary]
+Abandona la partida actual
+[help leave details]
+Revisa la confirmació abans de marxar. Desa una partida local primer si vols continuar més tard. Altres jugadors poden continuar jugant després que surtis d'una partida en línia.
+[help return summary]
+Torna al mapa
+[help return details]
+Tanca el menú de la partida i torna a la partida o repetició actual. Comprova l'indicador de pausa si esperaves que el joc continués i no es mou res.
+[help share A summary]
+Estableix la teva aliança amb aquest equip
+[help share A details]
+Trieu si la vostra colònia tracta aquest equip com un aliat. Comproveu les intencions de l'altre equip abans de confiar en la cooperació i reviseu les opcions de visió i xat per separat.
+[help share V summary]
+Comparteix la visió del mapa amb aquest equip
+[help share V details]
+Permet que aquest equip vegi el que la teva colònia pot veure. La visió compartida ajuda a coordinar els atacs i la defensa, però també pot revelar les posicions de les teves unitats.
+[help share fV summary]
+Comparteix informació sobre aliments amb aquest equip
+[help share fV details]
+Deixa que aquest equip vegi les teves instal·lacions d'alimentació perquè les seves unitats puguin trobar llocs on menjar. Comprova el teu subministrament de blat abans de posar els àpats a disposició de més visitants.
+[help share mV summary]
+Comparteix informació de mercat amb aquest equip
+[help share mV details]
+Deixa que aquest equip vegi els teus mercats per ajudar-te a organitzar intercanvis. Comprova quins productes vols intercanviar i si els treballadors poden arribar als mercats implicats.
+[help share C summary]
+Inclou aquest equip al xat
+[help share C details]
+Trieu si aquest equip rep els vostres missatges. Reviseu els equips seleccionats abans d'enviar plans d'atac o demanar als aliats que defensin una ubicació concreta.
+[help setting graphics.artwork summary]
+Trieu el nivell de detall de l'obra d'art
+[help setting graphics.artwork details]
+Les il·lustracions de més alta resolució mostren més detalls quan feu zoom. Trieu il·lustracions originals per reduir la càrrega del dispositiu. El canvi s'aplicarà la propera vegada que obriu un joc o un editor.
+[help setting graphics.artwork.keep summary]
+Conserva l'obra d'art original
+[help setting graphics.artwork.keep details]
+Utilitza els sprites originals per a futures partides en comptes d'intentar obtenir més detalls automàticament. Tria aquesta opció si la partida s'ha tornat més fluida després de canviar a les il·lustracions originals.
+[help setting display.mode summary]
+Canvia entre finestra i pantalla completa
+[help setting display.mode details]
+Feu servir una finestra per mantenir visibles altres aplicacions o ompliu la pantalla per donar més espai al mapa. Ajusteu l'escala de la interfície per separat si els controls semblen massa petits.
+[help setting display.uiscale summary]
+Redimensiona tota la interfície
+[help setting display.uiscale details]
+Augmenta l'escala per facilitar la lectura i la selecció dels controls. Les escales més petites deixen més espai per al mapa. Fes servir la mida del text només per ampliar les lletres.
+[help setting graphics.skins summary]
+Mostra les aparences personalitzades de la colònia
+[help setting graphics.skins details]
+Mostra les aparences de colònia que els jugadors van triar per a les seves unitats i edificis. Desactiva aquesta opció al teu dispositiu per utilitzar les il·lustracions clàssiques i els colors de l'equip.
+[help setting graphics.clouds summary]
+Mostra els núvols sobre el mapa
+[help setting graphics.clouds details]
+Dibuixa núvols per sobre del terreny. Desactiva'ls per tenir una vista més clara de les unitats i els recursos petits. Les ombres dels núvols tenen la seva pròpia configuració si les vols conservar.
+[help setting graphics.shadows summary]
+Mostra les ombres dels núvols al terreny
+[help setting graphics.shadows details]
+Mostra taques d'ombra a terra mentre els núvols passen per sobre. Pots amagar aquestes ombres de forma independent si fan que els colors o les superposicions del mapa siguin més difícils de llegir.
+[help setting graphics.particles summary]
+Mostra els efectes del fum i dels edificis
+[help setting graphics.particles details]
+Mostra petits efectes com ara fum al voltant dels edificis. Desactiva'ls per reduir el desordre visual en grans assentaments o si la pantalla s'alenteix a prop d'edificis concorreguts.
+[help setting graphics.magic summary]
+Tria l'aspecte dels encanteris
+[help setting graphics.magic details]
+Els efectes complets animen la màgia durant el combat. Trieu efectes simples si l'animació distreu o fa que les batalles siguin més difícils de seguir. Encara podeu veure quan es produeix un encanteri.
+[help setting graphics.torus summary]
+Canvia automàticament a una vista de torus
+[help setting graphics.torus details]
+El mapa s'envolta per les vores. Aquesta vista ajuda a mostrar com es connecten els costats oposats a mesura que s'allunya. El renderitzador ha de ser compatible perquè l'elecció tingui efecte.
+[help setting display.menutheme summary]
+Canviar els colors del menú i del vestíbul
+[help setting display.menutheme details]
+Trieu els colors i el fons que s'utilitzaran als menús, a les sales multijugador i als resultats. Proveu un altre tema si les etiquetes es barregen amb el fons. Els diàlegs de coincidència tenen un tema separat.
+[help setting display.gametheme summary]
+Canviar de color durant el joc
+[help setting display.gametheme details]
+Trieu els colors que s'utilitzen per als diàlegs i els controls tàctils a les partides i a l'editor. Proveu un tema que destaqui del terreny on jugueu més sovint.
+[help setting graphics.panels summary]
+Trieu panells sòlids o translúcids
+[help setting graphics.panels details]
+Els panells translúcids permeten veure part del mapa que hi ha darrere dels controls. Trieu panells opacs si les unitats en moviment o el terreny amb patrons dificulten la lectura del text.
+[help setting display.textsize summary]
+Ampliar el text independentment del zoom del mapa
+[help setting display.textsize details]
+Augmenta la mida de les lletres a tota la interfície. El text més gran pot ocupar més línies, de manera que pot ser necessari desplaçar-se per alguns panells. El mapa es manté a la mateixa escala.
+[help setting display.presentation summary]
+Trieu el disseny de la interfície
+[help setting display.presentation details]
+Trieu un disseny adequat per a la vostra pantalla i mètode d'entrada. Els dissenys de telèfon mantenen les accions freqüents a l'abast del polze, mentre que les pantalles més grans poden deixar més controls visibles al costat del mapa.
+[help setting graphics.fps summary]
+Estableix la freqüència d'imatges objectiu
+[help setting graphics.fps details]
+Una freqüència d'imatges més alta pot fer que el desplaçament i l'animació siguin més suaus, però consumeixen més energia. Baixa l'objectiu per estalviar bateria. La velocitat del joc controla la rapidesa amb què avança la partida.
+[help setting graphics.paths summary]
+Canviar l'aspecte de les línies de camí
+[help setting graphics.paths details]
+Les línies contínues destaquen sobre un terreny concorregut. Les línies translúcides deixen més part del mapa visible a sota, cosa que pot ser útil quan moltes rutes creuen la mateixa zona.
+[help setting graphics.indicators summary]
+Suavitza les vores de les barres de progrés
+[help setting graphics.indicators details]
+Suavitza les vores mòbils a mesura que els indicadors s'omplen o s'acaben. Desactiva el suavitzat si prefereixes vores més dures quan comprovis diverses barres petites amb una resolució de pantalla baixa.
+[help setting graphics.animation summary]
+Animació d'obres d'art decoratives d'interfície
+[help setting graphics.animation details]
+Permet el moviment en elements decoratius com ara les il·lustracions de la victòria. Desactiva-ho per a una imatge fixa després d'un partit. La reducció del moviment també pot desactivar aquesta animació.
+[help setting graphics.zoomdetail summary]
+Adapta els detalls al zoom del mapa
+[help setting graphics.zoomdetail details]
+Simplifica les unitats, el terreny, les zones i els indicadors a mesura que allunyes la imatge per mantenir la vista general llegible. Torna a ampliar la imatge per veure les unitats individuals i els elements propers amb més claredat.
+[help setting graphics.unitmotion summary]
+Moviment suau entre els passos del joc
+[help setting graphics.unitmotion details]
+Dibuixa posicions intermèdies entre els passos de la simulació de manera que les unitats semblin que viatgen contínuament. Desactiva aquesta opció per veure el moviment en passos diferents o redueix la feina de dibuix en un dispositiu més lent.
+[help setting graphics.smoothfog summary]
+Canvis de visibilitat del mapa que s'esvaeixen
+[help setting graphics.smoothfog details]
+El terreny s'esvaeix gradualment a mesura que les unitats el revelen o el perden de vista. Desactiva aquesta opció per a un canvi visual immediat quan es mogui la vora del territori explorat.
+[help setting graphics.renderer summary]
+Trieu com el joc dibuixa els marcs
+[help setting graphics.renderer details]
+Seleccioneu un renderitzador compatible amb el vostre dispositiu. El canvi tindrà efecte després del següent fotograma complet, de manera que podreu comparar l'aspecte del mapa mentre la coincidència continua.
+[help setting display.zoomdrag summary]
+Zoom amb un sol dit
+[help setting display.zoomdrag details]
+Toqueu dues vegades el mapa i manteniu el dit premut al segon toc. Arrossegueu per canviar l'escala i, a continuació, aixequeu el dit quan la vista us sembli correcta.
+[help setting display.thumb summary]
+Mou els controls cap a la teva mà preferida
+[help setting display.thumb details]
+Trieu la cantonada inferior més propera al polze que feu servir per a les accions habituals. El disseny del telèfon agrupa els controls en aquest costat per reduir que calgui abastar la pantalla.
+[help setting audio.mute summary]
+Silenci de música i veus
+[help setting audio.mute details]
+Desactiva l'àudio del joc sense perdre els nivells de volum preferits. Desactiva el silenci per tornar a escoltar la mescla anterior o ajusta la música i la veu per separat.
+[help setting audio.set summary]
+Tria música per a cada partit
+[help setting audio.set details]
+Tria una banda sonora per escoltar-la mentre jugues. Tria una selecció aleatòria per variar entre les partides. Les opcions disponibles depenen dels conjunts de música que estiguin instal·lats.
+[help setting audio.music summary]
+Ajusta el volum de la música
+[help setting audio.music details]
+Puja o baixa la banda sonora independentment de les veus. Si els missatges són difícils de sentir durant una partida, baixa primer la música i comprova que l'àudio no estigui silenciat.
+[help setting audio.voice summary]
+Ajusta el volum de la veu
+[help setting audio.voice details]
+Defineix el volum de les veus en relació amb la banda sonora. Puja aquest nivell o baixa la música si és difícil sentir la parla mentre s'està jugant una partida.
+[help setting audio.library summary]
+Gestiona els conjunts de música disponibles
+[help setting audio.library details]
+Navega per les bandes sonores disponibles en aquest dispositiu, instal·la conjunts addicionals o importa música. Torna a la configuració de música per triar quin conjunt es reprodueix durant una partida.
+[help setting gameplay.gradientBackend summary]
+Trieu on s'executa la cerca de camins
+[help setting gameplay.gradientBackend details]
+Tria quin processador calcula els mapes que les unitats fan servir per trobar camins. La CPU assumeix les tasques no admeses. El canvi s’aplica al pas següent de la simulació.
+[help setting gameplay.gradientAlgorithm summary]
+Trieu com es calculen les rutes
+[help setting gameplay.gradientAlgorithm details]
+Trieu el mètode que s'utilitza per calcular les distàncies al mapa. Cada mètode produeix el mateix camp perquè les unitats el segueixin, tot i que el temps de càlcul pot variar segons el dispositiu.
+[help setting gameplay.speed summary]
+Trieu la velocitat de joc predeterminada
+[help setting gameplay.speed details]
+Defineix la rapidesa amb què avança el temps de simulació. Tria un ritme més lent mentre aprens els controls o un de més ràpid per escurçar les esperes per a la construcció i l'entrenament de les unitats.
+[help setting gameplay.autosave summary]
+Desa el teu progrés automàticament
+[help setting gameplay.autosave details]
+Guarda una còpia recent del joc guardant-lo aproximadament un cop per minut. Fes una còpia desada amb nom separat si vols tornar-hi a jugar en un moment concret més tard.
+[help setting player.name summary]
+Trieu el vostre nom de jugador visible
+[help setting player.name details]
+Introduïu el nom que haurien de veure els altres jugadors. Premeu Retorn o sortiu del camp per desar immediatament. Premeu Esc mentre editeu per restaurar el nom anterior.
+[help setting player.language summary]
+Trieu l'idioma de la interfície
+[help setting player.language details]
+Seleccioneu l'idioma que s'utilitzarà per als menús, els controls i l'ajuda durant tot el joc. Si encara falta una traducció, és possible que vegeu la redacció en anglès.
+[help setting controls.cursor summary]
+Utilitza el punter del ratolí del joc
+[help setting controls.cursor details]
+Mostra el cursor de Globulation 2 mentre es juga. Desactiva-ho si prefereixes el punter del sistema o et resulta més fàcil seguir el mapa.
+[help setting controls.wheel summary]
+Desplaça els menús amb la roda
+[help setting controls.wheel details]
+Activa el desplaçament amb la roda per a menús llargs i llistes de configuració. La roda continua fent zoom al mapa al joc i a l'editor independentment d'aquesta preferència.
+[help setting buildings.remember summary]
+Portar les opcions d'assignació entre jocs
+[help setting buildings.remember details]
+Recorda quantes unitats assignes als edificis entre partides. Desactiva aquesta opció si prefereixes començar de nou després de canviar les assignacions d'un mapa en particular.
+[help setting hive.enabled summary]
+Habilita les dreceres per a les ordres del comandant
+[help setting hive.enabled details]
+Feu servir dreceres de teclat per assignar una tasca al comandant o aturar-ne el treball sense obrir un menú. Reviseu les vinculacions a Controls si hi ha un conflicte amb una altra drecera.
+[help setting hive.supervision summary]
+Permetre seguiments de noves comandes
+[help setting hive.supervision details]
+Deixa que el comandant revisi les noves ordres permanents i en faci un seguiment quan sigui necessari. Els seguiments utilitzen crèdits. Les ordres ja instal·lades poden continuar executant-se sense més crèdits.
+[help setting mcp.enabled summary]
+Permet connexions al servidor MCP
+[help setting mcp.enabled details]
+Activa aquesta interfície quan vulguis que un client compatible interactuï amb el joc. Comprova la configuració de connexió i deixa-la desactivada quan no tinguis cap client per connectar-te.
+[help setting mcp.port summary]
+Establiu el port de connexió del servidor
+[help setting mcp.port details]
+Tria el port que farà servir el client MCP per connectar-se al joc. Fes servir el mateix número al client i tria un altre port si ja està ocupat.
+[help setting privacy.crashReports summary]
+Enviar informes d'error automàticament
+[help setting privacy.crashReports details]
+Trieu si voleu enviar un informe de diagnòstic automàticament després d'un error. Reviseu la informació de l'informe abans d'activar-ho si voleu saber quins detalls s'hi inclouen.
+[help assignment summary]
+Estableix la sol·licitud d'unitat inicial
+[help assignment details]
+Trieu el nombre d'unitats que hauria de sol·licitar un edifici nou o una bandera d'aquest tipus. Les obres de construcció i els edificis acabats poden tenir necessitats diferents, així que comproveu l'etapa seleccionada.
+[help radius summary]
+Estableix el radi inicial de la bandera
+[help radius details]
+Trieu fins a quin punt poden recórrer les unitats quan col·loqueu aquest tipus de bandera per primera vegada. Podeu ajustar una bandera individual durant el joc per adaptar-la al terreny.
+[help binding summary]
+Edita aquesta drecera de teclat
+[help binding details]
+Trieu una combinació de tecles per a aquesta acció. Comproveu si ja l'utilitza una altra ordre i proveu la nova drecera del joc o de l'editor on s'aplica l'acció.
+[help rule victory summary]
+Trieu com guanya una colònia
+[help rule victory details]
+Permet que una colònia guanyi guanyant prestigi o requerint conquesta. Triar conquesta elimina la condició de victòria de prestigi, però un escenari encara pot acabar mitjançant el seu propi guió.
+[help rule timeLimit summary]
+Establir una data límit per a la victòria
+[help rule timeLimit details]
+Trieu quant de temps pot durar la partida. Quan s'acaba el temporitzador, guanya la colònia amb més prestigi. Desactiveu el temporitzador per jugar sense data límit.
+[help rule winProbability summary]
+Acabar un partit decisiu abans d'hora
+[help rule winProbability details]
+Trieu un llindar de confiança per acabar el joc amb un resultat previst. Un llindar més alt requereix una predicció més forta. Desactiveu-lo per jugar la partida.
+[help rule alliancesChange summary]
+Permetre que les aliances canviïn
+[help rule alliancesChange details]
+Activa la diplomàcia durant el joc perquè les colònies puguin canviar de bàndol o formar noves aliances. Desactiva-la per mantenir els equips fixos com estaven al principi.
+[help rule speed summary]
+Estableix el ritme de joc
+[help rule speed details]
+Canvia la velocitat de tota la simulació, incloent-hi el moviment, la construcció i el combat. Una velocitat més lenta dóna als jugadors més temps per reaccionar quan succeeixen diversos esdeveniments alhora.
+[help rule revealTerrain summary]
+Mostra el terreny des del principi
+[help rule revealTerrain details]
+Dóna a tothom una vista del terreny quan comenci la partida. Els jugadors poden planificar rutes immediatament, però encara han d'explorar per trobar unitats enemigues amagades.
+[help rule workers summary]
+Trieu la força laboral inicial
+[help rule workers details]
+Defineix quants treballadors comença cada colònia en un mapa generat. Els treballadors addicionals acceleren l'expansió inicial i augmenten el nombre de boques per alimentar.
+[help rule unitLevel summary]
+Estableix el nivell d'entrenament de les unitats inicials
+[help rule unitLevel details]
+Dóna avantatge a les unitats d'un mapa generat en l'entrenament. Els nivells superiors els permeten utilitzar habilitats avançades abans. Els mapes prefabricats mantenen les seves pròpies unitats inicials.
+[help rule stockpile summary]
+Doneu als equips material inicial addicional
+[help rule stockpile details]
+Afegeix recursos a la reserva compartida de cada equip quan comenci la partida. Una reserva més gran dóna a les colònies més subministraments per utilitzar mentre estableixen la seva pròpia producció.
+[help rule regrowth summary]
+Ajusta la rapidesa amb què tornen els recursos
+[help rule regrowth details]
+Trieu la rapidesa amb què els recursos recol·lectats tornen a créixer i es propaguen. Un creixement més lent fa que els subministraments propers siguin més fàcils d'esgotar i pot obligar els treballadors a viatjar més lluny per obtenir materials.
+[help rule instantConstruction summary]
+Completar les obres de construcció immediatament
+[help rule instantConstruction details]
+Eviteu l'espera habitual que els treballadors portin materials a les obres. Els edificis s'acaben immediatament, de manera que els jugadors poden expandir-se ràpidament i redirigir els treballadors a altres feines.
+[help rule hunger summary]
+Cal que les unitats trobin àpats
+[help rule hunger details]
+Amb gana activa, les unitats han de deixar la feina per menjar i necessiten un subministrament d'aliments fiable. Desactiva-ho per practicar altres parts de la gestió d'una colònia.
+[help rule combat summary]
+Permetre que els equips lluitin
+[help rule combat details]
+Deixa que els equips contraris s'ataquin entre ells. Desactiva el combat per jugar pacíficament mentre practiques la construcció i la gestió de recursos. Altres configuracions de combat no tindran cap efecte.
+[help rule glassCannon summary]
+Intercanvia la resistència per atacs més forts
+[help rule glassCannon details]
+Les unitats infligeixen més dany però tenen menys punts de vida i menys armadura. Les batalles poden acabar ràpidament, cosa que fa que el posicionament i el moment dels reforços siguin especialment importants.
+[help rule buildingStrength summary]
+Ajusta la quantitat de danys que suporten els edificis
+[help rule buildingStrength details]
+Augmenta els punts de vida dels edificis per donar més temps als defensors per respondre als atacs. Els edificis més forts també triguen més a ser enderrocats per una força atacant.
+[help rule woundedRetreat summary]
+Deixa que les unitats ferides busquin curació
+[help rule woundedRetreat details]
+Permet que les unitats ferides es retirin per rebre tractament mentre encara els quedi salut. Amb la retirada desactivada, les unitats poden romandre en combat fins que siguin mortes.
+[help rule unitsCanDie summary]
+Trieu si les unitats poden morir
+[help rule unitsCanDie details]
+Normalment, les unitats moren quan la seva salut arriba a zero. Desactiva aquesta opció per mantenir-les vives a un punt de vida, fins i tot quan altrament rebrien danys fatals.
+[help rule unitTraining summary]
+Permetre la formació i les actualitzacions de l'edifici
+[help rule unitTraining details]
+Permeteu que les unitats guanyin nivells als edificis d'entrenament i permeteu que la colònia millori els seus edificis. Amb aquesta opció desactivada, els edificis encara es poden reparar després de rebre danys.
+[help setup map summary]
+Trieu o genereu un mapa
+[help setup map details]
+Trieu un mapa existent o creeu-ne un amb un generador. Consulteu la vista prèvia per veure les posicions inicials, els recursos propers i les rutes entre colònies abans de triar els jugadors.
+[help setup players summary]
+Organitzar jugadors i equips
+[help setup players details]
+Trieu qui jugarà i quines colònies començaran juntes. Comproveu el nombre d'oponents i els seus equips abans de passar a les regles d'aquesta partida.
+[help setup rules summary]
+Tria les regles per a aquesta partida
+[help setup rules details]
+Comença amb un conjunt de regles i després ajusta les opcions individuals per canviar les condicions de victòria, l'economia o el combat. Revisa qualsevol diferència respecte al conjunt de regles original abans de començar.
+[help quality summary]
+Compareu les posicions inicials per garantir la justícia
+[help quality details]
+Obriu el desglossament de les condicions inicials per veure com es compara el mapa generat entre les colònies. Comproveu les diferències entre els inicis abans de decidir si voleu generar un altre mapa.
+[help strategy summary]
+Inspecciona l'estratègia d'aquest oponent informàtic
+[help strategy details]
+Llegeix com el jugador seleccionat per l'ordinador afronta una partida. Fes servir els seus punts forts i prioritats per triar un oponent adequat o assignar als companys d'equip diferents rols a la partida.
+[help reset summary]
+Restaura el valor original de la regla
+[help reset details]
+Desfeu el canvi d'aquesta regla i utilitzeu el valor proporcionat pel conjunt de regles seleccionat. Les altres regles que heu canviat mantenen els seus valors actuals per a aquesta coincidència.
+[help editor menu summary]
+Obre el menú de l'editor de mapes
+[help editor menu details]
+Obriu les ordres principals de l'editor per gestionar el mapa o sortiu de l'editor. Deseu la vostra feina abans d'obrir un altre mapa o finalitzar la sessió d'edició.
+[help editor terrain summary]
+Donar forma a la terra i a l'aigua
+[help editor terrain details]
+Trieu un pinzell de terreny i pinteu-lo al mapa per canviar el terreny. Comproveu on poden caminar o nedar les unitats abans de col·locar les posicions inicials i els recursos.
+[help editor resources summary]
+Col·locar els recursos en un terreny adequat
+[help editor resources details]
+Trieu un material i comproveu quin terreny el suporta abans de pintar. Doneu accés a subministraments a cada colònia inicial i deixeu camins perquè els treballadors hi puguin arribar.
+[help editor buildings summary]
+Col·loca edificis per a un equip
+[help editor buildings details]
+Trieu l'equip que hauria de posseir l'edifici i, a continuació, trieu un edifici i una ubicació lliure. Comproveu que les unitats puguin arribar a la seva entrada abans d'afegir obstacles propers.
+[help editor flags summary]
+Col·loca banderes i unitats
+[help editor flags details]
+Selecciona primer l'equip i després tria una bandera o unitat per col·locar-hi. Comprova el color de l'equip al mapa abans d'afegir més objectes al mateix grup.
+[help editor teams summary]
+Gestiona els equips del mapa
+[help editor teams details]
+Seleccioneu l'equip els objectes del qual voleu editar o canviar els equips disponibles al mapa. Comproveu les posicions inicials després d'afegir o eliminar un equip.
+[help editor team summary]
+Trieu qui és el propietari dels nous objectes
+[help editor team details]
+Seleccioneu l'equip que voleu utilitzar en col·locar unitats, edificis i banderes. Comproveu el color actiu abans de pintar perquè els nous objectes pertanyin a la colònia que voleu.
+[help editor shape summary]
+Trieu la petjada del pinzell
+[help editor shape details]
+Trieu la forma i la mida de l'àrea afectada per cada traç. Feu servir un pinzell ample per a terreny obert i un de petit a prop dels límits detallats.
+[help editor rename summary]
+Anomena l'àrea del mapa seleccionada
+[help editor rename details]
+Doneu a aquesta àrea numerada un nom que descrigui el seu propòsit. Comproveu primer el número de l'àrea per poder trobar la mateixa regió de nou mentre editeu un escenari.
+[help editor refresh summary]
+Recalcula la pantalla de fertilitat
+[help editor refresh details]
+Actualitza la informació de fertilitat després de canviar el mapa. Fes servir la vista actualitzada per comparar les condicions de creixement al voltant de les posicions inicials abans de col·locar més recursos o terreny.
+[help editor experiment summary]
+Activa una funció d'edició experimental
+[help editor experiment details]
+Reviseu l'experiment necessari abans d'habilitar-lo per a aquest mapa. Un cop disponible, les eines associades us permeten utilitzar funcions que els mapes normals poden deixar desactivades.
+[help account summary]
+Obre les opcions del teu compte en línia
+[help account details]
+Comprova quin compte estàs utilitzant abans d'unir-te a una partida. Obre les accions disponibles del compte aquí si vols revisar el teu perfil o canviar la manera com inicies la sessió.
+[help match page summary]
+Obre la pàgina del partit en línia
+[help match page details]
+Consulta el registre en línia d'aquest partit en concret al navegador. Primer comprova la data i els jugadors a la llista d'historial per obrir el partit que volies jugar.
+[help back summary]
+Torna a la pantalla anterior
+[help back details]
+Retrocedeix un pas per revisar una opció anterior o torna a la llista de la qual vens. Comprova les edicions no acabades abans de sortir de la pantalla actual.
+[help refresh summary]
+Obtén la informació més recent en línia
+[help refresh details]
+Sol·licita una llista actualitzada del servei en línia. Fes servir aquesta opció si falta una sala o un resultat recent i, a continuació, comprova la connexió si la llista no ha canviat.
+[help like summary]
+Marca un mapa que t'agradi
+[help like details]
+Inicia la sessió amb un compte per indicar que t'agrada un mapa de la comunitat. El teu vot ajuda altres jugadors a trobar mapes populars. Torna a utilitzar el cor per canviar la teva elecció.
+[help room kick summary]
+Eliminar un jugador de la sala
+[help room kick details]
+Comprova el seient i el nom del jugador abans de treure algú del vestíbul. Revisa els equips restants i els seients lliures abans de començar el partit amb els altres jugadors.
+[help room seat summary]
+Revisa les opcions per a aquest seient
+[help room seat details]
+Obre els controls per a aquest lloc a la partida. Les accions disponibles depenen de qui l'ocupa i de si ets l'amfitrió o t'uneixes a la sala.
+[help send summary]
+Envia el teu missatge a la sala
+[help send details]
+Publica el text que has introduït perquè els altres jugadors de la sala el puguin llegir. Revisa el missatge abans d'enviar-lo i mantén la informació privada fora del xat de la sala.
+[help room leave summary]
+Surt de la sala multijugador
+[help room leave details]
+Surt del vestíbul abans que comenci la partida. Si encara vols jugar amb aquest grup, guarda la invitació o els detalls de la sala per poder-la trobar de nou.
+[help room start summary]
+Comença el partit per a tothom
+[help room start details]
+Comença la partida amb el mapa, els equips i les regles actuals. Si el botó no està disponible, comprova l'estat de la sala i espera que els altres jugadors estiguin a punt.
+[help ready summary]
+Senyal que esteu preparats
+[help ready details]
+Revisa el teu seient, l'equip i les regles del partit abans de marcar-te com a a punt. Si alguna cosa canvia, esborra el teu estat de a punt mentre comproves la nova configuració.
+[help find summary]
+Cerca una coincidència compatible
+[help find details]
+Uneix-te a la cua per al mode seleccionat. Vigila l'estat de la cerca i prepara't per respondre quan el servei trobi una coincidència per a tu.
+[help stop search summary]
+Surt de la cua de cerca de parella
+[help stop search details]
+Deixa de buscar una coincidència en aquesta cua. Pots revisar els modes de joc disponibles i iniciar una altra cerca quan estiguis a punt per jugar.
+[help accept summary]
+Accepta la coincidència proposada
+[help accept details]
+Confirma que pots jugar abans que s'acabi el temps de resposta. El joc pot continuar un cop els jugadors necessaris hagin acceptat, així que queda't disponible mentre tothom respon.
+[help decline summary]
+Rebutjar la coincidència proposada
+[help decline details]
+Trieu això si no podeu jugar la partida que s'ha trobat. Els altres jugadors poden continuar sense esperar que s'acabi el temps de resposta.
+[help destination summary]
+Troba l'objectiu de la lliçó
+[help destination details]
+Mou la càmera a la ubicació ressaltada per la lliçó actual. Fes servir aquesta opció quan perds la pista de la destinació després d'explorar una altra part del mapa.
+[help hint summary]
+Mostra una pista per a aquest pas
+[help hint details]
+Amplieu les instruccions per a la tasca actual si no esteu segur de com procedir. Llegiu les instruccions addicionals i torneu al mapa per provar l'acció següent.
+[help mission summary]
+Inicia la missió de campanya seleccionada
+[help mission details]
+Comprova el nom de la missió i els objectius i, a continuació, inicia l'escenari. Torna a la pantalla de la campanya després de jugar per veure el teu progrés i tria una altra missió disponible.
+[help launch summary]
+Utilitza la configuració de partit actual
+[help launch details]
+Revisa el mapa, els jugadors i les regles per última vegada abans de continuar amb aquestes opcions. Si l'acció està desactivada, revisa el missatge que explica quina condició de configuració no es compleix.
+[help community summary]
+Visita la comunitat de jugadors
+[help community details]
+Obre la informació de la comunitat per trobar altres jugadors, fer preguntes o discutir estratègies. Revisa la destinació abans de seguir un enllaç a un servei fora del joc.
+[help privacy summary]
+Llegeix la política de privacitat del joc
+[help privacy details]
+Obriu la política de privadesa d'aquesta edició al vostre navegador. Reviseu com es gestiona la informació abans de decidir quines funcions o opcions d'informes en línia voleu utilitzar.
+[help setup next summary]
+Continua al següent pas de configuració
+[help setup next details]
+Mantingueu les vostres seleccions actuals i passeu a la següent part de la configuració de la coincidència. Podeu tornar a un pas anterior per revisar-les o canviar-les.
+[help campaign load summary]
+Continuar una campanya en curs
+[help campaign load details]
+Selecciona una campanya que ja hagis començat per revisar les missions completades i veure què hi ha disponible a continuació. Tria una missió de la pantalla de la campanya per jugar-hi.
+[help editor zones summary]
+Comandes de pintura per a l'equip seleccionat
+[help editor zones details]
+Trieu una zona i pinteu l'àrea que hauria de cobrir al principi del joc. Reviseu l'equip seleccionat i deixeu les rutes obertes al voltant dels obstacles.
+[help editor areas summary]
+Marcar una zona per a un escenari
+[help editor areas details]
+Trieu el número de l'àrea i pinteu la regió al mapa. Doneu-li un nom descriptiu per poder reconèixer-la quan treballeu en esdeveniments d'escenari.
+[help editor tools summary]
+Trieu una eina d'edició
+[help editor tools details]
+Seleccioneu una eina per canviar el mapa i, a continuació, comproveu-ne la petjada i l'equip seleccionat abans d'aplicar-la. Deseu-ne una còpia abans de fer canvis generalitzats.
+[help setting buildings.tab.0 summary]
+Establir personal per a edificis acabats
+[help setting buildings.tab.0 details]
+Trieu el recompte d'unitats que els edificis haurien de sol·licitar un cop finalitzada la construcció. Compareu els nivells d'un edifici per decidir si voleu assignar més treballadors després de les millores.
+[help setting buildings.tab.1 summary]
+Establir personal per a la nova construcció
+[help setting buildings.tab.1 details]
+Trieu quants treballadors sol·licita un lloc nou mentre es construeix. Feu servir un objectiu més petit si sovint comenceu diversos projectes alhora.
+[help setting buildings.tab.2 summary]
+Establir personal per a les actualitzacions
+[help setting buildings.tab.2 details]
+Trieu quants treballadors voleu sol·licitar mentre es millora un edifici existent. L'edifici acabat pot utilitzar un objectiu diferent un cop finalitzada la feina.
+[help setting buildings.tab.3 summary]
+Estableix assignacions per a les noves banderes
+[help setting buildings.tab.3 details]
+Trieu el nombre d'unitats i el radi amb què ha de començar cada bandera. Encara podeu ajustar una bandera en particular després de col·locar-la al mapa.
+[help motion summary]
+Reduir el moviment a la interfície
+[help motion details]
+Limita els efectes de moviment si les transicions animades o el desplaçament et resulten incòmodes. Prova-ho primer i després ajusta com es mouen les llistes i el mapa quan aixeques el dit.
+[help setting controls.momentum summary]
+Ajustar la distància de desplaçament de les llistes
+[help setting controls.momentum details]
+Augmenta l'impuls per recórrer una llista llarga després de lliscar. Redueix-lo per a un desplaçament precís o configura'l a zero per aturar-lo quan aixequis el dit.
+[help setting controls.bounce summary]
+Ajusta el moviment a les vores de la llista
+[help setting controls.bounce details]
+Trieu quant es mou una llista més enllà del final abans de tornar a establir-se. Reduïu el valor si el moviment us distreu o definiu-lo a zero per desactivar el rebot.
+[help setting controls.mapmomentum summary]
+Ajusta la distància que es desplaça el mapa
+[help setting controls.mapmomentum details]
+Augmenta l'impuls per recórrer grans distàncies després de passar el dit. Redueix-lo per a un posicionament precís o configura'l a zero per aturar la càmera quan aixequis el dit.
+[help setting controls.edgefullscreen summary]
+Panoràmica a les vores de pantalla completa
+[help setting controls.edgefullscreen details]
+Mou el punter a la vora de la pantalla per desplaçar-te pel mapa en pantalla completa. Desactiva aquesta opció si en agafar els controls sovint es mou la vista per accident.
+[help setting controls.edgewindowed summary]
+Panoràmica a les vores de la finestra
+[help setting controls.edgewindowed details]
+Mou el punter a la vora de la finestra del joc per desplaçar-te pel mapa. Desactiva aquesta opció si el canvi entre finestres sovint mou la càmera sense voler.
+[help setting keys.restore summary]
+Restaurar les dreceres de teclat originals
+[help setting keys.restore details]
+Revisa la confirmació per substituir les dreceres personalitzades per les predeterminades dels controls seleccionats. Comprova si primer estàs editant la partida o l'editor de mapes.
+[help setting conflict.replace summary]
+Substitueix les dreceres amb aquestes tecles
+[help setting conflict.replace details]
+Desa aquesta vinculació i substitueix les que entren en conflicte i que s'enumeren aquí. Revisa primer les accions afectades per saber quines ordres necessitaran una drecera diferent.
+[help setting binding.advanced summary]
+Mostra les opcions avançades de dreceres
+[help setting binding.advanced details]
+Trieu si una ordre s'executa quan es prem una tecla o quan la deixeu anar. També podeu editar passos individuals en una seqüència de tecles.
+[help setting binding.addkey summary]
+Amplia aquesta seqüència de dreceres
+[help setting binding.addkey details]
+Afegeix una altra tecla al final de la seqüència. Prem les tecles en l'ordre que es mostra quan fas servir la drecera. Elimina un pas addicional si vols una ordre més curta.
+[help setting binding.escape summary]
+Feu servir Esc en aquesta drecera
+[help setting binding.escape details]
+Assigneu la tecla Esc a la tecla que esteu editant actualment. Feu servir aquest botó quan premeu la tecla Esc directament per tancar l'editor o cancel·lar la captura de tecla actual.
+[help setting binding.save summary]
+Desa aquesta drecera de teclat
+[help setting binding.save details]
+Mantingueu la seqüència de tecles que es mostra aquí per a l'ordre seleccionada. Si entra en conflicte amb una altra drecera, reviseu les ordres afectades abans de decidir si les voleu substituir.
+[help setting binding.delete summary]
+Elimina aquesta drecera de teclat
+[help setting binding.delete details]
+Elimina aquesta vinculació de l'ordre seleccionada. Altres vinculacions per a la mateixa ordre romanen disponibles. Pots afegir una nova seqüència més tard des de la llista de controls.
+[help trigger summary]
+Publicar en premsa o comunicat de premsa
+[help trigger details]
+Trieu quina part d'una pulsació de tecla compta per a aquest pas. Si premeu, respondreu tan bon punt es prem la tecla. Si deixeu anar, esperareu fins que aixequeu el dit.
+[help controller summary]
+Trieu qui controla aquesta colònia
+[help controller details]
+Assigna un humà, un ordinador o tots dos a la colònia, o tanca el seu lloc. El control compartit necessita espai per a un controlador addicional dins del límit de coincidència.
+[help teams summary]
+Trieu les aliances inicials
+[help teams details]
+Col·loca les colònies al mateix equip per començar com a aliades. Comprova els números d'equip després de canviar la disposició general, sobretot si vols que diversos oponents treballin junts.
+[help ai summary]
+Trieu un reproductor d'ordinador
+[help ai details]
+Seleccioneu l'estratègia que controlarà aquesta colònia. Obriu el botó d'informació al costat de l'opció per veure com juga l'ordinador i què esperar-ne.
+[help all ai summary]
+Estableix una estratègia per als jugadors de l'ordinador
+[help all ai details]
+Canvieu l'estratègia per a cada colònia activa amb control informàtic, incloses les colònies compartides. Encara podeu donar estratègies diferents a les colònies individuals utilitzant les opcions següents.
+[help landscape summary]
+Trieu un generador de paisatges
+[help landscape details]
+Trieu el mètode que s'utilitzarà per donar forma al mapa. Els diferents paisatges ofereixen diferents controls de terreny i recursos. Consulteu la previsualització després de canviar per veure com canvien les posicions inicials.
+[help generator width summary]
+Defineix la mida horitzontal del mapa
+[help generator width details]
+Trieu quantes caselles abasta el mapa d'un costat a l'altre. Un mapa més ample dóna a les colònies més espai per dispersar-se i pot augmentar les distàncies de viatge.
+[help generator height summary]
+Defineix la mida vertical del mapa
+[help generator height details]
+Trieu quantes caselles abasta el mapa de dalt a baix. Compareu-ho amb l'amplada per crear un mapa quadrat o un tram de territori més llarg.
+[help generator teams summary]
+Estableix el nombre de colònies
+[help generator teams details]
+Trieu quantes colònies ha d'acollir el mapa generat. Un nombre més gran deixa menys espai per colònia al mateix mapa. Assigneu jugadors i aliances a la pestanya següent.
+[help generator reset summary]
+Restaura la configuració predeterminada del paisatge
+[help generator reset details]
+Retorna els paràmetres d'aquest generador als seus valors inicials. Fes servir això per recuperar-te d'una combinació que produeix un mapa inadequat abans d'ajustar una configuració cada vegada.
+[help generator random summary]
+Prova una configuració de paisatge diferent
+[help generator random details]
+Trieu nous valors de paràmetre per a aquest paisatge i comproveu la vista prèvia resultant. Reviseu la mida del mapa i les posicions inicials abans d'utilitzar el resultat per a una coincidència.
+[help generator parameter summary]
+Ajusta el paisatge generat
+[help generator parameter details]
+Canvia aquest valor per generar una nova vista prèvia amb el paisatge seleccionat. Prova un ajust a la vegada i compara el terreny i els recursos propers a cada colònia.
+[help stats overview summary]
+Consulta la teva colònia d'un cop d'ull
+[help stats overview details]
+Comença amb els indicadors principals i, a continuació, obre una categoria per investigar un canvi. Selecciona una mesura per veure com s'ha desenvolupat al llarg del temps durant el partit.
+[help stats colony summary]
+Inspeccionar la població i les necessitats de la unitat
+[help stats colony details]
+Comproveu quantes unitats hi ha vives, amb quina rapidesa canvien els seus nombres i si poden trobar menjar i curació. Obriu els detalls de la unitat per veure-ho més de prop.
+[help stats economy summary]
+Revisar els subministraments i l'activitat dels treballadors
+[help stats economy details]
+Compareu la collita, els lliuraments i els materials emmagatzemats per veure on s'estan acabant els subministraments. Comproveu l'activitat dels treballadors i les distàncies de viatge abans de demanar a la granja que en faci més.
+[help stats military summary]
+Comparar forces i pèrdues en combat
+[help stats military details]
+Revisa la força, les defenses i els danys dels guerrers durant la batalla. Compara el moment de les pèrdues amb l'entrenament i l'activitat enemiga per decidir on són més útils els reforços.
+[help stats world summary]
+Inspeccionar els recursos i el territori
+[help stats world details]
+Comproveu què passa amb els recursos propers a la vostra colònia i al mapa. Compareu el creixement amb la neteja per veure on poden estar canviant els subministraments o les rutes.
+[help stats engine summary]
+Comprova com funciona el joc
+[help stats engine details]
+Inspecciona el rendiment del motor mentre s'està executant una partida. Si el joc sembla lent, compara la velocitat de simulació amb la freqüència amb què el joc dibuixa un fotograma nou.
+[help stats history summary]
+Explora aquesta mesura al llarg del temps
+[help stats history details]
+Obriu un gràfic més gran de la mesura seleccionada. Seguiu la tendència durant la coincidència per trobar quan ha canviat i, a continuació, compareu aquest punt amb els esdeveniments de la vostra colònia.
+[help stats breakdown summary]
+Inspecciona el nombre d'unitats i les habilitats
+[help stats breakdown details]
+Amplieu el desglossament per comparar unitats lliures, necessitats urgents, nivells de formació i llocs de treball vacants. Utilitzeu aquests recomptes per decidir si voleu canviar les assignacions o invertir en formació.
+[help stats free summary]
+Comptador d'unitats disponibles per a les assignacions
+[help stats free details]
+Aquestes unitats estan disponibles per a noves tasques. El recompte de treballadors gratuïts aquí reserva els treballadors necessaris per a les sol·licituds existents, de manera que mai no cau per sota de zero.
+[help stats seeking summary]
+Comptar treballadors que busquen feina
+[help stats seeking details]
+Això compta els treballadors lliures que podrien omplir sol·licituds pendents, fins al nombre de feines en espera. Comproveu les habilitats i les rutes necessàries si les mateixes sol·licituds romanen obertes.
+[help stats healthy summary]
+Comptar unitats sense necessitats immediates
+[help stats healthy details]
+Actualment, aquestes unitats no necessiten ni menjar ni tractament. Compareu aquest nombre amb la població total per veure quanta part de la colònia es pot concentrar en les seves tasques habituals.
+[help stats critical summary]
+Compta les unitats properes a la inanició
+[help stats critical details]
+Aquestes unitats s'estan quedant perillosament sense menjar. Comproveu que les despenses properes puguin servir àpats i que les unitats afamades tinguin un camí clar per arribar-hi.
+[help stats skills summary]
+Comparar unitats per nivell d'habilitat
+[help stats skills details]
+Cada número compta unitats d'un nivell d'aquesta habilitat, començant pel nivell més baix que es mostra. Compareu els recomptes per veure si hi ha prou unitats amb entrenament avançat.
+[help stats jobs summary]
+Compta les feines per nivell d'habilitat requerit
+[help stats jobs details]
+Aquestes sol·licituds necessiten treballadors amb el nivell de formació indicat. Si les ofertes de treball continuen obertes tot i que hi ha treballadors disponibles, comproveu si les vostres escoles poden ensenyar les habilitats requerides.
+[help stats happiness summary]
+Comparar unitats per nivell de felicitat
+[help stats happiness details]
+Els números agrupen les unitats per nivell de felicitat. Comproveu la varietat de fruita disponible amb els àpats i observeu els canvis en les conversions quan altres colònies ofereixen millors aliments.
+[stat overview summary]
+Compara les colònies de tot el partit
+[stat population details]
+Quantes unitats tenia vives la colònia: treballadors, exploradors i guerrers junts. Compareu aquest total amb les reserves d'aliments i els àpats servits per veure si la colònia podia mantenir el seu creixement.
+[stat population summary]
+Compta totes les unitats habitables
+[stat births details]
+Amb quina rapidesa les granges produïen noves unitats. Divideix-ho per veure els treballadors, els exploradors i els guerrers per separat. Compara la taxa amb les morts per veure si els nous reclutes estaven substituint les pèrdues.
+[stat births summary]
+Ritme de producció de les granges
+[stat deaths details]
+Amb quina rapidesa la colònia perdia unitats, fos quina fos la causa: combat, fam, ferides durant la neteja o quedar atrapat. Comproveu les causes de la mort abans de decidir si més menjar o millors defenses ajudarien.
+[stat deaths summary]
+Fes un seguiment de la rapidesa amb què moren les unitats
+[stat net growth details]
+Unitats nascudes menys unitats perdudes. Per sobre de zero, la colònia creixia; per sota de zero, es reduïa. Compareu el moment d'un declivi amb batalles i escassetat per trobar-ne la causa.
+[stat net growth summary]
+Comparar naixements amb pèrdues
+[stat death causes details]
+De què van morir les unitats de la colònia: lluita, fam, ferides mentre netejaven recursos, quedar atrapades sense sortida o altres causes. Busca la causa més important abans de canviar d'estratègia.
+[stat death causes summary]
+Esbrineu per què van morir les unitats
+[stat conversions details]
+Unitats guanyades d'altres colònies menys unitats perdudes contra elles. Les unitats canvien de bàndol quan una altra colònia les alimenta millor. Comproveu la disponibilitat d'aliment quan l'equilibri canviï bruscament.
+[stat conversions summary]
+Comparar unitats guanyades i perdudes
+[stat hunger details]
+Les unitats s'agrupen per la quantitat de menjar que els queda, des de gairebé buides fins a ben alimentades. Algunes unitats sempre tindran gana quan es dirigeixin a una despensa. Estigueu atents a una proporció creixent amb una quarta part o menys restant.
+[stat hunger summary]
+Comproveu els aliments que queden dins de les unitats
+[stat health summary]
+Comparar unitats per salut restant
+[stat seeking food details]
+Unitats que havien deixat de treballar per trobar una despensa. Les que també estan per sota de la salut completa es compten com a debilitades. Un augment sostingut pot significar viatges llargs o massa pocs àpats.
+[stat seeking food summary]
+Compta unitats que busquen una despensa
+[stat in care details]
+Unitats dins d'una despensa menjant o dins d'un hospital que es curen, i per tant no treballant. Compareu amb la població per veure quantes unitats estaven allunyades de les seves tasques habituals.
+[stat in care summary]
+Comptar unitats que mengen o reben tractament
+[stat wheat harvested details]
+Un munt d'aliments collits pels treballadors de recursos productors d'aliments. Les despenses converteixen els aliments en àpats. Compareu la collita amb els àpats servits per detectar una escassetat abans que s'acabin els aliments emmagatzemats.
+[stat wheat harvested summary]
+Fes un seguiment dels aliments que arriben des de la collita
+[stat wheat stored details]
+Menjar als edificis de la colònia, a punt per ser servit o utilitzat. Un descens constant mentre la població augmenta és un avís per comprovar les rutes de collita i lliurament.
+[stat wheat stored summary]
+Consultar la disponibilitat d'aliments als edificis
+[stat meals details]
+Àpats que servien les despenses de la colònia, a les seves pròpies unitats i als visitants d'altres colònies. Compareu amb les reserves d'aliments per veure si l'oferta es mantenia al dia amb la demanda.
+[stat meals summary]
+Compta els àpats servits a les hostals
+[stat starvation details]
+Unitats que van morir perquè no van poder trobar menjar a temps. Reviseu les reserves d'aliments i recorreu les distàncies per distingir una despensa buida d'una a la qual les unitats famolenques no van poder arribar.
+[stat starvation summary]
+Compta les morts per fam
+[stat healing details]
+Punts de vida que els hospitals de la colònia van retornar a les unitats ferides. Compareu amb els danys rebuts per veure quanta pressió sobre la colònia podien alleujar els seus hospitals.
+[stat healing summary]
+Mesurar la salut restaurada pels hospitals
+[stat gathered details]
+Càrregues de tots els materials collits pels treballadors. Dividiu-ho per veure cada material. Compareu-ho amb els lliuraments per veure si el transport va seguir el ritme de la collita.
+[stat gathered summary]
+Seguiment dels materials recollits pels treballadors
+[stat stored details]
+Materials que es troben als edificis de la colònia. Divideix-ho per veure cada material. L'augment de les existències juntament amb la construcció aturada pot significar que els materials s'emmagatzemen en un altre lloc.
+[stat stored summary]
+Revisar els materials que hi ha als edificis
+[stat spending details]
+On van anar a parar els materials lliurats: àpats, noves unitats, munició de la torre, nous edificis o millores. Busqueu usos competitius quan un tipus d'edifici estigui esperant subministraments.
+[stat spending summary]
+Veure quins materials lliurats consumits
+[stat delivered details]
+Càrregues que els treballadors porten als edificis. Compareu això amb els materials collits per veure si els treballadors han mantingut el ritme del transport o han passat llargs períodes transportant subministraments pel mapa.
+[stat delivered summary]
+Comptar càrregues lliurades als edificis
+[stat traded details]
+Materials rebuts a través dels mercats menys els materials donats. Un saldo positiu significa que la colònia va rebre més del que va enviar. Consulteu el desglossament del material per veure què ha canviat de mans.
+[stat traded summary]
+Comparar les importacions i exportacions del mercat
+[stat buildings details]
+Edificis acabats que tenia la colònia. Divideix-ho per veure cada tipus d'edifici. Comprova la construcció i les pèrdues juntes per explicar per què el nombre va augmentar o disminuir.
+[stat buildings summary]
+Compta els edificis acabats per tipus
+[stat construction details]
+Obres de construcció acabades: edificis nous, millores i reparacions. Una reparació o millora pot augmentar aquesta mesura sense afegir un edifici. Compareu-ho amb el nombre d'edificis acabats.
+[stat construction summary]
+Fes un seguiment dels projectes de construcció finalitzats
+[stat buildings lost details]
+Edificis destruïts pels enemics o enderrocats per la mateixa colònia. Compareu les pèrdues amb els danys soferts i les noves construccions per veure si la colònia estava sent atacada o en reconstrucció.
+[stat buildings lost summary]
+Compta els edificis destruïts i enderrocats
+[stat blocked buildings details]
+Edificis les entrades dels quals estaven bloquejades, de manera que les unitats no podien entrar ni sortir. Comproveu si hi ha parets, recursos o construccions amuntegades al voltant de les entrades quan aquest recompte augmenti.
+[stat blocked buildings summary]
+Troba edificis amb entrades bloquejades
+[stat attack details]
+Una puntuació per al poder de combat combinat dels guerrers de la colònia: amb quina força i rapidesa colpegen. Compareu això amb el nombre de guerrers per jutjar la contribució de l'entrenament.
+[stat attack summary]
+Estima la força combinada dels guerrers
+[stat defence details]
+Una puntuació per la potència de foc combinada de les torres de defensa de la colònia. Consulteu també el mapa, ja que fins i tot torres poderoses poden deixar alguns accessos a la colònia descoberts.
+[stat defence summary]
+Estima la força combinada de la torre
+[stat hit points details]
+Els punts de vida de totes les unitats i edificis de la colònia sumats. El creixement pot augmentar aquest total fins i tot durant una batalla, així que compara'l amb el dany rebut.
+[stat hit points summary]
+Mesurar la salut total de la colònia
+[stat damage dealt details]
+Dany que la colònia va fer a les unitats i edificis enemics. Divideix-la per veure guerrers, màgia i torres. Compara les fonts per veure quina va contribuir més durant una batalla.
+[stat damage dealt summary]
+Mesurar el dany infligit als enemics
+[stat damage taken details]
+Danys que els enemics van causar a les unitats i edificis de la colònia. Compareu el temps amb les morts en combat, la curació i les pèrdues d'edificis per veure quins atacs van tenir efectes duradors.
+[stat damage taken summary]
+Mesurar els danys patits per la colònia
+[stat damage traded details]
+Dany infligit menys dany rebut. Per sobre de zero, la colònia guanyava les seves batalles. Comproveu també les pèrdues, ja que el dany es pot reparar o curar després del combat.
+[stat damage traded summary]
+Comparar els danys infligits i rebuts
+[stat combat deaths details]
+Unitats d'aquesta colònia assassinades pels enemics. Divideix-ho per veure els treballadors, els exploradors i els guerrers per separat. Fes servir el desglossament per veure si els combats van arribar als treballadors darrere del front.
+[stat combat deaths summary]
+Compta les unitats mortes en combat
+[stat accuracy details]
+La proporció de trets disparats per les torres i els exploradors de la colònia que van impactar en el seu objectiu. Compareu-ho amb el dany infligit per jutjar l'efectivitat d'aquests impactes en una baralla.
+[stat accuracy summary]
+Comprova amb quina freqüència es produeixen els atacs a distància
+[stat training details]
+Visites de les unitats a escoles, casernes, hipòdroms i piscines per aprendre una habilitat. Compareu això amb les habilitats adquirides per veure quant va millorar l'entrenament les unitats de la colònia.
+[stat training summary]
+Comptar les visites als edificis de formació
+[stat skills details]
+Nivells d'habilitat que les unitats de la colònia van obtenir a través de l'entrenament. Compareu amb els naixements i les morts per veure si els nous reclutes guanyaven experiència prou ràpidament per substituir les unitats entrenades.
+[stat skills summary]
+Compta els nivells d'habilitat guanyats
+[stat growth nearby summary]
+Mesurar el creixement de recursos a prop dels edificis
+[stat growth map summary]
+Mesurar el creixement dels recursos a tot el mapa
+[stat stranded details]
+Unitats encaixonades sense cap casella lliure per entrar. Busqueu sortides bloquejades o espais tancats per murs i recursos creixents quan el recompte comenci a augmentar.
+[stat stranded summary]
+Troba unitats atrapades per obstacles
+[stat cleared details]
+Recursos retirats pels treballadors en la neteja de zones per fer espai. Compareu el moment amb la construcció per veure quan els treballadors van obrir espai per a nous edificis o van netejar rutes a través d'obstacles.
+[stat cleared summary]
+Compta els recursos eliminats en netejar
+[stat win probability summary]
+Estimar la probabilitat de victòria d'una aliança
+[stat prestige details]
+El prestigi de la colònia, guanyat mitjançant edificis de nivell superior. Una partida amb un objectiu de prestigi finalitza quan s'assoleix. Comproveu el requisit restant i el lideratge sobre les colònies rivals.
+[stat prestige summary]
+Fes un seguiment del prestigi guanyat pels edificis
+[stat prestige needed summary]
+Encara cal comprovar el prestigi per guanyar
+[stat prestige lead summary]
+Compara el prestigi amb el rival més proper
+[stat school levels summary]
+Seguiment de la construcció i les millores de les escoles
+[stat worker time summary]
+Veure com els treballadors passen el seu temps
+[stat idle workers summary]
+Mesurar el temps que els treballadors passen inactius
+[stat work by job summary]
+Comparar les assignacions de treballadors per edifici
+[stat haul distance details]
+La distància mitjana a la qual es trobava un treballador de la collita de l'edifici que abastia, en quadrats del mapa en línia recta. Els viatges més llargs deixen menys temps per a la collita.
+[stat haul distance summary]
+Mesurar la distància als llocs de concentració
+[stat hauling summary]
+Veure on va el temps de lliurament
+[stat eating time summary]
+Mesurar el temps de treball dedicat a buscar àpats
+[stat inn distance summary]
+Mesurar la distància que recorren els treballadors amb gana
+[stat warriors summary]
+Compta els guerrers i localitza les seves posicions
+[stat warrior level summary]
+Compareu l'entrenament mitjà d'atac d'un guerrer
+[stat warrior duties summary]
+Comprova quins guerrers estan disponibles
+[stat intruders details]
+Quants guerrers enemics hi havia a menys de 16 caselles dels edificis de la colònia? Quan dues colònies són properes, cadascuna compta els defensors de l'altra. Comproveu el territori proper abans de suposar un atac.
+[stat intruders summary]
+Compta els guerrers enemics a prop de casa
+[stat home defence summary]
+Compareu la força dels guerrers a prop de casa
+[stat combat death places summary]
+Localitzar les pèrdues relatives a cada colònia
+[stat ground movement details]
+Unitats terrestres vives per relació de velocitat aproximada. "Nedar 2x" significa nedar dues vegades més ràpid que córrer. S'exclouen les unitats voladores i immòbils. Utilitzeu això per jutjar el valor de l'entrenament de natació en mapes amb aigua.
+[stat ground movement summary]
+Comparar les velocitats de natació i carrera
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 La Terra del Rift necessita un mapa d'almenys 256 caselles al costat més curt.
+[settings Tooltips]
+Indicadors de funció
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Amb retard (2,5 s)
+[settings Manual only]
+Només manual
+[library Hold click for more info]
+Mantén premut el botó del ratolí per saber-ne més
+[help setting display.tooltips summary]
+Tria quan es mostra l’ajuda
+[help setting display.tooltips details]
+Mantén premut el botó del ratolí per saber-ne més (F1)

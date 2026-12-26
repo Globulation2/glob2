@@ -234,8 +234,8 @@ void checkIconsAndTooltips()
 		tip.host.paint(canvas, tick);
 		return canvas;
 	};
-	require(draw(100).texts.empty() && draw(699).texts.empty(), "tooltip waits 600ms");
-	auto shown = draw(700);
+	require(draw(100).texts.empty() && draw(1299).texts.empty(), "tooltip waits 1200ms");
+	auto shown = draw(1300);
 	require(shown.texts.size() == 1 && shown.texts[0].second == "Settings",
 			"keyboard focus shows translated tooltip");
 	require(shown.texts[0].first.x >= 0 && shown.texts[0].first.y >= 0 &&
@@ -251,28 +251,28 @@ void checkIconsAndTooltips()
 	motion.motion.y = 15;
 	tip.host.event(motion);
 	require(draw(1500).texts.empty(), "hover starts a new timer");
-	require(draw(2100).texts.size() == 1, "pointer hover shows tooltip");
+	require(draw(2700).texts.size() == 1, "pointer hover shows tooltip");
 	SDL_Event press{};
 	press.type = SDL_EVENT_MOUSE_BUTTON_DOWN;
 	press.button.button = SDL_BUTTON_LEFT;
 	press.button.x = 15;
 	press.button.y = 15;
 	tip.host.event(press);
-	draw(2101);
+	draw(2701);
 	press.type = SDL_EVENT_MOUSE_BUTTON_UP;
 	tip.host.event(press);
-	require(draw(2800).texts.empty(), "pointer activation hides tooltip even after pressed frame");
+	require(draw(4000).texts.empty(), "pointer activation hides tooltip even after pressed frame");
 	motion.motion.x = 99;
 	motion.motion.y = 79;
 	tip.host.event(motion);
-	require(draw(2200).texts.empty(), "pointer departure hides tooltip");
+	require(draw(4100).texts.empty(), "pointer departure hides tooltip");
 	tip.host.focus("tip", true);
-	draw(2300);
+	draw(4200);
 	PopupSpec popup;
 	popup.anchor = tip.host.bounds("tip");
 	popup.options = {"Choice"};
 	tip.host.openPopup(popup);
-	auto popupPaint = draw(3000);
+	auto popupPaint = draw(5500);
 	for (const auto &text : popupPaint.texts)
 		require(text.second != "Settings", "popup hides background tooltip");
 }
@@ -1327,6 +1327,130 @@ TEST_CASE("semantic values selection clipping and popup ownership" *
 }
 TEST_SUITE("UILayout")
 {
+	TEST_CASE("compound fields offer help on each button and preserve specific explanations")
+	{
+		Fixture f([](const Presentation &) {
+			return field("Mode", row({expanded(button("first", "A", [] {})),
+				expanded(button("second", "B", [] {}, {.tooltip = "B", .tooltipDetails = "Specific help"}))}),
+				{.tooltip = {"Mode", "Shared help"}});
+		}, 480, 200, true);
+		for (const auto *key : {"first", "second"})
+		{
+			f.host.focus(key, true);
+			f.key(SDLK_F1);
+			REQUIRE(f.host.tooltipOpen());
+			const auto canvas = f.paint();
+			REQUIRE_FALSE(canvas.texts.empty());
+			CHECK(canvas.texts.back().second == (std::string(key) == "first" ? "Shared help" : "Specific help"));
+			f.key(SDLK_ESCAPE);
+		}
+	}
+
+	TEST_CASE("long press and keyboard details never activate the button")
+	{
+		int clicks = 0;
+		Fixture f([&](const Presentation &) {
+			return button("help", "Run", [&] { ++clicks; },
+						  {.tooltip = "Start", .tooltipDetails = "Start running the selected task."});
+		}, 340, 200, true);
+		const Point at{20, 20};
+		f.finger(SDL_EVENT_FINGER_DOWN, at);
+		f.advance(599);
+		CHECK_FALSE(f.host.tooltipOpen());
+		f.advance(1);
+		REQUIRE(f.host.tooltipOpen());
+		f.finger(SDL_EVENT_FINGER_UP, at);
+		CHECK(f.host.tooltipOpen());
+		const auto canvas = f.paint();
+		REQUIRE(canvas.texts.back().second == "Start running the selected task.");
+		f.click(canvas.texts.back().first);
+		CHECK_FALSE(f.host.tooltipOpen());
+		CHECK(clicks == 0);
+		f.click(at);
+		CHECK(clicks == 1);
+		f.host.focus("help", true);
+		f.key(SDLK_F1);
+		CHECK(f.host.tooltipOpen());
+		f.key(SDLK_ESCAPE);
+		CHECK_FALSE(f.host.tooltipOpen());
+		f.mouse(SDL_EVENT_MOUSE_BUTTON_DOWN, at);
+		f.advance(600);
+		f.mouse(SDL_EVENT_MOUSE_BUTTON_UP, at);
+		CHECK(f.host.tooltipOpen());
+		f.click(at);
+		CHECK(clicks == 1);
+		f.finger(SDL_EVENT_FINGER_DOWN, at);
+		f.finger(SDL_EVENT_FINGER_MOTION, {20, 60});
+		f.advance(700);
+		CHECK_FALSE(f.host.tooltipOpen());
+		f.finger(SDL_EVENT_FINGER_UP, {20, 60});
+		CHECK(clicks == 1);
+	}
+
+	TEST_CASE("disabled and passive targets explain and page through long details")
+	{
+		Fixture f([](const Presentation &) {
+			return button("disabled", "Remove", [] { FAIL("disabled button fired"); },
+				{.enabled = false, .tooltip = "Unavailable", .tooltipDetails = std::string(400, 'x') + " end"});
+		}, 168, 140, true);
+		f.finger(SDL_EVENT_FINGER_DOWN, {20, 20});
+		f.advance(600);
+		f.finger(SDL_EVENT_FINGER_UP, {20, 20});
+		REQUIRE(f.host.tooltipOpen());
+		auto page = f.paint().texts;
+		REQUIRE(page.back().second == "More info");
+		for (int i = 0; i < 30 && page.back().second == "More info"; ++i)
+		{
+			f.click(page.back().first);
+			REQUIRE(f.host.tooltipOpen());
+			page = f.paint().texts;
+		}
+		CHECK(page.back().second.ends_with("end"));
+		Fixture passive([](const Presentation &) {
+			auto value = label("23");
+			value->help = {"Population", "All living units"};
+			return value;
+		}, 200, 160);
+		passive.mouse(SDL_EVENT_MOUSE_BUTTON_DOWN, {10, 10});
+		passive.advance(600);
+		CHECK(passive.host.tooltipOpen());
+	}
+
+	TEST_CASE("desktop hover delay and manual help are independent")
+	{
+		Theme custom;
+		custom.tooltipDelayMs = 2500;
+		custom.holdHint = [] { return "Hold for details"; };
+		Host host(custom, [](const Presentation &) {
+			return button("run", "Run", [] {}, {.tooltip = "Start", .tooltipDetails = "Run the task"});
+		});
+		host.setMeasurer(&measurer);
+		host.setPresentation(Presentation::forSurface(320, 160));
+		host.layoutIfNeeded();
+		SDL_Event motion{};
+		motion.type = SDL_EVENT_MOUSE_MOTION;
+		motion.motion.x = motion.motion.y = 10;
+		host.event(motion);
+		auto lastText = [&](Uint32 tick) {
+			RecordingCanvas canvas({320, 160}, measurer);
+			host.paint(canvas, tick);
+			return canvas.texts.back().second;
+		};
+		CHECK(lastText(100) == "Run");
+		CHECK(lastText(2599) == "Run");
+		CHECK(lastText(2600) == "Hold for details");
+		CHECK(lastText(10000) == "Hold for details");
+		custom.tooltipDelayMs = 0;
+		CHECK(lastText(20000) == "Run");
+		host.focus("run", true);
+		CHECK(lastText(30000) == "Run");
+		SDL_Event key{};
+		key.type = SDL_EVENT_KEY_DOWN;
+		key.key.key = SDLK_F1;
+		host.event(key);
+		CHECK(lastText(30001) == "Run the task");
+	}
+
 	TEST_CASE("icons and tooltips")
 	{
 		checkIconsAndTooltips();

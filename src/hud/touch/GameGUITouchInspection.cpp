@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "UnitDisplayNames.h"
+#include "BuildingPresentation.h"
+#include "ui/Help.h"
 #include "GameGUITouch.h"
+#include "ui/LibraryText.h"
 #include "GameGUI.h"
 #include "GlobalContainer.h"
 #include "InGameTouchTheme.h"
@@ -34,13 +38,14 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 		return result;
 	const auto l = layout();
 	const double u = globalContainer->gfx->logicalUnitsPerPoint();
-	auto add = [&](std::string key, std::string label, ViewRect r,
+	auto add = [&](ui::Tooltip help, std::string key, std::string label, ViewRect r,
 				   std::function<void(ViewPoint)> tap = {},
 				   std::optional<ViewRect> clip = {}) -> ui::PositionedControl &
 	{
 		ui::PositionedControl control;
 		control.key = "touch/" + key;
 		control.label = std::move(label);
+		control.help = std::move(help);
 		control.bounds = bounds(r);
 		if (clip)
 			control.clip = bounds(*clip);
@@ -56,7 +61,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 	};
 	auto scroll = [&](const std::string &key, ViewRect area, int surface)
 	{
-		auto &control = add(key, "Scroll content", area);
+		auto &control = add({}, key, "Scroll content", area);
 		control.role = "scroll";
 		control.value = int((surface == 3   ? scenarioMessageScroll
 							 : surface == 2 ? actionScroll
@@ -107,17 +112,17 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 			}
 		};
 		const bool confirmEnabled = preview.has_value() && !(placement && placement->dragging);
-		auto &confirm = add("placement/confirm", "Confirm construction", confirmRect(), confirmTap);
+		auto &confirm = add(Glob2UI::tooltip("confirm"), "placement/confirm", "Confirm construction", confirmRect(), confirmTap);
 		confirm.enabled = confirmEnabled;
 		confirm.identity = identity;
-		add("placement/cancel", "Cancel construction", cancelRect(), cancelTap).identity = identity;
+		add(Glob2UI::tooltip("cancel"), "placement/cancel", "Cancel construction", cancelRect(), cancelTap).identity = identity;
 		const auto rail = railToolRects(l);
 		if (rail.size() == 2)
 		{
-			auto &again = add("placement/rail/confirm", "Confirm construction", rail[0], confirmTap);
+			auto &again = add(Glob2UI::tooltip("confirm"), "placement/rail/confirm", "Confirm construction", rail[0], confirmTap);
 			again.enabled = confirmEnabled;
 			again.identity = identity;
-			add("placement/rail/cancel", "Cancel construction", rail[1], cancelTap).identity = identity;
+			add(Glob2UI::tooltip("cancel"), "placement/rail/cancel", "Cancel construction", rail[1], cancelTap).identity = identity;
 		}
 	};
 	if (!usesHUD())
@@ -127,15 +132,16 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 	}
 	if (peekOpen)
 	{
-		add("peek/backdrop", "Dismiss map tools", l.safe,
+		add(Glob2UI::tooltip("close"), "peek/backdrop", "Dismiss map tools", l.safe,
 			[this](ViewPoint) { dismissMapPanels(); });
-		add("minimap", "Map preview canvas", peekRect(), [this](ViewPoint p) { navigatePeek(p); })
+		add(Glob2UI::tooltip("minimap"), "minimap", "Map preview canvas", peekRect(), [this](ViewPoint p) { navigatePeek(p); })
 			.role = "canvas";
 		const auto buttons = peekButtons();
 		const char *keys[] = {"done", "out", "in"};
 		const char *labels[] = {"Done", "Zoom out", "Zoom in"};
 		for (int i = 0; i < int(buttons.size()); ++i)
-			add(std::string("peek/") + keys[i], labels[i], buttons[i],
+			add(Glob2UI::tooltip(i ? "zoom" : "close"),
+				std::string("peek/") + keys[i], labels[i], buttons[i],
 				[this, i](ViewPoint)
 				{
 					if (!i)
@@ -151,10 +157,20 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 				});
 		return result;
 	}
-	add("minimap", "Minimap canvas", minimapRect(), [this](ViewPoint p) { navigateMinimap(p); })
+	add(Glob2UI::tooltip("minimap"), "minimap", "Minimap canvas", minimapRect(), [this](ViewPoint p) { navigateMinimap(p); })
 		.role = "canvas";
+	// Use the same cells as drawHUD, including the separate portrait win-chance row.
+	const auto hud = hudLayout(l);
+	const char *const keys[] = {"worker-count", "explorer-count", "warrior-count", "prestige",
+								"converted-pair", "rate", "win-chance"};
+	const char *const labels[] = {"Workers", "Explorers", "Warriors", "Prestige",
+								  "Conversions", "Tick rate", "Win chance"};
+	for (int i = 0; i < int(hud.cells.size()); ++i)
+		if (i != 5 || !gui.canChangeGameSpeed())
+			add(Glob2UI::tooltip(std::string("counter ") + keys[i]),
+				std::string("stats/") + keys[i], labels[i], statRect(hud, i)).role = "label";
 	if (speedRect().w > 0)
-		add("speed", "Game speed", speedRect(), [this](ViewPoint) { gui.cycleGameSpeed(); }).value =
+		add(Glob2UI::tooltip("speed"), "speed", "Game speed", speedRect(), [this](ViewPoint) { gui.cycleGameSpeed(); }).value =
 			gui.litSpeedChevrons();
 	if (gui.selectionMode == GameGUI::TOOL_SELECTION)
 	{
@@ -165,7 +181,8 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 		const auto buttons = brushBarButtons();
 		const char *labels[] = {"Forbidden", "Guard", "Clear", "Farm"};
 		for (int i = 0; i < int(buttons.size()); ++i)
-			add("zone/" + std::to_string(i),
+			add(Glob2UI::tooltip(i < gui.toolManager.zoneTypeCount() ? "zone " + std::to_string(i) : "done"),
+				"zone/" + std::to_string(i),
 				i < gui.toolManager.zoneTypeCount() ? labels[i] : "Done", buttons[i],
 				[this, i](ViewPoint)
 				{
@@ -181,7 +198,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 				})
 				.selected = i == int(gui.toolManager.getZoneType());
 		if (const auto exits = railToolRects(l); exits.size() == 1)
-			add("zone/rail/done", "Done", exits[0],
+			add(Glob2UI::tooltip("done"), "zone/rail/done", "Done", exits[0],
 				[this](ViewPoint)
 				{
 					stroke.cancel();
@@ -190,7 +207,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 				});
 		const auto rail = brushHUD();
 		for (size_t i = 0; i < rail.detents.size(); ++i)
-			add("brush/shape/" + std::to_string(i),
+			add(Glob2UI::tooltip("brush"), "brush/shape/" + std::to_string(i),
 				"Brush " + std::to_string(BrushTool::getBrushWidth(i)) + "x" +
 					std::to_string(BrushTool::getBrushHeight(i)),
 				rail.detents[i],
@@ -201,7 +218,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 				})
 				.selected = gui.brush.getFigure() == i;
 		if (rail.mode.w > 0)
-			add("brush/mode", "Paint or erase", rail.mode,
+			add(Glob2UI::tooltip("brush"), "brush/mode", "Paint or erase", rail.mode,
 				[this](ViewPoint)
 				{
 					stroke.cancel();
@@ -211,7 +228,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 				})
 				.selected = gui.brush.getType() == BrushTool::MODE_DEL;
 		if (rail.pan.w > 0)
-			add("brush/pan", "Pan", rail.pan,
+			add(Glob2UI::tooltip("pan"), "brush/pan", "Pan", rail.pan,
 				[this](ViewPoint)
 				{
 					stroke.cancel();
@@ -219,7 +236,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 				})
 				.selected = brushPan;
 		if (rail.undo.w > 0)
-			add("brush/undo", "Undo stroke", rail.undo,
+			add(Glob2UI::tooltip("undo"), "brush/undo", "Undo stroke", rail.undo,
 				[this](ViewPoint)
 				{
 					stroke.cancel();
@@ -228,12 +245,14 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 	}
 	else
 	{
+		const char *topics[] = {"buildings", "flags", "tools", "objectives", "alliance", "menu"};
 		const char *keys[] = {"buildings", "flags", "tools", "objectives", "alliance", "menu"};
 		const char *labels[] = {"Buildings", "Flags", "Tools", "Objectives", "Alliances", "Menu"};
 		for (int i = 0; i < 6; ++i)
 		{
 			auto &control =
-				add(std::string("navigation/") + keys[i],
+				add(Glob2UI::tooltip(globalContainer->replaying && i < 2 ? (i ? "replay fast-forward" : "pause") : topics[i]),
+				std::string("navigation/") + keys[i],
 					globalContainer->replaying && i < 2 ? (i ? "Fast forward" : "Pause playback")
 														: labels[i],
 					navigationButtonRect(l, i),
@@ -266,17 +285,17 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 	if (message.w > 0 && message.h > 0)
 	{
 		if (scenarioMessageCollapsed)
-			add("scenario-message/expand", "Expand scenario message", message,
+			add(Glob2UI::tooltip("message"), "scenario-message/expand", "Expand scenario message", message,
 				[this](ViewPoint) { scenarioMessageCollapsed = false; });
 		else
 		{
 			scroll("scenario-message/scroll", message, 3);
 			const auto collapse = scenarioMessageCollapseRect();
 			if (collapse.w > 0 && collapse.h > 0)
-				add("scenario-message/collapse", "Collapse scenario message", collapse,
+				add(Glob2UI::tooltip("message"), "scenario-message/collapse", "Collapse scenario message", collapse,
 					[this](ViewPoint) { scenarioMessageCollapsed = true; });
 			if (gui.swallowSpaceKey)
-				add("scenario-message/continue", "Continue",
+				add(Glob2UI::tooltip("continue"), "scenario-message/continue", "Continue",
 					scenarioMessageContinueRect(),
 					[this](ViewPoint)
 					{
@@ -292,21 +311,27 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 		const auto items = lenses();
 		const auto rects = lensRects(l);
 		for (size_t i = 0; i < items.size() && i < rects.size(); ++i)
-			add("lens/" + std::to_string(items[i].action), items[i].label, rects[i],
+			add(Glob2UI::tooltip(items[i].topic),
+				"lens/" + std::to_string(items[i].action), items[i].label, rects[i],
 				[this, action = items[i].action](ViewPoint) { menuAction(action); })
 				.selected = items[i].selected;
 	}
 	else if (inspectingReadOnly())
 	{
-		add("inspector/close", "Close inspector", readOnlyCloseRect(),
+		add(Glob2UI::tooltip("close"), "inspector/close", "Close inspector", readOnlyCloseRect(),
 			[this](ViewPoint) { dismissMapPanels(); });
 		if (content.h > 0)
+		{
 			scroll("inspector/scroll", content, 1);
+			const bool unit = gui.selectionMode == GameGUI::UNIT_SELECTION;
+			add(Glob2UI::tooltip(unit ? unitHelpTopic(gui.drawnScene().panels.unit.state().typeNum) : "resources"),
+				unit ? "unit-info" : "resource-info", unit ? Glob2UI::libraryText("Selected unit") : "Resources", content).role = "label";
+		}
 	}
 	else if (inspecting())
 	{
 		const auto header = allocationRect();
-		add("inspector/close", "Close inspector",
+		add(Glob2UI::tooltip("close"), "inspector/close", "Close inspector",
 			{header.x + header.w - 48 * u, header.y, 48 * u, header.h},
 			[this](ViewPoint)
 			{
@@ -325,7 +350,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 			auto building = [&](std::string key, const BuildingAction &row, ViewRect box,
 								std::optional<ViewRect> clip = {}) -> ui::PositionedControl &
 			{
-				auto &control = add(
+				auto &control = add(Glob2UI::tooltip(row.topic),
 					prefix + key, row.label, box, [this](ViewPoint p) { tapBuildingAction(p); },
 					clip);
 				control.identity = identity;
@@ -417,7 +442,9 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 		for (size_t i = 0; i < items.size(); ++i)
 		{
 			std::string label = choiceName(items[i].name);
-			auto &control = add(
+			const auto &name = items[i].name;
+			auto help = name.starts_with("zone:") ? Glob2UI::tooltip("zone " + name.substr(5)) : Glob2UI::tooltip(buildingHelpTopic(name));
+			auto &control = add(std::move(help),
 				"palette/" + items[i].name, label, paletteItemRect(i),
 				[this, item = items[i]](ViewPoint) { activatePalette(item); }, content);
 			control.enabled = items[i].enabled;
@@ -430,12 +457,13 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 		scroll("tactical/scroll", l.panel, 1);
 		const auto actions = tacticalActions();
 		for (size_t i = 0; i < actions.size(); ++i)
-			add("tactical/" + std::to_string(actions[i].second) + "/" + std::to_string(i),
-				actions[i].first,
+			add(Glob2UI::tooltip(actions[i].topic),
+				"tactical/" + std::to_string(actions[i].action) + "/" + std::to_string(i),
+				actions[i].label,
 				{l.panel.x, l.panel.y + (i * 56 - panelScroll) * u, l.panel.w, 48 * u},
-				actions[i].second == -2
+				actions[i].action == -2
 					? std::function<void(ViewPoint)>{}
-					: std::function<void(ViewPoint)>{[this, action = actions[i].second](ViewPoint)
+					: std::function<void(ViewPoint)>{[this, action = actions[i].action](ViewPoint)
 													 { menuAction(action); }},
 				l.panel);
 	}
@@ -462,7 +490,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 					  { return control.bounds.intersects(bounds(stats.sheet)); });
 		const ViewRect header{stats.sheet.x, stats.sheet.y, stats.sheet.w,
             std::max(0., stats.body.y - stats.sheet.y)};
-		auto &sheet = add("statistics/sheet", "Statistics sheet; pull header down to close", header);
+		auto &sheet = add(Glob2UI::tooltip("statistics"), "statistics/sheet", "Statistics sheet; pull header down to close", header);
 		// Match the embedded panel's integer top edge. Outward rounding must
 		// not overlap it by one pixel and block the entire draggable header.
 		sheet.bounds.h = std::max(0, int(stats.body.y) - sheet.bounds.y);
@@ -478,7 +506,7 @@ std::vector<ui::PositionedControl> GameGUITouch::describeControls()
 			statsDrag = 0;
 			return true;
 		};
-		add("statistics/close", "Close statistics", stats.close,
+		add(Glob2UI::tooltip("close"), "statistics/close", "Close statistics", stats.close,
 			[this](ViewPoint) { statsOpen = false; });
 	}
 	return result;
@@ -545,6 +573,6 @@ bool GameGUITouch::pointerControlAllowed(ViewPoint p)
 	const auto controls = describeControls();
 	for (const auto &control : controls)
 		if (control.key == key)
-			return control.enabled && !control.actions.empty() && controlAllowed(key, control.actions.front());
+			return control.role == "label" || (control.enabled && !control.actions.empty() && controlAllowed(key, control.actions.front()));
 	return false;
 }

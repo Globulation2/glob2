@@ -107,6 +107,7 @@ struct FieldOptions
 	double controlWidth = 220;
 	// Force stacked or inline instead of adapting to width.
 	std::optional<bool> stacked;
+	Tooltip tooltip;
 };
 // A labelled control that stacks on narrow layouts and sits inline otherwise.
 Element field(const std::string &label, Element control, FieldOptions options = {});

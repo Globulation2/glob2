@@ -18,6 +18,7 @@ class PositionedNode final : public Node
 	{
 		key = control.key;
 		bounds = control.bounds;
+		help = control.help;
 	}
 	Size measure(const LayoutContext &, Constraints constraints) override
 	{

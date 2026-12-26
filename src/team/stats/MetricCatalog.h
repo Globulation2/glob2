@@ -130,6 +130,8 @@ struct Metric
 	const char *splitKey = "[stat view split]";
 
 	std::string titleKey() const { return std::string("[stat ") + id + "]"; }
+	std::string detailsKey() const { return std::string("[stat ") + id + " details]"; }
+	std::string summaryKey() const { return std::string("[stat ") + id + " summary]"; }
 	std::string aboutKey() const { return std::string("[stat ") + id + " about]"; }
 };
 

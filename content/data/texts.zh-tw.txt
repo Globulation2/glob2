@@ -7380,5 +7380,1285 @@ AI
 板塊大小
 [Glacier width]
 冰川寬度
+[library More info]
+更多資訊
+[library Selected unit]
+已選取的單位
+[help building inn summary]
+在客棧為飢餓的單位供餐
+[help building inn details]
+工人把小麥送到客棧製作餐點。把客棧建在繁忙的工作地點附近，能讓飢餓的單位少走些路。如果客棧一直沒有食物，請檢查分派的人手和附近的小麥供應。
+[help building swarm summary]
+在孢子堆生產新單位
+[help building swarm details]
+工人將食物送到孢子堆，培育新的工人、探索者和士兵。調整生產比例，就能優先培育某一類單位。隨著殖民地擴大，記得為客棧預留足夠的小麥。
+[help building hospital summary]
+在醫院救治受傷的單位
+[help building hospital details]
+受傷的部隊會來這裡休養，然後再回到戰場。醫院應設在靠近戰場的地方，並保持入口暢通，以便受傷的戰士能夠順利進入。
+[help building racetrack summary]
+訓練單元運作速度更快
+[help building racetrack details]
+部隊在此接受訓練，以加快陸地行軍速度。行軍速度越快，工人運送物資的時間就越短，尤其是在資源距離所需建築較遠的情況下。
+[help building swimmingpool summary]
+教孩子游泳
+[help building swimmingpool details]
+地面部隊在此進行渡水訓練。游泳能力的提升將開啟通往島嶼和遠方資源點的路線。確保你的部隊能夠透過陸路抵達訓練場地。
+[help building barracks summary]
+訓練戰士進行戰鬥
+[help building barracks details]
+戰士們會前往兵營提昇戰鬥技能。訓練會暫時使他們遠離前線，因此在將新兵派往戰場之前，應該給他們一些訓練時間。
+[help building school summary]
+培訓工人進行建設和升級改造
+[help building school details]
+工人們在這裡學習以提升他們的建築技能。如果升級改造工程有材料但沒有合格的工人，請檢查您學校的水平，並給工人時間進行培訓。
+[help building defencetower summary]
+向附近敵人開火
+[help building defencetower details]
+防禦塔可以攻擊射程內的敵方單位和建築物。將其放置在敵人接近你的殖民地的地方，並安排工人隨時補充彈藥以應對戰鬥。
+[help building explorationflag summary]
+派遣探索者到偵察該地區
+[help building explorationflag details]
+將此旗幟放置在需要視野的位置。設定吸引的探險者數量以及他們的活動範圍。需要地面攻擊會限制哪些探險者可以回應。
+[help building warflag summary]
+召集戰士們到旗幟周圍。
+[help building warflag details]
+在受威脅的建築物或敵方陣地附近放置一面戰旗。選擇吸引的戰士數量，然後調整半徑，以便集中他們或覆蓋更大範圍的區域。
+[help building clearingflag summary]
+清除旗幟周圍的選定資源
+[help building clearingflag details]
+選擇工人應該移除旗幟範圍內哪些資源。在貴重物資附近使用較小的半徑，以便工人在清理建築工地的同時，保留附近的資源。
+[help building stonewall summary]
+用牆壁阻擋地面通道
+[help building stonewall details]
+建造圍牆來改變地面部隊的行進路線或縮小通往你殖民地的通道。留出空隙供你的工人通行，並確保附近建築的入口仍然暢通。
+[help building market summary]
+與其他殖民地交換商品
+[help building market details]
+市場允許殖民地之間交換水果。交易前，請檢查你的殖民地有哪些水果可供使用，以及需要哪些水果。市場可以處理的商品種類取決於比賽規則。
+[help unit worker summary]
+收集物資並建造房屋
+[help unit worker details]
+工人會依照建築和旗幟的需求自行選擇任務。如果有任務無人接手，請先檢查路線、所需技能和其他任務的人力分配，再決定是否讓孢子堆培育更多工人。
+[help unit warrior summary]
+保衛領土並攻擊敵人
+[help unit warrior details]
+戰士們會與附近的敵人交戰，並回應戰旗的召喚。派遣他們出征前，請檢查他們的攻擊訓練情況和健康狀況。受傷的戰士可能會離開前線尋求治療。
+[help unit explorer summary]
+從空中偵察地形
+[help unit explorer details]
+探險者飛越障礙物來探索地圖。放置探險旗幟可以讓他們停留在特定區域附近。在請求探險者進行地面攻擊之前，請先檢查他們的能力。
+[help unit summary]
+檢查單元的當前活動
+[help unit details]
+檢查單位的健康狀況、食物和當前任務，以了解其離職原因。單位會根據建築請求和標記自行選擇任務。
+[help resources summary]
+檢查當地剩餘供應情況
+[help resources details]
+每種材料都顯示剩餘量和瓷磚的承載能力。無窮大符號表示採集不會耗盡該材料。擴大生產規模前，請先檢查附近的補給情況。
+[help counter worker-count summary]
+查看工人餘缺與總數
+[help counter worker-count details]
+第一個數字是閒置工人數減去尚缺的工人數。負數表示有任務正在等待工人。第二個數字是所有存活的工人總數，包含正在工作的工人。
+[help counter explorer-count summary]
+查看閒置探索者人數與總數
+[help counter explorer-count details]
+第一個數字表示可用的探索器數量。第二個數字包含已指派的探索器。如果沒有空閒的探索器，則減少其他旗幟的請求，或提高集群的探索器產量。
+[help counter warrior-count summary]
+查看閒置士兵人數與總數
+[help counter warrior-count details]
+第一個數字統計可用戰士人數。第二個數字統計所有存活戰士人數。在請求增援進入新戰線之前，請先檢查現有戰旗和傷亡部隊。
+[help counter prestige summary]
+追蹤高級建築帶來的聲望
+[help counter prestige details]
+你最先進的建築會為你贏得聲望。在以聲望為目標的比賽中，將你的得分與其他殖民地進行比較，並在「統計數據」中查看剩餘要求。
+[help counter win-chance summary]
+估算一下你的獲勝幾率
+[help counter win-chance details]
+這個百分比是根據已記錄的比賽統計數據估算出的可能結果。該模型無法了解您的計劃或所有戰術優勢。請觀察比賽進行過程中估算結果的變化。
+[help counter converted-in summary]
+統計加入你殖民地的單位數量
+[help counter converted-in details]
+這些單位已轉而效忠你的殖民地。更優質的食物可以吸引其他殖民地的單位。將此數量與離境數量進行比較，以確定轉換是否增加了你的人口。
+[help counter converted-out summary]
+統計離開你殖民地的單位數量。
+[help counter converted-out details]
+這些部隊轉移到了另一個殖民地。如果離境人數持續上升，請檢查你的客棧是否有食物，部隊是否可以到達，以及其他殖民地提供哪些水果。
+[help counter converted-pair summary]
+比較得失單位數量
+[help counter converted-pair details]
+這兩個統計數據分別顯示了部隊透過轉換加入和離開的情況。更好的膳食可以促使部隊改變立場。如果離開的部隊數量超過到達的部隊數量，請檢查您的客棧和水果供應情況。
+[help counter rate summary]
+檢查每秒模擬步數
+[help counter rate details]
+這顯示了遊戲每秒處理的步驟數。如果處理速度下降，即使螢幕看起來仍然流暢，單位和建築的進度也會變慢。
+[help counter population summary]
+統計所有居住單元
+[help counter population details]
+總數包括工人、戰士和探索者。將其與尋找食物的人數進行比較，看看你的客棧能否滿足不斷增長的殖民地的需求。
+[help counter buildings summary]
+統計你殖民地中的建築物數量
+[help counter buildings details]
+使用此總額來追蹤您的賠償金額。開啟「統計資料」以查看按建築類型劃分的明細，並了解施工和損失如何影響賠償金額。
+[help counter food summary]
+比較糧食庫存與產能
+[help counter food details]
+第一個數字表示儲存的食物量，第二個數字表示食物的裝載量。如果庫存持續偏低而民眾卻面臨飢餓，請檢查小麥供應情況和運輸路線。
+[help counter hungry summary]
+統計需要食物的單位數量
+[help counter hungry details]
+飢餓的部隊會放下任務外出覓食。如果飢餓的部隊數量持續居高不下，請檢查您的客棧是否暢通無阻、是否有空位以及是否有足夠的糧食儲備。
+[help counter hurt summary]
+需要治療的單位數量
+[help counter hurt details]
+受傷的部隊可能需要離開戰場進行休養。戰鬥中傷亡人數的上升是檢查醫院容量和從前線撤退路線的重要原因。
+[help counter attack summary]
+評估你戰士的戰鬥力
+[help counter attack details]
+這個評分綜合考慮了戰士的攻擊力度和速度。將其與戰士數量進行比較，即可了解訓練如何提升殖民地的戰鬥力。
+[help counter defence summary]
+估算你的防禦塔的火力
+[help counter defence details]
+這個分數綜合了你防禦塔的火力。也要檢查它們的位置和彈藥量，因為即使是強大的防禦塔也只能保護射程內的目標。
+[help speed summary]
+更改模擬速度
+[help speed details]
+選擇比賽節奏。放慢節奏以便在戰鬥中下達多個指令，或加快節奏以便在工人建造時進行。節奏越快，留給對手的反應時間就越少。
+[help menu summary]
+開啟比賽選單
+[help menu details]
+您可以在這裡返回遊戲、更改設定或退出比賽。可用選項取決於您是本地遊戲、線上遊戲還是觀看回放。
+[help objectives summary]
+檢查情境目標
+[help objectives details]
+仔細閱讀任務描述，了解你需要完成的任務。如果下一步不清楚，請將目標與最新指示進行對比，並檢查哪些目標尚未完成。
+[help alliance summary]
+審查盟友和共享信息
+[help alliance details]
+檢查你與其他團隊的關係以及你們分享的資訊。在協調進攻或分享殖民地詳情之前，請檢查視野和聊天設定。
+[help buildings summary]
+選擇要放置的建築物
+[help buildings details]
+選擇一棟建築物，然後在地圖上選擇一塊空地。檢查附近的資源，並預留一條路線，方便工人攜帶材料到達現場。
+[help flags summary]
+直接單位和標記區域
+[help flags details]
+放置旗幟可以吸引單位前往指定位置，或繪製區域來引導其行動。選擇現有旗幟可以更改其用途和範圍。
+[help statistics summary]
+比較不同時期的殖民統計數據
+[help statistics details]
+選擇一項指標來查看你的殖民地發生了哪些變化。比較人口和食物供應等相關趨勢，找出短缺何時開始出現。
+[help graphs summary]
+查看趨勢和地圖疊加層
+[help graphs details]
+檢查殖民地的狀況，並開啟地圖疊圖來找出問題。例如，使用飢餓疊加層來尋找遠離食物的單位。
+[help tools summary]
+開啟地圖工具和統計數據
+[help tools details]
+選擇疊加層可以突出顯示問題、查看殖民地統計資料或查看訊息。按住小地圖即可放大，以便更全面地查看情況。
+[help event summary]
+在地圖上找到此活動
+[help event details]
+選擇通知即可將攝影機移到事件發生位置。重複事件可能會同時出現，因此當多個警報同時到達時，請查看計數。
+[help minimap summary]
+將鏡頭移到地圖上
+[help minimap details]
+在小地圖上選擇一個位置進行查看。使用概覽功能可以在你的殖民地和遠處的單位之間快速切換，無需拖曳滑鼠橫跨整個地圖。
+[help zoom summary]
+更改地圖比例尺
+[help zoom details]
+縮小畫面以觀察多條戰線上的動向。放大畫面以查看擁擠的建築物入口，或在附近的單位和資源中精確放置旗幟。
+[help fit summary]
+在概覽圖和實際尺寸之間切換
+[help fit details]
+將整張地圖調整到可用空間內，即可同時看到遠處的殖民地。切換回正常比例尺，即可查看單一建築和單位。
+[help workers summary]
+設定所需的單位數量
+[help workers details]
+調整此處的工作單元數量。當單元繁忙、出差或無法工作時，分配的單元數量可能會減少。減少目標數量以便騰出單元執行其他任務。
+[help priority summary]
+選擇哪些工作優先招人。
+[help priority details]
+優先順序越高，當多個工作競爭工人時，該建築的優先順序就越高。在物資或建築急需時提高優先級，短缺後則降低優先級。
+[help range summary]
+設定旗幟的工作半徑
+[help range details]
+半徑限制了指定單位可以圍繞旗幟移動的範圍。縮小半徑可以集中兵力攻擊某一點，擴大半徑則可以涵蓋附近的多個目標。
+[help production summary]
+調整新單位的組合
+[help production details]
+每個數字代表孢子堆產量的一部分。如果工人的權重是戰士的兩倍，則意味著每個戰士對應兩個工人。將某個權重設為零即可排除該類型孢子堆。
+[help clear summary]
+選擇要移除的資源
+[help clear details]
+被指派此標記區域的工人會移除其半徑範圍內的選定材料。如果您只需要清除一種障礙物，則無需勾選貴重材料。
+[help level summary]
+需要達到最低培訓水平
+[help level details]
+只有經過至少如此訓練的部隊才能回應此訊號。如果符合條件的部隊太少，則降低要求；或在提升訊號之前訓練更多部隊。
+[help bombing summary]
+選擇哪些探索者可以做出回應
+[help bombing details]
+允許任何探險者進行偵察，或要求探險者俱備攻擊地面目標的能力。如果該旗幟無人回應，則檢查是否有可用的探險者符合要求。
+[help construction summary]
+管理維修和升級
+[help construction details]
+在條件允許的情況下，修復損壞或改善建築物。如果工程停滯，請檢查週邊空間、工人技能和物資供應。取消項目將終止目前項目。
+[help destroy summary]
+管理此結構的拆除工作
+[help destroy details]
+拆除作業會移除該建築物或旗幟，並釋放其關聯的單位。請先檢查哪些單位依賴它。移除操作進行中時，取消操作會停止拆除。
+[help cancel summary]
+取消待處理的操作
+[help cancel details]
+放棄目前選擇並返回先前的控制介面。您可以查看地圖或調整計劃，然後再執行相同的操作。
+[help confirm summary]
+將預覽圖放置在地圖上
+[help confirm details]
+確認前請檢查預覽的位置和占地面積。如果放置位置被阻擋，請將其移至空曠區域，並留出空間供單位接近。
+[help placement summary]
+選擇建造地點
+[help placement details]
+將預覽圖移到空地上，檢查建築物的位置是否適當。在確定位置之前，請規劃好通往資源點和附近建築物的路線。
+[help zone 0 summary]
+標記地面部隊應避免
+[help zone 0 details]
+在危險路線或需要保持暢通的區域塗上禁行標誌。但要留出繞行路線，以便工作人員仍能取得物資。
+[help zone 1 summary]
+為戰士們劃定領地，讓他們守衛
+[help zone 1 details]
+標出你希望戰士守護的道路。先從殖民地附近的入口和繁忙路線開始，然後隨著定居點的擴張調整區域。
+[help zone 2 summary]
+標記清理資源
+[help zone 2 details]
+用油漆遮蓋住阻礙道路或建築工地的物品。工人會清理標記區域，所以請勿用刷子觸碰您想要保留的物品。
+[help zone 3 summary]
+劃定耕地
+[help zone 3 details]
+在你想讓工人耕作的區域塗上油漆。盡量靠近蜂巢，並確保通往鄰近建築的路徑暢通無阻，以便工人能夠到達。
+[help brush summary]
+調整你繪製領土的方式
+[help brush details]
+選擇畫筆大小，然後在地圖上拖曳滑鼠進行繪製或清除。在入口附近使用小畫筆，以確保重要路線暢通。
+[help pan summary]
+繪製地圖時移動地圖
+[help pan details]
+開啟平移模式即可拖曳地圖而不改變標記區域。當邊界的下一部分出現在視野中時，再次關閉平移模式。
+[help undo summary]
+反向執行上一筆。
+[help undo details]
+如果最近一次塗刷的筆觸越界或覆蓋範圍過大，請撤銷該筆觸。在建築物或道路附近重新塗刷時，請嘗試使用較小的畫筆。
+[help done summary]
+完成此區域的標記
+[help done details]
+鬆開畫筆，返回調色盤。您繪製的標記仍保留在地圖上。再次選擇區域工具即可擴充或擦除這些標記。
+[help normal summary]
+隱藏當前地圖疊加層
+[help normal details]
+檢查完問題後，恢復地圖的預設顏色。隱藏疊加層可以保留您的指令，並使地形和單位顏色更清晰可見。
+[help starving summary]
+在地圖上找到飢餓的單位
+[help starving details]
+尋找飢餓單位聚集的地方。如果同一區域持續被標記，請檢查通往最近客棧的路線、客棧的食物庫存以及是否有空位。
+[help damaged summary]
+在地圖上找到受傷的單位
+[help damaged details]
+在戰鬥區域附近尋找受傷的單位。檢查他們是否能夠到達醫院，以及地圖該區域附近是否需要更多的醫療資源。
+[help defense summary]
+檢查本地防禦覆蓋範圍
+[help defense details]
+標記已防禦區域，尋找殖民地周圍的漏洞。在決定在哪裡建造另一座防禦塔之前，將防禦覆蓋範圍與敵人可能採取的路徑進行比較。
+[help fertility summary]
+在地圖上找到肥沃的土地
+[help fertility details]
+利用陰影來比較地圖上不同區域的生長條件。在決定殖民地擴張地點之前，請先查看附近的資源以及工人需要行進的距離。
+[help bars summary]
+顯示健康狀況和食物儲備
+[help bars details]
+在部隊旁邊顯示傷亡和飢餓狀態條，以便在戰鬥中觀察敵情。當敵群過於密集，難以看清地形時，應再次隱藏這些長條圖。
+[help history summary]
+閱讀之前的比賽訊息
+[help history details]
+查看您因瀏覽其他內容而錯過的聊天和遊戲通知。留意最新的消息，例如盟友的請求或殖民事件的提醒。
+[help mark summary]
+向盟友指出地點
+[help mark details]
+在地圖上選擇一個地點，吸引盟友的注意。透過聊天功能說明你是否需要增援或發現了威脅。
+[help chat summary]
+給其他玩家留言
+[help chat details]
+打開訊息欄與其他玩家協調。在分享集結點或殖民地詳情之前，請先確認哪些玩家可以接收您的訊息。
+[help replay play summary]
+恢復正常回放
+[help replay play details]
+繼續以正常速度觀看錄製的比賽。跟隨比賽進程，並在想要仔細查看某個判罰時再次暫停。
+[help replay pause summary]
+暫停錄製的比賽
+[help replay pause details]
+暫停目前播放，以便查看位置或比較球隊。準備好繼續觀看比賽時，請使用「播放」按鈕。
+[help replay fast-forward summary]
+加快觀看重播速度
+[help replay fast-forward details]
+快速跳過錄音中較為安靜的段落，直接進入戰鬥或擴張場景。想要仔細觀察單一動作時，請恢復正常播放。
+[help progress summary]
+透過回放查看進度
+[help progress details]
+將目前播放位置與錄音時長進行比較。使用播放控制功能減慢播放速度以突出顯示關鍵事件，或加快播放速度以跳過安靜片段。
+[help spectator summary]
+選擇觀看內容
+[help spectator details]
+選擇要跟隨的隊伍，並決定顯示地圖的哪些部分。更改旗幟和區域的可見性，以查看單位移動背後的指令。
+[help spectator fog summary]
+展現視覺的局限性
+[help spectator fog details]
+開啟迷霧模式，即可查看所選隊伍資訊缺失的區域。關閉迷霧模式，則可獲得該隊伍視野範圍之外的敵方動向和威脅的更廣泛資訊。
+[help spectator vision summary]
+結合各隊的視野
+[help spectator vision details]
+顯示所有隊伍共同看到的資訊。切換回單一隊伍，查看其單位移動或對手接近時所掌握的資訊。
+[help spectator areas summary]
+在地圖上顯示標記區域
+[help spectator areas details]
+揭示塗繪的命令，了解部隊為何避開某些路線或專注於清理和守衛某個區域。隱藏標記以獲得清晰的視野。
+[help spectator flags summary]
+在地圖上顯示旗幟
+[help spectator flags details]
+顯示旗幟可以查看各隊部隊的部署方向。再次隱藏旗幟則可以在不遮擋地形的情況下追蹤部隊在地圖密集區域的移動。
+[help team summary]
+跟隨這個團隊的視角
+[help team details]
+選擇你想查看資訊的殖民地。啟用霧效並關閉聯合視野後，你可以使用該隊伍的視野來觀看比賽。
+[help message summary]
+展開或折疊場景說明
+[help message details]
+開啟完整郵件即可查看目前說明。執行任務時，如果需要更多空間查看地圖，請將其折疊起來。
+[help continue summary]
+跳過這些說明
+[help continue details]
+請先閱讀完當前資訊再繼續。確認後，劇情才能繼續推進，所以請花點時間查看其中提到的地點或目標。
+[help close summary]
+關閉此面板
+[help close details]
+查看此處資訊後，請返回地圖。關閉面板後，現有指令仍然有效，各單位可以繼續執行您指派的任務。
+[help custom summary]
+設定自訂比賽
+[help custom details]
+選擇地圖，新增對手，並在遊戲開始前調整規則。建議先從小地圖和單一對手開始，嘗試新的策略。
+[help campaign summary]
+完成一系列任務
+[help campaign details]
+選擇一個戰役，開啟一個可用的任務即可查看其目標。獲勝後返回此處查看進度並選擇下一個挑戰。
+[help load summary]
+繼續已儲存的遊戲
+[help load details]
+選擇已儲存的比賽，即可從錄製時的狀態繼續遊戲。載入前請檢查地圖和儲存名稱，確保返回目標殖民地。
+[help tutorial summary]
+學習管理孢子堆
+[help tutorial details]
+按照指導課程學習建造、餵食單位和下達指令。根據地圖上的當前目標進行操作，遇到困難時可以使用課程提示。
+[help online summary]
+透過網路進行遊戲
+[help online details]
+打開線上大廳尋找其他玩家並加入比賽。在標記自己準備好之前，請先查看房間內的地圖、隊伍和比賽規則。
+[help lan summary]
+在本地網路上玩遊戲
+[help lan details]
+在同一區域網路內建立或加入遊戲。如果好友的遊戲未顯示，請檢查兩台裝置是否連接到相同網路。
+[help settings summary]
+將遊戲調整到適合您的設備
+[help settings details]
+變更版面配置、文字大小、圖形、聲音和控制項。嘗試使用更大的文字大小來顯示難以閱讀的標籤，或使用觸控佈局來在小螢幕上顯示較大的目標。
+[help editor summary]
+建立或變更地圖
+[help editor details]
+新建地圖或開啟現有地圖，即可塑造地形、放置資源和安排起始位置。在嘗試使用喜愛的地圖之前，請先儲存一份副本。
+[help credits summary]
+認識 Globulation 2 背後的團隊
+[help credits details]
+瀏覽遊戲製作人員名單，了解從程式編寫、美術設計到音樂創作和語言翻譯等所有貢獻者。瀏覽完畢後返回主選單。
+[help quit summary]
+閉合球狀體 2
+[help quit details]
+遊戲結束後請退出。下次若要繼續之前的殖民地，請開啟讀取介面並選擇要復原的檔案。
+[help report summary]
+報告遊戲問題
+[help report details]
+描述發生了什麼，你的預期結果是什麼，以及導致問題的步驟。如果某個控制項難以觸及，請說明佈局和你使用的設備。
+[help more summary]
+尋找更多選單選項
+[help more details]
+打開主選單的其餘部分，即可查看更多遊戲方式、編輯工具和社群連結。返回首頁即可查看主要遊戲選項。
+[help save summary]
+儲存目前比賽
+[help save details]
+此時保存比賽錄影，以便日後繼續。選擇一個獨特的名稱，也方便儲存先前的檔案。
+[help load replay summary]
+開啟已記錄的比賽
+[help load replay details]
+選擇回放即可從頭觀看比賽。使用播放控制功能可在關鍵判罰處暫停，或快轉跳過比賽的平靜階段。
+[help options summary]
+遊戲過程中可調整選項
+[help options details]
+打開比賽選項即可在遊戲過程中更改偏好設定。使用完整設定介面可以對畫面、佈局和遊戲操控方式進行更多設定。
+[help telemetry summary]
+檢查電腦玩家的決策
+[help telemetry details]
+查看電腦玩家的行動資訊。將他們的優先順序與地圖上的建築和單位進行比較，以了解他們選擇特定行動的原因。
+[help hive summary]
+向指揮官下達命令
+[help hive details]
+描述殖民地的任務或查看現有指令。您可以單獨暫停或取消指令，並在「控制」中變更指揮官快捷鍵。
+[help pause summary]
+暫停或恢復操作
+[help pause details]
+暫停比賽以評估形勢，或在準備好後繼續。在網路比賽中，請先查看可用的暫停時間，然後再考慮使用休息功能。
+[help restart summary]
+重新開始這堂課
+[help restart details]
+返回目前課程的開頭，重新學習課程說明並再次練習步驟。本次練習的進度將會遺失。
+[help leave summary]
+退出目前比賽
+[help leave details]
+離開前請仔細閱讀確認訊息。如果您想稍後繼續遊戲，請先儲存本地存檔。其他玩家可能會在您離開線上比賽後繼續遊戲。
+[help return summary]
+返回地圖
+[help return details]
+關閉比賽選單，返回目前比賽或重播。如果您預期比賽會繼續進行但沒有任何反應，請檢查暫停指示器。
+[help share A summary]
+與這支隊伍結盟
+[help share A details]
+選擇你的殖民地是否將此團隊視為盟友。在尋求合作之前，請先了解對方團隊的意圖，並查看各自的願景和聊天選項。
+[help share V summary]
+與團隊分享地圖願景
+[help share V details]
+允許這支隊伍看到你的殖民地所看到的一切。共享視野有助於協調進攻和防禦，但也可能暴露你部隊的位置。
+[help share fV summary]
+與該團隊分享食品訊息
+[help share fV details]
+讓這支隊伍參觀一下你們的餐飲設施，讓他們的單位能找到用餐地點。在向更多訪客提供餐點之前，請檢查一下你們的小麥供應情況。
+[help share mV summary]
+與該團隊分享市場訊息
+[help share mV details]
+讓這個團隊來檢視一下你們的市場，協助安排交易。確認你們想交易哪些商品，以及工人能否到達相關市場。
+[help share C summary]
+將此團隊加入聊天中
+[help share C details]
+選擇是否允許該隊伍接收您的訊息。在發送進攻計劃或請求盟友防守特定地點之前，請先查看已選擇的隊伍。
+[help setting graphics.artwork summary]
+選擇藝術細節的級別
+[help setting graphics.artwork details]
+更高解析度的圖片在放大時能顯示更多細節。選擇原圖可以減輕設備的負載。更改將在您下次開啟遊戲或編輯器時生效。
+[help setting graphics.artwork.keep summary]
+保留原畫
+[help setting graphics.artwork.keep details]
+在以後的遊戲中，請使用原始素材，而不是自動嘗試更高的細節等級。如果切換到原始素材後遊戲運作更流暢，請選擇此選項。
+[help setting display.mode summary]
+在視窗模式和全螢幕模式之間切換
+[help setting display.mode details]
+使用視窗模式可以保持其他應用程式可見，或使用全螢幕模式為地圖留出更多空間。如果控制看起來太小，請單獨調整介面縮放比例。
+[help setting display.uiscale summary]
+調整整個介面大小
+[help setting display.uiscale details]
+增大比例尺可以使控制更易於閱讀和選擇。較小的比例尺可以為地圖留出更多空間。使用文字大小可以單獨放大文字。
+[help setting graphics.skins summary]
+顯示自訂殖民地外觀
+[help setting graphics.skins details]
+顯示玩家為其單位和建築物選擇的殖民地皮膚。在您的裝置上關閉此功能，即可使用熟悉的經典美術風格和隊伍顏色。
+[help setting graphics.clouds summary]
+在地圖上顯示雲層
+[help setting graphics.clouds details]
+在地形上方繪製雲層。關閉雲層可以更清楚地顯示小型單位和資源。雲層陰影有單獨的設定選項，您可以根據需要選擇是否保留。
+[help setting graphics.shadows summary]
+在地形上顯示雲影
+[help setting graphics.shadows details]
+當雲層飄過時，地面上會顯示陰影區域。如果這些陰影影響地圖顏色或疊加層的辨識度，您可以單獨隱藏它們。
+[help setting graphics.particles summary]
+顯示煙霧和建築物效果
+[help setting graphics.particles details]
+在建築物周圍顯示煙霧等小型特效。如果大型聚落或繁忙建築物附近顯示速度變慢，請關閉這些特效以減少視覺幹擾。
+[help setting graphics.magic summary]
+選擇法術的外觀
+[help setting graphics.magic details]
+完整特效會在戰鬥中展現魔法的動態效果。如果動畫太繁複或讓戰鬥難以看清，可以選擇簡易特效。即使如此，你仍然可以看到法術何時生效。
+[help setting graphics.torus summary]
+自動切換到環面視圖
+[help setting graphics.torus details]
+地圖邊緣會環繞顯示。這種視圖有助於在縮小地圖時顯示相對兩側的連接方式。您的渲染器必須支援此功能，此選擇才能生效。
+[help setting display.menutheme summary]
+更改菜單和大廳顏色
+[help setting display.menutheme details]
+選擇選單、多人遊戲房間和結果頁面使用的顏色和背景。如果標籤與背景混為一談，請嘗試其他主題。比賽對話框使用單獨的主題。
+[help setting display.gametheme summary]
+遊戲過程中會變換顏色
+[help setting display.gametheme details]
+選擇比賽和編輯器中對話方塊和觸控控制項的顏色。嘗試使用與您最常玩的地形形成鮮明對比的主題。
+[help setting graphics.panels summary]
+選擇實心或半透明面板
+[help setting graphics.panels details]
+半透明面板可以讓您看到控制面板後面的部分地圖。如果移動的單位或複雜的地形導致文字難以辨認，請選擇不透明面板。
+[help setting display.textsize summary]
+文字放大與地圖縮放無關
+[help setting display.textsize details]
+增大介面所有字體的大小。更大的文字可能會換行顯示，因此某些面板可能需要滾動才能顯示。地圖比例維持不變。
+[help setting display.presentation summary]
+選擇介面佈局
+[help setting display.presentation details]
+選擇適合您螢幕和輸入方式的佈局。手機佈局通常讓常用操作觸手可及，而大螢幕則可以在地圖旁邊顯示更多控制項。
+[help setting graphics.fps summary]
+設定目標幀速率
+[help setting graphics.fps details]
+更高的幀速率可以使滾動和動畫更流暢，但會消耗更多電力。降低目標幀速率可以節省電力。遊戲速度控制比賽的進行速度。
+[help setting graphics.paths summary]
+改變路徑線的外觀
+[help setting graphics.paths details]
+實線在複雜的地形中格外醒目。半透明線條則能讓下方更多的地圖內容顯露出來，這在多條路線穿越同一區域時非常有用。
+[help setting graphics.indicators summary]
+平滑進度條的邊緣
+[help setting graphics.indicators details]
+當指標填滿或清空時，平滑移動的邊緣。如果您在低螢幕解析度下查看多個小柱狀圖時更喜歡硬邊效果，請關閉平滑功能。
+[help setting graphics.animation summary]
+動畫裝飾介面圖
+[help setting graphics.animation details]
+允許裝飾元素（例如勝利畫面）呈現動態效果。比賽結束後，將其關閉以顯示靜態圖像。降低動態效果也可以關閉此動畫。
+[help setting graphics.zoomdetail summary]
+根據地圖縮放調整細節
+[help setting graphics.zoomdetail details]
+縮小地圖時，簡化單位、地形、區域和指示器，以保持概覽清晰易讀。放大地圖時，可以更清楚地查看單一單位和附近特徵。
+[help setting graphics.unitmotion summary]
+遊戲步驟之間的流暢移動
+[help setting graphics.unitmotion details]
+在模擬步驟之間繪製中間位置，使單位看起來像是連續移動的。關閉此功能可查看逐步移動或減少低速設備上的繪圖工作量。
+[help setting graphics.smoothfog summary]
+淡入淡出地圖可見性變化
+[help setting graphics.smoothfog details]
+當單位發現或失去對地形的視野時，地形會逐漸淡出。關閉此功能可在探索區域邊緣移動時立即顯示視覺變化。
+[help setting graphics.renderer summary]
+選擇遊戲繪製幀的方式
+[help setting graphics.renderer details]
+選擇設備支援的渲染器。變更將在下一幀完成後生效，因此您可以在比賽進行過程中比較地圖的顯示效果。
+[help setting display.zoomdrag summary]
+單指縮放
+[help setting display.zoomdrag details]
+雙擊地圖，第二次點擊時手指不要放開。拖曳滑鼠調整比例，直到視圖合適後放開手指。
+[help setting display.thumb summary]
+將控制按鈕移到你慣用的手上
+[help setting display.thumb details]
+選擇靠近您常用拇指的底部角落。手機佈局將控制按鈕集中在這一側，以減少您跨越螢幕的操作。
+[help setting audio.mute summary]
+寂靜、音樂與人聲
+[help setting audio.mute details]
+關閉遊戲音效，同時保持您預設的音量設定。關閉靜音功能即可恢復先前的混音效果，或分別調整音樂和語音音量。
+[help setting audio.set summary]
+為每場比賽選擇音樂
+[help setting audio.set details]
+選擇遊戲時播放的背景音樂。選擇隨機播放，讓每場比賽都充滿新鮮感。可選音樂取決於已安裝的音樂庫。
+[help setting audio.music summary]
+調整音樂音量
+[help setting audio.music details]
+您可以獨立調整背景音樂和語音的音量。若在比賽過程中聽不清楚語音提示，請先調低音樂音量，然後檢查音訊是否已取消靜音。
+[help setting audio.voice summary]
+調整音量
+[help setting audio.voice details]
+設定語音相對於背景音樂的音量大小。若在比賽進行中聽不清楚語音，請調高語音音量或調低音樂音量。
+[help setting audio.library summary]
+管理可用的音樂集
+[help setting audio.library details]
+瀏覽此裝置上可用的音樂庫，安裝其他音樂庫或匯入音樂。返回音樂設置，選擇比賽期間播放的音樂庫。
+[help setting gameplay.gradientBackend summary]
+選擇尋路演算法的運行位置
+[help setting gameplay.gradientBackend details]
+指定由哪個處理器計算單位尋路所用的地圖。不支援的工作會交由 CPU 處理。設定會在下一個模擬步驟開始時生效。
+[help setting gameplay.gradientAlgorithm summary]
+選擇路線的計算方式
+[help setting gameplay.gradientAlgorithm details]
+選擇用於計算地圖上距離的方法。每種方法都會產生相同的單位字段，但計算時間可能因設備而異。
+[help setting gameplay.speed summary]
+選擇預設遊戲速度
+[help setting gameplay.speed details]
+設定模擬時間推進速度。學習操作時可以選擇較慢的速度，或選擇較快的速度來縮短建造和單位訓練的等待時間。
+[help setting gameplay.autosave summary]
+自動儲存進度
+[help setting gameplay.autosave details]
+為了保持遊戲進度，建議大約每分鐘保存一次。如果想稍後重玩某個特定時刻，可以建立一個單獨的、命名的檔案。
+[help setting player.name summary]
+選擇您的可見玩家名稱
+[help setting player.name details]
+輸入其他玩家可以看到的名稱。按下回車鍵或離開此欄位即可立即儲存。編輯時按 Esc 鍵可恢復先前的名稱。
+[help setting player.language summary]
+選擇介面語言
+[help setting player.language details]
+請選擇遊戲選單、控制和幫助文件所使用的語言。如果某個語言的翻譯尚未完成，您可能會看到英文文字。
+[help setting controls.cursor summary]
+使用遊戲滑鼠指針
+[help setting controls.cursor details]
+遊戲過程中顯示 Globulation 2 遊標。如果您喜歡使用系統指針或覺得它更容易在地圖上追踪，請將其關閉。
+[help setting controls.wheel summary]
+使用滾輪滾動菜單
+[help setting controls.wheel details]
+啟用滾輪滾動功能，以便瀏覽較長的選單和設定清單。即使啟用了此功能，滾輪仍會在遊戲和編輯器中縮放地圖。
+[help setting buildings.remember summary]
+比賽間的角色分配選擇
+[help setting buildings.remember details]
+記住你在每場比賽之間分配給建築物的單位數量。如果你想在更改特定地圖的單位分配後重新開始，請關閉此功能。
+[help setting hive.enabled summary]
+啟用指揮官命令快捷方式
+[help setting hive.enabled details]
+使用鍵盤快捷鍵可以給指揮官分配任務或停止其工作，而無需打開選單。如果與其他快速鍵衝突，請檢查「控制」下的按鍵綁定。
+[help setting hive.supervision summary]
+允許對新訂單進行後續跟進
+[help setting hive.supervision details]
+指揮官應檢查新發布的指令，並在必要時進行跟進。跟進需要消耗信用點。已執行的指令無需額外信用點即可繼續運作。
+[help setting mcp.enabled summary]
+允許連線至 MCP 伺服器
+[help setting mcp.enabled details]
+當您希望使用相容的用戶端與遊戲互動時，請啟用此介面。檢查連接設置，如果沒有客戶端要連接，請將其關閉。
+[help setting mcp.port summary]
+設定伺服器的連接埠
+[help setting mcp.port details]
+選擇 MCP 用戶端連線至遊戲時使用的連接埠。在用戶端填入相同的連接埠號碼。如果該連接埠已被占用，請改用其他連接埠。
+[help setting privacy.crashReports summary]
+自動發送崩潰報告
+[help setting privacy.crashReports details]
+選擇是否在崩潰後自動發送診斷報告。如果您想了解報告包含哪些詳細信息，請在啟用此功能之前查看報告資訊。
+[help assignment summary]
+設定初始單元請求
+[help assignment details]
+請選擇新建築或此類標誌所需的單元數量。施工現場和已建成建築的需求可能不同，因此請檢查所選階段。
+[help radius summary]
+設定初始標誌半徑
+[help radius details]
+首次放置此類旗幟時，您可以選擇單位的活動範圍。遊戲過程中，您可以根據地形調整單一旗幟的活動範圍。
+[help binding summary]
+編輯此鍵盤快速鍵
+[help binding details]
+為此操作選擇一個快捷鍵組合。檢查是否已有其他指令使用該組合鍵，然後在套用該動作的遊戲或編輯器中嘗試新的快速鍵。
+[help rule victory summary]
+選擇殖民地獲勝的方式
+[help rule victory details]
+允許殖民地透過贏得聲望或征服來贏得勝利。選擇征服會移除聲望勝利條件，但遊戲仍可能按照其自身的腳本結束。
+[help rule timeLimit summary]
+設定勝利的最後期限
+[help rule timeLimit details]
+選擇比賽時長。時間到後，聲望最高的殖民地獲勝。關閉計時器即可無時間限制地進行遊戲。
+[help rule winProbability summary]
+提前結束一場決定性的比賽
+[help rule winProbability details]
+選擇一個置信度閾值，用於判斷預測結果是否正確並結束比賽。閾值越高，預測結果的可靠性越高。關閉此功能即可繼續進行比賽。
+[help rule alliancesChange summary]
+允許聯盟改變
+[help rule alliancesChange details]
+啟用外交功能後，殖民地可以改變陣營或結成新的聯盟。關閉此功能則可保持陣營不變，如同遊戲開始時一樣。
+[help rule speed summary]
+設定比賽節奏
+[help rule speed details]
+調整整個模擬的運行速度，包括移動、建造和戰鬥。較慢的速度可以讓玩家在多個事件同時發生時有更多時間做出反應。
+[help rule revealTerrain summary]
+從一開始就顯示地形
+[help rule revealTerrain details]
+比賽開始時，讓所有玩家都能看到地形。玩家可以立即規劃路線，但仍需偵察以發現隱藏的敵方單位。
+[help rule workers summary]
+選擇初始勞動力
+[help rule workers details]
+設定每個殖民地在生成的地圖上初始擁有的工人數量。額外的工人可以加快早期擴張速度，並增加需要養活的人口數量。
+[help rule unitLevel summary]
+設定初始單位的訓練等級
+[help rule unitLevel details]
+在隨機產生的地圖上，讓部隊在訓練上領先一步。等級越高，他們就能越早使用高級技能。預設地圖則保留其初始部隊。
+[help rule stockpile summary]
+給球隊額外的起始物資
+[help rule stockpile details]
+比賽開始時，在各隊的共享資源池中新增資源。更大的資源儲備能讓殖民地在建立自身生產能力時獲得更多補給。
+[help rule regrowth summary]
+調整資源返回的速度
+[help rule regrowth details]
+選擇已收穫資源的再生和擴散速度。生長速度越慢，附近的資源越容易耗盡，並可能迫使工人前往更遠的地方獲取材料。
+[help rule instantConstruction summary]
+立即完成建築工地建設
+[help rule instantConstruction details]
+無需像往常那樣等待工人將材料運送到建築工地。建築物立即完工，玩家可以快速擴張並將工人調配到其他工作崗位。
+[help rule hunger summary]
+請各單位自行尋找餐食
+[help rule hunger details]
+開啟飢餓模式後，單位必須離開工作崗位進食，因此需要可靠的食物供應。關閉飢餓模式可以練習管理殖民地的其他方面。
+[help rule combat summary]
+允許隊伍戰鬥
+[help rule combat details]
+讓對立隊伍互相攻擊。在練習建造和資源管理時，請關閉戰鬥模式以進行和平遊戲。其他戰鬥設定將不再生效。
+[help rule glassCannon summary]
+犧牲耐久性換取更強大的攻擊力
+[help rule glassCannon details]
+部隊的攻擊力較高，但生命值和護甲值較低。戰鬥可能很快結束，因此部隊的部署和增援時機尤其重要。
+[help rule buildingStrength summary]
+調整建築物承受的損傷程度。
+[help rule buildingStrength details]
+提高建築物的生命值，讓防禦者有更多時間應付攻擊。更堅固的建築物也更難被攻擊部隊摧毀。
+[help rule woundedRetreat summary]
+讓受傷的部隊尋求康復
+[help rule woundedRetreat details]
+允許受傷部隊在仍有生命值時撤退接受治療。如果撤退功能關閉，部隊可以一直戰鬥到陣亡為止。
+[help rule unitsCanDie summary]
+選擇單位是否可以死亡
+[help rule unitsCanDie details]
+通常情況下，單位生命值降至零時就會死亡。關閉此功能後，即使單位受到致命傷害，也能保持一點生命值存活。
+[help rule unitTraining summary]
+允許進行培訓和建築升級
+[help rule unitTraining details]
+允許單位在訓練建築中升級，並允許殖民地升級其建築。關閉此功能後，建築在受損後仍然可以修復。
+[help setup map summary]
+選擇或產生地圖
+[help setup map details]
+選擇一張現有地圖或使用地圖產生器建立一張。在選擇玩家之前，請先查看預覽，以了解起始位置、附近資源和殖民地之間的路線。
+[help setup players summary]
+安排球員和隊伍
+[help setup players details]
+選擇參賽者以及哪些殖民地同時開局。在查看比賽規則之前，請先確認對手數量及其隊伍。
+[help setup rules summary]
+選擇本場比賽的規則
+[help setup rules details]
+先從一套規則開始，然後調整各個選項來改變勝利條件、經濟或戰鬥機制。在開始之前，請務必查看與原始規則的任何差異。
+[help quality summary]
+為了公平起跑，請比較起跑位置。
+[help quality details]
+開啟初始條件細分，看看不同殖民地產生的地圖有何差異。在決定是否要產生另一張地圖之前，請檢查不同初始條件之間的差異。
+[help strategy summary]
+分析這位電腦對手的策略
+[help strategy details]
+了解所選電腦玩家的比賽策略。利用其優勢和策略重點，選擇合適的對手，或為隊友分配不同的遊戲角色。
+[help reset summary]
+恢復原始規則值
+[help reset details]
+撤銷對此規則的更改，並使用所選規則集提供的值。您更改的其他規則在此比賽中將保留其當前值。
+[help editor menu summary]
+開啟地圖編輯器選單
+[help editor menu details]
+開啟編輯器主命令即可管理地圖或退出編輯器。在打開另一張地圖或結束編輯會話之前，請儲存您的工作。
+[help editor terrain summary]
+塑造陸地和水
+[help editor terrain details]
+選擇地形筆刷並在地圖上繪製以改變地形。在放置起始位置和資源之前，請檢查單位可以行走或游泳的區域。
+[help editor resources summary]
+將資源放置在適當的地形上
+[help editor resources details]
+選擇一種材料，並在塗裝前檢查哪些地形適合這種材料。確保每個初始殖民地都能獲得補給，並留出供工人到達補給點的路徑。
+[help editor buildings summary]
+為團隊建造建築物
+[help editor buildings details]
+選擇應該擁有該建築物的隊伍，然後選擇一棟建築物和一個空曠的位置。在新增附近障礙物之前，請確認單位可以到達建築物入口。
+[help editor flags summary]
+放置旗幟和單位
+[help editor flags details]
+先選擇隊伍，然後選擇要放置的旗幟或單位。在同一組新增更多物件之前，請先檢查地圖上的隊伍顏色。
+[help editor teams summary]
+管理地圖團隊
+[help editor teams details]
+選擇要編輯其物件的隊伍，或更改地圖上可用的隊伍。新增或移除隊伍後，請檢查起始位置。
+[help editor team summary]
+選擇新物品的所有者
+[help editor team details]
+放置單位、建築物和旗幟時，請選擇要使用的陣營。塗色前請檢查當前顏色，確保新放置的物體屬於您指定的殖民地。
+[help editor shape summary]
+選擇刷子足跡
+[help editor shape details]
+選擇每次筆觸影響區域的形狀和大小。開闊地形使用寬筆刷，細部邊界附近使用窄筆刷。
+[help editor rename summary]
+為選定的地圖區域命名
+[help editor rename details]
+給這個編號區域一個能描述其用途的名稱。先檢查區域編號，以便在編輯場景時能夠快速找到相同區域。
+[help editor refresh summary]
+重新計算生育力顯示
+[help editor refresh details]
+地圖更改後，請刷新土壤肥力資訊。在放置更多資源或地形之前，請使用更新後的視圖來比較初始位置周圍的生長條件。
+[help editor experiment summary]
+啟用實驗性編輯功能
+[help editor experiment details]
+在為該地圖啟用相關實驗之前，請先查看所需的實驗內容。啟用後，相關工具將允許您使用普通地圖可能停用的功能。
+[help account summary]
+開啟您的線上帳戶選項
+[help account details]
+加入比賽前，請確認您正在使用的帳號。如果您想查看個人資料或變更登入方式，請在此處開啟可用的帳號操作。
+[help match page summary]
+線上開啟比賽頁面
+[help match page details]
+在瀏覽器中查看這場比賽的線上記錄。請先在歷史記錄清單中查看日期和參賽者，以便開啟您想要查看的比賽。
+[help back summary]
+返回上一畫面
+[help back details]
+返回上一步，查看先前的選擇或返回您之前所在的清單。離開目前畫面前，請檢查所有未完成的編輯。
+[help refresh summary]
+獲取最新的在線信息
+[help refresh details]
+請從線上服務取得最新清單。如果缺少某個房間或最近的結果，請使用此方法；如果清單仍然沒有變化，請檢查您的網路連線。
+[help like summary]
+在地圖上標記你喜歡的地圖
+[help like details]
+登入帳號即可按讚社群地圖。您的投票有助於其他玩家找到熱門地圖。再次點擊愛心圖示即可更改您的選擇。
+[help room kick summary]
+將一名玩家移出房間
+[help room kick details]
+將玩家從大廳移除前，請先核對座位和玩家姓名。與其他玩家開始比賽前，請檢查剩餘隊伍和空位狀況。
+[help room seat summary]
+查看此座位選項
+[help room seat details]
+開啟此位置的控制介面。可執行的操作取決於佔據該位置的玩家以及您是房主還是加入者。
+[help send summary]
+將您的訊息傳送到房間
+[help send details]
+將你輸入的文字發佈出去，以便房間裡的其他玩家可以看到。發送前請檢查訊息內容，切勿在聊天室中透露私人資訊。
+[help room leave summary]
+離開多人遊戲房間
+[help room leave details]
+遊戲開始前請退出大廳。如果您還想與該群組一起遊戲，請保留邀請連結或房間信息，以便下次找到。
+[help room start summary]
+開始所有人的比賽
+[help room start details]
+使用當前地圖、隊伍和規則開始遊戲。如果按鈕不可用，請檢查房間狀態並等待其他玩家準備就緒。
+[help ready summary]
+發出你已準備好的訊號
+[help ready details]
+在標記為準備就緒之前，請先查看您的座位、隊伍和比賽規則。如果任何資訊有變，請在確認新設定的同時取消準備就緒狀態。
+[help find summary]
+尋找合適的伴侶
+[help find details]
+加入所選模式的隊列。密切注意搜尋狀態，並在服務找到匹配項時做好回應準備。
+[help stop search summary]
+退出匹配隊列
+[help stop search details]
+請停止在此佇列中尋找匹配項。您可以查看可用的遊戲模式，並在準備好遊戲時重新開始搜尋。
+[help accept summary]
+接受提議的匹配
+[help accept details]
+請在回覆倒數結束前確認您可以參加遊戲。遊戲將在所需玩家全部接受後開始，因此請保持在線，等待所有玩家回复。
+[help decline summary]
+拒絕這場比賽
+[help decline details]
+如果您無法進行找到的比賽，請選擇此選項。其他玩家無需等待您的回應時間結束即可繼續比賽。
+[help destination summary]
+找到課程目標
+[help destination details]
+將鏡頭移到目前課程高亮顯示的位置。當您在探索地圖其他區域後迷失了目的地時，可以使用此功能。
+[help hint summary]
+顯示此步驟的提示
+[help hint details]
+如果您不確定如何繼續，請展開目前任務的指導。閱讀額外說明後，返回地圖嘗試下一步。
+[help mission summary]
+開始選定的戰役任務
+[help mission details]
+查看任務名稱和目標，然後開始遊戲。遊戲結束後返回戰役介面查看進度並選擇其他可用任務。
+[help launch summary]
+使用當前比賽設置
+[help launch details]
+在繼續進行這些選擇之前，請最後檢查一次地圖、玩家和規則。如果該操作已停用，請查看說明哪些設定條件尚未滿足的訊息。
+[help community summary]
+訪問玩家社區
+[help community details]
+開啟社群訊息，尋找其他玩家、提問或討論策略。點擊連結訪問遊戲外服務前，請務必查看目標頁面。
+[help privacy summary]
+請閱讀遊戲隱私權政策
+[help privacy details]
+請在瀏覽器中開啟本版本的隱私權政策。在決定使用哪些線上功能或舉報選項之前，請先查看資訊處理方式。
+[help setup next summary]
+繼續進行下一步設定步驟
+[help setup next details]
+保留您目前的選擇，繼續進行比賽設定的下一步。您可以返回先前的步驟進行查看或變更。
+[help campaign load summary]
+繼續進行中的活動
+[help campaign load details]
+選擇您已開始的戰役，即可查看已完成的任務以及接下來可進行的任務。從戰役介面選擇任務即可開始遊戲。
+[help editor zones summary]
+為選定的團隊訂購油漆
+[help editor zones details]
+選擇一個區域，並塗繪出遊戲開始時該區域應涵蓋的範圍。檢查選定的隊伍，並在障礙物周圍留出暢通的路線。
+[help editor areas summary]
+為某個場景標記區域
+[help editor areas details]
+選擇區域編號並在地圖上著色。給該區域一個描述性名稱，以便在處理場景事件時能夠識別它。
+[help editor tools summary]
+選擇編輯工具
+[help editor tools details]
+選擇用於修改地圖的工具，然後在應用程式修改前檢查其適用範圍和所選團隊。在進行大範圍修改前，請先儲存副本。
+[help setting buildings.tab.0 summary]
+為已竣工建築設定人員配備
+[help setting buildings.tab.0 details]
+選擇建築物建成後應請求的單位數量。比較建築物的等級，以決定升級後是否需要分配更多工人。
+[help setting buildings.tab.1 summary]
+為新建築項目配備人員
+[help setting buildings.tab.1 details]
+選擇新站點建設期間所需的工人數量。如果您經常同時啟動多個項目，請使用較小的目標數量。
+[help setting buildings.tab.2 summary]
+為升級工作配備人員
+[help setting buildings.tab.2 details]
+選擇在現有建築改造期間需要請求的工人數量。完工後的建築物可以使用不同的目標人數。
+[help setting buildings.tab.3 summary]
+為新標誌設定分配
+[help setting buildings.tab.3 details]
+選擇旗幟的初始位置數量和半徑。放置旗幟後，您仍然可以調整其位置。
+[help motion summary]
+減少介面移動
+[help motion details]
+如果動畫轉換或滾動效果讓你感覺不舒服，請限制動態效果。先嘗試這種方法，然後再調整列表和地圖在手指抬起時的移動方式。
+[help setting controls.momentum summary]
+調整清單滑動的距離
+[help setting controls.momentum details]
+滑動後增加滾動動量，即可在長列表中滾動更遠；降低滾動動量可實現精確滾動；設定為零則可在手指抬起時停止滾動。
+[help setting controls.bounce summary]
+調整清單邊緣的移動
+[help setting controls.bounce details]
+選擇清單移動到最後後再彈回的距離。如果覺得這種移動過於乾擾，可以降低此值；或將其設為零以停用彈跳效果。
+[help setting controls.mapmomentum summary]
+調整地圖滑動的幅度
+[help setting controls.mapmomentum details]
+滑動後增加動量可以跨越更遠的距離。減小動量可以進行精確定位，或將其設為零，以便在抬起手指時停止相機。
+[help setting controls.edgefullscreen summary]
+在全螢幕邊緣平移
+[help setting controls.edgefullscreen details]
+將指針移至螢幕邊緣即可全螢幕滾動地圖。如果經常因操作控製而意外移動視圖，請關閉此功能。
+[help setting controls.edgewindowed summary]
+沿著視窗邊緣搖攝
+[help setting controls.edgewindowed details]
+將指針移到遊戲視窗邊緣即可捲動地圖。如果切換視窗時經常導致視角意外移動，請關閉此功能。
+[help setting keys.restore summary]
+恢復原有鍵盤快速鍵
+[help setting keys.restore details]
+請確認是否要將自訂快速鍵替換為所選控制項的預設設定。請先確認您正在編輯的是遊戲還是地圖編輯器。
+[help setting conflict.replace summary]
+使用這些鍵替換快捷鍵
+[help setting conflict.replace details]
+儲存此綁定，並取代此處列出的衝突綁定。請先查看受影響的操作，以便了解哪些指令需要不同的快速鍵。
+[help setting binding.advanced summary]
+顯示進階快速選項
+[help setting binding.advanced details]
+選擇指令是在按下按鍵時執行，還是在放開按鍵時執行。您也可以編輯按鍵序列中的各個步驟。
+[help setting binding.addkey summary]
+擴充此快速序列
+[help setting binding.addkey details]
+在序列末端新增另一個按鍵。使用快捷鍵時，請按所示順序按下按鍵。如果需要更短的命令，可以移除多餘的步驟。
+[help setting binding.escape summary]
+在此快捷鍵中使用 Esc 鍵
+[help setting binding.escape details]
+將 Esc 鍵指派給您目前正在編輯的按鍵。當直接按下 Esc 鍵會關閉編輯器或取消目前按鍵擷取時，請使用此按鈕。
+[help setting binding.save summary]
+儲存此鍵盤快速鍵
+[help setting binding.save details]
+請保留此處顯示的所選指令的快速鍵順序。如果它與其他快捷鍵衝突，請在決定是否替換之前檢查受影響的命令。
+[help setting binding.delete summary]
+移除此鍵盤快速鍵
+[help setting binding.delete details]
+從選取的命令中移除此綁定。同一命令的其他綁定仍然可用。您可以稍後從控制項清單中新增新的序列。
+[help trigger summary]
+新聞稿發布後即可發布
+[help trigger details]
+選擇按鍵的哪個部分計入此步驟。按下時立即響應。鬆開時則要等到手指抬起才會反應。
+[help controller summary]
+選擇誰來控制這個殖民地。
+[help controller details]
+為殖民地指派一名人類、一台電腦或兩者兼有，或關閉該殖民地。共享控制需要在匹配限制內留出額外控制器的空間。
+[help teams summary]
+選擇初始聯盟
+[help teams details]
+將殖民地放在同一隊伍中，使它們以盟友身份開始遊戲。更改整體佈局後，請檢查隊伍數量，尤其是在您希望多個對手合作的情況下。
+[help ai summary]
+選擇電腦玩家
+[help ai details]
+選擇控制殖民地的策略。點擊選項旁邊的「資訊」按鈕，即可查看電腦的策略以及預期結果。
+[help all ai summary]
+為電腦玩家設定策略
+[help all ai details]
+更改所有由電腦控制的活躍殖民地（包括共享殖民地）的策略。您仍然可以使用以下選項為各個殖民地設定不同的策略。
+[help landscape summary]
+選擇一款景觀產生器
+[help landscape details]
+選擇地圖塑造方式。不同的地形會提供不同的地形和資源控制方式。切換後查看預覽，了解起始位置的變化。
+[help generator width summary]
+設定地圖的水平尺寸
+[help generator width details]
+選擇地圖橫向跨越的圖塊數。更寬的地圖能讓殖民地有更大的擴張空間，增加旅行距離。
+[help generator height summary]
+設定地圖的垂直尺寸
+[help generator height details]
+選擇地圖從上到下跨越的圖塊數量。將其與寬度進行比較，以建立方形地圖或更長的區域。
+[help generator teams summary]
+設定菌落數量
+[help generator teams details]
+選擇生成的地圖應容納多少個殖民地。數量越多，每個殖民地在同一張地圖上剩餘的空間就越少。在下一個標籤頁中指派玩家和聯盟。
+[help generator reset summary]
+恢復預設景觀設定
+[help generator reset details]
+將此生成器的參數恢復到其初始值。在逐一調整設定之前，可以使用此方法從產生不合適地圖的組合中恢復。
+[help generator random summary]
+嘗試不同的景觀佈局
+[help generator random details]
+為該地形選擇新的參數值並查看預覽結果。在將結果用於比賽之前，請檢查地圖大小和起始位置。
+[help generator parameter summary]
+調整生成的景觀
+[help generator parameter details]
+變更此值以產生包含所選地形的新預覽。每次嘗試調整一項參數，並比較每個殖民地附近的地形和資源。
+[help stats overview summary]
+一目了然地檢查您的菌落
+[help stats overview details]
+首先查看主要指標，然後打開一個類別來調查變化。選擇一項指標，查看它在比賽期間隨時間推移的變化。
+[help stats colony summary]
+檢查人口和單位需求
+[help stats colony details]
+看看有多少單位存活，它們的數量變化速度如何，以及它們是否能找到食物和治療。開啟單位詳情查看更多細節。
+[help stats economy summary]
+檢討物資供應和工人活動
+[help stats economy details]
+比較收割量、運輸量和庫存量，找出物資短缺的環節。在請求孢子堆增加工人之前，先檢查工人的活動情況和行進距離。
+[help stats military summary]
+比較兵力和戰鬥損失
+[help stats military details]
+評估戰士的力量、防禦能力和戰鬥中受到的傷害。將損失發生的時間與訓練情況和敵軍活動進行對比，以確定增援部隊最有效的部署地點。
+[help stats world summary]
+考察資源和領土
+[help stats world details]
+查看殖民地附近以及整個地圖上的資源變化。比較資源成長和清理情況，找出補給或路線可能改變的地方。
+[help stats engine summary]
+檢查遊戲運行情況
+[help stats engine details]
+在比賽進行中檢查引擎性能。如果感覺遊戲運作緩慢，請比較模擬速率和遊戲繪製新幀的頻率。
+[help stats history summary]
+隨著時間的推移，對此指標進行考察
+[help stats history details]
+開啟所選指標的更大圖表。追蹤比賽期間的趨勢，找出變化點，然後將該點與你殖民地發生的事件進行比較。
+[help stats breakdown summary]
+檢查單位數量和技能
+[help stats breakdown details]
+進一步細分，比較空閒崗位、緊急需求、訓練水準和空缺職位。利用這些數據來決定是調整崗位分配還是投資訓練。
+[help stats free summary]
+可用於分配的單位數量
+[help stats free details]
+這些資源可用於執行新任務。此處顯示的空閒工作者數量會預留給現有請求所需的工作者，因此永遠不會低於零。
+[help stats seeking summary]
+統計求職者的人數
+[help stats seeking details]
+這統計了可以滿足待處理需求的空閒勞動力，最多不超過待處理的工作數量。如果相同的需求仍然開放，請檢查所需的技能和路線。
+[help stats healthy summary]
+統計暫時沒有需求的單位
+[help stats healthy details]
+這些個體目前既不需要食物也不需要治療。將這個數字與總人口進行比較，就能看出有多少群體能夠集中精力處理日常事務。
+[help stats critical summary]
+接近飢餓的單位數量
+[help stats critical details]
+這些部隊的食物儲備已嚴重不足。請確認附近的客棧是否能夠提供餐食，並確保飢餓的部隊能夠順利抵達。
+[help stats skills summary]
+按技能等級比較單位
+[help stats skills details]
+每個數字代表該技能某一等級的單位數量，從所示的最低等級開始。比較這些數字，看看是否有足夠的單位接受過高級訓練。
+[help stats jobs summary]
+依所需技能等級統計職位數量
+[help stats jobs details]
+這些職位需要具備相應培訓水準的工人。如果即使有空閒工人，職位仍然空缺，請檢查您的學校是否能夠教授所需的技能。
+[help stats happiness summary]
+按幸福指數比較單位
+[help stats happiness details]
+這些數字按幸福度將單位分組。查看餐點中提供的水果種類，並留意當其他殖民地提供更好食物時，轉換率的變化。
+[stat overview summary]
+比較整場比賽中的菌落
+[stat population details]
+殖民地共有多少存活單位：包括工人、探索者和戰士。將這個總數與食物儲備和膳食供應量進行比較，以確定殖民地是否能夠維持其發展。
+[stat population summary]
+統計所有居住單元
+[stat births details]
+蟲群生產新單位的速度有多快？分別統計工人、探索者和戰士的生產速度。將生產速度與死亡率進行比較，以確定新兵是否能彌補損失。
+[stat births summary]
+查看孢子堆生產單位的速度
+[stat deaths details]
+無論原因是什麼：戰鬥、飢餓、清理過程中受傷或被困，殖民單位損失的速度都至關重要。在決定增加食物或加強防禦是否有效之前，務必先檢查死亡原因。
+[stat deaths summary]
+追蹤單位死亡的速度
+[stat net growth details]
+新增單位減去損失單位。大於零表示殖民地發展壯大；小於零表示殖民地萎縮。比較衰退發生的時間與戰爭、物資短缺的時間，找出衰退的原因。
+[stat net growth summary]
+比較出生人數與死亡人數
+[stat death causes details]
+殖民部隊的死亡原因：戰鬥、飢餓、清理資源時受傷、被困無法脫身，或其他原因。在改變策略之前，先找出最主要的死亡原因。
+[stat death causes summary]
+找出部隊死亡的原因
+[stat conversions details]
+從其他殖民地贏得的單位數量減去被其他殖民地失去的單位數量。當其他殖民地能提供更好的食物時，單位就會倒戈。當兵力平衡發生劇烈變化時，請檢查食物供應情況。
+[stat conversions summary]
+比較得失單位數量
+[stat hunger details]
+部隊會依照剩餘食物量分組，從幾乎空空如也到吃飽喝足不等。有些部隊在前往客棧的途中會一直處於飢餓狀態。注意觀察剩餘食物量逐漸減少到四分之一或更少的部隊。
+[stat hunger summary]
+檢查單元內剩餘食物
+[stat health summary]
+按剩餘健康值比較單位
+[stat seeking food details]
+那些因尋找客棧而停止工作的單位，以及那些健康狀況低於滿值的單位，都被視為正在衰弱。持續的衰弱可能意味著長途跋涉或食物不足。
+[stat seeking food summary]
+尋找客棧的人數
+[stat in care details]
+客棧用餐或在醫院接受治療的單位，由於不在工作崗位上，因此無法執行任務。與總人口數進行比較，即可看出有多少單位脫離了其日常工作。
+[stat in care summary]
+計算正在進食或接受治療的單位
+[stat wheat harvested details]
+工人從糧食生產資源中收穫大量食物。客棧將這些食物加工成餐點。將收穫過程與餐點供應進行比較，以便在儲存的食物耗盡之前發現短缺情況。
+[stat wheat harvested summary]
+追蹤收割後運回的食物
+[stat wheat stored details]
+食物存放在殖民地的建築物中，隨時可以食用或使用。人口成長的同時食物卻持續減少，這預示著需要檢視食物的收割和運輸路線。
+[stat wheat stored summary]
+檢查建築物內是否有食物供應。
+[stat meals details]
+殖民地客棧為本殖民地部隊和其他殖民地的訪客提供的膳食。與糧食儲備進行比較，以確定供應是否滿足需求。
+[stat meals summary]
+統計客棧提供的餐點數量
+[stat starvation details]
+有些部隊因為無法及時找到食物而死亡。檢查食物庫存和行軍距離，以區分空蕩蕩的客棧和飢餓的部隊無法到達的客棧。
+[stat starvation summary]
+統計因飢餓造成的死亡人數。
+[stat healing details]
+殖民地醫院為受傷部隊恢復的生命值。與部隊遭受的損失進行比較，以確定醫院能夠緩解殖民地多少壓力。
+[stat healing summary]
+衡量醫院恢復的健康水平
+[stat gathered details]
+收集工人收穫的各種物料。將其拆分，查看每種物料的清單。將此清單與運輸量進行比較，以確定運輸是否跟上了收穫的速度。
+[stat gathered summary]
+工人收集的軌道材料
+[stat stored details]
+殖民地建築中存放著各種材料。將其拆分即可查看每種材料。庫存不斷增加而建設卻停滯不前，可能意味著這些材料被存放在其他地方。
+[stat stored summary]
+檢查建築物內存放的材料
+[stat spending details]
+運送的物資都去了哪裡：餐食、新單位、砲塔彈藥、新建築或升級設施。當某種類型的建築等待補給時，請留意是否有其他用途。
+[stat spending summary]
+查看已消耗的交付材料
+[stat delivered details]
+工人將貨物搬進建築物。將此與採集的材料進行比較，以確定工人們是否能跟上運輸速度，還是花費大量時間在地圖上搬運物資。
+[stat delivered summary]
+統計運送到建築物的貨物數量
+[stat traded details]
+透過市場獲得的物資減去贈送的物資。正餘額表示殖民地收到的物資多於贈送的物資。查看物資明細，了解哪些物資發生了交易。
+[stat traded summary]
+比較市場進出口狀況
+[stat buildings details]
+殖民地已建成的建築。將其細分，查看每種類型的建築物。將建造數量和損失數量結合起來分析，解釋數量上升或下降的原因。
+[stat buildings summary]
+按類型統計已建造建築物的數量
+[stat construction details]
+已完成的建築工程：包括新建築、升級改造和維修。即使不新增建築，維修或升級改造也會增加這項指標。請將其與已竣工建築的數量進行比較。
+[stat construction summary]
+追蹤已完成的建築項目
+[stat buildings lost details]
+建築物可能被敵人摧毀，也可能被殖民地本身拆毀。將損失與遭受的破壞和新建築進行比較，以確定殖民地是遭受攻擊還是正在重建。
+[stat buildings lost summary]
+伯爵摧毀並拆毀了建築物
+[stat blocked buildings details]
+建築物入口被堵塞，導致單位無法進出。當此計數增加時，請檢查入口周圍是否有牆壁、資源或密集的建築物。
+[stat blocked buildings summary]
+找出入口被堵塞的建築物
+[stat attack details]
+衡量殖民戰士綜合戰鬥力的評分：包括他們的攻擊力度和速度。將此評分與戰士人數進行比較，以評估訓練的效果。
+[stat attack summary]
+估算聯合戰士的力量
+[stat defence details]
+這是殖民地防禦塔綜合火力的得分。同時也要查看地圖，因為即使是強大的防禦塔也可能遺漏一些通往殖民地的入口。
+[stat defence summary]
+估算塔架組合強度
+[stat hit points details]
+殖民地所有單位和建築的生命值總和。發展壯大甚至在戰鬥中也能提升這個總值，因此要將其與受到的傷害進行比較。
+[stat hit points summary]
+測量整個孢子堆的整體健康狀況。
+[stat damage dealt details]
+殖民地對敵方單位和建築造成的破壞。將其分割為戰士、魔法和防禦塔三部分。比較不同來源的破壞力，以確定哪一部分在戰鬥中貢獻最大。
+[stat damage dealt summary]
+衡量對敵人造成的傷害
+[stat damage taken details]
+記錄敵人對殖民地單位和建築造成的傷害。比較傷害發生的時間與戰鬥死亡、治療量和建築損失情況，以確定哪些攻擊造成了持久影響。
+[stat damage taken summary]
+衡量殖民地遭受的損失
+[stat damage traded details]
+造成的傷害減去受到的傷害。如果結果大於零，則表示殖民地在戰鬥中佔據優勢。同時也要檢查損失，因為戰鬥結束後傷害可以修復或治癒。
+[stat damage traded summary]
+比較造成的損失和受到的損失。
+[stat combat deaths details]
+該殖民地被敵人殺死的單位。將其拆分，分別查看工人、探索者和戰士。利用此細分數據，查看戰鬥是否波及到前線後方的工人。
+[stat combat deaths summary]
+統計戰鬥中陣亡的部隊數量
+[stat accuracy details]
+殖民地防禦塔和探索者發射的砲彈中擊中目標的比例。與造成的傷害進行比較，以判斷這些攻擊在戰鬥中的有效性。
+[stat accuracy summary]
+檢查遠程攻擊命中率
+[stat training details]
+各部隊前往學校、兵營、賽馬場和游泳池學習技能。將此與實際獲得的技能進行比較，以了解訓練對殖民地部隊的提升程度。
+[stat training summary]
+統計培訓場所的參觀次數
+[stat skills details]
+殖民地部隊透過訓練獲得的技能等級。與出生和死亡人數進行比較，以確定新兵是否能快速累積經驗以補充訓練有素的部隊。
+[stat skills summary]
+計算所獲得的技能等級
+[stat growth nearby summary]
+測量建築物附近的資源成長情況
+[stat growth map summary]
+測量地圖上的資源成長情況
+[stat stranded details]
+單位被困住，沒有空地可以落腳。當數量開始增加時，請注意尋找被堵住的出口或被牆壁圍住的空間，以及不斷增長的資源。
+[stat stranded summary]
+找出被障礙物困住的單位
+[stat cleared details]
+工人在清理場地時移除的資源。將這些資源與施工時間進行比較，以確定工人何時為新建築騰出空間或清理出穿越障礙物的道路。
+[stat cleared summary]
+清除過程中移除的資源數量
+[stat win probability summary]
+估計聯盟獲勝的幾率
+[stat prestige details]
+殖民地的聲望值由頂級建築提升獲得。達到聲望目標後，帶有聲望要求的比賽即結束。查看剩餘目標值以及與競爭對手殖民地的領先優勢。
+[stat prestige summary]
+追蹤建築物所獲得的聲望
+[stat prestige needed summary]
+檢查聲望是否仍是獲勝的必要條件
+[stat prestige lead summary]
+與最接近的競爭對手比較聲望
+[stat school levels summary]
+賽道學校建設和升級
+[stat worker time summary]
+看看員工們是如何度過時間的
+[stat idle workers summary]
+衡量工人閒置時間
+[stat work by job summary]
+依建築比較工人分配狀況
+[stat haul distance details]
+平均而言，收割工人與所供應貨物的建築物之間的直線距離（以地圖方格為單位）。行程越長，收割時間就越少。
+[stat haul distance summary]
+測量到聚集點的距離
+[stat hauling summary]
+看看配送時間都去哪了
+[stat eating time summary]
+衡量尋找食物所花費的工作時間
+[stat inn distance summary]
+衡量飢餓的工人需要走多遠的路
+[stat warriors summary]
+清點戰士人數並確定他們的位置
+[stat warrior level summary]
+比較普通戰士的攻擊訓練
+[stat warrior duties summary]
+查看有哪些戰士可用
+[stat intruders details]
+有多少敵方戰士位於殖民地建築群16格範圍內？如果兩個殖民地距離很近，則雙方都要計算對方的防禦者。在假定發生攻擊之前，請先檢查附近區域。
+[stat intruders summary]
+清點家附近的敵軍人數
+[stat home defence summary]
+在家附近比較戰士的力量
+[stat combat death places summary]
+確定每個菌落的損失情況。
+[stat ground movement details]
+以大致速度比計算地面單位。 「游泳速度2倍」表示游泳速度是跑步速度的兩倍。飛行單位和靜止單位不包含在內。使用此方法評估在有水域的地圖上進行游泳訓練的價值。
+[stat ground movement summary]
+比較游泳和跑步的速度
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 裂谷之地需要短邊至少 256 格的地圖。
+[settings Tooltips]
+工具提示
+[settings Normal]
+一般（1.2 秒）
+[settings Delayed]
+延遲（2.5 秒）
+[settings Manual only]
+僅手動
+[library Hold click for more info]
+按住滑鼠左鍵以查看更多資訊
+[help setting display.tooltips summary]
+選擇何時顯示說明
+[help setting display.tooltips details]
+按住滑鼠左鍵以查看更多資訊 (F1)

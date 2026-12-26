@@ -4,6 +4,7 @@
 // catalogue sections are in EditorDockTerrain.cpp; teams and the inspector in
 // EditorDockObjects.cpp.
 
+#include "ui/Help.h"
 #include "EditorDock.h"
 #include "EditorDockInternal.h"
 #include "BrushCatalog.h"
@@ -292,7 +293,7 @@ Element EditorDock::header(const Presentation &p)
 			 },
 		 .accessibleText = fe::tr("[dock minimap]")});
 	fe::ButtonOptions menuOptions;
-	menuOptions.tooltip = fe::tr("[Menu]");
+	fe::setHelp(menuOptions, "editor menu");
 	menuOptions.icon = fe::uiIcon(fe::UIIcon::More);
 	auto menu = fe::button("dock/menu", fe::tr("[Menu]"), [this] { editor.performAction("open menu screen"); }, menuOptions);
 	std::ostringstream size;
@@ -309,7 +310,7 @@ Element EditorDock::header(const Presentation &p)
 		options.icon = fe::uiIcon(tabs[i].icon);
 		options.iconSize = p.touch ? 24 : 20;
 		options.accessibleLabel = fe::tr(tabs[i].label);
-		options.tooltip = options.accessibleLabel;
+		fe::setHelp(options, std::string("editor ") + tabs[i].key);
 		options.minHeight = p.touch ? 48 : 34;
 		tabButtons.push_back(fe::expanded(
 			fe::button(std::string("dock/tab/") + tabs[i].key, "", [this, i] { showTab(Tab(i)); }, options)));
@@ -344,7 +345,7 @@ Element EditorDock::brushControls(const Presentation &p)
 		options.selected = active && brush.getFigure() == i;
 		options.minHeight = p.touch ? 48 : 30;
 		options.accessibleLabel = GAGCore::FormattableString(fe::tr("[dock brush shape %0]")).arg(i + 1);
-		options.tooltip = options.accessibleLabel;
+		fe::setHelp(options, "editor shape");
 		const int frame = int(2 + i);
 		auto picture = fe::canvas("dock/brush/picture/" + std::to_string(i), {p.pt(24), p.pt(24)},
 								  [frame](fe::Canvas &canvas, fe::Rect r, const fe::Frame &)

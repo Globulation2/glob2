@@ -21,10 +21,10 @@ Element CampaignMainMenu::build(const Presentation &p)
 	std::vector<MenuAction> choices;
 	if (installed)
 		choices.push_back({"new", tr("[start new campaign]"), [this] { runCampaignSelection(true); }, true,
-						   started ? SDLK_UNKNOWN : SDLK_RETURN});
+						   started ? SDLK_UNKNOWN : SDLK_RETURN, true, {}, {}, "campaign"});
 	if (started)
-		choices.push_back({"load", tr("[load campaign]"), [this] { runCampaignSelection(false); }, !installed, SDLK_RETURN});
-	choices.push_back({"back", tr("[goto main menu]"), [this] { endExecute(CANCELLED); }, false, SDLK_ESCAPE});
+		choices.push_back({"load", tr("[load campaign]"), [this] { runCampaignSelection(false); }, !installed, SDLK_RETURN, true, {}, {}, "campaign load"});
+	choices.push_back({"back", tr("[goto main menu]"), [this] { endExecute(CANCELLED); }, false, SDLK_ESCAPE, true, {}, {}, "back"});
 	return menu("", std::move(choices), p);
 }
 

@@ -126,6 +126,7 @@ struct MenuAction
 	IconRef icon;
 	// Why it is disabled, for inspection (disabled_reason) while enabled is false.
 	std::string disabledReason;
+	std::string helpTopic;
 };
 // A frontend menu: paints the colony background and keeps the frontend theme
 // active for its whole lifetime, so a menu created while gameplay winds down

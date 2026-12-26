@@ -115,6 +115,11 @@ void UIScreen::handleExecutionEvent(SDL_Event event)
 	if ((event.type == SDL_EVENT_MOUSE_WHEEL || GAGCore::scrollGesture(event)) && !scrollWheelEnabled)
 		return;
 	refreshPresentation();
+	if (hostValue.tooltipOpen())
+	{
+		hostValue.event(event);
+		return;
+	}
 	if (interceptEvent(event))
 		return;
 	hostValue.event(event);
@@ -221,6 +226,7 @@ bool UIDialog::eventLogical(const SDL_Event &event)
 	if (done)
 		return false;
 	refreshPresentation();
+	if (hostValue.tooltipOpen()) return hostValue.event(event);
 	if (onEvent(event))
 		return true;
 	return hostValue.event(event);

@@ -7380,5 +7380,1285 @@ Hasadékvidék
 Lemez mérete
 [Glacier width]
 Gleccser szélessége
+[library More info]
+További részletek
+[library Selected unit]
+Kijelölt egység
+[help building inn summary]
+Az éhes egységek ellátása az étkezdében
+[help building inn details]
+A dolgozók búzát hoznak ide az ételek elkészítéséhez. Építs étkezdéket a forgalmas munkahelyek közelébe, hogy az éhes egységeknek kevesebbet kelljen gyalogolniuk. Ha az étkezde üres marad, ellenőrizd a beosztott dolgozókat és a közeli búzakészletet.
+[help building swarm summary]
+Új egységek létrehozása a rajban
+[help building swarm details]
+A dolgozók élelmet visznek a rajba az új dolgozók, felderítők és harcosok felneveléséhez. A termelési arányok módosításával előnyben részesíthetsz egy egységtípust. A kolónia növekedése közben hagyj elég búzát az étkezdéknek.
+[help building hospital summary]
+Gyógyítsd meg a sebesült egységeket egy kórházban
+[help building hospital details]
+A sebesült egységek ide utaznak felépülni, mielőtt visszatérnek szolgálatba. A kórházakat a harcok közelébe kell helyezni, és a bejáratokat szabadon kell tartani, hogy a sebesült harcosok bejuthassanak.
+[help building racetrack summary]
+Egységek betanítása gyorsabb futásra
+[help building racetrack details]
+Az egységek itt gyakorlanak gyorsabb szárazföldi mozgást. A gyorsabb munkások kevesebb időt töltenek az ellátmány cipelésével a térképen keresztül, különösen akkor, ha az erőforrások messze vannak a szükséges épületektől.
+[help building swimmingpool summary]
+Tanítsd meg az egységeket úszni
+[help building swimmingpool details]
+A szárazföldi egységek itt gyakorlatoznak a víz átkelésére. A jobb úszás utat nyit a szigetekhez és a távoli erőforrásokhoz. Győződj meg róla, hogy egységeid szárazföldön elérhetik a medencét a kiképzés megkezdéséhez.
+[help building barracks summary]
+Harcosok kiképzése a harcra
+[help building barracks details]
+A harcosok a laktanyákba látogatnak, hogy fejlesszék harci képességeiket. A kiképzés ideiglenesen elviszi őket a fronttól, ezért adj időt az újoncoknak a képzésre, mielőtt csatába küldöd őket.
+[help building school summary]
+Munkások kiképzése építésre és fejlesztésre
+[help building school details]
+A munkások itt tanulnak, hogy fejlesszék építési készségeiket. Ha egy fejlesztéshez vannak anyagok, de nincsenek képzett munkások, ellenőrizd az iskolád szintjét, és adj időt a munkásoknak a képzésre.
+[help building defencetower summary]
+Tűz a közeli ellenségekre
+[help building defencetower details]
+Egy torony ellenséges egységeket és épületeket támad a hatótávolságon belül. Helyezd el ott, ahol az ellenség megközelíti a kolóniádat, és tarts készenlétben munkásokat a lőszer feltöltésére a harc során.
+[help building explorationflag summary]
+Küldj felfedezőket egy terület felderítésére
+[help building explorationflag details]
+Helyezd ezt a zászlót oda, ahová látási viszonyok szükségesek. Állítsd be, hogy hány felfedezőt vonzasz be, és milyen messzire barangolhatnak. Szárazföldi támadási korlátokat kell megadni, amelyeket a felfedezők meg tudnak válaszolni.
+[help building warflag summary]
+Gyűjtsd össze a harcosokat egy zászló köré
+[help building warflag details]
+Helyezz el egy harci zászlót egy fenyegetett épület vagy ellenséges állás közelében. Válaszd ki, hány harcost szeretnél vonzani, majd állítsd be a sugarat, hogy koncentráld őket, vagy nagyobb területet fedj le.
+[help building clearingflag summary]
+Kijelölt erőforrások törlése egy zászló körül
+[help building clearingflag details]
+Válaszd ki, hogy a zászló sugarán belül mely erőforrásokat kell eltávolítaniuk a munkásoknak. Az értékes készletek közelében kis sugarú kört használj, hogy a munkások megtisztítsák az építési területet, miközben a közeli erőforrások érintetlenek maradnak.
+[help building stonewall summary]
+Zárja el a földi útvonalakat falakkal
+[help building stonewall details]
+Építs falat a szárazföldi egységek átirányításához, vagy szűkítsd a kolóniád megközelítését. Hagyj réseket a saját munkásaidnak, és ellenőrizd, hogy a közeli épületek bejáratai továbbra is megközelíthetők-e.
+[help building market summary]
+Áruk cseréje más kolóniákkal
+[help building market details]
+A piacokon a kolóniák gyümölcsöket cserélhetnek. Kereskedés előtt ellenőrizd, hogy a kolóniádnak mi van raktáron és mire van szüksége. A piac által kezelhető anyagok köre a mérkőzés szabályaitól függ.
+[help unit worker summary]
+Gyűjts össze kellékeket és építs épületeket
+[help unit worker details]
+A munkások építési kérések és jelzők alapján választanak ki feladatokat. Ha egy feladat várakozik, ellenőrizd az útvonalat, a szükséges készségeket és a versengő feladatokat, mielőtt további munkásokat kérsz a rajtól.
+[help unit warrior summary]
+Védd meg a területet és támadd meg az ellenséget
+[help unit warrior details]
+A harcosok közeli ellenségekkel harcolnak és reagálnak a harci zászlókra. Ellenőrizd a támadó kiképzésedet és az életerődet, mielőtt kiküldenéd őket. A sebesült harcosok elhagyhatják a frontot kezelésre.
+[help unit explorer summary]
+Terepfelderítés a levegőből
+[help unit explorer details]
+A felfedezők átrepülnek az akadályokon, hogy feltárják a térképet. Helyezz el egy felfedezőzászlót, hogy egy adott terület közelében maradjanak. Ellenőrizd a képességeiket, mielőtt földi támadást kérsz a felfedezőktől.
+[help unit summary]
+Egy egység aktuális tevékenységének vizsgálata
+[help unit details]
+Ellenőrizd az egység egészségi állapotát, élelmét és aktuális feladatát, hogy megtudd, miért hagyta el a munkát. Az egységek az építési kérésekre és a zászlókra reagálva választják ki a feladataikat.
+[help resources summary]
+Ellenőrizze a fennmaradó helyi ellátást
+[help resources details]
+Minden anyagnál látható, hogy mennyi maradt belőle, és mennyit tud befogadni a lapka. A végtelen jel azt jelenti, hogy a gyűjtés nem meríti ki az anyagot. A termelés bővítése előtt ellenőrizd a közelben lévő készleteket.
+[help counter worker-count summary]
+Dolgozók egyenlege és összlétszáma
+[help counter worker-count details]
+Az első szám a szabad dolgozók száma, levonva belőle a még szükséges létszámot. Ha negatív, vannak gazdára váró feladatok. A második szám az összes élő dolgozót mutatja.
+[help counter explorer-count summary]
+Szabad és összes felderítő
+[help counter explorer-count details]
+Az első szám a rendelkezésre álló felfedezőket számolja. A második a már hozzárendelt felfedezőket tartalmazza. Ha egy sem szabad, csökkentsd a kéréseket más jelzőknél, vagy növeld a felfedezők termelését rajban.
+[help counter warrior-count summary]
+Szabad és összes harcos
+[help counter warrior-count details]
+Az első szám a rendelkezésre álló harcosokat számolja. A második az összes élő harcost. Új frontra erősítést kérve ellenőrizd a meglévő harci zászlókat és a sérült egységeket.
+[help counter prestige summary]
+Presztízs nyomon követése fejlett épületekből
+[help counter prestige details]
+A legfejlettebb épületeid presztízst érnek. Presztízscéllal rendelkező meccseken hasonlítsd össze az pontszámodat a többi kolóniáéval, és ellenőrizd a fennmaradó követelményt a statisztikákban.
+[help counter win-chance summary]
+Becsüld meg a nyerési esélyeidet
+[help counter win-chance details]
+Ez a százalékos arány a rögzített mérkőzésstatisztikák alapján becsüli meg a valószínűsíthető kimenetelt. A modell nem látja a terveidet vagy az összes taktikai előnyödet. Figyeld, hogyan változik a becslés a mérkőzés alakulásával.
+[help counter converted-in summary]
+Számold meg a kolóniádhoz csatlakozó egységeket
+[help counter converted-in details]
+Ezek az egységek hűséget álltak a kolóniádnak. A jobb ételek vonzhatják az egységeket más kolóniákból. Hasonlítsd össze ezt a számot a távozókkal, hogy lásd, az átalakulásoknak köszönhetően növekszik-e a népességed.
+[help counter converted-out summary]
+Számold meg a kolóniádból távozó egységeket
+[help counter converted-out details]
+Ezek az egységek átköltöztek egy másik kolóniába. Ha a távozások száma folyamatosan növekszik, ellenőrizd, hogy van-e élelem a fogadóidban, hogy az egységek el tudják-e érni azokat, és milyen gyümölcsöt kínálnak más kolóniák.
+[help counter converted-pair summary]
+Hasonlítsa össze a megszerzett és elvesztett egységeket
+[help counter converted-pair details]
+A két számlálás az átálláson keresztül csatlakozó és távozó egységeket mutatja. A jobb étkezések rávehetik az egységeket az átállásra. Ellenőrizd a fogadóidat és a gyümölcskészletedet, ha a távozások száma meghaladja az érkezésekét.
+[help counter rate summary]
+Ellenőrizze a szimuláció lépéseit másodpercenként
+[help counter rate details]
+Ez azt mutatja, hogy a játék hány lépést dolgoz fel másodpercenként. Ha a sebesség csökken, az egységek és az építkezés lassabban halad, még akkor is, ha a képernyő továbbra is sima.
+[help counter population summary]
+Számolja meg az összes lakóegységet
+[help counter population details]
+Ez az összeg magában foglalja a munkásokat, harcosokat és felfedezőket is. Hasonlítsd össze az élelmet keresőkkel, hogy lásd, vajon a fogadóid lépést tudnak-e tartani egy növekvő kolóniával.
+[help counter buildings summary]
+Számold meg az épületeket a kolóniádban
+[help counter buildings details]
+Ezzel az összeggel nyomon követheted a településed méretét. Nyisd meg a Statisztikákat az épülettípus szerinti lebontáshoz, és hogy lásd, hogyan változtatták meg az építkezések és a veszteségek.
+[help counter food summary]
+Hasonlítsa össze az élelmiszerkészleteket a kapacitással
+[help counter food details]
+Az első szám a tárolt élelmiszert mutatja, a második pedig azt, hogy mennyi fér el. Ha a készletek alacsonyak maradnak, miközben az egységek éheznek, ellenőrizd a búzakészleteket és a szállítási útvonalakat.
+[help counter hungry summary]
+Számold meg az élelemre szoruló egységeket
+[help counter hungry details]
+Az éhes egységek otthagyják a feladataikat, hogy élelmet szerezzenek. Ha ez a szám továbbra is magas marad, ellenőrizd, hogy a fogadóid elérhetőek-e, van-e hely és kapsz-e elég búzát.
+[help counter hurt summary]
+Kezelésre szoruló egységek száma
+[help counter hurt details]
+A sebesült egységek elhagyhatják feladataikat a felépülés érdekében. A harc során növekvő létszám indokolt a kórház kapacitásának és a frontról való visszaútvonal ellenőrzésére.
+[help counter attack summary]
+Becsüld meg harcosaid harci erejét
+[help counter attack details]
+Ez a pontszám összesíti a harcosok csapásának erősségét és sebességét. Hasonlítsd össze a harcosok számával, hogy lásd, hogyan járul hozzá a kiképzés a kolóniád harci erejéhez.
+[help counter defence summary]
+Becsüld meg a tornyaid tűzerejét
+[help counter defence details]
+Ez a pontszám összesíti a védelmi tornyaid tűzerejét. Ellenőrizd a pozíciójukat és a lőszerüket is, mivel még az erős tornyok is csak a lőtávon belüli célpontokat tudják megvédeni.
+[help speed summary]
+A szimuláció sebességének módosítása
+[help speed details]
+Válaszd ki a meccs sebességét. Lassíts le, hogy több parancsot is kiadhass egy harc közben, vagy gyorsíts fel, miközben a munkások építkeznek. A gyorsabb sebesség kevesebb időt hagy a reakcióra.
+[help menu summary]
+Nyissa meg a mérkőzés menüjét
+[help menu details]
+Térj vissza a játékhoz, módosítsd a beállításokat, vagy lépj ki a meccsből innen. Az elérhető opciók attól függenek, hogy helyben játszol, online játszol, vagy visszajátszást nézel.
+[help objectives summary]
+Ellenőrizd a forgatókönyv céljait
+[help objectives details]
+Tekintsd át, hogy mit kér tőled a forgatókönyv. Ha a következő lépés nem világos, hasonlítsd össze a célokat a legutóbbi utasításokkal, és ellenőrizd, mely célok maradtak befejezetlenül.
+[help alliance summary]
+Szövetségesek és megosztott információk áttekintése
+[help alliance details]
+Ellenőrizd a kapcsolatodat más csapatokkal, és hogy milyen információkat osztotok meg. Tekintsd át a látásmódot és a csevegési beállításokat, mielőtt támadást koordinálsz, vagy részleteket megosztasz a kolóniádról.
+[help buildings summary]
+Válasszon egy épületet a helyére
+[help buildings details]
+Válassz ki egy épületet, majd egy jól látható helyet a térképen. Ellenőrizd a közeli erőforrásokat, és hagyj egy útvonalat, amelyen a munkások eljuthatnak az anyagokkal a helyszínre.
+[help flags summary]
+Irányítsd az egységeket és jelöld ki a területeket
+[help flags details]
+Jelzők kihelyezésével vonhatod az egységeket egy adott helyszínre, vagy területeket festitek ki a viselkedésük irányításához. Válassz ki egy meglévő zászlót a hozzárendeléseinek és hatótávolságának módosításához.
+[help statistics summary]
+Hasonlítsa össze a kolónia statisztikáit az idő múlásával
+[help statistics details]
+Válassz egy mérőszámot, hogy lásd, hogyan változott a kolóniád. Hasonlítsd össze a kapcsolódó trendeket, például a népességet és az élelmiszerkészleteket, hogy megtudd, mikor kezdődött a hiány.
+[help graphs summary]
+Trendek és térképátfedvények megtekintése
+[help graphs details]
+Ellenőrizd a kolónia állapotát, és kapcsolj be egy térképrátétet a problémák megtalálásához. Például használd az éhségrátétet az élelemtől távol eső egységek megtalálásához.
+[help tools summary]
+Térképeszközök és statisztikák megnyitása
+[help tools details]
+Válassz egy réteget a problémák kiemeléséhez, a kolónia statisztikáinak megtekintéséhez vagy az üzenetek áttekintéséhez. Tartsd lenyomva a minitérképet a nagyításhoz, ha szélesebb rálátásra van szükséged az akcióra.
+[help event summary]
+Keresd meg ezt az eseményt a térképen
+[help event details]
+Válasszon ki egy értesítést a kamera esemény helyszínére mozgatásához. Az ismétlődő események együtt jelenhetnek meg, ezért ellenőrizze a számlálót, ha egyszerre több riasztás érkezik.
+[help minimap summary]
+Mozgasd a kamerát a térképen
+[help minimap details]
+Válassz ki egy helyet a minitérképen, hogy ott nézelődj. Használd az áttekintést, hogy a kolóniád és a távoli egységek között ugorhass anélkül, hogy az egész térképen át kellene húznod az ujjad.
+[help zoom summary]
+Térkép méretarányának módosítása
+[help zoom details]
+Kicsinyíts, hogy több fronton is kövesd a mozgást. Nagyíts rá, hogy megvizsgálhasd a zsúfolt épületbejáratot, vagy egy zászlót helyezhess el pontosan a közeli egységek és erőforrások között.
+[help fit summary]
+Váltás az áttekintés és a tényleges méret között
+[help fit details]
+Illeszd be a teljes térképet a rendelkezésre álló helyre, hogy a távoli kolóniákat együtt lásd. Válts vissza a normál méretarányra, hogy az egyes épületeket és egységeket is megvizsgálhasd.
+[help workers summary]
+Állítsa be a kért egységszámot
+[help workers details]
+Állítsa be, hogy hány egységnek kell itt dolgoznia. A hozzárendelt mennyiség alacsonyabb lehet, ha az egységek elfoglaltak, utaznak vagy nem érhetők el. Csökkentse a célt, hogy egységeket szabadítson fel más feladatokhoz.
+[help priority summary]
+Válassza ki, hogy melyik munkahelyek szereznek először munkavállalókat
+[help priority details]
+A magasabb prioritás előnyt biztosít ennek az épületnek, ha több munkahely is verseng a munkásokért. Sürgős ellátás vagy építkezés esetén emelje meg, majd csökkentse, ha a hiány elmúlt.
+[help range summary]
+Állítsa be a zászló működési sugarát
+[help range details]
+A sugár korlátozza, hogy a kijelölt egységek milyen messzire vándorolhatnak a zászlótól. Szűkítsd le, hogy egy pont köré koncentrálhasd a munkát, vagy szélesítsd le, hogy a közeli célpontokat is lefedd.
+[help production summary]
+Az új egységek keverékének beállítása
+[help production details]
+Minden szám a raj termelésének egy részét jelöli. Ha a munkásoknak kétszer annyi súlyt adunk, mint a harcosoknak, akkor minden harcosra két munkást juttatunk. Ha nullára állítjuk a részesedést, akkor kizárjuk ezt a típust.
+[help clear summary]
+Válassza ki az eltávolítandó erőforrásokat
+[help clear details]
+Az ehhez a zászlóhoz rendelt munkások eltávolítják a kiválasztott anyagokat a körzetében. Ha csak egyféle akadályt kell elhárítanod, hagyd az értékes anyagokat ellenőrizetlenül.
+[help level summary]
+Minimális képzettségi szint szükséges
+[help level details]
+Csak legalább ennyi képzettséggel rendelkező egységek tudnak válaszolni a jelzésre. Csökkentsd a követelményt, ha túl kevesen jogosultak, vagy képezz ki több egységet, mielőtt feltennéd.
+[help bombing summary]
+Válassza ki, hogy mely felfedezők válaszolhatnak
+[help bombing details]
+Engedélyezz bármelyik felfedezőnek a felderítést, vagy kérj olyan felfedezőket, akik képesek szárazföldi célpontok támadására. Ha a zászló senkit sem vonz, ellenőrizd, hogy megfelel-e a követelménynek valamelyik elérhető felfedező.
+[help construction summary]
+Javítások és fejlesztések kezelése
+[help construction details]
+Javítsd ki a károkat vagy fejleszd fel az épületet, amikor a cselekvésre lehetőség van. Ellenőrizd a környező területet, a munkások képességeit és a felszereléseket, ha a munka elakad. A lemondás véget vet az aktuális projektnek.
+[help destroy summary]
+A struktúra eltávolításának kezelése
+[help destroy details]
+A bontás eltávolítja ezt az épületet vagy zászlót, és felszabadítja a hozzárendelt egységeket. Először ellenőrizd, hogy mi függ tőle. Amíg az eltávolítás függőben van, a visszavonás művelet leállítja a bontást.
+[help cancel summary]
+A függőben lévő művelet visszavonása
+[help cancel details]
+Vesd el ezt a függőben lévő választást, és térj vissza az előző vezérlőkhöz. Áttekintheted a térképet, vagy módosíthatod a tervedet, mielőtt újrakezdenéd ugyanazt a műveletet.
+[help confirm summary]
+Helyezze az előnézetet a térképre
+[help confirm details]
+A megerősítés előtt ellenőrizze az előnézet pozícióját és alapterületét. Ha az elhelyezés blokkolva van, helyezze át szabad területre, és hagyjon helyet az egységek megközelítéséhez.
+[help placement summary]
+Válassza ki az építkezés helyét
+[help placement details]
+Vigye az előnézetet tiszta terep fölé, hogy ellenőrizze, hová illeszkedik a szerkezet. Mielőtt véglegesítené a helyszínt, hagyjon útvonalakat az erőforrásokhoz és a közeli épületekhez.
+[help zone 0 summary]
+Jelölje meg a földi egységeknek kerülendő
+[help zone 0 details]
+Fesd fel a tiltott területet egy veszélyes útvonalon vagy egy olyan területen, amelyet szabadon szeretnél tartani. Hagyj utat körülötte, hogy a dolgozók továbbra is elérhessék a készleteket.
+[help zone 1 summary]
+Jelöld meg a területet, hogy a harcosok őrizhessék
+[help zone 1 details]
+Fejezd be azokat a megközelítési pontokat, amelyeket harcosokkal kell védened. Kezdd a bejáratokkal és a kolóniád közelében lévő forgalmas útvonalakkal, majd a településed növekedésével igazítsd a területet.
+[help zone 2 summary]
+Erőforrások megjelölése tisztításra
+[help zone 2 details]
+Fesd le azokat az erőforrásokat, amelyek elzárják az utat vagy az építési területet. A munkások megtisztítják a megjelölt területet, ezért tartsd távol az ecsetet a megőrzendő kellékektől.
+[help zone 3 summary]
+Jelölje meg a területet mezőgazdasági célokra
+[help zone 3 details]
+Fesd ki azt a területet, ahol a munkásokat gazdálkodni szeretnéd. Tartsd a kolónia közelében, és hagyj szabad útvonalakat a szomszédos épületekhez, hogy a munkások elérhessék.
+[help brush summary]
+Módosítsd a terület festését
+[help brush details]
+Válassz ecsetméretet, és húzd az egeret a térkép fölé, majd fesd vagy radírozd a jeleket. Használj egy kis ecsetet a bejáratok közelében, hogy a fontos útvonalak nyitva maradjanak.
+[help pan summary]
+Térkép mozgatása festés közben
+[help pan details]
+Kapcsold be a pásztázási módot, hogy a térképet a megjelölt terület megváltoztatása nélkül húzd. Kapcsold ki újra, amikor a határ következő része láthatóvá válik.
+[help undo summary]
+Az utolsó ecsetvonás megfordítása
+[help undo details]
+Vond vissza a legutóbbi ecsetvonást, ha az átlépett egy határvonalat vagy túl nagy területet fedett le. Épületek vagy ösvények közelében történő újrafestéskor próbálj ki kisebb ecsetet.
+[help done summary]
+Fejezd be a terület megjelölését
+[help done details]
+Vedd le az ecsetet, és térj vissza a palettához. A festett jelek a térképen maradnak. Válaszd ki újra a terület eszközt a kiterjesztéshez vagy törléshez.
+[help normal summary]
+Az aktív térképréteg elrejtése
+[help normal details]
+Egy probléma megoldása után térj vissza a szokásos térképszínekhez. A fedvény elrejtése a helyén tartja a parancsaidat, és könnyebben láthatóvá teszi a terep és az egységek színeit.
+[help starving summary]
+Keresd meg az éhes egységeket a térképen
+[help starving details]
+Keresd az éhes egységekből álló csoportokat. Ha ugyanaz a terület továbbra is kiemelve látható, ellenőrizd a legközelebbi fogadókhoz vezető útvonalakat, a raktáron lévő élelmüket és a rendelkezésre álló helyüket.
+[help damaged summary]
+Sebesült egységek keresése a térképen
+[help damaged details]
+Keress sebesült egységekből álló csoportokat egy harc körül. Ellenőrizd, hogy el tudnak-e jutni egy kórházba, és hogy szükség van-e több ellátási kapacitásra a térkép azon részén.
+[help defense summary]
+Ellenőrizze a helyi védelmi fedezetet
+[help defense details]
+Jelöld ki a védett területeket, hogy hiányosságokat keress a kolóniád körül. Hasonlítsd össze a lefedett területet az ellenség által bejárható útvonalakkal, mielőtt eldöntöd, hová építs egy újabb tornyot.
+[help fertility summary]
+Keressen termékeny talajt a térképen
+[help fertility details]
+Használd az árnyékolást a térképen a növekedési feltételek összehasonlításához. Ellenőrizd a közeli erőforrásokat és a munkások által megteendő távolságot, mielőtt eldöntenéd, hol bővíted a kolóniádat.
+[help bars summary]
+Mutassa be az egészséget és az élelmiszer-tartalékokat
+[help bars details]
+Jeleníts meg sávokat az egységek mellett, hogy észrevedd a sérüléseket és az éhséget, miközben követed az akciót. Rejtsd el őket, ha a zsúfolt csoportok miatt a mögöttes terep nehezen látható.
+[help history summary]
+Olvasd el a korábbi meccsüzeneteket
+[help history details]
+Nézd át a csevegési és játékértesítéseket, amiket máshol keresgélve kihagytál. Ellenőrizd a legfrissebb bejegyzéseket szövetségesek kéréseiért vagy a kolóniádban történt eseményekkel kapcsolatos riasztásokért.
+[help mark summary]
+Mutass egy helyszínt a szövetségeseknek
+[help mark details]
+Válassz ki egy pontot a térképen, amire felhívod a szövetségeseid figyelmét. Chat segítségével mondd el, hogy szükséged van-e erősítésre, vagy fenyegetést észleltél.
+[help chat summary]
+Írj üzenetet a többi játékosnak
+[help chat details]
+Nyisd meg az üzenet mezőt, hogy más játékosokkal egyeztess. Ellenőrizd, hogy kik kaphatják meg az üzeneteidet, mielőtt megosztasz egy gyülekezőhelyet vagy a kolóniáddal kapcsolatos részleteket.
+[help replay play summary]
+Normál visszajátszás folytatása
+[help replay play details]
+Folytasd a felvett mérkőzés nézését normál sebességgel. Kövesd a történéseket, és állítsd meg újra, ha egy adott döntést szeretnél megvizsgálni.
+[help replay pause summary]
+A rögzített mérkőzés szüneteltetése
+[help replay pause details]
+Állítsa le a lejátszást az aktuális pillanatban, hogy megtekinthesse az állásokat vagy összehasonlíthassa a csapatokat. Használja a Lejátszás gombot, ha készen áll a műveletek újbóli követésére.
+[help replay fast-forward summary]
+Gyorsabban nézd meg az ismétlést
+[help replay fast-forward details]
+Gyorsan végigfuthatsz a felvétel halkabb részein, hogy eljuss egy csatához vagy kiegészítőhöz. Térj vissza a normál lejátszáshoz, ha az egyes mozdulatokat pontosan követni szeretnéd.
+[help progress summary]
+A visszajátszás során ellenőrizd a folyamatot
+[help progress details]
+Hasonlítsa össze az aktuális pozíciót a felvétel hosszával. A lejátszási vezérlőkkel lelassíthatja a lejátszást a fontos eseményeknél, vagy gyorsabban haladhat át a csendesebb szakaszokon.
+[help spectator summary]
+Válaszd ki, mit szeretnél nézni
+[help spectator details]
+Válassz ki egy csapatot, amelyet követni szeretnél, és döntsd el, hogy a térkép mely részeit fedd fel. Változtasd meg a zászlók és területek láthatóságát, hogy ellenőrizhesd az egységek mozgása mögött álló parancsokat.
+[help spectator fog summary]
+Mutasd meg a látásmód határait
+[help spectator fog details]
+Kapcsold be a ködöt, hogy lásd, hol hiányoznak a kiválasztott csapat információi. Kapcsold ki, hogy szélesebb képet kapj az ellenséges mozgásokról és a csapat látókörén kívül eső fenyegetésekről.
+[help spectator vision summary]
+Kombinálja a csapatok látóterét
+[help spectator vision details]
+Mutasd meg, mit látnak együtt az összes csapatok. Válts vissza egyetlen csapatra, hogy ellenőrizd, mit tudott meg, amikor az egységei mozogtak, vagy egy ellenfél közeledett.
+[help spectator areas summary]
+Jelölt területek megjelenítése a térképen
+[help spectator areas details]
+Fedd fel a festett parancsokat, hogy megértsd, miért kerülik el az egységek bizonyos útvonalakat, vagy miért koncentrálnak egy terület megtisztítására és őrzésére. Rejtsd el a jeleket az akadálytalan kilátás érdekében.
+[help spectator flags summary]
+Jelzők megjelenítése a térképen
+[help spectator flags details]
+Jelölj ki zászlókat, hogy lásd, merre irányították a csapatok az egységeiket. Rejtsd el őket, hogy a térkép zsúfolt részén a terep letakarása nélkül kövesd a mozgást.
+[help team summary]
+Kövesd a csapat nézőpontját
+[help team details]
+Válaszd ki azt a kolóniát, amelynek az adatait meg szeretnéd vizsgálni. Bekapcsolt köddel és kikapcsolt kombinált látásmóddal az adott csapat látóteréből követheted a mérkőzést.
+[help message summary]
+Forgatókönyv utasítások kibontása vagy összecsukása
+[help message details]
+Nyissa meg a teljes üzenetet az aktuális utasítások áttekintéséhez. Hajtsa össze, ha több helyre van szüksége a térkép megtekintéséhez a feladat végrehajtása közben.
+[help continue summary]
+Tovább ezeken az utasításokon
+[help continue details]
+A folytatás előtt fejezd be az aktuális üzenet elolvasását. A forgatókönyv a tudomásulvétele után folytatódhat, ezért szánj egy percet arra, hogy ellenőrizd az általa említett helyszíneket vagy célokat.
+[help close summary]
+Zárja be ezt a panelt
+[help close details]
+Az itt található információk áttekintése után térj vissza a térképhez. A panel bezárása a meglévő parancsokat érvényben hagyja, így az egységek folytathatják a kiosztott feladatokat.
+[help custom summary]
+Egyéni egyezés beállítása
+[help custom details]
+Válassz egy térképet, adj hozzá ellenfeleket, és módosítsd a szabályokat a játék megkezdése előtt. Kezdj egy kis térképpel és egyetlen ellenféllel, hogy kipróbálj egy új stratégiát.
+[help campaign summary]
+Játssz le egy küldetéssorozatot
+[help campaign details]
+Válassz egy kampányt és nyisson meg egy elérhető küldetést, hogy lássa a céljait. Győzelem után térjen vissza ide, hogy ellenőrizze az előrehaladását és kiválassza a következő kihívást.
+[help load summary]
+Mentett játék folytatása
+[help load details]
+Válassz egy mentett meccset a rögzítés pillanatától való folytatáshoz. Ellenőrizd a térképet és a mentés nevét betöltés előtt, hogy visszatérhess a kívánt kolóniába.
+[help tutorial summary]
+Tanulj meg egy kolóniát irányítani
+[help tutorial details]
+Végezz el irányított leckéket az építésről, az egységek etetéséről és a parancsok kiadásáról. Kövesd az aktuális célt a térképen, és használd a leckék tippjeit, ha elakadsz.
+[help online summary]
+Játssz az interneten keresztül
+[help online details]
+Nyisd meg az online lobbit, hogy más játékosokat kereshess és csatlakozhass egy meccshez. Ellenőrizd a térképet, a csapatokat és a meccs szabályait a szobában, mielőtt megjelölnéd magad készenlétben.
+[help lan summary]
+Játssz helyi hálózaton
+[help lan details]
+Indíts egy meccset, vagy csatlakozz egyhez ugyanazon a helyi hálózaton. Ha egy barátod játéka nem jelenik meg, ellenőrizd, hogy mindkét eszköz ugyanarra a hálózatra csatlakozik-e.
+[help settings summary]
+Igazítsd a játékot az eszközödhöz
+[help settings details]
+Módosítsa az elrendezést, a szövegméretet, a grafikát, a hangot és a vezérlőket. Próbáljon ki nagyobb betűméretet a nehezen olvasható címkékhez, vagy érintőképernyős elrendezést a nagyobb célpontokhoz egy kis képernyőn.
+[help editor summary]
+Térkép létrehozása vagy módosítása
+[help editor details]
+Kezdj egy új térképet, vagy nyisson meg egy meglévőt a terep alakításához, az erőforrások elhelyezéséhez és a kiindulópontok elrendezéséhez. Mentsen el egy külön példányt, mielőtt kísérletezne egy kedvenc térképpel.
+[help credits summary]
+Ismerd meg a Globulation 2 mögött álló embereket
+[help credits details]
+Böngéssz a játékhoz hozzájáruló emberek stáblistáján, a programozástól és a grafikai tervezéstől kezdve a zenén át a fordításokig. Ha befejezted, térj vissza a főmenübe.
+[help quit summary]
+Bezárás Globuláció 2
+[help quit details]
+Lépj ki a játékból, ha befejezted a játékot. Ha legközelebb egy korábbi kolóniát szeretnél folytatni, nyisd meg a betöltőképernyőt, és válaszd ki a folytatni kívánt mentést.
+[help report summary]
+Jelentsen problémát a játékkal kapcsolatban
+[help report details]
+Írd le, mi történt, mire számítottál, és milyen lépések vezettek a problémához. Tüntesd fel az elrendezést és az eszközt, ha egy vezérlőelem nehezen volt elérhető.
+[help more summary]
+További menüpontok keresése
+[help more details]
+Nyisd meg a főmenü többi részét további játékmódokért, szerkesztőeszközökért és közösségi linkekért. A fő játéklehetőségekért térj vissza az első oldalra.
+[help save summary]
+Mentse el az aktuális meccset
+[help save details]
+Ments el egy másolatot a meccsről, hogy később visszatérhess. Válassz egy egyedi nevet, hogy egy korábbi mentés is elérhető maradjon.
+[help load replay summary]
+Nyisson meg egy rögzített mérkőzést
+[help load replay details]
+Válassz egy visszajátszást, hogy az elejétől nézd a mérkőzést. A lejátszási vezérlőkkel szüneteltetheted a játékot egy döntésnél, vagy előreugorhatsz a csendesebb szakaszokon.
+[help options summary]
+Beállítások módosítása lejátszás közben
+[help options details]
+Nyisd meg a mérkőzés beállításait, hogy játék közben módosíthasd a beállításokat. A teljes beállítások képernyőn további lehetőségeket találsz a grafikával, az elrendezéssel és a játék irányításával kapcsolatban.
+[help telemetry summary]
+Ellenőrizd a számítógépes játékosok döntéseit
+[help telemetry details]
+Tekintsd át a számítógépes játékosok tevékenységével kapcsolatos információkat. Hasonlítsd össze prioritásaikat a térképen található épületekkel és egységekkel, hogy megértsd, miért választottak egy adott akciót.
+[help hive summary]
+Adj parancsokat a parancsnoknak
+[help hive details]
+Írj le egy feladatot a kolóniádnak, vagy tekintsd át a meglévő állandó parancsokat. Az állandó parancsokat egyenként szüneteltetheted vagy törölheted, és módosíthatod a parancsnoki gyorsbillentyűket a Vezérlők részben.
+[help pause summary]
+A művelet szüneteltetése vagy folytatása
+[help pause details]
+Állítsd meg a cselekvést, hogy áttekinthesd a helyzetet, vagy folytasd, amikor készen állsz. Hálózati mérkőzésen ellenőrizd a rendelkezésre álló szüneteket, mielőtt egy szünetre hagyatkoznál.
+[help restart summary]
+Kezdje újra ezt a leckét
+[help restart details]
+Térj vissza az aktuális lecke elejére, hogy megismételd az utasításokat és újra gyakorold a lépéseket. Az aktuális kísérletben elért haladás elveszik.
+[help leave summary]
+Kilépés az aktuális meccsből
+[help leave details]
+Kilépés előtt nézd át a visszaigazolást. Ha később folytatni szeretnéd, először ments el egy helyi játékot. Más játékosok folytathatják a játékot, miután kilépsz egy online meccsből.
+[help return summary]
+Vissza a térképhez
+[help return details]
+Zárd be a meccsmenüt, és térj vissza az aktuális játékhoz vagy a visszajátszáshoz. Ellenőrizd a szünetjelzőt, ha a játék folytatására számítottál, de semmi sem mozdul.
+[help share A summary]
+Állítsd össze a szövetségedet ezzel a csapattal
+[help share A details]
+Válaszd ki, hogy a kolóniád szövetségesként kezeli-e ezt a csapatot. Mielőtt együttműködésre számítanál, ellenőrizd a másik csapat szándékait, és tekintsd át a különálló vízió és csevegési lehetőségeket.
+[help share V summary]
+Térképes látásmód megosztása ezzel a csapattal
+[help share V details]
+Engedd, hogy ez a csapat lássa azt, amit a te kolóniád. A közös látásmód segít a támadások és a védekezés koordinálásában, de felfedheti az egységeid pozícióit is.
+[help share fV summary]
+Ossza meg az élelmiszerekkel kapcsolatos információkat ezzel a csapattal
+[help share fV details]
+Mutasd be ennek a csapatnak az élelmiszer-létesítményeidet, hogy az egységek találhassanak náluk étkezési lehetőséget. Ellenőrizd a búzakészletedet, mielőtt további látogatók számára biztosítanál étkezést.
+[help share mV summary]
+Ossza meg piaci információit ezzel a csapattal
+[help share mV details]
+Engedd, hogy ez a csapat belássa a piacaidat, hogy segítsenek a cserék megszervezésében. Ellenőrizd, hogy mely árukkal szeretnél kereskedni, és hogy a munkavállalók el tudnak-e jutni az érintett piacokra.
+[help share C summary]
+Vegye fel ezt a csapatot a csevegésbe
+[help share C details]
+Válaszd ki, hogy ez a csapat megkapja-e az üzeneteidet. Tekintsd át a kiválasztott csapatokat, mielőtt támadási terveket küldenél, vagy szövetségeseket kérnél meg egy adott helyszín védelmére.
+[help setting graphics.artwork summary]
+Válassza ki a grafika részletességének szintjét
+[help setting graphics.artwork details]
+A nagyobb felbontású grafikák több részletet jelenítenek meg nagyításkor. Válasszon eredeti grafikát az eszköz terhelésének csökkentése érdekében. A változás akkor lép életbe, amikor legközelebb megnyit egy játékot vagy szerkesztőt.
+[help setting graphics.artwork.keep summary]
+Tartsa meg az eredeti grafikát
+[help setting graphics.artwork.keep details]
+Az eredeti sprite-okat használd a jövőbeli játékokhoz ahelyett, hogy automatikusan nagyobb részletességgel próbálkoznál. Válaszd ezt, ha a játék gördülékenyebbé vált az eredeti grafikára való váltás után.
+[help setting display.mode summary]
+Váltás ablak és teljes képernyő között
+[help setting display.mode details]
+Használj ablakot, hogy más alkalmazások is láthatóak maradjanak, vagy töltsd ki a képernyőt, hogy több hely legyen a térképnek. Ha a vezérlők túl kicsinek tűnnek, állítsd be külön a felület méretarányát.
+[help setting display.uiscale summary]
+A teljes felület átméretezése
+[help setting display.uiscale details]
+Növelje a méretarányt, hogy a vezérlőelemek könnyebben olvashatók és kiválaszthatók legyenek. A kisebb méretarányok több helyet biztosítanak a térképnek. Használja a Betűméret beállítást a betűk nagyításához.
+[help setting graphics.skins summary]
+Egyéni kolónia megjelenések megjelenítése
+[help setting graphics.skins details]
+Mutasd meg a játékosok által az egységeikhez és épületeikhez választott kolónia kinézeteket. Kapcsold ki ezt az eszközödön, hogy a megszokott klasszikus grafikákat és csapatszíneket használhasd.
+[help setting graphics.clouds summary]
+Felhők megjelenítése a térképen
+[help setting graphics.clouds details]
+Rajzolj felhőket a terep fölé. Kapcsold ki őket, hogy jobban lásd a kisebb egységeket és erőforrásokat. A felhőárnyékoknak saját beállításuk van, ha meg szeretnéd tartani őket.
+[help setting graphics.shadows summary]
+Felhőárnyékok megjelenítése a terepen
+[help setting graphics.shadows details]
+Árnyékfoltokat jeleníthet meg a talajon, miközben a felhők elvonulnak felette. Ezeket az árnyékokat külön-külön is elrejtheti, ha nehezebben olvashatóvá teszik a térkép színeit vagy a fedvényeket.
+[help setting graphics.particles summary]
+Füst- és épületeffektusok megjelenítése
+[help setting graphics.particles details]
+Jelenítsen meg apró effektusokat, például füstöt az épületek körül. Kapcsolja ki őket a vizuális zavar csökkentése érdekében nagy településeken, vagy ha a megjelenítés lelassul forgalmas épületek közelében.
+[help setting graphics.magic summary]
+Válaszd ki, hogyan néznek ki a varázslatok
+[help setting graphics.magic details]
+A teljes effektek animálják a mágiát harc közben. Válassz egyszerű effekteket, ha az animáció zavaró, vagy megnehezíti a csaták követését. Továbbra is láthatod, ha egy varázslat megtörténik.
+[help setting graphics.torus summary]
+Automatikus váltás tórus nézetre
+[help setting graphics.torus details]
+A térkép szélei körbefutnak. Ez a nézet segít bemutatni, hogyan kapcsolódnak egymáshoz a szemközti oldalak kicsinyítés közben. A renderelőnek támogatnia kell ezt a beállítást ahhoz, hogy a beállítás érvénybe lépjen.
+[help setting display.menutheme summary]
+A menü és a lobby színeinek módosítása
+[help setting display.menutheme details]
+Válaszd ki a menükben, a többjátékos szobákban és az eredményekben használt színeket és hátteret. Próbálj ki egy másik témát, ha a feliratok beleolvadnak a háttérbe. A mérkőzés párbeszédpaneleknek külön témájuk van.
+[help setting display.gametheme summary]
+Színváltás játék közben
+[help setting display.gametheme details]
+Válaszd ki a párbeszédablakok és az érintésvezérlés színeit a meccsekben és a szerkesztőben. Próbálj ki egy olyan témát, amely kiemelkedik a leggyakrabban játszott terepből.
+[help setting graphics.panels summary]
+Válasszon tömör vagy áttetsző paneleket
+[help setting graphics.panels details]
+Az áttetsző panelek lehetővé teszik, hogy a vezérlők mögött látható legyen a térkép egy része. Válasszon átlátszatlan paneleket, ha a mozgó egységek vagy a mintázott terep megnehezíti a szöveg olvasását.
+[help setting display.textsize summary]
+Szöveg nagyítása a térkép nagyításától függetlenül
+[help setting display.textsize details]
+Növeld a betűméretet a kezelőfelületen. A nagyobb szövegek több sorba is tördelhetők, így egyes paneleket görgetni kell. A térkép méretaránya változatlan marad.
+[help setting display.presentation summary]
+Válassza ki a felhasználói felület elrendezését
+[help setting display.presentation details]
+Válasszon a képernyőjének és a beviteli módnak megfelelő elrendezést. A telefonos elrendezések a gyakori műveleteket a hüvelykujjával elérhető távolságban tartják, míg a nagyobb képernyőkön több vezérlő látható marad a térkép mellett.
+[help setting graphics.fps summary]
+Állítsa be a cél képkockasebességet
+[help setting graphics.fps details]
+A magasabb képkockasebesség simábbá teheti a görgetést és az animációt, de több energiát fogyaszt. Az akkumulátor kímélése érdekében csökkentse a célértéket. A játék sebessége szabályozza a meccs előrehaladásának sebességét.
+[help setting graphics.paths summary]
+Az útvonalvonalak megjelenésének módosítása
+[help setting graphics.paths details]
+A folytonos vonalak kiemelkednek a forgalmas terepen. Az áttetsző vonalak alatta a térkép nagyobb részét láthatóvá teszik, ami hasznos lehet, ha sok útvonal keresztezi ugyanazt a területet.
+[help setting graphics.indicators summary]
+A folyamatjelző sávok széleinek simítása
+[help setting graphics.indicators details]
+A mozgó élek lágyítása, ahogy a jelzők megtelnek vagy kiürülnek. Kapcsold ki a simítást, ha keményebb éleket szeretnél, amikor több kis sávot ellenőrizel alacsony képernyőfelbontáson.
+[help setting graphics.animation summary]
+Dekoratív felületgrafika animálása
+[help setting graphics.animation details]
+Engedélyezze a mozgást a díszítőelemekben, például a győzelmi grafikákban. Kapcsolja ki, ha állóképet szeretne megjeleníteni egy meccs után. A csökkentett mozgással is kikapcsolhatja ezt az animációt.
+[help setting graphics.zoomdetail summary]
+Részletek igazítása a térkép nagyításához
+[help setting graphics.zoomdetail details]
+Egyszerűsítsd az egységeket, tereptárgyakat, zónákat és jelzőket kicsinyítés közben, hogy az áttekintés olvasható maradjon. Nagyítsd be újra, hogy az egyes egységeket és a közeli tereptárgyakat tisztábban lásd.
+[help setting graphics.unitmotion summary]
+Sima mozgás a játék lépései között
+[help setting graphics.unitmotion details]
+Rajzolj köztes pozíciókat a szimulációs lépések között, hogy az egységek folyamatosan mozogjanak. Kapcsold ki ezt a funkciót, ha különálló lépésekben szeretnéd látni a mozgást, vagy csökkenteni szeretnéd a rajzolási munkát egy lassabb eszközön.
+[help setting graphics.smoothfog summary]
+A térkép láthatóságának változásainak elhalványítása
+[help setting graphics.smoothfog details]
+A terep fokozatosan halványul, ahogy az egységek felfedik vagy szem elől tévesztik. Kapcsold ki ezt az opciót az azonnali vizuális változásért, amikor a felfedezett terület széle elmozdul.
+[help setting graphics.renderer summary]
+Válaszd ki, hogyan rajzolja ki a játék a kereteket
+[help setting graphics.renderer details]
+Válassz egy, az eszközöd által támogatott renderelőt. A módosítás a következő befejezett képkocka után lép életbe, így összehasonlíthatod a térkép kinézetét a mérkőzés folytatása közben.
+[help setting display.zoomdrag summary]
+Nagyítás egyetlen ujjal
+[help setting display.zoomdrag details]
+Koppintson duplán a térképre, és a második koppintásnál tartsa lenyomva az ujját. Húzza a térképet a méretarány módosításához, majd emelje fel az ujját, amikor a nézet megfelelőnek tűnik.
+[help setting display.thumb summary]
+Mozgasd a vezérlőket a kívánt kezed felé
+[help setting display.thumb details]
+Válaszd ki a gyakori műveletekhez használt hüvelykujjadhoz legközelebb eső alsó sarkot. A telefon elrendezése erre az oldalra gyűjti a vezérlőket, hogy csökkentse a képernyőn való átnyúlást.
+[help setting audio.mute summary]
+Csend zene és hangok
+[help setting audio.mute details]
+Kapcsold ki a játék hangját a kívánt hangerőszintek elvesztése nélkül. Kapcsold ki a némítást, hogy újra hallhasd az előző mixet, vagy állítsd be külön a zenét és a hangot.
+[help setting audio.set summary]
+Válassz zenét minden mérkőzéshez
+[help setting audio.set details]
+Válassz egy zenét játék közben. A változatosság érdekében véletlenszerűen választasz. A rendelkezésre álló lehetőségek a telepített zenekészletektől függenek.
+[help setting audio.music summary]
+A zene hangerejének beállítása
+[help setting audio.music details]
+A hangsávot a hangoktól függetlenül növelheted vagy csökkentheted. Ha a meccs során az üzenetek nehezen hallhatók, először halkítsd le a zenét, és ellenőrizd, hogy a hang nincs-e némítva.
+[help setting audio.voice summary]
+A hangerő beállítása
+[help setting audio.voice details]
+Beállíthatod, hogy a hangok milyen hangosan szóljanak a filmzenéhez képest. Növeld a szintet, vagy halkítsd a zenét, ha a beszéd nehezen hallható egy meccs futása közben.
+[help setting audio.library summary]
+Elérhető zenei készletek kezelése
+[help setting audio.library details]
+Böngéssz az eszközön elérhető zeneszámok között, telepíts további szetteket, vagy importálj zenét. Térj vissza a zenei beállításokhoz, hogy kiválaszd, melyik szett szóljon a meccs során.
+[help setting gameplay.gradientBackend summary]
+Válassza ki, hol fut az útkeresés
+[help setting gameplay.gradientBackend details]
+Itt adhatod meg, melyik processzor számítsa ki az egységek útkereséséhez használt térképeket. A nem támogatott feladatokat a CPU veszi át. A módosítás a következő szimulációs lépéstől érvényes.
+[help setting gameplay.gradientAlgorithm summary]
+Válassza ki az útvonalak kiszámításának módját
+[help setting gameplay.gradientAlgorithm details]
+Válassza ki a térképen a távolságok kiszámításához használt módszert. Mindegyik módszer ugyanazt a mezőt hozza létre a követendő egységek számára, bár a számítási idő eszközönként változhat.
+[help setting gameplay.speed summary]
+Válassza ki az alapértelmezett játéksebességet
+[help setting gameplay.speed details]
+Állítsd be a szimulációs idő gyorsaságát. Válassz lassabb tempót a kezelőszervek elsajátításához, vagy gyorsabbat, hogy lerövidítsd az építési és egységképzési várakozási időt.
+[help setting gameplay.autosave summary]
+Automatikusan mentse el a haladását
+[help setting gameplay.autosave details]
+Tartsd meg a játék legfrissebb példányát úgy, hogy percenként egyszer mented el. Készíts külön névvel ellátott mentést, ha később vissza szeretnél térni egy adott pillanathoz.
+[help setting player.name summary]
+Válaszd ki a látható játékosneved
+[help setting player.name details]
+Írd be azt a nevet, amit a többi játékosnak látnia kell. Nyomd meg az Entert, vagy lépj ki a mezőből az azonnali mentéshez. Szerkesztés közben nyomd meg az Escape billentyűt az előző név visszaállításához.
+[help setting player.language summary]
+Válassza ki a kezelőfelület nyelvét
+[help setting player.language details]
+Válaszd ki a játékban használt menük, vezérlők és súgó nyelvét. Ahol a fordítás továbbra is hiányzik, ott az angol szöveget láthatod.
+[help setting controls.cursor summary]
+Használd a játék egérmutatóját
+[help setting controls.cursor details]
+Jelenítsd meg a Globulation 2 kurzort játék közben. Kapcsold ki, ha jobban szereted a rendszermutatót, vagy ha könnyebbnek találod a pálya követését.
+[help setting controls.wheel summary]
+Menük görgetése a görgővel
+[help setting controls.wheel details]
+Engedélyezd a görgővel történő görgetést a hosszú menükhöz és beállítási listákhoz. A görgő ettől a beállítástól függetlenül továbbra is nagyítja a térképet a játékban és a szerkesztőben.
+[help setting buildings.remember summary]
+Játékok között feladatválasztási lehetőségek átvitele
+[help setting buildings.remember details]
+Jegyezd meg, hány egységet rendeltél az épületekhez a meccsek között. Kapcsold ki ezt, ha egy adott térképhez tartozó hozzárendelések módosítása után inkább újra szeretnéd kezdeni.
+[help setting hive.enabled summary]
+Parancsnoki parancsok gyorsbillentyűinek engedélyezése
+[help setting hive.enabled details]
+Billentyűparancsokkal adhatsz feladatot a parancssornak, vagy leállíthatod a működését menü megnyitása nélkül. Ha egy másik billentyűparancs ütközik, tekintsd át a Vezérlők alatti társításokat.
+[help setting hive.supervision summary]
+Új rendelések nyomon követésének engedélyezése
+[help setting hive.supervision details]
+A parancsnok ellenőrizheti az új állandó parancsokat, és szükség esetén intézkedhet a további teendőkről. Az utólagos végrehajtás krediteket használ. A már kiadott parancsok további kreditek nélkül is érvényesek maradhatnak.
+[help setting mcp.enabled summary]
+Kapcsolódás engedélyezése az MCP-kiszolgálóhoz
+[help setting mcp.enabled details]
+Engedélyezd ezt a felületet, ha kompatibilis klienst szeretnél használni a játékban. Ellenőrizd a csatlakozási beállításokat, és hagyd kikapcsolva, ha nincs kliens, amihez csatlakozni tudsz.
+[help setting mcp.port summary]
+Állítsa be a szerver csatlakozási portját
+[help setting mcp.port details]
+Válaszd ki, hogy az MCP-kliens melyik porton csatlakozzon a játékhoz. A kliensben is ezt a számot add meg. Ha a port már foglalt, válassz másikat.
+[help setting privacy.crashReports summary]
+Hibajelentések automatikus küldése
+[help setting privacy.crashReports details]
+Válassza ki, hogy automatikusan küldjön-e diagnosztikai jelentést egy összeomlás után. A jelentés részleteinek megismeréséhez a funkció engedélyezése előtt tekintse át a jelentés adatait.
+[help assignment summary]
+Állítsa be a kezdeti egységkérést
+[help assignment details]
+Válassza ki az új épület vagy az ilyen típusú zászló igényelt egységek számát. Az építési területeknek és a kész épületeknek eltérő igényeik lehetnek, ezért ellenőrizze a kiválasztott fázist.
+[help radius summary]
+Állítsa be a kezdeti zászló sugarát
+[help radius details]
+Válaszd ki, hogy milyen messzire vándorolhatnak az egységek, amikor először helyezel el ilyen típusú zászlót. Játék közben az egyes zászlókat a terepviszonyoknak megfelelően módosíthatod.
+[help binding summary]
+Szerkessze ezt a billentyűparancsot
+[help binding details]
+Válassz egy billentyűkombinációt ehhez a művelethez. Ellenőrizd, hogy egy másik parancs már használja-e ezt a billentyűkombinációt, és próbáld ki az új billentyűparancsot abban a játékban vagy szerkesztőben, ahol a művelet érvényes.
+[help rule victory summary]
+Válaszd ki, hogyan nyer egy kolónia
+[help rule victory details]
+Engedélyezd egy kolónia győzelmét presztízs megszerzésével, vagy hódítást igényel. A hódítás választása eltávolítja a presztízs győzelmi feltételt, de a forgatókönyv továbbra is véget érhet a saját forgatókönyve szerint.
+[help rule timeLimit summary]
+Tűzz ki határidőt a győzelemre
+[help rule timeLimit details]
+Válaszd ki, meddig tarthat a meccs. Amikor az időzítő lejár, a legmagasabb presztízzsel rendelkező kolónia nyer. Kapcsold ki az időzítőt, ha határidő nélkül szeretnél játszani.
+[help rule winProbability summary]
+Döntő mérkőzés korai befejezése
+[help rule winProbability details]
+Válassz egy megbízhatósági küszöbértéket a játék egy előre jelzett eredmény alapján történő befejezéséhez. Magasabb küszöbérték erősebb előrejelzést igényel. Kapcsold ki a mérkőzés lejátszásához.
+[help rule alliancesChange summary]
+Engedélyezd a szövetségek változását
+[help rule alliancesChange details]
+Kapcsold be a diplomáciát játék közben, hogy a kolóniák átállhassanak vagy új szövetségeket köthessenek. Kapcsold ki, hogy a csapatok a kezdeti állapotukban maradjanak.
+[help rule speed summary]
+Állítsa be a játék tempóját
+[help rule speed details]
+Módosíthatod a teljes szimuláció sebességét, beleértve a mozgást, az építkezést és a harcot is. A lassabb sebesség több időt ad a játékosoknak a reagálásra, ha egyszerre több esemény történik.
+[help rule revealTerrain summary]
+Terep megjelenítése a kezdetektől
+[help rule revealTerrain details]
+Mindenkinek legyen rálátása a terepre, amikor a meccs elkezdődik. A játékosok azonnal megtervezhetik az útvonalakat, de továbbra is fel kell deríteniük, hogy rejtett ellenséges egységeket találjanak.
+[help rule workers summary]
+Válassza ki a kezdő munkaerőt
+[help rule workers details]
+Egy generált térképen állítsd be, hogy az egyes kolóniák hány munkással kezdenek. A plusz munkások felgyorsítják a korai terjeszkedést és növelik az ellátandó szájak számát.
+[help rule unitLevel summary]
+Kezdő egységek képzettségi szintjének beállítása
+[help rule unitLevel details]
+Adj egy generált térképen lévő egységeknek előnyt a kiképzésben. A magasabb szintek lehetővé teszik számukra, hogy korábban használják a haladó képességeket. Az előre elkészített térképek megtartják a saját kezdőegységeiket.
+[help rule stockpile summary]
+Adj csapatoknak extra kezdőfelszerelést
+[help rule stockpile details]
+A meccs kezdetén bővítsd a csapatok közös készletét erőforrásokkal. A nagyobb készlet több alapanyagot biztosít a kolóniáknak, miközben megkezdik saját termelésüket.
+[help rule regrowth summary]
+Az erőforrások visszatérési sebességének beállítása
+[help rule regrowth details]
+Válaszd ki, hogy a betakarított erőforrások milyen gyorsan nőnek vissza és terjednek el. A lassabb növekedés megkönnyíti a közeli készletek kimerülését, és arra kényszerítheti a munkásokat, hogy messzebbre utazzanak az anyagokért.
+[help rule instantConstruction summary]
+Az építési területek azonnali befejezése
+[help rule instantConstruction details]
+Kerüld el a szokásos várakozást, amíg a munkások anyagokat hoznak az építkezésekre. Az épületek azonnal elkészülnek, így a játékosok gyorsan bővíthetik a területet és átirányíthatják a munkásokat más munkákra.
+[help rule hunger summary]
+Az étkezések megtalálásához egységekre van szükség
+[help rule hunger details]
+Az éhségérzet miatt az egységeknek abba kell hagyniuk a munkát, hogy enniük kell, és megbízható élelmiszer-ellátásra van szükségük. Kapcsold ki, hogy a kolónia irányításának más részeit gyakorolhasd.
+[help rule combat summary]
+Hagyjuk a csapatokat harcolni
+[help rule combat details]
+Hagyd, hogy az ellenfél csapatai megtámadják egymást. Kapcsold ki a harcot a békés játék érdekében, miközben gyakorolod az építést és az erőforrások kezelését. A többi harci beállításnak ekkor nincs hatása.
+[help rule glassCannon summary]
+Cseréld a tartósságot erősebb támadásokért
+[help rule glassCannon details]
+Az egységek több sebzést okoznak, de kevesebb életpontjuk és kevesebb páncéljuk van. A csaták gyorsan véget érhetnek, ezért a pozicionálás és az erősítések időzítése különösen fontos.
+[help rule buildingStrength summary]
+Állítsa be az épületek sérülésállóságát
+[help rule buildingStrength details]
+Növeld az épületek életpontjait, hogy a védőknek több idejük legyen reagálni a támadásokra. Az erősebb épületeket a támadó erőknek tovább kell lerombolniuk.
+[help rule woundedRetreat summary]
+Hagyjuk a sérült egységeket gyógyulni
+[help rule woundedRetreat details]
+A sebesült egységek visszavonulhatnak kezelésre, amíg még van életerőjük. A visszavonulás kikapcsolásával az egységek harcban maradhatnak, amíg meg nem halnak.
+[help rule unitsCanDie summary]
+Válaszd ki, hogy az egységek meghalhatnak-e
+[help rule unitsCanDie details]
+Az egységek általában akkor halnak meg, amikor az életerejük eléri a nullát. Kapcsold ki ezt, hogy egy életponton életben maradjanak, még akkor is, ha egyébként végzetes sebzést szenvednének.
+[help rule unitTraining summary]
+Engedélyezze a képzést és az épületfejlesztéseket
+[help rule unitTraining details]
+Hagyd, hogy az egységek szintet lépjenek a kiképzőépületekben, és a kolónia fejlessze épületeit. Kikapcsolt állapotban az épületek a sérülés után is javíthatók.
+[help setup map summary]
+Válasszon vagy generáljon egy térképet
+[help setup map details]
+Válassz egy meglévő térképet, vagy hozz létre egyet egy generátorral. A játékosok kiválasztása előtt ellenőrizd az előnézetet a kezdőpozíciók, a közeli erőforrások és a kolóniák közötti útvonalak szempontjából.
+[help setup players summary]
+Játékosok és csapatok elrendezése
+[help setup players details]
+Válaszd ki, hogy kik fognak játszani és mely kolóniák kezdenek együtt. Ellenőrizd az ellenfelek számát és csapataikat, mielőtt továbblépnél a mérkőzés szabályaira.
+[help setup rules summary]
+Szabályok kiválasztása ehhez a mérkőzéshez
+[help setup rules details]
+Kezdj egy szabályrendszerrel, majd az egyes beállításokat módosítsd a győzelmi feltételek, a gazdaság vagy a harcrendszer megváltoztatásához. Kezdés előtt tekintsd át az eredeti szabályrendszerhez képest esetlegesen fennálló eltéréseket.
+[help quality summary]
+Hasonlítsd össze a kiindulási pozíciókat az igazságosság érdekében
+[help quality details]
+Nyisd meg a kiindulási feltételek lebontását, hogy lásd, hogyan viszonyul a létrehozott térkép a különböző kolóniákhoz. Ellenőrizd a kiindulási feltételek közötti különbségeket, mielőtt eldöntöd, hogy létrehozol-e egy másik térképet.
+[help strategy summary]
+Vizsgáld meg a számítógépes ellenfél stratégiáját
+[help strategy details]
+Olvasd el, hogyan áll hozzá a kiválasztott számítógépes játékos egy meccshez. Használd ki az erősségeit és prioritásait, hogy megfelelő ellenfelet válassz, vagy különböző szerepeket adj a csapattársaidnak a játékban.
+[help reset summary]
+Az eredeti szabályérték visszaállítása
+[help reset details]
+Vonja vissza a szabály módosítását, és használja a kiválasztott szabálykészlet által megadott értéket. A többi módosított szabály megtartja jelenlegi értékét erre a mérkőzésre.
+[help editor menu summary]
+Nyissa meg a térképszerkesztő menüjét
+[help editor menu details]
+Nyisd meg a szerkesztő fő parancsait a térkép kezeléséhez vagy a szerkesztőből való kilépéshez. Mentsd el a munkádat, mielőtt egy másik térképet nyitnál meg, vagy befejeznéd a szerkesztési munkamenetet.
+[help editor terrain summary]
+Alakítsd a földet és a vizet
+[help editor terrain details]
+Válassz egy terepecsetet és fess a térképen a terep megváltoztatásához. Ellenőrizd, hogy az egységek merre sétálhatnak vagy úszhatnak, mielőtt elhelyeznéd a kezdőpozícióidat és az erőforrásaidat.
+[help editor resources summary]
+Helyezze el az erőforrásokat megfelelő terepen
+[help editor resources details]
+Válassz egy anyagot, és festés előtt ellenőrizd, hogy a terep milyen alátámasztást igényel. Biztosíts minden kezdő kolóniának hozzáférést a készletekhez, és hagyj ösvényeket, hogy a munkások elérhessék őket.
+[help editor buildings summary]
+Épületek elhelyezése egy csapat számára
+[help editor buildings details]
+Válaszd ki azt a csapatot, amelyiknek birtokolnia kell az épületet, majd válassz egy épületet és egy akadálymentesített helyet. Ellenőrizd, hogy az egységek elérhetik-e a bejáratot, mielőtt közeli akadályokat helyeznél el.
+[help editor flags summary]
+Zászlók és egységek elhelyezése
+[help editor flags details]
+Először válaszd ki a csapatot, majd válassz egy zászlót vagy egységet a lehelyezéshez. Ellenőrizd a csapat színét a térképen, mielőtt további objektumokat adnál hozzá ugyanahhoz a csoporthoz.
+[help editor teams summary]
+Irányítsd a térkép csapatait
+[help editor teams details]
+Válaszd ki azt a csapatot, amelynek az objektumait szerkeszteni szeretnéd, vagy módosítani szeretnéd a térképen elérhető csapatokat. Ellenőrizd a kezdőpozíciókat egy csapat hozzáadása vagy eltávolítása után.
+[help editor team summary]
+Válassza ki az új objektumok tulajdonosát
+[help editor team details]
+Válaszd ki a csapatot, amelyet egységek, épületek és zászlók elhelyezésekor használsz. Ellenőrizd az aktív színt festés előtt, hogy az új objektumok a kívánt kolóniához tartozzanak.
+[help editor shape summary]
+Válassza ki az ecset lábnyomát
+[help editor shape details]
+Válaszd ki az egyes ecsetvonások által érintett terület alakját és méretét. Nyílt terephez széles ecsetet, részletes határvonalakhoz pedig kicsi ecsetet használj.
+[help editor rename summary]
+Nevezd el a kiválasztott térképterületet
+[help editor rename details]
+Adj ennek a számozott területnek egy nevet, amely leírja a célját. Először ellenőrizd a területszámot, hogy később is megtalálhasd ugyanazt a régiót egy forgatókönyv szerkesztésekor.
+[help editor refresh summary]
+Számítsa újra a termékenységi kijelzőt
+[help editor refresh details]
+Frissítse a termékenységi információkat a térkép módosítása után. Használja a frissített nézetet a növekedési feltételek összehasonlításához a kiindulási pozíciók körül, mielőtt további erőforrásokat vagy tereptárgyakat helyezne el.
+[help editor experiment summary]
+Kísérleti szerkesztési funkció engedélyezése
+[help editor experiment details]
+Tekintse át a szükséges kísérletet, mielőtt engedélyezné azt ehhez a térképhez. Amint elérhetővé válik, a kapcsolódó eszközök lehetővé teszik olyan funkciók használatát, amelyeket a hagyományos térképek letilthatnak.
+[help account summary]
+Nyissa meg online fiókbeállításait
+[help account details]
+Ellenőrizd, hogy melyik fiókot használod, mielőtt csatlakozol egy meccshez. Nyisd meg az elérhető fiókműveleteket itt, ha át szeretnéd tekinteni a profilodat, vagy módosítani szeretnéd a bejelentkezési módot.
+[help match page summary]
+Nyissa meg a mérkőzés oldalát online
+[help match page details]
+Tekintse meg az adott mérkőzés online jegyzőkönyvét a böngészőjében. Először ellenőrizze a dátumot és a játékosokat a listában, hogy megnyissa a kívánt mérkőzést.
+[help back summary]
+Vissza az előző képernyőre
+[help back details]
+Lépjen vissza egy lépéssel egy korábbi választás áttekintéséhez, vagy térjen vissza az előző listához. Ellenőrizze a befejezetlen szerkesztéseket, mielőtt elhagyja az aktuális képernyőt.
+[help refresh summary]
+Szerezd meg a legfrissebb online információkat
+[help refresh details]
+Kérjen frissített listát az online szolgáltatástól. Használja ezt, ha hiányzik egy szoba vagy egy friss találat, majd ellenőrizze a kapcsolatát, ha a lista változatlan marad.
+[help like summary]
+Jelölj meg egy neked tetsző térképet
+[help like details]
+Jelentkezz be egy fiókkal, hogy kedvelhess egy közösségi pályát. A szavazatod segít más játékosoknak népszerű pályákat találni. Használd ismét a szív ikont a választásod megváltoztatásához.
+[help room kick summary]
+Játékos eltávolítása a szobából
+[help room kick details]
+Mielőtt eltávolítasz valakit a lobbyból, ellenőrizd a helyet és a játékos nevét. Nézd át a megmaradt csapatokat és a szabad helyeket, mielőtt elkezded a meccset a többi játékossal.
+[help room seat summary]
+Tekintse át az üléshez tartozó lehetőségeket
+[help room seat details]
+Nyisd meg a helyszín vezérlőit a meccsben. Az elérhető műveletek attól függenek, hogy ki foglalja el azt, és hogy te vagy-e a házigazda, vagy csatlakozol-e a szobához.
+[help send summary]
+Küldd el az üzeneted a szobába
+[help send details]
+Tedd közzé a beírt szöveget, hogy a szobában lévő többi játékos is elolvashassa. Ellenőrizd az üzenetet küldés előtt, és tartsd távol a személyes adatokat a szobai csevegéstől.
+[help room leave summary]
+Kilépés a többjátékos szobából
+[help room leave details]
+A játék kezdete előtt menj ki a lobbyból. Ha továbbra is szeretnél játszani ezzel a csoporttal, őrizd meg a meghívót vagy a szoba részleteit, hogy később megtalálhasd.
+[help room start summary]
+Indítsd el a meccset mindenkinek
+[help room start details]
+Kezdd a játékot az aktuális térképpel, csapatokkal és szabályokkal. Ha a gomb nem érhető el, ellenőrizd a szoba állapotát, és várj, amíg a többi játékos elkészül.
+[help ready summary]
+Jelezd, hogy készen állsz
+[help ready details]
+Mielőtt készen állsz, nézd át a helyed, a csapatod és a mérkőzés szabályait. Ha valami megváltozik, töröld a készenléti állapotodat, amíg ellenőrzöd az új beállításokat.
+[help find summary]
+Keressen egy kompatibilis partnert
+[help find details]
+Csatlakozzon a kiválasztott mód sorához. Figyelje a keresés állapotát, és legyen készen a válaszadásra, amikor a szolgáltatás talál egyezést az Ön számára.
+[help stop search summary]
+Hagyd el a párkereső sort
+[help stop search details]
+Ne keress tovább ebben a sorban. Áttekintheted az elérhető játékmódokat, és új keresést indíthatsz, amikor készen állsz a játékra.
+[help accept summary]
+Fogadd el a javasolt mérkőzést
+[help accept details]
+Győződj meg róla, hogy játszhatsz, mielőtt lejár a válaszidő. A játék akkor folytatódhat, ha a szükséges számú játékos elfogadta a játékot, ezért maradj elérhető, amíg mindenki válaszol.
+[help decline summary]
+Elutasítom a javasolt mérkőzést
+[help decline details]
+Válaszd ezt, ha nem tudod lejátszani a talált meccset. A többi játékos továbbléphet anélkül, hogy megvárnád, amíg lejár a válaszidőd.
+[help destination summary]
+Keresd meg a lecke célját
+[help destination details]
+Mozgasd a kamerát az aktuális lecke által kiemelt helyre. Használd ezt a funkciót, ha a térkép egy másik részének felfedezése után elveszíted a fonalat az úti céllal kapcsolatban.
+[help hint summary]
+Mutasson egy tippet ehhez a lépéshez
+[help hint details]
+Ha nem biztos benne, hogyan kell továbblépni, bontsa ki az aktuális feladathoz tartozó útmutatást. Olvassa el a kiegészítő utasításokat, és térjen vissza a térképre a következő művelet kipróbálásához.
+[help mission summary]
+Indítsd el a kiválasztott kampányküldetést
+[help mission details]
+Ellenőrizd a küldetés nevét és a célokat, majd indítsd el a forgatókönyvet. A játék után térj vissza a kampányképernyőre, hogy lásd a haladásodat, és válassz egy másik elérhető küldetést.
+[help launch summary]
+Használja a jelenlegi mérkőzésbeállításokat
+[help launch details]
+Mielőtt folytatnád ezeket a választásokat, ellenőrizd még utoljára a térképet, a játékosokat és a szabályokat. Ha a művelet le van tiltva, nézd meg az üzenetet, amely elmagyarázza, melyik előkészületi feltétel maradt nem teljesülve.
+[help community summary]
+Látogassa meg a játékosközösséget
+[help community details]
+Nyisd meg a közösségi információkat, hogy más játékosokat találj, kérdéseket tegyél fel vagy stratégiát beszélgess. Nézd át a célállomást, mielőtt egy játékon kívüli szolgáltatásra mutató hivatkozást követnél.
+[help privacy summary]
+Olvasd el a játék adatvédelmi irányelveit
+[help privacy details]
+Nyissa meg a kiadás adatvédelmi irányelveit a böngészőjében. Tekintse át az információk kezelésének módját, mielőtt eldönti, hogy mely online funkciókat vagy jelentési lehetőségeket használja.
+[help setup next summary]
+Folytassa a következő beállítási lépéssel
+[help setup next details]
+Tartsd meg a jelenlegi kiválasztásaidat, és folytasd a mérkőzés beállításának következő részével. Visszatérhetsz egy korábbi lépéshez, hogy áttekintsd vagy módosítsd őket.
+[help campaign load summary]
+Folytassa a folyamatban lévő kampányt
+[help campaign load details]
+Válassz ki egy már elkezdett kampányt, hogy áttekinthesd a teljesített küldetéseket és lásd, mi következik. Válassz egy küldetést a kampány képernyőjéről a lejátszáshoz.
+[help editor zones summary]
+Festési sorrend a kiválasztott csapat számára
+[help editor zones details]
+Válassz egy zónát, és fesd be a területet, amit a játék elején le kell fednie. Ellenőrizd a kiválasztott csapatot, és hagyj szabadon útvonalakat az akadályok körül.
+[help editor areas summary]
+Jelöljön meg egy területet egy forgatókönyvhöz
+[help editor areas details]
+Válaszd ki a terület számát, és fesd be a régiót a térképen. Adj a területnek egy leíró nevet, hogy felismerhesd, amikor a forgatókönyv eseményein dolgozol.
+[help editor tools summary]
+Válasszon egy szerkesztőeszközt
+[help editor tools details]
+Válasszon ki egy eszközt a térkép módosításához, majd ellenőrizze a lenyomatát és a kiválasztott csapatot az alkalmazása előtt. Mentse el a másolatot, mielőtt átfogó módosításokat végezne.
+[help setting buildings.tab.0 summary]
+Személyzet beállítása a kész épületekhez
+[help setting buildings.tab.0 details]
+Válaszd ki az épületek által kért egységszámot az építkezés befejezése után. Hasonlítsd össze az épület szintjeit, hogy eldönthesd, kell-e több munkást kijelölni a fejlesztések után.
+[help setting buildings.tab.1 summary]
+Személyzeti létszám beállítása új építéshez
+[help setting buildings.tab.1 details]
+Válaszd ki, hogy egy új telephely hány munkavállalót igényel az építés alatt. Használj kisebb célértéket, ha gyakran több projektet indítasz egyszerre.
+[help setting buildings.tab.2 summary]
+Személyzet beállítása a fejlesztésekhez
+[help setting buildings.tab.2 details]
+Válaszd ki, hogy hány munkást szeretnél kérni egy meglévő épület fejlesztése alatt. A kész épület a munka befejezése után más célpontot használhat.
+[help setting buildings.tab.3 summary]
+Új zászlók hozzárendelésének beállítása
+[help setting buildings.tab.3 details]
+Válaszd ki az egységek számát és a zászlók kezdő sugarát. A zászlókat a térképre helyezése után is módosíthatod.
+[help motion summary]
+Csökkentse a mozgást a felületen
+[help motion details]
+Korlátozd a mozgáseffektusokat, ha az animált átmenetek vagy a görgetés kényelmetlennek érzed magad. Először próbáld ki ezt, majd állítsd be, hogyan mozogjanak a listák és a térkép, amikor felemeled az ujjad.
+[help setting controls.momentum summary]
+Listák csúszásának beállítása
+[help setting controls.momentum details]
+Növeld a lendületet, hogy egy húzás után tovább haladj egy hosszú listában. Csökkentsd a precíz görgetéshez, vagy állítsd nullára, hogy az ujjad felemelésekor megálljon.
+[help setting controls.bounce summary]
+Mozgás beállítása a lista szélein
+[help setting controls.bounce details]
+Válassza ki, hogy egy lista mennyit mozduljon el a vége után, mielőtt visszaállna. Csökkentse az értéket, ha a mozgás zavarónak tűnik, vagy állítsa nullára az ugrás letiltásához.
+[help setting controls.mapmomentum summary]
+A térkép csúszásának beállítása
+[help setting controls.mapmomentum details]
+Növeld a lendületet, hogy nagy távolságokat tudj átugrani egy húzás után. Csökkentsd a pontos pozicionáláshoz, vagy állítsd nullára, hogy a kamera leálljon, amikor felemeled az ujjad.
+[help setting controls.edgefullscreen summary]
+Pásztázás teljes képernyős széleken
+[help setting controls.edgefullscreen details]
+A térkép teljes képernyőn történő görgetéséhez vigye a mutatót a képernyő szélére. Kapcsolja ki ezt a funkciót, ha a vezérlőkhöz való nyúlás gyakran véletlenül elmozdítja a nézetet.
+[help setting controls.edgewindowed summary]
+Mozgassa az ablak széleit
+[help setting controls.edgewindowed details]
+A térkép görgetéséhez mozgasd a mutatót a játékablak szélére. Kapcsold ki ezt a funkciót, ha az ablakok közötti váltás gyakran véletlenül elmozdítja a kamerát.
+[help setting keys.restore summary]
+Az eredeti billentyűparancsok visszaállítása
+[help setting keys.restore details]
+Tekintsd át a megerősítést, hogy a testreszabott gyorsbillentyűket a kiválasztott vezérlők alapértelmezett értékeire cseréld. Először ellenőrizd, hogy a játékot vagy a térképszerkesztőt szerkeszted-e.
+[help setting conflict.replace summary]
+Cserélje le a gyorsbillentyűket ezekkel a billentyűkkel
+[help setting conflict.replace details]
+Mentse el ezt a kötést, és cserélje ki az itt felsorolt ütköző kötéseket. Először tekintse át az érintett műveleteket, hogy tudhassa, mely parancsokhoz kell más billentyűparancs.
+[help setting binding.advanced summary]
+Speciális billentyűparancs-beállítások megjelenítése
+[help setting binding.advanced details]
+Válassza ki, hogy egy parancs akkor futjon-e le, amikor lenyom egy billentyűt, vagy amikor felengedi. A billentyűsorozat egyes lépéseit is szerkesztheti.
+[help setting binding.addkey summary]
+Bővítse ki ezt a billentyűparancs-sorozatot
+[help setting binding.addkey details]
+Adjon hozzá egy újabb billentyűt a sorozat végéhez. Nyomja meg a billentyűket a gyorsbillentyű használatakor látható sorrendben. Távolítson el egy plusz lépést, ha rövidebb parancsot szeretne.
+[help setting binding.escape summary]
+Használja az Escape billentyűt ebben a billentyűparancsban.
+[help setting binding.escape details]
+Rendelje hozzá az Escape billentyűt az aktuálisan szerkesztett billentyűhöz. Használja ezt a gombot, ha az Escape közvetlen megnyomásával bezárná a szerkesztőt vagy megszakítaná az aktuális billentyű rögzítését.
+[help setting binding.save summary]
+Mentse el ezt a billentyűparancsot
+[help setting binding.save details]
+Tartsa meg az itt látható billentyűkombinációt a kiválasztott parancshoz. Ha ütközik egy másik gyorsbillentyűvel, tekintse át az érintett parancsokat, mielőtt eldönti, hogy lecseréli-e őket.
+[help setting binding.delete summary]
+Távolítsa el ezt a billentyűparancsot
+[help setting binding.delete details]
+Távolítsa el ezt a kötést a kiválasztott parancsból. Ugyanehhez a parancshoz további kötések is elérhetők maradnak. Később hozzáadhat egy új sorozatot a vezérlők listájából.
+[help trigger summary]
+Nyomásra vagy felengedésre futtatható
+[help trigger details]
+Válassza ki, hogy a billentyűleütés melyik része számít bele ehhez a lépéshez. A Press (Press) a billentyű lenyomásakor azonnal reagál. Az elengedés megvárja, amíg felemeli az ujját.
+[help controller summary]
+Válaszd ki, ki irányítja ezt a kolóniát
+[help controller details]
+Jelölj ki egy embert, egy számítógépet vagy mindkettőt a kolóniához, vagy zárd be a helyét. A megosztott irányításhoz helyre van szükség egy további irányító számára a meccskorláton belül.
+[help teams summary]
+Válassz kezdő szövetségeket
+[help teams details]
+Helyezz el minden kolóniát ugyanabban a csapatban, mint szövetségeseket. Ellenőrizd a csapatszámokat az elrendezés megváltoztatása után, különösen, ha több ellenféllel szeretnél együttműködni.
+[help ai summary]
+Válassz egy számítógépes játékost
+[help ai details]
+Válaszd ki a stratégiát, amellyel ezt a kolóniát irányítani fogod. Nyisd meg a választás melletti információs gombot, hogy lásd, hogyan játszik a számítógép, és mire számíthatsz tőle.
+[help all ai summary]
+Állítson be egy stratégiát a számítógépes játékosok számára
+[help all ai details]
+Változtasd meg a stratégiát minden aktív kolóniára számítógépes vezérléssel, beleértve a megosztott kolóniákat is. Az alábbi lehetőségek segítségével továbbra is adhatsz az egyes kolóniáknak eltérő stratégiákat.
+[help landscape summary]
+Válasszon egy tájgenerátort
+[help landscape details]
+Válaszd ki a térkép alakításához használt módszert. A különböző tájak eltérő terep- és erőforrás-vezérlést kínálnak. A váltás után ellenőrizd az előnézetet, hogy lásd, hogyan változnak a kiindulási pozíciók.
+[help generator width summary]
+A térkép vízszintes méretének beállítása
+[help generator width details]
+Válaszd ki, hogy hány mezőt fed le a térkép oldalról oldalra. Egy szélesebb térkép több teret biztosít a kolóniáknak a szétszóródásra, és növelheti az utazási távolságokat.
+[help generator height summary]
+A térkép függőleges méretének beállítása
+[help generator height details]
+Válaszd ki, hogy hány mezőből álljon a térkép fentről lefelé. Hasonlítsd össze ezt a szélességgel, hogy négyzet alakú térképet vagy egy hosszabb területrészt hozz létre.
+[help generator teams summary]
+Állítsa be a telepek számát
+[help generator teams details]
+Válaszd ki, hogy hány kolóniát tudjon befogadni a létrehozott térkép. Nagyobb szám kevesebb helyet hagy kolóniánként ugyanazon a térképen. A következő lapon rendelj játékosokat és szövetségeket.
+[help generator reset summary]
+Alapértelmezett tájkép-beállítások visszaállítása
+[help generator reset details]
+Állítsa vissza a generátor paramétereit a kiinduló értékekre. Használja ezt a módszert egy olyan kombináció utáni helyreállításra, amely nem megfelelő térképet eredményezett, mielőtt egyenként módosítaná a beállításokat.
+[help generator random summary]
+Próbáljon ki egy másik tájképi konfigurációt
+[help generator random details]
+Válasszon új paraméterértékeket ehhez a tájhoz, és ellenőrizze az eredményt. Ellenőrizze a térkép méretét és a kiindulási pozíciókat, mielőtt az eredményt egyezéshez használná.
+[help generator parameter summary]
+A létrehozott tájkép beállítása
+[help generator parameter details]
+Módosítsa ezt az értéket, hogy új előnézetet generáljon a kiválasztott tájképpel. Próbáljon ki egy beállítást egyszerre, és hasonlítsa össze a terepet és az erőforrásokat az egyes kolóniák közelében.
+[help stats overview summary]
+Ellenőrizze kolóniáját egy pillantással
+[help stats overview details]
+Kezdd a főbb mutatókkal, majd nyisson meg egy kategóriát a változás vizsgálatához. Válasszon ki egy mérőszámot, hogy lássa, hogyan alakult az idő múlásával a mérkőzés során.
+[help stats colony summary]
+A lakosság és az egységek igényeinek ellenőrzése
+[help stats colony details]
+Ellenőrizd, hány egység él, milyen gyorsan változik a számuk, és hogy találnak-e élelmet és gyógyulást. Nyisd meg az egység részleteit a részletesebb áttekintéshez.
+[help stats economy summary]
+A kellékek és a munkavállalói aktivitás áttekintése
+[help stats economy details]
+Hasonlítsd össze a betakarított, szállított és tárolt anyagokat, hogy lásd, hol fogynak el a készletek. Ellenőrizd a munkások aktivitását és a megtett távolságokat, mielőtt további munkásokat kérsz a rajtól.
+[help stats military summary]
+Hasonlítsa össze az erőket és a harci veszteségeket
+[help stats military details]
+Tekintsd át a harcos erejét, védekezését és a sebzést a csata során. Hasonlítsd össze a veszteségek időzítését a kiképzéssel és az ellenséges tevékenységgel, hogy eldönthesd, hol a leghasznosabb az erősítés.
+[help stats world summary]
+Erőforrások és terület ellenőrzése
+[help stats world details]
+Ellenőrizd, mi történik az erőforrásokkal a kolóniád közelében és a térképen. Hasonlítsd össze a növekedést az irtással, hogy lásd, hol változhatnak az ellátás vagy az útvonalak.
+[help stats engine summary]
+Ellenőrizd, hogyan fut a játék
+[help stats engine details]
+Ellenőrizd a motor teljesítményét egy meccs futása közben. Ha a játék lassúnak érzed, hasonlítsd össze a szimulációs sebességet azzal, hogy milyen gyakran rajzol ki a játék új képkockákat.
+[help stats history summary]
+Idővel vizsgálja ezt a mértéket
+[help stats history details]
+Nyiss meg egy nagyobb diagramot a kiválasztott mértékről. Kövesd a trendet a párosítás során, hogy megtudd, mikor változott, majd hasonlítsd össze ezt a pontot a kolóniádban történt eseményekkel.
+[help stats breakdown summary]
+Egységszám és képességek ellenőrzése
+[help stats breakdown details]
+Bontsa ki a lebontást, hogy összehasonlítsa a szabad egységeket, a sürgős igényeket, a képzési szinteket és a betöltetlen állásokat. Használja ezeket a számokat annak eldöntéséhez, hogy módosítsa-e a feladatokat, vagy fektessen be a képzésbe.
+[help stats free summary]
+Hozzárendelésekhez elérhető darabszám-egységek
+[help stats free details]
+Ezek az egységek új feladatokhoz érhetők el. Az itt megadott szabad munkavállalói szám a meglévő kérésekhez szükséges munkavállalókat különíti el, így soha nem csökken nulla alá.
+[help stats seeking summary]
+Munkásokat kereső grófok
+[help stats seeking details]
+Ez a rendszer számolja azokat a szabad munkavállalókat, akik függőben lévő kéréseket tudnának betölteni, a várakozó feladatok számáig. Ellenőrizze a szükséges készségeket és útvonalakat, ha ugyanazok a kérések továbbra is nyitva maradnak.
+[help stats healthy summary]
+Számolja meg azokat az egységeket, amelyekre nincs azonnali szükség
+[help stats healthy details]
+Ezeknek az egységeknek jelenleg nincs szükségük sem élelemre, sem kezelésre. Hasonlítsd össze ezt a számot a teljes népességgel, hogy lásd, a kolónia mennyi része tud a szokásos feladataira koncentrálni.
+[help stats critical summary]
+Számold meg az éhezéshez közeli egységeket
+[help stats critical details]
+Ezeknek az egységeknek veszélyesen kevés az élelem. Ellenőrizd, hogy a közeli fogadók tudnak-e ételt felszolgálni, és hogy az éhes egységeknek szabad útjuk van-e odajutni.
+[help stats skills summary]
+Hasonlítsa össze az egységeket képzettségi szint szerint
+[help stats skills details]
+Minden szám az adott képesség egy szintjén lévő egységeket számlálja, a feltüntetett legalacsonyabb szinttel kezdve. Hasonlítsd össze a számokat, hogy lásd, elegendő egység rendelkezik-e haladó képzettséggel.
+[help stats jobs summary]
+Munkahelyek számozása a szükséges képzettségi szint szerint
+[help stats jobs details]
+Ezekhez a kérésekhez a megadott képzettségi szintű munkavállalókra van szükség. Ha a szabad munkavállalók ellenére is betöltetlenek maradnak az állások, ellenőrizd, hogy az iskoláid képesek-e a szükséges készségek oktatására.
+[help stats happiness summary]
+Hasonlítsa össze az egységeket boldogságszint szerint
+[help stats happiness details]
+A számok a boldogságszint szerint csoportosítják az egységeket. Ellenőrizd az étkezésekhez elérhető gyümölcsök változatosságát, és figyeld a konverziók változását, amikor más kolóniák jobb ételt kínálnak.
+[stat overview summary]
+Hasonlítsd össze a kolóniákat a teljes meccsen
+[stat population details]
+Hány egység élt a kolóniában: munkások, felfedezők és harcosok együttvéve? Hasonlítsd össze ezt az összeget az élelmiszerkészletekkel és a felszolgált étkezésekkel, hogy lásd, képes-e a kolónia fenntartani a növekedését.
+[stat population summary]
+Számolja meg az összes lakóegységet
+[stat births details]
+Milyen gyorsan termeltek új egységeket a rajok? Oszd fel, hogy külön lásd a munkásokat, felfedezőket és harcosokat. Hasonlítsd össze az arányt a halálesetekkel, hogy lásd, pótolták-e az új toborzok a veszteségeket.
+[stat births summary]
+Új egységek termelési üteme a rajokban
+[stat deaths details]
+Milyen gyorsan veszített egységeket a kolónia, bármi is volt az oka: harc, éhezés, sérülések tisztogatás közben, vagy csapdába esés. Ellenőrizd a halál okát, mielőtt eldöntenéd, hogy több élelem vagy jobb védelem segítene-e.
+[stat deaths summary]
+Kövesd nyomon, milyen gyorsan halnak meg az egységek
+[stat net growth details]
+Születő egységek mínusz elvesztett egységek. Nulla felett a kolónia növekedett; nulla alatt zsugorodott. Hasonlítsd össze a hanyatlás időzítését a csatákkal és a hiányokkal, hogy megtaláld az okát.
+[stat net growth summary]
+Hasonlítsd össze a születéseket a veszteségekkel
+[stat death causes details]
+Miben haltak meg a kolónia egységei: harcok, éhezés, sérülések az erőforrások felszámolása közben, csapdába esés kiút nélkül, vagy egyéb okok. A stratégiaváltás előtt keresd a legfőbb okot.
+[stat death causes summary]
+Tudja meg, miért haltak meg az egységek
+[stat conversions details]
+Más kolóniáktól megszerzett egységek, mínusz a nekik elvesztett egységek. Az egységek átállnak, ha egy másik kolónia jobban ellátja őket. Ellenőrizd az élelemkészletet, ha az egyensúly hirtelen megváltozik.
+[stat conversions summary]
+Hasonlítsa össze a megszerzett és elvesztett egységeket
+[stat hunger details]
+Az egységeket a maradék élelem mennyisége szerint csoportosítják, a majdnem ürestől a jóllakottig. Néhány egység mindig éhes lesz, amikor egy fogadó felé tart. Figyelj a növekvő részre, ahol negyed vagy kevesebb marad.
+[stat hunger summary]
+Ellenőrizze a készülékekben maradt élelmiszereket
+[stat health summary]
+Egységek összehasonlítása a fennmaradó életerő alapján
+[stat seeking food details]
+Azok az egységek, amelyek abbahagyták a munkát, hogy fogadót találjanak. Azok, amelyek életereje a teljes alatt van, gyengülőnek számítanak. A tartós növekedés hosszú utakat vagy túl kevés étkezést jelenthet.
+[stat seeking food summary]
+Számold meg azokat az egységeket, amelyek fogadót keresnek
+[stat in care details]
+Egy fogadóban étkező vagy egy kórházban gyógyuló egységek, tehát nem dolgoznak. Hasonlítsd össze a lakossággal, hogy lásd, hány egység tért el a szokásos feladataitól.
+[stat in care summary]
+Az étkezést vagy kezelést kapó egységek számlálása
+[stat wheat harvested details]
+Az élelmiszertermelő erőforrásokból dolgozó munkások által betakarított élelmiszermennyiség. A fogadók ételt készítenek belőle. Hasonlítsd össze a betakarítást a felszolgált ételekkel, hogy felismerd a hiányt, mielőtt a tárolt élelmiszer elfogyna.
+[stat wheat harvested summary]
+A betakarításból behozott élelmiszer nyomon követése
+[stat wheat stored details]
+Élelmiszer hever a kolónia épületeiben, készen arra, hogy felszolgálják vagy felhasználják. A folyamatos csökkenés, miközben a népesség növekszik, intő jel, hogy ellenőrizni kell a betakarítási és szállítási útvonalakat.
+[stat wheat stored summary]
+Ellenőrizd az épületekben elérhető élelmiszereket
+[stat meals details]
+Az étkezések, amelyeket a kolónia fogadói biztosítottak a saját egységeinek és más kolóniákból érkező látogatóknak. Hasonlítsd össze az élelmiszer-tartalékokkal, hogy lásd, a kínálat lépést tartott-e a kereslettel.
+[stat meals summary]
+Számolja meg a fogadókban felszolgált ételeket
+[stat starvation details]
+Azok az egységek, amelyek azért pusztultak el, mert nem találtak időben élelmet. Ellenőrizd az élelmiszerkészleteket és a megtett távolságokat, hogy megkülönböztesd az üres fogadókat azoktól, amelyeket az éhes egységek nem tudtak elérni.
+[stat starvation summary]
+Számold meg az éhség okozta haláleseteket
+[stat healing details]
+Az életpontok, amiket a kolónia kórházai adtak vissza a sebesült egységeknek. Hasonlítsd össze az elszenvedett sebzéssel, hogy lásd, mennyit tudnak enyhíteni a kolóniára nehezedő nyomáson a kórházaik.
+[stat healing summary]
+A kórházak által helyreállított egészségi állapot mérése
+[stat gathered details]
+A munkások által betakarított mindenféle anyagból rakomány. Osszuk szét, hogy lássuk az egyes anyagokat. Hasonlítsuk össze ezt a szállítmányokkal, hogy lássuk, a szállítás lépést tartott-e a betakarítással.
+[stat gathered summary]
+A munkások által betakarított anyagok nyomon követése
+[stat stored details]
+A kolónia épületeiben tárolt anyagok. Osszuk szét őket, hogy lássuk az egyes anyagokat. A növekvő készletek és az elakadt építkezések azt jelenthetik, hogy az anyagokat máshol tárolják.
+[stat stored summary]
+Ellenőrizd az épületekben tárolt anyagokat
+[stat spending details]
+Hová kerültek a leszállított anyagok: étel, új egységek, toronylőszer, új épületek vagy fejlesztések. Keress versengő felhasználási módokat, amikor egyfajta épület utánpótlásra vár.
+[stat spending summary]
+Nézze meg, hogy mi fogyasztotta el a szállított anyagokat
+[stat delivered details]
+A munkások által az épületekbe bevitt rakományok. Hasonlítsd össze ezt a betakarított anyagokkal, hogy lásd, vajon a munkások lépést tartottak-e a szállítással, vagy hosszú időt töltöttek az ellátmányok térképen keresztüli szállításával.
+[stat delivered summary]
+Az épületekbe szállított rakományok számlálása
+[stat traded details]
+A piacokon keresztül beérkezett anyagok mínusz az elajándékozott anyagok. A pozitív egyenleg azt jelenti, hogy a kolónia többet kapott, mint amennyit küldött. Ellenőrizd az anyagok lebontását, hogy lásd, mi cserélt gazdát.
+[stat traded summary]
+Hasonlítsa össze a piaci importot és exportot
+[stat buildings details]
+A kolónia befejezett épületei. Oszd fel, hogy lásd az épületek típusát. Ellenőrizd az építési és veszteségi adatokat együtt, hogy megmagyarázd, miért emelkedett vagy csökkent a szám.
+[stat buildings summary]
+A befejezett épületek számozása típus szerint
+[stat construction details]
+Elkészült építési munkák: új épületek, fejlesztések és javítások. Egy javítás vagy fejlesztés növelheti ezt a mértéket épület hozzáadása nélkül. Hasonlítsa össze a befejezett épületek számával.
+[stat construction summary]
+Befejezett építési projektek nyomon követése
+[stat buildings lost details]
+Ellenségek által elpusztított vagy a kolónia által lerombolt épületek. Hasonlítsd össze a veszteségeket az elszenvedett károkkal és az új építkezésekkel, hogy lásd, a kolónia támadás alatt állt-e vagy újjáépítés alatt állt.
+[stat buildings lost summary]
+Gróf lerombolt és lebontott épületeket
+[stat blocked buildings details]
+Épületek, amelyek bejáratait eltorlaszolták, így az egységek nem tudtak be- vagy kijutni. Ellenőrizze a bejáratok körüli falakat, erőforrásokat vagy zsúfolt építményeket, amikor ez a számláló emelkedik.
+[stat blocked buildings summary]
+Keressen elzárt bejáratú épületeket
+[stat attack details]
+A kolónia harcosainak összesített harci erejét mérő pontszám: milyen erősen és milyen gyorsan ütnek. Hasonlítsd ezt össze a harcosok számával, hogy megítélhesd a kiképzés hozzájárulását.
+[stat attack summary]
+Becsüld meg az egyesített harcosok erejét
+[stat defence details]
+A kolónia védelmi tornyainak összesített tűzerejéért kapott pontszám. Nézd meg a térképet is, mivel még az erős tornyok is fedetlenül hagyhatják a kolónia egyes megközelítési útjait.
+[stat defence summary]
+Becsülje meg a kombinált torony erősségét
+[stat hit points details]
+A kolónia összes egységének és épületének életpontjainak összege. A növekedés akár csata közben is növelheti ezt az összeget, ezért hasonlítsd össze az elszenvedett sebzéssel.
+[stat hit points summary]
+Mérd fel a kolónia teljes egészségi állapotát
+[stat damage dealt details]
+A kolónia által okozott kár ellenséges egységekben és épületekben. Oszd fel, hogy lásd a harcosokat, a mágiát és a tornyokat. Hasonlítsd össze a forrásokat, hogy lásd, melyik járult hozzá a legtöbbet egy csata során.
+[stat damage dealt summary]
+Mérd fel az ellenségeknek okozott sebzést
+[stat damage taken details]
+A kolónia egységeinek és épületeinek az ellenség által okozott károk. Hasonlítsd össze az időzítést a harci halálesetekkel, a gyógyulásokkal és az épületveszteségekkel, hogy lásd, mely támadásoknak volt tartós hatása.
+[stat damage taken summary]
+Mérje fel a kolónia által elszenvedett károkat
+[stat damage traded details]
+Az okozott sebzés mínusz az elszenvedett sebzés. Nulla felett a kolónia megnyerte a harcait. A veszteségeket is ellenőrizd, mivel a sebzést a harc után lehet helyrehozni vagy gyógyítani.
+[stat damage traded summary]
+Hasonlítsa össze az okozott és a kapott károkat
+[stat combat deaths details]
+Ennek a kolóniának az egységeit ellenségek ölték meg. Oszd fel, hogy külön lásd a munkásokat, felfedezőket és harcosokat. A lebontás segítségével nézd meg, hogy a harcok elérték-e a front mögötti munkásokat.
+[stat combat deaths summary]
+Harcban elesett egységek számlálása
+[stat accuracy details]
+A kolónia tornyai és felfedezői által leadott lövések aránya, amelyek eltalálták a célpontot. Hasonlítsd össze az okozott sebzéssel, hogy megítélhesd, mennyire voltak hatékonyak ezek a találatok egy harcban.
+[stat accuracy summary]
+Távolsági támadások becsapódási gyakoriságának ellenőrzése
+[stat training details]
+Egységek látogatásai iskolákba, laktanyákba, versenypályákra és uszodákba egy-egy készség elsajátítása céljából. Hasonlítsd össze ezt a megszerzett készségekkel, hogy lásd, mennyivel fejlesztették a kiképzés a kolónia egységeit.
+[stat training summary]
+Számolja meg a képzési épületek látogatásait
+[stat skills details]
+A kolónia egységei által kiképzés során szerzett képzettségi szintek. Hasonlítsd össze a születésekkel és halálozásokkal, hogy lásd, az újoncok elég gyorsan szereztek-e tapasztalatot ahhoz, hogy lecseréljék a kiképzett egységeket.
+[stat skills summary]
+Számolja meg a megszerzett képességszinteket
+[stat growth nearby summary]
+Erőforrás-növekedés mérése épületek közelében
+[stat growth map summary]
+Erőforrás-növekedés mérése a térképen
+[stat stranded details]
+Szabad mező nélküli, bekerített egységek. Keress elzárt kijáratokat vagy falakkal körülvett mezőket, és növekvő erőforrásokat, amikor a számláló elkezd emelkedni.
+[stat stranded summary]
+Akadályok által csapdába esett egységek keresése
+[stat cleared details]
+A munkások által a területek megtisztítása során eltávolított erőforrások. Hasonlítsa össze az időzítést az építkezéssel, hogy lássa, mikor nyitottak helyet a munkások új épületeknek, vagy mikor tisztítottak meg útvonalakat az akadályokon keresztül.
+[stat cleared summary]
+A törlés által eltávolított erőforrások száma
+[stat win probability summary]
+Becsüld meg egy szövetség győzelmi esélyét
+[stat prestige details]
+A kolónia presztízse, amelyet a legfelső szintű épületek szereznek. Egy presztízscéllal rendelkező mérkőzés akkor ér véget, amikor a célt elérik. Ellenőrizd a fennmaradó követelményt és a rivális kolóniákkal szembeni előnyt.
+[stat prestige summary]
+Épületek által szerzett presztízs nyomon követése
+[stat prestige needed summary]
+Presztízs ellenőrzése szükséges még a győzelemhez
+[stat prestige lead summary]
+Hasonlítsa össze a presztízst a legközelebbi riváliséval
+[stat school levels summary]
+Pályaépítés és fejlesztések
+[stat worker time summary]
+Nézze meg, hogyan töltik az idejüket a munkavállalók
+[stat idle workers summary]
+Mérje meg a munkavállalók tétlenül töltött idejét
+[stat work by job summary]
+Dolgozói hozzárendelések összehasonlítása épületenként
+[stat haul distance details]
+Azt mutatja, hogy egy betakarító munkás átlagosan milyen messze volt az általa ellátott épülettől, egyenes vonalban elhelyezett térképkockákban. A hosszabb utak kevesebb időt biztosítanak a betakarításra.
+[stat haul distance summary]
+Mérje meg a gyülekezési helyek távolságát
+[stat hauling summary]
+Nézd meg, hová tart a szállítási idő
+[stat eating time summary]
+Mérje az étkezések felkutatására fordított munkaidőt
+[stat inn distance summary]
+Mérd meg, milyen messzire utaznak az éhes munkások
+[stat warriors summary]
+Számold meg a harcosokat és határozd meg a pozícióikat
+[stat warrior level summary]
+Hasonlítsa össze az átlagos harcos támadó kiképzését
+[stat warrior duties summary]
+Ellenőrizd, mely harcosok érhetők el
+[stat intruders details]
+Hány ellenséges harcos volt a kolónia épületeinek 16 négyzetes körzetében? Ahol két kolónia közel van egymáshoz, mindegyik megszámolja a másik védőit. Támadás feltételezése előtt ellenőrizze a közeli területet.
+[stat intruders summary]
+Számold meg az ellenséges harcosokat otthonod közelében
+[stat home defence summary]
+Hasonlítsd össze a harcos erejét otthonod közelében
+[stat combat death places summary]
+Az egyes kolóniákhoz viszonyított veszteségek meghatározása
+[stat ground movement details]
+Élő földi egységek hozzávetőleges sebességarány szerint. A „2x úszás” azt jelenti, hogy kétszer olyan gyorsan úsznak, mint futnak. A repülő és mozdulatlan egységek nem tartoznak ide. Ennek alapján ítélje meg az úszásoktatás értékét vizes térképeken.
+[stat ground movement summary]
+Hasonlítsa össze az úszás és a futás sebességét
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 A Hasadékvidékhez olyan térkép kell, amelynek rövidebb oldala legalább 256 mező.
+[settings Tooltips]
+Eszköztippek
+[settings Normal]
+Normál (1,2 mp)
+[settings Delayed]
+Késleltetett (2,5 mp)
+[settings Manual only]
+Csak kézzel
+[library Hold click for more info]
+A részletekhez tartsa lenyomva az egérgombot
+[help setting display.tooltips summary]
+Válassza ki, mikor jelenjen meg a súgó
+[help setting display.tooltips details]
+A részletekhez tartsa lenyomva az egérgombot (F1)

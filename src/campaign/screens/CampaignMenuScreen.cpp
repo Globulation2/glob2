@@ -79,7 +79,7 @@ Element CampaignMenuScreen::build(const Presentation &p)
 						   height(ctx.presentation.pt(120), text), toolRow});
 		});
 	return page(campaign.getName(), body,
-				actions({{"start", tr("[start mission]"), [this] { startMission(); }, true, SDLK_RETURN, selectedMission >= 0 && !busy},
+				actions({{"start", tr("[start mission]"), [this] { startMission(); }, true, SDLK_RETURN, selectedMission >= 0 && !busy, {}, {}, "mission"},
 						 {"exit", tr(saveFailed ? "[leave without saving]" : "[goto main menu]"), [this] { leave(); }, false, SDLK_ESCAPE}},
 						p),
 				p, 960);

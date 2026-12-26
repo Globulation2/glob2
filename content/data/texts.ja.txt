@@ -7380,5 +7380,1285 @@ AI
 プレートの大きさ
 [Glacier width]
 氷河の幅
+[library More info]
+詳しく見る
+[library Selected unit]
+選択中のユニット
+[help building inn summary]
+食堂で空腹のユニットに食事を提供
+[help building inn details]
+労働者が食事に使う小麦を運びます。働くユニットの多い場所の近くに食堂を建てると、空腹時の移動が短くなります。食堂が空のままなら、担当の労働者と周辺の小麦を確認してください。
+[help building swarm summary]
+巣で新しいユニットを生産
+[help building swarm details]
+労働者が巣に食料を運び、新たな労働者、偵察兵、戦士を育てます。増やしたいユニットの生産比率を高くしましょう。コロニーが大きくなっても、食堂で使う小麦を十分に残しておきましょう。
+[help building hospital summary]
+病院で負傷した部隊を治療する
+[help building hospital details]
+負傷した部隊は、任務復帰前にここで療養する。病院は戦闘地域に近い場所に設置し、負傷兵が中に入れるよう入口を常に確保しておくこと。
+[help building racetrack summary]
+ユニットをより速く走らせるように訓練する
+[help building racetrack details]
+部隊はここで陸上での移動速度を上げるための訓練を行う。移動速度の速い労働者は、特に資源が所在する建物から遠く離れている場合、マップ全体で物資を運搬する時間を短縮できる。
+[help building swimmingpool summary]
+水泳を教える
+[help building swimmingpool details]
+地上部隊はここで渡河訓練を行います。泳ぎが上達すれば、島々や遠隔地の資源へのアクセスルートが広がります。訓練開始にあたり、部隊が陸路でプールにアクセスできることを確認してください。
+[help building barracks summary]
+戦闘のために戦士を訓練する
+[help building barracks details]
+戦士たちは戦闘スキルを向上させるために兵舎を訪れる。訓練中は一時的に前線から離れるため、新兵を戦場に送り出す前に訓練する時間を与えるべきだ。
+[help building school summary]
+建設とアップグレードを行うための労働者の訓練
+[help building school details]
+労働者はここで建設技術の向上を目指して研修を受けます。改修工事に必要な資材は揃っていても、資格を持った労働者がいない場合は、学校のレベルを確認し、労働者に研修時間を与えてください。
+[help building defencetower summary]
+近くの敵を攻撃せよ
+[help building defencetower details]
+タワーは射程範囲内の敵ユニットや建物を攻撃します。敵がコロニーに接近する場所に設置し、戦闘中は弾薬を補充できるよう労働者を配置しておきましょう。
+[help building explorationflag summary]
+偵察兵を派遣して地域を偵察させる
+[help building explorationflag details]
+視界が必要な場所にこの旗を設置してください。誘引する偵察兵の数と、偵察兵が移動できる範囲を設定してください。偵察兵が対応できる地上攻撃の制限も設定できます。
+[help building warflag summary]
+旗の周りに戦士たちを集めよう
+[help building warflag details]
+脅威にさらされている建物や敵陣地の近くに軍旗を設置します。引き寄せる戦士の数を選択し、半径を調整して戦士を集中させたり、より広い範囲をカバーしたりできます。
+[help building clearingflag summary]
+旗周辺の選択したリソースをクリアする
+[help building clearingflag details]
+旗の範囲内で、労働者が撤去すべき資源を選択してください。貴重な資材の近くには小さな半径を設定することで、労働者は建設現場を片付けつつ、近くの資源はそのまま残すことができます。
+[help building stonewall summary]
+壁で地上の通路を遮断する
+[help building stonewall details]
+壁を築いて地上部隊の進路を制限したり、コロニーへの接近経路を狭めたりしましょう。ただし、自分の労働者が通れるように隙間を残し、近くの建物の入り口が通行可能であることを確認してください。
+[help building market summary]
+他の植民地と物資を交換する
+[help building market details]
+市場では、コロニー間で果物を交換できます。取引を始める前に、コロニーに何があり、何が必要なのかを確認しましょう。市場で扱える物資の種類は、マッチングルールによって異なります。
+[help unit worker summary]
+物資を集めて建物を建設する
+[help unit worker details]
+労働者は建物や旗からの要請に応じて仕事を選びます。作業が進まない場合は、巣で労働者を増やす前に、経路や必要な技能、ほかの作業への割り当てを確認してください。
+[help unit warrior summary]
+領土を守り、敵を攻撃せよ
+[help unit warrior details]
+戦士たちは近くの敵と戦い、戦旗の指示に従います。出撃前に攻撃訓練と健康状態を確認してください。負傷した戦士は治療のため前線を離れる場合があります。
+[help unit explorer summary]
+上空から地形を偵察する
+[help unit explorer details]
+偵察兵は障害物を乗り越えて地図を明らかにします。特定のエリアに留まらせるには、偵察兵の旗を立ててください。地上攻撃能力を持つ偵察兵を要請する前に、彼らの能力を確認しましょう。
+[help unit summary]
+ユニットの現在の活動状況を確認する
+[help unit details]
+ユニットの健康状態、食事、現在の任務を確認し、なぜ任務を放棄したのかを調べます。ユニットは、建物の要請や旗に応じて、独自の任務を選択します。
+[help resources summary]
+残りの現地供給量を確認してください
+[help resources details]
+各素材には、残量とタイルに保持できる量が示されています。無限大の記号は、収集しても素材が減らないことを意味します。生産を拡大する前に、近くの供給状況を確認してください。
+[help counter worker-count summary]
+労働者の過不足と総数
+[help counter worker-count details]
+最初の数は、手の空いている労働者の数から、まだ必要な人数を引いた値です。マイナスなら人手が足りず、作業が待ち状態です。次の数は生存している労働者の総数です。
+[help counter explorer-count summary]
+待機中の偵察兵の数と総数
+[help counter explorer-count details]
+最初の数字は利用可能な偵察兵の数です。2番目の数字には既に割り当てられている偵察兵の数が含まれます。空きがない場合は、他の拠点の要請を減らすか、巣での偵察兵の生産量を増やしてください。
+[help counter warrior-count summary]
+待機中の戦士の数と総数
+[help counter warrior-count details]
+最初の数字は使用可能な兵士の数です。2番目の数字は生存している兵士の総数です。新たな戦線への増援を要請する前に、既存の戦旗と負傷した部隊を確認してください。
+[help counter prestige summary]
+高度な建物から名声を追跡する
+[help counter prestige details]
+最も高度な建造物は名声を獲得します。名声目標のある試合では、他の植民地とのスコアを比較し、統計情報で残りの必要数を確認してください。
+[help counter win-chance summary]
+勝つ確率を推定する
+[help counter win-chance details]
+このパーセンテージは、記録された試合統計に基づいて、起こりうる結果を推定したものです。このモデルは、あなたの計画やあらゆる戦術的優位性を把握することはできません。試合の展開に応じて、推定値がどのように変化するかを確認してください。
+[help counter converted-in summary]
+コロニーに加わるユニット数を数える
+[help counter converted-in details]
+これらの部隊はあなたの植民地に忠誠を誓いました。より良い食事は他の植民地からの部隊を引き寄せる効果があります。この数を離脱数と比較して、改宗が人口増加につながっているかどうかを確認してください。
+[help counter converted-out summary]
+コロニーから出ていくユニット数を数える
+[help counter converted-out details]
+これらの部隊は別の植民地へ移動しました。出発部隊が増え続ける場合は、食堂に食料があるか、部隊が食堂にたどり着けるか、他の植民地でどのような果物が手に入るかを確認してください。
+[help counter converted-pair summary]
+獲得した単位と失った単位を比較する
+[help counter converted-pair details]
+この2つの集計は、改宗によって部隊が加入・離脱した状況を示しています。より良い食事は部隊の寝返りを促す効果があります。離脱が加入を上回る場合は、食堂と果物の供給状況を確認してください。
+[help counter rate summary]
+1秒あたりのシミュレーションステップ数を確認してください
+[help counter rate details]
+これは、ゲームが1秒間に処理しているステップ数を示しています。処理速度が低下すると、画面が滑らかに見えても、ユニットの生産や建設の進行が遅くなります。
+[help counter population summary]
+居住ユニットの総数を数える
+[help counter population details]
+この合計人数には、労働者、戦士、偵察兵が含まれます。食料を求める人の数と比較して、食堂が拡大する植民地の人口に対応できるかどうかを確認してください。
+[help counter buildings summary]
+コロニー内の建物の数を数えてください
+[help counter buildings details]
+この合計値を使って、集落の規模を把握しましょう。統計情報を開くと、建物の種類別の内訳や、建設と損失がどのように変化したかを確認できます。
+[help counter food summary]
+食料備蓄量と供給能力を比較する
+[help counter food details]
+最初の数字は備蓄食料の量を示し、2番目の数字はそれがどれだけ収容できるかを示しています。部隊が食料不足に陥っているにもかかわらず備蓄量が少ない場合は、小麦の供給状況と配送ルートを確認してください。
+[help counter hungry summary]
+食料を必要とするユニット数を数える
+[help counter hungry details]
+空腹の部隊は任務を中断して食事を探しに行きます。この数が多い状態が続く場合は、食堂がアクセス可能か、空室があるか、十分な小麦が供給されているかを確認してください。
+[help counter hurt summary]
+治療が必要なユニット数を数える
+[help counter hurt details]
+負傷した部隊は、回復のために任務を離れることがある。戦闘中に負傷者数が増加した場合は、病院の収容能力と前線からの帰還ルートを確認する必要がある。
+[help counter attack summary]
+戦士たちの戦闘力を推定する
+[help counter attack details]
+このスコアは、戦士たちの攻撃力と攻撃速度を総合的に評価したものです。戦士の数と比較することで、訓練がコロニーの戦闘力にどれほど貢献しているかが分かります。
+[help counter defence summary]
+タワーの火力を推定する
+[help counter defence details]
+このスコアは、防衛塔の火力を総合的に評価したものです。強力な防衛塔であっても、射程範囲内の目標しか守れないため、配置と弾薬も確認してください。
+[help speed summary]
+シミュレーション速度を変更する
+[help speed details]
+試合の進行速度を選択できます。戦闘中に複数の注文を出す場合は速度を落とし、労働者が建設作業を行う場合は速度を上げてください。速度が速いほど、反応できる時間が短くなります。
+[help menu summary]
+試合メニューを開く
+[help menu details]
+ここからプレイを再開したり、設定を変更したり、試合を退出したりできます。利用可能なオプションは、ローカルプレイ、オンラインプレイ、リプレイ視聴のいずれを行っているかによって異なります。
+[help objectives summary]
+シナリオの目標を確認する
+[help objectives details]
+シナリオで求められている達成事項を確認してください。次のステップが不明確な場合は、目標を最新の指示と比較し、未完了の目標を確認してください。
+[help alliance summary]
+同盟国と共有情報を確認する
+[help alliance details]
+他のチームとの関係性や共有する情報を確認してください。攻撃を計画したり、コロニーの詳細を共有したりする前に、視界設定やチャット設定を見直しましょう。
+[help buildings summary]
+配置する建物を選択してください
+[help buildings details]
+建物を選択し、地図上で開けた場所を選びます。周辺の資源を確認し、労働者が資材を現場まで運ぶための経路を確保してください。
+[help flags summary]
+部隊を指揮し、区域をマークする
+[help flags details]
+旗を配置してユニットを特定の場所に誘導したり、エリアをペイントしてユニットの行動を誘導したりできます。既存の旗を選択すると、その割り当てと範囲を変更できます。
+[help statistics summary]
+コロニーの統計データを時系列で比較する
+[help statistics details]
+コロニーの変化を把握するために、指標を一つ選びましょう。人口や食料供給量など、関連する傾向を比較することで、不足が始まった時期を特定できます。
+[help graphs summary]
+トレンドとマップオーバーレイを表示
+[help graphs details]
+コロニーの状況を確認し、マップオーバーレイをオンにして問題点を特定しましょう。例えば、飢餓オーバーレイを使用して、食料から遠く離れているユニットを見つけることができます。
+[help tools summary]
+オープンマップツールと統計
+[help tools details]
+問題点を強調表示したり、コロニーの統計情報を確認したり、メッセージを読み取ったりするには、オーバーレイを選択してください。アクションの全体像をより広く把握したい場合は、ミニマップを長押しして拡大表示してください。
+[help event summary]
+このイベントを地図で探す
+[help event details]
+通知を選択すると、カメラがイベント発生場所に移動します。同じイベントが複数回発生する場合があるため、複数のアラートが同時に届いた場合は、発生回数を確認してください。
+[help minimap summary]
+カメラをマップ上で移動させる
+[help minimap details]
+ミニマップ上で場所を選択すると、その場所を見ることができます。概要画面を使用すると、マップ全体をドラッグすることなく、自分のコロニーと遠く離れたユニットの間を移動できます。
+[help zoom summary]
+地図の縮尺を変更する
+[help zoom details]
+複数の戦線にわたる動きを追跡するには、ズームアウトしてください。混雑した建物の入り口を詳しく調べたり、近くの部隊や資源の間に正確に旗を立てたりするには、ズームインしてください。
+[help fit summary]
+概要表示と実寸表示を切り替える
+[help fit details]
+利用可能なスペースにマップ全体を表示して、遠く離れた植民地をまとめて確認できます。通常の縮尺に戻して、個々の建物やユニットを詳しく調べることができます。
+[help workers summary]
+要求するユニット数を設定します
+[help workers details]
+ここで作業するユニット数を調整してください。ユニットが作業中、移動中、または利用できない場合は、割り当て数を減らすことができます。他の作業にユニットを振り向けるために、目標数を減らしてください。
+[help priority summary]
+どの仕事に最初に労働者を配置するかを選択する
+[help priority details]
+優先順位を高く設定すると、複数の仕事で労働者が競合する場合に、この建物が優先的に扱われます。緊急の物資調達や建設工事の場合は優先順位を上げ、不足が解消されたら下げてください。
+[help range summary]
+旗の動作半径を設定します
+[help range details]
+半径は、割り当てられた部隊が旗からどれだけ離れて移動できるかを制限します。半径を狭くすれば、特定の地点周辺に作業を集中させることができ、広くすれば、近隣の目標をカバーできます。
+[help production summary]
+新規ユニットの構成を調整する
+[help production details]
+それぞれの数値は、巣の生産量の割合を表しています。働きアリの重量を戦士アリの2倍にすると、戦士アリ1匹に対して働きアリが2匹の割合になります。割合をゼロに設定すると、その種類のアリは除外されます。
+[help clear summary]
+削除するリソースを選択してください
+[help clear details]
+この旗に割り当てられた労働者は、その範囲内にある選択された資材を除去します。1種類の障害物のみを除去する必要がある場合は、貴重な資材はチェックを外したままにしてください。
+[help level summary]
+最低限の訓練レベルが必要
+[help level details]
+最低限の訓練を受けた部隊のみが旗に応答できる。条件を満たす部隊が少なすぎる場合は条件を下げるか、条件を上げる前に部隊の訓練を増やすこと。
+[help bombing summary]
+どの偵察兵が応答できるかを選択してください
+[help bombing details]
+偵察には任意の偵察兵を許可するか、地上目標を攻撃できる偵察兵を必須とする。旗に誰も興味を示さない場合は、利用可能な偵察兵の中に条件を満たす者がいるかどうかを確認する。
+[help construction summary]
+修理とアップグレードを管理する
+[help construction details]
+作業が可能な場合は、損傷箇所の修復または建物の改修を行ってください。作業が滞った場合は、周囲の状況、労働者のスキル、資材などを確認してください。キャンセルすると、現在のプロジェクトは終了します。
+[help destroy summary]
+この構造物の削除を管理する
+[help destroy details]
+解体処理は、この建物または旗を削除し、割り当てられたユニットを解放します。まず、何に依存しているかを確認してください。削除処理が保留中の場合、キャンセル操作で解体処理は停止します。
+[help cancel summary]
+保留中のアクションをキャンセルする
+[help cancel details]
+この保留中の選択肢を破棄して、前の操作画面に戻ります。同じ操作を再度開始する前に、地図を確認したり、計画を調整したりできます。
+[help confirm summary]
+プレビューを地図上に配置
+[help confirm details]
+確定する前に、プレビューで位置と設置面積を確認してください。配置場所が塞がれている場合は、障害物のない場所に移動させ、ユニットが接近できるスペースを確保してください。
+[help placement summary]
+建設場所を選択してください
+[help placement details]
+プレビュー画面を空き地に移動させて、構造物がどこに設置できるかを確認してください。設置場所を決定する前に、資源や近隣の建物への経路を確保しておきましょう。
+[help zone 0 summary]
+地上部隊はマークを避けるべきである
+[help zone 0 details]
+危険な通路や立ち入り禁止区域には、立ち入り禁止を示す線を引いてください。労働者が資材を調達できるよう、迂回路は確保しておきましょう。
+[help zone 1 summary]
+戦士たちが守るべき領域をマークする
+[help zone 1 details]
+戦士に守らせたい進入路を描きましょう。まずはコロニー近くの入り口や交通量の多い道路から始め、集落の規模が拡大するにつれて範囲を調整してください。
+[help zone 2 summary]
+クリアランス対象のリソースをマークする
+[help zone 2 details]
+通路や建設現場を塞いでいる資材はペンキで塗りつぶしてください。労働者が指定された区域を清掃しますので、保存したい資材には筆を近づけないでください。
+[help zone 3 summary]
+農地を区画する
+[help zone 3 details]
+労働者に農作業をさせたい場所を塗りつぶしてください。コロニーの近くに設定し、労働者がそこへたどり着けるよう、近隣の建物への通路を空けておいてください。
+[help brush summary]
+領土の塗り方を調整する
+[help brush details]
+ブラシのサイズを選択し、地図上をドラッグしてマークを描画または消去します。重要なルートを確保するために、入り口付近には小さなブラシを使用してください。
+[help pan summary]
+ペイントしながら地図を移動させる
+[help pan details]
+パンモードをオンにすると、マークされた領域を変更せずに地図をドラッグできます。境界線の次の部分が表示されたら、再びオフにしてください。
+[help undo summary]
+最後の筆遣いを反転させる
+[help undo details]
+境界線を越えてしまったり、塗りすぎてしまった場合は、直前の筆跡を元に戻してください。建物や通路の近くを塗り直す場合は、小さめの筆を使ってみてください。
+[help done summary]
+このエリアのマーキングを完了してください
+[help done details]
+ブラシツールを終了してパレットに戻ります。描画したマークはマップ上に残ります。再度エリアツールを選択すると、マークを拡張したり消去したりできます。
+[help normal summary]
+アクティブなマップオーバーレイを非表示にする
+[help normal details]
+問題を確認した後は、通常のマップの色に戻してください。オーバーレイを非表示にすることで、命令の位置が維持され、地形やユニットの色が見やすくなります。
+[help starving summary]
+地図上で空腹のユニットを探す
+[help starving details]
+空腹のユニットが集まっている場所を探しましょう。同じエリアが繰り返しハイライト表示される場合は、最寄りの食堂へのルート、食堂の食料在庫、そして空き状況を確認してください。
+[help damaged summary]
+負傷した部隊を地図上で特定する
+[help damaged details]
+戦闘周辺で負傷した部隊の集団を探してください。彼らが病院にたどり着けるかどうか、またマップ上のその付近で治療能力の増強が必要かどうかを確認してください。
+[help defense summary]
+ローカル防御カバーを検査する
+[help defense details]
+防御エリアをハイライト表示して、コロニー周辺の隙間を探しましょう。敵が通行できる経路と防御範囲を比較してから、次のタワーをどこに建設するかを決定してください。
+[help fertility summary]
+地図上で肥沃な土地を探す
+[help fertility details]
+網掛けを利用して、マップ全体の生育条件を比較しましょう。コロニーを拡張する場所を決める前に、近くの資源や労働者が移動しなければならない距離を確認してください。
+[help bars summary]
+健康状態と食料備蓄を表示する
+[help bars details]
+戦闘状況を把握しながら、ユニットの横にバーを表示して負傷や飢餓状態を確認できるようにしましょう。密集した集団によって地形が見えにくくなった場合は、バーを非表示にしてください。
+[help history summary]
+以前の試合メッセージを読む
+[help history details]
+他のことに気を取られている間に見逃したチャットやゲームの通知を確認しましょう。最新のエントリをチェックして、仲間からの依頼やコロニーでの出来事に関するアラートを確認してください。
+[help mark summary]
+同盟国に場所を指示する
+[help mark details]
+マップ上の地点を選択して、味方の注意を引いてください。チャットを使って、援軍が必要なのか、脅威を発見したのかを説明してください。
+[help chat summary]
+他のプレイヤーにメッセージを書く
+[help chat details]
+他のプレイヤーと連絡を取り合うには、メッセージ欄を開いてください。集合場所やコロニーの詳細を共有する前に、誰がメッセージを受信できるかを確認してください。
+[help replay play summary]
+通常の再生を再開します
+[help replay play details]
+録画した試合を通常速度で再生し続けてください。試合展開を追っていき、特定の判定を確認したい場合は一時停止してください。
+[help replay pause summary]
+録画中の試合を一時停止する
+[help replay pause details]
+ポジションを確認したり、両チームを比較したりするには、現在の位置で再生を停止してください。再び試合を観戦する準備ができたら、再生ボタンを押してください。
+[help replay fast-forward summary]
+リプレイをより速く見る
+[help replay fast-forward details]
+録音の静かな部分を早送りして、戦闘シーンや展開シーンにアクセスできます。個々の動きを詳しく追跡したい場合は、通常の再生に戻してください。
+[help progress summary]
+リプレイで進行状況を確認してください
+[help progress details]
+現在位置と録音の長さを比較してください。再生コントロールを使って、重要な場面では再生速度を落とし、静かな部分は早送りしてください。
+[help spectator summary]
+視聴する内容を選択してください
+[help spectator details]
+フォローするチームを選択し、マップのどの部分を表示するかを決定します。旗やエリアの表示設定を変更して、ユニットの移動に関する命令を詳しく調べることができます。
+[help spectator fog summary]
+視覚の限界を示す
+[help spectator fog details]
+霧をオンにすると、選択したチームが情報不足に陥っている場所がわかります。霧をオフにすると、そのチームの視界外にある敵の動きや脅威をより広範囲に把握できます。
+[help spectator vision summary]
+チームの視野を組み合わせる
+[help spectator vision details]
+全チームが同時に見ているものを表示します。次に、単一チームに切り替えて、自チームのユニットが移動したときや敵が接近したときに、そのチームが何を把握していたかを確認します。
+[help spectator areas summary]
+地図上にマークされた領域を表示する
+[help spectator areas details]
+ペイントされた命令を表示することで、部隊が特定のルートを避ける理由や、特定のエリアの掃討と警備に集中する理由を理解できます。視界を遮るものがない場合は、マークを非表示にしてください。
+[help spectator flags summary]
+地図上に旗を表示する
+[help spectator flags details]
+旗を表示して、各チームが部隊をどこに派遣したかを確認できます。地形を隠さずにマップの混雑したエリアでの動きを追跡したい場合は、旗を非表示にしてください。
+[help team summary]
+このチームの視点に立ってみよう
+[help team details]
+情報を確認したいコロニーを選択してください。霧を有効にし、複合視覚をオフにすると、そのチームの視野を使って試合を追跡できます。
+[help message summary]
+シナリオの説明を展開または折りたたむ
+[help message details]
+最新の手順を確認するには、メッセージ全体を開いてください。作業中に地図を見やすくするためにスペースが必要な場合は、メッセージを折りたたんでください。
+[help continue summary]
+これらの指示を先に進めてください
+[help continue details]
+先に進む前に、まず現在のメッセージを最後までお読みください。メッセージを確認するとシナリオが進行する可能性がありますので、メッセージに記載されている場所や目標を少し時間をかけて確認してください。
+[help close summary]
+このパネルを閉じる
+[help close details]
+こちらの情報を確認後、マップ画面に戻ってください。パネルを閉じても既存の命令はそのまま残るため、部隊は割り当てられた任務を継続できます。
+[help custom summary]
+カスタムマッチを設定する
+[help custom details]
+ゲーム開始前に、マップを選択し、対戦相手を追加してルールを調整しましょう。新しい戦略を試すには、まず小さなマップと対戦相手1人から始めてみてください。
+[help campaign summary]
+一連のミッションをプレイする
+[help campaign details]
+キャンペーンを選択し、利用可能なミッションを開いて目標を確認してください。勝利後にはここに戻って進捗状況を確認し、次のチャレンジを選択してください。
+[help load summary]
+保存したゲームを再開する
+[help load details]
+保存済みの試合を選択すると、録画された時点から試合を再開できます。ロードする前にマップと保存名を確認し、目的のコロニーに戻れるようにしてください。
+[help tutorial summary]
+コロニーの管理方法を学ぶ
+[help tutorial details]
+建物の建設、ユニットへの給餌、命令の出し方に関するガイド付きレッスンを進めてください。マップ上の現在の目標に従い、行き詰まったときはレッスンのヒントを活用してください。
+[help online summary]
+インターネットでプレイする
+[help online details]
+オンラインロビーを開いて他のプレイヤーを探し、試合に参加しましょう。参加する前に、ルーム内のマップ、チーム、試合ルールを確認してください。
+[help lan summary]
+ローカルネットワークでプレイする
+[help lan details]
+同じローカルネットワーク上で、試合を主催するか、試合に参加してください。友人の試合が表示されない場合は、両方のデバイスが同じネットワークに接続されていることを確認してください。
+[help settings summary]
+お使いのデバイスに合わせてゲームを調整してください。
+[help settings details]
+レイアウト、文字サイズ、グラフィック、サウンド、コントロールを変更できます。読みにくいラベルには文字サイズを大きくしたり、小さな画面で大きなターゲットを表示したい場合はタッチ操作用のレイアウトを試してください。
+[help editor summary]
+地図を作成または変更する
+[help editor details]
+新しいマップを作成するか、既存のマップを開いて地形を整え、資源を配置し、開始位置を調整します。お気に入りのマップを試す前に、別のコピーを保存しておきましょう。
+[help credits summary]
+Globulation 2の制作者たちをご紹介します
+[help credits details]
+プログラミング、アートワーク、音楽、翻訳など、ゲーム制作に貢献した人々のクレジットをご覧ください。閲覧が終わったらメインメニューに戻ってください。
+[help quit summary]
+球状化を閉じる 2
+[help quit details]
+プレイが終わったらゲームを終了してください。次回、前回のコロニーから再開する場合は、ロード画面を開き、再開したいセーブデータを選択してください。
+[help report summary]
+ゲームに関する問題を報告する
+[help report details]
+何が起こったのか、何を期待していたのか、そして問題に至るまでの手順を説明してください。操作部が届きにくかった場合は、レイアウトと使用したデバイスについても記載してください。
+[help more summary]
+その他のメニューオプションを探す
+[help more details]
+メインメニューの残りの部分を開くと、その他のプレイ方法、編集ツール、コミュニティリンクが表示されます。メインのプレイオプションに戻るには、最初のページに戻ってください。
+[help save summary]
+現在の試合を保存する
+[help save details]
+この時点で試合のセーブデータを保存しておくと、後で続きからプレイできます。以前のセーブデータも保存できるように、分かりやすい名前を付けておきましょう。
+[help load replay summary]
+録画済みの試合を開く
+[help load replay details]
+試合の最初から再生して観戦するには、リプレイを選択してください。再生コントロールを使って、判定の場面で一時停止したり、静かな場面をスキップしたりできます。
+[help options summary]
+プレイ中にオプションを調整する
+[help options details]
+プレイ中に設定を変更するには、マッチオプションを開いてください。グラフィック、レイアウト、ゲームの操作方法など、より詳細な設定を行うには、フル設定画面を使用してください。
+[help telemetry summary]
+コンピュータープレイヤーの判断を検証する
+[help telemetry details]
+コンピュータプレイヤーの行動に関する情報を確認しましょう。マップ上の建物やユニットとコンピュータプレイヤーの優先順位を比較して、なぜ彼らが特定の行動を選択したのかを理解しましょう。
+[help hive summary]
+司令官に命令を下す
+[help hive details]
+コロニーの任務を記述するか、既存の常時命令を確認してください。常時命令は個別に一時停止またはキャンセルでき、コントロールで司令官のショートカットを変更することもできます。
+[help pause summary]
+アクションを一時停止または再開する
+[help pause details]
+状況を確認するために動作を一時停止するか、準備ができたら再開してください。ネットワーク対戦の場合は、休憩を取る前に利用可能な一時停止時間を確認してください。
+[help restart summary]
+このレッスンをもう一度始めましょう
+[help restart details]
+現在のレッスンの最初に戻って、指示を繰り返し、手順をもう一度練習してください。現在の試行の進捗状況は失われます。
+[help leave summary]
+現在の試合を退出する
+[help leave details]
+退出する前に確認事項をよく確認してください。後で続きをプレイしたい場合は、まずローカルゲームを保存してください。オンラインマッチを退出した後も、他のプレイヤーがプレイを続ける場合があります。
+[help return summary]
+地図に戻る
+[help return details]
+試合メニューを閉じて、現在の試合またはリプレイに戻ってください。試合が続くはずなのに何も動かない場合は、一時停止インジケーターを確認してください。
+[help share A summary]
+このチームと同盟を組んでください
+[help share A details]
+あなたのコロニーがこのチームを同盟国として扱うかどうかを選択してください。協力関係を築く前に、相手チームの意図を確認し、個別のビジョンとチャットオプションを確認してください。
+[help share V summary]
+このチームと地図のビジョンを共有しましょう
+[help share V details]
+このチームに、あなたのコロニーが見ているものと同じものを見せましょう。共有ビジョンは攻撃と防御の連携に役立ちますが、同時にあなたのユニットの位置も明らかにしてしまう可能性があります。
+[help share fV summary]
+このチームに食品情報を共有してください
+[help share fV details]
+このチームに食事施設を見せて、部隊が食事場所を見つけられるようにしてください。より多くの訪問者に食事を提供する前に、小麦の在庫状況を確認してください。
+[help share mV summary]
+このチームと市場情報を共有しましょう
+[help share mV details]
+このチームに市場状況を把握してもらい、取引の手配を手伝ってもらいましょう。取引したい商品と、労働者が該当市場に到達できるかどうかを確認してください。
+[help share C summary]
+このチームをチャットに追加
+[help share C details]
+このチームがあなたのメッセージを受信するかどうかを選択してください。攻撃計画を送信したり、特定の場所の防衛を同盟国に依頼したりする前に、選択したチームを確認してください。
+[help setting graphics.artwork summary]
+アートワークの詳細レベルを選択してください
+[help setting graphics.artwork details]
+高解像度のアートワークは、ズームインした際に細部まで鮮明に表示されます。デバイスへの負荷を軽減するには、オリジナルアートワークを選択してください。この変更は、次回ゲームまたはエディターを開いたときに適用されます。
+[help setting graphics.artwork.keep summary]
+オリジナルのアートワークは保管してください
+[help setting graphics.artwork.keep details]
+今後のゲームでは、自動的に高精細化を試みることなく、オリジナルのスプライトを使用してください。オリジナルのアートワークに切り替えた後、ゲームの動作がスムーズになった場合は、こちらを選択してください。
+[help setting display.mode summary]
+ウィンドウモードとフルスクリーンモードを切り替える
+[help setting display.mode details]
+ウィンドウを使用して他のアプリケーションを表示したままにするか、画面全体に表示してマップの表示領域を広げてください。コントロールが小さすぎる場合は、インターフェースのスケールを個別に調整してください。
+[help setting display.uiscale summary]
+インターフェース全体のサイズを変更します
+[help setting display.uiscale details]
+コントロールが見やすく選択しやすくなるように、縮尺を大きくしてください。縮尺を小さくすると、地図を表示するスペースが広くなります。文字だけを大きくするには、「テキストサイズ」を使用してください。
+[help setting graphics.skins summary]
+カスタムコロニーの外観を表示する
+[help setting graphics.skins details]
+プレイヤーがユニットや建物用に選択したコロニーのスキンを表示します。おなじみのクラシックなアートワークとチームカラーを使用するには、デバイスでこの機能をオフにしてください。
+[help setting graphics.clouds summary]
+地図上に雲を表示する
+[help setting graphics.clouds details]
+地形の上に雲を描画します。小さなユニットや資源をより鮮明に表示したい場合は、雲を非表示にしてください。雲の影は、必要に応じて個別に設定できます。
+[help setting graphics.shadows summary]
+地形上に雲の影を表示する
+[help setting graphics.shadows details]
+雲が頭上を通過する際に、地面に影の斑点が表示されます。地図の色やオーバーレイが見づらくなる場合は、これらの影を個別に非表示にすることもできます。
+[help setting graphics.particles summary]
+煙と建物のエフェクトを表示する
+[help setting graphics.particles details]
+建物周辺に煙などの小さなエフェクトを表示します。大規模な集落で視覚的な煩雑さを軽減するため、または混雑した建物の近くで表示速度が低下する場合は、これらのエフェクトをオフにしてください。
+[help setting graphics.magic summary]
+呪文の見た目を選択する
+[help setting graphics.magic details]
+フルエフェクトは戦闘中に魔法をアニメーション化します。アニメーションが邪魔になったり、戦闘の流れが分かりにくくなる場合は、シンプルなエフェクトを選択してください。それでも呪文が発動したことは確認できます。
+[help setting graphics.torus summary]
+トーラスビューに自動的に切り替わります
+[help setting graphics.torus details]
+地図は端で折り返して表示されます。この表示方法により、ズームアウトした際に反対側の辺がどのように繋がっているかが分かりやすくなります。この表示方法を有効にするには、お使いのレンダラーがこの機能をサポートしている必要があります。
+[help setting display.menutheme summary]
+メニューとロビーの色を変更する
+[help setting display.menutheme details]
+メニュー、マルチプレイヤールーム、結果表示で使用する色と背景を選択してください。ラベルが背景に溶け込んでしまう場合は、別のテーマをお試しください。試合ダイアログには別のテーマが適用されます。
+[help setting display.gametheme summary]
+プレイ中に色が変わる
+[help setting display.gametheme details]
+試合中やエディターでのダイアログやタッチ操作に使用する色を選択してください。普段よくプレイする地形に映えるテーマを試してみてください。
+[help setting graphics.panels summary]
+不透明または半透明のパネルを選択してください
+[help setting graphics.panels details]
+半透明のパネルを使用すると、操作パネルの背後にあるマップの一部が見えます。移動するユニットや模様のある地形によってテキストが読みにくくなる場合は、不透明なパネルを選択してください。
+[help setting display.textsize summary]
+地図のズームとは独立してテキストを拡大する
+[help setting display.textsize details]
+インターフェース全体の文字サイズを大きくします。文字サイズが大きくなると、複数の行に折り返されるため、一部のパネルではスクロールが必要になる場合があります。地図の縮尺は変わりません。
+[help setting display.presentation summary]
+インターフェースレイアウトを選択してください
+[help setting display.presentation details]
+画面サイズと入力方法に合ったレイアウトを選びましょう。スマートフォンのレイアウトでは、よく使う操作を親指で簡単に操作できますが、画面が大きい場合は、地図の横に多くの操作ボタンを表示できます。
+[help setting graphics.fps summary]
+目標フレームレートを設定します
+[help setting graphics.fps details]
+フレームレートを高くすると、スクロールやアニメーションが滑らかになりますが、消費電力も増えます。バッテリーを節約するには、目標値を下げてください。ゲーム速度は、試合の進行速度を制御します。
+[help setting graphics.paths summary]
+パスラインの見た目を変更する
+[help setting graphics.paths details]
+実線は複雑な地形の中で際立ちます。半透明の線は下の地図をより多く見ることができるため、複数のルートが同じエリアを横切る場合に役立ちます。
+[help setting graphics.indicators summary]
+プログレスバーの端を滑らかにする
+[help setting graphics.indicators details]
+インジケーターが満たされたり空になったりする際に、動くエッジを滑らかにします。画面解像度が低い状態で複数の小さなバーを確認する場合など、エッジをシャープにしたい場合は、スムージングをオフにしてください。
+[help setting graphics.animation summary]
+アニメーション装飾インターフェースアートワーク
+[help setting graphics.animation details]
+勝利アートワークなどの装飾要素に動きを持たせることができます。試合終了後は静止画にするために、動きをオフにしてください。動きを減らす設定でも、このアニメーションをオフにすることができます。
+[help setting graphics.zoomdetail summary]
+地図のズームに合わせて詳細度を調整する
+[help setting graphics.zoomdetail details]
+ズームアウトすると、ユニット、地形、ゾーン、インジケーターが簡略化され、全体像が見やすくなります。ズームインすると、個々のユニットや周辺の地形がより鮮明に表示されます。
+[help setting graphics.unitmotion summary]
+ゲームステップ間のスムーズな動き
+[help setting graphics.unitmotion details]
+シミュレーションの各ステップ間に中間位置を描画することで、ユニットが連続的に移動しているように見えます。この機能をオフにすると、動きが明確なステップで表示されるか、処理速度の遅いデバイスでの描画作業を軽減できます。
+[help setting graphics.smoothfog summary]
+地図の表示がフェードアウトする
+[help setting graphics.smoothfog details]
+ユニットが地形を視認したり、視界から外れたりするにつれて、地形が徐々にフェードアウトします。探索済みの領域の境界が移動した際に、視覚的な変化を即座に確認したい場合は、この設定をオフにしてください。
+[help setting graphics.renderer summary]
+ゲームがフレームを描画する方法を選択してください
+[help setting graphics.renderer details]
+お使いのデバイスでサポートされているレンダラーを選択してください。変更は次のフレームが完了した後に反映されるため、試合中にマップの表示を比較できます。
+[help setting display.zoomdrag summary]
+指一本でズーム
+[help setting display.zoomdrag details]
+地図をダブルタップし、2回目のタップでは指を離さないでください。ドラッグして縮尺を変更し、表示が適切だと感じたら指を離してください。
+[help setting display.thumb summary]
+コントロールを利き手側に動かす
+[help setting display.thumb details]
+よく使う操作を行う親指に最も近い画面下部の角を選択してください。このスマートフォンのレイアウトでは、その側に操作ボタンが集中しているため、画面全体に手を伸ばす必要が少なくなります。
+[help setting audio.mute summary]
+静寂、音楽、そして声
+[help setting audio.mute details]
+お好みの音量レベルを維持したまま、ゲームの音声をオフにできます。ミュートを解除すると、以前のミックスを再び聞くことができ、音楽と音声を個別に調整することもできます。
+[help setting audio.set summary]
+各試合の音楽を選んでください。
+[help setting audio.set details]
+ゲームプレイ中に聴くサウンドトラックを選択してください。試合ごとに変化を楽しみたい場合は、ランダム選択を選択してください。選択可能な曲は、インストールされている音楽セットによって異なります。
+[help setting audio.music summary]
+音楽の音量を調整してください
+[help setting audio.music details]
+音声とは独立してBGMの音量を上げ下げできます。試合中にメッセージが聞き取りにくい場合は、まずBGMの音量を下げて、音声がミュートされていないことを確認してください。
+[help setting audio.voice summary]
+音声ボリュームを調整する
+[help setting audio.voice details]
+サウンドトラックに対する音声の音量を設定します。試合中に会話が聞き取りにくい場合は、このレベルを上げるか、音楽の音量を下げてください。
+[help setting audio.library summary]
+利用可能な音楽セットを管理する
+[help setting audio.library details]
+このデバイスで利用可能なサウンドトラックを閲覧したり、追加のセットをインストールしたり、音楽をインポートしたりできます。音楽設定に戻って、試合中に再生するセットを選択してください。
+[help setting gameplay.gradientBackend summary]
+パスファインディングを実行する場所を選択してください
+[help setting gameplay.gradientBackend details]
+ユニットの経路探索に使うマップを計算するプロセッサを選びます。対応していない処理は CPU が引き受けます。変更は次のシミュレーションステップから反映されます。
+[help setting gameplay.gradientAlgorithm summary]
+経路の計算方法を選択してください
+[help setting gameplay.gradientAlgorithm details]
+地図上の距離を計算する方法を選択してください。どの方法でも、追跡対象となるユニットのフィールドは同じになりますが、計算時間はデバイスによって異なる場合があります。
+[help setting gameplay.speed summary]
+デフォルトのゲーム速度を選択してください
+[help setting gameplay.speed details]
+シミュレーション時間の進行速度を設定します。操作方法を習得する際は遅めのペースを、建設やユニット訓練の待ち時間を短縮したい場合は速めのペースを選択してください。
+[help setting gameplay.autosave summary]
+進行状況は自動的に保存されます
+[help setting gameplay.autosave details]
+ゲームの最新版を常に保存するために、1分に1回程度セーブしましょう。後で特定の場面をもう一度プレイしたい場合は、名前をつけて別のセーブデータを作成してください。
+[help setting player.name summary]
+表示するプレイヤー名を選択してください
+[help setting player.name details]
+他のプレイヤーに表示される名前を入力してください。Enterキーを押すか、入力欄からフォーカスを外すとすぐに保存されます。編集中にEscキーを押すと、前の名前に戻ります。
+[help setting player.language summary]
+インターフェース言語を選択してください
+[help setting player.language details]
+ゲーム内のメニュー、操作方法、ヘルプで使用する言語を選択してください。翻訳がまだ提供されていない場合は、英語の表記が表示されることがあります。
+[help setting controls.cursor summary]
+ゲームのマウスポインターを使用する
+[help setting controls.cursor details]
+ゲームプレイ中にGlobulation 2のカーソルを表示します。システムポインターの方が好みの場合や、マップ上でカーソルを追う方が簡単な場合は、この機能をオフにしてください。
+[help setting controls.wheel summary]
+ホイールでメニューをスクロールします
+[help setting controls.wheel details]
+長いメニューや設定リストでは、ホイールスクロールを有効にします。この設定に関わらず、ゲーム内およびエディターでは、ホイールは引き続きマップのズーム操作に使用されます。
+[help setting buildings.remember summary]
+ゲーム間で割り当ての選択を引き継ぐ
+[help setting buildings.remember details]
+試合の合間に建物に割り当てたユニット数を記憶しておきましょう。特定のマップの割り当てを変更した後、最初からやり直したい場合は、この機能をオフにしてください。
+[help setting hive.enabled summary]
+指揮官命令のショートカットを有効にする
+[help setting hive.enabled details]
+メニューを開かずに、キーボードショートカットを使って指揮官にタスクを与えたり、作業を停止させたりできます。他のショートカットと競合する場合は、「コントロール」のキーバインドを確認してください。
+[help setting hive.supervision summary]
+新規注文のフォローアップを許可する
+[help setting hive.supervision details]
+指揮官は新しい常設命令を確認し、必要に応じてフォローアップを行う。フォローアップにはクレジットが消費される。既にインストールされている命令は、追加のクレジットなしで引き続き実行される。
+[help setting mcp.enabled summary]
+MCP サーバーへの接続を許可
+[help setting mcp.enabled details]
+互換性のあるクライアントとゲームを連携させたい場合は、このインターフェースを有効にしてください。接続設定を確認し、接続するクライアントがない場合は無効にしておいてください。
+[help setting mcp.port summary]
+サーバーの接続ポートを設定します
+[help setting mcp.port details]
+MCP クライアントがゲームへの接続に使うポートを選びます。クライアントにも同じ番号を設定してください。すでに使用中の場合は別のポートを選んでください。
+[help setting privacy.crashReports summary]
+クラッシュレポートを自動的に送信する
+[help setting privacy.crashReports details]
+クラッシュ後に診断レポートを自動的に送信するかどうかを選択してください。レポートに含まれる詳細情報を確認したい場合は、有効にする前にレポート情報を確認してください。
+[help assignment summary]
+初期ユニット要求を設定します
+[help assignment details]
+このタイプの新しい建物または旗に必要なユニット数を選択してください。建設現場と完成した建物では必要なユニット数が異なる場合があるため、選択した段階を確認してください。
+[help radius summary]
+初期旗半径を設定します
+[help radius details]
+このタイプの旗を最初に配置する際に、ユニットの移動範囲を選択してください。プレイ中に個々の旗を地形に合わせて調整することも可能です。
+[help binding summary]
+このキーボードショートカットを編集する
+[help binding details]
+この操作に使用するキーの組み合わせを選択してください。他のコマンドで既にそのキーが使用されていないか確認し、操作が適用されるゲームまたはエディタで新しいショートカットを試してください。
+[help rule victory summary]
+植民地がどのように勝利するかを選択する
+[help rule victory details]
+植民地が名声を得ることで勝利できるようにするか、征服を勝利条件とするかを選択できます。征服を選択すると、名声による勝利条件はなくなりますが、シナリオは独自のシナリオによって終了する可能性があります。
+[help rule timeLimit summary]
+勝利の期限を設定する
+[help rule timeLimit details]
+試合時間を選択してください。タイマーが切れた時点で、名声が最も高いコロニーが勝利します。時間制限なしでプレイしたい場合は、タイマーをオフにしてください。
+[help rule winProbability summary]
+決定的な試合を早期に終わらせる
+[help rule winProbability details]
+予測結果に基づいてゲームを終了する際の信頼度閾値を選択してください。閾値を高く設定すると、より確実な予測が必要となります。試合を最後までプレイするには、この設定をオフにしてください。
+[help rule alliancesChange summary]
+同盟関係の変更を許可する
+[help rule alliancesChange details]
+ゲーム中に外交機能を有効にすると、植民地が陣営を変えたり、新たな同盟を結成したりできるようになります。無効にすると、チーム編成はゲーム開始時の状態のまま固定されます。
+[help rule speed summary]
+試合のペースを決める
+[help rule speed details]
+移動、建設、戦闘など、シミュレーション全体の実行速度を変更できます。速度を遅くすると、複数のイベントが同時に発生した際にプレイヤーが反応する時間が増えます。
+[help rule revealTerrain summary]
+開始地点から地形を表示する
+[help rule revealTerrain details]
+試合開始時に全員に地形の全体像が表示されるようにする。プレイヤーはすぐにルートを計画できるが、隠れた敵部隊を見つけるためには偵察も必要となる。
+[help rule workers summary]
+初期労働力を選択する
+[help rule workers details]
+生成されたマップ上で、各コロニーの初期労働者数を設定します。労働者数が多いほど、初期の拡大が加速し、養うべき人数も増えます。
+[help rule unitLevel summary]
+開始部隊の訓練レベルを設定する
+[help rule unitLevel details]
+生成されたマップ上のユニットに、訓練の先行機会を与えます。レベルが高いほど、より早い段階で高度なスキルを使用できるようになります。既成マップでは、初期ユニットはそのまま維持されます。
+[help rule stockpile summary]
+チームに予備のスタート用品を与える
+[help rule stockpile details]
+試合開始時に、各チームの共有資源プールに資源を追加してください。資源の備蓄量が多いほど、コロニーは独自の生産体制を確立するまでの間、より多くの物資を利用できるようになります。
+[help rule regrowth summary]
+リソースの回復速度を調整する
+[help rule regrowth details]
+採取した資源がどれくらいの速さで再生・拡散するかを選択できます。成長速度が遅いと、近隣の資源が枯渇しやすくなり、労働者は資材調達のために遠くまで移動せざるを得なくなる可能性があります。
+[help rule instantConstruction summary]
+建設現場を直ちに完成させる
+[help rule instantConstruction details]
+建設現場に資材を運ぶ労働者を待つ必要はもうありません。建物はすぐに完成するので、プレイヤーは迅速に事業を拡大し、労働者を他の仕事に振り向けることができます。
+[help rule hunger summary]
+食事を探すために部隊に要求する
+[help rule hunger details]
+飢餓状態になると、ユニットは食事のために作業を中断しなければならず、安定した食料供給が必要になります。飢餓状態をオフにして、コロニー管理の他の部分を練習しましょう。
+[help rule combat summary]
+チーム同士の戦闘を許可する
+[help rule combat details]
+対戦チーム同士を攻撃させましょう。資源の構築や管理を練習する際は、戦闘をオフにして平和的にプレイしてください。その場合、他の戦闘設定は無効になります。
+[help rule glassCannon summary]
+耐久力を犠牲にして攻撃力を高める
+[help rule glassCannon details]
+ユニットの攻撃力は向上するが、体力と装甲値は低下する。戦闘は短時間で決着がつくため、配置と援軍のタイミングが特に重要となる。
+[help rule buildingStrength summary]
+建物が耐えられるダメージ量を調整する
+[help rule buildingStrength details]
+建物の耐久力を上げることで、防御側が攻撃に対応する時間をより長く確保できます。また、建物の耐久力が高いほど、攻撃側が破壊するのにかかる時間も長くなります。
+[help rule woundedRetreat summary]
+負傷した部隊は治療に専念させよう
+[help rule woundedRetreat details]
+負傷した部隊は、体力が残っているうちに治療のために撤退できるようにする。撤退を無効にすると、部隊は全滅するまで戦闘を続けることができる。
+[help rule unitsCanDie summary]
+ユニットが死亡するかどうかを選択します。
+[help rule unitsCanDie details]
+通常、ユニットは体力がゼロになると死亡します。この設定をオフにすると、致命的なダメージを受ける場合でも、体力が1ポイント以上ある状態で生存させることができます。
+[help rule unitTraining summary]
+トレーニングと建物のアップグレードを許可する
+[help rule unitTraining details]
+ユニットが訓練施設でレベルアップできるようにし、コロニーが建物をアップグレードできるようにします。この設定をオフにしても、建物はダメージを受けた後に修理できます。
+[help setup map summary]
+地図を選択または生成する
+[help setup map details]
+既存のマップを選択するか、ジェネレーターを使ってマップを作成してください。プレイヤーを選択する前に、プレビューで開始位置、近くの資源、コロニー間のルートを確認してください。
+[help setup players summary]
+選手とチームを配置する
+[help setup players details]
+誰がプレイするか、どのコロニーが同時に開始するかを選択してください。対戦相手の数とチーム数を確認してから、この試合のルールに進んでください。
+[help setup rules summary]
+この試合のルールを選択してください
+[help setup rules details]
+まずルールセットを作成し、次に個々のオプションを調整して勝利条件、経済、戦闘などを変更します。開始する前に、元のルールセットとの違いを確認してください。
+[help quality summary]
+公平性を保つためにスタート位置を比較する
+[help quality details]
+開始条件の詳細を開いて、生成されたマップがコロニー間でどのように異なるかを確認してください。別のマップを生成するかどうかを決定する前に、開始条件間の違いを確認してください。
+[help strategy summary]
+このコンピュータ対戦相手の戦略を調べてください
+[help strategy details]
+選択したコンピュータプレイヤーがどのように試合に臨むかを読み解きましょう。その強みと優先順位を参考に、適切な対戦相手を選んだり、チームメイトにゲーム内で異なる役割を与えたりしましょう。
+[help reset summary]
+元のルール値を復元する
+[help reset details]
+このルールへの変更を元に戻し、選択したルールセットによって提供される値を使用します。変更した他のルールは、このマッチに関しては現在の値を維持します。
+[help editor menu summary]
+マップエディタメニューを開く
+[help editor menu details]
+エディターのメインコマンドを開いてマップを管理したり、エディターを終了したりできます。別のマップを開く前、または編集セッションを終了する前に、作業内容を保存してください。
+[help editor terrain summary]
+土地と水の形状
+[help editor terrain details]
+地形ブラシを選択し、マップ上にペイントして地面の形状を変更します。ユニットが移動または泳げる場所を確認してから、開始位置と資源を配置してください。
+[help editor resources summary]
+適切な地形に資源を配置する
+[help editor resources details]
+塗装する前に、使用する素材を選び、その素材がどの地形に適しているかを確認してください。各初期コロニーに物資へのアクセスを確保し、労働者が物資にたどり着けるように通路を確保してください。
+[help editor buildings summary]
+チームのために建物を配置する
+[help editor buildings details]
+建物を所有するチームを選択し、次に建物と適切な場所を選びます。近くに障害物を追加する前に、ユニットが建物の入り口に到達できることを確認してください。
+[help editor flags summary]
+旗とユニットを配置する
+[help editor flags details]
+まずチームを選択し、次に配置する旗またはユニットを選択してください。同じグループにオブジェクトを追加する前に、マップ上でチームの色を確認してください。
+[help editor teams summary]
+マップのチームを管理する
+[help editor teams details]
+編集したいオブジェクトを持つチームを選択するか、マップ上で使用可能なチームを変更してください。チームの追加または削除後、開始位置を確認してください。
+[help editor team summary]
+新しいオブジェクトの所有者を選択する
+[help editor team details]
+ユニット、建物、旗を配置する際に使用するチームを選択してください。塗装前にアクティブな色を確認し、新しいオブジェクトが意図したコロニーに属するようにしてください。
+[help editor shape summary]
+ブラシの足跡を選択してください
+[help editor shape details]
+各ストロークで影響を受ける領域の形状とサイズを選択します。広い地形には幅広のブラシを、細かい境界線付近には幅の狭いブラシを使用します。
+[help editor rename summary]
+選択した地図領域に名前を付ける
+[help editor rename details]
+この番号付きエリアには、その用途を表す名前を付けてください。シナリオ編集時に同じエリアを再度見つけられるように、まずエリア番号を確認してください。
+[help editor refresh summary]
+出生率表示を再計算する
+[help editor refresh details]
+地図を変更した後は、土壌肥沃度情報を更新してください。資源や地形を追加する前に、更新されたビューを使用して、開始位置周辺の生育状況を比較してください。
+[help editor experiment summary]
+実験的な編集機能を有効にする
+[help editor experiment details]
+このマップで有効にする前に、必要な実験内容を確認してください。有効になると、関連ツールを使って、通常のマップでは無効になっている機能を使用できるようになります。
+[help account summary]
+オンラインアカウントのオプションを開く
+[help account details]
+試合に参加する前に、どのアカウントを使用しているか確認してください。プロフィールを確認したり、ログイン方法を変更したりする場合は、こちらからアカウント操作を開いてください。
+[help match page summary]
+オンラインで試合ページを開く
+[help match page details]
+この試合のオンライン記録はブラウザで閲覧できます。目的の試合を開く前に、まず履歴リストで日付と選手を確認してください。
+[help back summary]
+前の画面に戻る
+[help back details]
+前の選択内容を確認するには、一つ前の画面に戻るか、元のリストに戻ってください。現在の画面を終了する前に、未完了の編集内容がないか確認してください。
+[help refresh summary]
+最新のオンライン情報を取得する
+[help refresh details]
+オンラインサービスから最新のリストをリクエストしてください。部屋や最新の結果が表示されていない場合は、この方法を使用してください。リストが変更されない場合は、接続状況を確認してください。
+[help like summary]
+気に入った地図に印を付けてください
+[help like details]
+アカウントにログインしてコミュニティマップに「いいね！」をしてください。あなたの投票は、他のプレイヤーが人気のマップを見つけるのに役立ちます。もう一度ハートマークを押すと、選択を変更できます。
+[help room kick summary]
+プレイヤーを部屋から退出させる
+[help room kick details]
+ロビーからプレイヤーを削除する前に、座席とプレイヤー名を確認してください。他のプレイヤーと試合を開始する前に、残りのチームと空席を確認してください。
+[help room seat summary]
+この座席のオプションを確認する
+[help room seat details]
+試合中のこの場所の操作方法を開いてください。利用できる操作は、誰がその場所を占拠しているか、またあなたがルームのホストか参加者かによって異なります。
+[help send summary]
+ルームにメッセージを送信してください
+[help send details]
+入力したテキストを投稿して、ルーム内の他のプレイヤーが読めるようにしてください。送信前にメッセージを確認し、プライベートな情報はルームチャットに投稿しないでください。
+[help room leave summary]
+マルチプレイヤールームから退出する
+[help room leave details]
+ゲーム開始前にロビーから退出してください。それでもこのグループでプレイしたい場合は、招待状またはルームの詳細を保存しておくと、後で見つけることができます。
+[help room start summary]
+全員で試合を開始
+[help room start details]
+現在のマップ、チーム、ルールでゲームを開始してください。ボタンが使用できない場合は、ルームの状態を確認し、他のプレイヤーの準備が整うまでお待ちください。
+[help ready summary]
+準備ができたことを知らせてください
+[help ready details]
+準備完了のマークをする前に、座席、チーム、試合ルールを確認してください。変更があった場合は、新しい設定を確認する間、準備完了のマークを解除してください。
+[help find summary]
+相性の良い相手を探す
+[help find details]
+選択したモードの順番待ちリストに登録してください。検索状況を確認し、サービスがあなたに合った相手を見つけたらすぐに応答できるように準備しておいてください。
+[help stop search summary]
+マッチメイキングキューから退出
+[help stop search details]
+このキューでのマッチング検索は終了です。利用可能なゲームモードを確認し、プレイ準備が整ったら再度検索を開始してください。
+[help accept summary]
+提案されたマッチングを受け入れる
+[help accept details]
+応答タイマーが切れる前に、プレイできることを確認してください。必要なプレイヤー全員が参加を承諾すればゲームが開始できますので、全員が応答するまで待機してください。
+[help decline summary]
+提案されたマッチングを拒否する
+[help decline details]
+見つかった試合をプレイできない場合は、こちらを選択してください。他のプレイヤーは、あなたの応答タイマーが終了するのを待たずに次の試合に進むことができます。
+[help destination summary]
+レッスンの目標を見つける
+[help destination details]
+カメラを現在のレッスンでハイライトされている場所に移動してください。マップの別の場所を探索した後、目的地を見失ってしまった場合に使用してください。
+[help hint summary]
+このステップのヒントを表示する
+[help hint details]
+手順がわからない場合は、現在のタスクに関するガイダンスを詳しく読んでください。追加の手順を読んでからマップに戻り、次の操作を試してください。
+[help mission summary]
+選択したキャンペーンミッションを開始する
+[help mission details]
+ミッション名と目標を確認したら、シナリオを開始してください。プレイ終了後はキャンペーン画面に戻り、進行状況を確認したり、利用可能な別のミッションを選択したりできます。
+[help launch summary]
+現在の試合設定を使用する
+[help launch details]
+これらの選択を続行する前に、マップ、プレイヤー、ルールをもう一度確認してください。アクションが無効になっている場合は、どの設定条件が満たされていないかを説明するメッセージを確認してください。
+[help community summary]
+プレイヤーコミュニティを訪れてみましょう
+[help community details]
+コミュニティ情報を開いて、他のプレイヤーを探したり、質問したり、戦略について話し合ったりしましょう。ゲーム外のサービスへのリンクをクリックする前に、リンク先の情報を確認してください。
+[help privacy summary]
+ゲームのプライバシーポリシーをお読みください
+[help privacy details]
+この版のプライバシーポリシーをブラウザで開いてください。オンライン機能や報告オプションを使用する前に、情報の取り扱い方法を確認してください。
+[help setup next summary]
+次のセットアップ手順に進んでください。
+[help setup next details]
+現在の選択内容をそのままにして、試合設定の次のステップに進んでください。前のステップに戻って、選択内容を確認したり変更したりすることもできます。
+[help campaign load summary]
+進行中のキャンペーンを継続する
+[help campaign load details]
+既に開始したキャンペーンを選択すると、完了したミッションを確認したり、次にプレイできるミッションを確認したりできます。キャンペーン画面からミッションを選択してプレイしてください。
+[help editor zones summary]
+選ばれたチームの塗装注文
+[help editor zones details]
+ゲーム開始時にカバーするゾーンを選択し、その範囲を塗りつぶしてください。選択したチームを確認し、障害物の周囲にルートを確保しておきましょう。
+[help editor areas summary]
+シナリオの領域をマークする
+[help editor areas details]
+エリア番号を選択し、地図上にそのエリアを塗りつぶしてください。シナリオイベントを作成する際に識別しやすいように、エリアに分かりやすい名前を付けてください。
+[help editor tools summary]
+編集ツールを選択してください
+[help editor tools details]
+マップを変更するツールを選択し、適用する前にその範囲と選択したチームを確認してください。広範囲にわたる変更を行う前に、コピーを保存してください。
+[help setting buildings.tab.0 summary]
+完成した建物の人員配置を設定する
+[help setting buildings.tab.0 details]
+建設完了後に建物が要求するユニット数を選択してください。建物のレベルを比較して、アップグレード後に労働者を増やすかどうかを決定します。
+[help setting buildings.tab.1 summary]
+新規建設のための人員配置を設定する
+[help setting buildings.tab.1 details]
+新規サイトの構築時に必要な労働者数を指定してください。複数のプロジェクトを同時に開始することが多い場合は、目標人数を少なめに設定してください。
+[help setting buildings.tab.2 summary]
+アップグレードのための人員配置を設定する
+[help setting buildings.tab.2 details]
+既存の建物の改修工事中に、何人の労働者を要請するかを選択してください。工事完了後、完成した建物では別のターゲットを使用できます。
+[help setting buildings.tab.3 summary]
+新しい旗の割り当てを設定する
+[help setting buildings.tab.3 details]
+各旗の開始位置となるユニット数と半径を選択してください。マップ上に旗を配置した後でも、個々の旗を調整できます。
+[help motion summary]
+インターフェースの動きを減らす
+[help motion details]
+アニメーションによる画面遷移やスクロールが不快に感じる場合は、モーション効果を制限してみてください。まずこれを試してみて、その後、指を離したときのリストやマップの動きを調整してください。
+[help setting controls.momentum summary]
+リストのスライド距離を調整します
+[help setting controls.momentum details]
+スワイプ後に長いリストをより遠くまでスクロールするには、勢いを強めに設定してください。より正確なスクロールを行うには勢いを弱め、指を離したときに停止するには勢いをゼロに設定してください。
+[help setting controls.bounce summary]
+リストの端で動きを調整する
+[help setting controls.bounce details]
+リストが末尾からどれだけ移動してから元の位置に戻るかを設定します。動きが気になる場合は値を小さくするか、ゼロに設定するとバウンド動作が無効になります。
+[help setting controls.mapmomentum summary]
+マップのスライド距離を調整する
+[help setting controls.mapmomentum details]
+スワイプ後に大きな距離を移動するには、勢いを強めてください。正確な位置決めをしたい場合は勢いを弱め、指を離したときにカメラを停止させたい場合は、勢いをゼロに設定してください。
+[help setting controls.edgefullscreen summary]
+全画面端でのパン
+[help setting controls.edgefullscreen details]
+画面端にポインターを移動させると、フルスクリーン表示のマップをスクロールできます。操作ボタンに手を伸ばした際に誤って画面が動いてしまう場合は、この機能をオフにしてください。
+[help setting controls.edgewindowed summary]
+窓の端をパンする
+[help setting controls.edgewindowed details]
+マップをスクロールするには、ポインターをゲームウィンドウの端に移動してください。ウィンドウを切り替える際にカメラが意図せず動いてしまう場合は、この機能をオフにしてください。
+[help setting keys.restore summary]
+元のキーボードショートカットを復元する
+[help setting keys.restore details]
+確認画面で、カスタマイズしたショートカットを選択したコントロールのデフォルト設定に置き換えてください。ゲームを編集しているのか、マップエディターを編集しているのかを最初に確認してください。
+[help setting conflict.replace summary]
+これらのキーを使用したショートカットを置き換えます
+[help setting conflict.replace details]
+このキーバインドを保存し、ここにリストされている競合するキーバインドを置き換えてください。どのコマンドに別のショートカットが必要になるかを把握するために、まず影響を受けるアクションを確認してください。
+[help setting binding.advanced summary]
+詳細ショートカットオプションを表示する
+[help setting binding.advanced details]
+キーを押したとき、またはキーを離したときにコマンドを実行するかを選択できます。また、キーシーケンス内の個々のステップを編集することもできます。
+[help setting binding.addkey summary]
+このショートカットシーケンスを拡張します
+[help setting binding.addkey details]
+シーケンスの最後に別のキーを追加します。ショートカットを使用する際は、表示されている順序でキーを押してください。コマンドを短くしたい場合は、余分な手順を削除してください。
+[help setting binding.escape summary]
+このショートカットではEscキーを使用してください
+[help setting binding.escape details]
+現在編集中のキーにEscキーを割り当てます。Escキーを直接押すとエディタが閉じたり、現在のキーキャプチャがキャンセルされてしまう場合に、このボタンを使用してください。
+[help setting binding.save summary]
+このキーボードショートカットを保存する
+[help setting binding.save details]
+選択したコマンドには、ここに表示されているキーシーケンスを使用してください。他のショートカットと競合する場合は、置き換えるかどうかを決定する前に、影響を受けるコマンドを確認してください。
+[help setting binding.delete summary]
+このキーボードショートカットを削除
+[help setting binding.delete details]
+選択したコマンドからこのバインディングを削除します。同じコマンドの他のバインディングは引き続き利用可能です。コントロールリストから後で新しいシーケンスを追加できます。
+[help trigger summary]
+プレスまたはリリースで実行
+[help trigger details]
+このステップでは、キーストロークのどの部分をカウントするかを選択してください。「押す」を選択すると、キーが押された瞬間に反応します。「離す」を選択すると、指を離すまで待機します。
+[help controller summary]
+この植民地を誰が支配するかを選択してください
+[help controller details]
+コロニーに人間、コンピュータ、またはその両方を割り当てるか、コロニーを閉鎖します。共有制御には、マッチ制限内に追加のコントローラを配置するスペースが必要です。
+[help teams summary]
+開始時の同盟を選択する
+[help teams details]
+コロニーを同じチームに配置すると、最初は同盟関係になります。全体のレイアウトを変更した後は、特に複数の対戦相手と協力させたい場合は、チームの人数を確認してください。
+[help ai summary]
+コンピュータープレイヤーを選択してください
+[help ai details]
+このコロニーを支配する戦略を選択してください。選択肢の横にある情報ボタンをクリックすると、コンピュータのプレイ方法や今後の展開を確認できます。
+[help all ai summary]
+コンピュータプレイヤー用の戦略を1つ設定する
+[help all ai details]
+コンピュータ制御で、共有コロニーを含むすべてのアクティブなコロニーの戦略を変更できます。以下の選択肢を使用して、個々のコロニーに異なる戦略を設定することも可能です。
+[help landscape summary]
+風景ジェネレーターを選択してください
+[help landscape details]
+マップの形状を決定する方法を選択してください。地形によって、地形や資源のコントロール方法が異なります。切り替え後にプレビューを確認し、開始位置がどのように変化するかを確認してください。
+[help generator width summary]
+地図の横幅を設定する
+[help generator width details]
+マップの横幅（タイル数）を選択してください。マップが広いほど、コロニーが広がるスペースが広がり、移動距離も長くなります。
+[help generator height summary]
+地図の縦方向のサイズを設定します
+[help generator height details]
+地図の縦の長さ（タイル数）を選択してください。縦の長さと横の長さを比較することで、正方形の地図を作成したり、より長い地図を作成したりできます。
+[help generator teams summary]
+コロニーの数を設定する
+[help generator teams details]
+生成されるマップにいくつのコロニーを配置するかを選択してください。数が多いほど、同じマップ上で各コロニーが配置できるスペースは少なくなります。次のタブでプレイヤーと同盟を割り当ててください。
+[help generator reset summary]
+デフォルトの風景設定に戻す
+[help generator reset details]
+このジェネレーターのパラメーターを初期値に戻します。これは、不適切なマップを生成する組み合わせから復旧し、一度に1つの設定を調整する前に使用します。
+[help generator random summary]
+別の風景構成を試してみてください
+[help generator random details]
+この地形に対して新しいパラメータ値を選択し、結果のプレビューを確認してください。マッチングに結果を使用する前に、マップサイズと開始位置を確認してください。
+[help generator parameter summary]
+生成された風景を調整する
+[help generator parameter details]
+この値を変更すると、選択した地形に基づいた新しいプレビューが生成されます。一度に1つの調整を試して、各コロニー付近の地形と資源を比較してください。
+[help stats overview summary]
+コロニーの状態を一目で確認
+[help stats overview details]
+まず主要指標から始め、次にカテゴリを開いて変化を調べます。指標を選択すると、試合中の経時的な変化を確認できます。
+[help stats colony summary]
+人口とユニットのニーズを調査する
+[help stats colony details]
+生存しているユニットの数、その数の変化速度、食料や治療手段が確保できているかどうかを確認してください。ユニットの詳細を開くと、より詳しい情報を確認できます。
+[help stats economy summary]
+資材と労働者の活動状況を確認する
+[help stats economy details]
+収穫量、配送量、保管量を比較して、供給が不足している箇所を特定しましょう。巣に働き蜂の増員を依頼する前に、働き蜂の活動状況と移動距離を確認してください。
+[help stats military summary]
+戦力と戦闘損失を比較する
+[help stats military details]
+戦闘中の戦士の戦力、防御力、および損害を検証する。損失の発生時期を訓練状況や敵の活動状況と比較し、増援が最も効果的な場所を判断する。
+[help stats world summary]
+資源と領土を調査する
+[help stats world details]
+コロニー周辺やマップ全体で資源の状況を確認しましょう。資源の増加と伐採状況を比較することで、供給源や輸送ルートに変化が生じている箇所を把握できます。
+[help stats engine summary]
+ゲームの動作状況を確認してください
+[help stats engine details]
+試合中にエンジンのパフォーマンスを点検してください。プレイが遅く感じる場合は、シミュレーション速度とゲームが新しいフレームを描画する頻度を比較してください。
+[help stats history summary]
+この指標を時系列で見ていく
+[help stats history details]
+選択した指標のより大きなグラフを開きます。試合を通して傾向を追跡し、変化点を見つけ、その時点をコロニー内の出来事と比較します。
+[help stats breakdown summary]
+ユニット数とスキルを確認する
+[help stats breakdown details]
+内訳を拡大して、空きユニット、緊急ニーズ、トレーニングレベル、未充足の求人などを比較してください。これらの数値を参考に、担当業務を変更するか、トレーニングに投資するかを判断してください。
+[help stats free summary]
+割り当て可能なユニット数を数える
+[help stats free details]
+これらのユニットは新規タスクに利用可能です。ここに表示されている空きワーカー数は、既存のリクエストに必要なワーカーを確保するためのものであり、ゼロを下回ることはありません。
+[help stats seeking summary]
+求職中の労働者数を数える
+[help stats seeking details]
+これは、未処理の依頼に対応できる空き労働者の数を、待機中の仕事の数までカウントしたものです。同じ依頼がまだ残っている場合は、必要なスキルとルートを確認してください。
+[help stats healthy summary]
+緊急の必要性がないユニットを数える
+[help stats healthy details]
+これらの個体は現在、食料も治療も必要としていません。この数を総個体数と比較することで、コロニーのどれだけの個体が通常の作業に集中できるかが分かります。
+[help stats critical summary]
+飢餓寸前のユニット数を数える
+[help stats critical details]
+これらの部隊は食料が危険なほど不足しています。近くの食堂で食事が提供されるかどうか、また、空腹の部隊が食堂にたどり着くための明確な経路があるかどうかを確認してください。
+[help stats skills summary]
+スキルレベル別にユニットを比較する
+[help stats skills details]
+各数値は、表示されている最低レベルから順に、このスキルの各レベルにおけるユニット数をカウントしています。これらの数値を比較して、十分な数のユニットが高度な訓練を受けているかどうかを確認してください。
+[help stats jobs summary]
+必要なスキルレベル別に求人数をカウントする
+[help stats jobs details]
+これらの求人には、指定されたレベルの訓練を受けた人材が必要です。人材が不足しているにもかかわらず求人が埋まらない場合は、お住まいの地域の学校で必要なスキルを教えられるかどうかを確認してください。
+[help stats happiness summary]
+幸福度別にユニットを比較する
+[help stats happiness details]
+これらの数字は、幸福度レベル別にユニットを分類したものです。食事で利用できる果物の種類を確認し、他のコロニーがより良い食料を提供している場合に、変換率がどのように変化するかに注目してください。
+[stat overview summary]
+試合全体を通してコロニーを比較する
+[stat population details]
+コロニーに生存していた人数（労働者、偵察兵、戦士を合わせた人数）を算出します。この合計人数を食料備蓄量や食事提供量と比較し、コロニーが成長を維持できるかどうかを判断します。
+[stat population summary]
+居住ユニットの総数を数える
+[stat births details]
+巣が新しいユニットをどれくらいの速さで生み出しているかを調べます。働きアリ、偵察兵、戦士をそれぞれ分けて表示します。その増加率を死亡数と比較することで、新しい新兵が損失を補っているかどうかを確認できます。
+[stat births summary]
+巣でのユニット生産速度
+[stat deaths details]
+戦闘、飢餓、掃討作戦中の負傷、包囲など、原因を問わず、コロニーがどれだけの速さで部隊を失っているかを把握しましょう。食料の増量や防御力の強化が有効かどうかを判断する前に、死亡原因を確認してください。
+[stat deaths summary]
+ユニットがどれだけ早く倒されるかを追跡する
+[stat net growth details]
+出生数から喪失数を差し引いた数。0より上であれば植民地は成長しており、0より下であれば縮小していた。衰退の時期を戦闘や物資不足の時期と比較することで、その原因を突き止めることができる。
+[stat net growth summary]
+出生数と死亡数を比較する
+[stat death causes details]
+コロニーの部隊が死亡した原因：戦闘、飢餓、資源採掘中の負傷、脱出不能に陥ったこと、その他の原因。戦略を変更する前に、最も大きな原因を探し出しましょう。
+[stat death causes summary]
+部隊が死亡した理由を調べてください
+[stat conversions details]
+他のコロニーから奪取したユニット数から、他のコロニーに奪われたユニット数を差し引いた数。ユニットは、より良い食料を提供してくれるコロニーに移籍する。勢力均衡が急激に変化した場合は、食料の供給状況を確認すること。
+[stat conversions summary]
+獲得した単位と失った単位を比較する
+[stat hunger details]
+部隊は残食量に応じて、ほぼ空っぽの状態から満腹の状態までグループ分けされます。食堂に向かう途中、常に空腹状態にある部隊も存在します。残食量が4分の1以下になっている部隊の勢力拡大に注目してください。
+[stat hunger summary]
+ユニット内の残りの食品を確認してください
+[stat health summary]
+残りの健康状態に基づいてユニットを比較する
+[stat seeking food details]
+宿を探すために作業を中断した部隊。また、健康状態が万全でない部隊は弱体化しているとみなされる。健康状態の持続的な悪化は、長距離の移動や食事不足を意味する可能性がある。
+[stat seeking food summary]
+宿を探しているユニット数を数える
+[stat in care details]
+食堂で食事をしている、あるいは病院で治療を受けているなど、業務を行っていないユニット。人口と比較して、通常の業務から離れていたユニットの数を把握する。
+[stat in care summary]
+食事または治療を受けているユニット数を数える
+[stat wheat harvested details]
+労働者たちが食料生産資源から大量の食料を収穫する。食堂は収穫した食料を食事に加工する。収穫量と提供される食事量を比較することで、備蓄食料が尽きる前に不足を察知できる。
+[stat wheat harvested summary]
+収穫から持ち込まれた食品を追跡する
+[stat wheat stored details]
+コロニーの建物内に保管されている食料は、すぐに提供または使用できる状態にある。人口増加に伴い食料が着実に減少している場合は、収穫と配送ルートを見直す必要があるという警告である。
+[stat wheat stored summary]
+建物内で入手可能な食品を確認してください
+[stat meals details]
+植民地の食堂で、自軍の兵士や他植民地からの訪問者に提供された食事の数。食料備蓄量と比較して、供給が需要に追いついていたかどうかを確認する。
+[stat meals summary]
+食堂で提供される食事の数を数える
+[stat starvation details]
+食料を時間内に見つけられなかったために死亡した部隊。食料備蓄量と移動距離を確認し、空っぽの食堂と、飢えた部隊がたどり着けなかった食堂を区別しましょう。
+[stat starvation summary]
+飢餓による死亡者数を数える
+[stat healing details]
+植民地の病院が負傷した部隊に回復させたヒットポイント。被ダメージと比較することで、病院が植民地にかかる負担をどれだけ軽減できたかがわかる。
+[stat healing summary]
+病院によって回復した健康状態を測定する
+[stat gathered details]
+労働者が収穫したあらゆる資材の山。これを分割して、それぞれの資材を詳しく見てみましょう。これを配送量と比較して、輸送が収穫量に追いついていたかどうかを確認します。
+[stat gathered summary]
+労働者が採取した資材を追跡する
+[stat stored details]
+コロニーの建物内に保管されている資材。分割して各資材を確認してください。建設が停滞しているにもかかわらず在庫が増加している場合は、資材が別の場所に保管されている可能性があります。
+[stat stored summary]
+保管されている資材を確認してください
+[stat spending details]
+納品された資材の行き先：食事、新ユニット、タワー弾薬、新設建造物または改修工事。ある種類の建造物が資材待ちの状態にある場合は、他の用途との競合がないか確認してください。
+[stat spending summary]
+消費された納品物を確認する
+[stat delivered details]
+労働者が建物に運び込んだ荷物の量。これを収穫された資材の量と比較することで、労働者が輸送に追いついていたのか、それともマップを横断して資材を運ぶのに長い時間を費やしていたのかが分かります。
+[stat delivered summary]
+建物に配達された荷物の数を数える
+[stat traded details]
+市場を通じて受け取った物資から、譲渡した物資を差し引いたもの。プラスの収支は、コロニーが送った物資よりも受け取った物資の方が多かったことを意味します。物資の内訳を確認して、何がやり取りされたかを調べてください。
+[stat traded summary]
+市場の輸入と輸出を比較する
+[stat buildings details]
+植民地に完成した建物。建物の種類ごとに分けてみましょう。建設数と損失数を合わせて確認することで、増減の理由を説明できます。
+[stat buildings summary]
+完成した建物を種類別に数える
+[stat construction details]
+完了した建築工事：新築、改修、修繕。修繕や改修は、建物を新たに建てなくてもこの数値を増加させる場合があります。完成した建物の数と比較してください。
+[stat construction summary]
+完了した建築プロジェクトを追跡する
+[stat buildings lost details]
+敵によって破壊された建物、または植民地自身によって取り壊された建物。損失と被った損害、そして新たに建設された建物を比較することで、植民地が攻撃を受けていたのか、それとも再建中だったのかを判断できます。
+[stat buildings lost summary]
+破壊された建物と取り壊された建物の数を数える
+[stat blocked buildings details]
+出入り口が塞がれ、部隊が出入りできない建物。この数が増加した場合は、出入り口周辺に壁、物資、または密集した建設現場がないか確認してください。
+[stat blocked buildings summary]
+入り口が塞がれている建物を探す
+[stat attack details]
+コロニーの戦士たちの総合的な戦闘力を示すスコア：攻撃の威力と速さを評価する。このスコアを戦士の数と比較することで、訓練の効果を判断できる。
+[stat attack summary]
+戦士の総戦力を推定する
+[stat defence details]
+コロニーの防衛塔の総合的な火力を示すスコアです。強力な防衛塔でもコロニーへの接近経路の一部が無防備な場合があるので、地図も確認してください。
+[stat defence summary]
+タワーの総合的な強度を推定する
+[stat hit points details]
+コロニーの全ユニットと建物のヒットポイントを合計した値です。成長によって戦闘中でもこの合計値は上昇する可能性があるため、受けたダメージと比較してください。
+[stat hit points summary]
+コロニー全体の健康状態を測定する
+[stat damage dealt details]
+コロニーが敵のユニットや建物に与えたダメージを表示します。分割して、戦士、魔法、塔を確認できます。各情報源を比較して、戦闘中に最も貢献したものがどれかを確認しましょう。
+[stat damage dealt summary]
+敵に与えたダメージを測定する
+[stat damage taken details]
+敵がコロニーのユニットと建物に与えた損害。戦闘による死亡者数、回復状況、建物の損失状況とタイミングを比較して、どの攻撃が長期的な影響を与えたかを確認してください。
+[stat damage taken summary]
+コロニーが受けた被害を測定する
+[stat damage traded details]
+与えたダメージから受けたダメージを差し引いた値。0より上であれば、コロニーは戦闘に勝利していた。ダメージは戦闘後に修復または回復できるため、損失も確認すること。
+[stat damage traded summary]
+与えたダメージと受けたダメージを比較する
+[stat combat deaths details]
+このコロニーのユニットは敵によって殺されました。分割して、労働者、偵察兵、戦士をそれぞれ表示します。内訳を使用して、戦闘が前線の後方の労働者にまで及んだかどうかを確認できます。
+[stat combat deaths summary]
+戦闘で死亡した部隊数を数える
+[stat accuracy details]
+植民地の塔や偵察兵が発射した砲弾のうち、目標に命中した割合。与えた損害と比較することで、戦闘におけるこれらの命中弾の効果を判断できます。
+[stat accuracy summary]
+遠距離攻撃がどれくらいの頻度で命中するかを確認してください
+[stat training details]
+部隊が学校、兵舎、競馬場、プールなどを訪問し、技能を習得する。これを習得した技能と比較することで、訓練によって植民地の部隊がどれだけ向上したかが分かる。
+[stat training summary]
+研修施設への訪問回数を数える
+[stat skills details]
+コロニーの各部隊が訓練を通じて獲得した技能レベル。出生数と死亡数と比較することで、新兵が訓練済みの部隊を補充するのに十分な速さで経験を積んでいるかどうかを確認できる。
+[stat skills summary]
+獲得したスキルレベルを数える
+[stat growth nearby summary]
+建物の近くの資源増加を測定する
+[stat growth map summary]
+地図全体にわたる資源増加を測定する
+[stat stranded details]
+ユニットは壁で囲まれ、自由に出入りできる場所がありません。カウントが増え始めたら、塞がれた出口や壁で囲まれた空間、そして増え続ける資源を探しましょう。
+[stat stranded summary]
+障害物に閉じ込められたユニットを探す
+[stat cleared details]
+労働者が敷地を整地してスペースを確保する際に、資材を撤去する様子。建設工事の時期と比較することで、労働者が新しい建物のためのスペースを確保したり、障害物を避けて通路を確保したりした時期が分かります。
+[stat cleared summary]
+クリアによって削除されたリソースの数をカウントします
+[stat win probability summary]
+同盟の勝利確率を推定する
+[stat prestige details]
+植民地の威信は、最上位の建物を建設することで獲得できます。威信目標のある試合は、目標達成時に終了します。残りの必要数と、ライバル植民地との差を確認しましょう。
+[stat prestige summary]
+建物が獲得した名声を追跡する
+[stat prestige needed summary]
+勝利するには名声が必要かどうか確認してください
+[stat prestige lead summary]
+最も近いライバルとのプレステージを比較する
+[stat school levels summary]
+トラックスクールの建設と改修
+[stat worker time summary]
+労働者がどのように時間を使っているかを見てみましょう
+[stat idle workers summary]
+労働者が何もせずに過ごす時間を測定する
+[stat work by job summary]
+建物ごとに労働者の割り当てを比較する
+[stat haul distance details]
+収穫労働者が供給先の建物から平均してどれくらいの距離（直線距離で地図上のマス目単位）にいたかを示す。移動距離が長くなるほど、収穫に使える時間が短くなる。
+[stat haul distance summary]
+集会場所までの距離を測定する
+[stat hauling summary]
+配達時間がどこまでかかるか確認する
+[stat eating time summary]
+食事を探すのに費やした作業時間を測定する
+[stat inn distance summary]
+空腹の労働者がどれだけの距離を移動するかを測定する
+[stat warriors summary]
+戦士の数を数え、彼らの位置を特定する
+[stat warrior level summary]
+平均的な戦士の攻撃訓練を比較する
+[stat warrior duties summary]
+どの戦士が利用可能か確認してください
+[stat intruders details]
+コロニーの建物から16マス以内に敵の戦士が何人いたか。コロニー同士が近接している場合は、それぞれが相手の防衛兵の数を数える。攻撃を仕掛ける前に、近隣の領土を確認すること。
+[stat intruders summary]
+自宅近くの敵兵の数を数える
+[stat home defence summary]
+自宅近くの戦士の強さを比較する
+[stat combat death places summary]
+各コロニーに関連する損失箇所を特定する
+[stat ground movement details]
+地上ユニットの速度比を概算で示しています。「水泳2倍」とは、走る速度の2倍の速さで泳ぐことを意味します。飛行ユニットと固定ユニットは除外されます。この情報を使って、水のあるマップでの水泳訓練の効果を判断してください。
+[stat ground movement summary]
+水泳とランニングの速度を比較する
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 地溝の国には短い辺が256マス以上のマップが必要です。
+[settings Tooltips]
+ツールチップ
+[settings Normal]
+通常（1.2秒）
+[settings Delayed]
+遅め（2.5秒）
+[settings Manual only]
+手動のみ
+[library Hold click for more info]
+左クリック長押しで詳細を表示
+[help setting display.tooltips summary]
+ヘルプを表示するタイミングを選択
+[help setting display.tooltips details]
+左クリック長押しで詳細を表示 (F1)

@@ -1,3 +1,4 @@
+#include "ui/Help.h"
 #include "PortalPolicy.h"
 #include "ui/ApiErrorText.h"
 #include "ui/LibraryText.h"
@@ -631,7 +632,8 @@ Element OnlineMapsScreen::detailPanel(const Presentation &p, bool phone)
 	like.icon = uiIcon(UIIcon::Heart);
 	like.selected = detail && detail->liked;
 	like.enabled = data.signedIn && !data.guest;
-	like.tooltip = data.guest ? tr("[maps like needs account]") : std::string();
+	Glob2UI::setHelp(like, "like");
+	if (data.guest) like.disabledReason = tr("[maps like needs account]");
 	ButtonOptions page;
 	page.icon = uiIcon(UIIcon::ExternalLink);
 	ButtonOptions report;

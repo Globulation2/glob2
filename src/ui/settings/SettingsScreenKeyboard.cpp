@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "ui/Help.h"
 #include "app/ClientFeatures.h"
 #include <BuildFeatures.h>
 // Copyright (C) 2007-2026 Bradley Arsenault
@@ -171,8 +172,10 @@ void SettingsScreen::buildModal()
     for(size_t i=0;i<bindingKeys.size();++i){
         const std::string label=tr("Key")+" "+std::to_string(i+1)+": "+(bindingKeys[i].getKey()=="no key"?tr("Unbound"):bindingKeys[i].getTranslated());
         button("binding.key."+std::to_string(i),label,[this,i]{captureKey=int(i);},captureKey==int(i));
+        form.back().tooltip=Glob2UI::tooltip("binding");
         if(bindingAdvanced){
             choice("binding.trigger."+std::to_string(i),"Trigger","",!bindingKeys[i].getPressed(),{tr("Press"),tr("Release")},[this,i](int v){bindingKeys[i]=KeyPress(bindingKeys[i],!v);});
+            form.back().tooltip=Glob2UI::tooltip("trigger");
             button("binding.remove."+std::to_string(i),tr("Remove key"),[this,i]{bindingKeys.erase(bindingKeys.begin()+i);captureKey=-1;});
         }
     }

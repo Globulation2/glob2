@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 glob2 contributors
+#include "ui/Help.h"
 #include "ui/LibraryText.h"
 #include "AgeGate.h"
 #include "RoomScreen.h"
@@ -602,8 +603,8 @@ Element RoomScreen::seatControls(const RoomBackend::Slot &slot, const Presentati
 	if (room->canKick(slot))
 	{
 		ButtonOptions kick;
-		kick.tooltip = tr("[room remove from room]");
-		kick.accessibleLabel = kick.tooltip;
+		kick.accessibleLabel = tr("[room remove from room]");
+		Glob2UI::setHelp(kick, "room kick");
 		kick.icon = uiIcon(UIIcon::Close);
 		controls.push_back(width(p.pt(p.touch ? 48 : 34), button(id + "/kick", "", [this, index] { room->kick(index); }, kick)));
 	}
@@ -721,7 +722,7 @@ Element RoomScreen::seats(const Presentation &p, bool phone)
 			ButtonOptions more;
 			more.icon = uiIcon(UIIcon::More);
 			more.accessibleLabel = tr("[room seat options]");
-			more.tooltip = more.accessibleLabel;
+			Glob2UI::setHelp(more, "room seat");
 			std::vector<Element> line{number, expanded(who)};
 			const bool editable = room->canSetOccupant(slot) || room->canChangeTeam(slot) || room->canKick(slot) || room->canTakeSeat(slot);
 			// The seat's action (Take seat, Add AI) goes on its own line under the seat,
@@ -923,7 +924,7 @@ Element RoomScreen::manualCopyCard(const Presentation &p)
 	ButtonOptions close;
 	close.icon = uiIcon(UIIcon::Close);
 	close.accessibleLabel = tr("[room copy by hand close]");
-	close.tooltip = close.accessibleLabel;
+	Glob2UI::setHelp(close, "close");
 	std::vector<Element> parts{
 		row({expanded(label(tr("[room copy by hand]"), {FontRole::Body})),
 			 width(p.pt(p.touch ? 48 : 34), button("invite/manual/close", "", [this] { manualCopy.clear(); invalidate(); }, close))},
@@ -952,7 +953,7 @@ Element RoomScreen::chatPanel(const Presentation &p, bool phone)
 	ButtonOptions send;
 	send.icon = uiIcon(UIIcon::Send);
 	send.accessibleLabel = tr("[room send]");
-	send.tooltip = send.accessibleLabel;
+	Glob2UI::setHelp(send, "send");
 	auto input = row({expanded(textField("chat/input", chatDraft, [this](const std::string &v) { chatDraft = v; }, chatOptions)),
 					  width(p.pt(p.touch ? 48 : 34), button("chat/send", "", [this] { sendChat(chatDraft); }, send))},
 					 {p.pt(6), CrossAlign::Center});
@@ -971,8 +972,8 @@ Element RoomScreen::primaryActions(const Presentation &p, bool phone)
 	{
 		leaveOptions.icon = uiIcon(UIIcon::Leave);
 		leaveOptions.accessibleLabel = tr("[room leave]");
-		leaveOptions.tooltip = leaveOptions.accessibleLabel;
 	}
+	Glob2UI::setHelp(leaveOptions, "room leave");
 	auto leaveButton = phone ? width(p.pt(52), button("cancel", "", [this] { leave(); }, leaveOptions))
 							 : button("cancel", tr("[room leave]"), [this] { leave(); }, leaveOptions);
 	ButtonOptions primary;
@@ -981,6 +982,7 @@ Element RoomScreen::primaryActions(const Presentation &p, bool phone)
 	Element main;
 	if (host)
 	{
+		Glob2UI::setHelp(primary, "room start");
 		primary.enabled = room->canStart();
 		primary.icon = uiIcon(UIIcon::Start);
 		main = button(primary.enabled ? "start" : "start/waiting", tr("[Start]"), [this] { room->start(); invalidate(); }, primary);
@@ -989,13 +991,14 @@ Element RoomScreen::primaryActions(const Presentation &p, bool phone)
 	else
 	{
 		// The tick is the icon; the label stays the plain word (no "✓ ✓ Ready").
+		Glob2UI::setHelp(primary, "ready");
 		primary.selected = room->localReady();
 		primary.icon = room->localReady() ? uiIcon(UIIcon::Check) : IconRef();
 		const std::string blocker = room->readyBlocker();
 		primary.enabled = room->lobbyReady() && !room->starting() && blocker.empty();
 		if (!blocker.empty())
 		{
-			primary.tooltip = blocker;
+			primary.disabledReason = blocker;
 			primary.accessibleLabel = tr("[room ready?]") + ". " + blocker;
 		}
 		main = button(blocker.empty() ? "ready" : "ready/blocked", tr("[room ready?]"), [this] { room->setReady(!room->localReady()); invalidate(); }, primary);

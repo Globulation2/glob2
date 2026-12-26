@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "ui/Help.h"
 #include "ui/FrontendUI.h"
 #include "ui/ThemeCatalog.h"
 #include "GlobalContainer.h"
@@ -85,7 +86,7 @@ Element compactButton(const std::string &key, const std::string &label, UIIcon i
 	options.iconSize = 24;
 	options.minHeight = std::max(48.0, options.minHeight);
 	options.accessibleLabel = label;
-	options.tooltip = label;
+	if (options.tooltip.empty()) options.tooltip = label;
 	if (!options.icon->available())
 		return button(key, label, std::move(action), options);
 	return width(p.pt(48), button(key, "", std::move(action), options));
@@ -188,6 +189,7 @@ namespace
 Element actionButton(const MenuAction &action, bool large)
 {
 	ButtonOptions options;
+	if (!action.helpTopic.empty()) setHelp(options, action.helpTopic);
 	options.primary = action.primary;
 	options.shortcut = action.shortcut;
 	options.enabled = action.enabled;
@@ -224,6 +226,7 @@ Element menu(const std::string &titleText, std::vector<MenuAction> items, const 
 		for (const auto &item : items)
 		{
 			ButtonOptions options;
+			if (!item.helpTopic.empty()) setHelp(options, item.helpTopic);
 			options.shortcut = item.shortcut;
 			options.enabled = item.enabled;
 			options.minHeight = 36;
@@ -272,6 +275,7 @@ Element actions(std::vector<MenuAction> items, const Presentation &p)
 		{
 			ButtonOptions options;
 			options.primary = item.primary;
+			if (!item.helpTopic.empty()) setHelp(options, item.helpTopic);
 			options.shortcut = item.shortcut;
 			options.enabled = item.enabled;
 			options.icon = item.icon;

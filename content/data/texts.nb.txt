@@ -7380,5 +7380,1285 @@ Riftlandet
 Platestørrelse
 [Glacier width]
 Isbreens bredde
+[library More info]
+Mer informasjon
+[library Selected unit]
+Valgt enhet
+[help building inn summary]
+Gi sultne enheter mat på vertshuset
+[help building inn details]
+Arbeidere bringer hvete hit for å lage mat. Bygg vertshus i nærheten av travle arbeidsplasser slik at sultne enheter bruker mindre tid på å gå. Hvis vertshuset forblir tomt, sjekk arbeiderne og hveten i nærheten.
+[help building swarm summary]
+Lag nye enheter i svermen
+[help building swarm details]
+Arbeiderne bringer mat til svermen for å fostre opp nye arbeidere, utforskere og krigere. Juster produksjonsforholdet for å prioritere én type enhet. Sett av nok hvete til vertshusene etter hvert som kolonien vokser.
+[help building hospital summary]
+Helbrede sårede enheter på et sykehus
+[help building hospital details]
+Skadede enheter reiser hit for å komme seg før de vender tilbake til tjeneste. Plasser sykehus innen rekkevidde av kamper og hold inngangene deres frie slik at sårede krigere kan komme seg inn.
+[help building racetrack summary]
+Tren enheter til å kjøre raskere
+[help building racetrack details]
+Enheter trener her for å bevege seg raskere over land. Raskere arbeidere bruker mindre tid på å bære forsyninger over kartet, spesielt når ressursene er langt fra bygningene som trenger dem.
+[help building swimmingpool summary]
+Lær enheter å svømme
+[help building swimmingpool details]
+Bakkeenheter trener her for å krysse vann. Bedre svømming åpner ruter til øyer og fjerne ressurser. Sørg for at enhetene dine kan nå bassenget fra land for å starte treningen.
+[help building barracks summary]
+Tren krigere til kamp
+[help building barracks details]
+Krigere besøker brakkene for å forbedre kampferdighetene sine. Trening tar dem midlertidig bort fra fronten, så gi nye rekrutter tid til å trene før du sender dem ut i kamp.
+[help building school summary]
+Tren opp arbeidere til å bygge og oppgradere
+[help building school details]
+Arbeidere studerer her for å forbedre sine byggeferdigheter. Hvis en oppgradering har materialer, men ingen kvalifiserte arbeidere, sjekk nivået på skolen din og gi arbeiderne tid til å trene.
+[help building defencetower summary]
+Skyt på fiender i nærheten
+[help building defencetower details]
+Et tårn angriper fiendtlige enheter og bygninger innen rekkevidde. Plasser det der fiender nærmer seg kolonien din, og hold arbeidere tilgjengelige for å fylle på ammunisjonen under en kamp.
+[help building explorationflag summary]
+Send oppdagelsesreisende for å speide et område
+[help building explorationflag details]
+Plasser dette flagget der du trenger sikt. Angi hvor mange oppdagelsesreisende som skal tiltrekkes og hvor langt de kan bevege seg. Kravet om at bakkeangrep begrenser hvilke oppdagelsesreisende som kan svare.
+[help building warflag summary]
+Samle krigere rundt et flagg
+[help building warflag details]
+Plasser et krigsflagg i nærheten av en truet bygning eller en fiendtlig posisjon. Velg hvor mange krigere du vil tiltrekke deg, og juster deretter radiusen for å konsentrere dem eller dekke mer terreng.
+[help building clearingflag summary]
+Fjern valgte ressurser rundt et flagg
+[help building clearingflag details]
+Velg hvilke ressurser arbeiderne skal fjerne innenfor flaggets radius. Bruk en liten radius i nærheten av verdifulle forsyninger, slik at arbeiderne rydder byggeplassen mens ressursene i nærheten forblir intakte.
+[help building stonewall summary]
+Blokker bakkeruter med murer
+[help building stonewall details]
+Bygg en mur for å omdirigere bakkeenheter eller snevre inn en vei til kolonien din. Lag åpninger til dine egne arbeidere og sjekk at innganger til bygninger i nærheten forblir tilgjengelige.
+[help building market summary]
+Utveksle varer med andre kolonier
+[help building market details]
+Markeder lar kolonier bytte frukt. Sjekk hva kolonien din har tilgjengelig og hva den trenger før du handler. Materialene et marked kan håndtere avhenger av kampreglene.
+[help unit worker summary]
+Samle forsyninger og konstruer bygninger
+[help unit worker details]
+Arbeidere velger jobber fra byggeforespørsler og flagg. Hvis en jobb venter, sjekk ruten, nødvendige ferdigheter og konkurrerende oppgaver før du ber svermen om flere arbeidere.
+[help unit warrior summary]
+Forsvar territorium og angrip fiender
+[help unit warrior details]
+Krigere kjemper mot fiender i nærheten og reagerer på krigsflagg. Sjekk angrepstrening og helse før du sender dem ut. Skadede krigere kan forlate fronten for å søke behandling.
+[help unit explorer summary]
+Speiderterreng fra luften
+[help unit explorer details]
+Utforskere flyr over hindringer for å avdekke kartet. Plasser et utforskningsflagg for å holde dem i nærheten av et bestemt område. Sjekk evnene deres før du ber om oppdagere med bakkeangrep.
+[help unit summary]
+Inspiser en enhets nåværende aktivitet
+[help unit details]
+Sjekk enhetens helse, mat og nåværende oppgave for å se hvorfor den sluttet å jobbe. Enheter velger sine egne oppgaver som svar på bygningsforespørsler og flagg.
+[help resources summary]
+Sjekk den gjenværende lokale forsyningen
+[help resources details]
+Hvert materiale viser hvor mye som er igjen og hvor mye flisen kan romme. Et uendelighetstegn betyr at samling ikke tømmer den. Sjekk forsyninger i nærheten før du utvider produksjonen.
+[help counter worker-count summary]
+Arbeiderbalanse og totalt antall arbeidere
+[help counter worker-count details]
+Det første tallet er ledige arbeidere minus arbeidere som fortsatt trengs. Et negativt tall betyr at jobber venter. Det andre tallet teller alle dine levende arbeidere.
+[help counter explorer-count summary]
+Ledige utforskere og totalt antall
+[help counter explorer-count details]
+Det første tallet teller tilgjengelige utforskere. Det andre inkluderer utforskere som allerede er tildelt. Hvis ingen er ledige, reduser forespørsler ved andre flagg eller øk utforskerproduksjonen ved en sverm.
+[help counter warrior-count summary]
+Ledige krigere og totalt antall
+[help counter warrior-count details]
+Det første tallet teller tilgjengelige krigere. Det andre teller alle levende krigere. Sjekk eksisterende krigsflagg og skadde enheter før du ber om forsterkninger til en ny front.
+[help counter prestige summary]
+Spor prestisje fra avanserte bygninger
+[help counter prestige details]
+Dine mest avanserte bygninger gir prestisje. I en kamp med et prestisjemål, sammenlign poengsummen din med de andre koloniene og sjekk det gjenværende kravet i Statistikk.
+[help counter win-chance summary]
+Estimer vinnersjansene dine
+[help counter win-chance details]
+Denne prosentandelen estimerer det sannsynlige utfallet fra registrert kampstatistikk. Modellen kan ikke se planene dine eller alle taktiske fordeler. Se hvordan estimatet endres etter hvert som kampen utvikler seg.
+[help counter converted-in summary]
+Tell enheter som blir med i kolonien din
+[help counter converted-in details]
+Disse enhetene byttet troskap til kolonien din. Bedre måltider kan tiltrekke seg enheter fra andre kolonier. Sammenlign dette antallet med avganger for å se om konverteringer øker befolkningen din.
+[help counter converted-out summary]
+Tell enheter som forlater kolonien din
+[help counter converted-out details]
+Disse enhetene byttet til en annen koloni. Hvis avgangene fortsetter å øke, sjekk om vertshusene dine har mat, om enhetene kan nå dem og hvilken frukt andre kolonier tilbyr.
+[help counter converted-pair summary]
+Sammenlign opptjente og tapte enheter
+[help counter converted-pair details]
+De to tellingene viser enheter som blir med og forlater gjennom konvertering. Bedre måltider kan overtale enheter til å bytte side. Sjekk vertshusene og fruktforsyningen din hvis avgangene overstiger ankomstene.
+[help counter rate summary]
+Sjekk simuleringstrinn per sekund
+[help counter rate details]
+Dette viser hvor mange trinn spillet behandler hvert sekund. Hvis hastigheten synker, går enheter og konstruksjon saktere, selv når skjermen fortsatt ser jevn ut.
+[help counter population summary]
+Tell alle boenheter
+[help counter population details]
+Denne totalen inkluderer arbeidere, krigere og oppdagelsesreisende. Sammenlign den med antallet som søker mat for å se om vertshusene dine kan holde tritt med en voksende koloni.
+[help counter buildings summary]
+Tell bygninger i kolonien din
+[help counter buildings details]
+Bruk denne totalen til å spore størrelsen på bosetningen din. Åpne Statistikk for en oversikt etter bygningstype og for å se hvordan bygging og tap endret den.
+[help counter food summary]
+Sammenlign matlagre med kapasitet
+[help counter food details]
+Det første tallet viser lagret mat, og det andre viser hvor mye som passer. Hvis lagrene holder seg lave mens enhetene sulter, sjekk hveteforsyninger og leveringsruter.
+[help counter hungry summary]
+Tell enheter som trenger mat
+[help counter hungry details]
+Sultne enheter forlater oppgavene sine for å finne mat. Hvis dette antallet holder seg høyt, sjekk om vertshusene dine er tilgjengelige, har plass og mottar nok hvete.
+[help counter hurt summary]
+Tell enheter som trenger behandling
+[help counter hurt details]
+Sårede enheter kan forlate oppgavene sine for å komme seg. Et stigende antall under kamp er en grunn til å sjekke sykehuskapasiteten og ruten tilbake fra fronten.
+[help counter attack summary]
+Estimer krigernes kampkraft
+[help counter attack details]
+Denne poengsummen kombinerer hvor hardt og hvor raskt krigerne dine slår til. Sammenlign den med krigertallene for å se hvordan trening bidrar til koloniens kampstyrke.
+[help counter defence summary]
+Estimer tårnenes ildkraft
+[help counter defence details]
+Denne poengsummen kombinerer ildkraften til forsvarstårnene dine. Sjekk også posisjonene og ammunisjonen deres, siden selv sterke tårn bare kan beskytte mål innenfor rekkevidde.
+[help speed summary]
+Endre simuleringshastigheten
+[help speed details]
+Velg hvor raskt kampen skal gå. Senk farten for å legge inn flere ordrer under en kamp, eller øk farten mens arbeiderne bygger. Høyere hastigheter gir mindre tid til å reagere.
+[help menu summary]
+Åpne kampmenyen
+[help menu details]
+Gå tilbake til spilling, endre innstillinger eller avslutt kampen herfra. Tilgjengelige alternativer avhenger av om du spiller lokalt, spiller på nett eller ser på en reprise.
+[help objectives summary]
+Sjekk scenariomålene
+[help objectives details]
+Gjennomgå hva scenariet ber deg om å oppnå. Hvis neste trinn er uklart, sammenlign målene med de siste instruksjonene og sjekk hvilke mål som ikke er fullført.
+[help alliance summary]
+Gjennomgå allierte og delt informasjon
+[help alliance details]
+Sjekk forholdet ditt til andre lag og hvilken informasjon du deler. Gjennomgå visjons- og chat-innstillinger før du koordinerer et angrep eller deler detaljer om kolonien din.
+[help buildings summary]
+Velg en bygning å plassere
+[help buildings details]
+Velg en bygning, og velg deretter et ledig sted på kartet. Sjekk ressurser i nærheten og lag en rute slik at arbeiderne kan komme seg til stedet med materialer.
+[help flags summary]
+Direkte enheter og markeringsområder
+[help flags details]
+Plasser flagg for å tegne enheter til et sted eller male områder for å veilede deres oppførsel. Velg et eksisterende flagg for å endre tildelinger og rekkevidde.
+[help statistics summary]
+Sammenlign kolonistatistikk over tid
+[help statistics details]
+Velg et mål for å se hvordan kolonien din har endret seg. Sammenlign relaterte trender, som befolkning og matforsyning, for å finne ut når en mangel startet.
+[help graphs summary]
+Se trender og kartoverlegg
+[help graphs details]
+Inspiser hvordan kolonien har det og slå på et kartoverlegg for å finne problemer. Bruk for eksempel sultoverlegget til å finne enheter langt fra mat.
+[help tools summary]
+Åpne kartverktøy og statistikk
+[help tools details]
+Velg et overlegg for å fremheve problemer, inspisere kolonistatistikk eller se gjennom meldinger. Hold minikartet nede for å forstørre det når du trenger et bredere bilde av handlingen.
+[help event summary]
+Finn denne hendelsen på kartet
+[help event details]
+Velg et varsel for å flytte kameraet til hendelsens plassering. Gjentatte hendelser kan vises sammen, så sjekk antallet når flere varsler kommer samtidig.
+[help minimap summary]
+Flytt kameraet over kartet
+[help minimap details]
+Velg et sted på minikartet for å se der. Bruk oversikten til å hoppe mellom kolonien din og fjerne enheter uten å dra over hele kartet.
+[help zoom summary]
+Endre kartmålestokken
+[help zoom details]
+Zoom ut for å følge bevegelser på tvers av flere fronter. Zoom inn for å inspisere en fullsatt bygningsinngang eller plasser et flagg nøyaktig blant enheter og ressurser i nærheten.
+[help fit summary]
+Veksle mellom oversikt og faktisk størrelse
+[help fit details]
+Tilpass hele kartet til den tilgjengelige plassen for å se fjerne kolonier samlet. Bytt tilbake til normal skala for å inspisere individuelle bygninger og enheter.
+[help workers summary]
+Angi ønsket antall enheter
+[help workers details]
+Juster hvor mange enheter som skal fungere her. Det tildelte antallet kan være lavere når enhetene er opptatt, på reise eller utilgjengelige. Reduser målet for å frigjøre enheter til andre jobber.
+[help priority summary]
+Velg hvilke jobber som får arbeidere først
+[help priority details]
+Høyere prioritet gir denne bygningen fortrinnsrett når flere jobber konkurrerer om arbeidere. Øk den for hasteforsyninger eller bygging, og senk den deretter når mangelen er over.
+[help range summary]
+Angi flaggets arbeidsradius
+[help range details]
+Radiusen begrenser hvor langt tildelte enheter kan bevege seg fra flagget. Gjør den smalere for å konsentrere arbeidet rundt ett sted, eller utvid den for å dekke mål i nærheten.
+[help production summary]
+Juster blandingen av nye enheter
+[help production details]
+Hvert tall er en andel av svermens produksjon. Å gi arbeidere dobbelt så mye vekt som krigere favoriserer to arbeidere for hver kriger. Sett en andel til null for å ekskludere den typen.
+[help clear summary]
+Velg hvilke ressurser som skal fjernes
+[help clear details]
+Arbeidere som er tildelt dette flagget fjerner de valgte materialene innenfor radiusen. La verdifulle materialer være ukrysset hvis du bare trenger å fjerne én type hindring.
+[help level summary]
+Krev et minimumsnivå for opplæring
+[help level details]
+Bare enheter med minst så mye trening kan svare på flagget. Reduser kravet hvis for få kvalifiserer, eller tren flere enheter før du hever det.
+[help bombing summary]
+Velg hvilke utforskere som kan svare
+[help bombing details]
+Tillat enhver oppdagelsesreisende for speiding, eller krev oppdagelsesreisende som er i stand til å angripe bakkemål. Hvis flagget ikke tiltrekker seg noen, sjekk om noen tilgjengelige oppdagelsesreisende oppfyller kravet.
+[help construction summary]
+Administrer reparasjoner og oppgraderinger
+[help construction details]
+Reparer skader eller forbedrer en bygning når handlingen er tilgjengelig. Sjekk omkringliggende plass, arbeidernes ferdigheter og forsyninger hvis arbeidet stopper opp. En avlysning avslutter det nåværende prosjektet.
+[help destroy summary]
+Administrer fjerning av denne strukturen
+[help destroy details]
+Riving fjerner denne bygningen eller flagget og frigjør de tildelte enhetene. Sjekk først hva som er avhengig av den. Mens fjerningen venter, stopper avbrytingshandlingen rivingen.
+[help cancel summary]
+Avbryt den ventende handlingen
+[help cancel details]
+Forkast dette ventende valget og gå tilbake til de forrige kontrollene. Du kan se gjennom kartet eller justere planen din før du starter den samme handlingen på nytt.
+[help confirm summary]
+Plasser forhåndsvisningen på kartet
+[help confirm details]
+Sjekk forhåndsvisningens posisjon og fotavtrykk før du bekrefter. Hvis plasseringen er blokkert, flytt den til fritt terreng og la det være plass til at enhetene kan nærme seg.
+[help placement summary]
+Velg hvor du skal bygge
+[help placement details]
+Flytt forhåndsvisningen over åpent terreng for å sjekke hvor strukturen passer. Legg igjen ruter til ressurser og nærliggende bygninger før du bestemmer deg for stedet.
+[help zone 0 summary]
+Marker bakkeenheter bør unngå
+[help zone 0 details]
+Mal forbudt område over en farlig rute eller et område du vil holde fritt. Lag en vei rundt det slik at arbeiderne fortsatt kan nå forsyninger.
+[help zone 1 summary]
+Merk territorium som krigere kan vokte
+[help zone 1 details]
+Mal innfartsårene du vil at krigere skal beskytte. Start med innganger og trafikkerte ruter i nærheten av kolonien din, og juster deretter området etter hvert som bosetningen vokser.
+[help zone 2 summary]
+Merk ressurser for rydding
+[help zone 2 details]
+Mal over ressurser som blokkerer en sti eller byggeplass. Arbeidere rydder det markerte området, så hold penselen unna forsyninger du vil bevare.
+[help zone 3 summary]
+Merke grunnlaget for jordbruk
+[help zone 3 details]
+Mal området der du vil at arbeiderne skal drive jordbruk. Hold det i nærheten av kolonien og la det være frie ruter til nabobygninger slik at arbeiderne kan nå det.
+[help brush summary]
+Juster hvordan du maler territorium
+[help brush details]
+Velg en penselstørrelse og mal eller visk ut merker ved å dra over kartet. Bruk en liten pensel i nærheten av innganger for å holde viktige ruter åpne.
+[help pan summary]
+Flytt kartet mens du maler
+[help pan details]
+Slå på panoreringsmodus for å dra kartet uten å endre det markerte området. Slå den av igjen når neste del av grensen er i sikte.
+[help undo summary]
+Reverser det siste penselstrøket
+[help undo details]
+Angre det siste strøket hvis det krysset en grense eller dekket for mye terreng. Prøv en mindre pensel når du maler på nytt nær bygninger eller stier.
+[help done summary]
+Fullfør merkingen av dette området
+[help done details]
+La penselen ligge og gå tilbake til paletten. Merkene du malte forblir på kartet. Velg områdeverktøyet på nytt for å utvide eller viske dem ut.
+[help normal summary]
+Skjul det aktive kartoverlegget
+[help normal details]
+Gå tilbake til de vanlige kartfargene etter å ha sjekket et problem. Å skjule overlegget holder ordrene dine på plass og gjør terreng- og enhetsfarger lettere å se.
+[help starving summary]
+Finn sultne enheter på kartet
+[help starving details]
+Se etter klynger av sultne enheter. Hvis det samme området forblir markert, sjekk ruter til nærmeste vertshus, maten de har på lager og tilgjengelig plass.
+[help damaged summary]
+Finn skadde enheter på kartet
+[help damaged details]
+Se etter grupper av skadde enheter rundt en kamp. Sjekk om de kan nå et sykehus og om det er behov for mer behandlingskapasitet i nærheten av den delen av kartet.
+[help defense summary]
+Inspiser lokal defensiv dekning
+[help defense details]
+Marker forsvarte områder for å se etter hull rundt kolonien din. Sammenlign dekningen med stier fiender kan ta før du bestemmer deg for hvor du skal bygge et nytt tårn.
+[help fertility summary]
+Finn fruktbar jord på kartet
+[help fertility details]
+Bruk skyggeleggingen til å sammenligne vekstforholdene på kartet. Sjekk ressurser i nærheten og avstanden arbeiderne må reise før de bestemmer seg for hvor kolonien skal utvides.
+[help bars summary]
+Vis helse- og matreserver
+[help bars details]
+Vis frem søyler ved siden av enheter for å se skader og sult mens du følger handlingen. Skjul dem igjen når tettbygde grupper gjør det vanskelig å se det underliggende terrenget.
+[help history summary]
+Les tidligere kampmeldinger
+[help history details]
+Se gjennom chat- og spillvarsler du gikk glipp av mens du lette andre steder. Sjekk de nyeste oppføringene for forespørsler fra allierte eller varsler om hendelser i kolonien din.
+[help mark summary]
+Pek ut et sted til allierte
+[help mark details]
+Velg et sted på kartet for å gjøre dine alliertes oppmerksomhet oppmerksom. Bruk chat for å forklare om du trenger forsterkninger eller har oppdaget en trussel.
+[help chat summary]
+Skriv en melding til andre spillere
+[help chat details]
+Åpne meldingsfeltet for å koordinere med andre spillere. Sjekk hvem som kan motta meldingene dine før du deler et samlingspunkt eller detaljer om kolonien din.
+[help replay play summary]
+Gjenoppta normal avspilling
+[help replay play details]
+Fortsett å se den innspilte kampen i normal hastighet. Følg handlingen mens den skjedde, og sett på nytt på pause når du vil undersøke en bestemt avgjørelse.
+[help replay pause summary]
+Sett den innspilte kampen på pause
+[help replay pause details]
+Stopp avspillingen i øyeblikket slik at du kan sjekke posisjoner eller sammenligne lag. Bruk Spill av når du er klar til å følge med på handlingen igjen.
+[help replay fast-forward summary]
+Se reprisen raskere
+[help replay fast-forward details]
+Spol raskt gjennom stille deler av opptaket for å komme til en kamp eller utvidelse. Gå tilbake til normal avspilling når du vil følge individuelle bevegelser nøye.
+[help progress summary]
+Sjekk fremgangen gjennom reprisen
+[help progress details]
+Sammenlign gjeldende posisjon med lengden på opptaket. Bruk avspillingskontrollene til å senke farten ved viktige hendelser eller gå raskere gjennom stille perioder.
+[help spectator summary]
+Velg hva du vil se
+[help spectator details]
+Velg et lag du vil følge og bestem hvilke deler av kartet som skal vises. Endre synligheten til flagg og områder for å inspisere ordrene bak enhetsbevegelser.
+[help spectator fog summary]
+Vis grensene for synet
+[help spectator fog details]
+Slå på tåke for å se hvor det valgte laget mangler informasjon. Slå den av for et bredere bilde av fiendens bevegelser og trusler utenfor lagets synsvidde.
+[help spectator vision summary]
+Kombiner teamenes synsfelt
+[help spectator vision details]
+Vis hva alle lagene kan se sammen. Bytt tilbake til ett enkelt lag for å sjekke hva de visste når enhetene deres beveget seg eller en motstander nærmet seg.
+[help spectator areas summary]
+Vis markerte områder på kartet
+[help spectator areas details]
+Avslør malte ordrer for å forstå hvorfor enheter unngår bestemte ruter eller konsentrerer seg om å rydde og vokte et område. Skjul merkene for uhindret utsikt.
+[help spectator flags summary]
+Vis flagg på kartet
+[help spectator flags details]
+Vis flagg for å se hvor lagene styrte enhetene sine. Skjul dem igjen for å følge bevegelsen gjennom en overfylt del av kartet uten å dekke terrenget.
+[help team summary]
+Følg dette teamets perspektiv
+[help team details]
+Velg kolonien du vil inspisere informasjonen om. Med tåke aktivert og kombinert syn av, kan du følge kampen ved hjelp av lagets synsfelt.
+[help message summary]
+Utvid eller brett scenarioinstruksjoner
+[help message details]
+Åpne hele meldingen for å se gjennom de gjeldende instruksjonene. Brett den bort når du trenger mer plass til å se kartet mens du utfører oppgaven.
+[help continue summary]
+Gå forbi disse instruksjonene
+[help continue details]
+Les ferdig den nåværende meldingen før du fortsetter. Scenariet kan gå videre når du har bekreftet det, så ta deg et øyeblikk til å sjekke eventuelle steder eller mål som nevnes.
+[help close summary]
+Lukk dette panelet
+[help close details]
+Gå tilbake til kartet etter å ha gjennomgått informasjonen her. Hvis du lukker panelet, forblir eksisterende ordrer på plass, slik at enhetene kan fortsette med oppgavene du tildelte.
+[help custom summary]
+Sett opp en tilpasset match
+[help custom details]
+Velg et kart, legg til motstandere og juster reglene før spillet begynner. Start med et lite kart og én motstander for å prøve en ny strategi.
+[help campaign summary]
+Spill en serie med oppdrag
+[help campaign details]
+Velg en kampanje og åpne et tilgjengelig oppdrag for å se målene. Gå tilbake hit etter en seier for å sjekke fremgangen din og velge neste utfordring.
+[help load summary]
+Gjenoppta et lagret spill
+[help load details]
+Velg et lagret treff for å fortsette fra det øyeblikket det ble registrert. Sjekk kartet og lagre navnet før du laster inn, slik at du kommer tilbake til den tiltenkte kolonien.
+[help tutorial summary]
+Lær å styre en koloni
+[help tutorial details]
+Jobb deg gjennom veiledede leksjoner om bygging, mating av enheter og å gi ordre. Følg det nåværende målet på kartet og bruk leksjonshintene når du står fast.
+[help online summary]
+Spill over internett
+[help online details]
+Åpne nettlobbyen for å finne andre spillere og bli med i en kamp. Sjekk kartet, lagene og kampreglene i rommet før du markerer deg klar.
+[help lan summary]
+Spill på et lokalt nettverk
+[help lan details]
+Vær vert for en kamp eller bli med i en på samme lokale nettverk. Hvis en venns spill ikke vises, må du sjekke at begge enhetene er koblet til samme nettverk.
+[help settings summary]
+Tilpass spillet til enheten din
+[help settings details]
+Endre oppsett, tekststørrelse, grafikk, lyd og kontroller. Prøv en større tekststørrelse for etiketter som er vanskelige å lese, eller et berøringsoppsett for større mål på en liten skjerm.
+[help editor summary]
+Opprett eller endre et kart
+[help editor details]
+Start et nytt kart eller åpne et eksisterende for å forme terreng, plassere ressurser og ordne startposisjoner. Lagre en separat kopi før du eksperimenterer med et favorittkart.
+[help credits summary]
+Møt menneskene bak Globulation 2
+[help credits details]
+Bla gjennom medvirkende til de som bidro til spillet, fra programmering og grafikk til musikk og oversettelser. Gå tilbake til hovedmenyen når du er ferdig.
+[help quit summary]
+Lukk globulering 2
+[help quit details]
+Avslutt spillet når du er ferdig med å spille. For å fortsette en tidligere koloni neste gang, åpne lasteskjermen og velg lagringen du vil gjenoppta.
+[help report summary]
+Rapporter et problem med spillet
+[help report details]
+Beskriv hva som skjedde, hva du forventet og trinnene som førte til problemet. Ta med oppsettet og enheten du brukte hvis en kontroll var vanskelig å nå.
+[help more summary]
+Finn flere menyalternativer
+[help more details]
+Åpne resten av hovedmenyen for flere måter å spille på, redigeringsverktøy og lenker til fellesskapet. Gå tilbake til den første siden for de viktigste spillalternativene.
+[help save summary]
+Lagre gjeldende kamp
+[help save details]
+Lagre en kopi av kampen nå, slik at du kan komme tilbake senere. Velg et annet navn for å holde en tidligere lagring tilgjengelig også.
+[help load replay summary]
+Åpne en innspilt kamp
+[help load replay details]
+Velg en reprise for å se kampen utfolde seg fra begynnelsen. Bruk avspillingskontrollene for å sette spillet på pause ved en avgjørelse eller hoppe fremover i rolige perioder.
+[help options summary]
+Juster alternativer under avspilling
+[help options details]
+Åpne kampalternativene for å endre preferanser mens du spiller. Bruk hele innstillingsskjermen for flere valg om grafikk, layout og hvordan du kontrollerer spillet.
+[help telemetry summary]
+Inspiser dataspillernes avgjørelser
+[help telemetry details]
+Se gjennom informasjon om hva dataspillere gjør. Sammenlign prioriteringene deres med bygningene og enhetene på kartet for å forstå hvorfor de valgte en bestemt handling.
+[help hive summary]
+Gi ordre til kommandanten
+[help hive details]
+Beskriv en oppgave for kolonien din eller se gjennom eksisterende stående ordre. Du kan sette stående ordre på pause eller avbryte dem individuelt, og endre snarveier for kommandører i Controls.
+[help pause summary]
+Sett handlingen på pause eller gjenoppta den
+[help pause details]
+Stopp handlingen for å gjennomgå situasjonen, eller fortsett den når du er klar. I en nettverkskamp bør du sjekke de tilgjengelige pausene før du tar en pause.
+[help restart summary]
+Start denne leksjonen på nytt
+[help restart details]
+Gå tilbake til begynnelsen av gjeldende leksjon for å gjenta instruksjonene og øve på trinnene på nytt. Fremdriften i gjeldende forsøk vil gå tapt.
+[help leave summary]
+Forlat gjeldende kamp
+[help leave details]
+Sjekk bekreftelsen før du forlater. Lagre et lokalt spill først hvis du vil fortsette senere. Andre spillere kan fortsette å spille etter at du har forlatt en onlinekamp.
+[help return summary]
+Gå tilbake til kartet
+[help return details]
+Lukk kampmenyen og gå tilbake til gjeldende spill eller avspilling. Sjekk pauseindikatoren hvis du forventet at spillet skulle fortsette, og ingenting beveger seg.
+[help share A summary]
+Sett sammen alliansen din med dette laget
+[help share A details]
+Velg om kolonien din skal behandle dette laget som en alliert. Sjekk det andre lagets intensjoner før du stoler på samarbeid, og gjennomgå de separate visjons- og chattealternativene.
+[help share V summary]
+Del kartvisjonen med dette teamet
+[help share V details]
+La dette teamet se det kolonien din kan se. Delt visjon hjelper med å koordinere angrep og forsvar, men kan også avsløre posisjonene til enhetene dine.
+[help share fV summary]
+Del matinformasjon med dette teamet
+[help share fV details]
+La dette teamet se matfasilitetene dine, slik at enhetene deres kan finne steder å spise. Sjekk hveteforsyningen din før du gjør måltider tilgjengelige for flere besøkende.
+[help share mV summary]
+Del markedsinformasjon med dette teamet
+[help share mV details]
+La dette teamet se markedene dine for å hjelpe med å arrangere utvekslinger. Sjekk hvilke varer du ønsker å handle og om arbeidere kan nå de involverte markedene.
+[help share C summary]
+Inkluder dette teamet i chatten
+[help share C details]
+Velg om dette laget mottar meldingene dine. Se gjennom de valgte lagene før du sender planer for et angrep eller ber allierte om å forsvare et bestemt sted.
+[help setting graphics.artwork summary]
+Velg detaljnivået på kunstverket
+[help setting graphics.artwork details]
+Kunstverk med høyere oppløsning viser flere detaljer når du zoomer inn. Velg originalkunst for å redusere belastningen på enheten din. Endringen gjelder neste gang du åpner et spill eller redigeringsprogram.
+[help setting graphics.artwork.keep summary]
+Behold det originale kunstverket
+[help setting graphics.artwork.keep details]
+Bruk de originale spritene for fremtidige spill i stedet for å prøve høyere detaljer automatisk. Velg dette hvis spillet ble jevnere etter at du byttet til original grafikk.
+[help setting display.mode summary]
+Veksle mellom vindu og fullskjerm
+[help setting display.mode details]
+Bruk et vindu for å holde andre applikasjoner synlige, eller fyll skjermen for å gi kartet mer plass. Juster grensesnittets skala separat hvis kontrollene ser for små ut.
+[help setting display.uiscale summary]
+Endre størrelsen på hele grensesnittet
+[help setting display.uiscale details]
+Øk skalaen for å gjøre det enklere å lese og velge kontrollene. Mindre skalaer gir mer plass til kartet. Bruk tekststørrelse for å forstørre bare bokstaver.
+[help setting graphics.skins summary]
+Vis tilpassede koloniutseende
+[help setting graphics.skins details]
+Vis koloniskinnene spillerne valgte for enhetene og bygningene sine. Slå av dette på enheten din for å bruke de kjente klassiske illustrasjonene og lagfargene.
+[help setting graphics.clouds summary]
+Vis skyer over kartet
+[help setting graphics.clouds details]
+Tegn skyer over terrenget. Slå dem av for å få et tydeligere bilde av små enheter og ressurser. Skyskygger har sin egen innstilling hvis du vil beholde dem.
+[help setting graphics.shadows summary]
+Vis skyskygger i terrenget
+[help setting graphics.shadows details]
+Vis skyggeflekker på bakken når skyer passerer over deg. Du kan skjule disse skyggene uavhengig av hverandre hvis de gjør kartfarger eller overlegg vanskeligere å lese.
+[help setting graphics.particles summary]
+Vis røyk- og bygningseffekter
+[help setting graphics.particles details]
+Vis små effekter som røyk rundt bygninger. Slå dem av for å redusere visuell støy i store bebyggelser eller hvis skjermen blir tregere i nærheten av travle bygninger.
+[help setting graphics.magic summary]
+Velg hvordan trollformler ser ut
+[help setting graphics.magic details]
+Fulleffekter animerer magi under kamp. Velg enkle effekter hvis animasjonen er distraherende eller gjør det vanskeligere å følge kamper. Du kan fortsatt se når en trylleformel utløses.
+[help setting graphics.torus summary]
+Bytt automatisk til torusvisning
+[help setting graphics.torus details]
+Kartet brytes rundt kantene. Denne visningen hjelper til med å vise hvordan motsatte sider kobles sammen når du zoomer ut. Rendereren din må støtte dette for at valget skal tre i kraft.
+[help setting display.menutheme summary]
+Endre farger på menyen og lobbyen
+[help setting display.menutheme details]
+Velg fargene og bakgrunnen som brukes i menyer, flerspillerrom og resultater. Prøv et annet tema hvis etikettene glir over i bakgrunnen. Kampdialoger har et eget tema.
+[help setting display.gametheme summary]
+Bytt farger underveis i spillet
+[help setting display.gametheme details]
+Velg fargene som brukes for dialoger og berøringskontroller i kamper og i redigeringsprogrammet. Prøv et tema som skiller seg ut mot terrenget du spiller på oftest.
+[help setting graphics.panels summary]
+Velg heldekkende eller gjennomskinnelige paneler
+[help setting graphics.panels details]
+Gjennomsiktige paneler lar deg se noe av kartet bak kontrollene. Velg ugjennomsiktige paneler hvis bevegelige enheter eller mønstret terreng gjør teksten vanskelig å lese.
+[help setting display.textsize summary]
+Forstørr tekst uavhengig av kartzoom
+[help setting display.textsize details]
+Øk størrelsen på bokstavene i hele grensesnittet. Større tekst kan brytes over flere linjer, så noen paneler må kanskje rulles. Kartet forblir i samme skala.
+[help setting display.presentation summary]
+Velg grensesnittoppsettet
+[help setting display.presentation details]
+Velg et oppsett som passer til skjermen og inndatametoden din. Telefonoppsett holder hyppige handlinger innen rekkevidde med tommelen, mens større skjermer kan gi flere kontroller synlige langs kartet.
+[help setting graphics.fps summary]
+Angi målbildefrekvensen
+[help setting graphics.fps details]
+Høyere bildefrekvenser kan gjøre rulling og animasjon jevnere, men bruker mer strøm. Senk målet for å spare batteri. Spillhastigheten styrer hvor raskt kampen går videre.
+[help setting graphics.paths summary]
+Endre hvordan banelinjer ser ut
+[help setting graphics.paths details]
+Heltrukne linjer skiller seg ut mot travelt terreng. Gjennomsiktige linjer gjør at mer av kartet blir synlig under, noe som kan være nyttig når mange ruter krysser det samme området.
+[help setting graphics.indicators summary]
+Glatt ut kantene på fremdriftslinjene
+[help setting graphics.indicators details]
+Mykgjør bevegelige kanter når indikatorer fylles eller tømmes. Slå av utjevning hvis du foretrekker hardere kanter når du sjekker flere små streker med lav skjermoppløsning.
+[help setting graphics.animation summary]
+Animer dekorative grensesnittkunstverk
+[help setting graphics.animation details]
+Tillat bevegelse i dekorative elementer som seierskunst. Slå av den for et stillbilde etter en kamp. Redusert bevegelse kan også slå av denne animasjonen.
+[help setting graphics.zoomdetail summary]
+Tilpass detaljer for å zoome inn på kartet
+[help setting graphics.zoomdetail details]
+Forenkle enheter, terreng, soner og indikatorer når du zoomer ut for å holde oversikten lesbar. Zoom inn igjen for å se individuelle enheter og nærliggende elementer tydeligere.
+[help setting graphics.unitmotion summary]
+Jevn bevegelse mellom spilletrinnene
+[help setting graphics.unitmotion details]
+Tegn mellomposisjoner mellom simuleringstrinnene slik at enhetene ser ut til å bevege seg kontinuerlig. Slå av dette for å se bevegelse i distinkte trinn eller redusere tegnearbeidet på en tregere enhet.
+[help setting graphics.smoothfog summary]
+Toning av endringer i kartets synlighet
+[help setting graphics.smoothfog details]
+Terrenget skal gradvis forsvinne etter hvert som enheter avslører det eller mister det av syne. Slå av dette for en umiddelbar visuell endring når kanten av utforsket territorium beveger seg.
+[help setting graphics.renderer summary]
+Velg hvordan spillet tegner rammer
+[help setting graphics.renderer details]
+Velg en renderer som støttes av enheten din. Endringen trer i kraft etter neste fullførte bilde, slik at du kan sammenligne hvordan kartet ser ut mens kampen fortsetter.
+[help setting display.zoomdrag summary]
+Zoom med én finger
+[help setting display.zoomdrag details]
+Dobbelttrykk på kartet og hold fingeren nede på det andre trykket. Dra for å endre skalaen, og løft deretter fingeren når visningen føles riktig.
+[help setting display.thumb summary]
+Flytt kontrollene mot din foretrukne hånd
+[help setting display.thumb details]
+Velg det nederste hjørnet nærmest tommelen du bruker til vanlige handlinger. Telefonoppsettet samler kontrollene på den siden for å redusere behovet for å rekke over skjermen.
+[help setting audio.mute summary]
+Demp musikk og stemmer
+[help setting audio.mute details]
+Slå av spillyden uten å miste dine foretrukne volumnivåer. Slå av lydløs for å høre den forrige miksen igjen, eller juster musikk og stemme separat.
+[help setting audio.set summary]
+Velg musikk til hver kamp
+[help setting audio.set details]
+Velg et lydspor å høre mens du spiller. Velg tilfeldig for variasjon mellom kampene. De tilgjengelige valgene avhenger av hvilke musikksett som er installert.
+[help setting audio.music summary]
+Juster musikkvolumet
+[help setting audio.music details]
+Hev eller senk lydsporet uavhengig av stemmer. Hvis det er vanskelig å høre meldinger under en kamp, senk musikken først og sjekk at lyden er slått på.
+[help setting audio.voice summary]
+Juster stemmevolumet
+[help setting audio.voice details]
+Angi hvor høyt stemmer skal spilles i forhold til lydsporet. Øk dette nivået eller senk musikken hvis det er vanskelig å høre tale mens en kamp pågår.
+[help setting audio.library summary]
+Administrer tilgjengelige musikksett
+[help setting audio.library details]
+Bla gjennom lydsporene som er tilgjengelige på denne enheten, installer ekstra sett eller importer musikk. Gå tilbake til musikkinnstillingen for å velge hvilket sett som spilles av under en kamp.
+[help setting gameplay.gradientBackend summary]
+Velg hvor stifinningen går
+[help setting gameplay.gradientBackend details]
+Velg hvilken prosessor som beregner kartene enhetene bruker for å finne veien. CPU-en overtar oppgaver som ikke støttes. Endringen gjelder fra neste simuleringstrinn.
+[help setting gameplay.gradientAlgorithm summary]
+Velg hvordan ruter beregnes
+[help setting gameplay.gradientAlgorithm details]
+Velg metoden som brukes for å beregne avstander på tvers av kartet. Hver metode produserer det samme feltet som enhetene skal følge, men beregningstiden kan variere fra enhet til enhet.
+[help setting gameplay.speed summary]
+Velg standard spillhastighet
+[help setting gameplay.speed details]
+Angi hvor raskt simuleringstiden går fremover. Velg et lavere tempo mens du lærer kontrollene, eller et raskere tempo for å forkorte ventetiden for konstruksjon og enhetstrening.
+[help setting gameplay.autosave summary]
+Lagre fremgangen din automatisk
+[help setting gameplay.autosave details]
+Behold en nylig kopi av spillet ved å lagre det omtrent én gang i minuttet. Lag en separat navngitt lagring hvis du vil gå tilbake til et bestemt øyeblikk senere.
+[help setting player.name summary]
+Velg ditt synlige spillernavn
+[help setting player.name details]
+Skriv inn navnet andre spillere skal se. Trykk Enter eller forlat feltet for å lagre umiddelbart. Trykk Escape mens du redigerer for å gjenopprette det forrige navnet.
+[help setting player.language summary]
+Velg grensesnittspråk
+[help setting player.language details]
+Velg språket som brukes for menyer, kontroller og hjelp gjennom hele spillet. Der det fortsatt mangler en oversettelse, kan det hende du ser den engelske ordlyden i stedet.
+[help setting controls.cursor summary]
+Bruk spillets musepeker
+[help setting controls.cursor details]
+Vis Globulation 2-markøren mens du spiller. Slå av denne hvis du foretrekker systempekeren eller synes det er enklere å følge med på kartet.
+[help setting controls.wheel summary]
+Bla i menyer med hjulet
+[help setting controls.wheel details]
+Aktiver hjulrulling for lange menyer og innstillingslister. Hjulet fortsetter å zoome på kartet i spillet og redigeringsprogrammet uavhengig av denne innstillingen.
+[help setting buildings.remember summary]
+Bær oppdragsvalg mellom spill
+[help setting buildings.remember details]
+Husk hvor mange enheter du tildeler bygninger mellom kampene. Slå av dette hvis du foretrekker å starte på nytt etter å ha endret tildelinger for et bestemt kart.
+[help setting hive.enabled summary]
+Aktiver snarveier for kommandørordrer
+[help setting hive.enabled details]
+Bruk hurtigtaster for å gi kommandoen en oppgave eller stoppe arbeidet uten å åpne en meny. Se gjennom bindingene under Kontroller hvis en annen snarvei er i konflikt.
+[help setting hive.supervision summary]
+Tillat oppfølging av nye bestillinger
+[help setting hive.supervision details]
+La kommandøren sjekke nye stående ordrer og følge opp ved behov. Oppfølginger bruker kreditter. Ordrer som allerede er installert kan fortsette å kjøre uten ytterligere kreditter.
+[help setting mcp.enabled summary]
+Tillat tilkoblinger til MCP-serveren
+[help setting mcp.enabled details]
+Aktiver dette grensesnittet når du vil at en kompatibel klient skal samhandle med spillet. Sjekk tilkoblingsinnstillingene og la det være av når du ikke har noen klient å koble til.
+[help setting mcp.port summary]
+Angi serverens tilkoblingsport
+[help setting mcp.port details]
+Velg porten MCP-klienten skal bruke for å koble seg til spillet. Oppgi samme nummer i klienten. Velg en annen port hvis den allerede er i bruk.
+[help setting privacy.crashReports summary]
+Send krasjrapporter automatisk
+[help setting privacy.crashReports details]
+Velg om du vil sende en diagnostikkrapport automatisk etter et krasj. Se gjennom rapporteringsinformasjonen før du aktiverer dette hvis du vil vite hvilke detaljer som er inkludert.
+[help assignment summary]
+Angi den første enhetsforespørselen
+[help assignment details]
+Velg antall enheter et nytt bygg eller flagg av denne typen skal be om. Byggeplasser og ferdigstilte bygninger kan ha forskjellige behov, så sjekk det valgte stadiet.
+[help radius summary]
+Angi den første flaggradiusen
+[help radius details]
+Velg hvor langt enheter kan bevege seg når du plasserer denne typen flagg for første gang. Du kan justere et individuelt flagg underveis i spillet slik at det passer til terrenget.
+[help binding summary]
+Rediger denne hurtigtasten
+[help binding details]
+Velg en tastekombinasjon for denne handlingen. Sjekk om en annen kommando allerede bruker den, og prøv den nye snarveien i spillet eller redigeringsprogrammet der handlingen gjelder.
+[help rule victory summary]
+Velg hvordan en koloni vinner
+[help rule victory details]
+Tillat en koloni å vinne ved å oppnå prestisje eller kreve erobring. Å velge erobring fjerner prestisje-seierbetingelsen, men et scenario kan fortsatt ende gjennom sitt eget manus.
+[help rule timeLimit summary]
+Sett en frist for seier
+[help rule timeLimit details]
+Velg hvor lenge kampen kan vare. Når timeren utløper, vinner kolonien med høyest prestisje. Slå av timeren for å spille uten en tidsfrist.
+[help rule winProbability summary]
+Avslutt en avgjørende kamp tidlig
+[help rule winProbability details]
+Velg en sikkerhetsterskel for å avslutte spillet med et forutsagt resultat. En høyere terskel krever en sterkere forutsigelse. Slå den av for å spille kampen.
+[help rule alliancesChange summary]
+La alliansene endre seg
+[help rule alliancesChange details]
+Aktiver diplomati under spilling slik at kolonier kan bytte side eller danne nye allianser. Slå den av for å holde lagene slik de var i starten.
+[help rule speed summary]
+Sett tempoet i spillet
+[help rule speed details]
+Endre hvor raskt hele simuleringen kjører, inkludert bevegelse, konstruksjon og kamp. En lavere hastighet gir spillerne mer tid til å reagere når flere hendelser skjer samtidig.
+[help rule revealTerrain summary]
+Vis terreng fra starten
+[help rule revealTerrain details]
+Gi alle oversikt over terrenget når kampen starter. Spillere kan planlegge ruter umiddelbart, men må fortsatt speide for å finne skjulte fiendtlige enheter.
+[help rule workers summary]
+Velg startarbeidsstyrken
+[help rule workers details]
+Angi hvor mange arbeidere hver koloni starter med på et generert kart. Ekstra arbeidere fremskynder tidlig ekspansjon og øker antallet munner å mette.
+[help rule unitLevel summary]
+Angi treningsnivået til startenhetene
+[help rule unitLevel details]
+Gi enheter på et generert kart et forsprang på trening. Høyere nivåer lar dem bruke avanserte ferdigheter tidligere. Forhåndslagde kart beholder sine egne startenheter.
+[help rule stockpile summary]
+Gi lagene ekstra startutstyr
+[help rule stockpile details]
+Legg til ressurser i hvert lags delte basseng når kampen starter. Et større lager gir koloniene flere forsyninger å trekke på mens de etablerer sin egen produksjon.
+[help rule regrowth summary]
+Juster hvor raskt ressursene returneres
+[help rule regrowth details]
+Velg hvor raskt høstede ressurser vokser tilbake og sprer seg. Saktere vekst gjør det lettere å tømme ut forsyninger i nærheten og kan tvinge arbeidere til å reise lenger for å hente materialer.
+[help rule instantConstruction summary]
+Fullfør byggeplasser umiddelbart
+[help rule instantConstruction details]
+Hopp over den vanlige ventetiden for arbeidere som skal bringe materialer til byggeplasser. Bygninger ferdigstilles umiddelbart, slik at spillerne kan utvide raskt og omdirigere arbeidere til andre jobber.
+[help rule hunger summary]
+Krever at enheter finner måltider
+[help rule hunger details]
+Med sulten på gang må enhetene forlate arbeidet for å spise og trenger en pålitelig matforsyning. Slå den av for å øve på andre deler av koloniforvaltningen.
+[help rule combat summary]
+La lagene kjempe
+[help rule combat details]
+La motstanderlagene angripe hverandre. Slå av kampene for fredelig spill mens du øver på å bygge og administrere ressurser. Andre kampinnstillinger har da ingen effekt.
+[help rule glassCannon summary]
+Bytt utholdenhet for sterkere angrep
+[help rule glassCannon details]
+Enheter gjør mer skade, men har færre treffpunkter og mindre rustning. Kamper kan ta slutt raskt, noe som gjør posisjonering og tidspunktet for forsterkninger spesielt viktig.
+[help rule buildingStrength summary]
+Juster hvor mye skade bygninger tåler
+[help rule buildingStrength details]
+Øk bygningstreffpoeng for å gi forsvarere mer tid til å reagere på angrep. Sterkere bygninger tar også lengre tid for en angripende styrke å slå ned.
+[help rule woundedRetreat summary]
+La skadde enheter søke helbredelse
+[help rule woundedRetreat details]
+Tillat sårede enheter å trekke seg tilbake for behandling mens de fortsatt har helse igjen. Med retrett slått av kan enheter fortsette i kamp til de blir drept.
+[help rule unitsCanDie summary]
+Velg om enheter kan dø
+[help rule unitsCanDie details]
+Normalt dør enheter når helsen deres når null. Slå av dette for å holde dem i live ved ett treffpunkt, selv om de ellers ville tatt dødelig skade.
+[help rule unitTraining summary]
+Tillat opplæring og bygningsoppgraderinger
+[help rule unitTraining details]
+La enheter få flere nivåer i treningsbygninger og la kolonien oppgradere bygningene sine. Selv om dette er slått av, kan bygninger fortsatt repareres etter å ha blitt skadet.
+[help setup map summary]
+Velg eller generer et kart
+[help setup map details]
+Velg et eksisterende kart eller lag et med en generator. Sjekk forhåndsvisningen for startposisjoner, ressurser i nærheten og ruter mellom koloniene før du velger spillerne.
+[help setup players summary]
+Ordne spillere og lag
+[help setup players details]
+Velg hvem som skal spille og hvilke kolonier som starter sammen. Sjekk antall motstandere og lagene deres før du går videre til reglene for denne kampen.
+[help setup rules summary]
+Velg regler for denne kampen
+[help setup rules details]
+Start med et regelsett, og juster deretter individuelle alternativer for å endre seiersforhold, økonomi eller kamp. Se gjennom eventuelle forskjeller fra det opprinnelige regelsettet før du starter.
+[help quality summary]
+Sammenlign startposisjoner for rettferdighet
+[help quality details]
+Åpne oversikten over startforholdene for å se hvordan det genererte kartet er sammenlignet på tvers av koloniene. Sjekk forskjellene mellom startene før du bestemmer deg for om du skal generere et nytt kart.
+[help strategy summary]
+Undersøk strategien til denne datamotstanderen
+[help strategy details]
+Les hvordan den valgte dataspilleren går frem i en kamp. Bruk dens styrker og prioriteringer til å velge en passende motstander eller gi lagkamerater forskjellige roller i spillet.
+[help reset summary]
+Gjenopprett den opprinnelige regelverdien
+[help reset details]
+Angre endringen av denne regelen og bruk verdien som er oppgitt av det valgte regelsettet. Andre regler du endret beholder sine nåværende verdier for denne kampen.
+[help editor menu summary]
+Åpne kartredigeringsmenyen
+[help editor menu details]
+Åpne hovedkommandoene i redigeringsprogrammet for å administrere kartet, eller forlat redigeringsprogrammet. Lagre arbeidet ditt før du åpner et nytt kart eller avslutter redigeringsøkten.
+[help editor terrain summary]
+Forme land og vann
+[help editor terrain details]
+Velg en terrengpensel og mal på kartet for å endre terrenget. Sjekk hvor enheter kan gå eller svømme før du plasserer startposisjoner og ressurser.
+[help editor resources summary]
+Plasser ressurser på passende terreng
+[help editor resources details]
+Velg et materiale og sjekk hvilket terreng som støtter det før du maler. Gi hver startkoloni tilgang til forsyninger og lag stier slik at arbeiderne kan nå dem.
+[help editor buildings summary]
+Plasser bygninger for et lag
+[help editor buildings details]
+Velg laget som skal eie bygningen, velg deretter en bygning og en ledig plassering. Sjekk at enhetene kan nå inngangen før du legger til hindringer i nærheten.
+[help editor flags summary]
+Plasser flagg og enheter
+[help editor flags details]
+Velg laget først, og velg deretter et flagg eller en enhet du vil plassere. Sjekk lagets farge på kartet før du legger til flere objekter i samme gruppe.
+[help editor teams summary]
+Administrer kartets team
+[help editor teams details]
+Velg laget hvis objekter du vil redigere, eller endre lagene som er tilgjengelige på kartet. Sjekk startposisjonene etter at du har lagt til eller fjernet et lag.
+[help editor team summary]
+Velg hvem som eier nye objekter
+[help editor team details]
+Velg laget som skal brukes når du plasserer enheter, bygninger og flagg. Sjekk den aktive fargen før du maler, slik at nye objekter tilhører kolonien du har tenkt å bruke.
+[help editor shape summary]
+Velg børstefotavtrykk
+[help editor shape details]
+Velg formen og størrelsen på området som berøres av hvert strøk. Bruk en bred pensel for åpent terreng og en liten nær detaljerte grenser.
+[help editor rename summary]
+Navngi det valgte kartområdet
+[help editor rename details]
+Gi dette nummererte området et navn som beskriver formålet. Sjekk områdenummeret først, slik at du kan finne den samme regionen igjen mens du redigerer et scenario.
+[help editor refresh summary]
+Beregn fruktbarhetsvisningen på nytt
+[help editor refresh details]
+Oppdater fruktbarhetsinformasjonen etter at du har endret kartet. Bruk den oppdaterte visningen til å sammenligne vekstforholdene rundt startposisjonene før du plasserer flere ressurser eller terreng.
+[help editor experiment summary]
+Aktiver en eksperimentell redigeringsfunksjon
+[help editor experiment details]
+Gjennomgå det nødvendige eksperimentet før du aktiverer det for dette kartet. Når de tilknyttede verktøyene er tilgjengelige, lar de deg bruke funksjoner som vanlige kart kan la være deaktivert.
+[help account summary]
+Åpne alternativene for nettkontoen din
+[help account details]
+Sjekk hvilken konto du bruker før du blir med i en kamp. Åpne de tilgjengelige kontohandlingene her hvis du vil se gjennom profilen din eller endre hvordan du logger på.
+[help match page summary]
+Åpne kampsiden på nett
+[help match page details]
+Se online-statistikken for denne kampen i nettleseren din. Sjekk datoen og spillerne i historikklisten først for å åpne kampen du ønsket å spille.
+[help back summary]
+Gå tilbake til forrige skjermbilde
+[help back details]
+Gå tilbake ett trinn for å se over et tidligere valg eller gå tilbake til listen du kom fra. Sjekk eventuelle uferdige redigeringer før du forlater gjeldende skjerm.
+[help refresh summary]
+Hent den nyeste informasjonen på nettet
+[help refresh details]
+Be om en oppdatert liste fra nettjenesten. Bruk denne hvis et rom eller et nylig resultat mangler, og sjekk deretter forbindelsen din hvis listen forblir uendret.
+[help like summary]
+Merk et kart du liker
+[help like details]
+Logg inn med en konto for å like et fellesskapskart. Stemmen din hjelper andre spillere med å finne populære kart. Bruk hjertet igjen for å endre valget ditt.
+[help room kick summary]
+Fjern en spiller fra rommet
+[help room kick details]
+Sjekk setet og spillernavnet før du fjerner noen fra lobbyen. Se gjennom de gjenværende lagene og ledige setene før du starter kampen med de andre spillerne.
+[help room seat summary]
+Se gjennom alternativer for dette setet
+[help room seat details]
+Åpne kontrollene for dette stedet i kampen. De tilgjengelige handlingene avhenger av hvem som bor der og om du er vert for eller blir med i rommet.
+[help send summary]
+Send meldingen din til rommet
+[help send details]
+Legg ut teksten du skrev inn slik at andre spillere i rommet kan lese den. Sjekk meldingen før du sender den, og hold privat informasjon unna romchatten.
+[help room leave summary]
+Forlat flerspillerrommet
+[help room leave details]
+Gå ut av lobbyen før spillet begynner. Hvis du fortsatt vil spille med denne gruppen, ta vare på invitasjonen eller romdetaljene slik at du kan finne dem igjen.
+[help room start summary]
+Start kampen for alle
+[help room start details]
+Start spillet med gjeldende kart, lag og regler. Hvis knappen ikke er tilgjengelig, sjekk romstatusen og vent til de andre spillerne er klare.
+[help ready summary]
+Signalér at du er klar
+[help ready details]
+Sjekk setet ditt, laget ditt og kampreglene før du markerer deg klar. Hvis noe endrer seg, fjern klarstatusen din mens du sjekker det nye oppsettet.
+[help find summary]
+Søk etter en kompatibel match
+[help find details]
+Bli med i køen for den valgte modusen. Følg med på søkestatusen og vær klar til å svare når tjenesten finner en match for deg.
+[help stop search summary]
+Forlat matchmaking-køen
+[help stop search details]
+Slutt å lete etter en match i denne køen. Du kan se gjennom de tilgjengelige spillmodusene og starte et nytt søk når du er klar til å spille.
+[help accept summary]
+Godta den foreslåtte matchen
+[help accept details]
+Bekreft at du kan spille før svartiden utløper. Spillet kan fortsette når de nødvendige spillerne har godtatt, så vær tilgjengelig mens alle svarer.
+[help decline summary]
+Avslå den foreslåtte kampen
+[help decline details]
+Velg dette hvis du ikke kan spille kampen som ble funnet. De andre spillerne kan gå videre uten å vente på at responstimeren din skal gå ut.
+[help destination summary]
+Finn målet med leksjonen
+[help destination details]
+Flytt kameraet til stedet som er markert i den gjeldende leksjonen. Bruk dette når du mister oversikten over destinasjonen etter å ha utforsket en annen del av kartet.
+[help hint summary]
+Vis et hint for dette trinnet
+[help hint details]
+Utvid veiledningen for den gjeldende oppgaven hvis du er usikker på hvordan du skal gå frem. Les de ekstra instruksjonene og gå tilbake til kartet for å prøve neste handling.
+[help mission summary]
+Start det valgte kampanjeoppdraget
+[help mission details]
+Sjekk oppdragsnavnet og målene, og start deretter scenarioet. Gå tilbake til kampanjeskjermen etter at du har spilt for å se fremgangen din og velge et annet tilgjengelig oppdrag.
+[help launch summary]
+Bruk gjeldende kampoppsett
+[help launch details]
+Sjekk kartet, spillerne og reglene en siste gang før du fortsetter med disse valgene. Hvis handlingen er deaktivert, se gjennom meldingen som forklarer hvilken oppsettbetingelse som fortsatt ikke er oppfylt.
+[help community summary]
+Besøk spillerfellesskapet
+[help community details]
+Åpne fellesskapsinformasjonen for å finne andre spillere, stille spørsmål eller diskutere strategi. Se gjennom destinasjonen før du følger en lenke til en tjeneste utenfor spillet.
+[help privacy summary]
+Les spillets personvernerklæring
+[help privacy details]
+Åpne personvernerklæringen for denne utgaven i nettleseren din. Se gjennom hvordan informasjon håndteres før du bestemmer deg for hvilke nettfunksjoner eller rapporteringsalternativer du skal bruke.
+[help setup next summary]
+Fortsett til neste trinn i oppsettet
+[help setup next details]
+Behold dine nåværende valg og gå videre til neste del av oppsettet av kampen. Du kan gå tilbake til et tidligere trinn for å se gjennom eller endre dem.
+[help campaign load summary]
+Fortsett en pågående kampanje
+[help campaign load details]
+Velg en kampanje du allerede har startet for å se gjennom fullførte oppdrag og se hva som er tilgjengelig videre. Velg et oppdrag fra kampanjeskjermen for å spille det.
+[help editor zones summary]
+Malingsordrer for det valgte laget
+[help editor zones details]
+Velg en sone og mal området den skal dekke i starten av spillet. Sjekk det valgte laget og la ruter være åpne rundt hindringer.
+[help editor areas summary]
+Merk et område for et scenario
+[help editor areas details]
+Velg områdenummeret og tegn inn regionen på kartet. Gi området et beskrivende navn slik at du kan gjenkjenne det når du jobber med scenariohendelser.
+[help editor tools summary]
+Velg et redigeringsverktøy
+[help editor tools details]
+Velg et verktøy for å endre kartet, og sjekk deretter kartets fotavtrykk og det valgte teamet før du bruker det. Lagre en kopi før du gjør omfattende endringer.
+[help setting buildings.tab.0 summary]
+Fast bemanning for ferdige bygninger
+[help setting buildings.tab.0 details]
+Velg antall enheter bygninger skal be om når byggingen er fullført. Sammenlign nivåene i en bygning for å avgjøre om du skal tildele flere arbeidere etter oppgraderinger.
+[help setting buildings.tab.1 summary]
+Fast bemanning for nybygg
+[help setting buildings.tab.1 details]
+Velg hvor mange arbeidere et nytt område ber om mens det bygges. Bruk et mindre mål hvis du ofte starter flere prosjekter samtidig.
+[help setting buildings.tab.2 summary]
+Angi bemanning for oppgraderinger
+[help setting buildings.tab.2 details]
+Velg hvor mange arbeidere som skal forespørres mens en eksisterende bygning forbedres. Den ferdige bygningen kan bruke et annet mål når arbeidet er ferdig.
+[help setting buildings.tab.3 summary]
+Angi tildelinger for nye flagg
+[help setting buildings.tab.3 details]
+Velg antall enheter og radiusen hvert flagg skal starte med. Du kan fortsatt justere et bestemt flagg etter at du har plassert det på kartet.
+[help motion summary]
+Reduser bevegelse i grensesnittet
+[help motion details]
+Begrens bevegelseseffekter hvis animerte overganger eller rulling føles ukomfortable. Prøv dette først, og juster deretter hvordan lister og kart beveger seg når du løfter fingeren.
+[help setting controls.momentum summary]
+Juster hvor langt listene glir
+[help setting controls.momentum details]
+Øk momentumet for å bevege deg lenger gjennom en lang liste etter et sveip. Senk den for presis rulling, eller sett den til null for å stoppe når du løfter fingeren.
+[help setting controls.bounce summary]
+Juster bevegelsen ved listekantene
+[help setting controls.bounce details]
+Velg hvor mye en liste flyttes forbi slutten før den går tilbake. Reduser verdien hvis bevegelsen føles distraherende, eller sett den til null for å deaktivere avvisning.
+[help setting controls.mapmomentum summary]
+Juster hvor langt kartet glir
+[help setting controls.mapmomentum details]
+Øk momentumet for å krysse lange avstander etter et sveip. Reduser det for presis posisjonering, eller sett det til null for å stoppe kameraet når du løfter fingeren.
+[help setting controls.edgefullscreen summary]
+Panorer ved fullskjermskanter
+[help setting controls.edgefullscreen details]
+Flytt pekeren til kanten av skjermen for å bla i kartet i fullskjerm. Slå av dette hvis du ofte beveger visningen ved et uhell når du rekker etter kontrollene.
+[help setting controls.edgewindowed summary]
+Panorer langs vinduskantene
+[help setting controls.edgewindowed details]
+Flytt pekeren til kanten av spillvinduet for å bla i kartet. Slå av dette hvis du ofte utilsiktet flytter kameraet når du bytter mellom vinduer.
+[help setting keys.restore summary]
+Gjenopprett de opprinnelige hurtigtastene
+[help setting keys.restore details]
+Se gjennom bekreftelsen for å erstatte de tilpassede snarveiene dine med standardinnstillingene for de valgte kontrollene. Sjekk først om du redigerer spillet eller kartredigereren.
+[help setting conflict.replace summary]
+Erstatt snarveier med disse tastene
+[help setting conflict.replace details]
+Lagre denne bindingen og erstatt de motstridende bindingene som er oppført her. Se gjennom de berørte handlingene først, slik at du vet hvilke kommandoer som trenger en annen snarvei.
+[help setting binding.advanced summary]
+Vis avanserte snarveialternativer
+[help setting binding.advanced details]
+Velg om en kommando kjøres når en tast trykkes ned eller når du slipper den. Du kan også redigere individuelle trinn i en tastesekvens.
+[help setting binding.addkey summary]
+Utvid denne snarveisekvensen
+[help setting binding.addkey details]
+Legg til en ekstra tast på slutten av sekvensen. Trykk på tastene i den viste rekkefølgen når du bruker snarveien. Fjern et ekstra trinn hvis du ønsker en kortere kommando.
+[help setting binding.escape summary]
+Bruk Escape i denne snarveien
+[help setting binding.escape details]
+Tildel Escape til tasten du redigerer. Bruk denne knappen når du trykker Escape direkte for å lukke redigeringsprogrammet eller avbryte gjeldende tasteopptak.
+[help setting binding.save summary]
+Lagre denne hurtigtasten
+[help setting binding.save details]
+Behold tastesekvensen som vises her for den valgte kommandoen. Hvis den er i konflikt med en annen snarvei, bør du se gjennom de berørte kommandoene før du bestemmer deg for om du vil erstatte dem.
+[help setting binding.delete summary]
+Fjern denne hurtigtasten
+[help setting binding.delete details]
+Fjern denne bindingen fra den valgte kommandoen. Andre bindinger for samme kommando er fortsatt tilgjengelige. Du kan legge til en ny sekvens senere fra kontrolllisten.
+[help trigger summary]
+Kjør på trykk eller slipp
+[help trigger details]
+Velg hvilken del av et tastetrykk som teller for dette trinnet. Trykk reagerer så snart tasten trykkes ned. Slipp venter til du løfter fingeren.
+[help controller summary]
+Velg hvem som kontrollerer denne kolonien
+[help controller details]
+Tildel et menneske, en datamaskin eller begge til kolonien, eller lukk stedet. Delt kontroll trenger plass til en ekstra kontroller innenfor kampgrensen.
+[help teams summary]
+Velg startallianser
+[help teams details]
+Plasser kolonier på samme lag som allierte i starten. Sjekk lagnumrene etter at du har endret den generelle oppsettet, spesielt hvis du vil at flere motstandere skal samarbeide.
+[help ai summary]
+Velg en dataspiller
+[help ai details]
+Velg strategien som skal kontrollere denne kolonien. Åpne informasjonsknappen ved siden av valget for å se hvordan datamaskinen spiller og hva du kan forvente av den.
+[help all ai summary]
+Sett én strategi for dataspillere
+[help all ai details]
+Endre strategien for hver aktive koloni med datastyring, inkludert delte kolonier. Du kan fortsatt gi individuelle kolonier forskjellige strategier ved å bruke valgene nedenfor.
+[help landscape summary]
+Velg en landskapsgenerator
+[help landscape details]
+Velg metoden som brukes til å forme kartet. Ulike landskap tilbyr forskjellige terreng- og ressurskontroller. Sjekk forhåndsvisningen etter at du har byttet for å se hvordan startposisjonene endres.
+[help generator width summary]
+Angi kartets horisontale størrelse
+[help generator width details]
+Velg hvor mange ruter kartet skal spenne over fra side til side. Et bredere kart gir koloniene mer plass til å spre seg utover og kan øke reiseavstandene.
+[help generator height summary]
+Angi kartets vertikale størrelse
+[help generator height details]
+Velg hvor mange ruter kartet skal spenne over fra topp til bunn. Sammenlign dette med bredden for å lage et firkantet kart eller en lengre strekning av territoriet.
+[help generator teams summary]
+Angi antall kolonier
+[help generator teams details]
+Velg hvor mange kolonier det genererte kartet skal romme. Et større antall gir mindre plass per koloni på samme kart. Tildel spillere og allianser i neste fane.
+[help generator reset summary]
+Gjenopprett standardinnstillinger for liggende landskap
+[help generator reset details]
+Sett parameterne til denne generatoren tilbake til startverdiene. Bruk dette til å gjenopprette fra en kombinasjon som produserer et uegnet kart før du justerer én innstilling om gangen.
+[help generator random summary]
+Prøv en annen landskapskonfigurasjon
+[help generator random details]
+Velg nye parameterverdier for dette landskapet og sjekk den resulterende forhåndsvisningen. Se gjennom kartstørrelsen og startposisjonene før du bruker resultatet til en treff.
+[help generator parameter summary]
+Juster det genererte landskapet
+[help generator parameter details]
+Endre denne verdien for å generere en ny forhåndsvisning med det valgte landskapet. Prøv én justering om gangen og sammenlign terrenget og ressursene i nærheten av hver koloni.
+[help stats overview summary]
+Sjekk kolonien din med et raskt blikk
+[help stats overview details]
+Start med hovedindikatorene, og åpne deretter en kategori for å undersøke en endring. Velg et mål for å se hvordan det utviklet seg over tid i løpet av kampen.
+[help stats colony summary]
+Inspiser befolkningen og enhetens behov
+[help stats colony details]
+Sjekk hvor mange enheter som er i live, hvor raskt antallet deres endrer seg og om de kan finne mat og helbredelse. Åpne enhetsdetaljene for en nærmere titt.
+[help stats economy summary]
+Gjennomgå forsyninger og arbeideraktivitet
+[help stats economy details]
+Sammenlign innhøsting, leveranser og lagrede materialer for å se hvor det er lite forsyninger. Sjekk arbeidernes aktivitet og reiseavstander før du ber svermen om flere arbeidere.
+[help stats military summary]
+Sammenlign styrker og kamptap
+[help stats military details]
+Gjennomgå krigernes styrke, forsvar og skade under kamp. Sammenlign tidspunktet for tap med trening og fiendens aktivitet for å avgjøre hvor forsterkninger er mest nyttige.
+[help stats world summary]
+Inspiser ressurser og territorium
+[help stats world details]
+Sjekk hva som skjer med ressurser i nærheten av kolonien din og på kartet. Sammenlign vekst med rydding for å se hvor forsyninger eller ruter kan endre seg.
+[help stats engine summary]
+Sjekk hvordan spillet går
+[help stats engine details]
+Inspiser motorens ytelse mens en kamp pågår. Hvis spillet føles tregt, sammenlign simuleringshastigheten med hvor ofte spillet trekker en ny ramme.
+[help stats history summary]
+Utforsk dette målet over tid
+[help stats history details]
+Åpne et større diagram over det valgte målet. Følg trenden gjennom treffet for å finne ut når det endret seg, og sammenlign deretter dette punktet med hendelser i kolonien din.
+[help stats breakdown summary]
+Inspiser antall enheter og ferdigheter
+[help stats breakdown details]
+Utvid oversikten for å sammenligne ledige enheter, presserende behov, opplæringsnivåer og ubesatte stillinger. Bruk disse tallene til å avgjøre om du skal endre oppgaver eller investere i opplæring.
+[help stats free summary]
+Tell enheter tilgjengelig for oppgaver
+[help stats free details]
+Disse enhetene er tilgjengelige for nye oppgaver. Antallet ledige arbeidere her setter til side arbeidere som trengs for eksisterende forespørsler, slik at det aldri faller under null.
+[help stats seeking summary]
+Tell arbeidere som søker jobb
+[help stats seeking details]
+Dette teller ledige arbeidere som kan fylle utestående forespørsler, opptil antall jobber som venter. Sjekk nødvendige ferdigheter og ruter hvis de samme forespørslene fortsatt er åpne.
+[help stats healthy summary]
+Tell enheter uten umiddelbare behov
+[help stats healthy details]
+Disse enhetene trenger for øyeblikket verken mat eller behandling. Sammenlign dette tallet med den totale bestanden for å se hvor mye av kolonien som kan konsentrere seg om sine vanlige oppgaver.
+[help stats critical summary]
+Tell enheter som er nær sultenivå
+[help stats critical details]
+Disse enhetene har faretruende lite mat. Sjekk at vertshus i nærheten kan servere måltider og at sultne enheter har en klar vei å komme til.
+[help stats skills summary]
+Sammenlign enheter etter ferdighetsnivå
+[help stats skills details]
+Hvert tall teller enheter på ett nivå av denne ferdigheten, og starter med det laveste nivået som vises. Sammenlign antallene for å se om nok enheter har avansert trening.
+[help stats jobs summary]
+Tell jobber etter nødvendig ferdighetsnivå
+[help stats jobs details]
+Disse forespørslene trenger arbeidere med angitt opplæringsnivå. Hvis det fortsatt er ledige stillinger til tross for at det er ledige arbeidere, bør du sjekke om skolene dine kan lære bort de nødvendige ferdighetene.
+[help stats happiness summary]
+Sammenlign enheter etter lykkenivå
+[help stats happiness details]
+Tallene grupperer enheter etter lykkenivå. Sjekk utvalget av frukt som er tilgjengelig til måltidene og se etter endringer i konverteringer når andre kolonier tilbyr bedre mat.
+[stat overview summary]
+Sammenlign kolonier på tvers av hele kampen
+[stat population details]
+Hvor mange enheter kolonien hadde i live: arbeidere, oppdagelsesreisende og krigere til sammen. Sammenlign denne summen med matlagrene og måltidene som ble servert for å se om kolonien kunne opprettholde veksten.
+[stat population summary]
+Tell alle boenheter
+[stat births details]
+Hvor raskt svermer produserte nye enheter. Del det opp for å se arbeidere, oppdagelsesreisende og krigere separat. Sammenlign raten med dødsfall for å se om nye rekrutter erstattet tap.
+[stat births summary]
+Produksjonstakt for enheter i svermene
+[stat deaths details]
+Hvor raskt kolonien mistet enheter, uansett årsak: kamp, sult, skader under rydding eller å være fanget. Sjekk dødsårsaker før du bestemmer deg for om mer mat eller bedre forsvar ville hjelpe.
+[stat deaths summary]
+Spor hvor raskt enheter dør
+[stat net growth details]
+Enheter født minus tapte enheter. Over null vokste kolonien; under null krympet den. Sammenlign tidspunktet for en nedgang med slag og mangel for å finne årsaken.
+[stat net growth summary]
+Sammenlign fødsler med tap
+[stat death causes details]
+Hva koloniens enheter døde av: slåssing, sult, skader under rydding av ressurser, fanget uten utvei eller andre årsaker. Se etter den største årsaken før du endrer strategi.
+[stat death causes summary]
+Finn ut hvorfor enhetene døde
+[stat conversions details]
+Enheter vunnet fra andre kolonier minus enheter de har mistet. Enheter bytter side når en annen koloni gir dem bedre mat. Sjekk mattilgjengeligheten når balansen endrer seg kraftig.
+[stat conversions summary]
+Sammenlign opptjente og tapte enheter
+[stat hunger details]
+Enhetene er gruppert etter hvor mye mat de har igjen, fra nesten tomme til godt mette. Noen enheter vil alltid være sultne når de drar til et vertshus. Se etter en voksende andel med en fjerdedel eller mindre igjen.
+[stat hunger summary]
+Sjekk gjenværende mat i enhetene
+[stat health summary]
+Sammenlign enheter etter gjenværende helse
+[stat seeking food details]
+Enheter som hadde sluttet å jobbe for å finne et vertshus. De som også er under full helse regnes som svekket. En vedvarende økning kan bety lange reiser eller for få måltider.
+[stat seeking food summary]
+Tell enheter som ser etter et vertshus
+[stat in care details]
+Enheter inne på et vertshus som spiser eller inne på et sykehus blir helbredet, og derfor ikke fungerer. Sammenlign med befolkningen for å se hvor mange enheter som var borte fra sine vanlige oppgaver.
+[stat in care summary]
+Tell enheter som spiser eller mottar behandling
+[stat wheat harvested details]
+Massevis av mat høstet av arbeidere fra matproduserende ressurser. Vertshus gjør mat om til måltider. Sammenlign innhøstingen med måltider som serveres for å oppdage mangel før lagret mat går tom.
+[stat wheat harvested summary]
+Spor mat som er brakt inn fra innhøstingen
+[stat wheat stored details]
+Mat som står i koloniens bygninger, klar til å serveres eller brukes. En jevn nedgang mens bestanden øker er en advarsel om å sjekke høstings- og leveringsruter.
+[stat wheat stored summary]
+Sjekk tilgjengelig mat i bygningene
+[stat meals details]
+Måltider som koloniens vertshus serverte, til egne enheter og til besøkende fra andre kolonier. Sammenlign med matreserver for å se om tilbudet holdt tritt med etterspørselen.
+[stat meals summary]
+Tell måltider servert på vertshus
+[stat starvation details]
+Enheter som døde fordi de ikke fant mat i tide. Sjekk matlagre og reiseavstander for å skille et tomt vertshus fra et sultne enheter ikke kunne nå.
+[stat starvation summary]
+Tell dødsfall fra sult
+[stat healing details]
+Trefferpoeng som koloniens sykehus ga tilbake til sårede enheter. Sammenlign med skadene som ble tatt for å se hvor mye av presset på kolonien sykehusene kunne avlaste.
+[stat healing summary]
+Mål helsen som er gjenopprettet av sykehus
+[stat gathered details]
+Laster av alt materiale som høstes av arbeidere. Del det opp for å se hvert materiale. Sammenlign dette med leveranser for å se om transporten holdt tritt med hogsten.
+[stat gathered summary]
+Spor materialer høstet av arbeidere
+[stat stored details]
+Materialer som befinner seg i koloniens bygninger. Del det opp for å se hvert materiale. Økende lagre sammen med stoppet bygging kan bety at materialene oppbevares et annet sted.
+[stat stored summary]
+Sjekk materialer som oppbevares i bygninger
+[stat spending details]
+Hvor leverte materialer gikk: måltider, nye enheter, tårnammunisjon, nye bygninger eller oppgraderinger. Se etter konkurrerende bruksområder når én type bygning venter på forsyninger.
+[stat spending summary]
+Se hva som har forbrukt leverte materialer
+[stat delivered details]
+Laster som arbeidere bar inn i bygninger. Sammenlign dette med materialer som ble høstet for å se om arbeiderne holdt tritt med transporten eller brukte lange perioder på å frakte forsyninger over kartet.
+[stat delivered summary]
+Tell last levert til bygninger
+[stat traded details]
+Materialer mottatt gjennom markeder minus materialer gitt bort. En positiv saldo betyr at kolonien mottok mer enn den sendte. Sjekk materialfordelingen for å se hva som byttet hender.
+[stat traded summary]
+Sammenlign import og eksport av markedet
+[stat buildings details]
+Ferdige bygninger kolonien hadde. Del det opp for å se hver type bygning. Sjekk konstruksjon og tap sammen for å forklare hvorfor tallet økte eller falt.
+[stat buildings summary]
+Tell ferdigstilte bygninger etter type
+[stat construction details]
+Fullførte byggearbeider: nye bygninger, oppgraderinger og reparasjoner. En reparasjon eller oppgradering kan øke dette målet uten å legge til en bygning. Sammenlign det med antall ferdige bygninger.
+[stat construction summary]
+Spor fullførte byggeprosjekter
+[stat buildings lost details]
+Bygninger ødelagt av fiender eller revet ned av kolonien selv. Sammenlign tap med skader og nybygg for å se om kolonien var under angrep eller gjenoppbygging.
+[stat buildings lost summary]
+Telle ødelagte og revne bygninger
+[stat blocked buildings details]
+Bygninger med blokkerte innganger, slik at enheter ikke kunne komme seg inn eller ut. Se etter vegger, ressurser eller overfylte bygninger rundt inngangene når denne tellingen stiger.
+[stat blocked buildings summary]
+Finn bygninger med blokkerte innganger
+[stat attack details]
+En poengsum for den samlede kampkraften til koloniens krigere: hvor hardt og hvor raskt de slo. Sammenlign dette med antall krigere for å bedømme treningens bidrag.
+[stat attack summary]
+Estimer kombinert krigerstyrke
+[stat defence details]
+En poengsum for den samlede ildkraften til koloniens forsvarstårn. Sjekk også kartet, siden selv kraftige tårn kan gjøre noen innfallsvinkler til kolonien udekket.
+[stat defence summary]
+Estimer kombinert tårnstyrke
+[stat hit points details]
+Treffepoengene til alle koloniens enheter og bygninger lagt sammen. Vekst kan øke denne summen selv under en kamp, så sammenlign den med skaden som er tatt.
+[stat hit points summary]
+Mål total helse i hele kolonien
+[stat damage dealt details]
+Skaden kolonien gjorde på fiendens enheter og bygninger. Del den opp for å se krigere, magi og tårn. Sammenlign kildene for å se hvilke som bidro mest under en kamp.
+[stat damage dealt summary]
+Mål skaden påført fiender
+[stat damage taken details]
+Skade fiender gjorde på koloniens enheter og bygninger. Sammenlign timingen med dødsfall i kamp, helbredelse og bygningstap for å se hvilke angrep som hadde varige effekter.
+[stat damage taken summary]
+Mål skaden som kolonien har lidd
+[stat damage traded details]
+Skade gjort minus skade tatt. Over null vant kolonien kampene sine. Sjekk også tap, siden skade kan repareres eller leges etter kamp.
+[stat damage traded summary]
+Sammenlign skader som er påført og mottatt
+[stat combat deaths details]
+Enheter fra denne kolonien drept av fiender. Del den opp for å se arbeidere, oppdagelsesreisende og krigere separat. Bruk oversikten for å se om kampene nådde arbeidere bak fronten.
+[stat combat deaths summary]
+Tell enheter drept i kamp
+[stat accuracy details]
+Andelen skudd avfyrt av koloniens tårn og oppdagelsesreisende som traff målet deres. Sammenlign med skaden som ble gjort for å bedømme hvor effektive disse treffene var i en kamp.
+[stat accuracy summary]
+Sjekk hvor ofte avstandsangrep treffer
+[stat training details]
+Besøk av enheter til skoler, brakker, veddeløpsbaner og svømmebassenger for å lære en ferdighet. Sammenlign dette med ferdigheter som er oppnådd for å se hvor mye trening forbedret koloniens enheter.
+[stat training summary]
+Tell besøk til opplæringsbygninger
+[stat skills details]
+Ferdighetsnivåer koloniens enheter oppnådde gjennom trening. Sammenlign med fødsler og dødsfall for å se om nye rekrutter fikk erfaring raskt nok til å erstatte trente enheter.
+[stat skills summary]
+Tell oppnådde ferdighetsnivåer
+[stat growth nearby summary]
+Mål ressursvekst nær bygninger
+[stat growth map summary]
+Mål ressursvekst på tvers av kartet
+[stat stranded details]
+Enheter innesperret uten ledig plass å gå på. Se etter blokkerte utganger eller områder omsluttet av vegger og voksende ressurser når tellingen begynner å stige.
+[stat stranded summary]
+Finn enheter fanget av hindringer
+[stat cleared details]
+Ressurser fjernet av arbeidere under rydding av områder for å gi plass. Sammenlign tidspunktet med byggearbeidene for å se når arbeiderne åpnet plass til nye bygninger eller ryddet ruter gjennom hindringer.
+[stat cleared summary]
+Tell ressurser som er fjernet ved å tømme
+[stat win probability summary]
+Estimer en allianses sjanse for seier
+[stat prestige details]
+Koloniens prestisje, opptjent av bygninger på toppnivå. En kamp med et prestisjemål avsluttes når det er nådd. Sjekk det gjenværende kravet og ledelsen over rivaliserende kolonier.
+[stat prestige summary]
+Spor prestisje opptjent av bygninger
+[stat prestige needed summary]
+Sjekk prestisje som fortsatt trengs for å vinne
+[stat prestige lead summary]
+Sammenlign prestisje med den nærmeste rivalen
+[stat school levels summary]
+Spor skolebygging og oppgraderinger
+[stat worker time summary]
+Se hvordan arbeiderne bruker tiden sin
+[stat idle workers summary]
+Mål tiden arbeidere er inaktive
+[stat work by job summary]
+Sammenlign arbeidertildelinger etter bygning
+[stat haul distance details]
+Hvor langt en hogstarbeider i gjennomsnitt var fra bygningen den forsynte, i kartfirkanter i en rett linje. Lengre turer gir mindre tid til hogst.
+[stat haul distance summary]
+Mål avstanden til samlingssteder
+[stat hauling summary]
+Se hvor leveringstiden går
+[stat eating time summary]
+Mål arbeidstiden brukt på å finne måltider
+[stat inn distance summary]
+Mål hvor langt sultne arbeidere reiser
+[stat warriors summary]
+Tell krigere og finn posisjonene deres
+[stat warrior level summary]
+Sammenlign gjennomsnittlig krigerangrepstrening
+[stat warrior duties summary]
+Sjekk hvilke krigere som er tilgjengelige
+[stat intruders details]
+Hvor mange fiendtlige krigere var innenfor 16 ruter fra koloniens bygninger? Der to kolonier ligger tett sammen, teller hver av dem den andres forsvarere. Sjekk nærliggende territorium før du antar et angrep.
+[stat intruders summary]
+Tell fiendtlige krigere i nærheten av hjemmet
+[stat home defence summary]
+Sammenlign krigerstyrke i nærheten av hjemmet
+[stat combat death places summary]
+Finn tap i forhold til hver koloni
+[stat ground movement details]
+Levende bakkeenheter etter omtrentlig hastighetsforhold. «Svøm 2x» betyr å svømme dobbelt så fort som å løpe. Flygende og immobile enheter er ekskludert. Bruk dette til å bedømme verdien av svømmetrening på kart med vann.
+[stat ground movement summary]
+Sammenlign svømme- og løpehastigheter
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Riftlandet trenger et kart med minst 256 ruter på den korteste siden.
+[settings Tooltips]
+Verktøytips
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Forsinket (2,5 s)
+[settings Manual only]
+Kun manuelt
+[library Hold click for more info]
+Hold museknappen inne for mer info
+[help setting display.tooltips summary]
+Velg når hjelpen vises
+[help setting display.tooltips details]
+Hold museknappen inne for mer info (F1)

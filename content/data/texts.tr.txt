@@ -7380,5 +7380,1285 @@ Rift Ülkesi
 Levha boyutu
 [Glacier width]
 Buzul genişliği
+[library More info]
+Daha fazla bilgi
+[library Selected unit]
+Seçili birim
+[help building inn summary]
+Aç birimleri otelde besle
+[help building inn details]
+İşçiler yemek hazırlamak için buraya buğday getirir. Aç birimlerin daha az yürümesi için otelleri yoğun çalışma alanlarının yakınına kur. Otel boş kalıyorsa görevlendirilen işçileri ve yakındaki buğdayı kontrol et.
+[help building swarm summary]
+Yuvada yeni birimler üret
+[help building swarm details]
+İşçiler yeni işçiler, kâşifler ve savaşçılar yetiştirmek için yuvaya yiyecek taşır. Belirli bir birim türüne öncelik vermek için üretim oranlarını ayarla. Koloni büyürken otellere yetecek kadar buğday ayır.
+[help building hospital summary]
+Hastanede yaralı birimleri tedavi edin.
+[help building hospital details]
+Yaralı birlikler görevlerine dönmeden önce iyileşmek için buraya gelirler. Hastaneleri çatışma bölgelerine yakın yerlere yerleştirin ve yaralı askerlerin içeri girebilmesi için girişlerini açık tutun.
+[help building racetrack summary]
+Tren ünitelerini daha hızlı çalışacak şekilde eğitin.
+[help building racetrack details]
+Burada birlikler karada daha hızlı hareket etmek için eğitiliyor. Daha hızlı çalışanlar, özellikle kaynaklar ihtiyaç duyulan binalardan uzakta olduğunda, harita üzerinde malzeme taşımak için daha az zaman harcıyorlar.
+[help building swimmingpool summary]
+Birimlere yüzmeyi öğretin
+[help building swimmingpool details]
+Kara birlikleri burada su geçişi eğitimi alırlar. Daha iyi yüzme becerisi, adalara ve uzak kaynaklara giden yolları açar. Eğitime başlamak için birliklerinizin karadan havuza ulaşabildiğinden emin olun.
+[help building barracks summary]
+Savaşçıları muharebe için eğitin.
+[help building barracks details]
+Savaşçılar, dövüş becerilerini geliştirmek için kışlalara giderler. Eğitim onları geçici olarak cepheden uzaklaştırır, bu nedenle yeni askerlere savaşa göndermeden önce eğitim için zaman tanıyın.
+[help building school summary]
+İşçileri inşa etme ve iyileştirme konusunda eğitin.
+[help building school details]
+İşçiler burada inşaat becerilerini geliştirmek için eğitim alıyorlar. Eğer bir yenileme projesinde malzeme var ama nitelikli işçi yoksa, okulunuzun seviyesini kontrol edin ve işçilere eğitim almaları için zaman tanıyın.
+[help building defencetower summary]
+Yakındaki düşmanlara ateş açın.
+[help building defencetower details]
+Bir kule, menzili içindeki düşman birliklerine ve binalarına saldırır. Düşmanların koloninize yaklaştığı bir yere yerleştirin ve çatışma sırasında mühimmatını yenilemek için işçileri hazırda bulundurun.
+[help building explorationflag summary]
+Bir bölgeyi keşfetmek için kaşifler gönderin.
+[help building explorationflag details]
+Görüş alanına ihtiyaç duyduğunuz yere bu bayrağı yerleştirin. Kaç kaşifin çekileceğini ve ne kadar uzağa gidebileceklerini ayarlayın. Yer saldırısı gereksinimi, hangi kaşiflerin karşılık verebileceğini sınırlar.
+[help building warflag summary]
+Savaşçıları bir bayrağın etrafında toplayın.
+[help building warflag details]
+Tehdit altındaki bir binanın veya düşman mevzisinin yakınına bir savaş bayrağı yerleştirin. Kaç savaşçı çekmek istediğinizi seçin, ardından onları yoğunlaştırmak veya daha geniş bir alanı kapsamak için yarıçapı ayarlayın.
+[help building clearingflag summary]
+Bayrak çevresindeki seçili kaynakları temizle
+[help building clearingflag details]
+Bayrağın yarıçapı içinde hangi kaynakların işçiler tarafından kaldırılması gerektiğini seçin. Değerli malzemelerin yakınında küçük bir yarıçap kullanın, böylece işçiler inşaat alanını temizlerken yakındaki kaynaklara zarar vermezler.
+[help building stonewall summary]
+Yer yollarını duvarlarla engelleyin
+[help building stonewall details]
+Yer birliklerinin yönünü değiştirmek veya koloninize giden yolu daraltmak için bir duvar inşa edin. Kendi işçileriniz için boşluklar bırakın ve yakındaki bina girişlerinin erişilebilir olduğundan emin olun.
+[help building market summary]
+Diğer kolonilerle mal alışverişi yapın.
+[help building market details]
+Pazarlar, kolonilerin meyve alışverişi yapmasına olanak tanır. Ticarete başlamadan önce koloninizin elinde ne olduğunu ve neye ihtiyacı olduğunu kontrol edin. Bir pazarın işleyebileceği malzemeler, maç kurallarına bağlıdır.
+[help unit worker summary]
+Malzemeleri toplayın ve binalar inşa edin.
+[help unit worker details]
+İşçiler, bina istekleri ve işaretlerden iş seçerler. Eğer bir iş bekliyorsa, daha fazla işçi istemeden önce rotayı, gerekli beceriyi ve rakip görevleri kontrol edin.
+[help unit warrior summary]
+Bölgeyi savun ve düşmanlara saldır.
+[help unit warrior details]
+Savaşçılar yakındaki düşmanlarla savaşır ve savaş işaretlerine yanıt verir. Onları göndermeden önce saldırı eğitimlerini ve sağlık durumlarını kontrol edin. Yaralı savaşçılar tedavi görmek için cepheden ayrılabilirler.
+[help unit explorer summary]
+Havadan arazi keşfi
+[help unit explorer details]
+Kaşifler, haritayı ortaya çıkarmak için engellerin üzerinden uçarlar. Onları belirli bir alanın yakınında tutmak için bir keşif bayrağı yerleştirin. Yer saldırısı yapabilen kaşifler istemeden önce yeteneklerini kontrol edin.
+[help unit summary]
+Birimin mevcut faaliyetlerini inceleyin.
+[help unit details]
+Birimin sağlık durumunu, yiyeceklerini ve mevcut görevini kontrol ederek neden işten ayrıldığını anlayın. Birimler, bina isteklerine ve uyarı işaretlerine yanıt olarak kendi görevlerini seçerler.
+[help resources summary]
+Yerel tedarikin kalan kısmını kontrol edin.
+[help resources details]
+Her malzeme, ne kadar kaldığını ve karonun ne kadar malzeme alabileceğini gösterir. Sonsuzluk işareti, toplamanın malzemeyi tüketmediği anlamına gelir. Üretimi genişletmeden önce yakındaki kaynakları kontrol edin.
+[help counter worker-count summary]
+İşçi dengesi ve toplam işçi sayısı
+[help counter worker-count details]
+İlk sayı, serbest çalışan sayısından hâlâ ihtiyaç duyulan çalışan sayısının çıkarılmasıyla elde edilen sayıdır. Negatif bir sayı, bekleyen işlerin olduğunu gösterir. İkinci sayı ise hayatta olan tüm çalışanlarınızı sayar.
+[help counter explorer-count summary]
+Boştaki ve toplam kâşif sayısı
+[help counter explorer-count details]
+İlk sayı, mevcut kaşiflerin sayısını gösterir. İkinci sayı ise halihazırda atanmış kaşifleri içerir. Eğer hiçbiri boş değilse, diğer bayraklardaki istekleri azaltın veya bir kümedeki kaşif üretimini artırın.
+[help counter warrior-count summary]
+Boştaki ve toplam savaşçı sayısı
+[help counter warrior-count details]
+İlk sayı mevcut savaşçıları, ikinci sayı ise hayatta olan tüm savaşçıları gösterir. Yeni bir cephe için takviye istemeden önce mevcut savaş bayraklarını ve yaralı birlikleri kontrol edin.
+[help counter prestige summary]
+Gelişmiş binalardan prestiji takip edin.
+[help counter prestige details]
+En gelişmiş binalarınız prestij kazandırır. Prestij hedefi olan bir maçta, puanınızı diğer kolonilerle karşılaştırın ve İstatistikler bölümünden kalan gereksinimi kontrol edin.
+[help counter win-chance summary]
+Kazanma şansınızı tahmin edin.
+[help counter win-chance details]
+Bu yüzde, kaydedilen maç istatistiklerinden yola çıkarak olası sonucu tahmin eder. Model, planlarınızı veya her taktiksel avantajınızı göremez. Maç ilerledikçe tahminin nasıl değiştiğini izleyin.
+[help counter converted-in summary]
+Koloninize katılan birimleri sayın
+[help counter converted-in details]
+Bu birlikler sizin koloninize bağlılıklarını değiştirdiler. Daha iyi yemekler diğer kolonilerden birlikleri çekebilir. Dönüşümlerin nüfusunuzu artırıp artırmadığını görmek için bu sayıyı ayrılanlarla karşılaştırın.
+[help counter converted-out summary]
+Koloninizden ayrılan birimleri sayın.
+[help counter converted-out details]
+Bu birlikler başka bir koloniye geçti. Ayrılışlar artmaya devam ederse, hanlarınızda yiyecek olup olmadığını, birliklerin onlara ulaşabilip ulaşamadığını ve diğer kolonilerin hangi meyveleri sunduğunu kontrol edin.
+[help counter converted-pair summary]
+Kazanılan ve kaybedilen birimleri karşılaştırın.
+[help counter converted-pair details]
+İki sayım, dönüşüm yoluyla katılan ve ayrılan birimleri gösteriyor. Daha iyi yemekler, birimleri taraf değiştirmeye ikna edebilir. Ayrılışlar gelenlerden fazlaysa, hanlarınızı ve meyve stoğunuzu kontrol edin.
+[help counter rate summary]
+Saniye başına simülasyon adımlarını kontrol edin.
+[help counter rate details]
+Bu, oyunun saniyede kaç adım işlediğini gösterir. İşlem hızı düşerse, ekran hala akıcı görünse bile birimler ve inşaat daha yavaş ilerler.
+[help counter population summary]
+Tüm yaşam birimlerini sayın.
+[help counter population details]
+Bu toplam, işçileri, savaşçıları ve kaşifleri içerir. Hanlarınızın büyüyen bir koloniye ayak uydurup uyduramayacağını görmek için bunu yiyecek arayanların sayısıyla karşılaştırın.
+[help counter buildings summary]
+Koloninizdeki binaları sayın
+[help counter buildings details]
+Bu toplamı, yerleşim yerinizin büyüklüğünü takip etmek için kullanın. Bina türüne göre ayrıntılı bilgi ve inşaatın ve kayıpların bunu nasıl değiştirdiğini görmek için İstatistikler'i açın.
+[help counter food summary]
+Gıda stoklarını kapasiteyle karşılaştırın.
+[help counter food details]
+İlk rakam depolanan gıda miktarını, ikinci rakam ise ne kadarının sığdığını gösterir. Stoklar düşük kalırken birimler aç kalıyorsa, buğday tedarikini ve teslimat rotalarını kontrol edin.
+[help counter hungry summary]
+Yiyeceğe ihtiyaç duyan birimleri sayın.
+[help counter hungry details]
+Aç birlikler yemek bulmak için görevlerini bırakıyor. Bu sayı yüksek kalırsa, hanlarınızın ulaşılabilir olup olmadığını, yer olup olmadığını ve yeterli buğday alıp almadığınızı kontrol edin.
+[help counter hurt summary]
+Tedaviye ihtiyaç duyan üniteleri sayın
+[help counter hurt details]
+Yaralı birlikler iyileşmek için görevlerini bırakabilirler. Çatışma sırasında artan yaralı sayısı, hastane kapasitesini ve cepheden dönüş yolunu kontrol etmek için bir nedendir.
+[help counter attack summary]
+Savaşçılarınızın savaş gücünü tahmin edin.
+[help counter attack details]
+Bu puan, savaşçılarınızın ne kadar sert ve ne kadar hızlı vurduğunu birleştirir. Eğitimlerin koloninizin savaş gücüne nasıl katkıda bulunduğunu görmek için bunu savaşçı sayısıyla karşılaştırın.
+[help counter defence summary]
+Kulelerinizin ateş gücünü tahmin edin.
+[help counter defence details]
+Bu puan, savunma kulelerinizin ateş gücünü birleştirir. Kulelerin konumlarını ve mühimmatlarını da kontrol edin, çünkü güçlü kuleler bile yalnızca menzil içindeki hedefleri koruyabilir.
+[help speed summary]
+Simülasyon hızını değiştirin
+[help speed details]
+Maçın ne kadar hızlı ilerleyeceğini seçin. Bir dövüş sırasında birden fazla sipariş vermek için hızı yavaşlatın veya işçiler inşaat yaparken hızı artırın. Daha yüksek hızlar, tepki vermek için daha az zaman bırakır.
+[help menu summary]
+Maç menüsünü açın
+[help menu details]
+Buradan oyuna geri dönebilir, ayarları değiştirebilir veya maçtan çıkabilirsiniz. Kullanılabilir seçenekler, yerel olarak mı oynadığınıza, çevrimiçi mi oynadığınıza veya tekrar izleyip izlemediğinize bağlıdır.
+[help objectives summary]
+Senaryo hedeflerini kontrol edin.
+[help objectives details]
+Senaryonun sizden neyi başarmanızı istediğini gözden geçirin. Bir sonraki adım net değilse, hedefleri en son talimatlarla karşılaştırın ve hangi hedeflerin henüz tamamlanmadığını kontrol edin.
+[help alliance summary]
+Müttefikleri ve paylaşılan bilgileri gözden geçirin.
+[help alliance details]
+Diğer takımlarla olan ilişkinizi ve hangi bilgileri paylaştığınızı kontrol edin. Saldırı koordinasyonu yapmadan veya koloniniz hakkında ayrıntıları paylaşmadan önce görüş ve sohbet ayarlarınızı gözden geçirin.
+[help buildings summary]
+Yerleştirmek istediğiniz binayı seçin.
+[help buildings details]
+Bir bina seçin, ardından haritada boş bir nokta belirleyin. Yakındaki kaynakları kontrol edin ve işçilerin malzemelerle şantiyeye ulaşmaları için bir rota belirleyin.
+[help flags summary]
+Doğrudan birimler ve işaretleme alanları
+[help flags details]
+Birimleri bir konuma çekmek için bayraklar yerleştirin veya davranışlarını yönlendirmek için alanları boyayın. Görevlerini ve menzilini değiştirmek için mevcut bir bayrağı seçin.
+[help statistics summary]
+Koloni istatistiklerini zaman içinde karşılaştırın.
+[help statistics details]
+Koloninizin nasıl değiştiğini görmek için bir ölçüt seçin. Kıtlığın ne zaman başladığını bulmak için nüfus ve gıda arzı gibi ilgili eğilimleri karşılaştırın.
+[help graphs summary]
+Trendleri ve harita katmanlarını görüntüleyin
+[help graphs details]
+Koloninin durumunu inceleyin ve sorunları tespit etmek için harita katmanını açın. Örneğin, yiyecekten uzak birimleri bulmak için açlık katmanını kullanın.
+[help tools summary]
+Harita araçlarını ve istatistikleri açın.
+[help tools details]
+Sorunları vurgulamak, koloni istatistiklerini incelemek veya mesajları gözden geçirmek için bir katman seçin. Daha geniş bir görünüm gerektiğinde mini haritayı basılı tutarak büyütün.
+[help event summary]
+Bu etkinliği haritada bulun
+[help event details]
+Kamerayı olayın konumuna taşımak için bir bildirim seçin. Tekrarlanan olaylar birlikte görünebilir, bu nedenle birden fazla uyarı aynı anda geldiğinde sayıyı kontrol edin.
+[help minimap summary]
+Kamerayı harita üzerinde hareket ettirin.
+[help minimap details]
+Harita üzerinde bir konum seçerek oraya bakabilirsiniz. Genel bakış özelliğini kullanarak, haritanın tamamını sürüklemeden koloniniz ve uzaktaki birimler arasında geçiş yapabilirsiniz.
+[help zoom summary]
+Harita ölçeğini değiştirin
+[help zoom details]
+Çeşitli cephelerdeki hareketleri takip etmek için görüntüyü uzaklaştırın. Kalabalık bir bina girişini incelemek veya yakındaki birlikler ve kaynaklar arasına hassas bir şekilde bayrak yerleştirmek için yakınlaştırın.
+[help fit summary]
+Genel görünüm ve gerçek boyut arasında geçiş yapın.
+[help fit details]
+Uzak kolonileri birlikte görmek için haritanın tamamını mevcut alana sığdırın. Bireysel binaları ve birimleri incelemek için normal ölçeğe geri dönün.
+[help workers summary]
+İstenen birim sayısını ayarlayın.
+[help workers details]
+Burada çalışması gereken birim sayısını ayarlayın. Birimler meşgulken, seyahatteyken veya müsait değilken atanan sayı daha düşük olabilir. Diğer işler için birimleri serbest bırakmak üzere hedefi azaltın.
+[help priority summary]
+Hangi işlere önce işçi alınacağını seçin.
+[help priority details]
+Daha yüksek öncelik, birden fazla işin işçi için rekabet ettiği durumlarda bu binaya öncelik tanır. Acil ihtiyaçlar veya inşaat için önceliği yükseltin, eksiklik geçtikten sonra ise düşürün.
+[help range summary]
+Bayrağın çalışma yarıçapını ayarlayın.
+[help range details]
+Yarıçap, görevlendirilen birimlerin bayraktan ne kadar uzağa hareket edebileceğini sınırlar. Çalışmayı tek bir noktada yoğunlaştırmak için yarıçapı daraltın veya yakındaki hedefleri kapsamak için yarıçapı genişletin.
+[help production summary]
+Yeni ünitelerin karışımını ayarlayın.
+[help production details]
+Her sayı, yuvanın üretimindeki bir payı temsil eder. İşçilere savaşçıların iki katı ağırlık vermek, her savaşçı için iki işçi anlamına gelir. Bir türü hariç tutmak için payı sıfıra ayarlayın.
+[help clear summary]
+Kaldırılacak kaynakları seçin
+[help clear details]
+Bu bayrağa atanan işçiler, işaretlenen alandaki seçili malzemeleri kaldırır. Sadece bir tür engeli kaldırmanız gerekiyorsa, değerli malzemeleri işaretlemeyin.
+[help level summary]
+Minimum eğitim seviyesi gereklidir.
+[help level details]
+Sadece en az bu kadar eğitim almış birlikler bayrağa cevap verebilir. Yeterli sayıda birlik yoksa gereksinimi düşürün veya gereksinimi yükseltmeden önce daha fazla birlik eğitin.
+[help bombing summary]
+Hangi kaşiflerin yanıt verebileceğini seçin.
+[help bombing details]
+Keşif için herhangi bir kaşife izin verin veya kara hedeflerine saldırma yeteneğine sahip kaşifler gerektirin. Bayrak kimseyi çekmiyorsa, mevcut kaşiflerden herhangi birinin gereksinimi karşılayıp karşılamadığını kontrol edin.
+[help construction summary]
+Onarımları ve yükseltmeleri yönetin
+[help construction details]
+İşlem mümkün olduğunda hasarı onarın veya binayı iyileştirin. Çalışmalar durursa çevredeki alanı, işçi becerilerini ve malzemeleri kontrol edin. İptal, mevcut projeyi sonlandırır.
+[help destroy summary]
+Bu yapının kaldırılmasını yönetin
+[help destroy details]
+Yıkım, bu binayı veya bayrağı kaldırır ve ona atanmış birimleri serbest bırakır. Öncelikle ona bağlı olan şeyleri kontrol edin. Kaldırma işlemi beklemedeyken, iptal işlemi yıkımı durdurur.
+[help cancel summary]
+Bekleyen işlemi iptal et
+[help cancel details]
+Bu bekleyen seçeneği iptal edin ve önceki kontrollere geri dönün. Aynı işlemi tekrar başlatmadan önce haritayı inceleyebilir veya planınızı ayarlayabilirsiniz.
+[help confirm summary]
+Önizlemeyi haritaya yerleştirin
+[help confirm details]
+Onaylamadan önce önizlemenin konumunu ve kapladığı alanı kontrol edin. Yerleştirme engellenmişse, açık alana taşıyın ve birimlerin yaklaşması için yer bırakın.
+[help placement summary]
+Nerede inşa edeceğinizi seçin.
+[help placement details]
+Yapının nereye sığacağını kontrol etmek için önizlemeyi açık bir zemine taşıyın. Konumu belirlemeden önce kaynaklara ve yakındaki binalara giden yolları bırakın.
+[help zone 0 summary]
+Yer birimlerinin şunlardan kaçınması gerekir:
+[help zone 0 details]
+Tehlikeli bir güzergâhın veya güvenli tutmak istediğiniz bir alanın üzerine yasak bölge işareti çizin. İşçilerin malzemelere ulaşabilmesi için etrafından dolaşmanın bir yolunu bırakın.
+[help zone 1 summary]
+Savaşçıların koruyacağı bölgeleri işaretleyin.
+[help zone 1 details]
+Savaşçıların korumasını istediğiniz yolları boyayın. Koloninizin yakınındaki girişlerden ve işlek yollardan başlayın, ardından yerleşiminiz büyüdükçe alanı ayarlayın.
+[help zone 2 summary]
+Temizleme için kaynakları işaretleyin
+[help zone 2 details]
+Yolu veya inşaat alanını engelleyen malzemelerin üzerini boyayın. İşçiler işaretli alanı temizleyecek, bu nedenle fırçayı korumak istediğiniz malzemelerden uzak tutun.
+[help zone 3 summary]
+Tarım için araziyi işaretleyin.
+[help zone 3 details]
+İşçilerin tarım yapmasını istediğiniz alanı boyayın. Koloniye yakın tutun ve işçilerin oraya ulaşabilmesi için komşu binalara giden yolları açık bırakın.
+[help brush summary]
+Bölgeyi boyama şeklinizi ayarlayın.
+[help brush details]
+Bir fırça boyutu seçin ve harita üzerinde sürükleyerek işaretler çizin veya silin. Önemli yolları açık tutmak için girişlerin yakınında küçük bir fırça kullanın.
+[help pan summary]
+Boyama yaparken haritayı hareket ettirin.
+[help pan details]
+İşaretli alanı değiştirmeden haritayı sürüklemek için kaydırma modunu açın. Sınırın bir sonraki bölümü göründüğünde tekrar kapatın.
+[help undo summary]
+Son fırça darbesini tersine çevirin.
+[help undo details]
+Eğer son fırça darbesi bir sınırı aştıysa veya çok fazla alanı kapladıysa, en son yapılan işlemi geri alın. Binalara veya yollara yakın yerleri yeniden boyarken daha küçük bir fırça kullanmayı deneyin.
+[help done summary]
+Bu alanı işaretlemeyi bitirin.
+[help done details]
+Fırçayı bırakın ve palete geri dönün. Çizdiğiniz işaretler haritada kalır. Bunları genişletmek veya silmek için alan aracını tekrar seçin.
+[help normal summary]
+Etkin harita katmanını gizle
+[help normal details]
+Bir sorunu kontrol ettikten sonra normal harita renklerine geri dönün. Katmanı gizlemek, emirlerinizin yerinde kalmasını sağlar ve arazi ve birim renklerinin daha kolay görülmesini sağlar.
+[help starving summary]
+Haritada aç birimleri bulun
+[help starving details]
+Açlık çeken birimlerin kümelendiği yerleri arayın. Aynı alan sürekli olarak işaretlenmişse, en yakın hanlara giden yolları, stoklarında bulunan yiyecekleri ve müsait yerlerini kontrol edin.
+[help damaged summary]
+Haritada yaralı birlikleri bulun
+[help damaged details]
+Çatışma bölgesinin çevresinde yaralı birlik gruplarını arayın. Hastaneye ulaşabiliyorlar mı ve haritanın o bölgesinde daha fazla tedavi kapasitesine ihtiyaç var mı diye kontrol edin.
+[help defense summary]
+Yerel savunma kapsamını inceleyin.
+[help defense details]
+Koloninizin etrafındaki boşlukları tespit etmek için savunulan alanları işaretleyin. Başka bir kule inşa etmeye karar vermeden önce, düşmanların izleyebileceği yollarla kapsama alanını karşılaştırın.
+[help fertility summary]
+Haritada verimli toprakları bulun.
+[help fertility details]
+Harita üzerindeki büyüme koşullarını karşılaştırmak için gölgelendirmeyi kullanın. Koloninizi nereye genişleteceğinize karar vermeden önce yakındaki kaynakları ve işçilerin kat etmesi gereken mesafeyi kontrol edin.
+[help bars summary]
+Sağlık ve gıda rezervlerinizi gösterin.
+[help bars details]
+Olayları takip ederken yaralanmaları ve açlığı tespit etmek için birimlerin yanına çubuklar yerleştirin. Kalabalık gruplar alttaki araziyi görmeyi zorlaştırdığında bunları tekrar gizleyin.
+[help history summary]
+Önceki maç mesajlarını okuyun
+[help history details]
+Başka yerlere bakarken kaçırdığınız sohbet ve oyun bildirimlerini gözden geçirin. Müttefiklerden gelen istekler veya koloninizdeki olaylarla ilgili uyarılar için en son girişleri kontrol edin.
+[help mark summary]
+Müttefiklere bir konum gösterin.
+[help mark details]
+Müttefiklerinizin dikkatini çekmek için haritada bir nokta seçin. Takviye kuvvete ihtiyacınız olup olmadığını veya bir tehdit tespit edip etmediğinizi açıklamak için sohbeti kullanın.
+[help chat summary]
+Diğer oyunculara bir mesaj yazın.
+[help chat details]
+Diğer oyuncularla koordinasyon sağlamak için mesaj alanını açın. Toplanma noktası veya koloniniz hakkındaki ayrıntıları paylaşmadan önce mesajlarınızı kimlerin alabileceğini kontrol edin.
+[help replay play summary]
+Normal oynatma işlemine devam et
+[help replay play details]
+Kaydedilen maçı normal hızda izlemeye devam edin. Olayları an be an takip edin ve belirli bir kararı incelemek istediğinizde tekrar duraklatın.
+[help replay pause summary]
+Kaydedilen maçı duraklatın
+[help replay pause details]
+Pozisyonları incelemek veya takımları karşılaştırmak için oynatmayı mevcut anda durdurun. Tekrar izlemeye hazır olduğunuzda Oynat'ı kullanın.
+[help replay fast-forward summary]
+Tekrarı daha hızlı izleyin
+[help replay fast-forward details]
+Kayıttaki sessiz bölümleri hızla geçerek bir savaşa veya genişleme sahnesine ulaşın. Bireysel hareketleri yakından takip etmek istediğinizde normal oynatmaya geri dönün.
+[help progress summary]
+Tekrar oynatma üzerinden ilerlemeyi kontrol edin.
+[help progress details]
+Mevcut konumu kaydın uzunluğuyla karşılaştırın. Önemli olaylar için hızı yavaşlatmak veya sessiz bölümlerde daha hızlı ilerlemek için oynatma kontrollerini kullanın.
+[help spectator summary]
+Ne izleyeceğinizi seçin
+[help spectator details]
+Takip edeceğiniz takımı seçin ve haritanın hangi bölümlerini göstereceğinize karar verin. Birim hareketlerinin ardındaki emirleri incelemek için bayrakların ve alanların görünürlüğünü değiştirin.
+[help spectator fog summary]
+Görüşün sınırlarını gösterin
+[help spectator fog details]
+Seçilen ekibin bilgi eksikliği yaşadığı yerleri görmek için sis efektini açın. Düşman hareketlerinin ve o ekibin görüş alanının dışındaki tehditlerin daha geniş bir resmini görmek için sis efektini kapatın.
+[help spectator vision summary]
+Ekiplerin görüş alanlarını birleştirin.
+[help spectator vision details]
+Tüm takımların birlikte neler görebildiğini gösterin. Bir takımın birimleri hareket ettiğinde veya bir rakip yaklaştığında ne bildiğini kontrol etmek için tek bir takıma geri dönün.
+[help spectator areas summary]
+Haritada işaretli alanları göster
+[help spectator areas details]
+Birimlerin neden belirli rotalardan kaçındığını veya bir alanı temizlemeye ve korumaya odaklandığını anlamak için boyanmış emirleri ortaya çıkarın. Engellenmemiş bir görünüm için işaretleri gizleyin.
+[help spectator flags summary]
+Haritada bayrakları göster
+[help spectator flags details]
+Takımların birliklerini nereye yönlendirdiğini görmek için bayrakları görüntüleyin. Haritanın kalabalık bir bölümünden geçerken araziyi kapatmadan hareketleri takip etmek için bayrakları tekrar gizleyin.
+[help team summary]
+Bu ekibin bakış açısını takip edin.
+[help team details]
+Bilgilerini incelemek istediğiniz koloniyi seçin. Sis etkinleştirilmiş ve birleşik görüş kapalıyken, o takımın görüş alanını kullanarak maçı takip edebilirsiniz.
+[help message summary]
+Genişlet veya daralt senaryo talimatları
+[help message details]
+Güncel talimatları incelemek için mesajın tamamını açın. Görevi yerine getirirken haritayı daha iyi görebilmek için daha fazla alana ihtiyacınız olduğunda mesajı katlayın.
+[help continue summary]
+Bu talimatları geçin.
+[help continue details]
+Devam etmeden önce mevcut mesajı okumayı bitirin. Onayınızdan sonra senaryo ilerleyebilir, bu nedenle bahsedilen konumları veya hedefleri kontrol etmek için bir an ayırın.
+[help close summary]
+Bu paneli kapatın
+[help close details]
+Buradaki bilgileri inceledikten sonra haritaya geri dönün. Paneli kapatmak mevcut emirleri korur, böylece birimler atadığınız görevlere devam edebilir.
+[help custom summary]
+Özel bir maç ayarlayın
+[help custom details]
+Oyuna başlamadan önce bir harita seçin, rakipler ekleyin ve kuralları ayarlayın. Yeni bir strateji denemek için küçük bir harita ve tek bir rakiple başlayın.
+[help campaign summary]
+Bir dizi görevi oynayın.
+[help campaign details]
+Bir kampanya seçin ve hedeflerini görmek için mevcut bir görevi açın. Zafer kazandıktan sonra ilerlemenizi kontrol etmek ve bir sonraki mücadeleyi seçmek için buraya geri dönün.
+[help load summary]
+Kaydedilmiş bir oyuna devam edin.
+[help load details]
+Kaydedilen bir maçı seçerek, kaydedildiği andan itibaren devam edin. Yüklemeden önce haritayı ve kayıt adını kontrol edin, böylece istediğiniz koloniye geri dönersiniz.
+[help tutorial summary]
+Bir koloniyi yönetmeyi öğrenin
+[help tutorial details]
+İnşa etme, birimleri besleme ve emir verme konularında rehberli dersleri takip edin. Haritadaki mevcut hedefi izleyin ve takıldığınızda ders ipuçlarını kullanın.
+[help online summary]
+İnternet üzerinden oynayın
+[help online details]
+Diğer oyuncuları bulmak ve bir maça katılmak için çevrimiçi lobiye girin. Hazır olduğunuzu işaretlemeden önce odadaki haritayı, takımları ve maç kurallarını kontrol edin.
+[help lan summary]
+Yerel ağda oynayın
+[help lan details]
+Aynı yerel ağda bir maç başlatın veya bir maça katılın. Eğer arkadaşınızın oyunu görünmüyorsa, her iki cihazın da aynı ağa bağlı olduğundan emin olun.
+[help settings summary]
+Oyunu cihazınıza göre ayarlayın.
+[help settings details]
+Düzeni, metin boyutunu, grafikleri, sesi ve kontrolleri değiştirin. Okunması zor etiketler için daha büyük bir metin boyutu veya küçük ekranda daha büyük hedefler için dokunmatik bir düzen deneyin.
+[help editor summary]
+Harita oluşturun veya değiştirin
+[help editor details]
+Araziyi şekillendirmek, kaynakları yerleştirmek ve başlangıç pozisyonlarını ayarlamak için yeni bir harita başlatın veya mevcut bir haritayı açın. Favori bir haritayla deneme yapmadan önce ayrı bir kopyasını kaydedin.
+[help credits summary]
+Globulation 2'nin arkasındaki insanlarla tanışın
+[help credits details]
+Programlamadan çizimlere, müzikten çevirilere kadar oyuna katkıda bulunan kişilerin listesine göz atın. İşiniz bittiğinde ana menüye dönün.
+[help quit summary]
+Globulasyonu Kapat 2
+[help quit details]
+Oyunu bitirdiğinizde oyundan çıkın. Bir sonraki sefer önceki bir koloniye devam etmek için yükleme ekranını açın ve devam etmek istediğiniz kaydı seçin.
+[help report summary]
+Oyunla ilgili bir sorun bildirin.
+[help report details]
+Olayın nasıl gerçekleştiğini, ne beklediğinizi ve soruna yol açan adımları açıklayın. Ulaşılması zor bir kontrol varsa, kullandığınız cihazın yerleşimini ve modelini de belirtin.
+[help more summary]
+Ek menü seçeneklerini bulun
+[help more details]
+Ek oyun seçenekleri, düzenleme araçları ve topluluk bağlantıları için ana menünün geri kalanını açın. Ana oyun seçenekleri için ilk sayfaya geri dönün.
+[help save summary]
+Mevcut maçı kaydet
+[help save details]
+Maçın bir kopyasını bu noktada kaydedin, böylece daha sonra geri dönebilirsiniz. Daha önceki bir kaydın da kullanılabilir olması için farklı bir isim seçin.
+[help load replay summary]
+Kaydedilmiş bir maçı açın
+[help load replay details]
+Maçın başından itibaren tekrarını izlemek için tekrar oynatma seçeneğini kullanın. Oynatma kontrollerini kullanarak bir karar anında duraklatabilir veya sakin anları atlayabilirsiniz.
+[help options summary]
+Oynatma sırasında seçenekleri ayarlayın.
+[help options details]
+Oyun sırasında tercihlerinizi değiştirmek için maç seçeneklerini açın. Grafik, düzen ve oyun kontrolüyle ilgili daha fazla seçenek için tam ayarlar ekranını kullanın.
+[help telemetry summary]
+Bilgisayar oyuncularının kararlarını inceleyin.
+[help telemetry details]
+Bilgisayar oyuncularının neler yaptığına dair bilgileri inceleyin. Seçtikleri eylemin nedenini anlamak için önceliklerini haritadaki binalar ve birimlerle karşılaştırın.
+[help hive summary]
+Komutana emir ver.
+[help hive details]
+Koloniniz için bir görev tanımlayın veya mevcut emirleri gözden geçirin. Kontroller bölümünden emirleri tek tek duraklatabilir veya iptal edebilir ve komutan kısayollarını değiştirebilirsiniz.
+[help pause summary]
+İşlemi duraklatın veya devam ettirin
+[help pause details]
+Durumu gözden geçirmek için işlemi durdurun veya hazır olduğunuzda devam edin. Ağ tabanlı bir maçta, ara vermeden önce mevcut duraklamaları kontrol edin.
+[help restart summary]
+Bu derse tekrar başla
+[help restart details]
+Mevcut dersin başına dönerek talimatları tekrarlayın ve adımları tekrar uygulayın. Bu denemede kaydettiğiniz ilerleme kaybolacaktır.
+[help leave summary]
+Mevcut maçtan ayrıl
+[help leave details]
+Ayrılmadan önce onayı gözden geçirin. Daha sonra devam etmek istiyorsanız önce yerel bir oyun kaydedin. Çevrimiçi bir maçtan ayrıldıktan sonra diğer oyuncular oynamaya devam edebilir.
+[help return summary]
+Haritaya geri dön
+[help return details]
+Maç menüsünü kapatın ve mevcut oyuna veya tekrar oynatmaya geri dönün. Oyunun devam etmesini bekliyorsanız ve hiçbir şey hareket etmiyorsa, duraklatma göstergesini kontrol edin.
+[help share A summary]
+Bu takımla ittifakınızı kurun.
+[help share A details]
+Koloninizin bu takımı müttefik olarak görüp görmeyeceğine karar verin. İş birliğine güvenmeden önce diğer takımın niyetlerini kontrol edin ve ayrı görüş ve sohbet seçeneklerini inceleyin.
+[help share V summary]
+Harita vizyonunuzu bu ekiple paylaşın.
+[help share V details]
+Bu ekibin koloninizin görebildiği şeyleri görmesine izin verin. Paylaşılan görüş, saldırı ve savunmayı koordine etmeye yardımcı olur, ancak aynı zamanda birimlerinizin konumlarını da ortaya çıkarabilir.
+[help share fV summary]
+Bu ekiple gıda bilgilerini paylaşın.
+[help share fV details]
+Ekibin yemek tesislerinizi görmesine izin verin ki birimleri yemek yiyebilecekleri yerler bulabilsin. Daha fazla ziyaretçiye yemek sunmadan önce buğday stoğunuzu kontrol edin.
+[help share mV summary]
+Piyasa bilgilerini bu ekiple paylaşın.
+[help share mV details]
+Bu ekibin pazarlarınızı görmesine ve takas işlemlerini düzenlemesine izin verin. Hangi malları takas etmek istediğinizi ve çalışanların ilgili pazarlara ulaşabilip ulaşamayacağını kontrol edin.
+[help share C summary]
+Bu takımı sohbete dahil edin
+[help share C details]
+Bu ekibin mesajlarınızı alıp almayacağını seçin. Saldırı planları göndermeden veya müttefiklerden belirli bir yeri savunmalarını istemeden önce seçilen ekipleri gözden geçirin.
+[help setting graphics.artwork summary]
+Sanat eserinin detay seviyesini seçin.
+[help setting graphics.artwork details]
+Daha yüksek çözünürlüklü görseller, yakınlaştırdığınızda daha fazla ayrıntı gösterir. Cihazınızdaki yükü azaltmak için orijinal görselleri seçin. Bu değişiklik, bir sonraki oyun veya düzenleyiciyi açtığınızda geçerli olacaktır.
+[help setting graphics.artwork.keep summary]
+Orijinal sanat eserini saklayın.
+[help setting graphics.artwork.keep details]
+Gelecek oyunlarda daha yüksek detay seviyesini otomatik olarak denemek yerine orijinal sprite'ları kullanın. Orijinal çizimlere geçtikten sonra oyun daha akıcı hale gelirse bu seçeneği tercih edin.
+[help setting display.mode summary]
+Pencere ve tam ekran arasında geçiş yapın.
+[help setting display.mode details]
+Diğer uygulamaların görünür kalmasını sağlamak için bir pencere kullanın veya haritaya daha fazla alan tanımak için ekranı doldurun. Kontroller çok küçük görünüyorsa arayüz ölçeğini ayrı olarak ayarlayın.
+[help setting display.uiscale summary]
+Tüm arayüzü yeniden boyutlandırın
+[help setting display.uiscale details]
+Kontrolleri daha kolay okumak ve seçmek için ölçeği artırın. Daha küçük ölçekler harita için daha fazla alan bırakır. Yalnızca yazı boyutunu büyütmek için Metin boyutunu kullanın.
+[help setting graphics.skins summary]
+Özel koloni görünümlerini göster
+[help setting graphics.skins details]
+Oyuncuların birimleri ve binaları için seçtikleri koloni görünümlerini görüntüleyin. Cihazınızda bu özelliği kapatarak tanıdık klasik görselleri ve takım renklerini kullanabilirsiniz.
+[help setting graphics.clouds summary]
+Harita üzerinde bulutları göster
+[help setting graphics.clouds details]
+Arazinin üzerine bulutlar çizin. Küçük birimlerin ve kaynakların daha net görünmesi için bulutları kapatabilirsiniz. Bulut gölgelerinin kendi ayarları vardır, isterseniz onları da tutabilirsiniz.
+[help setting graphics.shadows summary]
+Arazi üzerindeki bulut gölgelerini göster
+[help setting graphics.shadows details]
+Bulutlar geçerken yerde gölge alanları görüntüleyin. Bu gölgeler harita renklerini veya katmanlarını okumayı zorlaştırıyorsa, bunları bağımsız olarak gizleyebilirsiniz.
+[help setting graphics.particles summary]
+Duman ve bina efektlerini göster.
+[help setting graphics.particles details]
+Binaların etrafında duman gibi küçük efektler görüntüleyin. Büyük yerleşim yerlerinde görsel karmaşayı azaltmak veya yoğun binaların yakınında görüntüleme yavaşlıyorsa bu efektleri kapatın.
+[help setting graphics.magic summary]
+Büyülerin nasıl görüneceğini seçin
+[help setting graphics.magic details]
+Tam efektler, savaş sırasında büyüyü canlandırır. Animasyon dikkat dağıtıcıysa veya savaşları takip etmeyi zorlaştırıyorsa, basit efektleri seçin. Büyünün ne zaman gerçekleştiğini yine de görebilirsiniz.
+[help setting graphics.torus summary]
+Otomatik olarak torus görünümüne geçin.
+[help setting graphics.torus details]
+Harita kenarlarından kıvrılır. Bu görünüm, haritayı uzaklaştırdıkça karşıt tarafların nasıl birleştiğini göstermeye yardımcı olur. Bu seçeneğin etkili olması için görüntüleyicinizin bunu desteklemesi gerekir.
+[help setting display.menutheme summary]
+Menü ve lobi renklerini değiştirin
+[help setting display.menutheme details]
+Menülerde, çok oyunculu odalarda ve sonuçlarda kullanılan renkleri ve arka planı seçin. Etiketler arka plana karışıyorsa başka bir tema deneyin. Maç diyalogları ayrı bir temaya sahiptir.
+[help setting display.gametheme summary]
+Oyun sırasında renkleri değiştirin
+[help setting display.gametheme details]
+Maçlardaki ve editördeki diyaloglar ve dokunmatik kontroller için kullanılan renkleri seçin. En sık oynadığınız araziye göre öne çıkan bir tema deneyin.
+[help setting graphics.panels summary]
+Opak veya yarı saydam paneller seçin.
+[help setting graphics.panels details]
+Yarı saydam paneller, kontrollerin arkasındaki haritanın bir kısmını görmenizi sağlar. Hareketli birimler veya desenli arazi metni okumayı zorlaştırıyorsa, opak panelleri seçin.
+[help setting display.textsize summary]
+Harita yakınlaştırmasından bağımsız olarak metni büyüt
+[help setting display.textsize details]
+Arayüz genelindeki harf boyutlarını artırın. Daha büyük metin daha fazla satıra yayılabilir, bu nedenle bazı panellerde kaydırma gerekebilir. Harita aynı ölçekte kalır.
+[help setting display.presentation summary]
+Arayüz düzenini seçin
+[help setting display.presentation details]
+Ekranınıza ve giriş yönteminize uygun bir düzen seçin. Telefon düzenleri, sık kullanılan işlemleri başparmağınızın erişebileceği yerde tutarken, daha büyük ekranlar haritanın yanında daha fazla kontrolün görünür kalmasını sağlayabilir.
+[help setting graphics.fps summary]
+Hedef kare hızını ayarlayın.
+[help setting graphics.fps details]
+Daha yüksek kare hızları, kaydırma ve animasyonları daha akıcı hale getirebilir ancak daha fazla güç tüketir. Pil ömrünü korumak için hedef değeri düşürün. Oyun hızı, maçın ne kadar hızlı ilerlediğini kontrol eder.
+[help setting graphics.paths summary]
+Yol çizgilerinin görünümünü değiştirin.
+[help setting graphics.paths details]
+Kalın çizgiler, yoğun arazide daha belirgin durur. Yarı saydam çizgiler ise haritanın daha büyük bir bölümünün görünmesini sağlar; bu da birçok rotanın aynı bölgeden geçtiği durumlarda faydalı olabilir.
+[help setting graphics.indicators summary]
+İlerleme çubuklarının kenarlarını yumuşatın.
+[help setting graphics.indicators details]
+Göstergeler doldukça veya boşaldıkça hareketli kenarları yumuşatın. Düşük ekran çözünürlüğünde birkaç küçük çubuğu kontrol ederken daha sert kenarlar tercih ediyorsanız yumuşatma özelliğini kapatın.
+[help setting graphics.animation summary]
+Dekoratif arayüz sanat eserini canlandırın
+[help setting graphics.animation details]
+Zafer görselleri gibi dekoratif öğelerde harekete izin verin. Maçtan sonra sabit bir görüntü için hareketi kapatın. Hareketi azaltmak da bu animasyonu kapatabilir.
+[help setting graphics.zoomdetail summary]
+Harita yakınlaştırmasına göre ayrıntı düzeyini ayarlayın.
+[help setting graphics.zoomdetail details]
+Genel görünümü okunaklı tutmak için uzaklaştırırken birimleri, araziyi, bölgeleri ve göstergeleri basitleştirin. Bireysel birimleri ve yakındaki özellikleri daha net görmek için tekrar yakınlaştırın.
+[help setting graphics.unitmotion summary]
+Oyun adımları arasında sorunsuz geçiş
+[help setting graphics.unitmotion details]
+Simülasyon adımları arasında ara pozisyonlar çizerek birimlerin sürekli hareket ediyormuş gibi görünmesini sağlayın. Hareketi ayrı adımlarda görmek veya daha yavaş bir cihazda çizim işini azaltmak için bu özelliği kapatın.
+[help setting graphics.smoothfog summary]
+Harita görünürlüğündeki kademeli geçişler
+[help setting graphics.smoothfog details]
+Birimler araziyi ortaya çıkardıkça veya görüş alanından çıktıkça, arazi görünümünü kademeli olarak soluklaştırın. Keşfedilen bölgenin kenarı hareket ettiğinde anında görsel değişiklik için bu özelliği kapatın.
+[help setting graphics.renderer summary]
+Oyunun kareleri nasıl çizeceğini seçin.
+[help setting graphics.renderer details]
+Cihazınızın desteklediği bir görüntüleyici seçin. Değişiklik, bir sonraki tamamlanan kareden sonra geçerli olur, böylece maç devam ederken haritanın nasıl göründüğünü karşılaştırabilirsiniz.
+[help setting display.zoomdrag summary]
+Tek parmakla yakınlaştırma
+[help setting display.zoomdrag details]
+Haritaya iki kez dokunun ve ikinci dokunuşta parmağınızı basılı tutun. Ölçeği değiştirmek için sürükleyin, ardından görünüm istediğiniz gibi olduğunda parmağınızı kaldırın.
+[help setting display.thumb summary]
+Kontrolleri tercih ettiğiniz ele doğru hareket ettirin.
+[help setting display.thumb details]
+Sık kullandığınız işlemler için başparmağınıza en yakın olan alt köşeyi seçin. Telefon düzeni, ekranın karşısına uzanmayı kolaylaştırmak için kontrolleri o tarafta toplar.
+[help setting audio.mute summary]
+Sessizlik, müzik ve sesler
+[help setting audio.mute details]
+Oyun sesini, tercih ettiğiniz ses seviyelerini kaybetmeden kapatın. Önceki ses karışımını tekrar duymak için sessize alma özelliğini kapatın veya müzik ve sesi ayrı ayrı ayarlayın.
+[help setting audio.set summary]
+Her maç için müzik seçin.
+[help setting audio.set details]
+Oyun sırasında dinlemek istediğiniz müziği seçin. Maçlar arasında çeşitlilik sağlamak için rastgele seçim yapın. Mevcut seçenekler, yüklü müzik setlerine bağlıdır.
+[help setting audio.music summary]
+Müzik sesini ayarlayın
+[help setting audio.music details]
+Seslerden bağımsız olarak müzik sesini yükseltin veya alçaltın. Maç sırasında mesajlar zor duyuluyorsa, önce müziğin sesini kısın ve sesin açık olduğundan emin olun.
+[help setting audio.voice summary]
+Ses seviyesini ayarlayın
+[help setting audio.voice details]
+Seslerin, müzik eşliğinde ne kadar yüksek sesle duyulacağını ayarlayın. Maç devam ederken konuşmalar zor duyuluyorsa, bu seviyeyi yükseltin veya müziğin sesini kısın.
+[help setting audio.library summary]
+Mevcut müzik setlerini yönetin
+[help setting audio.library details]
+Bu cihazda bulunan müzikleri inceleyin, ek müzik setleri yükleyin veya müzik içe aktarın. Maç sırasında hangi müzik setinin çalacağını seçmek için müzik ayarlarına geri dönün.
+[help setting gameplay.gradientBackend summary]
+Yol bulma işleminin nerede çalışacağını seçin.
+[help setting gameplay.gradientBackend details]
+Birimlerin yol bulmak için kullandığı haritaları hangi işlemcinin hesaplayacağını seç. Desteklenmeyen işleri ana işlemci (CPU) üstlenir. Değişiklik bir sonraki simülasyon adımında geçerli olur.
+[help setting gameplay.gradientAlgorithm summary]
+Rota hesaplamasının nasıl yapılacağını seçin.
+[help setting gameplay.gradientAlgorithm details]
+Harita üzerindeki mesafeleri hesaplamak için kullanılan yöntemi seçin. Her yöntem, birimlerin takip edeceği aynı alanı üretir, ancak hesaplama süresi cihaza göre değişebilir.
+[help setting gameplay.speed summary]
+Varsayılan oyun hızını seçin
+[help setting gameplay.speed details]
+Simülasyon süresinin ne kadar hızlı ilerleyeceğini ayarlayın. Kontrolleri öğrenirken daha yavaş bir tempo seçin veya inşaat ve ünite eğitimi için bekleme sürelerini kısaltmak için daha hızlı bir tempo seçin.
+[help setting gameplay.autosave summary]
+İlerlemenizi otomatik olarak kaydedin.
+[help setting gameplay.autosave details]
+Oyunun güncel bir kopyasını saklamak için yaklaşık dakikada bir kaydedin. Daha sonra belirli bir ana geri dönmek isterseniz, ayrı bir isimli kayıt dosyası oluşturun.
+[help setting player.name summary]
+Görünür oyuncu adınızı seçin.
+[help setting player.name details]
+Diğer oyuncuların görmesi gereken adı girin. Hemen kaydetmek için Enter tuşuna basın veya alandan çıkın. Düzenleme sırasında önceki adı geri yüklemek için Escape tuşuna basın.
+[help setting player.language summary]
+Arayüz dilini seçin
+[help setting player.language details]
+Oyun boyunca menüler, kontroller ve yardım için kullanılacak dili seçin. Çevirinin hala eksik olduğu durumlarda, bunun yerine İngilizce metni görebilirsiniz.
+[help setting controls.cursor summary]
+Oyunun fare imlecini kullanın.
+[help setting controls.cursor details]
+Oyun sırasında Globulation 2 imlecini görüntüleyin. Sistem imlecinizi tercih ediyorsanız veya haritaya göre takip etmeyi daha kolay buluyorsanız bu özelliği kapatın.
+[help setting controls.wheel summary]
+Menüleri tekerleği kullanarak kaydırın.
+[help setting controls.wheel details]
+Uzun menüler ve ayar listeleri için tekerlek kaydırma özelliğini etkinleştirin. Bu tercihten bağımsız olarak, tekerlek oyun içinde ve düzenleyicide haritayı yakınlaştırmaya devam eder.
+[help setting buildings.remember summary]
+Oyunlar arasında görev seçimlerini taşıyın.
+[help setting buildings.remember details]
+Maçlar arasında binalara kaç birim atadığınızı hatırlayın. Belirli bir harita için atamaları değiştirdikten sonra sıfırdan başlamayı tercih ederseniz bu özelliği kapatın.
+[help setting hive.enabled summary]
+Komutan emirleri için kısayolları etkinleştirin
+[help setting hive.enabled details]
+Komutana bir görev vermek veya menü açmadan çalışmasını durdurmak için klavye kısayollarını kullanın. Başka bir kısayol çakışıyorsa, Kontroller altındaki tuş atamalarını gözden geçirin.
+[help setting hive.supervision summary]
+Yeni siparişler için takip işlemlerine izin verin.
+[help setting hive.supervision details]
+Komutanın yeni emirleri kontrol etmesine ve gerektiğinde takip etmesine izin verin. Takip işlemleri kredi tüketir. Zaten kurulmuş olan emirler, ek kredi gerektirmeden çalışmaya devam edebilir.
+[help setting mcp.enabled summary]
+MCP sunucusuna bağlantılara izin ver
+[help setting mcp.enabled details]
+Oyunla uyumlu bir istemcinin etkileşim kurmasını istediğinizde bu arayüzü etkinleştirin. Bağlantı ayarlarını kontrol edin ve bağlanacak bir istemciniz yoksa kapalı bırakın.
+[help setting mcp.port summary]
+Sunucunun bağlantı noktasını ayarlayın.
+[help setting mcp.port details]
+MCP istemcisinin oyuna bağlanmak için kullanacağı bağlantı noktasını seç. İstemcide de aynı numarayı kullan. Bu bağlantı noktası zaten kullanılıyorsa başka birini seç.
+[help setting privacy.crashReports summary]
+Kaza raporlarını otomatik olarak gönder
+[help setting privacy.crashReports details]
+Bir kaza sonrasında otomatik olarak bir teşhis raporu gönderilip gönderilmeyeceğini seçin. Hangi ayrıntıların dahil edildiğini öğrenmek istiyorsanız, bu özelliği etkinleştirmeden önce raporlama bilgilerini inceleyin.
+[help assignment summary]
+İlk birim talebini ayarlayın.
+[help assignment details]
+Yeni bir bina veya bu tip bir bayrak için talep edilecek birim sayısını seçin. İnşaat alanları ve tamamlanmış binaların ihtiyaçları farklı olabilir, bu nedenle seçilen aşamayı kontrol edin.
+[help radius summary]
+Başlangıç bayrak yarıçapını ayarlayın.
+[help radius details]
+Bu tür bayrağı ilk yerleştirdiğinizde birliklerin ne kadar uzağa gidebileceğini seçin. Oyun sırasında, araziye uygun olarak her bir bayrağı ayrı ayrı ayarlayabilirsiniz.
+[help binding summary]
+Bu klavye kısayolunu düzenle
+[help binding details]
+Bu işlem için bir tuş kombinasyonu seçin. Başka bir komutun zaten bu kombinasyonu kullanıp kullanmadığını kontrol edin ve işlemin uygulanacağı oyun veya düzenleyicide yeni kısayolu deneyin.
+[help rule victory summary]
+Koloninin nasıl kazanacağını seçin
+[help rule victory details]
+Koloninin prestij kazanarak veya fetih yoluyla zafer elde etmesine izin verin. Fetih seçeneği prestij zafer koşulunu ortadan kaldırır, ancak senaryo yine de kendi senaryosuyla sona erebilir.
+[help rule timeLimit summary]
+Zafer için bir son tarih belirleyin.
+[help rule timeLimit details]
+Maçın ne kadar süreceğini seçin. Süre dolduğunda, en yüksek prestije sahip koloni kazanır. Süre sınırlaması olmadan oynamak için süreyi kapatın.
+[help rule winProbability summary]
+Kritik maçı erken bitirin
+[help rule winProbability details]
+Tahmin edilen bir sonuç için oyunu bitirme güven eşiğini seçin. Daha yüksek bir eşik, daha güçlü bir tahmin gerektirir. Maçı oynamaya devam etmek için bu seçeneği kapatın.
+[help rule alliancesChange summary]
+İttifakların değişmesine izin verin
+[help rule alliancesChange details]
+Oyun sırasında diplomasiyi etkinleştirerek kolonilerin taraf değiştirmesine veya yeni ittifaklar kurmasına olanak tanıyın. Takımların başlangıçtaki gibi sabit kalmasını istiyorsanız, diplomasiyi kapatın.
+[help rule speed summary]
+Oyunun temposunu belirleyin.
+[help rule speed details]
+Hareket, inşaat ve savaş dahil olmak üzere tüm simülasyonun çalışma hızını değiştirin. Daha yavaş bir hız, oyunculara aynı anda birden fazla olay gerçekleştiğinde tepki vermek için daha fazla zaman tanır.
+[help rule revealTerrain summary]
+Arazi yapısını başlangıçtan itibaren göster
+[help rule revealTerrain details]
+Maç başladığında herkese arazinin görünümünü verin. Oyuncular hemen rota planlayabilirler, ancak yine de gizlenmiş düşman birliklerini bulmak için keşif yapmaları gerekir.
+[help rule workers summary]
+Başlangıç iş gücünü seçin
+[help rule workers details]
+Oluşturulan haritada her koloninin kaç işçiyle başlayacağını ayarlayın. Ek işçiler erken genişlemeyi hızlandırır ve beslenmesi gereken ağız sayısını artırır.
+[help rule unitLevel summary]
+Başlangıç birimlerinin eğitim seviyesini ayarlayın.
+[help rule unitLevel details]
+Oluşturulan haritalardaki birimlere eğitimde öncelik tanıyın. Daha yüksek seviyeler, gelişmiş becerileri daha erken kullanmalarına olanak tanır. Önceden hazırlanmış haritalar kendi başlangıç birimlerini korur.
+[help rule stockpile summary]
+Takımlara fazladan başlangıç malzemesi verin.
+[help rule stockpile details]
+Maç başladığında her takımın ortak havuzuna kaynak ekleyin. Daha büyük bir stok, kolonilere kendi üretimlerini kurarken kullanabilecekleri daha fazla malzeme sağlar.
+[help rule regrowth summary]
+Kaynakların geri dönüş hızını ayarlayın.
+[help rule regrowth details]
+Hasat edilen kaynakların ne kadar hızlı yeniden büyüyeceğini ve yayılacağını seçin. Daha yavaş büyüme, yakındaki kaynakların daha kolay tükenmesine neden olur ve işçilerin malzeme için daha uzak mesafelere seyahat etmelerini gerektirebilir.
+[help rule instantConstruction summary]
+İnşaat alanlarını hemen tamamlayın
+[help rule instantConstruction details]
+İnşaat alanlarına malzeme getirmek için işçilerin beklemesini atlayın. Binalar anında tamamlanır, böylece oyuncular hızla genişleyebilir ve işçileri diğer işlere yönlendirebilirler.
+[help rule hunger summary]
+Yemek bulmak için birimlere ihtiyaç duyulmaktadır.
+[help rule hunger details]
+Açlık modu açıkken, birimler yemek yemek için işlerini bırakmak zorunda kalırlar ve güvenilir bir gıda tedarikine ihtiyaç duyarlar. Koloni yönetiminin diğer yönlerini uygulamak için bu modu kapatın.
+[help rule combat summary]
+Takımların savaşmasına izin verin.
+[help rule combat details]
+Rakip takımların birbirine saldırmasına izin verin. İnşa etme ve kaynak yönetme pratiği yaparken barışçıl oyun için savaşı kapatın. Bu durumda diğer savaş ayarlarının hiçbir etkisi olmaz.
+[help rule glassCannon summary]
+Dayanıklılığınızdan ödün vererek daha güçlü saldırılar elde edin.
+[help rule glassCannon details]
+Birimler daha fazla hasar verir ancak daha az can puanına ve zırha sahiptir. Savaşlar hızla sona erebilir, bu nedenle konumlandırma ve takviyelerin zamanlaması özellikle önemlidir.
+[help rule buildingStrength summary]
+Binaların hasara ne kadar dayanabileceğini ayarlayın.
+[help rule buildingStrength details]
+Binaların dayanıklılık puanlarını artırarak savunmacılara saldırılara karşılık vermek için daha fazla zaman tanıyın. Daha güçlü binaların yıkılması da saldırı güçleri için daha uzun sürer.
+[help rule woundedRetreat summary]
+Yaralı birimlerin iyileşmesine izin verin.
+[help rule woundedRetreat details]
+Yaralı birliklerin sağlık durumları henüz yerindeyken tedavi için geri çekilmelerine izin verin. Geri çekilme kapalıyken, birlikler öldürülene kadar çatışmada kalabilirler.
+[help rule unitsCanDie summary]
+Birimlerin ölüp ölmeyeceğini seçin.
+[help rule unitsCanDie details]
+Normalde birimler canları sıfıra ulaştığında ölürler. Bunu kapatarak, aksi takdirde ölümcül hasar alacak olsalar bile, tek bir can puanıyla hayatta kalmalarını sağlayabilirsiniz.
+[help rule unitTraining summary]
+Eğitim ve bina iyileştirmelerine izin verin.
+[help rule unitTraining details]
+Birimlerin eğitim binalarında seviye atlamasına ve koloninin binalarını yükseltmesine izin verin. Bu özellik kapalıyken bile binalar hasar aldıktan sonra onarılabilir.
+[help setup map summary]
+Harita seçin veya oluşturun
+[help setup map details]
+Mevcut bir harita seçin veya bir harita oluşturucu kullanarak yeni bir harita oluşturun. Oyuncuları seçmeden önce başlangıç pozisyonlarını, yakındaki kaynakları ve koloniler arasındaki rotaları önizleme bölümünden kontrol edin.
+[help setup players summary]
+Oyuncuları ve takımları düzenleyin.
+[help setup players details]
+Kimlerin oynayacağını ve hangi kolonilerin birlikte başlayacağını seçin. Bu maçın kurallarına geçmeden önce rakiplerin sayısını ve takımlarını kontrol edin.
+[help setup rules summary]
+Bu maç için kurallar belirleyin.
+[help setup rules details]
+Öncelikle bir kurallar kümesi belirleyin, ardından zafer koşullarını, ekonomiyi veya savaşı değiştirmek için bireysel seçenekleri ayarlayın. Başlamadan önce orijinal kurallar kümesinden olan farklılıkları gözden geçirin.
+[help quality summary]
+Adalet açısından başlangıç pozisyonlarını karşılaştırın.
+[help quality details]
+Başlangıç koşullarının ayrıntılı dökümünü açarak oluşturulan haritanın koloniler arasında nasıl karşılaştırıldığını görün. Başka bir harita oluşturmaya karar vermeden önce başlangıçlar arasındaki farklılıkları kontrol edin.
+[help strategy summary]
+Bu bilgisayar rakibinin stratejisini inceleyin.
+[help strategy details]
+Seçtiğiniz bilgisayar oyuncusunun maça nasıl yaklaştığını okuyun. Uygun bir rakip seçmek veya takım arkadaşlarına oyunda farklı roller vermek için onun güçlü yönlerini ve önceliklerini kullanın.
+[help reset summary]
+Orijinal kural değerini geri yükle
+[help reset details]
+Bu kuralda yapılan değişikliği geri alın ve seçilen kural kümesi tarafından sağlanan değeri kullanın. Değiştirdiğiniz diğer kurallar bu maç için mevcut değerlerini koruyacaktır.
+[help editor menu summary]
+Harita düzenleyici menüsünü açın
+[help editor menu details]
+Haritayı yönetmek için editörün ana komutlarını açın veya editörden çıkın. Başka bir harita açmadan veya düzenleme oturumunu sonlandırmadan önce çalışmanızı kaydedin.
+[help editor terrain summary]
+Kara ve suyu şekillendirin
+[help editor terrain details]
+Arazi fırçası seçin ve harita üzerinde boyayarak zemini değiştirin. Başlangıç pozisyonlarını ve kaynakları yerleştirmeden önce birimlerin nerede yürüyebileceğini veya yüzebileceğini kontrol edin.
+[help editor resources summary]
+Kaynakları uygun araziye yerleştirin.
+[help editor resources details]
+Boyamadan önce bir malzeme seçin ve hangi arazi yapısının bu malzemeyi desteklediğini kontrol edin. Her başlangıç kolonisine malzeme erişimi sağlayın ve işçilerin bunlara ulaşabilmesi için yollar bırakın.
+[help editor buildings summary]
+Bir ekip için binalar yerleştirin.
+[help editor buildings details]
+Binanın sahibi olacak takımı seçin, ardından bir bina ve uygun bir konum belirleyin. Yakındaki engelleri eklemeden önce birimlerin girişine ulaşabildiğinden emin olun.
+[help editor flags summary]
+Bayrakları ve birlikleri yerleştirin
+[help editor flags details]
+Önce takımı seçin, ardından yerleştirmek istediğiniz bayrağı veya birimi seçin. Aynı gruba daha fazla nesne eklemeden önce haritadaki takım rengini kontrol edin.
+[help editor teams summary]
+Haritanın ekiplerini yönetin.
+[help editor teams details]
+Nesnelerini düzenlemek istediğiniz takımı seçin veya haritada bulunan takımları değiştirin. Takım ekledikten veya kaldırdıktan sonra başlangıç pozisyonlarını kontrol edin.
+[help editor team summary]
+Yeni nesnelerin kime ait olduğunu seçin
+[help editor team details]
+Birimleri, binaları ve bayrakları yerleştirirken kullanılacak takımı seçin. Boyamadan önce aktif rengi kontrol edin, böylece yeni nesneler hedeflediğiniz koloniye ait olsun.
+[help editor shape summary]
+Fırça izini seçin
+[help editor shape details]
+Her fırça darbesinin etkileyeceği alanın şeklini ve boyutunu seçin. Açık araziler için geniş bir fırça, detaylı sınırlara yakın yerler için ise küçük bir fırça kullanın.
+[help editor rename summary]
+Seçilen harita alanına bir ad verin.
+[help editor rename details]
+Bu numaralı alana amacını açıklayan bir ad verin. Senaryoyu düzenlerken aynı bölgeyi tekrar bulabilmek için öncelikle alan numarasını kontrol edin.
+[help editor refresh summary]
+Doğurganlık göstergesini yeniden hesaplayın.
+[help editor refresh details]
+Haritayı değiştirdikten sonra verimlilik bilgilerini yenileyin. Daha fazla kaynak veya arazi yerleştirmeden önce başlangıç pozisyonlarının etrafındaki büyüme koşullarını karşılaştırmak için güncellenmiş görünümü kullanın.
+[help editor experiment summary]
+Deneysel bir düzenleme özelliğini etkinleştirin
+[help editor experiment details]
+Bu harita için etkinleştirmeden önce gerekli deneyi gözden geçirin. Etkinleştirildikten sonra, ilgili araçlar, sıradan haritaların devre dışı bırakmış olabileceği özellikleri kullanmanıza olanak tanır.
+[help account summary]
+Çevrimiçi hesap seçeneklerinizi açın
+[help account details]
+Maça katılmadan önce hangi hesabı kullandığınızı kontrol edin. Profilinizi incelemek veya giriş şeklinizi değiştirmek istiyorsanız, buradaki hesap işlemlerini açın.
+[help match page summary]
+Maç sayfasına çevrimiçi olarak erişin.
+[help match page details]
+Tarayıcınızda bu maçın çevrimiçi kaydını görüntüleyin. Açmak istediğiniz oyunu bulmak için öncelikle geçmiş listesindeki tarihi ve oyuncuları kontrol edin.
+[help back summary]
+Önceki ekrana dön
+[help back details]
+Önceki bir seçimi gözden geçirmek için bir adım geri gidin veya geldiğiniz listeye geri dönün. Geçerli ekrandan ayrılmadan önce tamamlanmamış düzenlemeleri kontrol edin.
+[help refresh summary]
+En güncel çevrimiçi bilgilere ulaşın.
+[help refresh details]
+Çevrimiçi hizmetten güncellenmiş bir liste isteyin. Bir oda veya son sonuç eksikse bunu kullanın, liste değişmediyse bağlantınızı kontrol edin.
+[help like summary]
+Beğendiğiniz bir haritayı işaretleyin.
+[help like details]
+Bir topluluk haritasını beğenmek için hesabınızla giriş yapın. Oyunuz diğer oyuncuların popüler haritaları bulmasına yardımcı olur. Seçiminizi değiştirmek için tekrar kalp simgesini kullanın.
+[help room kick summary]
+Oyuncuyu odadan çıkarın
+[help room kick details]
+Birini lobiden çıkarmadan önce koltuğu ve oyuncu adını kontrol edin. Diğer oyuncularla maça başlamadan önce kalan takımları ve boş koltukları gözden geçirin.
+[help room seat summary]
+Bu koltuk için seçenekleri inceleyin.
+[help room seat details]
+Maçtaki bu yerin kontrollerini açın. Kullanılabilir eylemler, o yeri kimin işgal ettiğine ve odayı siz mi yönetiyorsunuz yoksa siz mi katılıyorsunuz, buna bağlıdır.
+[help send summary]
+Mesajınızı odaya gönderin.
+[help send details]
+Odaya girdiğiniz metni diğer oyuncuların okuyabilmesi için paylaşın. Göndermeden önce mesajı kontrol edin ve özel bilgileri oda sohbetinden uzak tutun.
+[help room leave summary]
+Çok oyunculu odadan çıkın.
+[help room leave details]
+Oyun başlamadan önce lobiden çıkın. Eğer hala bu grupla oynamak istiyorsanız, tekrar bulabilmeniz için davetiyeyi veya oda bilgilerini saklayın.
+[help room start summary]
+Maçı herkes için başlatın
+[help room start details]
+Oyuna mevcut harita, takımlar ve kurallarla başlayın. Eğer düğme kullanılamıyorsa, oda durumunu kontrol edin ve diğer oyuncuların hazır olmasını bekleyin.
+[help ready summary]
+Hazır olduğunuzu bildirin.
+[help ready details]
+Hazır olduğunuzu işaretlemeden önce koltuğunuzu, takımınızı ve maç kurallarını gözden geçirin. Bir şey değişirse, yeni ayarları kontrol ederken hazır olma durumunuzu sıfırlayın.
+[help find summary]
+Uyumlu bir eşleşme arayın
+[help find details]
+Seçtiğiniz mod için sıraya girin. Arama durumunu takip edin ve hizmet sizin için bir eşleşme bulduğunda yanıt vermeye hazır olun.
+[help stop search summary]
+Eşleştirme sırasından ayrıl
+[help stop search details]
+Bu sırada maç aramayı bırakın. Mevcut oyun modlarını inceleyebilir ve oynamaya hazır olduğunuzda yeni bir arama başlatabilirsiniz.
+[help accept summary]
+Önerilen eşleşmeyi kabul edin.
+[help accept details]
+Yanıt sayacının süresi dolmadan önce oynayabileceğinizi onaylayın. Oyun, gerekli oyuncular kabul ettikten sonra başlayabilir, bu nedenle herkes yanıt verene kadar müsait olun.
+[help decline summary]
+Önerilen maçı reddedin
+[help decline details]
+Bulunan maçı oynayamıyorsanız bunu seçin. Diğer oyuncular, yanıt sürenizin bitmesini beklemeden devam edebilirler.
+[help destination summary]
+Dersin hedefini bulun.
+[help destination details]
+Kamerayı, mevcut derste vurgulanan konuma taşıyın. Haritanın başka bir bölümünü keşfettikten sonra hedef noktanızı kaybettiğinizde bunu kullanın.
+[help hint summary]
+Bu adım için bir ipucu göster
+[help hint details]
+Eğer nasıl devam edeceğinizden emin değilseniz, mevcut görev için yönergeleri genişletin. Ek talimatları okuyun ve bir sonraki adımı denemek için haritaya geri dönün.
+[help mission summary]
+Seçilen kampanya görevini başlatın.
+[help mission details]
+Görev adını ve hedeflerini kontrol edin, ardından senaryoyu başlatın. Oynadıktan sonra ilerlemenizi görmek ve mevcut diğer görevleri seçmek için kampanya ekranına geri dönün.
+[help launch summary]
+Mevcut maç ayarlarını kullanın.
+[help launch details]
+Bu seçimlere devam etmeden önce haritayı, oyuncuları ve kuralları son bir kez kontrol edin. Eğer işlem devre dışı bırakılmışsa, hangi kurulum koşulunun karşılanmadığını açıklayan mesajı inceleyin.
+[help community summary]
+Oyuncu topluluğunu ziyaret edin
+[help community details]
+Diğer oyuncuları bulmak, sorular sormak veya strateji tartışmak için topluluk bilgilerini açın. Oyun dışındaki bir hizmete giden bir bağlantıyı takip etmeden önce varış noktasını inceleyin.
+[help privacy summary]
+Oyunun gizlilik politikasını okuyun.
+[help privacy details]
+Bu sayının gizlilik politikasını tarayıcınızda açın. Hangi çevrimiçi özellikleri veya raporlama seçeneklerini kullanacağınıza karar vermeden önce bilgilerin nasıl işlendiğini inceleyin.
+[help setup next summary]
+Sonraki kurulum adımına geçin.
+[help setup next details]
+Mevcut seçimlerinizi koruyun ve maç kurulumunun bir sonraki aşamasına geçin. Seçimlerinizi gözden geçirmek veya değiştirmek için önceki bir adıma geri dönebilirsiniz.
+[help campaign load summary]
+Devam eden bir kampanyaya devam edin.
+[help campaign load details]
+Daha önce başladığınız bir kampanyayı seçerek tamamlanmış görevleri inceleyebilir ve sırada hangi görevlerin olduğunu görebilirsiniz. Oynamak için kampanya ekranından bir görev seçin.
+[help editor zones summary]
+Seçilen ekip için boya siparişleri
+[help editor zones details]
+Bir bölge seçin ve oyunun başlangıcında kaplaması gereken alanı boyayın. Seçilen takımı işaretleyin ve engellerin etrafında açık yollar bırakın.
+[help editor areas summary]
+Bir senaryo için bir alanı işaretleyin.
+[help editor areas details]
+Bölge numarasını seçin ve harita üzerinde bölgeyi işaretleyin. Senaryo olayları üzerinde çalışırken tanıyabilmeniz için bölgeye açıklayıcı bir isim verin.
+[help editor tools summary]
+Bir düzenleme aracı seçin
+[help editor tools details]
+Haritayı değiştirmek için bir araç seçin, ardından uygulamadan önce aracın kapsama alanını ve seçilen ekibi kontrol edin. Geniş çaplı değişiklikler yapmadan önce bir kopyasını kaydedin.
+[help setting buildings.tab.0 summary]
+Tamamlanmış binalar için personel sayısını belirleyin.
+[help setting buildings.tab.0 details]
+İnşaat tamamlandıktan sonra binaların talep etmesi gereken birim sayısını seçin. Yükseltmelerden sonra daha fazla işçi atanıp atanmayacağına karar vermek için bir binanın seviyelerini karşılaştırın.
+[help setting buildings.tab.1 summary]
+Yeni inşaat için personel sayısını belirleyin.
+[help setting buildings.tab.1 details]
+Yeni bir site oluşturulurken kaç işçi talep edileceğini seçin. Sık sık aynı anda birden fazla proje başlatıyorsanız daha küçük bir hedef kullanın.
+[help setting buildings.tab.2 summary]
+Yükseltmeler için personel planlaması yapın.
+[help setting buildings.tab.2 details]
+Mevcut bir binada tadilat yapılırken kaç işçi talep edeceğinizi seçin. İş bittiğinde, tamamlanan bina için farklı bir hedef belirlenebilir.
+[help setting buildings.tab.3 summary]
+Yeni bayraklar için görev atamaları yapın.
+[help setting buildings.tab.3 details]
+Her bayrağın başlangıç konumunu ve birim sayısını seçin. Bayrağı haritaya yerleştirdikten sonra bile belirli bir bayrağı ayarlayabilirsiniz.
+[help motion summary]
+Arayüzdeki hareketi azaltın
+[help motion details]
+Hareketli geçişler veya kaydırma işlemleri rahatsız edici geliyorsa, hareket efektlerini sınırlayın. Önce bunu deneyin, ardından parmağınızı kaldırdığınızda listelerin ve haritanın nasıl hareket ettiğini ayarlayın.
+[help setting controls.momentum summary]
+Listelerin ne kadar kayacağını ayarlayın.
+[help setting controls.momentum details]
+Kaydırma hareketinden sonra uzun bir listede daha uzağa gitmek için ivmeyi artırın. Hassas kaydırma için azaltın veya parmağınızı kaldırdığınızda durmak için sıfıra ayarlayın.
+[help setting controls.bounce summary]
+Liste kenarlarındaki hareketi ayarlayın.
+[help setting controls.bounce details]
+Listenin sonundan ne kadar ilerledikten sonra tekrar eski haline döneceğini seçin. Hareket rahatsız edici geliyorsa değeri düşürün veya sıçramayı devre dışı bırakmak için sıfıra ayarlayın.
+[help setting controls.mapmomentum summary]
+Haritanın ne kadar kayacağını ayarlayın.
+[help setting controls.mapmomentum details]
+Kaydırma hareketinden sonra büyük mesafeleri kat etmek için ivmeyi artırın. Hassas konumlandırma için azaltın veya parmağınızı kaldırdığınızda kamerayı durdurmak için sıfıra ayarlayın.
+[help setting controls.edgefullscreen summary]
+Ekranın kenarlarında kaydırma
+[help setting controls.edgefullscreen details]
+Haritayı tam ekran modunda kaydırmak için imleci ekranın kenarına getirin. Kontrollere uzanırken sık sık yanlışlıkla görüntünüzün kaymasına neden oluyorsa bu özelliği kapatın.
+[help setting controls.edgewindowed summary]
+Pencere kenarlarında pan
+[help setting controls.edgewindowed details]
+Haritayı kaydırmak için imleci oyun penceresinin kenarına getirin. Pencereler arasında geçiş yaparken kameranın istemeden kayması sık sık oluyorsa bu özelliği kapatın.
+[help setting keys.restore summary]
+Orijinal klavye kısayollarını geri yükle
+[help setting keys.restore details]
+Özelleştirilmiş kısayollarınızı seçili kontroller için varsayılanlarla değiştirmek üzere onayı inceleyin. Öncelikle oyunu mu yoksa harita düzenleyicisini mi düzenlediğinizi kontrol edin.
+[help setting conflict.replace summary]
+Bu tuşları kullanarak kısayolları değiştirin.
+[help setting conflict.replace details]
+Bu kısayolu kaydedin ve burada listelenen çakışan kısayollarla değiştirin. Hangi komutların farklı bir kısayola ihtiyaç duyacağını belirlemek için öncelikle etkilenen eylemleri gözden geçirin.
+[help setting binding.advanced summary]
+Gelişmiş kısayol seçeneklerini göster
+[help setting binding.advanced details]
+Bir komutun tuşa basıldığında mı yoksa bırakıldığında mı çalıştırılacağını seçin. Ayrıca tuş dizisindeki tek tek adımları da düzenleyebilirsiniz.
+[help setting binding.addkey summary]
+Bu kısayol dizisini uzatın
+[help setting binding.addkey details]
+Sıralamanın sonuna başka bir tuş ekleyin. Kısayolu kullanırken tuşlara gösterilen sırayla basın. Daha kısa bir komut istiyorsanız fazladan bir adımı kaldırın.
+[help setting binding.escape summary]
+Bu kısayolda Escape tuşunu kullanın.
+[help setting binding.escape details]
+Şu anda düzenlemekte olduğunuz tuşa Escape tuşunu atayın. Escape tuşuna doğrudan basmak düzenleyiciyi kapatacak veya geçerli tuş yakalama işlemini iptal edecekse bu tuşu kullanın.
+[help setting binding.save summary]
+Bu klavye kısayolunu kaydedin
+[help setting binding.save details]
+Seçilen komut için burada gösterilen tuş dizisini koruyun. Başka bir kısayolla çakışıyorsa, bunları değiştirmeye karar vermeden önce etkilenen komutları gözden geçirin.
+[help setting binding.delete summary]
+Bu klavye kısayolunu kaldır
+[help setting binding.delete details]
+Seçilen komuttan bu atamayı kaldırın. Aynı komut için diğer atamalar kullanılabilir durumda kalır. Daha sonra kontrol listesinden yeni bir sıra ekleyebilirsiniz.
+[help trigger summary]
+Basın bülteni veya açıklama üzerine yayınlayın.
+[help trigger details]
+Bu adımda tuş vuruşunun hangi bölümünün sayılacağını seçin. "Bas" seçeneği tuşa basıldığı anda yanıt verir. "Bırak" seçeneği ise parmağınızı kaldırana kadar bekler.
+[help controller summary]
+Bu koloniyi kimin kontrol edeceğine karar verin.
+[help controller details]
+Koloniye bir insan, bir bilgisayar veya her ikisini birden atayın ya da koloniyi kapatın. Paylaşımlı kontrol, maç limiti dahilinde ek bir kontrol cihazı için yer gerektirir.
+[help teams summary]
+Başlangıç ittifaklarını seçin
+[help teams details]
+Kolonileri aynı takıma yerleştirerek başlangıçta müttefik olmalarını sağlayın. Genel düzeni değiştirdikten sonra, özellikle birkaç rakibin birlikte çalışmasını istiyorsanız, takım sayılarını kontrol edin.
+[help ai summary]
+Bir bilgisayar oyuncusu seçin
+[help ai details]
+Bu koloniyi kontrol edecek stratejiyi seçin. Bilgisayarın nasıl oynadığını ve ondan ne bekleyeceğinizi görmek için seçimin yanındaki bilgi düğmesini açın.
+[help all ai summary]
+Bilgisayar oyuncuları için tek bir strateji belirleyin.
+[help all ai details]
+Bilgisayar kontrolü altındaki her aktif koloni için (paylaşımlı koloniler dahil) stratejiyi değiştirin. Aşağıdaki seçenekleri kullanarak yine de her koloniye farklı stratejiler verebilirsiniz.
+[help landscape summary]
+Bir manzara oluşturucu seçin
+[help landscape details]
+Haritayı şekillendirmek için kullanılan yöntemi seçin. Farklı arazi türleri, farklı arazi ve kaynak kontrolleri sunar. Başlangıç pozisyonlarının nasıl değiştiğini görmek için geçiş yaptıktan sonra önizlemeyi kontrol edin.
+[help generator width summary]
+Haritanın yatay boyutunu ayarlayın.
+[help generator width details]
+Haritanın yan yana kaç kareden oluşacağını seçin. Daha geniş bir harita, kolonilere yayılmak için daha fazla alan sağlar ve seyahat mesafelerini artırabilir.
+[help generator height summary]
+Haritanın dikey boyutunu ayarlayın.
+[help generator height details]
+Haritanın yukarıdan aşağıya kaç kareden oluşacağını seçin. Bunu genişlikle karşılaştırarak kare bir harita veya daha uzun bir bölge oluşturabilirsiniz.
+[help generator teams summary]
+Koloni sayısını ayarlayın.
+[help generator teams details]
+Oluşturulan haritanın kaç koloniye yer vereceğini seçin. Daha büyük bir sayı, aynı haritada koloni başına daha az yer bırakır. Sonraki sekmede oyuncuları ve ittifakları atayın.
+[help generator reset summary]
+Varsayılan yatay ayarları geri yükle
+[help generator reset details]
+Bu jeneratörün parametrelerini başlangıç değerlerine döndürün. Bu özelliği, ayarları tek tek değiştirmeden önce uygun olmayan bir harita üreten bir kombinasyondan kurtulmak için kullanın.
+[help generator random summary]
+Farklı bir manzara yapılandırması deneyin.
+[help generator random details]
+Bu arazi için yeni parametre değerleri seçin ve ortaya çıkan önizlemeyi kontrol edin. Maç için sonucu kullanmadan önce harita boyutunu ve başlangıç konumlarını gözden geçirin.
+[help generator parameter summary]
+Oluşturulan manzarayı ayarlayın.
+[help generator parameter details]
+Seçilen araziyle yeni bir önizleme oluşturmak için bu değeri değiştirin. Her seferinde bir ayarlama deneyin ve her koloninin yakınındaki araziyi ve kaynakları karşılaştırın.
+[help stats overview summary]
+Kolonilerinizi bir bakışta kontrol edin.
+[help stats overview details]
+Öncelikle ana göstergelerle başlayın, ardından bir kategori açarak bir değişikliği inceleyin. Maç boyunca zaman içinde nasıl geliştiğini görmek için bir ölçüt seçin.
+[help stats colony summary]
+Nüfusu ve birim ihtiyaçlarını inceleyin.
+[help stats colony details]
+Kaç birimin hayatta olduğunu, sayılarının ne kadar hızlı değiştiğini ve yiyecek ve şifa bulup bulamadıklarını kontrol edin. Daha yakından incelemek için birim detaylarını açın.
+[help stats economy summary]
+Malzeme tedarikini ve işçi faaliyetlerini gözden geçirin.
+[help stats economy details]
+Hasat, teslimat ve depolanan malzemeleri karşılaştırarak tedariklerin nerede yetersiz kaldığını belirleyin. Yuvadan daha fazla işçi istemeden önce işçi aktivitesini ve kat edilen mesafeleri kontrol edin.
+[help stats military summary]
+Kuvvetleri ve muharebe kayıplarını karşılaştırın.
+[help stats military details]
+Savaş sırasında savaşçıların gücünü, savunmalarını ve aldıkları hasarı gözden geçirin. Kayıpların zamanlamasını eğitim ve düşman faaliyetleriyle karşılaştırarak takviyelerin en faydalı olacağı yerleri belirleyin.
+[help stats world summary]
+Kaynakları ve bölgeyi inceleyin.
+[help stats world details]
+Koloninizin yakınındaki ve harita genelindeki kaynaklarda neler olup bittiğini kontrol edin. Tedarik veya rotaların nerede değişebileceğini görmek için büyümeyi temizleme ile karşılaştırın.
+[help stats engine summary]
+Oyunun nasıl çalıştığını kontrol edin.
+[help stats engine details]
+Maç devam ederken oyun motorunun performansını inceleyin. Oyun yavaş geliyorsa, simülasyon hızını oyunun yeni bir kare çizme sıklığıyla karşılaştırın.
+[help stats history summary]
+Bu ölçütü zaman içinde inceleyin.
+[help stats history details]
+Seçilen ölçünün daha büyük bir grafiğini açın. Değişimin ne zaman gerçekleştiğini bulmak için eşleşme boyunca trendi takip edin, ardından bu noktayı koloninizdeki olaylarla karşılaştırın.
+[help stats breakdown summary]
+Birim sayımlarını ve becerilerini inceleyin.
+[help stats breakdown details]
+Boş birimleri, acil ihtiyaçları, eğitim seviyelerini ve doldurulmamış iş pozisyonlarını karşılaştırmak için dökümü genişletin. Bu rakamları kullanarak görev değişikliği yapıp yapmayacağınıza veya eğitime yatırım yapıp yapmayacağınıza karar verin.
+[help stats free summary]
+Atama için mevcut birimleri sayın.
+[help stats free details]
+Bu birimler yeni görevler için kullanılabilir. Buradaki serbest çalışan sayısı, mevcut talepler için gerekli olan çalışanları ayırır, bu nedenle asla sıfırın altına düşmez.
+[help stats seeking summary]
+İş arayan işçileri sayın
+[help stats seeking details]
+Bu sayı, bekleyen iş sayısına kadar, mevcut talepleri karşılayabilecek serbest çalışanları sayar. Aynı talepler hala açıksa, gerekli becerileri ve güzergahları kontrol edin.
+[help stats healthy summary]
+Acil ihtiyacı olmayan birimleri sayın.
+[help stats healthy details]
+Bu birimlerin şu anda ne yiyeceğe ne de tedaviye ihtiyacı var. Koloninin ne kadarının normal görevlerine odaklanabileceğini görmek için bu sayıyı toplam nüfusla karşılaştırın.
+[help stats critical summary]
+Açlığa yakın birimleri sayın
+[help stats critical details]
+Bu birimlerdeki yiyecek stokları tehlikeli derecede azalıyor. Yakındaki hanların yemek servisi yapıp yapmadığını ve aç birimlerin onlara ulaşmak için açık bir yola sahip olup olmadığını kontrol edin.
+[help stats skills summary]
+Birimleri beceri seviyesine göre karşılaştırın.
+[help stats skills details]
+Her sayı, gösterilen en düşük seviyeden başlayarak, bu becerinin bir seviyesindeki birimleri sayar. Yeterli sayıda birimin ileri düzey eğitim alıp almadığını görmek için sayıları karşılaştırın.
+[help stats jobs summary]
+Gerekli beceri seviyesine göre işleri sayın.
+[help stats jobs details]
+Bu talepler, belirtilen eğitim seviyesine sahip işçilere ihtiyaç duymaktadır. Serbest çalışanlara rağmen iş ilanları açık kalıyorsa, okullarınızın gerekli becerileri öğretebildiğinden emin olun.
+[help stats happiness summary]
+Birimleri mutluluk düzeyine göre karşılaştırın.
+[help stats happiness details]
+Sayılar, birimleri mutluluk düzeyine göre gruplandırır. Yemeklerle birlikte sunulan meyve çeşitliliğini kontrol edin ve diğer koloniler daha iyi yiyecek sunduğunda dönüşümlerdeki değişikliklere dikkat edin.
+[stat overview summary]
+Maçın tamamındaki kolonileri karşılaştırın.
+[stat population details]
+Kolonide hayatta olan toplam birim sayısı (işçiler, kaşifler ve savaşçılar dahil). Bu toplamı gıda stokları ve sunulan yemeklerle karşılaştırarak koloninin büyümesini sürdürüp sürdüremeyeceğini değerlendirin.
+[stat population summary]
+Tüm yaşam birimlerini sayın.
+[stat births details]
+Sürülerin yeni birimleri ne kadar hızlı ürettiğini inceleyin. İşçileri, kaşifleri ve savaşçıları ayrı ayrı görün. Yeni askerlerin kayıpları telafi edip etmediğini görmek için üretim hızını ölümlerle karşılaştırın.
+[stat births summary]
+Yuvaların birim üretim hızı
+[stat deaths details]
+Koloninin ne kadar hızlı birim kaybettiğini, nedeni ne olursa olsun (çatışma, açlık, temizleme sırasında yaralanmalar veya tuzağa düşme) kontrol edin. Daha fazla yiyecek veya daha iyi savunmanın yardımcı olup olmayacağına karar vermeden önce ölüm nedenlerini inceleyin.
+[stat deaths summary]
+Birimlerin ne kadar hızlı öldüğünü takip edin.
+[stat net growth details]
+Doğan birimler eksi kaybedilen birimler. Sıfırın üzerinde koloni büyüyordu; sıfırın altında ise küçülüyordu. Gerilemenin zamanlamasını savaşlar ve kıtlıklarla karşılaştırarak nedenini bulun.
+[stat net growth summary]
+Doğumları kayıplarla karşılaştırın.
+[stat death causes details]
+Kolonideki birliklerin ölüm nedenleri şunlardı: çatışma, açlık, kaynak temizleme sırasında yaralanmalar, çıkış yolu olmayan bir tuzağa düşme veya diğer nedenler. Stratejiyi değiştirmeden önce en büyük nedeni arayın.
+[stat death causes summary]
+Birimlerin neden öldüğünü öğrenin.
+[stat conversions details]
+Diğer kolonilerden kazanılan birlikler eksi onlara kaybedilen birlikler. Birimler, başka bir koloni onları daha iyi beslediğinde taraf değiştirir. Denge keskin bir şekilde değiştiğinde yiyecek bulunabilirliğini kontrol edin.
+[stat conversions summary]
+Kazanılan ve kaybedilen birimleri karşılaştırın.
+[stat hunger details]
+Birimler, neredeyse boştan tok olana kadar, kalan yiyecek miktarlarına göre gruplandırılır. Bazı birimler, bir hana doğru ilerlerken her zaman aç olacaktır. Yiyecek miktarı dörtte bir veya daha az olan birimlerin oranının giderek arttığına dikkat edin.
+[stat hunger summary]
+Ünitelerin içindeki kalan yiyecekleri kontrol edin.
+[stat health summary]
+Kalan sağlık durumuna göre birimleri karşılaştırın.
+[stat seeking food details]
+Konaklama yeri bulmak için çalışmayı bırakan birimler. Ayrıca sağlık durumu tam olmayanlar da zayıflayanlar olarak sayılır. Sürekli bir yükseliş, uzun yolculuklar veya yetersiz beslenme anlamına gelebilir.
+[stat seeking food summary]
+Konaklama yeri arayan birimleri sayın
+[stat in care details]
+Bir handa yemek yiyen veya bir hastanede tedavi gören ve bu nedenle çalışmayan birimler. Nüfusla karşılaştırarak, kaç birimin normal görevlerinden uzak olduğunu görün.
+[stat in care summary]
+Yemek yiyen veya tedavi gören birimleri sayın.
+[stat wheat harvested details]
+İşçiler tarafından gıda üreten kaynaklardan bol miktarda yiyecek hasat ediliyor. Hanlar bu yiyecekleri yemeklere dönüştürüyor. Depolanan yiyecekler tükenmeden önce bir kıtlığı tespit etmek için hasat ile sunulan yemekleri karşılaştırın.
+[stat wheat harvested summary]
+Hasattan elde edilen gıdaların izini sürün.
+[stat wheat stored details]
+Koloninin binalarında servis edilmeye veya kullanılmaya hazır yiyecekler duruyor. Nüfus artarken sürekli bir düşüş yaşanması, hasat ve dağıtım yollarının kontrol edilmesi gerektiğine dair bir uyarı niteliğinde.
+[stat wheat stored summary]
+Binalarda bulunan yiyecekleri kontrol edin.
+[stat meals details]
+Koloninin hanlarında sunulan yemekler, hem kendi birliklerine hem de diğer kolonilerden gelen ziyaretçilere verilmiştir. Arzın talebi karşılayıp karşılamadığını görmek için gıda rezervleriyle karşılaştırın.
+[stat meals summary]
+Hanlarda sunulan yemek sayısını sayın.
+[stat starvation details]
+Yiyecek bulamadıkları için ölen birlikler. Boş bir hanı, aç birliklerin ulaşamadığı bir handan ayırt etmek için yiyecek stoklarını ve seyahat mesafelerini kontrol edin.
+[stat starvation summary]
+Açlıktan ölenlerin sayısını belirleyin.
+[stat healing details]
+Koloninin hastanelerinin yaralı birliklere geri kazandırdığı can puanlarını, alınan hasarla karşılaştırarak hastanelerin koloninin üzerindeki baskıyı ne kadar hafifletebildiğini görün.
+[stat healing summary]
+Hastaneler tarafından iyileştirilen sağlık durumunu ölçün.
+[stat gathered details]
+İşçiler tarafından hasat edilen her malzemeden bol miktarda malzeme. Her bir malzemeyi ayrı ayrı inceleyin. Taşımacılığın hasat hızına yetişip yetişmediğini görmek için bunu teslimatlarla karşılaştırın.
+[stat gathered summary]
+İşçiler tarafından hasat edilen malzemelerin izini sürün.
+[stat stored details]
+Koloninin binalarında bulunan malzemeler. Her bir malzemeyi görmek için tabloyu bölün. Artan stoklar ve durmuş inşaat, malzemelerin başka bir yerde tutulduğu anlamına gelebilir.
+[stat stored summary]
+Binalarda bulunan malzemeleri kontrol edin.
+[stat spending details]
+Teslim edilen malzemelerin nereye gittiği: yemekler, yeni birlikler, kule mühimmatı, yeni binalar veya iyileştirmeler. Bir tür bina malzeme beklerken, diğer binaların da farklı amaçlarla kullanılabileceği ihtimaline dikkat edin.
+[stat spending summary]
+Teslim edilen malzemelerin tüketimine bakın.
+[stat delivered details]
+İşçilerin binalara taşıdığı yükler. Bunu hasat edilen malzemelerle karşılaştırarak, işçilerin taşıma hızına ayak uydurup uydurmadığını veya harita üzerinde uzun süre malzeme taşıyıp taşımadığını görün.
+[stat delivered summary]
+Binalara teslim edilen yükleri sayın.
+[stat traded details]
+Pazarlardan alınan malzemelerden, verilen malzemelerin çıkarılmasıyla elde edilen tutar. Pozitif bir bakiye, koloninin gönderdiğinden daha fazla malzeme aldığını gösterir. El değiştiren malzemelerin dökümünü kontrol edin.
+[stat traded summary]
+Piyasa ithalat ve ihracatını karşılaştırın
+[stat buildings details]
+Koloninin tamamladığı binaları inceleyin. Her bina türünü görmek için listeyi ayırın. Sayının neden arttığını veya azaldığını açıklamak için inşaat ve kayıpları birlikte kontrol edin.
+[stat buildings summary]
+Tamamlanan binaları türüne göre sayın.
+[stat construction details]
+Tamamlanan inşaat işleri: yeni binalar, iyileştirmeler ve onarımlar. Bir onarım veya iyileştirme, bina eklemeden bu ölçütü artırabilir. Bunu tamamlanmış bina sayısı ile karşılaştırın.
+[stat construction summary]
+Tamamlanmış bina projelerini takip edin.
+[stat buildings lost details]
+Düşmanlar tarafından tahrip edilen veya koloninin kendisi tarafından yıkılan binalar. Kayıpları, alınan hasar ve yeni inşaatlarla karşılaştırarak koloninin saldırı altında mı yoksa yeniden inşa aşamasında mı olduğunu belirleyin.
+[stat buildings lost summary]
+Yıkılan ve yerle bir edilen binaların sayısını belirleyin.
+[stat blocked buildings details]
+Girişleri engellenmiş, dolayısıyla birimlerin girip çıkamadığı binalar. Bu sayı arttığında girişlerin etrafında duvarlar, kaynaklar veya yoğun inşaat olup olmadığını kontrol edin.
+[stat blocked buildings summary]
+Girişi kapalı binaları bulun.
+[stat attack details]
+Koloninin savaşçılarının toplam savaş gücünü ölçen bir puan: ne kadar sert ve ne kadar hızlı vurdukları. Bunu savaşçı sayısıyla karşılaştırarak eğitimin katkısını değerlendirin.
+[stat attack summary]
+Tahmini toplam savaşçı gücü
+[stat defence details]
+Koloninin savunma kulelerinin toplam ateş gücünü gösteren bir puan. Haritayı da kontrol edin, çünkü güçlü kuleler bile koloniye giden bazı yolları savunmasız bırakabilir.
+[stat defence summary]
+Tahmini birleşik kule dayanımı
+[stat hit points details]
+Koloninin tüm birimlerinin ve binalarının can puanlarının toplamı. Büyüme, savaş sırasında bile bu toplamı artırabilir, bu nedenle alınan hasarla karşılaştırın.
+[stat hit points summary]
+Koloni genelindeki toplam sağlık durumunu ölçün.
+[stat damage dealt details]
+Koloninin düşman birliklerine ve binalarına verdiği hasarı inceleyin. Savaşçıları, büyüyü ve kuleleri görmek için verileri ayırın. Hangi kaynağın savaş sırasında en çok katkıda bulunduğunu görmek için kaynakları karşılaştırın.
+[stat damage dealt summary]
+Düşmanlara verilen hasarı ölçün
+[stat damage taken details]
+Düşmanların koloninin birimlerine ve binalarına verdiği hasarı inceleyin. Hangi saldırıların kalıcı etkileri olduğunu görmek için zamanlamayı savaş ölümleri, iyileşme ve bina kayıplarıyla karşılaştırın.
+[stat damage taken summary]
+Koloninin uğradığı hasarı ölçün.
+[stat damage traded details]
+Verilen hasar eksi alınan hasar. Sıfırın üzerinde ise koloni savaşlarını kazanıyordu. Kayıpları da kontrol edin, çünkü hasar savaş sonrasında onarılabilir veya iyileştirilebilir.
+[stat damage traded summary]
+Verilen ve alınan hasarı karşılaştırın.
+[stat combat deaths details]
+Bu koloninin birimleri düşmanlar tarafından öldürüldü. İşçileri, kaşifleri ve savaşçıları ayrı ayrı görmek için verileri bölün. Savaşın cephenin gerisindeki işçilere ulaşıp ulaşmadığını görmek için bu ayrıntılı dökümü kullanın.
+[stat combat deaths summary]
+Savaşta öldürülen birliklerin sayısını sayın.
+[stat accuracy details]
+Koloninin kuleleri ve kaşifleri tarafından ateşlenen ve hedefe isabet eden atışların oranı. Bu isabetlerin bir çatışmada ne kadar etkili olduğunu değerlendirmek için verilen hasarla karşılaştırın.
+[stat accuracy summary]
+Menzilli saldırıların ne sıklıkla isabet ettiğini kontrol edin.
+[stat training details]
+Birimlerin bir beceri öğrenmek için okulları, kışlaları, yarış pistlerini ve yüzme havuzlarını ziyaret etmeleri. Bu ziyaretleri kazanılan becerilerle karşılaştırarak, eğitimin koloninin birimlerini ne kadar geliştirdiğini görün.
+[stat training summary]
+Eğitim binalarına yapılan ziyaretleri sayın.
+[stat skills details]
+Kolonideki birimlerin eğitim yoluyla kazandığı beceri seviyeleri. Yeni askerlerin, eğitimli birimlerin yerini alacak kadar hızlı deneyim kazanıp kazanmadığını görmek için doğum ve ölüm oranlarıyla karşılaştırın.
+[stat skills summary]
+Kazanılan beceri seviyelerini sayın.
+[stat growth nearby summary]
+Binaların yakınındaki kaynak büyümesini ölçün
+[stat growth map summary]
+Harita genelinde kaynak büyümesini ölçün
+[stat stranded details]
+Birimler, üzerine çıkılacak boş bir alan kalmayacak şekilde kutu şeklinde çevrilmiş durumda. Sayı artmaya başladığında, engellenmiş çıkışlara veya duvarlarla çevrili alanlara ve artan kaynaklara dikkat edin.
+[stat stranded summary]
+Engellere takılan birimleri bulun.
+[stat cleared details]
+İşçiler tarafından alan açmak için kaldırılan kaynaklar. İşçilerin yeni binalar için yer açtığı veya engellerden geçiş yollarını temizlediği zamanları görmek için zamanlamayı inşaatla karşılaştırın.
+[stat cleared summary]
+Temizleme işlemiyle kaldırılan kaynakları sayın.
+[stat win probability summary]
+Bir ittifakın zafer şansını tahmin edin.
+[stat prestige details]
+Koloninin prestiji, en üst düzey binalarla kazanılır. Prestij hedefi olan bir maç, hedefe ulaşıldığında sona erer. Kalan gereksinimi ve rakip kolonilere karşı olan üstünlüğü kontrol edin.
+[stat prestige summary]
+Binaların kazandığı prestiji takip edin.
+[stat prestige needed summary]
+Kazanmak için hala prestije ihtiyaç var.
+[stat prestige lead summary]
+Prestiji en yakın rakiple karşılaştırın.
+[stat school levels summary]
+Okul inşaatı ve iyileştirmelerini takip edin
+[stat worker time summary]
+Çalışanların zamanlarını nasıl geçirdiklerini görün.
+[stat idle workers summary]
+İşçilerin boşta geçirdikleri süreyi ölçün.
+[stat work by job summary]
+İşçi atamalarını bina bazında karşılaştırın
+[stat haul distance details]
+Bir hasat işçisinin, hasat yaptığı binadan ortalama olarak ne kadar uzakta olduğunu, harita üzerindeki kareler cinsinden düz bir çizgi üzerinde gösterir. Daha uzun yolculuklar, hasat için daha az zaman bırakır.
+[stat haul distance summary]
+Toplanma noktalarına olan mesafeyi ölçün.
+[stat hauling summary]
+Teslimat süresinin nereye gittiğini görün.
+[stat eating time summary]
+Yemek bulmak için harcanan çalışma süresini ölçün.
+[stat inn distance summary]
+Aç işçilerin ne kadar yol kat ettiğini ölçün.
+[stat warriors summary]
+Savaşçıları sayın ve konumlarını belirleyin.
+[stat warrior level summary]
+Ortalama savaşçı saldırı eğitimini karşılaştırın.
+[stat warrior duties summary]
+Hangi savaşçıların müsait olduğunu kontrol edin.
+[stat intruders details]
+Koloninin binalarının 16 karelik yarıçapı içinde kaç düşman savaşçısı vardı? İki koloni birbirine yakınsa, her biri diğerinin savunucularını sayar. Saldırıya geçmeden önce yakındaki bölgeyi kontrol edin.
+[stat intruders summary]
+Evin yakınındaki düşman savaşçılarını sayın.
+[stat home defence summary]
+Yakınınızdaki savaşçıların gücünü karşılaştırın
+[stat combat death places summary]
+Her koloniye göre kayıpları belirleyin.
+[stat ground movement details]
+Yaklaşık hız oranına göre karada yaşayan birimler. '2x yüz' ifadesi, koşmaya göre iki kat daha hızlı yüzmeyi ifade eder. Uçan ve hareketsiz birimler hariç tutulmuştur. Bu değeri, su bulunan haritalarda yüzme eğitiminin değerini değerlendirmek için kullanın.
+[stat ground movement summary]
+Yüzme ve koşu hızlarını karşılaştırın.
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Rift Ülkesi, kısa kenarı en az 256 kare olan bir harita gerektirir.
+[settings Tooltips]
+Araç ipuçları
+[settings Normal]
+Normal (1,2 sn)
+[settings Delayed]
+Gecikmeli (2,5 sn)
+[settings Manual only]
+Yalnızca elle
+[library Hold click for more info]
+Ayrıntılar için fare düğmesini basılı tutun
+[help setting display.tooltips summary]
+Yardımın ne zaman görüneceğini seçin
+[help setting display.tooltips details]
+Ayrıntılar için fare düğmesini basılı tutun (F1)

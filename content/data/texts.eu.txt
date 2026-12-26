@@ -7380,5 +7380,1285 @@ Rift Lurraldea
 Plakaren tamaina
 [Glacier width]
 Glaziarraren zabalera
+[library More info]
+Informazio gehiago
+[library Selected unit]
+Hautatutako unitatea
+[help building inn summary]
+Eman jaten gose diren unitateei ostatuan
+[help building inn details]
+Langileek garia ekartzen dute hona otorduak egiteko. Eraiki ostatuak lantoki jendetsuen ondoan, unitate gosetiek oinez denbora gutxiago eman dezaten. Ostatua hutsik geratzen bada, egiaztatu langileak eta inguruko garia.
+[help building swarm summary]
+Sortu unitate berriak kofoinean
+[help building swarm details]
+Langileek janaria eramaten dute kofoinera, langile, miatzaile eta gerlari berriak hazteko. Doitu ekoizpenaren proportzioak unitate mota bati lehentasuna emateko. Kolonia hazi ahala, utzi nahikoa gari ostatuetarako.
+[help building hospital summary]
+Ospitaleko zauritutako unitateak sendatu
+[help building hospital details]
+Zauritutako unitateak hona bidaiatzen dute lanera itzuli aurretik sendatzeko. Jarri ospitaleak borrokatik gertu eta mantendu sarrerak garbi, zauritutako gerlariak barrura sartu ahal izateko.
+[help building racetrack summary]
+Unitateak azkarrago korrika egiteko entrenatu
+[help building racetrack details]
+Unitateak hemen entrenatzen dira lurrean azkarrago mugitzeko. Langile azkarragoek denbora gutxiago ematen dute mapan zehar hornigaiak eramaten, batez ere baliabideak behar dituzten eraikinetatik urrun daudenean.
+[help building swimmingpool summary]
+Irakatsi unitateei igeri egiten
+[help building swimmingpool details]
+Lurreko unitateak hemen entrenatzen dira urak zeharkatzeko. Igeriketa hobeak uharteetarako eta baliabide urrunetarako bideak irekitzen ditu. Ziurtatu zure unitateek lehorrez irits daitezkeela urmaelera entrenamendua hasteko.
+[help building barracks summary]
+Entrenatu gerlariak borrokarako
+[help building barracks details]
+Gerlariak kuartelera joaten dira borrokarako trebetasunak hobetzeko. Entrenamenduak aldi baterako frontetik urruntzen ditu, beraz, eman denbora erreklutu berriei entrenatzeko borrokara bidali aurretik.
+[help building school summary]
+Langileak trebatu eraikitzeko eta hobetzeko
+[help building school details]
+Langileek hemen ikasten dute beren eraikuntza trebetasunak hobetzeko. Hobekuntza batek materialak baditu baina langile kualifikaturik ez badu, egiaztatu zure eskolaren maila eta eman denbora langileei trebatzeko.
+[help building defencetower summary]
+Su egin inguruko etsaiei
+[help building defencetower details]
+Dorre batek etsaien unitateak eta eraikinak erasotzen ditu irismenean. Jarri etsaiak zure koloniara hurbiltzen diren lekuan eta mantendu langileak eskuragarri borrokan zehar munizioa berritzeko.
+[help building explorationflag summary]
+Bidali esploratzaileak eremu bat esploratzera
+[help building explorationflag details]
+Jarri bandera hau ikusmena behar duzun lekuan. Ezarri zenbat esploratzaile erakarri eta zenbat urrun ibil daitezkeen. Lurreko erasoa eskatzeak esploratzaileek erantzun dezaketena mugatzen du.
+[help building warflag summary]
+Bildu gerlariak bandera baten inguruan
+[help building warflag details]
+Jarri gerra bandera bat eraikin mehatxatu baten edo etsaien posizio baten ondoan. Aukeratu zenbat gerlari erakarri, eta gero egokitu erradioa kontzentratzeko edo lur gehiago estaltzeko.
+[help building clearingflag summary]
+Garbitu hautatutako baliabideak bandera baten inguruan
+[help building clearingflag details]
+Aukeratu langileek banderaren erradioan kendu behar dituzten baliabideak. Erabili erradio txiki bat hornigai baliotsuen ondoan, langileek eraikuntza-gunea garbitu eta inguruko baliabideak ukitu gabe utzi ditzaten.
+[help building stonewall summary]
+Blokeatu lurreko bideak hormekin
+[help building stonewall details]
+Eraiki horma bat lurreko unitateak birbideratzeko edo zure koloniara hurbiltzeko. Utzi tarteak zure langileentzat eta egiaztatu inguruko eraikinen sarrerak irisgarriak direla.
+[help building market summary]
+Beste koloniekin ondasunak trukatu
+[help building market details]
+Merkatuek koloniei fruituak trukatzeko aukera ematen diete. Egiaztatu zure koloniak zer duen eskuragarri eta zer behar duen trukatu aurretik. Merkatu batek maneiatu ditzakeen materialak partida-arauen araberakoak dira.
+[help unit worker summary]
+Bildu hornigaiak eta eraiki eraikinak
+[help unit worker details]
+Langileek eraikinen eskaeren eta banderen artean aukeratzen dituzte lanak. Lan bat zain badago, egiaztatu ibilbidea, beharrezko trebetasuna eta lehian dauden zereginak langile gehiago eskatu aurretik.
+[help unit warrior summary]
+Defendatu lurraldea eta erasotu etsaiak
+[help unit warrior details]
+Gerlariek inguruko etsaien aurka borrokatzen dute eta gerra banderei erantzuten diete. Erasotzeko entrenamendua eta osasuna egiaztatu bidali aurretik. Zauritutako gerlariek frontea utzi dezakete tratamendua jasotzera.
+[help unit explorer summary]
+Lurzorua airetik esploratu
+[help unit explorer details]
+Esploratzaileek oztopoen gainetik hegan egiten dute mapa aurkitzeko. Jarri esplorazio bandera bat eremu jakin batetik gertu mantentzeko. Egiaztatu haien gaitasunak lurreko erasoa duten esploratzaileak eskatu aurretik.
+[help unit summary]
+Unitate baten uneko jarduera ikuskatu
+[help unit details]
+Egiaztatu unitatearen osasuna, janaria eta uneko zeregina zergatik utzi duen lana ikusteko. Unitateek beren zereginak aukeratzen dituzte eraikuntza eskaerei eta banderei erantzunez.
+[help resources summary]
+Egiaztatu gainerako tokiko hornidura
+[help resources details]
+Material bakoitzak zenbat geratzen den eta zenbat eduki dezakeen erakusten du teilak. Infinitu ikurrak esan nahi du biltzeak ez duela agortzen. Egiaztatu inguruko hornigaiak ekoizpena handitu aurretik.
+[help counter worker-count summary]
+Langileen saldoa eta guztizkoa
+[help counter worker-count details]
+Lehenengo zenbakia langile libreak ken behar diren langileak dira. Zenbaki negatibo batek lanpostuak zain daudela esan nahi du. Bigarren zenbakiak bizirik dauden langile guztiak zenbatzen ditu.
+[help counter explorer-count summary]
+Miatzaile erabilgarriak eta guztizko kopurua
+[help counter explorer-count details]
+Lehenengo zenbakiak eskuragarri dauden esploratzaileak zenbatzen ditu. Bigarrenak dagoeneko esleitutako esploratzaileak barne hartzen ditu. Bat ere ez badago libre, murriztu beste bandera batzuetan eskaerak edo handitu esploratzaileen ekoizpena multzo batean.
+[help counter warrior-count summary]
+Gerlari erabilgarriak eta guztizko kopurua
+[help counter warrior-count details]
+Lehenengo zenbakiak eskuragarri dauden gerlariak zenbatzen ditu. Bigarrenak bizirik dauden gerlari guztiak. Egiaztatu dauden gerra banderak eta zauritutako unitateak fronte berri baterako errefortzuak eskatu aurretik.
+[help counter prestige summary]
+Jarrai ezazu prestigioa eraikin aurreratuetatik
+[help counter prestige details]
+Zure eraikin aurreratuenek prestigioa irabazten dute. Prestigio helburu bat duen partida batean, alderatu zure puntuazioa beste koloniekin eta egiaztatu gainerako eskakizuna Estatistiketan.
+[help counter win-chance summary]
+Kalkulatu irabazteko aukerak
+[help counter win-chance details]
+Ehuneko honek partidaren estatistiketatik lortutako emaitza probablea kalkulatzen du. Ereduak ezin ditu zure planak edo abantaila taktiko guztiak ikusi. Ikusi nola aldatzen den estimazioa partida garatzen den heinean.
+[help counter converted-in summary]
+Zenbatu zure kolonia batu diren unitateak
+[help counter converted-in details]
+Unitate hauek zure koloniarekiko leialtasuna aldatu zuten. Otordu hobeak beste kolonietako unitateak erakarri ditzake. Konparatu zenbaketa hau irteerekin, bihurketek zure populazioa handitzen ari diren ikusteko.
+[help counter converted-out summary]
+Zenbatu zure kolonia uzten duten unitateak
+[help counter converted-out details]
+Unitate hauek beste kolonia batera aldatu ziren. Irteerak gora egiten jarraitzen badute, egiaztatu ea zure ostatuek janaria duten, ea unitateek irits daitezkeen eta zer fruta eskaintzen duten beste koloniek.
+[help counter converted-pair summary]
+Konparatu irabazitako eta galdutako unitateak
+[help counter converted-pair details]
+Bi zenbaketek unitateak bihurketaren bidez sartzen eta irteten erakusten dituzte. Otordu hobeek unitateak aldez aldatzera konbentzitu ditzakete. Egiaztatu zure ostatuak eta fruta hornidura irteerak iritsierak baino handiagoak badira.
+[help counter rate summary]
+Egiaztatu simulazio-urratsak segundoko
+[help counter rate details]
+Honek erakusten du zenbat urrats prozesatzen dituen jokoak segundo bakoitzean. Abiadura jaisten bada, unitateak eta eraikuntzak motelago aurrera egiten dute, pantaila oraindik leuna izan arren.
+[help counter population summary]
+Bizileku-unitate guztiak zenbatu
+[help counter population details]
+Guztizko honek langileak, gerlariak eta esploratzaileak barne hartzen ditu. Konparatu janaria bilatzen duten kopuruarekin, zure ostatuek kolonia hazten ari bati eutsi diezaioketen ikusteko.
+[help counter buildings summary]
+Zenbatu eraikinak zure kolonian
+[help counter buildings details]
+Erabili guztizko hau zure kokalekuaren tamaina jarraitzeko. Ireki Estatistikak eraikin motaren araberako banaketa ikusteko eta eraikuntzak eta galerak nola aldatu zuten ikusteko.
+[help counter food summary]
+Konparatu elikagai-erreserbak edukierarekin
+[help counter food details]
+Lehenengo zenbakiak biltegiratutako janaria erakusten du eta bigarrenak zenbat sartzen den. Unitateak gose diren bitartean stocka baxua bada, egiaztatu gari hornidurak eta entrega bideak.
+[help counter hungry summary]
+Janaria behar duten unitateak zenbatu
+[help counter hungry details]
+Unitate gosetiek beren zereginak uzten dituzte otorduak aurkitzeko. Kopuru hau altua izaten jarraitzen badu, egiaztatu zure ostatuak irisgarriak diren, lekurik duten eta gari nahikoa jasotzen duten.
+[help counter hurt summary]
+Tratamendua behar duten unitateak zenbatu
+[help counter hurt details]
+Zauritutako unitateek beren zereginak utzi ditzakete sendatzeko. Borrokan zehar kopurua handitzea ospitaleen edukiera eta frontetik itzultzeko bidea egiaztatzeko arrazoia da.
+[help counter attack summary]
+Kalkulatu zure gerlarien borroka-ahalmena
+[help counter attack details]
+Puntuazio honek zure gerlarien gogortasuna eta azkartasuna konbinatzen ditu. Konparatu gerlarien zenbakiekin entrenamenduak zure koloniaren borroka-indarrean nola laguntzen duen ikusteko.
+[help counter defence summary]
+Kalkulatu zure dorreen su-potentzia
+[help counter defence details]
+Puntuazio honek zure defentsa dorreen su-potentzia konbinatzen du. Egiaztatu haien posizioak eta munizioa ere, dorre sendoek ere irismen-eremuan dauden helburuak bakarrik babestu baititzakete.
+[help speed summary]
+Simulazio-abiadura aldatu
+[help speed details]
+Aukeratu zein abiaduratan aurrera egin behar duen partidak. Moteldu borrokan zehar hainbat eskaera egiteko edo bizkortu langileak eraikitzen ari diren bitartean. Abiadura handiagoek denbora gutxiago uzten dute erreakzionatzeko.
+[help menu summary]
+Ireki partidaren menua
+[help menu details]
+Itzuli jokoan, aldatu ezarpenak edo utzi partida hemendik. Eskuragarri dauden aukerak tokian bertan jokatzen ari zaren, online jokatzen ari zaren edo errepikapen bat ikusten ari zaren araberakoak dira.
+[help objectives summary]
+Eszenatokiaren helburuak egiaztatu
+[help objectives details]
+Berrikusi eszenatokiak zer eskatzen dizun lortzeko. Hurrengo urratsa argi ez badago, alderatu helburuak azken argibideekin eta egiaztatu zein helburu geratzen diren amaitu gabe.
+[help alliance summary]
+Berrikusi aliatuak eta partekatutako informazioa
+[help alliance details]
+Egiaztatu beste taldeekin duzun harremana eta zein informazio partekatzen duzun. Berrikusi ikusmena eta txataren ezarpenak eraso bat koordinatu edo zure koloniari buruzko xehetasunak partekatu aurretik.
+[help buildings summary]
+Aukeratu eraikin bat jartzeko
+[help buildings details]
+Aukeratu eraikin bat, eta gero aukeratu toki garbi bat mapan. Begiratu inguruko baliabideak eta utzi bide bat langileek materialekin gunera iristeko.
+[help flags summary]
+Zuzendu unitateak eta markatu eremuak
+[help flags details]
+Jarri banderak unitateak kokapen batera marrazteko edo margotu eremuak haien portaera gidatzeko. Hautatu lehendik dagoen bandera bat haren esleipena eta irismena aldatzeko.
+[help statistics summary]
+Konparatu kolonien estatistikak denboran zehar
+[help statistics details]
+Aukeratu neurri bat zure kolonia nola aldatu den ikusteko. Konparatu erlazionatutako joerak, hala nola populazioa eta elikagai-hornidura, eskasia noiz hasi zen jakiteko.
+[help graphs summary]
+Ikusi joerak eta maparen gainjartzeak
+[help graphs details]
+Aztertu nola dagoen kolonia eta piztu mapa gainjarri bat arazoak kokatzeko. Adibidez, erabili gosearen gainjarri bat janaritik urrun dauden unitateak aurkitzeko.
+[help tools summary]
+Ireki mapa tresnak eta estatistikak
+[help tools details]
+Aukeratu gainjartze bat arazoak nabarmentzeko, koloniaren estatistikak aztertzeko edo mezuak berrikusteko. Eutsi minimapari handitzeko ekintzaren ikuspegi zabalagoa behar duzunean.
+[help event summary]
+Bilatu gertaera hau mapan
+[help event details]
+Hautatu jakinarazpen bat kamera gertaeraren kokapenera eramateko. Gertaera errepikatuak batera ager daitezke, beraz, egiaztatu zenbaketa hainbat alerta aldi berean iristen direnean.
+[help minimap summary]
+Mugitu kamera mapan zehar
+[help minimap details]
+Hautatu kokapen bat minimaparen gainean bertan ikusteko. Erabili ikuspegi orokorra zure koloniaren eta urruneko unitateen artean salto egiteko mapa osoan zehar arrastatu gabe.
+[help zoom summary]
+Aldatu maparen eskala
+[help zoom details]
+Txikitu irudia hainbat frontetan zeharreko mugimendua jarraitzeko. Handitu irudia jendez gainezka dagoen eraikin baten sarrera ikuskatzeko edo bandera bat zehaztasunez gertuko unitateen eta baliabideen artean jartzeko.
+[help fit summary]
+Aldatu ikuspegi orokorraren eta benetako tamainaren artean
+[help fit details]
+Egokitu mapa osoa eskuragarri dagoen espazioan kolonia urrunak elkarrekin ikusteko. Itzuli eskala normalera eraikin eta unitate indibidualak ikuskatzeko.
+[help workers summary]
+Ezarri eskatutako unitate kopurua
+[help workers details]
+Doitu hemen zenbat unitate lan egin behar duten. Esleitutako kopurua txikiagoa izan daiteke unitateak lanpetuta, bidaiatzen edo erabilgarri ez daudenean. Murriztu helburua unitateak beste lan batzuetarako askatzeko.
+[help priority summary]
+Aukeratu zein lanpostuk lortzen dituzten langileak lehenengo
+[help priority details]
+Lehentasun handiagoak eraikin honi lehentasuna ematen dio hainbat lanek langileengatik lehiatzen direnean. Igo ezazu hornidura edo eraikuntza premiazkoetarako, eta jaitsi ezazu eskasia igarotzen denean.
+[help range summary]
+Ezarri banderaren lan-erradioa
+[help range details]
+Erradioak mugatzen du esleitutako unitateek banderatik zenbateraino ibil daitezkeen. Estutu ezazu lana puntu bakar batean kontzentratzeko edo zabaldu inguruko helburuak estaltzeko.
+[help production summary]
+Egokitu unitate berrien nahasketa
+[help production details]
+Zenbaki bakoitza multzoaren ekoizpenaren zati bat da. Langileei gerlarien pisuaren bikoitza emateak bi langileri mesede egiten die gerlari bakoitzeko. Mota hori baztertzeko, zati bat zero da.
+[help clear summary]
+Aukeratu zein baliabide kendu
+[help clear details]
+Bandera honi esleitutako langileek bere erradioan hautatutako materialak kentzen dituzte. Oztopo mota bakarra gainditu behar baduzu, utzi material baliotsuak markatu gabe.
+[help level summary]
+Gutxieneko prestakuntza maila bat behar da
+[help level details]
+Gutxienez entrenamendu hori duten unitateek bakarrik erantzun dezakete banderari. Murriztu eskakizuna gutxiegi badira baldintzak betetzen dituztenak, edo entrenatu unitate gehiago bandera igo aurretik.
+[help bombing summary]
+Aukeratu zein esploratzailek erantzun dezaketen
+[help bombing details]
+Utzi edozein esploratzaileri esploratzeko, edo eskatu lurreko helburuak erasotzeko gai diren esploratzaileak. Banderak inor erakartzen ez badu, egiaztatu eskuragarri dauden esploratzaileek baldintza betetzen duten ala ez.
+[help construction summary]
+Kudeatu konponketak eta hobekuntzak
+[help construction details]
+Konpondu kalteak edo hobetu eraikin bat ekintza eskuragarri dagoenean. Egiaztatu inguruko espazioa, langileen trebetasunak eta hornigaiak lana gelditzen bada. Ezeztapenak uneko proiektua amaitzen du.
+[help destroy summary]
+Egitura honen kentzea kudeatu
+[help destroy details]
+Eraisteak eraikin edo bandera hau kentzen du eta esleitutako unitateak askatzen ditu. Lehenik eta behin, egiaztatu zerk eragiten duen horren araberakoa. Kentzea zain dagoen bitartean, ezeztatzeko ekintzak eraispena geldiarazten du.
+[help cancel summary]
+Ezeztatu zain dagoen ekintza
+[help cancel details]
+Baztertu zain dagoen aukera hau eta itzuli aurreko kontroletara. Mapa berrikusi edo zure plana egokitu dezakezu ekintza bera berriro hasi aurretik.
+[help confirm summary]
+Jarri aurrebista mapan
+[help confirm details]
+Egiaztatu aurrebistaren posizioa eta aztarna baieztatu aurretik. Kokapena blokeatuta badago, mugitu lur garbi batera eta utzi tartea unitateak hurbiltzeko.
+[help placement summary]
+Aukeratu non eraiki
+[help placement details]
+Mugitu aurrebista lur garbi baten gainean egitura non sartuko den egiaztatzeko. Kokapena zehaztu aurretik, utzi baliabideetarako eta inguruko eraikinetarako bideak.
+[help zone 0 summary]
+Marka lurreko unitateek saihestu beharko lukete
+[help zone 0 details]
+Margotu debekatutako lurra ibilbide arriskutsu batean edo garbi mantendu nahi duzun eremu batean. Utzi bidea inguruan, langileek hornigaietara iritsi ahal izan daitezen.
+[help zone 1 summary]
+Markatu lurraldea gerlariek zaindu dezaten
+[help zone 1 details]
+Margotu gerlariek babestu nahi dituzun bideak. Hasi zure koloniatik gertu dauden sarrerekin eta ibilbide jendetsuekin, eta gero egokitu eremua zure kokalekua hazten den heinean.
+[help zone 2 summary]
+Markatu baliabideak garbitzeko
+[help zone 2 details]
+Margotu bidea edo eraikuntza gunea blokeatzen duten baliabideen gainean. Langileek markatutako eremua garbitzen dute, beraz, mantendu pintzela kontserbatu nahi dituzun hornigaietatik urrun.
+[help zone 3 summary]
+Markatu lurra nekazaritzarako
+[help zone 3 details]
+Margotu langileek landatu nahi duzun eremua. Mantendu koloniaren ondoan eta utzi bide garbiak inguruko eraikinetara, langileek bertara iritsi ahal izan daitezen.
+[help brush summary]
+Egokitu lurraldea nola margotzen duzun
+[help brush details]
+Aukeratu pintzelaren tamaina eta margotu edo ezabatu markak maparen gainetik arrastatuz. Erabili pintzel txiki bat sarreren ondoan ibilbide garrantzitsuak irekita mantentzeko.
+[help pan summary]
+Mugitu mapa margotzen ari zaren bitartean
+[help pan details]
+Aktibatu mugimendu panoramikoa mapa markatutako eremua aldatu gabe arrastatzeko. Desaktibatu berriro mugaren hurrengo zatia ikusgai dagoenean.
+[help undo summary]
+Azken pintzelkada alderantzikatu
+[help undo details]
+Desegin azken trazua muga bat zeharkatu badu edo lur gehiegi estali badu. Erabili pintzel txikiago bat eraikin edo bideetatik gertu berriro margotzean.
+[help done summary]
+Amaitu eremu hau markatzea
+[help done details]
+Utzi pintzela eta itzuli paletara. Margotu dituzun markak mapan geratzen dira. Hautatu berriro eremu tresna luzatzeko edo ezabatzeko.
+[help normal summary]
+Ezkutatu mapa aktiboaren gainjartzea
+[help normal details]
+Arazo bat egiaztatu ondoren, itzuli maparen kolore arruntetara. Gainjartzea ezkutatzeak aginduak bere horretan mantentzen ditu eta lurraren eta unitateen koloreak errazago ikusten ditu.
+[help starving summary]
+Kokatu unitate gosetuak mapan
+[help starving details]
+Bilatu unitate gosetuen multzoak. Eremu bera nabarmenduta jarraitzen badu, egiaztatu hurbilen dauden ostatuetarako bideak, stockean duten janaria eta eskuragarri duten espazioa.
+[help damaged summary]
+Kokatu zauritutako unitateak mapan
+[help damaged details]
+Bilatu zauritutako unitate taldeak borroka baten inguruan. Egiaztatu ea ospitalera irits daitezkeen eta ea tratamendu-ahalmen gehiago behar den maparen zati horren inguruan.
+[help defense summary]
+Tokiko defentsa-estaldura ikuskatu
+[help defense details]
+Nabarmendu babestutako eremuak zure koloniaren inguruan dauden hutsuneak bilatzeko. Konparatu estaldura etsaiek har ditzaketen bideekin beste dorre bat non eraiki erabaki aurretik.
+[help fertility summary]
+Aurkitu lur emankorra mapan
+[help fertility details]
+Erabili itzaldura mapan zehar hazkuntza-baldintzak alderatzeko. Egiaztatu inguruko baliabideak eta langileek egin behar duten distantzia zure kolonia non zabaldu erabaki aurretik.
+[help bars summary]
+Erakutsi osasun eta elikagai erreserbak
+[help bars details]
+Erakutsi barrak unitateen ondoan, ekintza jarraitzen duzun bitartean lesioak eta gosea antzemateko. Ezkutatu berriro jendez gainezka dauden taldeek azpiko lurra ikustea zailtzen dutenean.
+[help history summary]
+Irakurri aurreko partidako mezuak
+[help history details]
+Berrikusi beste nonbait bilatzean galdu dituzun txat eta joko jakinarazpenak. Begiratu azken sarrerak aliatuen eskaerak edo zure koloniako gertaeren inguruko alertak ikusteko.
+[help mark summary]
+Seinalatu kokapen bat aliatuei
+[help mark details]
+Aukeratu mapan puntu bat zure aliatuen arreta erakartzeko. Erabili txata errefortzuak behar dituzun edo mehatxu bat ikusi duzun azaltzeko.
+[help chat summary]
+Idatzi mezu bat beste jokalariei
+[help chat details]
+Ireki mezu-eremua beste jokalariekin koordinatzeko. Egiaztatu nork jaso ditzakeen zure mezuak bilgune bat edo zure koloniari buruzko xehetasunak partekatu aurretik.
+[help replay play summary]
+Berrekin ohiko erreprodukzioa
+[help replay play details]
+Jarraitu grabatutako partida ikusten abiadura normalean. Jarraitu ekintza gertatu den bezala eta pausatu berriro erabaki jakin bat aztertu nahi duzunean.
+[help replay pause summary]
+Grabatutako partida pausatu
+[help replay pause details]
+Gelditu erreprodukzioa une honetan posizioak ikuskatu edo taldeak alderatu ahal izateko. Erabili Erreproduzitu ekintza berriro jarraitzeko prest zaudenean.
+[help replay fast-forward summary]
+Ikusi errepikapena azkarrago
+[help replay fast-forward details]
+Grabaketaren zati lasaiak bizkortu borroka edo hedapen batera iristeko. Itzuli erreprodukzio normalera mugimendu indibidualak arretaz jarraitu nahi dituzunean.
+[help progress summary]
+Begiratu aurrerapena errepikapenaren bidez
+[help progress details]
+Konparatu uneko posizioa grabazioaren iraupenarekin. Erabili erreprodukzio-kontrolak gertaera garrantzitsuetan mantsoago joatea edo tarte isiletan azkarrago mugitzea.
+[help spectator summary]
+Aukeratu zer ikusi
+[help spectator details]
+Aukeratu jarraitu nahi duzun talde bat eta erabaki maparen zein atal erakutsi nahi dituzun. Aldatu banderen eta eremuen ikusgarritasuna unitateen mugimenduaren atzean dauden aginduak ikuskatzeko.
+[help spectator fog summary]
+Ikusmenaren mugak erakutsi
+[help spectator fog details]
+Piztu lainoa aukeratutako taldeak informazio falta non duen ikusteko. Itzali etsaien mugimenduen eta talde horren ikusmenetik kanpo dauden mehatxuen ikuspegi zabalagoa lortzeko.
+[help spectator vision summary]
+Taldeen ikus-eremuak konbinatu
+[help spectator vision details]
+Erakutsi talde guztiek batera zer ikus dezaketen. Itzuli talde bakar batera bere unitateak mugitu edo aurkari bat hurbildu zenean zer zekien egiaztatzeko.
+[help spectator areas summary]
+Erakutsi markatutako eremuak mapan
+[help spectator areas details]
+Erakutsi margotutako aginduak unitateek ibilbide jakin batzuk zergatik saihesten dituzten edo eremu bat garbitzen eta zaintzen kontzentratzen diren ulertzeko. Ezkutatu markak ikuspegi oztoporik gabea izateko.
+[help spectator flags summary]
+Erakutsi banderak mapan
+[help spectator flags details]
+Erakutsi banderak taldeek beren unitateak nora zuzendu zituzten ikusteko. Ezkutatu berriro maparen zati jendetsu batean zehar mugimendua jarraitzeko, lurra estali gabe.
+[help team summary]
+Jarraitu talde honen ikuspuntua
+[help team details]
+Aukeratu ikuskatu nahi duzun kolonia zein den. Lainoa gaituta eta ikusmen konbinatua itzalita, partida jarrai dezakezu talde horren ikus-eremua erabiliz.
+[help message summary]
+Eszenatokiko argibideak zabaldu edo tolestu
+[help message details]
+Ireki mezu osoa uneko argibideak berrikusteko. Tolestu ezazu zeregina egiten duzun bitartean mapa ikusteko leku gehiago behar duzunean.
+[help continue summary]
+Jarraibide hauek gainditu
+[help continue details]
+Jarraitu aurretik, amaitu uneko mezua irakurtzen. Egoerak aurrera egin dezake onartzen duzunean, beraz, hartu une bat aipatzen dituen kokapenak edo helburuak egiaztatzeko.
+[help close summary]
+Itxi panel hau
+[help close details]
+Itzuli mapara hemengo informazioa berrikusi ondoren. Panela ixteak aginduak bere horretan uzten ditu, unitateek esleitutako zereginekin jarrai dezaten.
+[help custom summary]
+Konfiguratu partida pertsonalizatu bat
+[help custom details]
+Aukeratu mapa bat, gehitu aurkariak eta egokitu arauak jokoa hasi aurretik. Hasi mapa txiki batekin eta aurkari bakarrarekin estrategia berri bat probatzeko.
+[help campaign summary]
+Misio sorta bat jokatu
+[help campaign details]
+Aukeratu kanpaina bat eta ireki eskuragarri dagoen misio bat bere helburuak ikusteko. Itzuli hona garaipen baten ondoren zure aurrerapena egiaztatzeko eta hurrengo erronka aukeratzeko.
+[help load summary]
+Gordetako joko bat berrabiarazi
+[help load details]
+Aukeratu gordetako partida bat grabatu zen unetik jarraitzeko. Begiratu mapa eta gordetako izena kargatu aurretik, nahi zen koloniara itzultzeko.
+[help tutorial summary]
+Ikasi kolonia bat kudeatzen
+[help tutorial details]
+Landu unitateak eraikitzeko, elikatzeko eta aginduak emateko gidatutako ikasgaiak. Jarraitu mapan uneko helburua eta erabili ikasgaien aholkuak trabatuta geratzen zarenean.
+[help online summary]
+Interneten bidez jolastu.
+[help online details]
+Ireki online ataria beste jokalari batzuk aurkitzeko eta partida batean sartzeko. Begiratu mapa, taldeak eta partidaren arauak gelan, prest zaudela markatu aurretik.
+[help lan summary]
+Jolastu tokiko sare batean
+[help lan details]
+Antolatu partida bat edo sartu batean sare lokal berean. Lagun baten jokoa agertzen ez bada, egiaztatu bi gailuak sare berera konektatuta daudela.
+[help settings summary]
+Egokitu jokoa zure gailura
+[help settings details]
+Aldatu diseinua, testuaren tamaina, grafikoak, soinua eta kontrolak. Probatu testu-tamaina handiago bat irakurtzeko zailak diren etiketetarako edo ukipen-diseinu bat pantaila txiki bateko helburu handiagoetarako.
+[help editor summary]
+Mapa bat sortu edo aldatu
+[help editor details]
+Hasi mapa berri bat edo ireki bat lurra moldatzeko, baliabideak jartzeko eta hasierako posizioak antolatzeko. Gorde kopia bereizi bat gogoko mapa batekin esperimentatu aurretik.
+[help credits summary]
+Ezagutu Globulation 2-ren atzean dauden pertsonak
+[help credits details]
+Arakatu jokoan lagundu duten pertsonen kredituak, programaziotik eta artelanetatik hasi eta musika eta itzulpenetaraino. Amaitutakoan, itzuli menu nagusira.
+[help quit summary]
+Itxi Globulazioa 2
+[help quit details]
+Amaitutakoan, irten jokotik. Aurreko kolonia batekin hurrengoan jarraitzeko, ireki kargatzeko pantaila eta aukeratu berriro jarraitu nahi duzun gordetako jokoa.
+[help report summary]
+Jokoaren arazo baten berri eman
+[help report details]
+Deskribatu zer gertatu zen, zer espero zenuen eta arazora eraman zuten urratsak. Sartu kontrol batera iristea zaila bazen erabilitako diseinua eta gailua.
+[help more summary]
+Bilatu menuko aukera gehigarriak
+[help more details]
+Ireki menu nagusiaren gainerakoa jolasteko modu gehiago, edizio tresnak eta komunitateko estekak ikusteko. Itzuli lehen orrialdera jolasteko aukera nagusiak ikusteko.
+[help save summary]
+Gorde uneko partida
+[help save details]
+Gorde partidaren kopia bat une honetan, geroago itzuli ahal izateko. Aukeratu izen desberdin bat lehenago gordetako bat ere eskuragarri mantentzeko.
+[help load replay summary]
+Ireki grabatutako partida bat
+[help load replay details]
+Aukeratu errepikapen bat partida hasieratik garatzen ikusteko. Erabili erreprodukzio-kontrolak erabaki batean pausatzeko edo isiluneetan aurrera egiteko.
+[help options summary]
+Aukerak egokitu jolasten ari zaren bitartean
+[help options details]
+Ireki partidaren aukerak hobespenak aldatzeko jokatzen ari zaren bitartean. Erabili ezarpenen pantaila osoa grafikoei, diseinuari eta jokoa nola kontrolatzen duzun aukera gehiago lortzeko.
+[help telemetry summary]
+Ordenagailuko jokalarien erabakiak ikuskatu
+[help telemetry details]
+Berrikusi ordenagailuko jokalariek egiten ari direnari buruzko informazioa. Konparatu haien lehentasunak mapan dauden eraikin eta unitateekin, ekintza jakin bat zergatik aukeratu duten ulertzeko.
+[help hive summary]
+Eman aginduak komandanteari.
+[help hive details]
+Deskribatu zure koloniarentzako zeregin bat edo berrikusi dauden agindu iraunkorrak. Agindu iraunkorrak banan-banan pausatu edo bertan behera utzi ditzakezu eta komandanteen lasterbideak alda ditzakezu Kontroletan.
+[help pause summary]
+Ekintza pausatu edo berrekin
+[help pause details]
+Gelditu ekintza egoera berrikusteko edo jarraitu prest zaudenean. Sareko partida batean, egiaztatu eskuragarri dauden etenaldiak atsedenaldi baten menpe egon aurretik.
+[help restart summary]
+Hasi berriro ikasgai hau
+[help restart details]
+Itzuli uneko ikasgaiaren hasierara argibideak errepikatzeko eta urratsak berriro praktikatzeko. Uneko saiakeran egindako aurrerapena galduko da.
+[help leave summary]
+Utzi uneko partida
+[help leave details]
+Berrikusi baieztapena joan aurretik. Gorde tokiko partida bat geroago jarraitu nahi baduzu. Beste jokalariek jokatzen jarrai dezakete online partida utzi ondoren.
+[help return summary]
+Itzuli mapara
+[help return details]
+Itxi partidaren menua eta itzuli uneko jokora edo berriro jokatzera. Begiratu pausaren adierazlea jokoa jarraitzea espero bazenuen eta ezer mugitzen ez bada.
+[help share A summary]
+Ezarri zure aliantza talde honekin
+[help share A details]
+Aukeratu zure koloniak talde hau aliatu gisa hartzen duen ala ez. Egiaztatu beste taldearen asmoak lankidetzan oinarritu aurretik, eta berrikusi ikuspegi eta txat aukerak.
+[help share V summary]
+Partekatu maparen ikuspegia talde honekin
+[help share V details]
+Utzi talde honi zure koloniak ikus dezakeena ikusten. Ikuspegi partekatuak erasoak eta defentsa koordinatzen laguntzen du, baina zure unitateen posizioak ere agerian utz ditzake.
+[help share fV summary]
+Partekatu janariari buruzko informazioa talde honekin
+[help share fV details]
+Utzi talde honi zure janari-instalazioak ikusten, unitateek jateko lekuak aurki ditzaten. Egiaztatu zure gari-hornidura bisitari gehiagori otorduak eskaini aurretik.
+[help share mV summary]
+Partekatu merkatuaren informazioa talde honekin
+[help share mV details]
+Utzi talde honi zure merkatuak ikusten trukeak antolatzen laguntzeko. Egiaztatu zein ondasun trukatu nahi dituzun eta langileak merkatu horietara irits daitezkeen.
+[help share C summary]
+Sartu talde hau txatean
+[help share C details]
+Aukeratu talde honek zure mezuak jasoko dituen ala ez. Berrikusi hautatutako taldeak erasorako planak bidali edo aliatuei kokapen jakin bat defendatzeko eskatu aurretik.
+[help setting graphics.artwork summary]
+Aukeratu artelanaren xehetasun maila
+[help setting graphics.artwork details]
+Bereizmen handiagoko artelanek xehetasun gehiago erakusten dituzte zooma handitzen duzunean. Aukeratu jatorrizko artelana gailuaren karga arintzeko. Aldaketa joko edo editore bat hurrengoan irekitzean aplikatuko da.
+[help setting graphics.artwork.keep summary]
+Jatorrizko artelana gorde
+[help setting graphics.artwork.keep details]
+Erabili jatorrizko spriteak etorkizuneko jokoetarako xehetasun handiagoak automatikoki saiatu beharrean. Aukeratu hau jokoa jatorrizko artelanetara aldatu ondoren leunagoa bihurtu bada.
+[help setting display.mode summary]
+Aldatu leihoaren eta pantaila osokoaren artean
+[help setting display.mode details]
+Erabili leiho bat beste aplikazioak ikusgai mantentzeko edo bete pantaila mapari leku gehiago emateko. Doitu interfazearen eskala bereizita kontrolak txikiegiak iruditzen bazaizkizu.
+[help setting display.uiscale summary]
+Interfaze osoaren tamaina aldatu
+[help setting display.uiscale details]
+Handitu eskala kontrolak errazago irakurtzeko eta hautatzeko. Eskala txikiagoek maparentzako leku gehiago uzten dute. Erabili Testuaren tamaina letrak bakarrik handitzeko.
+[help setting graphics.skins summary]
+Erakutsi kolonia itxura pertsonalizatuak
+[help setting graphics.skins details]
+Erakutsi jokalariek beren unitate eta eraikinetarako aukeratu zituzten kolonia-azalak. Desaktibatu aukera hau zure gailuan ohiko artelan klasikoak eta taldeen koloreak erabiltzeko.
+[help setting graphics.clouds summary]
+Erakutsi hodeiak maparen gainean
+[help setting graphics.clouds details]
+Marraztu hodeiak lurraren gainean. Itzali itzazu unitate txikien eta baliabideen ikuspegi argiagoa lortzeko. Hodeien itzalek beren ezarpena dute mantendu nahi badituzu.
+[help setting graphics.shadows summary]
+Erakutsi hodeien itzalak lurrean
+[help setting graphics.shadows details]
+Erakutsi itzal-orbanak lurrean hodeiak gainetik igarotzen direnean. Itzal hauek ezkutatu ditzakezu maparen koloreak edo gainjartzeak irakurtzea zailtzen badute.
+[help setting graphics.particles summary]
+Erakutsi kearen eta eraikinen efektuak
+[help setting graphics.particles details]
+Erakutsi efektu txikiak, hala nola kea eraikinen inguruan. Itzali itzazu herrixka handietan ikusmen-nahasmena murrizteko edo eraikin jendetsuen ondoan pantaila moteltzen bada.
+[help setting graphics.magic summary]
+Aukeratu sorginkerien itxura
+[help setting graphics.magic details]
+Efektu osoek magia animatzen dute borrokan zehar. Aukeratu efektu sinpleak animazioak arreta galarazten badu edo borrokak jarraitzea zailtzen badu. Sorginkeria bat gertatzen denean ikus dezakezu oraindik.
+[help setting graphics.torus summary]
+Aldatu automatikoki torus ikuspegira
+[help setting graphics.torus details]
+Mapa ertzetan biltzen da. Ikuspegi honek alde kontrajarriak nola konektatzen diren erakusten laguntzen du zooma txikitzen duzunean. Zure errendatzaileak onartu egin behar du aukera indarrean jartzeko.
+[help setting display.menutheme summary]
+Aldatu menuaren eta atarian dauden koloreak
+[help setting display.menutheme details]
+Aukeratu menuetan, jokalari anitzeko geletan eta emaitzetan erabiliko diren koloreak eta atzeko planoa. Saiatu beste gai bat etiketak atzeko planoarekin nahasten badira. Partida elkarrizketa-koadroek gai bereizi bat dute.
+[help setting display.gametheme summary]
+Koloreak aldatu jolasean zehar
+[help setting display.gametheme details]
+Aukeratu partidetan eta editorean elkarrizketetarako eta ukipen-kontroletarako erabiliko diren koloreak. Saiatu gehienetan jokatzen duzun lurraren kontra nabarmentzen den gai bat.
+[help setting graphics.panels summary]
+Aukeratu panel solidoak edo zeharrargiak
+[help setting graphics.panels details]
+Panel gardenek kontrolak atzean dauden maparen zati bat ikusteko aukera ematen dizute. Aukeratu panel opakoak unitate mugikorrak edo lur-eremu eredudunak testua irakurtzea zailtzen badute.
+[help setting display.textsize summary]
+Handitu testua maparen zoomaren arabera
+[help setting display.textsize details]
+Handitu letren tamaina interfaze osoan. Testu handiagoa lerro gehiagotan bildu daiteke, beraz, panel batzuk mugitu beharko dira. Mapa eskala berean mantentzen da.
+[help setting display.presentation summary]
+Aukeratu interfazearen diseinua
+[help setting display.presentation details]
+Aukeratu zure pantailara eta sarrera-metodora egokitzen den diseinu bat. Telefonoaren diseinuek ekintza ohikoenak hatz lodiaren eskura uzten dituzte, eta pantaila handiagoek kontrol gehiago ikusgai utz ditzakete maparen ondoan.
+[help setting graphics.fps summary]
+Ezarri helburuko fotograma-tasa
+[help setting graphics.fps details]
+Fotograma-tasa altuagoek korritzea eta animazioa leunagoak izan daitezke, baina energia gehiago erabili. Jaitsi helburua bateria aurrezteko. Jokoaren abiadurak partida zein azkar aurreratzen den kontrolatzen du.
+[help setting graphics.paths summary]
+Aldatu bide-lerroen itxura
+[help setting graphics.paths details]
+Lerro jarraituak nabarmentzen dira lur jendetsuetan. Lerro gardenek maparen zati handiagoa ikusten uzten dute azpian, eta horrek lagun dezake ibilbide askok eremu bera zeharkatzen dutenean.
+[help setting graphics.indicators summary]
+Aurrerapen-barraren ertzak leundu
+[help setting graphics.indicators details]
+Adierazleak betetzen edo husten diren heinean, leundu ertz mugikorrak. Desaktibatu leuntzea ertz gogorragoak nahiago badituzu pantaila-bereizmen txikian hainbat barra txiki egiaztatzean.
+[help setting graphics.animation summary]
+Interfazearen artelan apaingarri animatuak
+[help setting graphics.animation details]
+Onartu mugimendua elementu apaingarrietan, hala nola garaipenaren artelanetan. Itzali partida baten ondoren irudi finko bat ateratzeko. Mugimendu murriztuak ere desaktibatu dezake animazio hau.
+[help setting graphics.zoomdetail summary]
+Egokitu xehetasunak maparen zoomera
+[help setting graphics.zoomdetail details]
+Sinplifikatu unitateak, lurra, eremuak eta adierazleak txikiagotu ahala, ikuspegi orokorra irakurgarri mantentzeko. Handitu berriro unitate indibidualak eta inguruko ezaugarriak argiago ikusteko.
+[help setting graphics.unitmotion summary]
+Mugimendu leuna jokoaren urratsen artean
+[help setting graphics.unitmotion details]
+Marraztu tarteko posizioak simulazio-urratsen artean, unitateak etengabe mugitzen ari direla dirudien moduan. Desaktibatu aukera hau mugimendua urrats bereizietan ikusteko edo marrazketa-lana murrizteko gailu motelago batean.
+[help setting graphics.smoothfog summary]
+Maparen ikusgarritasunaren aldaketak lausotu
+[help setting graphics.smoothfog details]
+Lurzorua pixkanaka desagertzen joango da unitateek hura agerian utzi edo galdu ahala. Desaktibatu aukera hau berehalako aldaketa bisuala izateko esploratutako lurraldearen ertza mugitzen denean.
+[help setting graphics.renderer summary]
+Aukeratu jokoak nola marrazten dituen markoak
+[help setting graphics.renderer details]
+Hautatu zure gailuak onartzen duen errendatzaile bat. Aldaketa hurrengo fotograma osatu ondoren indarrean jartzen da, beraz, mapak nolako itxura duen alderatu ahal izango duzu partida jarraitzen duen bitartean.
+[help setting display.zoomdrag summary]
+Zooma hatz bakarrarekin
+[help setting display.zoomdrag details]
+Sakatu mapa birritan eta eutsi hatza bigarren sakatzean. Arrastatu eskala aldatzeko, eta altxa hatza ikuspegia egokia iruditzen zaizunean.
+[help setting display.thumb summary]
+Mugitu kontrolak nahiago duzun eskurantz
+[help setting display.thumb details]
+Aukeratu ekintza arruntetarako erabiltzen duzun erpurutik hurbilen dagoen beheko izkina. Telefonoaren diseinuak alde horretan biltzen ditu kontrolak, pantailan zehar eskuak estutu beharrik ez izateko.
+[help setting audio.mute summary]
+Isilarazi musika eta ahotsak
+[help setting audio.mute details]
+Itzali jokoaren audioa nahiago dituzun bolumen mailak galdu gabe. Itzali isilaraztea aurreko nahasketa berriro entzuteko edo doitu musika eta ahotsa bereizita.
+[help setting audio.set summary]
+Aukeratu musika partida bakoitzerako
+[help setting audio.set details]
+Aukeratu soinu-banda bat jokatzen duzun bitartean entzuteko. Aukeratu ausazko hautaketa partiden arteko barietatea lortzeko. Eskuragarri dauden aukerak instalatuta dauden musika-multzoen araberakoak dira.
+[help setting audio.music summary]
+Doitu musikaren bolumena
+[help setting audio.music details]
+Soinu-banda igo edo jaitsi ahotsetatik independenteki. Mezuak entzutea zaila bada partida batean, lehenik musika jaitsi eta audioa aktibatuta dagoela egiaztatu.
+[help setting audio.voice summary]
+Ahotsaren bolumena doitu
+[help setting audio.voice details]
+Ezarri ahotsak soinu-bandarekiko zenbateraino jotzen diren. Igo maila hau edo jaitsi musika hizkera entzutea zaila bada partida bat martxan dagoen bitartean.
+[help setting audio.library summary]
+Kudeatu eskuragarri dauden musika multzoak
+[help setting audio.library details]
+Arakatu gailu honetan eskuragarri dauden soinu-bandak, instalatu multzo gehigarriak edo inportatu musika. Itzuli musika ezarpenetara partida batean zein multzo erreproduzitzen den aukeratzeko.
+[help setting gameplay.gradientBackend summary]
+Aukeratu non exekutatzen den bidea bilatzea
+[help setting gameplay.gradientBackend details]
+Aukeratu zein prozesadorek kalkulatuko dituen unitateek bideak bilatzeko erabiltzen dituzten mapak. CPUak hartuko ditu bere gain onartzen ez diren lanak. Aldaketa simulazioaren hurrengo urratsean aplikatuko da.
+[help setting gameplay.gradientAlgorithm summary]
+Aukeratu ibilbideak nola kalkulatzen diren
+[help setting gameplay.gradientAlgorithm details]
+Aukeratu mapan zehar distantziak kalkulatzeko erabilitako metodoa. Metodo bakoitzak unitateek jarraitu beharreko eremu bera sortzen du, nahiz eta kalkulu-denbora gailuaren arabera alda daitekeen.
+[help setting gameplay.speed summary]
+Aukeratu jokoaren abiadura lehenetsia
+[help setting gameplay.speed details]
+Ezarri simulazio denborak zein azkar aurrera egiten duen. Aukeratu erritmo motelagoa kontrolak ikasten dituzun bitartean edo azkarragoa eraikuntza eta unitateen entrenamendurako itxaronaldiak laburtzeko.
+[help setting gameplay.autosave summary]
+Gorde zure aurrerapena automatikoki
+[help setting gameplay.autosave details]
+Gorde jokoaren kopia berri bat minuturo gutxi gorabehera. Egin gordetze izendun bat une jakin bat geroago berriro ikusi nahi baduzu.
+[help setting player.name summary]
+Aukeratu zure jokalariaren izen ikusgaia
+[help setting player.name details]
+Idatzi beste jokalariek ikusi beharko luketen izena. Sakatu Sartu edo irten eremutik berehala gordetzeko. Sakatu Ihes tekla editatzen ari zaren bitartean aurreko izena berreskuratzeko.
+[help setting player.language summary]
+Aukeratu interfazearen hizkuntza
+[help setting player.language details]
+Hautatu joko osoko menu, kontrol eta laguntzarako erabiliko den hizkuntza. Itzulpenik falta bada ere, ingelesezko hitzak ikus ditzakezu.
+[help setting controls.cursor summary]
+Erabili jokoaren saguaren erakuslea
+[help setting controls.cursor details]
+Erakutsi Globulation 2 kurtsorea jolasten ari zaren bitartean. Desaktibatu aukera hau zure sistemaren erakuslea nahiago baduzu edo mapan jarraitzea errazagoa iruditzen bazaizu.
+[help setting controls.wheel summary]
+Menuak gurpilarekin mugitu
+[help setting controls.wheel details]
+Gaitu gurpilarekin mugitzeko aukera menu luzeetarako eta ezarpen-zerrendetarako. Gurpilak mapa handitzen jarraituko du jokoan eta editorean, lehentasun hau edozein dela ere.
+[help setting buildings.remember summary]
+Eraman zereginen aukerak jokoen artean
+[help setting buildings.remember details]
+Gogoratu zenbat unitate esleitzen dizkiezun eraikinei partiden artean. Desaktibatu aukera hau mapa jakin baterako esleipenak aldatu ondoren berriro hasi nahi baduzu.
+[help setting hive.enabled summary]
+Gaitu lasterbideak komandantearen aginduetarako
+[help setting hive.enabled details]
+Erabili teklatuko lasterbideak komandanteari zeregin bat emateko edo menua ireki gabe bere lana geldiarazteko. Berrikusi Kontrolak ataleko loturak beste lasterbideren bat gatazkan badago.
+[help setting hive.supervision summary]
+Eskaera berrien jarraipena baimendu
+[help setting hive.supervision details]
+Utzi komandanteari agindu iraunkor berriak egiaztatzen eta beharrezkoa denean jarraipena egiten. Jarraipenek kredituak erabiltzen dituzte. Dagoeneko instalatutako aginduak kreditu gehiagorik gabe exekutatzen jarrai daitezke.
+[help setting mcp.enabled summary]
+Baimendu MCP zerbitzarirako konexioak
+[help setting mcp.enabled details]
+Gaitu interfaze hau bezero bateragarri batek jokoarekin elkarreragin dezan nahi duzunean. Egiaztatu konexio ezarpenak eta utzi desaktibatuta konektatzeko bezerorik ez duzunean.
+[help setting mcp.port summary]
+Zerbitzariaren konexio-portua ezarri
+[help setting mcp.port details]
+Aukeratu MCP bezeroak jokora konektatzeko erabiliko duen ataka. Erabili zenbaki bera bezeroan. Ataka dagoeneko erabiltzen ari bada, aukeratu beste bat.
+[help setting privacy.crashReports summary]
+Bidali istripu-txostenak automatikoki
+[help setting privacy.crashReports details]
+Aukeratu istripu baten ondoren diagnostiko-txostena automatikoki bidali nahi duzun ala ez. Berrikusi txostenaren informazioa gaitu aurretik, zein xehetasun sartzen diren jakin nahi baduzu.
+[help assignment summary]
+Ezarri hasierako unitate eskaera
+[help assignment details]
+Aukeratu eraikin edo bandera berri batek mota honetako unitate kopurua. Eraikuntza guneek eta eraikin amaituek behar desberdinak izan ditzakete, beraz, egiaztatu hautatutako etapa.
+[help radius summary]
+Ezarri hasierako banderaren erradioa
+[help radius details]
+Aukeratu unitateek zenbateraino ibil daitezkeen bandera mota hau lehen aldiz jartzen duzunean. Jokoan zehar bandera bakoitza egokitu dezakezu lurrari egokitzeko.
+[help binding summary]
+Editatu teklatuko lasterbide hau
+[help binding details]
+Aukeratu ekintza honetarako tekla-konbinazio bat. Egiaztatu ea beste komando batek erabiltzen duen, eta saiatu ekintza aplikatzen den jokoan edo editorean lasterbide berria erabiltzen.
+[help rule victory summary]
+Aukeratu nola irabazten duen kolonia batek
+[help rule victory details]
+Utzi kolonia bati prestigioa irabaziz edo konkista eskatuz irabazten. Konkista aukeratzeak prestigioaren garaipen baldintza kentzen du, baina eszenatoki bat bere gidoi propioaren bidez amaitu daiteke oraindik.
+[help rule timeLimit summary]
+Ezarri garaipenerako epea
+[help rule timeLimit details]
+Aukeratu zenbat iraun dezakeen partidak. Tenporizadorea amaitzen denean, prestigio handiena duen koloniak irabazten du. Itzali tenporizadorea epea mugarik gabe jolasteko.
+[help rule winProbability summary]
+Partida erabakigarria lehenago amaitu
+[help rule winProbability details]
+Aukeratu konfiantza-atalase bat aurreikusitako emaitza batekin jokoa amaitzeko. Atalase altuago batek iragarpen sendoagoa eskatzen du. Desaktibatu partida amaitzeko.
+[help rule alliancesChange summary]
+Aliantzak aldatzen utzi
+[help rule alliancesChange details]
+Gaitu diplomazia jokoan zehar, koloniek aldez aldatu edo aliantza berriak osa ditzaten. Desaktibatu taldeak hasieran bezala mantentzeko.
+[help rule speed summary]
+Ezarri jokoaren erritmoa
+[help rule speed details]
+Aldatu simulazio osoaren abiadura, mugimendua, eraikuntza eta borroka barne. Abiadura motelagoak jokalariei erreakzionatzeko denbora gehiago ematen die hainbat gertaera aldi berean gertatzen direnean.
+[help rule revealTerrain summary]
+Erakutsi lurra hasieratik
+[help rule revealTerrain details]
+Eman guztiei lurraren ikuspegia partida hasten denean. Jokalariek berehala planifikatu ditzakete ibilbideak, baina oraindik ere esploratu beharko dituzte ezkutuko etsaien unitateak aurkitzeko.
+[help rule workers summary]
+Aukeratu hasierako langileak
+[help rule workers details]
+Sortutako mapan ezarri kolonia bakoitzak zenbat langilerekin hasten den. Langile gehigarriek hasierako hedapena bizkortzen dute eta elikatu beharreko aho kopurua handitzen dute.
+[help rule unitLevel summary]
+Ezarri hasierako unitateen prestakuntza maila
+[help rule unitLevel details]
+Sortutako mapa bateko unitateei entrenamendurako abantaila eman. Maila altuagoek trebetasun aurreratuak lehenago erabiltzeko aukera ematen diete. Aurrez egindako mapek beren hasierako unitateak mantentzen dituzte.
+[help rule stockpile summary]
+Eman taldeei hasierako hornigai gehigarriak
+[help rule stockpile details]
+Gehitu baliabideak talde bakoitzaren multzo partekatuari partida hasten denean. Biltegi handiago batek koloniei hornigai gehiago ematen dizkie beren ekoizpena ezartzen duten bitartean.
+[help rule regrowth summary]
+Doitu baliabideak itzultzeko abiadura
+[help rule regrowth details]
+Aukeratu bildutako baliabideak zein azkar hazten eta hedatzen diren. Hazkunde motelagoak inguruko hornigaiak errazago agortzen ditu eta langileak material bila urrunago bidaiatzera behartu ditzake.
+[help rule instantConstruction summary]
+Eraikuntza guneak berehala amaitu
+[help rule instantConstruction details]
+Saihestu ohiko itxaronaldia langileek eraikuntza guneetara materialak ekartzeko. Eraikinak berehala amaitzen dira, jokalariek azkar zabaldu eta langileak beste lan batzuetara birbideratu ahal izateko.
+[help rule hunger summary]
+Unitateek otorduak aurkitzeko behar dute
+[help rule hunger details]
+Gosea dagoenean, unitateek lana utzi behar dute jateko eta janari-hornidura fidagarria behar dute. Itzali kolonia bat kudeatzeko beste atal batzuk praktikatzeko.
+[help rule combat summary]
+Utzi taldeei borrokatzen
+[help rule combat details]
+Utzi aurkako taldeei elkarri erasotzen. Itzali borroka jolas baketsurako baliabideak eraikitzen eta kudeatzen praktikatzen duzun bitartean. Beste borroka ezarpenek ez dute eraginik izango orduan.
+[help rule glassCannon summary]
+Iraunkortasuna eraso indartsuagoengatik trukatu
+[help rule glassCannon details]
+Unitateek kalte gehiago eragiten dute, baina bizitza puntu gutxiago eta armadura gutxiago dituzte. Guduak azkar amaitu daitezke, eta horrek kokapena eta errefortzuak bidaltzeko denbora bereziki garrantzitsuak bihurtzen ditu.
+[help rule buildingStrength summary]
+Egokitu eraikinek zenbat kalte jasaten duten
+[help rule buildingStrength details]
+Handitu eraikinen bizi-puntuak defendatzaileei erasoei erantzuteko denbora gehiago emateko. Eraikin sendoagoek eraso-indarrek denbora gehiago behar dute eraisteko.
+[help rule woundedRetreat summary]
+Zauritutako unitateek sendatzea bilatzen utzi
+[help rule woundedRetreat details]
+Zauritutako unitateek osasuna duten bitartean erretiratzea baimendu tratamendua jasotzeko. Erretiratzea desaktibatuta dagoenean, unitateek borrokan jarraitu dezakete hil arte.
+[help rule unitsCanDie summary]
+Aukeratu unitateak hil daitezkeen ala ez
+[help rule unitsCanDie details]
+Normalean unitateak hiltzen dira osasuna zerora iristen denean. Desaktibatu aukera hau kolpe puntu batekin bizirik mantentzeko, bestela kalte hilgarriak jasoko lituzketen arren.
+[help rule unitTraining summary]
+Baimendu prestakuntza eta eraikinen hobekuntzak
+[help rule unitTraining details]
+Utzi unitateei entrenamendu eraikinetan mailak igotzen eta koloniak bere eraikinak hobetzen. Hau desaktibatuta badago ere, eraikinak konpondu daitezke kalteak jaso ondoren.
+[help setup map summary]
+Aukeratu edo sortu mapa bat
+[help setup map details]
+Aukeratu mapa bat edo sortu bat sorgailu batekin. Begiratu aurrebista hasierako posizioak, inguruko baliabideak eta kolonien arteko ibilbideak ikusteko jokalariak aukeratu aurretik.
+[help setup players summary]
+Jokalariak eta taldeak antolatu
+[help setup players details]
+Aukeratu nork jokatuko duen eta zein kolonia hasiko diren elkarrekin. Egiaztatu aurkarien kopurua eta haien taldeen partida honen arauak aztertu aurretik.
+[help setup rules summary]
+Aukeratu partida honetarako arauak
+[help setup rules details]
+Hasi arau multzo batekin, eta gero egokitu banakako aukerak garaipen baldintzak, ekonomia edo borroka aldatzeko. Berrikusi jatorrizko arau multzoarekiko dauden desberdintasunak hasi aurretik.
+[help quality summary]
+Konparatu hasierako posizioak bidezkoagoak izateko
+[help quality details]
+Ireki hasierako baldintzen banaketa sortutako mapa kolonien artean nola alderatzen den ikusteko. Egiaztatu hasiera arteko desberdintasunak beste mapa bat sortu ala ez erabaki aurretik.
+[help strategy summary]
+Ikuskatu ordenagailuko aurkari honen estrategia
+[help strategy details]
+Irakurri hautatutako ordenagailuko jokalariak nola jokatzen duen partida bati. Erabili bere indarguneak eta lehentasunak aurkari egokia aukeratzeko edo taldekideei jokoan rol desberdinak emateko.
+[help reset summary]
+Berrezarri jatorrizko arauaren balioa
+[help reset details]
+Desegin arau honen aldaketa eta erabili hautatutako arau-multzoak emandako balioa. Aldatu dituzun beste arauek uneko balioak mantentzen dituzte partida honetarako.
+[help editor menu summary]
+Ireki mapa editorearen menua
+[help editor menu details]
+Ireki editorearen komando nagusiak mapa kudeatzeko edo editorea uzteko. Gorde zure lana beste mapa bat ireki edo edizio saioa amaitu aurretik.
+[help editor terrain summary]
+Lurra eta ura moldatu
+[help editor terrain details]
+Aukeratu lur-pintzel bat eta margotu mapan lurra aldatzeko. Egiaztatu unitateek nondik ibili edo igeri egin dezaketen hasierako posizioak eta baliabideak jarri aurretik.
+[help editor resources summary]
+Baliabideak lur egokian jarri
+[help editor resources details]
+Aukeratu material bat eta egiaztatu zein lurzoruk eusten dion margotu aurretik. Eman hasierako kolonia bakoitzari hornigaietarako sarbidea eta utzi bideak langileek horietara iristeko.
+[help editor buildings summary]
+Talde batentzako eraikinak jarri
+[help editor buildings details]
+Aukeratu eraikinaren jabea izan behar duen taldea, eta ondoren aukeratu eraikin bat eta kokapen garbi bat. Egiaztatu unitateek sarrerara irits daitezkeela gertuko oztopoak gehitu aurretik.
+[help editor flags summary]
+Jarri banderak eta unitateak
+[help editor flags details]
+Hautatu lehenik taldea, eta gero aukeratu jarriko duzun bandera edo unitate bat. Egiaztatu taldearen kolorea mapan objektu gehiago talde berean gehitu aurretik.
+[help editor teams summary]
+Kudeatu maparen taldeak
+[help editor teams details]
+Hautatu editatu nahi dituzun objektuak dituen taldea edo mapan dauden taldeak aldatu nahi dituzun. Egiaztatu hasierako posizioak talde bat gehitu edo kendu ondoren.
+[help editor team summary]
+Aukeratu objektu berrien jabea
+[help editor team details]
+Aukeratu unitateak, eraikinak eta banderak jartzean erabiliko den taldea. Margotu aurretik, egiaztatu kolore aktiboa, objektu berriak nahi duzun koloniari dagozkionak izan daitezen.
+[help editor shape summary]
+Aukeratu eskuilaren aztarna
+[help editor shape details]
+Aukeratu trazu bakoitzak eragindako eremuaren forma eta tamaina. Erabili eskuila zabal bat lur irekietarako eta txiki bat muga zehatzen ondoan.
+[help editor rename summary]
+Izendatu hautatutako mapa-eremua
+[help editor rename details]
+Eman zenbakidun eremu honi bere helburua deskribatzen duen izen bat. Egiaztatu lehenik eremuaren zenbakia, eszenatoki bat editatzen ari zarenean eskualde bera berriro aurkitu ahal izateko.
+[help editor refresh summary]
+Berriro kalkulatu emankortasunaren bistaratzea
+[help editor refresh details]
+Mapa aldatu ondoren, freskatu emankortasunari buruzko informazioa. Erabili eguneratutako ikuspegia hasierako posizioen inguruko hazkuntza-baldintzak alderatzeko baliabide edo lur gehiago jarri aurretik.
+[help editor experiment summary]
+Gaitu edizio-funtzio esperimental bat
+[help editor experiment details]
+Berrikusi beharrezko esperimentua mapa honetarako gaitu aurretik. Eskuragarri dagoenean, lotutako tresnek mapa arruntek desgaituta utz ditzaketen funtzioak erabiltzeko aukera ematen dizute.
+[help account summary]
+Ireki zure lineako kontuaren aukerak
+[help account details]
+Partida batean sartu aurretik, egiaztatu zein kontu erabiltzen ari zaren. Ireki hemen kontuaren ekintza eskuragarriak zure profila berrikusi edo saioa hasteko modua aldatu nahi baduzu.
+[help match page summary]
+Ireki partidaren orria linean
+[help match page details]
+Ikusi partida honen online erregistroa zure arakatzailean. Begiratu lehenik data eta jokalariak historia zerrendan, nahi zenuen partida irekitzeko.
+[help back summary]
+Aurreko pantailara itzuli
+[help back details]
+Itzuli urrats bat aurreko aukera bat berrikusteko edo hasierako zerrendara itzultzeko. Begiratu amaitu gabeko edizioak uneko pantaila utzi aurretik.
+[help refresh summary]
+Eskuratu azken informazioa sarean
+[help refresh details]
+Eskatu zerrenda eguneratua lineako zerbitzutik. Erabili hau gela edo emaitza berri bat falta bada, eta egiaztatu zure konexioa zerrenda aldatu gabe jarraitzen badu.
+[help like summary]
+Markatu gustuko duzun mapa bat
+[help like details]
+Hasi saioa kontu batekin komunitateko mapa bat gustuko izateko. Zure botoak beste jokalariei mapa ezagunak aurkitzen laguntzen die. Erabili berriro bihotza zure aukera aldatzeko.
+[help room kick summary]
+Kendu jokalari bat gelatik
+[help room kick details]
+Norbait aretotik kendu aurretik, egiaztatu eserlekua eta jokalariaren izena. Berrikusi gainerako taldeak eta eserleku libreak beste jokalariekin partida hasi aurretik.
+[help room seat summary]
+Berrikusi eserleku honen aukerak
+[help room seat details]
+Ireki partidako toki honen kontrolak. Eskuragarri dauden ekintzak tokia nork hartzen duenaren eta gelan ostatu hartzen ari zaren edo sartzen ari zarenaren araberakoak dira.
+[help send summary]
+Bidali zure mezua gelara
+[help send details]
+Argitaratu sartu duzun testua, gelako beste jokalariek irakur dezaten. Begiratu mezua bidali aurretik eta mantendu informazio pribatua gelako txatean kanpo.
+[help room leave summary]
+Utzi jokalari anitzeko gelatik
+[help room leave details]
+Irten atarian jokoa hasi baino lehen. Talde honekin jolastu nahi baduzu oraindik, gorde gonbidapena edo gelaren xehetasunak berriro aurkitu ahal izateko.
+[help room start summary]
+Abiarazi partida guztiontzat
+[help room start details]
+Hasi jokoa uneko mapa, talde eta arauekin. Botoia erabilgarri ez badago, egiaztatu gelaren egoera eta itxaron beste jokalariak prest egon arte.
+[help ready summary]
+Prest zaudela adierazten duen seinalea
+[help ready details]
+Berrikusi zure eserlekua, taldea eta partidaren arauak prest markatu aurretik. Zerbait aldatzen bada, garbitu zure prest egoera konfigurazio berria egiaztatzen duzun bitartean.
+[help find summary]
+Bilatu bikote bateragarri bat
+[help find details]
+Sartu hautatutako modurako ilaran. Adi egon bilaketaren egoerari eta prest egon erantzuteko zerbitzuak zuretzako bat datorren bat aurkitzen duenean.
+[help stop search summary]
+Utzi bikote-bilaketa ilaratik
+[help stop search details]
+Utzi ilara honetan bat etortzeari. Joko modu eskuragarriak berrikusi eta beste bilaketa bat has dezakezu jolasteko prest zaudenean.
+[help accept summary]
+Onartu proposatutako partida
+[help accept details]
+Berretsi erantzun-denbora amaitu baino lehen jolastu dezakezula. Jokoak aurrera jarraitu dezake beharrezko jokalariek onartu ondoren, beraz, egon eskuragarri denek erantzuten duten bitartean.
+[help decline summary]
+Proposatutako partida baztertu
+[help decline details]
+Aukeratu hau aurkitutako partida jokatu ezin baduzu. Beste jokalariek aurrera egin dezakete zure erantzun-denbora agortu arte itxaron gabe.
+[help destination summary]
+Ikasgaiaren helburua aurkitu
+[help destination details]
+Mugitu kamera uneko ikasgaiak nabarmendutako kokapenera. Erabili hau maparen beste zati bat arakatu ondoren helmugaren jarraipena galtzen duzunean.
+[help hint summary]
+Erakutsi urrats honetarako aholku bat
+[help hint details]
+Zabaldu uneko zereginaren jarraibideak nola jarraitu ziur ez bazaude. Irakurri argibide gehigarriak eta itzuli mapara hurrengo ekintza saiatzeko.
+[help mission summary]
+Hasi hautatutako kanpaina-misioa
+[help mission details]
+Egiaztatu misioaren izena eta helburuak, eta gero abiarazi eszenatokia. Jolastu ondoren, itzuli kanpainaren pantailara zure aurrerapena ikusteko eta beste misio eskuragarri bat aukeratzeko.
+[help launch summary]
+Erabili uneko partida konfigurazioa
+[help launch details]
+Aukera hauekin jarraitu aurretik, egiaztatu mapa, jokalariak eta arauak azken aldiz. Ekintza desgaituta badago, berrikusi zein konfigurazio-baldintza betetzen ez den azaltzen duen mezua.
+[help community summary]
+Bisitatu jokalarien komunitatea
+[help community details]
+Ireki komunitatearen informazioa beste jokalari batzuk aurkitzeko, galderak egiteko edo estrategia eztabaidatzeko. Berrikusi helmuga jokotik kanpoko zerbitzu baterako esteka jarraitu aurretik.
+[help privacy summary]
+Irakurri jokoaren pribatutasun politika
+[help privacy details]
+Ireki edizio honen pribatutasun-politika zure arakatzailean. Berrikusi informazioa nola kudeatzen den zein lineako funtzio edo txosten-aukera erabili erabaki aurretik.
+[help setup next summary]
+Jarraitu hurrengo konfigurazio urratsera
+[help setup next details]
+Mantendu uneko hautaketak eta joan partida prestatzeko hurrengo atalera. Aurreko urrats batera itzul zaitezke berrikusteko edo aldatzeko.
+[help campaign load summary]
+Martxan dagoen kanpaina bat jarraitu
+[help campaign load details]
+Hautatu hasi duzun kanpaina bat, osatutako misioak berrikusteko eta hurrengoan zer dagoen eskuragarri ikusteko. Aukeratu misio bat kanpainaren pantailatik jolasteko.
+[help editor zones summary]
+Hautatutako taldearentzako pintura eskaerak
+[help editor zones details]
+Aukeratu eremu bat eta margotu jokoaren hasieran estali behar duen eremua. Egiaztatu hautatutako taldea eta utzi bideak zabalik oztopoen inguruan.
+[help editor areas summary]
+Markatu eremu bat eszenatoki baterako
+[help editor areas details]
+Aukeratu eremuaren zenbakia eta margotu eskualdea mapan. Eman eremuari izen deskribatzaile bat, eszenatokiko gertaeretan lan egitean ezagutu ahal izateko.
+[help editor tools summary]
+Aukeratu edizio tresna bat
+[help editor tools details]
+Hautatu tresna bat mapa aldatzeko, eta gero egiaztatu haren aztarna eta hautatutako taldea aplikatu aurretik. Gorde kopia bat aldaketa orokorrak egin aurretik.
+[help setting buildings.tab.0 summary]
+Eraikin amaituen langileak ezarri
+[help setting buildings.tab.0 details]
+Aukeratu eraikinek eraikuntza amaitutakoan eskatu behar dituzten unitate kopuruak. Konparatu eraikin baten mailak hobekuntzen ondoren langile gehiago esleitu behar diren erabakitzeko.
+[help setting buildings.tab.1 summary]
+Eraikuntza berrirako langileak ezarri
+[help setting buildings.tab.1 details]
+Aukeratu zenbat langile behar dituen gune berri batek eraikitzen ari den bitartean. Erabili helburu txikiago bat hainbat proiektu aldi berean abiarazten badituzu maiz.
+[help setting buildings.tab.2 summary]
+Ezarri langileak hobekuntzetarako
+[help setting buildings.tab.2 details]
+Aukeratu zenbat langile eskatuko dituzun eraikin bat hobetzen ari den bitartean. Amaitutako eraikinak helburu desberdin bat erabil dezake lana amaitutakoan.
+[help setting buildings.tab.3 summary]
+Ezarri esleipenak bandera berrietarako
+[help setting buildings.tab.3 details]
+Aukeratu bandera bakoitzak zenbat unitate eta zenbat erradio izan behar dituen hasteko. Mapan jarri ondoren ere bandera jakin bat doitu dezakezu.
+[help motion summary]
+Murriztu mugimendua interfazean
+[help motion details]
+Mugatu mugimendu-efektuak trantsizio animatuak edo korritzea deserosoa bada. Saiatu hau lehenik, eta gero doitu zerrendak eta mapa nola mugitzen diren hatza altxatzean.
+[help setting controls.momentum summary]
+Doitu zerrendak zenbateraino irristatzen diren
+[help setting controls.momentum details]
+Handitu momentua zerrenda luze batean hatza irristatu ondoren gehiago mugitzeko. Jaitsi zehaztasunez mugitzeko edo zerora ezarri hatza altxatzean gelditzeko.
+[help setting controls.bounce summary]
+Doitu mugimendua zerrendaren ertzetan
+[help setting controls.bounce details]
+Aukeratu zerrenda zenbat mugitzen den amaieratik atzera egin aurretik. Murriztu balioa mugimenduak arreta galarazten badu edo ezarri zero errebotea desgaitzeko.
+[help setting controls.mapmomentum summary]
+Doitu mapa zenbat irristatzen den
+[help setting controls.mapmomentum details]
+Handitu momentua distantzia handiak zeharkatzeko irristatze baten ondoren. Murriztu kokapen zehatza lortzeko edo zerora ezarri kamera gelditzeko hatza altxatzean.
+[help setting controls.edgefullscreen summary]
+Pantaila osoko ertzetan mugitu
+[help setting controls.edgefullscreen details]
+Mugitu erakuslea pantailaren ertzera mapa pantaila osoan zehar mugitzeko. Desaktibatu aukera hau kontrolak hartzean nahi gabe ikuspegia mugitzen bada maiz.
+[help setting controls.edgewindowed summary]
+Leihoaren ertzetan panoramika egin
+[help setting controls.edgewindowed details]
+Mugitu erakuslea jokoaren leihoaren ertzera mapan zehar mugitzeko. Desaktibatu aukera hau leihoen artean aldatzean kamera nahi gabe mugitzen bada maiz.
+[help setting keys.restore summary]
+Berrezarri jatorrizko teklatuko lasterbideak
+[help setting keys.restore details]
+Berrikusi baieztapena zure lasterbide pertsonalizatuak hautatutako kontroletarako lehenetsitakoekin ordezkatzeko. Egiaztatu lehenik jokoa edo mapa-editorea editatzen ari zaren.
+[help setting conflict.replace summary]
+Ordeztu lasterbideak tekla hauek erabiliz
+[help setting conflict.replace details]
+Gorde lotura hau eta ordezkatu hemen zerrendatutako gatazkan daudenak. Berrikusi lehenik kaltetutako ekintzak, zein komandok beharko duten lasterbide desberdin bat jakiteko.
+[help setting binding.advanced summary]
+Erakutsi lasterbide aurreratuen aukerak
+[help setting binding.advanced details]
+Aukeratu komandoa tekla bat sakatzean edo askatzean exekutatuko den. Tekla-segida bateko urrats indibidualak ere edita ditzakezu.
+[help setting binding.addkey summary]
+Luzatu laburdura-segida hau
+[help setting binding.addkey details]
+Gehitu beste tekla bat sekuentziaren amaieran. Sakatu teklak erakusten den ordenan lasterbidea erabiltzean. Kendu urrats gehigarri bat komando laburrago bat nahi baduzu.
+[help setting binding.escape summary]
+Erabili Ihes lasterbide honetan
+[help setting binding.escape details]
+Esleitu Ihes tekla editatzen ari zaren teklari. Erabili botoi hau Ihes tekla zuzenean sakatzean editorea itxi edo uneko teklaren harrapaketa bertan behera utziko duzunean.
+[help setting binding.save summary]
+Gorde teklatuko lasterbide hau
+[help setting binding.save details]
+Mantendu hemen hautatutako komandorako erakusten den tekla-sekuentzia. Beste lasterbide batekin gatazkan badago, berrikusi eragindako komandoak ordezkatu ala ez erabaki aurretik.
+[help setting binding.delete summary]
+Kendu teklatuko lasterbide hau
+[help setting binding.delete details]
+Kendu lotura hau hautatutako komandotik. Komando beraren beste loturak eskuragarri egongo dira. Sekuentzia berri bat gehi dezakezu geroago kontrolen zerrendatik.
+[help trigger summary]
+Prentsa edo ohar batean exekutatu
+[help trigger details]
+Aukeratu tekla-sakatze baten zein zatik balio duen urrats honetan. Sakatzeak tekla sakatzen duzunean erantzuten du. Askatzeak hatza altxatu arte itxaroten du.
+[help controller summary]
+Aukeratu nork kontrolatzen duen kolonia hau
+[help controller details]
+Esleitu gizaki bat, ordenagailu bat edo biak koloniari, edo itxi bere lekua. Kontrol partekatuak behar du lekua kontrolatzaile gehigarri batentzat, parekatze-mugaren barruan.
+[help teams summary]
+Aukeratu hasierako aliantzak
+[help teams details]
+Jarri koloniak talde berean aliatu gisa hasteko. Egiaztatu taldeen zenbakiak diseinu orokorra aldatu ondoren, batez ere hainbat aurkarik elkarrekin lan egitea nahi baduzu.
+[help ai summary]
+Aukeratu ordenagailuko erreproduzitzaile bat
+[help ai details]
+Hautatu kolonia hau kontrolatuko duen estrategia. Ireki aukeraren ondoko informazio botoia ordenagailuak nola jokatzen duen eta zer espero dezakezun ikusteko.
+[help all ai summary]
+Ezarri estrategia bat ordenagailuko jokalarientzat
+[help all ai details]
+Aldatu estrategia kolonia aktibo guztietarako ordenagailu bidezko kontrolpean, kolonia partekatuak barne. Jarraian datozen aukerak erabiliz, kolonia indibidualei estrategia desberdinak eman diezazkiekezu oraindik ere.
+[help landscape summary]
+Aukeratu paisaia-sortzaile bat
+[help landscape details]
+Aukeratu mapa moldatzeko erabilitako metodoa. Paisaia ezberdinek lur eta baliabideen kontrol desberdinak eskaintzen dituzte. Begiratu aurrebista aldatu ondoren hasierako posizioak nola aldatzen diren ikusteko.
+[help generator width summary]
+Ezarri maparen tamaina horizontala
+[help generator width details]
+Aukeratu mapak alde batetik bestera zenbat teila hartzen dituen. Mapa zabalago batek koloniei zabaltzeko leku gehiago ematen die eta bidaia-distantziak handitu ditzake.
+[help generator height summary]
+Ezarri maparen tamaina bertikala
+[help generator height details]
+Aukeratu mapak goitik behera zenbat teila hartzen dituen. Konparatu hau zabalerarekin mapa karratu bat edo lurralde-eremu luzeago bat egiteko.
+[help generator teams summary]
+Ezarri kolonia kopurua
+[help generator teams details]
+Aukeratu sortutako mapak zenbat kolonia hartu behar dituen. Kolonia kopuru handiago batek leku gutxiago uzten du kolonia bakoitzeko mapa berean. Esleitu jokalariak eta aliantzak hurrengo fitxan.
+[help generator reset summary]
+Berrezarri paisaia-ezarpen lehenetsiak
+[help generator reset details]
+Itzuli sorgailu honen parametroak hasierako balioetara. Erabili hau mapa desegokia sortzen duen konbinazio batetik berreskuratzeko, ezarpen bana aldi berean doitu aurretik.
+[help generator random summary]
+Saiatu paisaia konfigurazio desberdin bat
+[help generator random details]
+Aukeratu parametro-balio berriak paisaia honetarako eta egiaztatu emaitzaren aurrebista. Berrikusi maparen tamaina eta hasierako posizioak emaitza bat etortzeko erabili aurretik.
+[help generator parameter summary]
+Sortutako paisaia egokitu
+[help generator parameter details]
+Aldatu balio hau hautatutako paisaiarekin aurrebista berri bat sortzeko. Saiatu doikuntza bana aldi berean eta alderatu kolonia bakoitzaren inguruko lurra eta baliabideak.
+[help stats overview summary]
+Begiratu batean zure kolonia egiaztatu
+[help stats overview details]
+Hasi adierazle nagusiekin, eta gero ireki kategoria bat aldaketa bat ikertzeko. Hautatu neurri bat partidan zehar nola garatu den ikusteko.
+[help stats colony summary]
+Biztanleriaren eta unitateen beharrak ikuskatu
+[help stats colony details]
+Egiaztatu zenbat unitate dauden bizirik, zein azkar aldatzen ari diren haien kopuruak eta janaria eta sendabidea aurki ditzaketen. Ireki unitatearen xehetasunak ikuspegi hurbilago bat lortzeko.
+[help stats economy summary]
+Berrikusi hornigaiak eta langileen jarduera
+[help stats economy details]
+Konparatu uzta biltzea, bidalketak eta biltegiratutako materialak hornigaiak non dauden urri ikusteko. Egiaztatu langileen jarduera eta egindako distantziak langile gehiago eskatu aurretik.
+[help stats military summary]
+Konparatu indarrak eta borroka-galerak
+[help stats military details]
+Berrikusi gerlariaren indarra, defentsak eta guduan zeharreko kalteak. Konparatu galerak noiz gertatu diren entrenamenduarekin eta etsaien jarduerarekin, errefortzuak non diren erabilgarrienak erabakitzeko.
+[help stats world summary]
+Baliabideak eta lurraldea ikuskatu
+[help stats world details]
+Begiratu zer gertatzen ari den zure koloniaren inguruko baliabideekin eta mapan zehar. Konparatu hazkundea garbiketarekin hornigaiak edo ibilbideak non aldatzen ari diren ikusteko.
+[help stats engine summary]
+Begiratu nola dabilen jokoa
+[help stats engine details]
+Ikuskatu motorraren errendimendua partida martxan dagoen bitartean. Jokoa motela dela iruditzen bazaizu, alderatu simulazio-tasa jokoak fotograma berri bat marrazten duen maiztasunarekin.
+[help stats history summary]
+Arakatu neurri hau denboran zehar
+[help stats history details]
+Ireki hautatutako neurriaren grafiko handiago bat. Jarraitu joerari partida osoan zehar noiz aldatu den jakiteko, eta gero alderatu puntu hori zure koloniako gertaerekin.
+[help stats breakdown summary]
+Unitate kopurua eta trebetasunak ikuskatu
+[help stats breakdown details]
+Zabaldu banaketa unitate libreak, premiazko beharrak, prestakuntza mailak eta bete gabeko lanpostuak alderatzeko. Erabili zenbaketa hauek zereginak aldatu edo prestakuntzan inbertitu erabakitzeko.
+[help stats free summary]
+Esleipenetarako eskuragarri dauden unitateen kopurua
+[help stats free details]
+Unitate hauek zeregin berrietarako erabilgarri daude. Hemen doako langile kopuruak eskaeretarako beharrezkoak diren langileak gordetzen ditu, beraz, ez da inoiz zero azpitik jaisten.
+[help stats seeking summary]
+Lan bila dabiltzan langileak zenbatu
+[help stats seeking details]
+Honek eskaerak bete ditzaketen langile libreak zenbatzen ditu, zain dauden lanpostuen kopururaino. Egiaztatu beharrezko trebetasunak eta ibilbideak eskaera berdinak irekita jarraitzen badute.
+[help stats healthy summary]
+Berehalako beharrik ez duten unitateak zenbatu
+[help stats healthy details]
+Unitate hauek ez dute janaririk ez tratamendurik behar une honetan. Konparatu kopuru hau populazio osoarekin, koloniaren zenbat kontzentratu daitekeen bere ohiko zereginetan ikusteko.
+[help stats critical summary]
+Gosetetik gertu dauden unitateak zenbatu
+[help stats critical details]
+Unitate hauek janari gutxiegi dute. Egiaztatu inguruko ostatuek otorduak zerbitza ditzaketela eta unitate gosetiek bide garbia dutela haietara iristeko.
+[help stats skills summary]
+Konparatu unitateak trebetasun mailaren arabera
+[help stats skills details]
+Zenbaki bakoitzak trebetasun honen maila bateko unitateak zenbatzen ditu, erakusten den maila baxuenetik hasita. Konparatu zenbaketak unitate nahikok prestakuntza aurreratua duten ikusteko.
+[help stats jobs summary]
+Zenbatu lanpostuak beharrezko trebetasun mailaren arabera
+[help stats jobs details]
+Eskaera hauek adierazitako prestakuntza-maila duten langileak behar dituzte. Langile libreak egon arren, lanpostuak libre jarraitzen badute, egiaztatu ea zure eskolek beharrezko trebetasunak irakatsi ditzaketen.
+[help stats happiness summary]
+Konparatu unitateak zoriontasun mailaren arabera
+[help stats happiness details]
+Zenbakiek zoriontasun mailaren arabera taldekatzen dituzte unitateak. Egiaztatu otorduekin eskuragarri dagoen fruta barietatea eta begiratu beste koloniek janari hobea eskaintzen dutenean bihurketetan aldaketak dauden.
+[stat overview summary]
+Konparatu koloniak partida osoan zehar
+[stat population details]
+Zenbat unitate zituen koloniak bizirik: langileak, esploratzaileak eta gerlariak batera. Konparatu guztizko hau janari-erreserbak eta zerbitzatutako otorduak kontuan hartuta, koloniak bere hazkundea mantendu zezakeen ikusteko.
+[stat population summary]
+Bizileku-unitate guztiak zenbatu
+[stat births details]
+Zein abiaduratan sortzen ari ziren multzoek unitate berriak. Zatitu langileak, esploratzaileak eta gerlariak bereizita ikusteko. Konparatu tasa heriotzekin, erreklutatze berriek galerak ordezkatzen ari ziren ikusteko.
+[stat births summary]
+Kofoinen unitate-ekoizpenaren erritmoa
+[stat deaths details]
+Zein azkar galtzen ari zen kolonia unitateak, edozein dela ere arrazoia: borroka, gosetea, garbiketa bitartean jasotako lesioak edo harrapatuta egotea. Egiaztatu heriotzaren arrazoiak janari gehiagok edo defentsa hobeak lagunduko luketen erabaki aurretik.
+[stat deaths summary]
+Jarrai ezazu unitateak zein azkar hiltzen diren
+[stat net growth details]
+Jaiotako unitateak ken galdutako unitateak. Zerotik gora kolonia hazten ari zen; zerotik behera txikitzen. Konparatu gainbehera baten denbora guduekin eta gabeziekin bere kausa aurkitzeko.
+[stat net growth summary]
+Jaiotzak galerekin alderatu
+[stat death causes details]
+Koloniako unitateak zeren ondorioz hil ziren: borrokak, gosez, baliabideak garbitzean izandako lesioak, irtenbiderik gabe harrapatuta geratzea edo beste arrazoi batzuk. Estrategia aldatu aurretik, bilatu arrazoirik handiena.
+[stat death causes summary]
+Unitateak zergatik hil ziren jakin ezazu
+[stat conversions details]
+Beste kolonietatik irabazitako unitateak, ken galdutako unitateak. Unitateak alde aldatzen dira beste kolonia batek hobeto elikatzen dituenean. Egiaztatu janariaren eskuragarritasuna oreka nabarmen aldatzen denean.
+[stat conversions summary]
+Konparatu irabazitako eta galdutako unitateak
+[stat hunger details]
+Unitateak geratzen zaien janari kopuruaren arabera multzokatzen dira, ia hutsik daudenetik ondo asetuta daudenera. Unitate batzuk beti egongo dira gose ostatu batera bidean. Kontuz ibili laurden bat edo gutxiago geratzen den zati handi bat dagoen ala ez.
+[stat hunger summary]
+Egiaztatu unitateen barruan geratzen den janaria
+[stat health summary]
+Konparatu unitateak geratzen den osasunaren arabera
+[stat seeking food details]
+Ostatu bat aurkitzeko lana eten zuten unitateak. Osasun osoaren azpitik daudenak ere ahulduta daudela kontatzen da. Igoera etengabe batek bidaia luzeak edo otordu gutxiegiak ekar ditzake.
+[stat seeking food summary]
+Ostatu baten bila dabiltzan unitateak zenbatu
+[stat in care details]
+Ostatu batean jaten edo ospitale batean sendatzen ari diren unitateak, eta beraz, lanean ez. Konparatu populazioarekin zenbat unitate zeuden ohiko zereginetatik kanpo ikusteko.
+[stat in care summary]
+Janariak edo tratamendua jasotzen duten unitateak zenbatu
+[stat wheat harvested details]
+Langileek elikagaiak ekoizten dituzten baliabideetatik biltzen dituzten janari mordoa. Ostatuek janaria otordu bihurtzen dute. Konparatu uzta zerbitzatzen diren otorduekin, biltegiratutako janaria agortu aurretik eskasia detektatzeko.
+[stat wheat harvested summary]
+Jarrai ezazu uzta-bilketatik ekarritako janaria
+[stat wheat stored details]
+Janaria koloniaren eraikinetan, zerbitzatzeko edo erabiltzeko prest. Biztanleriaren hazkundearekin batera etengabeko beherakada uzta eta banaketa bideak egiaztatzeko abisua da.
+[stat wheat stored summary]
+Eraikinetan eskuragarri dagoen janaria egiaztatu
+[stat meals details]
+Koloniako ostatuek unitateei eta beste kolonietako bisitariei zerbitzatzen zizkieten otorduak. Konparatu janari-erreserbak eskaintzaren eta eskariaren parekoa zen ikusteko.
+[stat meals summary]
+Ostatuetan zerbitzatzen diren otorduak zenbatu
+[stat starvation details]
+Janaria garaiz aurkitu ezin izan zutelako hil ziren unitateak. Egiaztatu janari-erreserbak eta egin distantziak ostatu huts bat unitate gosetietara iritsi ezin izan den batetik bereizteko.
+[stat starvation summary]
+Goseak eragindako heriotzak zenbatu
+[stat healing details]
+Koloniako ospitaleek zauritutako unitateei itzuli zizkieten bizitza puntuak. Konparatu jasotako kalteekin, koloniaren gaineko ospitaleek zenbat arindu zezaketen ikusteko.
+[stat healing summary]
+Ospitaleek berreskuratutako osasuna neurtu
+[stat gathered details]
+Langileek bildutako material guztietako kargak. Zatitu material bakoitza ikusteko. Konparatu hau entregarekin garraioa uztarekin batera joan den ikusteko.
+[stat gathered summary]
+Langileek bildutako materialen jarraipena
+[stat stored details]
+Koloniaren eraikinetan dauden materialak. Zatitu material bakoitza ikusteko. Stocken igoerak eta eraikuntza geldirik egoteak materialak beste nonbait gordeta daudela esan dezake.
+[stat stored summary]
+Eraikinen dauden materialak egiaztatu
+[stat spending details]
+Nora joan ziren entregatutako materialak: otorduak, unitate berriak, dorreetako munizioa, eraikin berriak edo hobekuntzak. Bilatu erabilera lehiakorrak eraikin mota bat hornigaien zain dagoenean.
+[stat spending summary]
+Ikusi zer kontsumitu diren entregatutako materialak
+[stat delivered details]
+Langileek eraikinetara eramandako kargak. Konparatu hau bildutako materialekin, langileek garraioarekin jarraitu zuten edo denbora luzez mapan zehar hornigaiak garraiatzen eman zuten ikusteko.
+[stat delivered summary]
+Eraikinera bidalitako kargak zenbatu
+[stat traded details]
+Merkatuen bidez jasotako materialak ken eman diren materialak. Saldo positiboak esan nahi du koloniak bidalitakoa baino gehiago jaso duela. Begiratu materialen banaketa zer aldatu den ikusteko.
+[stat traded summary]
+Merkatuko inportazioak eta esportazioak alderatu
+[stat buildings details]
+Koloniak zituen eraikin amaituak. Zatitu eraikin mota bakoitza ikusteko. Egiaztatu eraikuntza eta galerak elkarrekin, zergatik igo edo jaitsi den kopurua azaltzeko.
+[stat buildings summary]
+Eraikitako eraikinak motaren arabera zenbatu
+[stat construction details]
+Amaitutako eraikuntza lanak: eraikin berriak, hobekuntzak eta konponketak. Konponketa edo hobekuntza batek neurri hau handitu dezake eraikinik gehitu gabe. Konparatu amaitutako eraikinen kopuruarekin.
+[stat construction summary]
+Amaitutako eraikuntza-proiektuen jarraipena
+[stat buildings lost details]
+Etsaiek suntsitutako edo koloniak berak eraitsitako eraikinak. Konparatu galerak jasandako kalteekin eta eraikuntza berriekin, kolonia erasotua edo berreraikitzen ari zen ikusteko.
+[stat buildings lost summary]
+Suntsitutako eta eraitsitako eraikinen kopurua
+[stat blocked buildings details]
+Sarrerak blokeatuta zituzten eraikinak, unitateak sartu edo irten ezin zitezkeenez. Kontaketa hau igotzen denean, egiaztatu sarreren inguruan hormak, baliabideak edo eraikuntza jendez gainezka dauden.
+[stat blocked buildings summary]
+Aurkitu sarrera blokeatuak dituzten eraikinak
+[stat attack details]
+Koloniako gerlarien borroka-ahalmen konbinatuaren puntuazioa: zein gogor eta zein azkar jotzen duten. Konparatu hau gerlarien kopuruekin entrenamenduaren ekarpena epaitzeko.
+[stat attack summary]
+Kalkulatu gerlariaren indar konbinatua
+[stat defence details]
+Koloniaren defentsa dorreen su-potentzia konbinatuaren puntuazioa. Begiratu mapari ere, dorre indartsuek ere koloniara sartzeko bideak estali gabe utz ditzaketelako.
+[stat defence summary]
+Kalkulatu dorrearen indarra konbinatua
+[stat hit points details]
+Koloniako unitate eta eraikin guztien bizitza puntuak batuta. Hazkundeak batura hori handitu dezake borroka batean zehar ere, beraz, alderatu jasotako kaltearekin.
+[stat hit points summary]
+Neurtu kolonia osoko osasun osoa
+[stat damage dealt details]
+Koloniak etsaien unitateei eta eraikinei egindako kaltea. Zatitu gerlariak, magia eta dorreak ikusteko. Konparatu iturriak borroka batean gehien lagundu zuena ikusteko.
+[stat damage dealt summary]
+Neurtu etsaiei eragindako kaltea
+[stat damage taken details]
+Etsaiek koloniaren unitateei eta eraikinei egindako kaltea. Konparatu denbora borrokan izandako heriotzekin, sendaketekin eta eraikinen galerekin, zein erasok izan zituzten ondorio iraunkorrak ikusteko.
+[stat damage taken summary]
+Koloniak jasandako kaltea neurtu
+[stat damage traded details]
+Eragindako kaltea ken jasotako kaltea. Zerotik gora, koloniak bere borrokak irabazten ari zen. Begiratu galerak ere, kaltea borrokaren ondoren konpondu edo sendatu baitaiteke.
+[stat damage traded summary]
+Jasotako eta egindako kalteak alderatu
+[stat combat deaths details]
+Kolonia honetako etsaiek hildako unitateak. Zatitu langileak, esploratzaileak eta gerlariak bereizita ikusteko. Erabili banaketa borrokak frontearen atzean dauden langileetara iritsi den ikusteko.
+[stat combat deaths summary]
+Borrokan hildako unitateen kopurua
+[stat accuracy details]
+Koloniaren dorreek eta esploratzaileek jaurtitako tiroen proportzioa, helburua jo zutenak. Konparatu egindako kaltearekin, borroka batean kolpe horiek zein eraginkorrak izan ziren epaitzeko.
+[stat accuracy summary]
+Begiratu zenbatetan gertatzen diren urrutiko erasoak
+[stat training details]
+Unitateek eskoletara, kuarteletara, hipodromoetara eta igerilekuetara egindako bisitak trebetasun bat ikasteko. Konparatu hau lortutako trebetasunekin, ikusteko zenbat hobetu zituen entrenamenduak koloniako unitateak.
+[stat training summary]
+Prestakuntza-eraikinen bisitak zenbatu
+[stat skills details]
+Koloniako unitateek entrenamenduaren bidez lortutako trebetasun mailak. Jaiotza eta heriotzekin alderatu, erreklutatu berriek entrenatutako unitateak ordezkatzeko bezain azkar esperientzia lortzen ari ziren ikusteko.
+[stat skills summary]
+Lortutako trebetasun mailak zenbatu
+[stat growth nearby summary]
+Neurtu baliabideen hazkundea eraikinen ondoan
+[stat growth map summary]
+Neurtu baliabideen hazkundea mapan zehar
+[stat stranded details]
+Unitateak blokeatuta daude, zapaltzeko laukitxo librerik gabe. Bilatu blokeatutako irteerak edo hormek eta baliabideek inguratutako espazioak zenbaketa igotzen hasten denean.
+[stat stranded summary]
+Aurkitu oztopoek harrapatutako unitateak
+[stat cleared details]
+Langileek guneak garbitzen ari zirela lekua egiteko kendu zituzten baliabideak. Konparatu denbora eraikuntzarekin, langileek eraikin berrietarako espazioa ireki edo oztopoak zeharkatzeko bideak noiz garbitu zituzten ikusteko.
+[stat cleared summary]
+Garbiketa bidez kendutako baliabideen kopurua
+[stat win probability summary]
+Kalkulatu aliantza baten garaipen-aukera
+[stat prestige details]
+Koloniaren prestigioa, goi mailako eraikinen bidez lortua. Prestigio helburu bat duen partida amaitzen da helburu hori lortzen denean. Begiratu gainerako baldintza eta aurkari kolonien gaineko aldea.
+[stat prestige summary]
+Eraikinen bidez lortutako prestigioaren jarraipena
+[stat prestige needed summary]
+Irabazteko oraindik beharrezkoa den prestigioa egiaztatu
+[stat prestige lead summary]
+Konparatu prestigioa aurkari hurbilenarekin
+[stat school levels summary]
+Eskolaren eraikuntza eta hobekuntzen jarraipena
+[stat worker time summary]
+Ikusi nola ematen duten langileek beren denbora
+[stat idle workers summary]
+Langileek geldirik ematen duten denbora neurtu
+[stat work by job summary]
+Konparatu langileen esleipenak eraikinaren arabera
+[stat haul distance details]
+Batez beste, uzta-langile bat hornitzen ari zen eraikinetik zenbateraino zegoen, mapan lerro zuzenean dauden karratuetan. Bidaia luzeagoek denbora gutxiago uzten dute uzta biltzeko.
+[stat haul distance summary]
+Biltzeko guneetarainoko distantzia neurtu
+[stat hauling summary]
+Ikusi nora doan entrega-denbora
+[stat eating time summary]
+Neurtu otorduak bilatzen emandako lan-denbora
+[stat inn distance summary]
+Neurtu gose diren langileek zenbat bidaiatzen duten
+[stat warriors summary]
+Zenbatu gerlariak eta kokatu haien posizioak
+[stat warrior level summary]
+Konparatu gerlarien eraso-entrenamendu arrunta
+[stat warrior duties summary]
+Egiaztatu zein gerlari dauden eskuragarri
+[stat intruders details]
+Zenbat etsai gerlari zeuden koloniaren eraikinetatik 16 laukiko erradioan? Bi kolonia elkarrengandik hurbil daudenean, bakoitzak bestearen defendatzaileak zenbatzen ditu. Egiaztatu inguruko lurraldea eraso bat suposatu aurretik.
+[stat intruders summary]
+Zenbatu etxetik gertu dauden etsaien gerlariak
+[stat home defence summary]
+Konparatu gerlariaren indarra etxetik gertu
+[stat combat death places summary]
+Kolonia bakoitzari dagozkion galerak kokatu
+[stat ground movement details]
+Lurreko unitate bizidunak abiadura-erlazio gutxi gorabeherakoaren arabera. 'Igeri egin 2x' korrika egitea baino bi aldiz azkarrago igeri egitea esan nahi du. Hegan egiten duten eta geldirik dauden unitateak baztertuta daude. Erabili hau urarekin igeriketa entrenamenduaren balioa epaitzeko.
+[stat ground movement summary]
+Konparatu igeriketa eta korrika abiadurak
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Rift Lurraldeak alde laburrenean gutxienez 256 lauki dituen mapa behar du.
+[settings Tooltips]
+Argibideak
+[settings Normal]
+Arrunta (1,2 s)
+[settings Delayed]
+Atzeratua (2,5 s)
+[settings Manual only]
+Eskuz soilik
+[library Hold click for more info]
+Mantendu saguaren botoia sakatuta gehiago jakiteko
+[help setting display.tooltips summary]
+Aukeratu noiz erakutsi laguntza
+[help setting display.tooltips details]
+Mantendu saguaren botoia sakatuta gehiago jakiteko (F1)

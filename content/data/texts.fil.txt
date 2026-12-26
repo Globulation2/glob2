@@ -7380,5 +7380,1285 @@ Lupain ng Bitak
 Laki ng plaka
 [Glacier width]
 Lapad ng glacier
+[library More info]
+Higit pang detalye
+[library Selected unit]
+Napiling yunit
+[help building inn summary]
+Pakainin ang mga gutom na yunit sa panuluyan
+[help building inn details]
+Nagdadala rito ng trigo ang mga manggagawa para maghanda ng pagkain. Magtayo ng mga panuluyan malapit sa mataong lugar ng trabaho para mas maikli ang lakad ng mga gutom na yunit. Kung walang laman ang panuluyan, tingnan ang mga manggagawa nito at ang trigo sa paligid.
+[help building swarm summary]
+Gumawa ng mga bagong yunit sa pugad
+[help building swarm details]
+Nagdadala ng pagkain ang mga manggagawa sa pugad para magpalaki ng mga bagong manggagawa, tagapaggalugad at mandirigma. Baguhin ang proporsiyon ng produksyon para unahin ang isang uri ng yunit. Maglaan ng sapat na trigo para sa mga panuluyan habang lumalaki ang kolonya.
+[help building hospital summary]
+Pagalingin ang mga sugatang yunit sa ospital
+[help building hospital details]
+Ang mga nasugatang yunit ay naglalakbay dito upang magpagaling bago bumalik sa tungkulin. Ilagay ang mga ospital sa lugar na malapit sa labanan at panatilihing malinis ang mga pasukan nito upang makapasok ang mga sugatang mandirigma.
+[help building racetrack summary]
+Mas mabilis na tatakbo ang mga yunit ng tren
+[help building racetrack details]
+Dito nagsasanay ang mga yunit upang mas mabilis na gumalaw sa lupa. Ang mas mabilis na mga manggagawa ay mas kaunting oras ang ginugugol sa pagdadala ng mga suplay sa mapa, lalo na kapag ang mga mapagkukunan ay malayo sa mga gusaling nangangailangan ng mga ito.
+[help building swimmingpool summary]
+Turuan ang mga yunit na lumangoy
+[help building swimmingpool details]
+Dito nagsasanay ang mga ground unit para tumawid sa tubig. Ang mas mahusay na paglangoy ay nagbubukas ng mga ruta patungo sa mga isla at malalayong mapagkukunan. Siguraduhing makakarating ang iyong mga unit sa pool sa pamamagitan ng lupa para simulan ang pagsasanay.
+[help building barracks summary]
+Sanayin ang mga mandirigma para sa labanan
+[help building barracks details]
+Dinadalaw ng mga mandirigma ang kuwartel upang mapabuti ang kanilang mga kasanayan sa pakikipaglaban. Pansamantala silang inilalayo sa larangan ng pagsasanay, kaya bigyan ng oras ang mga bagong rekrut na magsanay bago sila ipadala sa labanan.
+[help building school summary]
+Sanayin ang mga manggagawa sa pagtatayo at pag-upgrade
+[help building school details]
+Dito nag-aaral ang mga manggagawa upang mapahusay ang kanilang mga kasanayan sa konstruksyon. Kung ang isang pag-upgrade ay may mga materyales ngunit walang mga kwalipikadong manggagawa, suriin ang antas ng iyong paaralan at bigyan ang mga manggagawa ng oras para sa pagsasanay.
+[help building defencetower summary]
+Paputok sa mga kalapit na kaaway
+[help building defencetower details]
+Isang tore ang umaatake sa mga yunit at gusali ng kaaway na nasa loob ng saklaw. Ilagay ito kung saan papalapit ang mga kaaway sa iyong kolonya at panatilihing available ang mga manggagawa upang mapunan ang mga bala nito sa panahon ng labanan.
+[help building explorationflag summary]
+Magpadala ng mga eksplorador upang magmanman sa isang lugar
+[help building explorationflag details]
+Ilagay ang bandilang ito kung saan mo kailangan ng pangitain. Itakda kung gaano karaming tagapaggalugad ang aakitin at kung gaano kalayo ang maaari nilang pagalawin. Kinakailangan ang mga limitasyon sa pag-atake sa lupa na maaaring matugunan ng mga tagapaggalugad.
+[help building warflag summary]
+Magtipon ng mga mandirigma sa paligid ng isang bandila
+[help building warflag details]
+Maglagay ng watawat ng digmaan malapit sa isang gusaling nanganganib o posisyon ng kalaban. Piliin kung ilang mandirigma ang aakitin, pagkatapos ay ayusin ang radius upang ma-concentrate sila o masakop ang mas maraming lugar.
+[help building clearingflag summary]
+I-clear ang mga napiling resource sa paligid ng isang flag
+[help building clearingflag details]
+Piliin kung aling mga mapagkukunan ang dapat alisin ng mga manggagawa sa loob ng radius ng bandila. Gumamit ng maliit na radius malapit sa mahahalagang suplay upang malinis ng mga manggagawa ang lugar ng pagtatayo habang iniiwan ang mga kalapit na mapagkukunan na buo.
+[help building stonewall summary]
+Harangan ang mga ruta sa lupa na may mga pader
+[help building stonewall details]
+Magtayo ng pader para ilipat ang mga yunit sa lupa o paliitin ang daan patungo sa iyong kolonya. Mag-iwan ng mga puwang para sa iyong sariling mga manggagawa at tiyaking mapupuntahan ang mga kalapit na pasukan ng gusali.
+[help building market summary]
+Palitan ng mga kalakal sa ibang mga kolonya
+[help building market details]
+Hinahayaan ng mga pamilihan ang mga kolonya na magpalitan ng prutas. Suriin kung ano ang mayroon ang iyong kolonya at kung ano ang kailangan nito bago makipagkalakalan. Ang mga materyales na kayang hawakan ng isang pamilihan ay nakadepende sa mga patakaran ng pagtutugma.
+[help unit worker summary]
+Magtipon ng mga suplay at magtayo ng mga gusali
+[help unit worker details]
+Pumipili ang mga manggagawa ng mga trabaho mula sa mga kahilingan sa gusali at mga watawat. Kung may naghihintay na trabaho, suriin ang ruta, ang kinakailangang kasanayan, at ang mga kakumpitensyang takdang-aralin bago humingi ng karagdagang manggagawa sa pugad.
+[help unit warrior summary]
+Ipagtanggol ang teritoryo at salakayin ang mga kaaway
+[help unit warrior details]
+Ang mga mandirigma ay lumalaban sa mga kalapit na kaaway at tumutugon sa mga watawat ng digmaan. Suriin ang pagsasanay sa pag-atake at kalusugan bago sila ipadala. Ang mga nasugatang mandirigma ay maaaring umalis sa larangan upang magpagamot.
+[help unit explorer summary]
+Pagmamanman ng lupain mula sa himpapawid
+[help unit explorer details]
+Lumilipad ang mga tagapaggalugad sa mga balakid upang matuklasan ang mapa. Maglagay ng watawat ng eksplorasyon upang mapanatili silang malapit sa isang partikular na lugar. Suriin ang kanilang mga kakayahan bago humiling ng mga tagapaggalugad na may ground attack.
+[help unit summary]
+Suriin ang kasalukuyang aktibidad ng isang yunit
+[help unit details]
+Suriin ang kalusugan, pagkain, at kasalukuyang gawain ng yunit upang malaman kung bakit ito umalis sa trabaho. Pinipili ng mga yunit ang kanilang sariling mga gawain bilang tugon sa mga kahilingan sa gusali at mga watawat.
+[help resources summary]
+Suriin ang natitirang lokal na suplay
+[help resources details]
+Ipinapakita ng bawat materyal kung gaano karami ang natitira at kung gaano karami ang kayang ilagay ng tile. Ang infinity sign ay nangangahulugan na ang pagtitipon ay hindi nakakaubos nito. Suriin ang mga kalapit na suplay bago palawakin ang produksyon.
+[help counter worker-count summary]
+Balanse at kabuuang bilang ng mga manggagawa
+[help counter worker-count details]
+Ang unang numero ay mga bakanteng manggagawa na binawasan ng mga manggagawang kailangan pa rin. Ang negatibong numero ay nangangahulugang may mga trabahong naghihintay. Binibilang naman ng pangalawang numero ang lahat ng iyong mga buhay na manggagawa.
+[help counter explorer-count summary]
+Mga bakanteng tagapaggalugad at kabuuang bilang
+[help counter explorer-count details]
+Ang unang numero ay binibilang ang mga available na tagapaggalugad. Kasama sa pangalawa ang mga tagapaggalugad na nakatalaga na. Kung wala nang bakante, bawasan ang mga kahilingan sa ibang mga flag o dagdagan ang produksyon ng tagapaggalugad sa isang swarm.
+[help counter warrior-count summary]
+Mga bakanteng mandirigma at kabuuang bilang
+[help counter warrior-count details]
+Ang unang numero ay binibilang ang mga mandirigmang maaaring magamit. Ang pangalawa ay binibilang ang lahat ng mga nabubuhay na mandirigma. Suriin ang mga umiiral na watawat ng digmaan at mga nasugatang yunit bago humiling ng mga karagdagang tauhan para sa isang bagong larangan.
+[help counter prestige summary]
+Subaybayan ang prestihiyo mula sa mga maunlad na gusali
+[help counter prestige details]
+Ang iyong mga pinaka-modernong gusali ay makakakuha ng prestihiyo. Sa isang laban na may layuning prestihiyo, ihambing ang iyong iskor sa iba pang mga kolonya at tingnan ang natitirang kinakailangan sa Statistics.
+[help counter win-chance summary]
+Tantyahin ang iyong mga pagkakataong manalo
+[help counter win-chance details]
+Tinatantya ng porsyentong ito ang malamang na resulta mula sa mga naitalang istatistika ng laban. Hindi makikita ng modelo ang iyong mga plano o ang bawat taktikal na kalamangan. Panoorin kung paano nagbabago ang pagtatantya habang umuunlad ang laban.
+[help counter converted-in summary]
+Bilangin ang mga yunit na sumasali sa iyong kolonya
+[help counter converted-in details]
+Lumipat ng katapatan ang mga yunit na ito sa iyong kolonya. Ang mas masasarap na pagkain ay maaaring makaakit ng mga yunit mula sa ibang mga kolonya. Ihambing ang bilang na ito sa mga pag-alis upang makita kung ang mga conversion ay nagpapataas ng iyong populasyon.
+[help counter converted-out summary]
+Bilangin ang mga yunit na umaalis sa iyong kolonya
+[help counter converted-out details]
+Lumipat ang mga yunit na ito sa ibang kolonya. Kung patuloy na tumataas ang bilang ng mga umaalis, tingnan kung may pagkain ang iyong mga panuluyan, kung maaabot ba sila ng mga yunit, at kung anong mga prutas ang iniaalok ng ibang mga kolonya.
+[help counter converted-pair summary]
+Paghambingin ang mga yunit na nakuha at nawala
+[help counter converted-pair details]
+Ang dalawang bilang ay nagpapakita ng mga yunit na sumasali at umaalis sa pamamagitan ng conversion. Ang mas masasarap na pagkain ay maaaring makahikayat sa mga yunit na lumipat ng panig. Suriin ang iyong mga panuluyan at suplay ng prutas kung ang mga aalis ay mas mabilis kaysa sa mga darating.
+[help counter rate summary]
+Suriin ang mga hakbang ng simulasyon bawat segundo
+[help counter rate details]
+Ipinapakita nito kung ilang hakbang ang pinoproseso ng laro bawat segundo. Kung bababa ang bilis, mas mabagal ang pag-usad ng mga unit at konstruksyon kahit na makinis pa rin ang itsura ng screen.
+[help counter population summary]
+Bilangin ang lahat ng yunit ng pamumuhay
+[help counter population details]
+Kasama sa kabuuang ito ang mga manggagawa, mandirigma, at eksplorador. Ihambing ito sa bilang ng mga naghahanap ng pagkain upang makita kung makakasabay ang iyong mga panuluyan sa lumalaking kolonya.
+[help counter buildings summary]
+Bilangin ang mga gusali sa iyong kolonya
+[help counter buildings details]
+Gamitin ang kabuuang ito upang subaybayan ang laki ng iyong paninirahan. Buksan ang Mga Istatistika para sa isang breakdown ayon sa uri ng gusali at upang makita kung paano ito binago ng konstruksyon at mga pagkalugi.
+[help counter food summary]
+Paghambingin ang mga stock ng pagkain sa kapasidad
+[help counter food details]
+Ang unang numero ay nagpapakita ng nakaimbak na pagkain at ang pangalawa ay nagpapakita kung gaano karami ang magkakasya. Kung mananatiling mababa ang mga stock habang nagugutom ang mga yunit, suriin ang mga suplay ng trigo at mga ruta ng paghahatid.
+[help counter hungry summary]
+Bilangin ang mga yunit na nangangailangan ng pagkain
+[help counter hungry details]
+Iniiwan ng mga nagugutom na yunit ang kanilang mga gawain upang maghanap ng makakain. Kung mananatiling mataas ang bilang na ito, tingnan kung mapupuntahan ang iyong mga panuluyan, may espasyo, at may sapat na trigo.
+[help counter hurt summary]
+Mga yunit ng pagbilang na nangangailangan ng paggamot
+[help counter hurt details]
+Maaaring iwanan ng mga sugatang yunit ang kanilang mga gawain upang magpagaling. Ang pagtaas ng bilang habang nasa labanan ay isang dahilan upang suriin ang kapasidad ng ospital at ang ruta pabalik mula sa harapan.
+[help counter attack summary]
+Tantyahin ang lakas ng pakikipaglaban ng iyong mga mandirigma
+[help counter attack details]
+Pinagsasama ng iskor na ito kung gaano kalakas at kung gaano kabilis umatake ang iyong mga mandirigma. Ihambing ito sa bilang ng mga mandirigma upang makita kung paano nakakatulong ang pagsasanay sa lakas ng pakikipaglaban ng iyong kolonya.
+[help counter defence summary]
+Tantyahin ang firepower ng iyong mga tore
+[help counter defence details]
+Pinagsasama ng iskor na ito ang lakas ng apoy ng iyong mga tore ng depensa. Suriin din ang kanilang mga posisyon at bala, dahil kahit ang malalakas na tore ay maaari lamang protektahan ang mga target na nasa loob ng saklaw.
+[help speed summary]
+Baguhin ang bilis ng simulation
+[help speed details]
+Piliin kung gaano kabilis ang pag-usad ng laban. Magdahan-dahan para maglagay ng ilang order habang may laban o bumilis habang bumubuo ang mga manggagawa. Ang mas mabilis na bilis ay nagbibigay ng mas kaunting oras para tumugon.
+[help menu summary]
+Buksan ang menu ng pagtutugma
+[help menu details]
+Bumalik sa paglalaro, baguhin ang mga setting o iwanan ang laban mula rito. Ang mga opsyong magagamit ay depende kung naglalaro ka nang lokal, online, o nanonood ng replay.
+[help objectives summary]
+Suriin ang mga layunin ng senaryo
+[help objectives details]
+Repasuhin kung ano ang hinihiling sa iyo ng senaryo na maisakatuparan. Kung ang susunod na hakbang ay hindi malinaw, ihambing ang mga layunin sa mga pinakabagong tagubilin at suriin kung aling mga layunin ang hindi pa natatapos.
+[help alliance summary]
+Suriin ang mga kaalyado at ibinahaging impormasyon
+[help alliance details]
+Suriin ang iyong kaugnayan sa ibang mga koponan at kung aling impormasyon ang iyong ibinabahagi. Suriin ang mga setting ng paningin at chat bago isagawa ang isang pag-atake o magbahagi ng mga detalye tungkol sa iyong kolonya.
+[help buildings summary]
+Pumili ng gusaling itatayo
+[help buildings details]
+Pumili ng gusali, pagkatapos ay pumili ng isang malinaw na lugar sa mapa. Suriin ang mga kalapit na mapagkukunan at mag-iwan ng ruta para makarating ang mga manggagawa sa lugar dala ang mga materyales.
+[help flags summary]
+Direktang mga yunit at markahan ang mga lugar
+[help flags details]
+Maglagay ng mga flag upang iguhit ang mga unit patungo sa isang lokasyon o pinturahan ang mga lugar upang gabayan ang kanilang pagkilos. Pumili ng isang umiiral na flag upang baguhin ang mga pagtatalaga at saklaw nito.
+[help statistics summary]
+Paghambingin ang mga istatistika ng kolonya sa paglipas ng panahon
+[help statistics details]
+Pumili ng panukat upang makita kung paano nagbago ang iyong kolonya. Paghambingin ang mga kaugnay na trend, tulad ng populasyon at suplay ng pagkain, upang malaman kung kailan nagsimula ang kakulangan.
+[help graphs summary]
+Tingnan ang mga trend at mga overlay ng mapa
+[help graphs details]
+Suriin ang kalagayan ng kolonya at i-on ang map overlay upang mahanap ang mga problema. Halimbawa, gamitin ang hunger overlay upang mahanap ang mga unit na malayo sa pagkain.
+[help tools summary]
+Mga bukas na tool sa mapa at mga istatistika
+[help tools details]
+Pumili ng overlay para i-highlight ang mga problema, siyasatin ang mga istatistika ng kolonya o suriin ang mga mensahe. Hawakan ang minimap para palakihin ito kapag kailangan mo ng mas malawak na view ng aksyon.
+[help event summary]
+Hanapin ang kaganapang ito sa mapa
+[help event details]
+Pumili ng notification para ilipat ang camera sa lokasyon ng event. Maaaring lumabas nang sabay-sabay ang mga paulit-ulit na event, kaya suriin ang bilang kapag maraming alerto ang dumating nang sabay-sabay.
+[help minimap summary]
+Igalaw ang kamera sa mapa
+[help minimap details]
+Pumili ng lokasyon sa minimap para tingnan doon. Gamitin ang overview para lumipat sa pagitan ng iyong kolonya at malalayong unit nang hindi kinakaladkad sa buong mapa.
+[help zoom summary]
+Baguhin ang sukat ng mapa
+[help zoom details]
+Mag-zoom out para sundan ang paggalaw sa iba't ibang panig. Mag-zoom in para siyasatin ang pasukan ng isang siksikang gusali o maglagay ng bandila sa mga kalapit na yunit at kagamitan.
+[help fit summary]
+Lumipat sa pagitan ng pangkalahatang-ideya at aktwal na laki
+[help fit details]
+Pagkasyahin ang buong mapa sa espasyong magagamit upang makita ang magkakalayong kolonya nang magkakasama. Bumalik sa normal na iskala upang siyasatin ang mga indibidwal na gusali at yunit.
+[help workers summary]
+Itakda ang hiniling na bilang ng yunit
+[help workers details]
+Ayusin kung ilang unit ang dapat gumana rito. Ang nakatalagang bilang ay maaaring mas mababa habang ang mga unit ay abala, naglalakbay, o hindi available. Bawasan ang target na maglabas ng mga unit para sa iba pang mga trabaho.
+[help priority summary]
+Piliin kung aling mga trabaho ang unang makakakuha ng mga manggagawa
+[help priority details]
+Mas mataas ang prayoridad sa pagbuo ng gusaling ito kapag maraming trabaho ang nag-aagawan ng mga manggagawa. Itaas ito para sa mga agarang suplay o konstruksyon, pagkatapos ay babaan ito kapag nawala na ang kakulangan.
+[help range summary]
+Itakda ang gumaganang radius ng bandila
+[help range details]
+Nililimitahan ng radius kung gaano kalayo maaaring gumala ang mga nakatalagang yunit mula sa bandila. Paliitin ito upang maituon ang trabaho sa isang lugar o palawakin ito upang masakop ang mga kalapit na target.
+[help production summary]
+Ayusin ang halo ng mga bagong yunit
+[help production details]
+Ang bawat numero ay bahagi ng produksiyon ng kuyog. Ang pagbibigay ng mga manggagawa nang doble ang bigat ng mga mandirigma ay magbibigay ng dalawang manggagawa para sa bawat mandirigma. Itakda ang bahagi sa zero upang hindi kasama ang ganitong uri.
+[help clear summary]
+Piliin kung aling mga mapagkukunan ang aalisin
+[help clear details]
+Ang mga manggagawang nakatalaga sa watawat na ito ay aalisin ang mga napiling materyales sa loob ng radius nito. Huwag i-check ang mahahalagang materyales kung isa lang uri ng balakid ang kailangan mong tahakin.
+[help level summary]
+Nangangailangan ng minimum na antas ng pagsasanay
+[help level details]
+Tanging ang mga yunit na may ganito karami man lang na pagsasanay ang makakasagot sa bandila. Bawasan ang kinakailangan kung kakaunti ang kwalipikado, o sanayin ang mas maraming yunit bago ito itaas.
+[help bombing summary]
+Piliin kung aling mga tagapaggalugad ang maaaring tumugon
+[help bombing details]
+Payagan ang sinumang eksplorador para sa pagmamanman, o humingi ng mga eksplorador na may kakayahang umatake sa mga target sa lupa. Kung walang maakit na sinuman sa bandila, suriin kung may sinumang available na eksplorador na nakakatugon sa kinakailangan.
+[help construction summary]
+Pamahalaan ang mga pagkukumpuni at pag-upgrade
+[help construction details]
+Ayusin ang sira o pagbutihin ang isang gusali kapag may bakanteng lugar para sa aksyon. Suriin ang nakapalibot na espasyo, kasanayan ng mga manggagawa, at mga kagamitan kung may mga pagtigil sa trabaho. Ang pagkansela ay magwawakas sa kasalukuyang proyekto.
+[help destroy summary]
+Pamahalaan ang pag-aalis ng istrukturang ito
+[help destroy details]
+Ang demolisyon ay nag-aalis ng gusaling ito o bandila at naglalabas ng mga itinalagang yunit dito. Suriin muna kung ano ang nakasalalay dito. Habang nakabinbin ang pag-alis, ang aksyon ng pagkansela ay nagpapahinto sa demolisyon.
+[help cancel summary]
+Kanselahin ang nakabinbing aksyon
+[help cancel details]
+Itapon ang nakabinbing pagpipiliang ito at bumalik sa mga nakaraang kontrol. Maaari mong suriin ang mapa o ayusin ang iyong plano bago simulan muli ang parehong aksyon.
+[help confirm summary]
+Ilagay ang preview sa mapa
+[help confirm details]
+Suriin ang posisyon at bakas ng paa ng preview bago kumpirmahin. Kung may nakaharang na pagkakalagay, ilipat ito sa malinaw na lugar at mag-iwan ng espasyo para makalapit ang mga unit.
+[help placement summary]
+Pumili kung saan itatayo
+[help placement details]
+Ilipat ang preview sa ibabaw ng malinaw na lupa upang tingnan kung saan kakasya ang istraktura. Mag-iwan ng mga ruta papunta sa mga mapagkukunan at mga kalapit na gusali bago tumuloy sa lokasyon.
+[help zone 0 summary]
+Dapat iwasan ng mga yunit ng ground mark
+[help zone 0 details]
+Kulayan ang mga bawal na lugar sa tapat ng mapanganib na ruta o lugar na gusto mong layuan. Mag-iwan ng daanan sa paligid nito para maabot pa rin ng mga manggagawa ang mga suplay.
+[help zone 1 summary]
+Markahan ang teritoryo para sa mga mandirigma na babantayan
+[help zone 1 details]
+Kulayan ang mga daanan na gusto mong protektahan ng mga mandirigma. Magsimula sa mga pasukan at mataong ruta malapit sa iyong kolonya, pagkatapos ay ayusin ang lugar habang lumalaki ang iyong pamayanan.
+[help zone 2 summary]
+Markahan ang mga mapagkukunan para sa paglilinis
+[help zone 2 details]
+Kulayan ang mga resources na nakaharang sa daanan o lugar ng pagtatayo. Nililinis ng mga manggagawa ang minarkahang lugar, kaya ilayo ang mga palumpong sa mga suplay na gusto mong pangalagaan.
+[help zone 3 summary]
+Markahan ang lupa para sa pagsasaka
+[help zone 3 details]
+Kulayan ang lugar kung saan mo gustong magsaka ang mga manggagawa. Panatilihin itong malapit sa kolonya at mag-iwan ng malinaw na daanan patungo sa mga kalapit na gusali upang marating ito ng mga manggagawa.
+[help brush summary]
+Ayusin kung paano mo pinipinta ang teritoryo
+[help brush details]
+Pumili ng laki ng brush at pinturahan o burahin ang mga marka sa pamamagitan ng pag-drag sa ibabaw ng mapa. Gumamit ng maliit na brush malapit sa mga pasukan upang mapanatiling bukas ang mahahalagang ruta.
+[help pan summary]
+Igalaw ang mapa habang nagpipinta
+[help pan details]
+I-on ang pan mode para i-drag ang mapa nang hindi binabago ang minarkahang lugar. I-off itong muli kapag nakita na ang susunod na bahagi ng hangganan.
+[help undo summary]
+Baliktarin ang huling hagod ng brush
+[help undo details]
+I-undo ang pinakahuling hagod kung tumawid ito sa hangganan o natakpan ang napakaraming lupa. Subukan ang mas maliit na brush kapag nagpipinta muli malapit sa mga gusali o daanan.
+[help done summary]
+Tapusin ang pagmamarka sa lugar na ito
+[help done details]
+Iwanan ang brush at bumalik sa palette. Ang mga markang ipininta mo ay mananatili sa mapa. Piliin muli ang area tool upang palawigin o burahin ang mga ito.
+[help normal summary]
+Itago ang aktibong overlay ng mapa
+[help normal details]
+Bumalik sa karaniwang mga kulay ng mapa pagkatapos suriin ang isang problema. Ang pagtatago ng overlay ay nagpapanatili sa iyong mga pagkakasunod-sunod at ginagawang mas madaling makita ang mga kulay ng lupain at yunit.
+[help starving summary]
+Hanapin ang mga gutom na yunit sa mapa
+[help starving details]
+Maghanap ng mga kumpol ng mga nagugutom na yunit. Kung ang parehong lugar ay nananatiling naka-highlight, tingnan ang mga ruta papunta sa pinakamalapit na mga panuluyan, ang pagkain na mayroon sila sa stock at ang kanilang mga bakanteng espasyo.
+[help damaged summary]
+Hanapin ang mga nasugatang yunit sa mapa
+[help damaged details]
+Maghanap ng mga grupo ng mga nasugatang yunit sa paligid ng isang labanan. Suriin kung makakarating sila sa isang ospital at kung kailangan ng mas maraming kapasidad sa paggamot malapit sa bahaging iyon ng mapa.
+[help defense summary]
+Siyasatin ang lokal na saklaw ng depensa
+[help defense details]
+I-highlight ang mga lugar na protektado upang maghanap ng mga puwang sa paligid ng iyong kolonya. Ihambing ang sakop nito sa mga landas na maaaring tahakin ng mga kaaway bago magdesisyon kung saan magtatayo ng isa pang tore.
+[help fertility summary]
+Maghanap ng matabang lupa sa mapa
+[help fertility details]
+Gamitin ang shading upang ihambing ang mga kondisyon ng paglaki sa mapa. Suriin ang mga kalapit na mapagkukunan at ang distansya na kailangang tahakin ng mga manggagawa bago magdesisyon kung saan palalawakin ang iyong kolonya.
+[help bars summary]
+Ipakita ang mga reserbang pangkalusugan at pagkain
+[help bars details]
+Maglagay ng mga bar sa tabi ng mga yunit upang makita ang mga pinsala at gutom habang sinusundan ang aksyon. Itago muli ang mga ito kapag ang masikip na grupo ay nagpapahirap makita ang ilalim na lupain.
+[help history summary]
+Basahin ang mga naunang mensahe ng tugma
+[help history details]
+Suriin ang mga notification sa chat at laro na hindi mo napansin habang naghahanap sa ibang lugar. Tingnan ang mga pinakabagong entry para sa mga kahilingan mula sa mga kaalyado o mga alerto tungkol sa mga kaganapan sa iyong kolonya.
+[help mark summary]
+Ituro ang lokasyon sa mga kakampi
+[help mark details]
+Pumili ng lugar sa mapa para makuha ang atensyon ng iyong mga kakampi. Gamitin ang chat para ipaliwanag kung kailangan mo ng mga reinforcement o may nakita kang banta.
+[help chat summary]
+Sumulat ng mensahe para sa ibang mga manlalaro
+[help chat details]
+Buksan ang message field para makipag-ugnayan sa ibang mga manlalaro. Suriin kung sino ang makakatanggap ng iyong mga mensahe bago magbahagi ng rally point o mga detalye tungkol sa iyong kolonya.
+[help replay play summary]
+Ipagpatuloy ang normal na pag-playback
+[help replay play details]
+Ipagpatuloy ang panonood ng naitalang laban sa normal na bilis. Sundan ang aksyon habang ito ay nangyari at huminto muli kapag gusto mong siyasatin ang isang partikular na desisyon.
+[help replay pause summary]
+I-pause ang na-record na laban
+[help replay pause details]
+Itigil ang pag-playback sa kasalukuyang sandali para masuri mo ang mga posisyon o maihambing ang mga koponan. Gamitin ang Play kapag handa ka nang sundan muli ang aksyon.
+[help replay fast-forward summary]
+Mas mabilis na panoorin ang replay
+[help replay fast-forward details]
+Bilisan ang mga tahimik na bahagi ng recording upang maabot ang isang labanan o pagpapalawak. Bumalik sa normal na playback kapag gusto mong subaybayan nang mabuti ang mga indibidwal na galaw.
+[help progress summary]
+Suriin ang progreso sa pamamagitan ng replay
+[help progress details]
+Ihambing ang kasalukuyang posisyon sa haba ng recording. Gamitin ang mga kontrol sa playback para bumagal para sa mahahalagang kaganapan o mas mabilis na gumalaw sa mga tahimik na yugto.
+[help spectator summary]
+Piliin kung ano ang papanoorin
+[help spectator details]
+Pumili ng pangkat na susundan at magpasya kung aling mga bahagi ng mapa ang ipapakita. Baguhin ang visibility ng mga watawat at mga lugar upang siyasatin ang mga order sa likod ng paggalaw ng mga yunit.
+[help spectator fog summary]
+Ipakita ang mga limitasyon ng paningin
+[help spectator fog details]
+Buksan ang fog para makita kung saan kulang sa impormasyon ang napiling koponan. Patayin ito para sa mas malawak na larawan ng mga galaw at banta ng kaaway na hindi nakikita ng koponan na iyon.
+[help spectator vision summary]
+Pagsamahin ang mga larangan ng pananaw ng mga koponan
+[help spectator vision details]
+Ipakita kung ano ang nakikita ng lahat ng koponan nang magkakasama. Bumalik sa iisang koponan para tingnan kung ano ang alam nito kapag gumalaw ang mga yunit nito o kapag may lumapit na kalaban.
+[help spectator areas summary]
+Ipakita ang mga minarkahang lugar sa mapa
+[help spectator areas details]
+Ipakita ang mga nakapinta na order upang maunawaan kung bakit iniiwasan ng mga yunit ang ilang partikular na ruta o nakatuon sa paglilinis at pagbabantay sa isang lugar. Itago ang mga marka para sa isang walang harang na tanawin.
+[help spectator flags summary]
+Ipakita ang mga watawat sa mapa
+[help spectator flags details]
+Magpakita ng mga watawat upang makita kung saan itinuro ng mga koponan ang kanilang mga yunit. Itago muli ang mga ito upang masundan ang paggalaw sa isang siksikang bahagi ng mapa nang hindi natatakpan ang lupain.
+[help team summary]
+Sundin ang pananaw ng pangkat na ito
+[help team details]
+Piliin ang kolonya na ang impormasyon ay gusto mong siyasatin. Kapag naka-enable ang fog at naka-off ang combined vision, maaari mong sundan ang laban gamit ang field of view ng koponan na iyon.
+[help message summary]
+Mga tagubilin sa senaryo para sa pagpapalawak o pagtiklop
+[help message details]
+Buksan ang buong mensahe upang suriin ang kasalukuyang mga tagubilin. Itupi ito kapag kailangan mo ng mas maraming espasyo para makita ang mapa habang ginagawa ang gawain.
+[help continue summary]
+Lagpasan ang mga tagubiling ito
+[help continue details]
+Tapusin ang pagbabasa ng kasalukuyang mensahe bago magpatuloy. Maaaring magpatuloy ang sitwasyon kapag kinilala mo na ito, kaya maglaan ng ilang sandali upang suriin ang anumang mga lokasyon o layunin na binabanggit nito.
+[help close summary]
+Isara ang panel na ito
+[help close details]
+Bumalik sa mapa pagkatapos suriin ang impormasyon dito. Ang pagsasara ng panel ay nag-iiwan sa mga umiiral na order, upang maipagpatuloy ng mga unit ang mga gawaing itinalaga mo.
+[help custom summary]
+Mag-set up ng custom na tugma
+[help custom details]
+Pumili ng mapa, magdagdag ng mga kalaban, at ayusin ang mga patakaran bago magsimula ang laro. Magsimula sa isang maliit na mapa at isang kalaban lamang upang subukan ang isang bagong estratehiya.
+[help campaign summary]
+Maglaro ng serye ng mga misyon
+[help campaign details]
+Pumili ng isang kampanya at magbukas ng isang misyon na maaaring puntahan para makita ang mga layunin nito. Bumalik dito pagkatapos ng isang tagumpay upang tingnan ang iyong progreso at piliin ang susunod na hamon.
+[help load summary]
+Ipagpatuloy ang isang naka-save na laro
+[help load details]
+Pumili ng naka-save na tugma para magpatuloy mula sa sandaling ito ay naitala. Suriin ang mapa at i-save ang pangalan bago i-load para makabalik ka sa nilalayong kolonya.
+[help tutorial summary]
+Matutong pamahalaan ang isang kolonya
+[help tutorial details]
+Magsagawa ng mga gabay na aralin tungkol sa pagbuo, pagpapakain ng mga yunit, at pagbibigay ng mga utos. Sundin ang kasalukuyang layunin sa mapa at gamitin ang mga pahiwatig sa aralin tuwing ikaw ay nahihirapan.
+[help online summary]
+Maglaro sa internet
+[help online details]
+Buksan ang online lobby para maghanap ng ibang mga manlalaro at sumali sa isang laban. Suriin ang mapa, mga koponan, at mga patakaran ng laban sa silid bago markahan ang iyong sarili bilang handa.
+[help lan summary]
+Maglaro sa isang lokal na network
+[help lan details]
+Mag-host ng isang laban o sumali sa isa sa iisang lokal na network. Kung hindi lumalabas ang laro ng isang kaibigan, siguraduhing nakakonekta ang parehong device sa iisang network.
+[help settings summary]
+Ayusin ang laro sa iyong device
+[help settings details]
+Baguhin ang layout, laki ng teksto, graphics, tunog at mga kontrol. Subukan ang mas malaking laki ng teksto para sa mga label na mahirap basahin o isang touch layout para sa mas malalaking target sa isang maliit na screen.
+[help editor summary]
+Gumawa o magpalit ng mapa
+[help editor details]
+Magsimula ng bagong mapa o magbukas ng dati nang mapa upang hubugin ang lupain, ilagay ang mga mapagkukunan, at ayusin ang mga panimulang posisyon. Mag-imbak ng hiwalay na kopya bago mag-eksperimento sa paboritong mapa.
+[help credits summary]
+Kilalanin ang mga tao sa likod ng Globulation 2
+[help credits details]
+Tingnan ang mga kredito para sa mga taong nag-ambag sa laro, mula sa programming at likhang sining hanggang sa musika at mga pagsasalin. Bumalik sa pangunahing menu kapag natapos mo na.
+[help quit summary]
+Isara ang Globulation 2
+[help quit details]
+Lumabas sa laro kapag tapos ka nang maglaro. Para ipagpatuloy ang nakaraang kolonya sa susunod, buksan ang load screen at piliin ang save na gusto mong ipagpatuloy.
+[help report summary]
+Mag-ulat ng problema sa laro
+[help report details]
+Ilarawan ang nangyari, ang iyong inaasahan, at ang mga hakbang na humantong sa problema. Isama ang layout at aparatong ginamit mo kung mahirap abutin ang isang kontrol.
+[help more summary]
+Maghanap ng mga karagdagang opsyon sa menu
+[help more details]
+Buksan ang natitirang bahagi ng pangunahing menu para sa mga karagdagang paraan ng paglalaro, mga tool sa pag-edit, at mga link sa komunidad. Bumalik sa unang pahina para sa mga pangunahing opsyon sa paglalaro.
+[help save summary]
+I-save ang kasalukuyang tugma
+[help save details]
+Mag-imbak ng kopya ng laban sa puntong ito para makabalik ka mamaya. Pumili ng kakaibang pangalan para mapanatili ang mas maagang pag-save.
+[help load replay summary]
+Magbukas ng naitalang tugma
+[help load replay details]
+Pumili ng replay para mapanood ang takbo ng laban mula sa simula. Gamitin ang mga kontrol sa playback para huminto sa isang desisyon o lumaktaw sa mga tahimik na panahon.
+[help options summary]
+Ayusin ang mga opsyon habang naglalaro
+[help options details]
+Buksan ang mga opsyon sa laban para baguhin ang mga kagustuhan habang naglalaro. Gamitin ang buong screen ng mga setting para sa higit pang mga pagpipilian tungkol sa mga graphics, layout at kung paano mo kinokontrol ang laro.
+[help telemetry summary]
+Suriin ang mga desisyon ng mga manlalaro sa computer
+[help telemetry details]
+Suriin ang impormasyon tungkol sa ginagawa ng mga manlalaro sa computer. Ihambing ang kanilang mga prayoridad sa mga gusali at yunit sa mapa upang maunawaan kung bakit nila pinili ang isang partikular na aksyon.
+[help hive summary]
+Magbigay ng mga utos sa kumander
+[help hive details]
+Maglarawan ng isang gawain para sa iyong kolonya o suriin ang mga umiiral na standing order. Maaari mong i-pause o kanselahin ang mga standing order nang paisa-isa at baguhin ang mga shortcut ng kumander sa Mga Kontrol.
+[help pause summary]
+Ihinto o ipagpatuloy ang aksyon
+[help pause details]
+Itigil ang aksyon upang suriin ang sitwasyon o ipagpatuloy kapag handa ka na. Sa isang network match, suriin ang mga available na paghinto bago umasa sa isang pahinga.
+[help restart summary]
+Simulan muli ang araling ito
+[help restart details]
+Bumalik sa simula ng kasalukuyang aralin upang ulitin ang mga tagubilin nito at muling pagsanayan ang mga hakbang. Mawawala ang progreso sa kasalukuyang pagtatangka.
+[help leave summary]
+Umalis sa kasalukuyang laban
+[help leave details]
+Suriin ang kumpirmasyon bago umalis. I-save muna ang isang lokal na laro kung gusto mong magpatuloy sa ibang pagkakataon. Maaaring magpatuloy ang ibang mga manlalaro sa paglalaro pagkatapos mong umalis sa isang online na laban.
+[help return summary]
+Bumalik sa mapa
+[help return details]
+Isara ang menu ng laban at bumalik sa kasalukuyang laro o replay. Suriin ang indikasyon ng pag-pause kung inaasahan mong magpapatuloy ang laro at walang gumagalaw.
+[help share A summary]
+Itakda ang iyong alyansa sa pangkat na ito
+[help share A details]
+Piliin kung tinatrato ng iyong kolonya ang pangkat na ito bilang isang kakampi. Suriin ang mga intensyon ng kabilang pangkat bago umasa sa kooperasyon, at suriin ang magkahiwalay na pananaw at mga opsyon sa pakikipag-usap.
+[help share V summary]
+Ibahagi ang pangitain ng mapa sa pangkat na ito
+[help share V details]
+Hayaang makita ng pangkat na ito kung ano ang nakikita ng inyong kolonya. Ang ibinahaging pananaw ay nakakatulong sa pag-coordinate ng mga pag-atake at depensa ngunit maaari rin itong magpakita ng mga posisyon ng inyong mga yunit.
+[help share fV summary]
+Ibahagi ang impormasyon tungkol sa pagkain sa pangkat na ito
+[help share fV details]
+Ipatingin sa pangkat na ito ang inyong mga pasilidad ng pagkain upang makahanap ang mga yunit nito ng mga lugar na makakainan. Suriin ang inyong suplay ng trigo bago ihanda ang mga pagkain para sa mas maraming bisita.
+[help share mV summary]
+Ibahagi ang impormasyon sa merkado sa pangkat na ito
+[help share mV details]
+Hayaang makita ng pangkat na ito ang inyong mga pamilihan upang makatulong sa pag-aayos ng mga palitan. Suriin kung aling mga kalakal ang gusto ninyong ikalakal at kung makakarating ang mga manggagawa sa mga pamilihang kasangkot.
+[help share C summary]
+Isama ang team na ito sa chat
+[help share C details]
+Piliin kung matatanggap ng pangkat na ito ang iyong mga mensahe. Suriin ang mga napiling pangkat bago magpadala ng mga plano para sa isang pag-atake o hilingin sa mga kaalyado na ipagtanggol ang isang partikular na lokasyon.
+[help setting graphics.artwork summary]
+Piliin ang antas ng detalye ng likhang sining
+[help setting graphics.artwork details]
+Mas detalyadong ipinapakita ng artwork na may mas mataas na resolution kapag nag-zoom in ka. Pumili ng orihinal na artwork para mabawasan ang load sa iyong device. Nalalapat ang pagbabago kapag nagbukas ka ulit ng laro o editor.
+[help setting graphics.artwork.keep summary]
+Panatilihin ang orihinal na likhang sining
+[help setting graphics.artwork.keep details]
+Gamitin ang mga orihinal na sprite para sa mga susunod na laro sa halip na awtomatikong subukan ang mas detalyadong mga detalye. Piliin ito kung naging mas maayos ang laro pagkatapos lumipat sa orihinal na artwork.
+[help setting display.mode summary]
+Lumipat sa pagitan ng window at fullscreen
+[help setting display.mode details]
+Gumamit ng window para panatilihing nakikita ang ibang application o punuin ang screen para mas malaki ang espasyo sa mapa. Ayusin nang hiwalay ang laki ng interface kung mukhang masyadong maliit ang mga kontrol.
+[help setting display.uiscale summary]
+Baguhin ang laki ng buong interface
+[help setting display.uiscale details]
+Dagdagan ang iskala upang mas madaling basahin at piliin ang mga kontrol. Ang mas maliliit na iskala ay nagbibigay ng mas maraming espasyo para sa mapa. Gamitin ang laki ng Teksto upang palakihin ang mga letra lamang.
+[help setting graphics.skins summary]
+Ipakita ang mga pasadyang anyo ng kolonya
+[help setting graphics.skins details]
+Ipakita ang mga skin ng kolonya na pinili ng mga manlalaro para sa kanilang mga unit at gusali. I-off ito sa iyong device para magamit ang pamilyar na klasikong likhang sining at mga kulay ng koponan.
+[help setting graphics.clouds summary]
+Ipakita ang mga ulap sa ibabaw ng mapa
+[help setting graphics.clouds details]
+Gumuhit ng mga ulap sa ibabaw ng lupain. Patayin ang mga ito para sa mas malinaw na pagtingin sa maliliit na yunit at mga mapagkukunan. May sariling setting ang mga anino ng ulap kung gusto mong panatilihin ang mga ito.
+[help setting graphics.shadows summary]
+Ipakita ang mga anino ng ulap sa lupain
+[help setting graphics.shadows details]
+Maglagay ng mga batik ng lilim sa lupa habang dumadaan ang mga ulap sa itaas. Maaari mong itago ang mga anino na ito nang mag-isa kung mas mahirap basahin ang mga kulay o overlay ng mapa dahil dito.
+[help setting graphics.particles summary]
+Ipakita ang mga epekto ng usok at gusali
+[help setting graphics.particles details]
+Magpakita ng maliliit na epekto tulad ng usok sa paligid ng mga gusali. Patayin ang mga ito upang mabawasan ang kalat sa malalaking pamayanan o kung bumagal ang display malapit sa mga mataong gusali.
+[help setting graphics.magic summary]
+Piliin kung ano ang hitsura ng mga spell
+[help setting graphics.magic details]
+Ang mga full effect ay nagbibigay-buhay sa mahika habang nakikipaglaban. Pumili ng mga simpleng effect kung ang animation ay nakakagambala o nagpapahirap sundan ang mga laban. Makikita mo pa rin kung kailan nagaganap ang isang spell.
+[help setting graphics.torus summary]
+Awtomatikong lumipat sa torus view
+[help setting graphics.torus details]
+Ang mapa ay nakapalibot sa mga gilid nito. Ang view na ito ay nakakatulong na ipakita kung paano nagdurugtong ang magkabilang panig habang nagzo-zoom out ka. Dapat itong suportahan ng iyong renderer para magkabisa ang pagpipilian.
+[help setting display.menutheme summary]
+Baguhin ang menu at mga kulay ng lobby
+[help setting display.menutheme details]
+Piliin ang mga kulay at backdrop na gagamitin sa mga menu, multiplayer room, at mga resulta. Subukan ang ibang tema kung ang mga label ay maghahalo sa background. Ang mga dialog ng pagtutugma ay may hiwalay na tema.
+[help setting display.gametheme summary]
+Magpalit ng kulay habang naglalaro
+[help setting display.gametheme details]
+Piliin ang mga kulay na gagamitin para sa mga diyalogo at mga kontrol na pinindot sa mga laban at sa editor. Subukan ang isang temang namumukod-tangi kumpara sa lupain na madalas mong laruin.
+[help setting graphics.panels summary]
+Pumili ng solid o translucent na mga panel
+[help setting graphics.panels details]
+Ang mga translucent panel ay nagbibigay-daan sa iyong makita ang ilan sa mapa sa likod ng mga kontrol. Pumili ng mga opaque panel kung ang mga gumagalaw na unit o patterned terrain ay nagpapahirap sa pagbasa ng teksto.
+[help setting display.textsize summary]
+Palakihin ang teksto nang hiwalay sa pag-zoom ng mapa
+[help setting display.textsize details]
+Dagdagan ang laki ng mga letra sa buong interface. Ang mas malaking teksto ay maaaring mapunta sa mas maraming linya, kaya maaaring kailanganing i-scroll ang ilang panel. Nananatili sa parehong iskala ang mapa.
+[help setting display.presentation summary]
+Piliin ang layout ng interface
+[help setting display.presentation details]
+Pumili ng layout na angkop sa iyong screen at paraan ng pag-input. Pinapanatili ng mga layout ng telepono na abot-kamay ng mga madalas na aksyon ang mga gumagamit habang ang mas malalaking screen ay maaaring mag-iwan ng mas maraming kontrol na nakikita sa tabi ng mapa.
+[help setting graphics.fps summary]
+Itakda ang target na frame rate
+[help setting graphics.fps details]
+Ang mas mataas na frame rate ay maaaring gawing mas maayos ang pag-scroll at animation ngunit mas malaki ang konsumo ng kuryente. Bawasan ang target para makatipid ng baterya. Kinokontrol ng bilis ng laro kung gaano kabilis umusad ang laban.
+[help setting graphics.paths summary]
+Baguhin ang hitsura ng mga linya ng landas
+[help setting graphics.paths details]
+Ang mga matitigas na linya ay kitang-kita laban sa mataong lupain. Ang mga translucent na linya ay nag-iiwan ng mas maraming bahagi ng mapa na nakikita sa ilalim, na makakatulong kapag maraming ruta ang tumatawid sa parehong lugar.
+[help setting graphics.indicators summary]
+Pakinisin ang mga gilid ng mga progress bar
+[help setting graphics.indicators details]
+Palambutin ang mga gumagalaw na gilid habang napupuno o nababawasan ang mga indicator. I-off ang smoothing kung mas gusto mo ang mas matigas na mga gilid kapag tinitingnan ang ilang maliliit na bar sa mababang resolution ng screen.
+[help setting graphics.animation summary]
+I-animate ang pandekorasyon na likhang sining ng interface
+[help setting graphics.animation details]
+Payagan ang paggalaw sa mga pandekorasyon na elemento tulad ng victory artwork. Patayin ito para sa isang still image pagkatapos ng isang laban. Maaari ring i-off ng pinababang paggalaw ang animation na ito.
+[help setting graphics.zoomdetail summary]
+Iangkop ang detalye sa pag-zoom ng mapa
+[help setting graphics.zoomdetail details]
+Pasimplehin ang mga unit, lupain, sona, at indicator habang nagzo-zoom out ka para mapanatiling nababasa ang pangkalahatang-ideya. Mag-zoom in muli para mas malinaw na makita ang mga indibidwal na unit at mga kalapit na tampok.
+[help setting graphics.unitmotion summary]
+Maayos na paggalaw sa pagitan ng mga hakbang ng laro
+[help setting graphics.unitmotion details]
+Gumuhit ng mga intermediate na posisyon sa pagitan ng mga hakbang ng simulation upang magmukhang patuloy na naglalakbay ang mga unit. Patayin ito upang makita ang paggalaw sa magkakaibang hakbang o bawasan ang gawaing pagguhit sa isang mas mabagal na device.
+[help setting graphics.smoothfog summary]
+Mga pagbabago sa visibility ng mapa na maaaring mawala
+[help setting graphics.smoothfog details]
+Unti-unting kumukupas ang lupain habang ipinapakita o nawawalan ng paningin ang mga yunit. I-off ito para sa agarang pagbabago sa paningin kapag gumalaw ang gilid ng teritoryong ginalugad.
+[help setting graphics.renderer summary]
+Piliin kung paano gumuhit ng mga frame ang laro
+[help setting graphics.renderer details]
+Pumili ng renderer na sinusuportahan ng iyong device. Magkakabisa ang pagbabago pagkatapos ng susunod na nakumpletong frame, para maihambing mo ang hitsura ng mapa habang nagpapatuloy ang pagtutugma.
+[help setting display.zoomdrag summary]
+Mag-zoom gamit ang isang daliri
+[help setting display.zoomdrag details]
+I-double tap ang mapa at panatilihing nakababa ang iyong daliri sa pangalawang pag-tap. I-drag upang baguhin ang iskala, pagkatapos ay iangat ang iyong daliri kapag sa tingin mo ay tama na ang view.
+[help setting display.thumb summary]
+Ilipat ang mga kontrol patungo sa iyong gustong kamay
+[help setting display.thumb details]
+Piliin ang ibabang sulok na pinakamalapit sa hinlalaking ginagamit mo para sa mga karaniwang aksyon. Kinokolekta ng layout ng telepono ang mga kontrol sa gilid na iyon upang mabawasan ang pag-abot sa buong screen.
+[help setting audio.mute summary]
+Patahimikin ang musika at mga boses
+[help setting audio.mute details]
+I-off ang audio ng laro nang hindi nawawala ang iyong gustong antas ng volume. I-off ang mute para marinig muli ang nakaraang mix o isaayos nang hiwalay ang musika at boses.
+[help setting audio.set summary]
+Pumili ng musika para sa bawat laban
+[help setting audio.set details]
+Pumili ng soundtrack na mapapakinggan habang tumutugtog. Pumili ng random na seleksyon para sa iba't ibang uri ng mga laban. Ang mga magagamit na pagpipilian ay depende sa kung aling mga set ng musika ang naka-install.
+[help setting audio.music summary]
+Ayusin ang volume ng musika
+[help setting audio.music details]
+Itaas o ibaba ang soundtrack nang hiwalay sa mga boses. Kung mahirap marinig ang mga mensahe habang naglalaro, hinaan muna ang musika at tiyaking naka-unmute ang audio.
+[help setting audio.voice summary]
+Ayusin ang lakas ng boses
+[help setting audio.voice details]
+Itakda kung gaano kalakas ang pagtugtog ng mga boses kaugnay ng soundtrack. Taasan ang antas na ito o hinaan ang musika kung mahirap marinig ang pagsasalita habang tumatakbo ang isang laban.
+[help setting audio.library summary]
+Pamahalaan ang mga available na set ng musika
+[help setting audio.library details]
+Mag-browse ng mga soundtrack na available sa device na ito, mag-install ng mga karagdagang set o mag-import ng musika. Bumalik sa setting ng musika para piliin kung aling set ang ipe-play habang may laban.
+[help setting gameplay.gradientBackend summary]
+Piliin kung saan tumatakbo ang pathfinding
+[help setting gameplay.gradientBackend details]
+Piliin kung aling processor ang magkakalkula ng mga mapang gamit ng mga yunit sa paghahanap ng daan. Gagampanan ng CPU ang mga gawaing hindi suportado. Magkakabisa ang pagbabago sa susunod na hakbang ng simulasyon.
+[help setting gameplay.gradientAlgorithm summary]
+Piliin kung paano kinakalkula ang mga ruta
+[help setting gameplay.gradientAlgorithm details]
+Piliin ang paraan na gagamitin upang kalkulahin ang mga distansya sa mapa. Ang bawat paraan ay lumilikha ng parehong field para sa mga yunit na susundan, bagama't ang oras ng pagkalkula ay maaaring mag-iba depende sa device.
+[help setting gameplay.speed summary]
+Piliin ang default na bilis ng laro
+[help setting gameplay.speed details]
+Itakda kung gaano kabilis uunlad ang oras ng simulation. Pumili ng mas mabagal na bilis habang pinag-aaralan ang mga kontrol o mas mabilis para paikliin ang paghihintay para sa konstruksyon at pagsasanay sa unit.
+[help setting gameplay.autosave summary]
+Awtomatikong i-save ang iyong progreso
+[help setting gameplay.autosave details]
+Magtago ng isang kamakailang kopya ng laro sa pamamagitan ng pag-save nang halos isang beses kada minuto. Gumawa ng hiwalay na pinangalanang save kung gusto mong balikan ang isang partikular na sandali mamaya.
+[help setting player.name summary]
+Piliin ang pangalan ng iyong nakikitang manlalaro
+[help setting player.name details]
+Ilagay ang pangalang dapat makita ng ibang mga manlalaro. Pindutin ang Enter o umalis sa field para agad na i-save. Pindutin ang Escape habang nag-eedit para ibalik ang dating pangalan.
+[help setting player.language summary]
+Piliin ang wika ng interface
+[help setting player.language details]
+Piliin ang wikang gagamitin para sa mga menu, kontrol, at tulong sa buong laro. Kung may kulang pa ring pagsasalin, maaari mong makita ang mga salitang Ingles.
+[help setting controls.cursor summary]
+Gamitin ang mouse pointer ng laro
+[help setting controls.cursor details]
+Ipakita ang Globulation 2 cursor habang naglalaro. Patayin ito kung mas gusto mo ang iyong system pointer o kung mas madali itong sundan laban sa mapa.
+[help setting controls.wheel summary]
+Mag-scroll ng mga menu gamit ang gulong
+[help setting controls.wheel details]
+Paganahin ang pag-scroll gamit ang gulong para sa mahahabang menu at listahan ng mga setting. Patuloy na i-zoom ng gulong ang mapa sa laro at editor anuman ang kagustuhang ito.
+[help setting buildings.remember summary]
+Magdala ng mga pagpipilian sa takdang-aralin sa pagitan ng mga laro
+[help setting buildings.remember details]
+Tandaan kung ilang unit ang itinalaga mo sa mga gusali sa pagitan ng mga tugma. Patayin ito kung mas gusto mong magsimulang muli pagkatapos magpalit ng mga pagtatalaga para sa isang partikular na mapa.
+[help setting hive.enabled summary]
+Paganahin ang mga shortcut para sa mga utos ng kumander
+[help setting hive.enabled details]
+Gumamit ng mga shortcut sa keyboard para bigyan ng gawain ang commander o ihinto ang trabaho nito nang hindi binubuksan ang menu. Suriin ang mga binding sa ilalim ng Mga Kontrol kung may ibang shortcut na magkasalungat.
+[help setting hive.supervision summary]
+Payagan ang mga follow-up sa mga bagong order
+[help setting hive.supervision details]
+Hayaang suriin ng kumander ang mga bagong standing order at mag-follow up kung kinakailangan. Ang mga follow-up ay gumagamit ng mga credit. Ang mga order na naka-install na ay maaaring magpatuloy sa pagtakbo nang walang karagdagang credit.
+[help setting mcp.enabled summary]
+Payagan ang mga koneksiyon sa server ng MCP
+[help setting mcp.enabled details]
+Paganahin ang interface na ito kapag gusto mo ng compatible na client na makipag-ugnayan sa laro. Suriin ang mga setting ng koneksyon at huwag itong gamitin kapag wala kang client na kokonekta.
+[help setting mcp.port summary]
+Itakda ang port ng koneksyon ng server
+[help setting mcp.port details]
+Piliin ang port na gagamitin ng iyong MCP client para kumonekta sa laro. Ilagay ang parehong numero sa client. Kung ginagamit na ang port, pumili ng iba.
+[help setting privacy.crashReports summary]
+Awtomatikong magpadala ng mga ulat ng pag-crash
+[help setting privacy.crashReports details]
+Piliin kung awtomatikong magpapadala ng diagnostic report pagkatapos ng pag-crash. Suriin ang impormasyon sa pag-uulat bago ito paganahin kung gusto mong malaman kung anong mga detalye ang kasama.
+[help assignment summary]
+Itakda ang paunang kahilingan sa yunit
+[help assignment details]
+Piliin ang bilang ng mga yunit na dapat hilingin ng isang bagong gusali o bandila ng ganitong uri. Ang mga lugar ng konstruksyon at mga natapos na gusali ay maaaring may iba't ibang pangangailangan, kaya suriin ang napiling yugto.
+[help radius summary]
+Itakda ang paunang radius ng bandila
+[help radius details]
+Piliin kung gaano kalayo maaaring gumala ang mga yunit kapag una mong inilagay ang ganitong uri ng watawat. Maaari mong ayusin ang isang indibidwal na watawat habang naglalaro upang umangkop sa lupain.
+[help binding summary]
+I-edit ang shortcut sa keyboard na ito
+[help binding details]
+Pumili ng kombinasyon ng mga key para sa aksyon na ito. Suriin kung may ibang command na gumagamit na nito, at subukan ang bagong shortcut sa laro o editor kung saan naaangkop ang aksyon.
+[help rule victory summary]
+Piliin kung paano mananalo ang isang kolonya
+[help rule victory details]
+Hayaang manalo ang isang kolonya sa pamamagitan ng pagkamit ng prestihiyo o paghingi ng pananakop. Ang pagpili ng pananakop ay nag-aalis ng kondisyon ng tagumpay sa prestihiyo, ngunit ang isang senaryo ay maaari pa ring magtapos sa sarili nitong iskrip.
+[help rule timeLimit summary]
+Magtakda ng takdang oras para sa tagumpay
+[help rule timeLimit details]
+Piliin kung gaano katagal maaaring tumakbo ang laban. Kapag natapos na ang timer, ang kolonya na may pinakamataas na prestihiyo ang mananalo. Patayin ang timer para makapaglaro nang walang deadline.
+[help rule winProbability summary]
+Tapusin nang maaga ang isang mapagpasyang laban
+[help rule winProbability details]
+Pumili ng confidence threshold para sa pagtatapos ng laro sa isang hinulaang resulta. Ang mas mataas na threshold ay nangangailangan ng mas malakas na prediksyon. I-off ito para maisagawa ang laban.
+[help rule alliancesChange summary]
+Payagan ang mga alyansa na magbago
+[help rule alliancesChange details]
+Paganahin ang diplomasya habang naglalaro upang ang mga kolonya ay makapagpalit ng panig o makabuo ng mga bagong alyansa. Patayin ito upang mapanatiling maayos ang mga koponan gaya ng sa simula.
+[help rule speed summary]
+Itakda ang bilis ng paglalaro
+[help rule speed details]
+Baguhin kung gaano kabilis tumatakbo ang buong simulation, kabilang ang paggalaw, konstruksyon, at labanan. Ang mas mabagal na bilis ay nagbibigay sa mga manlalaro ng mas maraming oras upang tumugon kapag maraming kaganapan ang nangyari nang sabay-sabay.
+[help rule revealTerrain summary]
+Ipakita ang lupain mula sa simula
+[help rule revealTerrain details]
+Bigyan ang lahat ng tanawin ng lupain kapag nagsimula na ang laban. Maaaring magplano agad ang mga manlalaro ng mga ruta ngunit kailangan pa ring maghanap ng mga nakatagong yunit ng kalaban.
+[help rule workers summary]
+Piliin ang panimulang lakas-paggawa
+[help rule workers details]
+Itakda kung ilang manggagawa ang magsisimula sa bawat kolonya sa isang nabuong mapa. Ang mga karagdagang manggagawa ay nagpapabilis sa maagang paglawak at nagpapataas ng bilang ng mga bunganga na kakainin.
+[help rule unitLevel summary]
+Itakda ang antas ng pagsasanay ng mga panimulang yunit
+[help rule unitLevel details]
+Bigyan ang mga unit sa nabuong mapa ng maagang pagsasanay. Ang mas matataas na antas ay nagbibigay-daan sa kanila na magamit ang mga advanced na kasanayan nang mas maaga. Ang mga paunang gawang mapa ay may sarili ring mga panimulang unit.
+[help rule stockpile summary]
+Bigyan ang mga koponan ng karagdagang mga gamit sa pagsisimula
+[help rule stockpile details]
+Magdagdag ng mga mapagkukunan sa pinagsasaluhang pool ng bawat koponan kapag nagsimula na ang laban. Ang mas malaking stockpile ay nagbibigay sa mga kolonya ng mas maraming suplay na magagamit habang itinatatag nila ang kanilang sariling produksyon.
+[help rule regrowth summary]
+Ayusin kung gaano kabilis bumalik ang mga mapagkukunan
+[help rule regrowth details]
+Piliin kung gaano kabilis lumaki at kumalat ang mga inaning mapagkukunan. Ang mas mabagal na paglago ay nagpapadali sa pagkaubos ng mga kalapit na suplay at maaaring mapilitan ang mga manggagawa na maglakbay nang mas malayo para sa mga materyales.
+[help rule instantConstruction summary]
+Kumpletuhin agad ang mga lugar ng pagtatayo
+[help rule instantConstruction details]
+Huwag nang maghintay pa sa mga manggagawa na magdadala ng mga materyales sa mga construction site. Agad na natatapos ang mga gusali, para mabilis na mapalawak ng mga manlalaro at mailipat ang mga manggagawa sa ibang mga trabaho.
+[help rule hunger summary]
+Kinakailangan ang mga yunit upang makahanap ng mga pagkain
+[help rule hunger details]
+Dahil sa gutom, kailangang umalis ang mga yunit sa trabaho para kumain at mangailangan ng maaasahang suplay ng pagkain. Patayin ito para maisagawa ang iba pang bahagi ng pamamahala ng isang kolonya.
+[help rule combat summary]
+Hayaang lumaban ang mga koponan
+[help rule combat details]
+Hayaang mag-atake ang magkatabing koponan. Patayin ang labanan para sa mapayapang paglalaro habang nagpapraktis ka sa pagbuo at pamamahala ng mga mapagkukunan. Walang epekto ang ibang mga setting ng labanan.
+[help rule glassCannon summary]
+Ipagpalit ang tibay para sa mas malalakas na pag-atake
+[help rule glassCannon details]
+Mas maraming pinsala ang natatanggap ng mga yunit ngunit mas kaunti ang kanilang mga hit point at mas kaunting baluti. Maaaring mabilis na matapos ang mga labanan, kaya naman lalong mahalaga ang pagpoposisyon at ang tiyempo ng mga reinforcement.
+[help rule buildingStrength summary]
+Ayusin kung gaano kalaking pinsala ang kayang tiisin ng mga gusali
+[help rule buildingStrength details]
+Taasan ang mga hit point ng gusali upang mabigyan ang mga tagapagtanggol ng mas maraming oras upang tumugon sa mga pag-atake. Ang mas matibay na gusali ay mas matagal ding nagagapi ng isang umaatakeng puwersa.
+[help rule woundedRetreat summary]
+Hayaang humingi ng lunas ang mga nasugatang yunit
+[help rule woundedRetreat details]
+Pahintulutan ang mga sugatang yunit na umatras para sa paggamot habang mayroon pa silang natitirang kalusugan. Kapag hindi na sila umatras, maaaring manatili sa labanan ang mga yunit hanggang sa sila ay mapatay.
+[help rule unitsCanDie summary]
+Piliin kung maaaring mamatay ang mga yunit
+[help rule unitsCanDie details]
+Karaniwang namamatay ang mga unit kapag umabot na sa zero ang kanilang health. Patayin ito para manatili silang buhay sa isang hit point, kahit na kung hindi man ay malubha ang kanilang pinsala.
+[help rule unitTraining summary]
+Payagan ang pagsasanay at mga pag-upgrade ng gusali
+[help rule unitTraining details]
+Hayaang tumaas ang mga antas ng mga yunit sa mga gusaling pangsanay at payagan ang kolonya na i-upgrade ang mga gusali nito. Kung naka-off ito, maaari pa ring kumpunihin ang mga gusali pagkatapos mapinsala.
+[help setup map summary]
+Pumili o bumuo ng mapa
+[help setup map details]
+Pumili ng dati nang mapa o gumawa ng isa gamit ang generator. Tingnan ang preview para sa mga panimulang posisyon, mga kalapit na mapagkukunan, at mga ruta sa pagitan ng mga kolonya bago pumili ng mga manlalaro.
+[help setup players summary]
+Ayusin ang mga manlalaro at koponan
+[help setup players details]
+Piliin kung sino ang maglalaro at kung aling mga kolonya ang magsisimula nang magkakasama. Suriin ang bilang ng mga kalaban at ang kanilang mga koponan bago magpatuloy sa mga patakaran para sa laban na ito.
+[help setup rules summary]
+Pumili ng mga panuntunan para sa laban na ito
+[help setup rules details]
+Magsimula sa isang hanay ng mga patakaran, pagkatapos ay ayusin ang mga indibidwal na opsyon upang baguhin ang mga kondisyon ng tagumpay, ang ekonomiya o labanan. Suriin ang anumang pagkakaiba mula sa orihinal na hanay ng mga patakaran bago magsimula.
+[help quality summary]
+Paghambingin ang mga panimulang posisyon para sa pagiging patas
+[help quality details]
+Buksan ang pagsusuri ng mga panimulang kondisyon upang makita kung paano naghahambing ang nabuong mapa sa iba't ibang kolonya. Suriin ang mga pagkakaiba sa pagitan ng mga pagsisimula bago magdesisyon kung bubuo ng isa pang mapa.
+[help strategy summary]
+Siyasatin ang estratehiya ng kalaban na ito sa computer
+[help strategy details]
+Basahin kung paano nilalapitan ng napiling manlalaro sa computer ang isang laban. Gamitin ang mga kalakasan at prayoridad nito upang pumili ng angkop na kalaban o bigyan ang mga kasamahan sa koponan ng iba't ibang papel sa laro.
+[help reset summary]
+Ibalik ang orihinal na halaga ng panuntunan
+[help reset details]
+I-undo ang pagbabago sa panuntunang ito at gamitin ang halagang ibinigay ng napiling hanay ng mga patakaran. Ang iba pang mga panuntunang binago mo ay mananatili sa kanilang kasalukuyang mga halaga para sa pagtutugmang ito.
+[help editor menu summary]
+Buksan ang menu ng editor ng mapa
+[help editor menu details]
+Buksan ang mga pangunahing utos ng editor upang pamahalaan ang mapa o iwanan ang editor. I-save ang iyong gawa bago magbukas ng isa pang mapa o tapusin ang sesyon ng pag-eedit.
+[help editor terrain summary]
+Hugis ng lupa at tubig
+[help editor terrain details]
+Pumili ng terrain brush at pinturahan ang mapa para baguhin ang lupa. Suriin kung saan maaaring maglakad o lumangoy ang mga unit bago ilagay ang mga panimulang posisyon at mga resources.
+[help editor resources summary]
+Ilagay ang mga mapagkukunan sa angkop na lupain
+[help editor resources details]
+Pumili ng materyal at suriin kung aling lupain ang sumusuporta dito bago magpinta. Bigyan ang bawat nagsisimulang kolonya ng daanan para makarating ang mga suplay at mag-iwan ng mga daanan para maabot ng mga manggagawa ang mga ito.
+[help editor buildings summary]
+Maglagay ng mga gusali para sa isang pangkat
+[help editor buildings details]
+Piliin ang pangkat na dapat magmay-ari ng gusali, pagkatapos ay pumili ng gusali at isang malinaw na lokasyon. Tiyaking maaabot ng mga yunit ang pasukan nito bago magdagdag ng mga kalapit na balakid.
+[help editor flags summary]
+Maglagay ng mga watawat at yunit
+[help editor flags details]
+Piliin muna ang koponan, pagkatapos ay pumili ng watawat o yunit na ilalagay. Suriin ang kulay ng koponan sa mapa bago magdagdag ng higit pang mga bagay sa parehong grupo.
+[help editor teams summary]
+Pamahalaan ang mga koponan sa mapa
+[help editor teams details]
+Piliin ang pangkat na gusto mong i-edit o baguhin ang mga pangkat na available sa mapa. Suriin ang mga panimulang posisyon pagkatapos magdagdag o mag-alis ng pangkat.
+[help editor team summary]
+Piliin kung sino ang nagmamay-ari ng mga bagong bagay
+[help editor team details]
+Piliin ang pangkat na gagamitin kapag naglalagay ng mga yunit, gusali, at mga watawat. Suriin ang aktibong kulay bago magpinta upang ang mga bagong bagay ay mapabilang sa kolonya na iyong balak lagyan.
+[help editor shape summary]
+Piliin ang bakas ng brush
+[help editor shape details]
+Piliin ang hugis at laki ng lugar na apektado ng bawat hagod. Gumamit ng malapad na brush para sa bukas na lupain at isang maliit na brush malapit sa detalyadong mga hangganan.
+[help editor rename summary]
+Pangalanan ang napiling lugar sa mapa
+[help editor rename details]
+Bigyan ang numerong lugar na ito ng pangalan na naglalarawan sa layunin nito. Suriin muna ang numero ng lugar upang mahanap mo muli ang parehong rehiyon habang ine-edit ang isang senaryo.
+[help editor refresh summary]
+Muling kalkulahin ang pagpapakita ng pagkamayabong
+[help editor refresh details]
+I-refresh ang impormasyon tungkol sa fertility pagkatapos baguhin ang mapa. Gamitin ang na-update na view upang ihambing ang mga kondisyon ng paglaki sa paligid ng mga panimulang posisyon bago maglagay ng higit pang mga mapagkukunan o lupain.
+[help editor experiment summary]
+Paganahin ang isang eksperimental na feature sa pag-edit
+[help editor experiment details]
+Suriin ang kinakailangang eksperimento bago ito paganahin para sa mapang ito. Kapag available na, ang mga kaugnay na tool ay magbibigay-daan sa iyong gamitin ang mga feature na maaaring iwanang hindi pinagana ng mga ordinaryong mapa.
+[help account summary]
+Buksan ang iyong mga opsyon sa online account
+[help account details]
+Suriin kung aling account ang iyong ginagamit bago sumali sa isang kapareha. Buksan ang mga available na aksyon sa account dito kung gusto mong suriin ang iyong profile o baguhin kung paano ka nagsa-sign in.
+[help match page summary]
+Buksan ang pahina ng laban online
+[help match page details]
+Tingnan ang online record para sa partikular na laban na ito sa iyong browser. Suriin muna ang petsa at mga manlalaro sa listahan ng history para mabuksan ang larong balak mo.
+[help back summary]
+Bumalik sa nakaraang screen
+[help back details]
+Bumalik nang isang hakbang upang suriin ang isang naunang pagpipilian o bumalik sa listahang iyong pinanggalingan. Suriin ang anumang hindi natapos na mga pag-edit bago umalis sa kasalukuyang screen.
+[help refresh summary]
+Kunin ang pinakabagong impormasyon online
+[help refresh details]
+Humiling ng updated na listahan mula sa online service. Gamitin ito kung may nawawalang kwarto o kamakailang resulta, pagkatapos ay suriin ang iyong koneksyon kung hindi nagbabago ang listahan.
+[help like summary]
+Markahan ang mapa na gusto mo
+[help like details]
+Mag-sign in gamit ang isang account para magustuhan ang isang mapa ng komunidad. Ang iyong boto ay makakatulong sa ibang mga manlalaro na makahanap ng mga sikat na mapa. Gamitin muli ang hugis puso para baguhin ang iyong pinili.
+[help room kick summary]
+Alisin ang isang manlalaro mula sa silid
+[help room kick details]
+Suriin ang upuan at pangalan ng manlalaro bago alisin ang isang tao sa lobby. Suriin ang mga natitirang koponan at mga bakanteng upuan bago simulan ang laban kasama ang ibang mga manlalaro.
+[help room seat summary]
+Mga opsyon sa pagsusuri para sa upuang ito
+[help room seat details]
+Buksan ang mga kontrol para sa lugar na ito sa laban. Ang mga available na aksyon ay nakadepende sa kung sino ang nakatira dito at kung ikaw ang nagho-host o sumasali sa silid.
+[help send summary]
+Ipadala ang iyong mensahe sa silid
+[help send details]
+I-post ang tekstong inilagay mo para mabasa ito ng ibang manlalaro sa silid. Suriin ang mensahe bago ipadala at iwasan ang pribadong impormasyon na makapasok sa room chat.
+[help room leave summary]
+Umalis sa silid para sa iba't ibang tao
+[help room leave details]
+Lumabas ng lobby bago magsimula ang laro. Kung gusto mo pa ring makipaglaro sa grupong ito, itago ang imbitasyon o mga detalye ng silid para mahanap mo itong muli.
+[help room start summary]
+Ilunsad ang laban para sa lahat
+[help room start details]
+Simulan ang laro gamit ang kasalukuyang mapa, mga koponan, at mga patakaran. Kung hindi magagamit ang buton, tingnan ang katayuan ng silid at hintaying maging handa ang iba pang mga manlalaro.
+[help ready summary]
+Senyales na handa ka na
+[help ready details]
+Suriin ang iyong upuan, koponan, at ang mga patakaran sa laban bago markahan ang iyong sarili bilang handa. Kung may magbago, i-clear ang iyong status bilang handa habang tinitingnan mo ang bagong setup.
+[help find summary]
+Maghanap ng katugmang tugma
+[help find details]
+Sumali sa pila para sa napiling mode. Bantayan ang katayuan ng paghahanap at maging handa na tumugon kapag nakahanap na ang serbisyo ng katugma para sa iyo.
+[help stop search summary]
+Umalis sa pila ng matchmaking
+[help stop search details]
+Itigil ang paghahanap ng kapareha sa pila na ito. Maaari mong suriin ang mga available na game mode at magsimula ng isa pang paghahanap kapag handa ka nang maglaro.
+[help accept summary]
+Tanggapin ang iminungkahing tugma
+[help accept details]
+Kumpirmahin na maaari ka nang maglaro bago matapos ang response timer. Maaari nang magpatuloy ang laro kapag pumayag na ang mga kinakailangang manlalaro, kaya manatiling handa habang sumasagot ang lahat.
+[help decline summary]
+Tanggihan ang iminungkahing tugma
+[help decline details]
+Piliin ito kung hindi mo malaro ang nahanap na laban. Maaaring magpatuloy ang ibang mga manlalaro nang hindi na hinihintay na maubos ang iyong response timer.
+[help destination summary]
+Hanapin ang target ng aralin
+[help destination details]
+Ilipat ang kamera sa lokasyong naka-highlight sa kasalukuyang aralin. Gamitin ito kapag nawala mo ang patutunguhan pagkatapos mong galugarin ang ibang bahagi ng mapa.
+[help hint summary]
+Magpakita ng pahiwatig para sa hakbang na ito
+[help hint details]
+Palawakin ang gabay para sa kasalukuyang gawain kung hindi ka sigurado kung paano magpapatuloy. Basahin ang mga karagdagang tagubilin at bumalik sa mapa upang subukan ang susunod na aksyon.
+[help mission summary]
+Simulan ang napiling misyon ng kampanya
+[help mission details]
+Suriin ang pangalan at mga layunin ng misyon, pagkatapos ay simulan ang senaryo. Bumalik sa screen ng kampanya pagkatapos maglaro upang makita ang iyong progreso at pumili ng isa pang misyon na magagamit.
+[help launch summary]
+Gamitin ang kasalukuyang setup ng laban
+[help launch details]
+Suriin ang mapa, mga manlalaro, at mga patakaran sa huling pagkakataon bago magpatuloy sa mga pagpipiliang ito. Kung hindi pinagana ang aksyon, suriin ang mensaheng nagpapaliwanag kung aling kundisyon sa pag-setup ang nananatiling hindi natutugunan.
+[help community summary]
+Bisitahin ang komunidad ng mga manlalaro
+[help community details]
+Buksan ang impormasyon ng komunidad para maghanap ng ibang mga manlalaro, magtanong, o talakayin ang estratehiya. Suriin ang destinasyon bago sundan ang isang link patungo sa isang serbisyo sa labas ng laro.
+[help privacy summary]
+Basahin ang patakaran sa privacy ng laro
+[help privacy details]
+Buksan ang patakaran sa privacy para sa edisyong ito sa iyong browser. Suriin kung paano pinangangasiwaan ang impormasyon bago magdesisyon kung aling mga online na feature o opsyon sa pag-uulat ang gagamitin.
+[help setup next summary]
+Magpatuloy sa susunod na hakbang sa pag-setup
+[help setup next details]
+Panatilihin ang iyong mga kasalukuyang napili at lumipat sa susunod na bahagi ng pag-set up ng pagtutugma. Maaari kang bumalik sa isang naunang hakbang upang suriin o baguhin ang mga ito.
+[help campaign load summary]
+Ipagpatuloy ang isang kampanyang isinasagawa
+[help campaign load details]
+Pumili ng kampanyang nasimulan mo na upang suriin ang mga natapos na misyon at tingnan kung ano ang susunod na available. Pumili ng misyon mula sa screen ng kampanya upang laruin ito.
+[help editor zones summary]
+Mga order ng pintura para sa napiling koponan
+[help editor zones details]
+Pumili ng sona at pinturahan ang lugar na dapat nitong masakop sa simula ng laro. Suriin ang napiling koponan at iwanang bukas ang mga ruta sa paligid ng mga balakid.
+[help editor areas summary]
+Markahan ang isang lugar para sa isang senaryo
+[help editor areas details]
+Piliin ang numero ng lugar at iguhit ang rehiyon sa mapa. Bigyan ang lugar ng naglalarawang pangalan upang makilala mo ito kapag gumagawa ng mga pangyayaring senaryo.
+[help editor tools summary]
+Pumili ng tool sa pag-edit
+[help editor tools details]
+Pumili ng tool para baguhin ang mapa, pagkatapos ay suriin ang bakas ng paa nito at ang napiling pangkat bago ito ilapat. Mag-save ng kopya bago gumawa ng malawakang pagbabago.
+[help setting buildings.tab.0 summary]
+Magtakda ng mga tauhan para sa mga natapos na gusali
+[help setting buildings.tab.0 details]
+Piliin ang bilang ng mga yunit na dapat hilingin ng mga gusali kapag natapos na ang konstruksyon. Paghambingin ang mga antas ng isang gusali upang magpasya kung magtatalaga ng mas maraming manggagawa pagkatapos ng mga pag-upgrade.
+[help setting buildings.tab.1 summary]
+Magtakda ng mga tauhan para sa bagong konstruksyon
+[help setting buildings.tab.1 details]
+Piliin kung ilang manggagawa ang hihingin ng isang bagong site habang ito ay itinatayo. Gumamit ng mas maliit na target kung madalas kang nagsisimula ng ilang proyekto nang sabay-sabay.
+[help setting buildings.tab.2 summary]
+Magtakda ng mga tauhan para sa mga pag-upgrade
+[help setting buildings.tab.2 details]
+Piliin kung ilang manggagawa ang hihilingin habang pinapabuti ang isang kasalukuyang gusali. Maaaring gumamit ng ibang target ang natapos na gusali kapag natapos na ang trabaho.
+[help setting buildings.tab.3 summary]
+Magtakda ng mga takdang-aralin para sa mga bagong watawat
+[help setting buildings.tab.3 details]
+Piliin ang bilang ng mga yunit at ang radius na dapat magsimula sa bawat watawat. Maaari mo pa ring isaayos ang isang partikular na watawat pagkatapos itong ilagay sa mapa.
+[help motion summary]
+Bawasan ang paggalaw sa interface
+[help motion details]
+Limitahan ang mga motion effect kung hindi komportable ang mga animated transition o pag-scroll. Subukan muna ito, pagkatapos ay ayusin kung paano gumagalaw ang mga listahan at ang mapa kapag itinaas mo ang iyong daliri.
+[help setting controls.momentum summary]
+Ayusin kung gaano kalayo lumilipat ang mga listahan
+[help setting controls.momentum details]
+Dagdagan ang momentum para mas malayo ang marating sa mahabang listahan pagkatapos ng isang pag-swipe. Ibaba ito para sa tumpak na pag-scroll o itakda ito sa zero para huminto kapag itinaas mo ang iyong daliri.
+[help setting controls.bounce summary]
+Ayusin ang paggalaw sa mga gilid ng listahan
+[help setting controls.bounce details]
+Piliin kung gaano katagal gumagalaw ang isang listahan lampas sa dulo nito bago bumalik. Babaan ang halaga kung ang paggalaw ay nakakagambala o itakda ito sa zero upang i-disable ang bounce.
+[help setting controls.mapmomentum summary]
+Ayusin kung gaano kalayo ang pag-glide ng mapa
+[help setting controls.mapmomentum details]
+Dagdagan ang momentum upang makatawid ng malalayong distansya pagkatapos ng isang pag-swipe. Bawasan ito para sa eksaktong posisyon o itakda ito sa zero upang ihinto ang camera kapag itinaas mo ang iyong daliri.
+[help setting controls.edgefullscreen summary]
+I-pan sa mga gilid ng fullscreen
+[help setting controls.edgefullscreen details]
+Ilipat ang pointer sa gilid ng screen para i-scroll ang mapa nang fullscreen. I-off ito kung ang pag-abot sa mga kontrol ay kadalasang aksidenteng nakakagalaw ng iyong view.
+[help setting controls.edgewindowed summary]
+Mag-pan sa mga gilid ng bintana
+[help setting controls.edgewindowed details]
+Ilipat ang pointer sa gilid ng window ng laro para i-scroll ang mapa. I-off ito kung ang paglipat sa pagitan ng mga window ay madalas na naglilipat ng camera nang hindi sinasadya.
+[help setting keys.restore summary]
+Ibalik ang mga orihinal na shortcut sa keyboard
+[help setting keys.restore details]
+Suriin ang kumpirmasyon upang palitan ang iyong mga na-customize na shortcut ng mga default para sa mga napiling kontrol. Suriin kung ang laro o ang map editor ang una mong ine-edit.
+[help setting conflict.replace summary]
+Palitan ang mga shortcut gamit ang mga key na ito
+[help setting conflict.replace details]
+I-save ang binding na ito at palitan ang mga magkasalungat na nakalista rito. Suriin muna ang mga apektadong aksyon upang malaman mo kung aling mga command ang mangangailangan ng ibang shortcut.
+[help setting binding.advanced summary]
+Ipakita ang mga advanced na opsyon sa shortcut
+[help setting binding.advanced details]
+Piliin kung tatakbo ang isang command kapag binababa ang isang key o kapag binitawan mo ito. Maaari mo ring i-edit ang mga indibidwal na hakbang sa isang pagkakasunod-sunod ng mga key.
+[help setting binding.addkey summary]
+Palawakin ang pagkakasunud-sunod ng shortcut na ito
+[help setting binding.addkey details]
+Magdagdag ng isa pang key sa dulo ng sequence. Pindutin ang mga key sa pagkakasunod-sunod na ipinapakita kapag ginagamit ang shortcut. Alisin ang isang karagdagang hakbang kung gusto mo ng mas maikling command.
+[help setting binding.escape summary]
+Gamitin ang Escape sa shortcut na ito
+[help setting binding.escape details]
+Magtalaga ng Escape sa key na kasalukuyan mong ine-edit. Gamitin ang button na ito kapag ang direktang pagpindot sa Escape ay magsasara sa editor o makakakansela sa kasalukuyang pagkuha ng key.
+[help setting binding.save summary]
+I-save ang shortcut sa keyboard na ito
+[help setting binding.save details]
+Panatilihin ang key sequence na ipinapakita rito para sa napiling command. Kung sumasalungat ito sa ibang shortcut, suriin ang mga apektadong command bago magdesisyon kung papalitan ang mga ito.
+[help setting binding.delete summary]
+Alisin ang shortcut sa keyboard na ito
+[help setting binding.delete details]
+Alisin ang binding na ito mula sa napiling command. Mananatiling available ang iba pang mga binding para sa parehong command. Maaari kang magdagdag ng bagong sequence sa ibang pagkakataon mula sa listahan ng mga kontrol.
+[help trigger summary]
+Patakbuhin sa press o release
+[help trigger details]
+Piliin kung aling bahagi ng isang keystroke ang bibilangin para sa hakbang na ito. Ang pagpindot ay tutugon sa sandaling bumaba ang key. Ang pagbitaw ay maghihintay hanggang sa iangat mo ang iyong daliri.
+[help controller summary]
+Piliin kung sino ang kumokontrol sa kolonya na ito
+[help controller details]
+Magtalaga ng tao, computer, o pareho sa kolonya, o isara ang lugar nito. Ang shared control ay nangangailangan ng espasyo para sa karagdagang controller sa loob ng limitasyon ng pagtutugma.
+[help teams summary]
+Pumili ng mga panimulang alyansa
+[help teams details]
+Maglagay ng mga kolonya sa iisang koponan upang magsimula bilang mga kakampi. Suriin ang bilang ng koponan pagkatapos baguhin ang pangkalahatang layout, lalo na kung gusto mong magtulungan ang ilang kalaban.
+[help ai summary]
+Pumili ng manlalaro sa kompyuter
+[help ai details]
+Piliin ang estratehiyang kokontrol sa kolonya na ito. Buksan ang buton ng impormasyon sa tabi ng pagpipilian upang makita kung paano maglaro ang computer at kung ano ang aasahan mula rito.
+[help all ai summary]
+Magtakda ng isang estratehiya para sa mga manlalaro ng computer
+[help all ai details]
+Baguhin ang estratehiya para sa bawat aktibong kolonya na may kontrol ng computer, kabilang ang mga ibinahaging kolonya. Maaari mo pa ring bigyan ang mga indibidwal na kolonya ng iba't ibang estratehiya gamit ang mga pagpipilian sa ibaba.
+[help landscape summary]
+Pumili ng generator ng landscape
+[help landscape details]
+Piliin ang paraan na gagamitin sa paghubog ng mapa. Iba't ibang lupain ang nag-aalok ng iba't ibang kontrol sa lupain at mga mapagkukunan. Tingnan ang preview pagkatapos lumipat upang makita kung paano nagbabago ang mga panimulang posisyon.
+[help generator width summary]
+Itakda ang pahalang na laki ng mapa
+[help generator width details]
+Piliin kung ilang tile ang sakop ng mapa mula sa isang gilid patungo sa isa pa. Ang mas malawak na mapa ay nagbibigay ng mas maraming espasyo para maikalat ang mga kolonya at maaaring mapataas ang mga distansya ng paglalakbay.
+[help generator height summary]
+Itakda ang patayong laki ng mapa
+[help generator height details]
+Piliin kung ilang tile ang sakop ng mapa mula itaas hanggang ibaba. Ihambing ito sa lapad upang makagawa ng parisukat na mapa o mas mahabang teritoryo.
+[help generator teams summary]
+Itakda ang bilang ng mga kolonya
+[help generator teams details]
+Piliin kung ilang kolonya ang dapat magkasya sa nabuong mapa. Ang mas malaking bilang ay nag-iiwan ng mas kaunting espasyo sa bawat kolonya sa parehong mapa. Magtalaga ng mga manlalaro at alyansa sa susunod na tab.
+[help generator reset summary]
+Ibalik ang mga default na setting ng landscape
+[help generator reset details]
+Ibalik ang mga parameter ng generator na ito sa kanilang mga panimulang halaga. Gamitin ito upang makabawi mula sa isang kumbinasyon na nagbubunga ng hindi angkop na mapa bago isaayos ang isang setting sa bawat pagkakataon.
+[help generator random summary]
+Subukan ang ibang configuration ng landscape
+[help generator random details]
+Pumili ng mga bagong halaga ng parameter para sa landscape na ito at suriin ang resultang preview. Suriin ang laki ng mapa at mga panimulang posisyon bago gamitin ang resulta para sa isang tugma.
+[help generator parameter summary]
+Ayusin ang nabuong landscape
+[help generator parameter details]
+Baguhin ang halagang ito upang makabuo ng bagong preview gamit ang napiling tanawin. Subukan ang isa-isang pagsasaayos at ihambing ang lupain at mga mapagkukunan malapit sa bawat kolonya.
+[help stats overview summary]
+Suriin ang iyong kolonya sa isang sulyap
+[help stats overview details]
+Magsimula sa mga pangunahing tagapagpahiwatig, pagkatapos ay magbukas ng isang kategorya upang siyasatin ang isang pagbabago. Pumili ng isang sukatan upang makita kung paano ito umunlad sa paglipas ng panahon sa panahon ng laban.
+[help stats colony summary]
+Siyasatin ang mga pangangailangan ng populasyon at yunit
+[help stats colony details]
+Suriin kung ilang yunit ang buhay, gaano kabilis nagbabago ang kanilang bilang, at kung makakahanap sila ng pagkain at lunas. Buksan ang mga detalye ng yunit para sa mas malapitang pagtingin.
+[help stats economy summary]
+Suriin ang mga suplay at aktibidad ng manggagawa
+[help stats economy details]
+Paghambingin ang pag-aani, mga paghahatid, at mga nakaimbak na materyales upang makita kung saan nauubusan ng mga suplay. Suriin ang aktibidad ng mga manggagawa at distansya ng paglalakbay bago humingi ng karagdagang manggagawa sa kuyog.
+[help stats military summary]
+Paghambingin ang mga puwersa at pagkalugi sa labanan
+[help stats military details]
+Suriin ang lakas, depensa, at pinsala ng mandirigma habang nasa labanan. Ihambing ang tiyempo ng mga pagkatalo sa pagsasanay at aktibidad ng kaaway upang magpasya kung saan pinakakapaki-pakinabang ang mga karagdagang puwersa.
+[help stats world summary]
+Siyasatin ang mga mapagkukunan at teritoryo
+[help stats world details]
+Suriin kung ano ang nangyayari sa mga mapagkukunan malapit sa iyong kolonya at sa buong mapa. Ihambing ang paglago sa paglilinis upang makita kung saan maaaring nagbabago ang mga suplay o ruta.
+[help stats engine summary]
+Suriin kung paano tumatakbo ang laro
+[help stats engine details]
+Suriin ang performance ng engine habang tumatakbo ang isang laban. Kung tila mabagal ang paglalaro, ihambing ang simulation rate sa kung gaano kadalas nakakakuha ng bagong frame ang laro.
+[help stats history summary]
+Galugarin ang sukatang ito sa paglipas ng panahon
+[help stats history details]
+Magbukas ng mas malaking tsart ng napiling sukat. Sundan ang trend sa buong tugma upang malaman kung kailan ito nagbago, pagkatapos ay ihambing ang puntong iyon sa mga pangyayari sa iyong kolonya.
+[help stats breakdown summary]
+Suriin ang bilang at kasanayan ng mga yunit
+[help stats breakdown details]
+Palawakin ang pagsusuri upang ihambing ang mga bakanteng yunit, mga agarang pangangailangan, mga antas ng pagsasanay, at mga trabahong hindi pa napupunan. Gamitin ang mga bilang na ito upang magpasya kung babaguhin ang mga takdang-aralin o mamumuhunan sa pagsasanay.
+[help stats free summary]
+Bilangin ang mga yunit na magagamit para sa mga takdang-aralin
+[help stats free details]
+Ang mga yunit na ito ay magagamit para sa mga bagong gawain. Ang bilang ng mga bakanteng manggagawa rito ay nagtatakda ng mga manggagawang kailangan para sa mga umiiral na kahilingan, kaya hindi ito kailanman bababa sa zero.
+[help stats seeking summary]
+Bilangin ang mga manggagawang naghahanap ng trabaho
+[help stats seeking details]
+Binibilang nito ang mga bakanteng manggagawa na maaaring punan ang mga natitirang kahilingan, hanggang sa bilang ng mga trabahong naghihintay. Suriin ang mga kinakailangang kasanayan at ruta kung ang parehong mga kahilingan ay nananatiling bukas.
+[help stats healthy summary]
+Bilangin ang mga yunit nang walang agarang pangangailangan
+[help stats healthy details]
+Ang mga yunit na ito ay kasalukuyang hindi nangangailangan ng pagkain o paggamot. Ihambing ang bilang na ito sa kabuuang populasyon upang makita kung gaano karami sa kolonya ang maaaring magtuon sa mga karaniwang gawain nito.
+[help stats critical summary]
+Bilangin ang mga yunit na malapit nang magutom
+[help stats critical details]
+Nauubusan na ng pagkain ang mga unit na ito. Siguraduhing may mga kalapit na inn na maaaring maghain ng pagkain at kung may malinaw na daanan ang mga unit na nagugutom para makarating sa mga ito.
+[help stats skills summary]
+Paghambingin ang mga yunit ayon sa antas ng kasanayan
+[help stats skills details]
+Ang bawat numero ay nagbibilang ng mga yunit sa isang antas ng kasanayang ito, simula sa pinakamababang antas na ipinapakita. Paghambingin ang mga bilang upang makita kung sapat na ang mga yunit na may advanced na pagsasanay.
+[help stats jobs summary]
+Bilangin ang mga trabaho ayon sa kinakailangang antas ng kasanayan
+[help stats jobs details]
+Ang mga kahilingang ito ay nangangailangan ng mga manggagawang may nakasaad na antas ng pagsasanay. Kung mananatiling bukas ang mga trabaho sa kabila ng mga bakanteng manggagawa, suriin kung kayang ituro ng inyong mga paaralan ang mga kinakailangang kasanayan.
+[help stats happiness summary]
+Paghambingin ang mga yunit ayon sa antas ng kaligayahan
+[help stats happiness details]
+Ang mga numero ay nagpapangkat ng mga yunit ayon sa antas ng kaligayahan. Suriin ang iba't ibang prutas na makukuha kasama ng mga pagkain at abangan ang mga pagbabago sa mga conversion kapag ang ibang mga kolonya ay nag-aalok ng mas mahusay na pagkain.
+[stat overview summary]
+Paghambingin ang mga kolonya sa buong laban
+[stat population details]
+Ilang yunit ang nabubuhay sa kolonya: mga manggagawa, eksplorador, at mandirigma. Ihambing ang kabuuang ito sa mga imbak na pagkain at mga pagkaing inihain upang makita kung mapapanatili ng kolonya ang paglago nito.
+[stat population summary]
+Bilangin ang lahat ng yunit ng pamumuhay
+[stat births details]
+Gaano kabilis ang mga kuyog ay nakakagawa ng mga bagong yunit. Hatiin ito upang makita nang hiwalay ang mga manggagawa, eksplorador, at mandirigma. Ihambing ang rate sa mga pagkamatay upang makita kung napapalitan ng mga bagong rekrut ang mga pagkalugi.
+[stat births summary]
+Bilis ng paggawa ng yunit sa pugad
+[stat deaths details]
+Gaano kabilis nawalan ng mga yunit ang kolonya, anuman ang dahilan: labanan, gutom, mga pinsala habang naglilinis, o pagkakulong. Suriin ang mga sanhi ng pagkamatay bago magdesisyon kung makakatulong ang mas maraming pagkain o mas mahusay na depensa.
+[stat deaths summary]
+Subaybayan kung gaano kabilis namamatay ang mga yunit
+[stat net growth details]
+Mga yunit na ipinanganak binawasan ng mga yunit na nawala. Sa itaas ng zero, lumalaki ang kolonya; sa ibaba ng zero, lumiliit ito. Ihambing ang tiyempo ng paghina sa mga labanan at kakulangan upang mahanap ang sanhi nito.
+[stat net growth summary]
+Paghambingin ang mga panganganak sa mga pagkawala
+[stat death causes details]
+Ang mga ikinamatay ng mga yunit ng kolonya: labanan, gutom, mga pinsala habang nililinis ang mga mapagkukunan, pagkakulong na walang labasan, o iba pang mga sanhi. Hanapin ang pinakamalaking sanhi bago baguhin ang estratehiya.
+[stat death causes summary]
+Alamin kung bakit namatay ang mga yunit
+[stat conversions details]
+Mga yunit na napanalunan mula sa ibang mga kolonya maliban sa mga yunit na natalo sa kanila. Lumilipat ng panig ang mga yunit kapag mas maayos ang kanilang pagkain sa ibang kolonya. Suriin ang pagkakaroon ng pagkain kapag biglang nagbago ang balanse.
+[stat conversions summary]
+Paghambingin ang mga yunit na nakuha at nawala
+[stat hunger details]
+Ang mga yunit ay nakagrupo ayon sa dami ng pagkain na natitira, mula halos wala nang laman hanggang sa busog na busog. Ang ilang yunit ay palaging nagugutom habang papunta sila sa isang panuluyan. Abangan ang lumalaking bahagi na may natitirang isang-kapat o mas kaunti pa.
+[stat hunger summary]
+Suriin ang natitirang pagkain sa loob ng mga yunit
+[stat health summary]
+Paghambingin ang mga yunit ayon sa natitirang kalusugan
+[stat seeking food details]
+Ang mga yunit na tumigil sa pagtatrabaho upang makahanap ng tuluyan. Ang mga nasa ilalim din ng normal na kalusugan ay binibilang na humihina. Ang patuloy na pagtaas ay maaaring mangahulugan ng mahahabang paglalakbay o napakakaunting pagkain.
+[stat seeking food summary]
+Bilangin ang mga yunit na naghahanap ng panuluyan
+[stat in care details]
+Mga yunit sa loob ng isang panuluyan na kumakain o sa loob ng isang ospital na pinapagaling, at sa gayon ay hindi gumagana. Ihambing sa populasyon upang makita kung gaano karaming mga yunit ang wala sa kanilang mga karaniwang gawain.
+[stat in care summary]
+Bilangin ang mga yunit kapag kumakain o tumatanggap ng paggamot
+[stat wheat harvested details]
+Maraming pagkaing inaani ng mga manggagawa mula sa mga pinagkukunang-yaman. Ginagawang pagkain ng mga panuluyan ang pagkain. Ihambing ang pag-aani sa mga pagkaing inihahain upang matukoy ang kakulangan bago maubos ang nakaimbak na pagkain.
+[stat wheat harvested summary]
+Subaybayan ang pagkaing dinala mula sa pag-aani
+[stat wheat stored details]
+Mga pagkaing nakaimbak sa mga gusali ng kolonya, handa nang ihain o gamitin. Ang patuloy na pagbaba habang tumataas ang populasyon ay isang babala na suriin ang mga ruta ng pag-aani at paghahatid.
+[stat wheat stored summary]
+Suriin ang mga pagkaing makukuha sa mga gusali
+[stat meals details]
+Mga pagkaing inihahain ng mga tuluyan ng kolonya, sa sarili nitong mga yunit at sa mga bisita mula sa ibang mga kolonya. Ihambing sa mga reserbang pagkain upang makita kung ang suplay ay nakasabay sa demand.
+[stat meals summary]
+Bilangin ang mga pagkaing inihahain sa mga panuluyan
+[stat starvation details]
+Mga yunit na namatay dahil hindi sila makahanap ng pagkain sa oras. Suriin ang mga imbak ng pagkain at mga distansya ng paglalakbay upang makilala ang isang walang laman na tuluyan mula sa isang hindi marating ng mga gutom na yunit.
+[stat starvation summary]
+Bilangin ang mga namamatay dahil sa gutom
+[stat healing details]
+Mga puntong tinamaan ng mga ospital ng kolonya ang mga nasugatang yunit. Ihambing sa pinsalang natamo upang makita kung gaano kalaki ang maaaring maibsan ng mga ospital nito sa kolonya.
+[stat healing summary]
+Sukatin ang naibalik na kalusugan ng mga ospital
+[stat gathered details]
+Mga karga ng bawat materyales na inani ng mga manggagawa. Hatiin ito upang makita ang bawat materyales. Ihambing ito sa mga paghahatid upang makita kung nasundan ng transportasyon ang pag-aani.
+[stat gathered summary]
+Subaybayan ang mga materyales na inani ng mga manggagawa
+[stat stored details]
+Mga materyales na nakaimbak sa mga gusali ng kolonya. Hatiin ito upang makita ang bawat materyales. Ang pagtaas ng mga imbak kasabay ng natigil na konstruksyon ay maaaring mangahulugan na ang mga materyales ay nakaimbak sa ibang lugar.
+[stat stored summary]
+Suriin ang mga materyales na nakaimbak sa mga gusali
+[stat spending details]
+Kung saan napunta ang mga materyales na ipinadala: mga pagkain, mga bagong yunit, mga bala ng tore, mga bagong gusali o mga pagpapahusay. Maghanap ng mga kakumpitensyang gamit kapag ang isang uri ng gusali ay naghihintay ng mga suplay.
+[stat spending summary]
+Tingnan kung ano ang natupok na mga materyales na inihatid
+[stat delivered details]
+Naglalagay ng mga kargang dinadala ng mga manggagawa papasok sa mga gusali. Ihambing ito sa mga materyales na inani upang makita kung nasubaybayan ng mga manggagawa ang transportasyon o gumugol ng mahabang panahon sa pagdadala ng mga suplay sa mapa.
+[stat delivered summary]
+Bilangin ang mga karga na inihahatid sa mga gusali
+[stat traded details]
+Mga materyales na natanggap sa pamamagitan ng mga pamilihan binawasan ng mga materyales na ibinigay. Ang positibong balanse ay nangangahulugan na ang kolonya ay nakatanggap ng higit pa kaysa sa ipinadala nito. Suriin ang pagkasira ng mga materyales upang makita kung ano ang mga nailipat.
+[stat traded summary]
+Paghambingin ang mga inaangkat at iniluluwas sa merkado
+[stat buildings details]
+Mga natapos na gusaling mayroon ang kolonya. Hatiin ito upang makita ang bawat uri ng gusali. Suriin nang magkasama ang konstruksyon at mga pagkalugi upang ipaliwanag kung bakit tumaas o bumaba ang bilang.
+[stat buildings summary]
+Bilangin ang mga natapos na gusali ayon sa uri
+[stat construction details]
+Mga natapos na gawaing pagtatayo: mga bagong gusali, pagpapahusay at pagkukumpuni. Maaaring dagdagan ng pagkukumpuni o pagpapahusay ang sukatang ito nang hindi nagdaragdag ng gusali. Ihambing ito sa bilang ng mga natapos na gusali.
+[stat construction summary]
+Subaybayan ang mga natapos na proyekto sa pagtatayo
+[stat buildings lost details]
+Mga gusaling winasak ng mga kaaway o giniba mismo ng kolonya. Ihambing ang mga pagkalugi sa pinsalang natamo at bagong konstruksyon upang makita kung ang kolonya ay sinasalakay o muling itinayo.
+[stat buildings lost summary]
+Bilangin ang mga nawasak at giniba na gusali
+[stat blocked buildings details]
+Mga gusaling may mga nakaharang na pasukan, kaya hindi makapasok o makalabas ang mga yunit. Suriin kung may mga pader, mapagkukunan, o siksikang konstruksyon sa paligid ng mga pasukan kapag tumaas ang bilang na ito.
+[stat blocked buildings summary]
+Maghanap ng mga gusaling may mga nakaharang na pasukan
+[stat attack details]
+Isang iskor para sa pinagsamang lakas ng pakikipaglaban ng mga mandirigma ng kolonya: gaano kalakas at gaano kabilis sila tumama. Ihambing ito sa bilang ng mga mandirigma upang husgahan ang kontribusyon ng pagsasanay.
+[stat attack summary]
+Tantyahin ang pinagsamang lakas ng mandirigma
+[stat defence details]
+Isang iskor para sa pinagsamang lakas ng mga tore ng depensa ng kolonya. Tingnan din ang mapa, dahil kahit ang malalakas na tore ay maaaring mag-iwan ng ilang daanan patungo sa kolonya na hindi nabubuksan.
+[stat defence summary]
+Tantyahin ang pinagsamang lakas ng tore
+[stat hit points details]
+Ang mga hit point ng lahat ng unit at gusali ng kolonya ay pinagsama-sama. Maaaring mapataas ng growth ang kabuuang ito kahit na sa panahon ng labanan, kaya ihambing ito sa pinsalang natamo.
+[stat hit points summary]
+Sukatin ang kabuuang kalusugan sa buong kolonya
+[stat damage dealt details]
+Pinsala na ginawa ng kolonya sa mga yunit at gusali ng kaaway. Hatiin ito upang makita ang mga mandirigma, mahika, at mga tore. Paghambingin ang mga sanggunian upang makita kung alin ang pinakamalaki ang naiambag sa isang labanan.
+[stat damage dealt summary]
+Sukatin ang pinsalang dulot sa mga kaaway
+[stat damage taken details]
+Pinsala na ginawa ng mga kaaway sa mga yunit at gusali ng kolonya. Ihambing ang tiyempo sa mga pagkamatay sa labanan, paggaling, at pagkalugi sa gusali upang makita kung aling mga pag-atake ang may pangmatagalang epekto.
+[stat damage taken summary]
+Sukatin ang pinsalang natamo ng kolonya
+[stat damage traded details]
+Pinsala na natamo binawasan ng pinsalang natanggap. Sa itaas ng zero, nananalo ang kolonya sa mga laban nito. Suriin din ang mga pagkatalo, dahil ang pinsala ay maaaring maayos o mapagaling pagkatapos ng labanan.
+[stat damage traded summary]
+Paghambingin ang pinsalang natamo at natanggap
+[stat combat deaths details]
+Mga yunit ng kolonya na ito na napatay ng mga kaaway. Hatiin ito upang makita nang hiwalay ang mga manggagawa, eksplorador, at mandirigma. Gamitin ang breakdown upang makita kung ang labanan ay nakarating sa mga manggagawa sa likod ng larangan.
+[stat combat deaths summary]
+Bilangin ang mga yunit na napatay sa labanan
+[stat accuracy details]
+Ang bahagi ng mga bala na pinaputok ng mga tore at eksplorador ng kolonya na tumama sa kanilang target. Ihambing sa pinsalang idinulot nito upang husgahan kung gaano kabisa ang mga tama na iyon sa isang laban.
+[stat accuracy summary]
+Suriin kung gaano kadalas tumatama ang mga atakeng mula sa malayo
+[stat training details]
+Mga pagbisita ng mga yunit sa mga paaralan, barracks, racetrack at swimming pool upang matuto ng isang kasanayan. Ihambing ito sa mga kasanayang natamo upang makita kung gaano kalaki ang naitulong ng pagsasanay sa mga yunit ng kolonya.
+[stat training summary]
+Bilangin ang mga pagbisita sa mga gusali ng pagsasanay
+[stat skills details]
+Ang mga antas ng kasanayang natamo ng mga yunit ng kolonya sa pamamagitan ng pagsasanay. Ihambing sa mga kapanganakan at pagkamatay upang makita kung ang mga bagong rekrut ay mabilis na nakakakuha ng karanasan upang palitan ang mga sinanay na yunit.
+[stat skills summary]
+Mga antas ng kasanayan sa pagbibilang na natamo
+[stat growth nearby summary]
+Sukatin ang paglago ng mapagkukunan malapit sa mga gusali
+[stat growth map summary]
+Sukatin ang paglago ng mapagkukunan sa buong mapa
+[stat stranded details]
+Mga yunit na nakakulong at walang bakanteng parisukat na matapakan. Maghanap ng mga nababarang labasan o mga espasyong napapalibutan ng mga pader at lumalaking resources kapag nagsimulang tumaas ang bilang.
+[stat stranded summary]
+Maghanap ng mga yunit na nakulong ng mga balakid
+[stat cleared details]
+Ang mga mapagkukunan ay inalis ng mga manggagawa sa mga lugar na nililinis upang magkaroon ng espasyo. Ihambing ang tiyempo sa konstruksyon upang makita kung kailan nagbukas ng espasyo ang mga manggagawa para sa mga bagong gusali o naglinis ng mga ruta sa mga balakid.
+[stat cleared summary]
+Bilang ng mga resource na inalis sa pamamagitan ng pag-clear
+[stat win probability summary]
+Tantyahin ang tsansa ng tagumpay ng isang alyansa
+[stat prestige details]
+Ang prestihiyo ng kolonya, na nakamit ng mga gusaling nasa pinakamataas na antas. Ang isang laban na may layuning prestihiyo ay magtatapos kapag naabot na ito. Suriin ang natitirang kinakailangan at ang lamang sa mga karibal na kolonya.
+[stat prestige summary]
+Subaybayan ang prestihiyong nakamit ng mga gusali
+[stat prestige needed summary]
+Kailangan pa rin ng prestihiyo para manalo
+[stat prestige lead summary]
+Ihambing ang prestihiyo sa pinakamalapit na karibal
+[stat school levels summary]
+Pagtatayo at pagpapahusay ng paaralan gamit ang track
+[stat worker time summary]
+Tingnan kung paano ginugugol ng mga manggagawa ang kanilang oras
+[stat idle workers summary]
+Sukatin ang oras na ginugugol ng mga manggagawa nang walang ginagawa
+[stat work by job summary]
+Paghambingin ang mga takdang-aralin ng manggagawa ayon sa gusali
+[stat haul distance details]
+Gaano kalayo, sa karaniwan, ang isang manggagawa sa pag-aani mula sa gusaling pinagsusuplayan nito, sa mga parisukat sa mapa sa isang tuwid na linya. Ang mas mahahabang biyahe ay nag-iiwan ng mas kaunting oras para sa pag-aani.
+[stat haul distance summary]
+Sukatin ang distansya sa mga lugar ng pagtitipon
+[stat hauling summary]
+Tingnan kung saan napupunta ang oras ng paghahatid
+[stat eating time summary]
+Sukatin ang oras na ginugol sa trabaho sa paghahanap ng pagkain
+[stat inn distance summary]
+Sukatin kung gaano kalayo ang nilakbay ng mga gutom na manggagawa
+[stat warriors summary]
+Bilangin ang mga mandirigma at hanapin ang kanilang mga posisyon
+[stat warrior level summary]
+Paghambingin ang karaniwang pagsasanay sa pag-atake ng mandirigma
+[stat warrior duties summary]
+Suriin kung aling mga mandirigma ang magagamit
+[stat intruders details]
+Ilang mandirigmang kalaban ang nasa loob ng 16 na parisukat mula sa mga gusali ng kolonya. Kung saan magkalapit ang dalawang kolonya, binibilang ng bawat isa ang mga tagapagtanggol ng isa't isa. Suriin ang kalapit na teritoryo bago ipagpalagay ang isang pag-atake.
+[stat intruders summary]
+Bilangin ang mga mandirigmang kalaban malapit sa bahay
+[stat home defence summary]
+Paghambingin ang lakas ng mandirigma malapit sa bahay
+[stat combat death places summary]
+Hanapin ang mga pagkalugi kaugnay ng bawat kolonya
+[stat ground movement details]
+Mga yunit ng buhay na lupa ayon sa tinatayang ratio ng bilis. Ang 'Lumangoy ng 2x' ay nangangahulugang paglangoy nang doble ang bilis kaysa sa pagtakbo. Hindi kasama ang mga yunit ng paglipad at hindi paggalaw. Gamitin ito upang husgahan ang halaga ng pagsasanay sa paglangoy sa mga mapa na may tubig.
+[stat ground movement summary]
+Paghambingin ang bilis ng paglangoy at pagtakbo
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Kailangan ng Lupain ng Bitak ng mapang hindi bababa sa 256 tile ang mas maikling gilid.
+[settings Tooltips]
+Mga tooltip
+[settings Normal]
+Karaniwan (1.2 s)
+[settings Delayed]
+May antala (2.5 s)
+[settings Manual only]
+Manwal lang
+[library Hold click for more info]
+Pindutin nang matagal ang mouse para sa detalye
+[help setting display.tooltips summary]
+Piliin kung kailan lalabas ang tulong
+[help setting display.tooltips details]
+Pindutin nang matagal ang mouse para sa detalye (F1)

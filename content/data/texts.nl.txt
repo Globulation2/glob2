@@ -7380,5 +7380,1285 @@ Riftland
 Plaatgrootte
 [Glacier width]
 Gletsjerbreedte
+[library More info]
+Meer informatie
+[library Selected unit]
+Geselecteerde eenheid
+[help building inn summary]
+Geef hongerige eenheden eten in de herberg
+[help building inn details]
+Werkers brengen hier tarwe om maaltijden te bereiden. Bouw herbergen in de buurt van drukke werkplekken, zodat hongerige eenheden minder tijd hoeven te lopen. Als de herberg leeg blijft, controleer dan de werkers en de tarwe in de omgeving.
+[help building swarm summary]
+Maak nieuwe eenheden in de zwerm
+[help building swarm details]
+Werkers brengen voedsel naar de zwerm om nieuwe werkers, verkenners en soldaten groot te brengen. Pas de productieverhouding aan om meer eenheden van een bepaald type te krijgen. Bewaar genoeg tarwe voor de herbergen als je kolonie groeit.
+[help building hospital summary]
+Verzorg gewonde patiënten in een ziekenhuis.
+[help building hospital details]
+Gewonde soldaten komen hierheen om te herstellen voordat ze weer aan het werk gaan. Plaats ziekenhuizen binnen bereik van de gevechten en houd de ingangen vrij, zodat gewonde militairen naar binnen kunnen.
+[help building racetrack summary]
+Train eenheden om sneller te rijden
+[help building racetrack details]
+Eenheden trainen hier om zich sneller over land te verplaatsen. Snellere werkers besteden minder tijd aan het vervoeren van voorraden over de kaart, vooral wanneer de grondstoffen ver verwijderd zijn van de gebouwen die ze nodig hebben.
+[help building swimmingpool summary]
+Leer de kinderen zwemmen
+[help building swimmingpool details]
+Grondtroepen trainen hier om water over te steken. Beter zwemmen opent routes naar eilanden en afgelegen grondstoffen. Zorg ervoor dat uw eenheden het zwembad over land kunnen bereiken om met de training te beginnen.
+[help building barracks summary]
+Train soldaten voor de strijd.
+[help building barracks details]
+Soldaten bezoeken de kazerne om hun gevechtsvaardigheden te verbeteren. Training houdt hen tijdelijk weg van het front, dus geef nieuwe rekruten de tijd om te trainen voordat ze de strijd in worden gestuurd.
+[help building school summary]
+Train werkers om te bouwen en te verbeteren.
+[help building school details]
+Hier volgen werkers een opleiding om hun bouwvaardigheden te verbeteren. Als er voor een renovatieproject wel materialen beschikbaar zijn, maar geen gekwalificeerde werkers, controleer dan het niveau van uw school en geef de werkers de tijd om zich bij te scholen.
+[help building defencetower summary]
+Schiet op vijanden in de buurt.
+[help building defencetower details]
+Een toren valt vijandelijke eenheden en gebouwen binnen bereik aan. Plaats hem op plekken waar vijanden je kolonie naderen en zorg dat er voldoende werkers beschikbaar zijn om de munitie aan te vullen tijdens een gevecht.
+[help building explorationflag summary]
+Stuur verkenners eropuit om een gebied te verkennen.
+[help building explorationflag details]
+Plaats deze vlag waar je zicht nodig hebt. Stel in hoeveel verkenners je wilt aantrekken en hoe ver ze kunnen rondzwerven. De vereiste grondaanval beperkt welke verkenners kunnen reageren.
+[help building warflag summary]
+Verzamel de soldaten rond een vlag.
+[help building warflag details]
+Plaats een oorlogsvlag in de buurt van een bedreigd gebouw of een vijandelijke positie. Kies hoeveel soldaten je wilt aantrekken en pas vervolgens de straal aan om ze te concentreren of een groter gebied te bestrijken.
+[help building clearingflag summary]
+Verwijder geselecteerde resources rondom een vlag
+[help building clearingflag details]
+Kies welke grondstoffen de werkers binnen de straal van de vlag moeten verwijderen. Gebruik een kleine straal in de buurt van waardevolle voorraden, zodat de werkers de bouwplaats ontruimen terwijl de nabijgelegen grondstoffen intact blijven.
+[help building stonewall summary]
+Blokkeer grondroutes met muren.
+[help building stonewall details]
+Bouw een muur om grondtroepen om te leiden of om de toegang tot je kolonie te versmallen. Laat openingen vrij voor je eigen werkers en controleer of de ingangen van nabijgelegen gebouwen toegankelijk blijven.
+[help building market summary]
+Goederen ruilen met andere koloniën
+[help building market details]
+Markten stellen kolonies in staat om fruit uit te wisselen. Controleer wat je kolonie beschikbaar heeft en wat ze nodig heeft voordat je gaat handelen. De materialen die een markt kan verhandelen, hangen af van de spelregels.
+[help unit worker summary]
+Verzamel materialen en bouw gebouwen.
+[help unit worker details]
+Werkers kiezen taken uit gebouwverzoeken en vlaggen. Als er een taak in de wachtrij staat, controleer dan de route, de vereiste vaardigheden en concurrerende opdrachten voordat je de zwerm om meer werkers vraagt.
+[help unit warrior summary]
+Verdedig het territorium en val vijanden aan.
+[help unit warrior details]
+Soldaten vechten tegen vijanden in de buurt en reageren op oorlogsvlaggen. Controleer hun aanvalstraining en gezondheid voordat je ze eropuit stuurt. Gewonde soldaten mogen het front verlaten om zich te laten behandelen.
+[help unit explorer summary]
+Verken het terrein vanuit de lucht.
+[help unit explorer details]
+Verkenners vliegen over obstakels heen om de kaart te ontdekken. Plaats een verkenningsvlag om ze in de buurt van een bepaald gebied te houden. Controleer hun vaardigheden voordat je verkenners met grondaanvallen aanvraagt.
+[help unit summary]
+Controleer de huidige activiteit van een eenheid.
+[help unit details]
+Controleer de gezondheid, voeding en huidige taak van de eenheid om te zien waarom deze het werk heeft verlaten. Eenheden kiezen hun eigen taken naar aanleiding van verzoeken en signalen vanuit het gebouw.
+[help resources summary]
+Controleer de resterende lokale voorraad.
+[help resources details]
+Bij elk materiaal wordt aangegeven hoeveel er nog over is en hoeveel er op de tegel past. Een oneindigheidsteken betekent dat het verzamelen van materiaal de voorraad niet uitput. Controleer de voorraden in de buurt voordat je de productie uitbreidt.
+[help counter worker-count summary]
+Saldo en totaal aantal werkers
+[help counter worker-count details]
+Het eerste getal is het aantal beschikbare werkers min het aantal werkers dat nog nodig is. Een negatief getal betekent dat er nog banen beschikbaar zijn. Het tweede getal telt al uw huidige werkers.
+[help counter explorer-count summary]
+Beschikbare en totale aantal verkenners
+[help counter explorer-count details]
+Het eerste getal telt het aantal beschikbare verkenners. Het tweede getal omvat de reeds toegewezen verkenners. Als er geen verkenners beschikbaar zijn, verlaag dan het aantal aanvragen bij andere vlaggen of verhoog de productie van verkenners in een zwerm.
+[help counter warrior-count summary]
+Beschikbare en totale aantal soldaten
+[help counter warrior-count details]
+Het eerste getal geeft het aantal beschikbare strijders weer. Het tweede getal geeft het aantal levende strijders weer. Controleer de bestaande oorlogsvlaggen en gewonde eenheden voordat u versterkingen aanvraagt voor een nieuw front.
+[help counter prestige summary]
+Houd de prestige bij van geavanceerde gebouwen
+[help counter prestige details]
+Je meest geavanceerde gebouwen leveren prestige op. In een wedstrijd met een prestigedoel kun je je score vergelijken met die van de andere kolonies en in de statistieken controleren hoeveel je nog nodig hebt.
+[help counter win-chance summary]
+Schat je winstkansen in.
+[help counter win-chance details]
+Dit percentage geeft een schatting van de waarschijnlijke uitkomst op basis van geregistreerde wedstrijdstatistieken. Het model kan uw plannen of elk tactisch voordeel niet zien. Let op hoe de schatting verandert naarmate de wedstrijd vordert.
+[help counter converted-in summary]
+Tel de eenheden die zich bij je kolonie aansluiten.
+[help counter converted-in details]
+Deze eenheden hebben zich bij jouw kolonie aangesloten. Betere maaltijden kunnen eenheden uit andere kolonies aantrekken. Vergelijk dit aantal met het aantal vertrekkende eenheden om te zien of de bekeringen je bevolking doen toenemen.
+[help counter converted-out summary]
+Tel de eenheden die je kolonie verlaten.
+[help counter converted-out details]
+Deze eenheden zijn naar een andere kolonie vertrokken. Als het aantal vertrekkende eenheden blijft stijgen, controleer dan of je herbergen voedsel hebben, of de eenheden ze kunnen bereiken en welk fruit andere kolonies aanbieden.
+[help counter converted-pair summary]
+Vergelijk de gewonnen en verloren eenheden.
+[help counter converted-pair details]
+De twee tellingen laten zien hoeveel eenheden zich aansluiten en vertrekken door middel van omschakeling. Betere maaltijden kunnen eenheden ertoe bewegen van kant te wisselen. Controleer uw herbergen en fruitvoorraad als het aantal vertrekkende eenheden het aantal aankomende eenheden overtreft.
+[help counter rate summary]
+Controleer het aantal simulatiestappen per seconde.
+[help counter rate details]
+Dit geeft aan hoeveel stappen het spel per seconde verwerkt. Als de snelheid daalt, vorderen de eenheden en de constructie langzamer, zelfs als het scherm er nog steeds vloeiend uitziet.
+[help counter population summary]
+Tel alle wooneenheden.
+[help counter population details]
+Dit totaal omvat werkers, soldaten en verkenners. Vergelijk het met het aantal mensen dat op zoek is naar voedsel om te zien of uw herbergen een groeiende kolonie aankunnen.
+[help counter buildings summary]
+Tel de gebouwen in je kolonie.
+[help counter buildings details]
+Gebruik dit totaal om de omvang van uw nederzetting bij te houden. Open Statistieken voor een uits splitsing per gebouwtype en om te zien hoe bouwactiviteiten en verliezen de omvang hebben beïnvloed.
+[help counter food summary]
+Vergelijk voedselvoorraden met de capaciteit.
+[help counter food details]
+Het eerste getal geeft de opgeslagen voedselvoorraad aan en het tweede de hoeveelheid die past. Als de voorraden laag blijven terwijl eenheden honger lijden, controleer dan de graanvoorraden en de aanvoerroutes.
+[help counter hungry summary]
+Tel het aantal eenheden dat voedsel nodig heeft.
+[help counter hungry details]
+Eenheden die honger hebben, onderbreken hun taken om voedsel te zoeken. Als dit aantal hoog blijft, controleer dan of je herbergen bereikbaar zijn, of er ruimte is en of ze voldoende tarwe ontvangen.
+[help counter hurt summary]
+Tel het aantal eenheden dat behandeling nodig heeft.
+[help counter hurt details]
+Gewonde eenheden kunnen hun taken onderbreken om te herstellen. Een stijgend aantal gewonden tijdens gevechten is een reden om de ziekenhuiscapaciteit en de terugweg vanaf het front te controleren.
+[help counter attack summary]
+Schat de gevechtskracht van je soldaten in.
+[help counter attack details]
+Deze score combineert de kracht en snelheid waarmee je soldaten toeslaan. Vergelijk hem met het aantal soldaten om te zien hoe training bijdraagt aan de gevechtskracht van je kolonie.
+[help counter defence summary]
+Schat de vuurkracht van je torens in.
+[help counter defence details]
+Deze score combineert de vuurkracht van je verdedigingstorens. Controleer ook hun posities en munitie, want zelfs sterke torens kunnen doelen alleen binnen bereik beschermen.
+[help speed summary]
+Wijzig de simulatiesnelheid
+[help speed details]
+Kies zelf hoe snel de wedstrijd verloopt. Vertraag om meerdere opdrachten te plaatsen tijdens een gevecht of versnel terwijl werkers bouwen. Bij een hogere snelheid heb je minder tijd om te reageren.
+[help menu summary]
+Open het wedstrijdmenu
+[help menu details]
+Ga hier terug naar het spel, wijzig de instellingen of verlaat de wedstrijd. De beschikbare opties zijn afhankelijk van of je lokaal speelt, online speelt of een herhaling bekijkt.
+[help objectives summary]
+Controleer de scenario-doelen.
+[help objectives details]
+Bekijk wat er in het scenario van je gevraagd wordt. Als de volgende stap onduidelijk is, vergelijk dan de doelstellingen met de meest recente instructies en controleer welke doelen nog niet zijn afgerond.
+[help alliance summary]
+Beoordeel bondgenoten en gedeelde informatie.
+[help alliance details]
+Controleer je relatie met andere teams en welke informatie je deelt. Bekijk de zicht- en chatinstellingen voordat je een aanval coördineert of details over je kolonie deelt.
+[help buildings summary]
+Kies een gebouw om te plaatsen
+[help buildings details]
+Selecteer een gebouw en kies vervolgens een open plek op de kaart. Controleer de nabijgelegen grondstoffen en leg een route aan zodat de werkers de locatie met materialen kunnen bereiken.
+[help flags summary]
+Richt eenheden en markeer gebieden
+[help flags details]
+Plaats vlaggen om eenheden naar een locatie te lokken of markeer gebieden om hun gedrag te sturen. Selecteer een bestaande vlag om de toewijzing en het bereik ervan te wijzigen.
+[help statistics summary]
+Vergelijk de koloniestatistieken over tijd.
+[help statistics details]
+Kies een indicator om te zien hoe je kolonie is veranderd. Vergelijk gerelateerde trends, zoals bevolkingsgroei en voedselvoorraden, om te achterhalen wanneer een tekort is ontstaan.
+[help graphs summary]
+Bekijk trends en kaartoverlays.
+[help graphs details]
+Bekijk hoe het met de kolonie gaat en schakel een kaartoverlay in om problemen te lokaliseren. Gebruik bijvoorbeeld de hongeroverlay om eenheden te vinden die ver van voedsel verwijderd zijn.
+[help tools summary]
+Open kaarttools en statistieken
+[help tools details]
+Kies een overlay om problemen te markeren, koloniestatistieken te bekijken of berichten te controleren. Houd de minimap ingedrukt om deze te vergroten wanneer u een breder overzicht van de situatie nodig hebt.
+[help event summary]
+Vind dit evenement op de kaart
+[help event details]
+Selecteer een melding om de camera naar de locatie van de gebeurtenis te verplaatsen. Meerdere meldingen kunnen tegelijk verschijnen, dus controleer het aantal meldingen wanneer er meerdere tegelijk binnenkomen.
+[help minimap summary]
+Beweeg de camera over de kaart.
+[help minimap details]
+Selecteer een locatie op de minimap om daar te kijken. Gebruik het overzicht om te schakelen tussen je kolonie en verre eenheden zonder over de hele kaart te hoeven slepen.
+[help zoom summary]
+Wijzig de schaal van de kaart.
+[help zoom details]
+Zoom uit om de bewegingen op verschillende fronten te volgen. Zoom in om een drukke gebouwingang te inspecteren of om een vlag precies tussen nabijgelegen eenheden en middelen te plaatsen.
+[help fit summary]
+Schakel tussen overzicht en werkelijke grootte.
+[help fit details]
+Pas de hele kaart aan de beschikbare ruimte aan om verre koloniën samen te bekijken. Schakel terug naar de normale schaal om individuele gebouwen en eenheden te inspecteren.
+[help workers summary]
+Stel het gewenste aantal eenheden in.
+[help workers details]
+Pas aan hoeveel eenheden hier ingezet moeten worden. Het toegewezen aantal kan lager zijn als eenheden bezet zijn, onderweg zijn of niet beschikbaar zijn. Verlaag het streefgetal om eenheden vrij te maken voor andere taken.
+[help priority summary]
+Kies welke banen als eerste werkers krijgen.
+[help priority details]
+Een hogere prioriteit geeft dit gebouw voorrang wanneer er meerdere banen zijn waar om werkers wordt gestreden. Verhoog de prioriteit bij dringende leveringen of bouwwerkzaamheden, en verlaag deze weer zodra het tekort is opgelost.
+[help range summary]
+Stel de werkingsradius van de vlag in.
+[help range details]
+De straal bepaalt hoe ver toegewezen eenheden zich vanaf de vlag kunnen bewegen. Verklein de straal om de werkzaamheden rond één punt te concentreren of vergroot deze om nabijgelegen doelen te bestrijken.
+[help production summary]
+Pas de samenstelling van de nieuwe eenheden aan.
+[help production details]
+Elk getal vertegenwoordigt een deel van de productie van de zwerm. Door werkers twee keer zoveel gewicht te geven als soldaten, worden twee werkers per krijger bevoordeeld. Stel een aandeel in op nul om dat type uit te sluiten.
+[help clear summary]
+Kies welke bronnen u wilt verwijderen
+[help clear details]
+Werkers die aan deze vlag zijn toegewezen, verwijderen de geselecteerde materialen binnen de straal ervan. Laat waardevolle materialen ongeselecteerd als u slechts één soort obstakel hoeft te verwijderen.
+[help level summary]
+Een minimaal opleidingsniveau is vereist.
+[help level details]
+Alleen eenheden met minimaal deze training kunnen gehoor geven aan de oproep. Verlaag de eisen als er te weinig gekwalificeerde eenheden zijn, of train meer eenheden voordat de eisen worden verhoogd.
+[help bombing summary]
+Kies welke verkenners kunnen reageren
+[help bombing details]
+Sta elke verkenner toe om te verkennen, of eis dat verkenners in staat zijn om gronddoelen aan te vallen. Als de vlag niemand aantrekt, controleer dan of er beschikbare verkenners zijn die aan de vereisten voldoen.
+[help construction summary]
+Beheer reparaties en upgrades
+[help construction details]
+Repareer schade of verbeter een gebouw wanneer de mogelijkheid zich voordoet. Controleer de omliggende ruimte, de vaardigheden van de werkers en de beschikbare materialen als het werk stil komt te liggen. Een annulering beëindigt het lopende project.
+[help destroy summary]
+Beheer de verwijdering van deze structuur.
+[help destroy details]
+Sloopwerkzaamheden verwijderen dit gebouw of deze vlag en geven de bijbehorende eenheden vrij. Controleer eerst wat ervan afhangt. Zolang de verwijdering in behandeling is, stopt de annuleringsactie de sloopwerkzaamheden.
+[help cancel summary]
+Annuleer de lopende actie
+[help cancel details]
+Negeer deze optie en ga terug naar de vorige instellingen. Je kunt de kaart bekijken of je plan aanpassen voordat je dezelfde actie opnieuw uitvoert.
+[help confirm summary]
+Plaats de preview op de kaart
+[help confirm details]
+Controleer de positie en afmetingen van de preview voordat u deze bevestigt. Als de plaatsing geblokkeerd is, verplaats deze dan naar een vrije plek en laat ruimte vrij zodat de voertuigen erlangs kunnen rijden.
+[help placement summary]
+Kies waar u wilt bouwen
+[help placement details]
+Verplaats de preview over een open terrein om te controleren waar de constructie past. Laat routes naar grondstoffen en nabijgelegen gebouwen vrij voordat u de locatie definitief vastlegt.
+[help zone 0 summary]
+Mark grondeenheden moeten vermijden
+[help zone 0 details]
+Markeer verboden terrein op een gevaarlijke route of een gebied dat u vrij wilt houden. Laat een omweg vrij zodat werkers nog steeds bij de benodigdheden kunnen komen.
+[help zone 1 summary]
+Baken een gebied af dat door soldaten bewaakt moet worden.
+[help zone 1 details]
+Schilder de toegangswegen die je door soldaten wilt laten bewaken. Begin met ingangen en drukke routes in de buurt van je kolonie en pas het gebied aan naarmate je nederzetting groeit.
+[help zone 2 summary]
+Markeer middelen voor verwijdering
+[help zone 2 details]
+Verf over materialen die een pad of bouwterrein blokkeren. Werkers maken het gemarkeerde gebied vrij, dus houd de kwast uit de buurt van materialen die u wilt behouden.
+[help zone 3 summary]
+Grond afbakenen voor landbouw
+[help zone 3 details]
+Markeer het gebied waar je wilt dat de werkers gaan boeren. Zorg dat het dicht bij de kolonie ligt en laat duidelijke routes naar naburige gebouwen vrij, zodat de werkers het kunnen bereiken.
+[help brush summary]
+Pas de manier aan waarop je het gebied schildert.
+[help brush details]
+Kies een penseelgrootte en schilder of wis markeringen door over de kaart te slepen. Gebruik een klein penseel in de buurt van ingangen om belangrijke routes vrij te houden.
+[help pan summary]
+Verplaats de kaart tijdens het schilderen.
+[help pan details]
+Schakel de verschuifmodus in om de kaart te verslepen zonder het gemarkeerde gebied te wijzigen. Schakel deze weer uit wanneer het volgende deel van de grens in beeld komt.
+[help undo summary]
+Keer de laatste penseelstreek om.
+[help undo details]
+Maak de meest recente penseelstreek ongedaan als deze een grens overschreed of te veel oppervlakte bedekte. Gebruik een kleiner penseel bij het overschilderen in de buurt van gebouwen of paden.
+[help done summary]
+Maak het markeren van dit gebied af.
+[help done details]
+Laat het penseel los en ga terug naar het palet. De lijnen die je hebt getekend, blijven op de kaart staan. Selecteer het vlakgereedschap opnieuw om ze uit te breiden of te wissen.
+[help normal summary]
+Verberg de actieve kaartoverlay
+[help normal details]
+Keer terug naar de normale kaartkleuren nadat je een probleem hebt gecontroleerd. Door de overlay te verbergen blijven je opdrachten behouden en zijn de kleuren van het terrein en de eenheden beter zichtbaar.
+[help starving summary]
+Zoek hongerige eenheden op de kaart.
+[help starving details]
+Zoek naar groepen hongerige mensen. Als hetzelfde gebied steeds opnieuw wordt gemarkeerd, controleer dan de routes naar de dichtstbijzijnde herbergen, het voedselaanbod en de beschikbare ruimte.
+[help damaged summary]
+Lokaliseer de gewonde eenheden op de kaart.
+[help damaged details]
+Zoek naar groepen gewonde eenheden rondom een gevecht. Controleer of ze een ziekenhuis kunnen bereiken en of er in dat deel van de kaart behoefte is aan meer behandelingscapaciteit.
+[help defense summary]
+Inspecteer de lokale verdedigingsdekking.
+[help defense details]
+Markeer verdedigde gebieden om gaten in je kolonie te vinden. Vergelijk de dekking met de routes die vijanden kunnen nemen voordat je besluit waar je een nieuwe toren bouwt.
+[help fertility summary]
+Zoek vruchtbare grond op de kaart.
+[help fertility details]
+Gebruik de arcering om de groeiomstandigheden op de kaart te vergelijken. Controleer de nabijgelegen grondstoffen en de afstand die werkers moeten afleggen voordat je besluit waar je je kolonie wilt uitbreiden.
+[help bars summary]
+Toon gezondheids- en voedselreserves
+[help bars details]
+Plaats markeringen naast de eenheden om verwondingen en honger te signaleren tijdens de actie. Verberg ze weer wanneer drukke groepen het zicht op het onderliggende terrein belemmeren.
+[help history summary]
+Lees eerdere wedstrijdberichten
+[help history details]
+Bekijk chat- en spelmeldingen die je hebt gemist omdat je ergens anders naar keek. Controleer de meest recente berichten op verzoeken van bondgenoten of waarschuwingen over gebeurtenissen in je kolonie.
+[help mark summary]
+Wijs een locatie aan aan bondgenoten.
+[help mark details]
+Kies een plek op de kaart om de aandacht van je bondgenoten erop te vestigen. Gebruik de chat om uit te leggen of je versterkingen nodig hebt of een dreiging hebt opgemerkt.
+[help chat summary]
+Schrijf een bericht naar andere spelers.
+[help chat details]
+Open het berichtenveld om met andere spelers te overleggen. Controleer wie je berichten kan ontvangen voordat je een verzamelpunt of details over je kolonie deelt.
+[help replay play summary]
+Hervat de normale weergave.
+[help replay play details]
+Bekijk de opgenomen wedstrijd verder op normale snelheid. Volg de actie zoals die zich afspeelde en pauzeer de video wanneer je een bepaalde beslissing wilt bekijken.
+[help replay pause summary]
+Pauzeer de opgenomen wedstrijd
+[help replay pause details]
+Stop de weergave op het huidige moment, zodat je de posities kunt bekijken of de teams kunt vergelijken. Gebruik de afspeelfunctie wanneer je de actie weer wilt volgen.
+[help replay fast-forward summary]
+Bekijk de herhaling sneller
+[help replay fast-forward details]
+Spoel de rustige gedeeltes van de opname snel door om bij een gevecht of een uitbreiding te komen. Keer terug naar de normale afspeelmodus wanneer je individuele bewegingen van dichtbij wilt volgen.
+[help progress summary]
+Bekijk de voortgang via de herhaling.
+[help progress details]
+Vergelijk de huidige positie met de lengte van de opname. Gebruik de afspeelknoppen om te vertragen bij belangrijke momenten of om sneller door stille gedeelten te gaan.
+[help spectator summary]
+Kies wat je wilt kijken
+[help spectator details]
+Kies een team om te volgen en bepaal welke delen van de kaart je wilt tonen. Pas de zichtbaarheid van vlaggen en gebieden aan om de instructies achter de eenheidsbewegingen te bekijken.
+[help spectator fog summary]
+Toon de grenzen van het zicht
+[help spectator fog details]
+Schakel de mist in om te zien waar het gekozen team informatie mist. Schakel de mist uit voor een breder overzicht van vijandelijke bewegingen en bedreigingen buiten het zichtveld van dat team.
+[help spectator vision summary]
+Combineer de gezichtsvelden van de teams.
+[help spectator vision details]
+Laat zien wat alle teams samen kunnen zien. Schakel terug naar één team om te controleren wat het wist toen de eenheden bewogen of een tegenstander naderde.
+[help spectator areas summary]
+Toon de gemarkeerde gebieden op de kaart.
+[help spectator areas details]
+Onthul de geschilderde aanwijzingen om te begrijpen waarom eenheden bepaalde routes vermijden of zich concentreren op het zuiveren en bewaken van een gebied. Verberg de markeringen voor een onbelemmerd zicht.
+[help spectator flags summary]
+Toon vlaggen op de kaart
+[help spectator flags details]
+Toon vlaggen om te zien waar teams hun eenheden naartoe hebben gestuurd. Verberg ze weer om bewegingen door een drukbezocht deel van de kaart te volgen zonder het terrein te bedekken.
+[help team summary]
+Volg het perspectief van dit team.
+[help team details]
+Kies de kolonie waarvan je de informatie wilt bekijken. Met mist ingeschakeld en gecombineerd zicht uitgeschakeld, kun je de wedstrijd volgen via het gezichtsveld van dat team.
+[help message summary]
+Scenario-instructies uitvouwen of inklappen
+[help message details]
+Open het volledige bericht om de huidige instructies te bekijken. Vouw het dicht wanneer u meer ruimte nodig hebt om de kaart te zien tijdens het uitvoeren van de taak.
+[help continue summary]
+Ga verder na deze instructies
+[help continue details]
+Lees het huidige bericht eerst helemaal door voordat u verdergaat. Het scenario kan verdergaan nadat u het hebt bevestigd, dus neem even de tijd om de locaties en doelen te controleren die erin worden genoemd.
+[help close summary]
+Sluit dit paneel
+[help close details]
+Ga terug naar de kaart nadat u de informatie hier hebt bekeken. Door het paneel te sluiten blijven bestaande opdrachten van kracht, zodat de eenheden de door u toegewezen taken kunnen blijven uitvoeren.
+[help custom summary]
+Stel een aangepaste wedstrijd in
+[help custom details]
+Kies een kaart, voeg tegenstanders toe en pas de regels aan voordat het spel begint. Begin met een kleine kaart en één tegenstander om een nieuwe strategie uit te proberen.
+[help campaign summary]
+Speel een reeks missies.
+[help campaign details]
+Kies een campagne en open een beschikbare missie om de doelstellingen te bekijken. Keer na een overwinning terug naar deze pagina om je voortgang te controleren en de volgende uitdaging te kiezen.
+[help load summary]
+Een opgeslagen spel hervatten
+[help load details]
+Kies een opgeslagen wedstrijd om verder te spelen vanaf het moment dat deze werd opgenomen. Controleer de kaart en de naam van de opgeslagen wedstrijd voordat je deze laadt, zodat je terugkeert naar de beoogde kolonie.
+[help tutorial summary]
+Leer hoe je een kolonie beheert.
+[help tutorial details]
+Doorloop de begeleide lessen over het bouwen en voeden van eenheden en het geven van opdrachten. Volg de huidige doelstelling op de kaart en gebruik de leshints wanneer je vastloopt.
+[help online summary]
+Speel via internet
+[help online details]
+Open de online lobby om andere spelers te vinden en deel te nemen aan een wedstrijd. Bekijk de kaart, de teams en de spelregels in de lobby voordat je aangeeft dat je klaar bent om te spelen.
+[help lan summary]
+Speel op een lokaal netwerk
+[help lan details]
+Start zelf een wedstrijd of neem deel aan een wedstrijd op hetzelfde lokale netwerk. Als het spel van een vriend niet verschijnt, controleer dan of beide apparaten met hetzelfde netwerk zijn verbonden.
+[help settings summary]
+Pas het spel aan je apparaat aan.
+[help settings details]
+Wijzig de lay-out, tekstgrootte, afbeeldingen, geluid en bedieningselementen. Probeer een grotere tekstgrootte voor moeilijk leesbare labels of een aanraakgevoelige lay-out voor grotere doelen op een klein scherm.
+[help editor summary]
+Een kaart maken of wijzigen
+[help editor details]
+Start een nieuwe kaart of open een bestaande om het terrein vorm te geven, grondstoffen te plaatsen en startposities te bepalen. Sla een aparte kopie op voordat je met een favoriete kaart gaat experimenteren.
+[help credits summary]
+Maak kennis met de mensen achter Globulation 2.
+[help credits details]
+Bekijk de aftiteling voor de mensen die hebben bijgedragen aan het spel, van programmering en artwork tot muziek en vertalingen. Keer terug naar het hoofdmenu als je klaar bent.
+[help quit summary]
+Sluit Globulatie 2
+[help quit details]
+Sluit het spel af als je klaar bent met spelen. Om de volgende keer verder te spelen vanaf een eerder opgeslagen kolonie, open je het laadscherm en kies je de savegame waarmee je verder wilt gaan.
+[help report summary]
+Meld een probleem met het spel.
+[help report details]
+Beschrijf wat er gebeurde, wat je verwachtte en de stappen die tot het probleem hebben geleid. Vermeld de lay-out en het apparaat dat je gebruikte als een bedieningselement moeilijk bereikbaar was.
+[help more summary]
+Vind aanvullende menuopties
+[help more details]
+Open de rest van het hoofdmenu voor extra speelmogelijkheden, bewerkingshulpmiddelen en links naar de community. Ga terug naar de eerste pagina voor de belangrijkste speelopties.
+[help save summary]
+De huidige wedstrijd opslaan
+[help save details]
+Sla op dit punt een kopie van de wedstrijd op, zodat je later verder kunt spelen. Kies een aparte naam, zodat je ook een eerdere save kunt bewaren.
+[help load replay summary]
+Open een opgenomen wedstrijd
+[help load replay details]
+Kies een herhaling om de wedstrijd vanaf het begin te bekijken. Gebruik de afspeelknoppen om te pauzeren bij een beslissing of om rustige periodes over te slaan.
+[help options summary]
+Pas de opties aan tijdens het spelen.
+[help options details]
+Open de wedstrijdopties om je voorkeuren aan te passen tijdens het spelen. Gebruik het volledige instellingenscherm voor meer opties met betrekking tot graphics, lay-out en hoe je het spel bestuurt.
+[help telemetry summary]
+Analyseer de beslissingen van de computertegenstanders.
+[help telemetry details]
+Bekijk de informatie over wat de computergestuurde spelers doen. Vergelijk hun prioriteiten met de gebouwen en eenheden op de kaart om te begrijpen waarom ze voor een bepaalde actie hebben gekozen.
+[help hive summary]
+Geef orders aan de commandant.
+[help hive details]
+Beschrijf een taak voor je kolonie of bekijk bestaande standaardopdrachten. Je kunt standaardopdrachten afzonderlijk pauzeren of annuleren en de sneltoetsen voor commandanten wijzigen in de bedieningselementen.
+[help pause summary]
+Pauzeer of hervat de actie
+[help pause details]
+Onderbreek de actie om de situatie te beoordelen of hervat wanneer je er klaar voor bent. Controleer in een netwerkwedstrijd de beschikbare pauzes voordat je een pauze neemt.
+[help restart summary]
+Begin deze les opnieuw
+[help restart details]
+Ga terug naar het begin van de huidige les om de instructies te herhalen en de stappen opnieuw te oefenen. De voortgang die je in deze poging hebt geboekt, gaat verloren.
+[help leave summary]
+Verlaat de huidige wedstrijd
+[help leave details]
+Controleer de bevestiging voordat je vertrekt. Sla eerst een lokaal spel op als je later verder wilt spelen. Andere spelers kunnen doorspelen nadat je een online wedstrijd hebt verlaten.
+[help return summary]
+Terug naar de kaart
+[help return details]
+Sluit het wedstrijdmenu en ga terug naar de huidige wedstrijd of herhaling. Controleer de pauze-indicator als je verwachtte dat het spel verder zou gaan en er niets gebeurt.
+[help share A summary]
+Sluit je aan bij dit team.
+[help share A details]
+Kies of je kolonie dit team als een bondgenoot beschouwt. Controleer de intenties van het andere team voordat je op samenwerking vertrouwt en bekijk de afzonderlijke zicht- en chatopties.
+[help share V summary]
+Deel je visie op kaartkaarten met dit team.
+[help share V details]
+Laat dit team zien wat jouw kolonie ziet. Gedeeld zicht helpt bij het coördineren van aanvallen en verdediging, maar kan ook de posities van je eenheden onthullen.
+[help share fV summary]
+Deel voedselinformatie met dit team.
+[help share fV details]
+Laat dit team uw voedselvoorzieningen zien, zodat hun eenheden eetgelegenheden kunnen vinden. Controleer uw tarwevoorraad voordat u maaltijden beschikbaar stelt aan meer bezoekers.
+[help share mV summary]
+Deel marktinformatie met dit team.
+[help share mV details]
+Laat dit team uw afzetmarkten bekijken om te helpen bij het organiseren van transacties. Controleer welke goederen u wilt verhandelen en of de werkers de betreffende markten kunnen bereiken.
+[help share C summary]
+Voeg dit team toe aan de chat.
+[help share C details]
+Kies of dit team je berichten ontvangt. Controleer de geselecteerde teams voordat je aanvalsplannen verstuurt of bondgenoten vraagt een bepaalde locatie te verdedigen.
+[help setting graphics.artwork summary]
+Kies het detailniveau van het kunstwerk.
+[help setting graphics.artwork details]
+Afbeeldingen met een hogere resolutie tonen meer details wanneer je inzoomt. Kies voor de originele afbeelding om de belasting van je apparaat te verminderen. De wijziging wordt toegepast wanneer je de game of editor de volgende keer opent.
+[help setting graphics.artwork.keep summary]
+Bewaar het originele kunstwerk.
+[help setting graphics.artwork.keep details]
+Gebruik de originele sprites voor toekomstige games in plaats van automatisch te proberen de details te verhogen. Kies hiervoor als het spel soepeler loopt na het overschakelen naar de originele afbeeldingen.
+[help setting display.mode summary]
+Schakel tussen venstermodus en volledig scherm.
+[help setting display.mode details]
+Gebruik een venster om andere toepassingen zichtbaar te houden of vul het scherm om de kaart meer ruimte te geven. Pas de schaal van de interface afzonderlijk aan als de bedieningselementen te klein lijken.
+[help setting display.uiscale summary]
+De hele interface vergroten of verkleinen
+[help setting display.uiscale details]
+Vergroot de schaal om de bedieningselementen beter leesbaar en selecteerbaar te maken. Een kleinere schaal laat meer ruimte over voor de kaart. Gebruik de optie 'Tekstgrootte' om alleen de letters te vergroten.
+[help setting graphics.skins summary]
+Toon aangepaste kolonie-uiterlijkheden
+[help setting graphics.skins details]
+Toon de kolonie-skins die spelers voor hun eenheden en gebouwen hebben gekozen. Schakel deze optie op je apparaat uit om de vertrouwde klassieke afbeeldingen en teamkleuren te gebruiken.
+[help setting graphics.clouds summary]
+Toon wolken boven de kaart
+[help setting graphics.clouds details]
+Teken wolken boven het terrein. Schakel ze uit voor een beter zicht op kleine eenheden en grondstoffen. Wolkenschaduwen kunnen in een aparte instelling worden weergegeven als je ze wilt behouden.
+[help setting graphics.shadows summary]
+Toon wolkenschaduwen op het terrein
+[help setting graphics.shadows details]
+Toon schaduwpartijen op de grond wanneer wolken overtrekken. Je kunt deze schaduwen afzonderlijk verbergen als ze de leesbaarheid van kaartkleuren of overlays belemmeren.
+[help setting graphics.particles summary]
+Toon rook- en gebouweffecten
+[help setting graphics.particles details]
+Toon kleine effecten zoals rook rond gebouwen. Schakel deze uit om de visuele drukte in grote nederzettingen te verminderen of als de weergave trager wordt in de buurt van drukke gebouwen.
+[help setting graphics.magic summary]
+Kies hoe spreuken eruitzien
+[help setting graphics.magic details]
+Met volledige effecten wordt magie tijdens gevechten geanimeerd. Kies voor eenvoudige effecten als de animatie afleidend is of het volgen van gevechten bemoeilijkt. Je kunt nog steeds zien wanneer een spreuk wordt uitgevoerd.
+[help setting graphics.torus summary]
+Schakel automatisch over naar een torusweergave.
+[help setting graphics.torus details]
+De kaart loopt aan de randen door. Deze weergave laat zien hoe tegenoverliggende zijden met elkaar verbonden zijn wanneer je uitzoomt. Je renderer moet dit ondersteunen om deze optie te kunnen gebruiken.
+[help setting display.menutheme summary]
+Wijzig de kleuren van het menu en de lobby.
+[help setting display.menutheme details]
+Kies de kleuren en achtergrond die worden gebruikt in menu's, multiplayer-ruimtes en resultaten. Probeer een ander thema als labels in de achtergrond opgaan. Wedstrijddialoogvensters hebben een apart thema.
+[help setting display.gametheme summary]
+Verander van kleur tijdens het spelen
+[help setting display.gametheme details]
+Kies de kleuren die worden gebruikt voor dialoogvensters en aanraakbediening in wedstrijden en de editor. Probeer een thema dat opvalt tegen het terrein waarop je het vaakst speelt.
+[help setting graphics.panels summary]
+Kies voor effen of doorschijnende panelen.
+[help setting graphics.panels details]
+Doorzichtige panelen laten je een deel van de kaart achter de bedieningselementen zien. Kies voor ondoorzichtige panelen als bewegende eenheden of terrein met patronen de tekst moeilijk leesbaar maken.
+[help setting display.textsize summary]
+Vergroot de tekst onafhankelijk van de kaartzoom.
+[help setting display.textsize details]
+Vergroot de lettergrootte in de hele interface. Grotere tekst kan over meerdere regels lopen, waardoor sommige panelen mogelijk moeten worden gescrold. De kaart behoudt dezelfde schaal.
+[help setting display.presentation summary]
+Kies de interface-indeling.
+[help setting display.presentation details]
+Kies een lay-out die past bij je scherm en invoermethode. Op telefoons zijn veelgebruikte acties binnen handbereik van je duim, terwijl op grotere schermen meer bedieningselementen naast de kaart zichtbaar kunnen zijn.
+[help setting graphics.fps summary]
+Stel de gewenste framesnelheid in.
+[help setting graphics.fps details]
+Een hogere framesnelheid kan het scrollen en de animatie vloeiender maken, maar verbruikt meer stroom. Verlaag de framesnelheid om de batterij te sparen. De spelsnelheid bepaalt hoe snel de wedstrijd vordert.
+[help setting graphics.paths summary]
+Wijzig hoe padlijnen eruitzien
+[help setting graphics.paths details]
+Doorgetrokken lijnen vallen op tegen een drukke achtergrond. Doorzichtige lijnen laten meer van de kaart eronder zichtbaar, wat handig kan zijn wanneer veel routes hetzelfde gebied doorkruisen.
+[help setting graphics.indicators summary]
+Maak de randen van voortgangsbalken gladder.
+[help setting graphics.indicators details]
+Verzacht de bewegende randen wanneer indicatoren zich vullen of leeglopen. Schakel de verzachting uit als u scherpere randen wilt wanneer u meerdere kleine balken controleert bij een lage schermresolutie.
+[help setting graphics.animation summary]
+Animeer decoratieve interface-afbeeldingen
+[help setting graphics.animation details]
+Sta beweging toe in decoratieve elementen zoals overwinningsafbeeldingen. Schakel deze uit voor een stilstaand beeld na een wedstrijd. Verminderde beweging kan deze animatie ook uitschakelen.
+[help setting graphics.zoomdetail summary]
+Pas de details aan de zoomfactor van de kaart aan.
+[help setting graphics.zoomdetail details]
+Vereenvoudig eenheden, terrein, zones en indicatoren wanneer u uitzoomt om het overzicht leesbaar te houden. Zoom weer in om individuele eenheden en nabijgelegen kenmerken duidelijker te zien.
+[help setting graphics.unitmotion summary]
+Vloeiende overgangen tussen de spelstappen.
+[help setting graphics.unitmotion details]
+Teken tussenliggende posities tussen de simulatiestappen, zodat de eenheden continu lijken te bewegen. Schakel deze functie uit om de beweging in afzonderlijke stappen te zien of om de tekenbelasting op een trager apparaat te verminderen.
+[help setting graphics.smoothfog summary]
+Veranderingen in de zichtbaarheid van de kaart kunnen vervagen
+[help setting graphics.smoothfog details]
+Laat het terrein geleidelijk vervagen naarmate eenheden het onthullen of uit het zicht verliezen. Schakel deze functie uit voor een onmiddellijke visuele verandering wanneer de rand van het verkende gebied verschuift.
+[help setting graphics.renderer summary]
+Kies hoe het spel frames tekent.
+[help setting graphics.renderer details]
+Selecteer een renderer die door uw apparaat wordt ondersteund. De wijziging wordt van kracht na het volgende voltooide frame, zodat u kunt vergelijken hoe de kaart eruitziet terwijl de wedstrijd verdergaat.
+[help setting display.zoomdrag summary]
+Zoomen met één vinger
+[help setting display.zoomdrag details]
+Tik twee keer op de kaart en houd je vinger ingedrukt bij de tweede tik. Sleep om de schaal aan te passen en laat je vinger los wanneer het beeld goed aanvoelt.
+[help setting display.thumb summary]
+Beweeg de bedieningselementen naar uw voorkeurshand.
+[help setting display.thumb details]
+Kies de onderste hoek die het dichtst bij de duim is die u het meest gebruikt voor handelingen. De telefoonindeling plaatst de bedieningselementen aan die kant om te voorkomen dat u over het hele scherm hoeft te reiken.
+[help setting audio.mute summary]
+Stilte, muziek en stemmen
+[help setting audio.mute details]
+Schakel het gamegeluid uit zonder je voorkeursvolume te verliezen. Schakel de mute-functie weer in om de vorige mix te horen of pas de muziek en spraak afzonderlijk aan.
+[help setting audio.set summary]
+Kies muziek voor elke wedstrijd.
+[help setting audio.set details]
+Kies een soundtrack om naar te luisteren tijdens het spelen. Selecteer een willekeurige selectie voor afwisseling tussen de wedstrijden. De beschikbare opties zijn afhankelijk van welke muzieksets zijn geïnstalleerd.
+[help setting audio.music summary]
+Pas het muziekvolume aan
+[help setting audio.music details]
+Je kunt het volume van de soundtrack onafhankelijk van de stemmen aanpassen. Als berichten tijdens een wedstrijd moeilijk te verstaan zijn, zet dan eerst de muziek zachter en controleer of het geluid niet is gedempt.
+[help setting audio.voice summary]
+Pas het spraakvolume aan
+[help setting audio.voice details]
+Stel in hoe hard de stemmen klinken ten opzichte van de soundtrack. Verhoog dit niveau of verlaag het volume van de muziek als de spraak moeilijk te verstaan is tijdens een wedstrijd.
+[help setting audio.library summary]
+Beheer beschikbare muzieksets
+[help setting audio.library details]
+Blader door de beschikbare soundtracks op dit apparaat, installeer extra sets of importeer muziek. Ga terug naar de muziekinstellingen om te kiezen welke set tijdens een wedstrijd wordt afgespeeld.
+[help setting gameplay.gradientBackend summary]
+Kies waar de routeplanning loopt
+[help setting gameplay.gradientBackend details]
+Kies welke processor de kaarten berekent waarmee eenheden hun route bepalen. De CPU neemt niet-ondersteunde taken over. De wijziging gaat in bij de volgende simulatiestap.
+[help setting gameplay.gradientAlgorithm summary]
+Kies hoe routes worden berekend.
+[help setting gameplay.gradientAlgorithm details]
+Kies de methode die gebruikt wordt om afstanden op de kaart te berekenen. Elke methode levert hetzelfde veld op voor de eenheden, hoewel de rekentijd per apparaat kan verschillen.
+[help setting gameplay.speed summary]
+Kies de standaard spelsnelheid
+[help setting gameplay.speed details]
+Stel in hoe snel de simulatietijd verstrijkt. Kies een langzamer tempo om de bedieningselementen te leren kennen, of een sneller tempo om de wachttijden voor de bouw en de training van de eenheden te verkorten.
+[help setting gameplay.autosave summary]
+Sla je voortgang automatisch op.
+[help setting gameplay.autosave details]
+Zorg dat je altijd een recente versie van het spel hebt door ongeveer elke minuut op te slaan. Maak een aparte savegame met een naam als je later een bepaald moment wilt herbeleven.
+[help setting player.name summary]
+Kies je zichtbare spelersnaam
+[help setting player.name details]
+Voer de naam in die andere spelers moeten zien. Druk op Enter of verlaat het veld om direct op te slaan. Druk tijdens het bewerken op Escape om de vorige naam te herstellen.
+[help setting player.language summary]
+Kies de interfacetaal
+[help setting player.language details]
+Selecteer de taal die wordt gebruikt voor menu's, bedieningselementen en help in het spel. Als er nog geen vertaling beschikbaar is, zie je mogelijk de Engelse tekst.
+[help setting controls.cursor summary]
+Gebruik de muisaanwijzer van het spel.
+[help setting controls.cursor details]
+Toon de Globulation 2-cursor tijdens het spelen. Schakel dit uit als je de systeemaanwijzer prettiger vindt of als je het makkelijker vindt om de cursor op de kaart te volgen.
+[help setting controls.wheel summary]
+Door de menu's te scrollen met het wieltje
+[help setting controls.wheel details]
+Schakel scrollen met het muiswiel in voor lange menu's en instellingenlijsten. Het muiswiel blijft de kaart in het spel en de editor in- en uitzoomen, ongeacht deze voorkeur.
+[help setting buildings.remember summary]
+Neem je toewijzingskeuzes mee tussen de wedstrijden.
+[help setting buildings.remember details]
+Onthoud hoeveel eenheden je tussen de wedstrijden aan gebouwen toewijst. Schakel deze optie uit als je liever opnieuw begint na het wijzigen van de toewijzingen voor een bepaalde kaart.
+[help setting hive.enabled summary]
+Schakel sneltoetsen voor commandantopdrachten in.
+[help setting hive.enabled details]
+Gebruik sneltoetsen om de commandant een taak te geven of zijn werk te stoppen zonder een menu te openen. Controleer de toewijzingen onder 'Besturingselementen' als er een conflict is met een andere sneltoets.
+[help setting hive.supervision summary]
+Sta vervolgvragen toe voor nieuwe bestellingen.
+[help setting hive.supervision details]
+Laat de commandant nieuwe permanente orders controleren en zo nodig opvolgen. Opvolgingen kosten credits. Reeds ingestelde orders kunnen blijven draaien zonder extra credits.
+[help setting mcp.enabled summary]
+Verbindingen met de MCP-server toestaan
+[help setting mcp.enabled details]
+Schakel deze interface in wanneer u wilt dat een compatibele client met het spel communiceert. Controleer de verbindingsinstellingen en laat deze uitgeschakeld wanneer er geen client is om verbinding mee te maken.
+[help setting mcp.port summary]
+Stel de verbindingspoort van de server in.
+[help setting mcp.port details]
+Kies de poort waarmee je MCP-client verbinding maakt met het spel. Vul hetzelfde nummer in de client in. Kies een andere poort als deze al in gebruik is.
+[help setting privacy.crashReports summary]
+Verzend automatisch crashrapporten.
+[help setting privacy.crashReports details]
+Kies of u na een crash automatisch een diagnostisch rapport wilt verzenden. Bekijk de rapportage-informatie voordat u deze functie inschakelt als u wilt weten welke details erin worden opgenomen.
+[help assignment summary]
+Stel het initiële eenheidsverzoek in.
+[help assignment details]
+Kies het aantal eenheden dat een nieuw gebouw of een pand van dit type nodig heeft. Bouwplaatsen en voltooide gebouwen kunnen verschillende behoeften hebben, dus controleer de geselecteerde fase.
+[help radius summary]
+Stel de initiële straal van de vlag in.
+[help radius details]
+Kies bij het plaatsen van dit type vlag hoe ver eenheden mogen bewegen. Je kunt een individuele vlag tijdens het spel aanpassen aan het terrein.
+[help binding summary]
+Bewerk deze sneltoets
+[help binding details]
+Kies een toetsencombinatie voor deze actie. Controleer of een andere opdracht deze combinatie al gebruikt en probeer de nieuwe sneltoets uit in het spel of de editor waar de actie van toepassing is.
+[help rule victory summary]
+Kies hoe een kolonie wint.
+[help rule victory details]
+Sta toe dat een kolonie wint door prestige te verdienen of vereis verovering. Het kiezen voor verovering verwijdert de prestige-overwinningsvoorwaarde, maar een scenario kan nog steeds via zijn eigen script eindigen.
+[help rule timeLimit summary]
+Stel een deadline voor de overwinning.
+[help rule timeLimit details]
+Kies hoe lang de wedstrijd mag duren. Wanneer de timer afloopt, wint de kolonie met de hoogste prestige. Zet de timer uit om zonder tijdslimiet te spelen.
+[help rule winProbability summary]
+Een beslissende wedstrijd vroegtijdig beëindigen
+[help rule winProbability details]
+Kies een betrouwbaarheidsdrempel voor het beëindigen van het spel op basis van een voorspelde uitslag. Een hogere drempel vereist een sterkere voorspelling. Schakel de optie uit om de wedstrijd uit te spelen.
+[help rule alliancesChange summary]
+Sta toe dat allianties veranderen.
+[help rule alliancesChange details]
+Schakel diplomatie in tijdens het spel, zodat koloniën van kant kunnen wisselen of nieuwe allianties kunnen vormen. Schakel het uit om de teams in dezelfde samenstelling te houden als aan het begin van het spel.
+[help rule speed summary]
+Bepaal het speltempo
+[help rule speed details]
+Verander de snelheid waarmee de hele simulatie verloopt, inclusief beweging, constructie en gevechten. Een lagere snelheid geeft spelers meer tijd om te reageren wanneer meerdere gebeurtenissen tegelijk plaatsvinden.
+[help rule revealTerrain summary]
+Toon het terrein vanaf het begin.
+[help rule revealTerrain details]
+Geef iedereen een overzicht van het terrein aan het begin van de wedstrijd. Spelers kunnen direct routes plannen, maar moeten nog steeds de omgeving verkennen om verborgen vijandelijke eenheden te vinden.
+[help rule workers summary]
+Kies het startende personeelsbestand
+[help rule workers details]
+Bepaal op een gegenereerde kaart met hoeveel werkers elke kolonie begint. Extra werkers versnellen de vroege expansie en vergroten het aantal monden dat gevoed moet worden.
+[help rule unitLevel summary]
+Stel het trainingsniveau van de starteenheden in.
+[help rule unitLevel details]
+Geef eenheden op een gegenereerde kaart een voorsprong in training. Hogere niveaus stellen hen in staat om eerder geavanceerde vaardigheden te gebruiken. Voorgeprogrammeerde kaarten behouden hun eigen starteenheden.
+[help rule stockpile summary]
+Geef teams extra startbenodigdheden.
+[help rule stockpile details]
+Voeg grondstoffen toe aan de gezamenlijke voorraad van elk team wanneer de wedstrijd begint. Een grotere voorraad geeft de kolonies meer voorraden om op terug te vallen terwijl ze hun eigen productie opzetten.
+[help rule regrowth summary]
+Pas aan hoe snel de middelen terugkeren
+[help rule regrowth details]
+Kies hoe snel de geoogste grondstoffen teruggroeien en zich verspreiden. Een langzamere groei zorgt ervoor dat nabijgelegen voorraden sneller uitgeput raken en kan ertoe leiden dat werkers verder moeten reizen voor materialen.
+[help rule instantConstruction summary]
+Bouwlocaties direct voltooien
+[help rule instantConstruction details]
+Sla de gebruikelijke wachttijd over die gepaard gaat met het aanvoeren van materialen naar de bouwplaatsen. Gebouwen worden direct voltooid, waardoor spelers snel kunnen uitbreiden en werkers naar andere klussen kunnen overplaatsen.
+[help rule hunger summary]
+Eenheden moeten maaltijden kunnen vinden.
+[help rule hunger details]
+Als er honger heerst, moeten de eenheden hun werk onderbreken om te eten en hebben ze een betrouwbare voedselvoorraad nodig. Schakel het uit om andere aspecten van het beheer van een kolonie te oefenen.
+[help rule combat summary]
+Laat teams vechten
+[help rule combat details]
+Laat de tegenstanders elkaar aanvallen. Schakel de gevechtsmodus uit voor een vredige speelmodus waarin je oefent met het bouwen en beheren van grondstoffen. Andere gevechtsinstellingen hebben dan geen effect.
+[help rule glassCannon summary]
+Ruil duurzaamheid in voor krachtigere aanvallen.
+[help rule glassCannon details]
+Eenheden richten meer schade aan, maar hebben minder levenspunten en minder bepantsering. Gevechten kunnen snel voorbij zijn, waardoor positionering en de timing van versterkingen bijzonder belangrijk zijn.
+[help rule buildingStrength summary]
+Pas aan hoeveel schade gebouwen kunnen weerstaan
+[help rule buildingStrength details]
+Verhoog de levenspunten van gebouwen om verdedigers meer tijd te geven om op aanvallen te reageren. Sterkere gebouwen zijn bovendien moeilijker door een aanvallende macht te vernietigen.
+[help rule woundedRetreat summary]
+Laat gewonde eenheden genezing zoeken
+[help rule woundedRetreat details]
+Sta gewonde eenheden toe zich terug te trekken voor behandeling zolang ze nog voldoende gezondheidspunten hebben. Zonder terugtrekkingsmogelijkheid kunnen eenheden in de strijd blijven tot ze gedood worden.
+[help rule unitsCanDie summary]
+Kies of eenheden kunnen sneuvelen.
+[help rule unitsCanDie details]
+Normaal gesproken sterven eenheden wanneer hun gezondheid nul bereikt. Schakel dit uit om ze in leven te houden met één levenspunt, zelfs wanneer ze anders dodelijke schade zouden oplopen.
+[help rule unitTraining summary]
+Sta trainingen en gebouwverbeteringen toe.
+[help rule unitTraining details]
+Laat eenheden levels behalen in trainingsgebouwen en sta de kolonie toe haar gebouwen te upgraden. Zonder deze optie kunnen gebouwen nog steeds gerepareerd worden na schade.
+[help setup map summary]
+Kies of genereer een kaart
+[help setup map details]
+Kies een bestaande kaart of maak er een met een generator. Bekijk de preview voor startposities, nabijgelegen grondstoffen en routes tussen kolonies voordat je de spelers kiest.
+[help setup players summary]
+Stel spelers en teams samen.
+[help setup players details]
+Kies wie er meedoet en welke kolonies samen beginnen. Controleer het aantal tegenstanders en hun teams voordat je verdergaat met de spelregels.
+[help setup rules summary]
+Kies regels voor deze wedstrijd.
+[help setup rules details]
+Begin met een set spelregels en pas vervolgens individuele opties aan om de overwinningsvoorwaarden, de economie of de gevechten te veranderen. Controleer eventuele verschillen met de oorspronkelijke spelregels voordat je begint.
+[help quality summary]
+Vergelijk de startposities voor een eerlijke vergelijking.
+[help quality details]
+Open het overzicht van de beginvoorwaarden om te zien hoe de gegenereerde kaart zich verhoudt tussen de verschillende kolonies. Controleer de verschillen tussen de beginvoorwaarden voordat u besluit of u een nieuwe kaart wilt genereren.
+[help strategy summary]
+Analyseer de strategie van deze computertegenstander.
+[help strategy details]
+Lees hoe de geselecteerde computertegenstander een wedstrijd aanpakt. Gebruik zijn sterke punten en prioriteiten om een geschikte tegenstander te kiezen of om teamgenoten verschillende rollen in het spel te geven.
+[help reset summary]
+Herstel de oorspronkelijke regelwaarde
+[help reset details]
+Maak de wijziging van deze regel ongedaan en gebruik de waarde die door de geselecteerde regelset wordt geleverd. Andere regels die u hebt gewijzigd, behouden hun huidige waarden voor deze overeenkomst.
+[help editor menu summary]
+Open het menu van de kaarteditor
+[help editor menu details]
+Open de hoofdopdrachten van de editor om de kaart te beheren of sluit de editor af. Sla je werk op voordat je een andere kaart opent of de bewerkingssessie beëindigt.
+[help editor terrain summary]
+Vorm land en water
+[help editor terrain details]
+Kies een terreinborstel en schilder op de kaart om het terrein te veranderen. Controleer waar eenheden kunnen lopen of zwemmen voordat je startposities en grondstoffen plaatst.
+[help editor resources summary]
+Plaats de materialen op een geschikte plek.
+[help editor resources details]
+Kies een materiaal en controleer welk terrein het ondersteunt voordat je gaat schilderen. Zorg dat elke startende kolonie toegang heeft tot voorraden en laat paden vrij zodat de werkers deze kunnen bereiken.
+[help editor buildings summary]
+Plaats gebouwen voor een team
+[help editor buildings details]
+Kies het team dat eigenaar van het gebouw moet worden, selecteer vervolgens een gebouw en een duidelijke locatie. Controleer of de eenheden de ingang kunnen bereiken voordat je obstakels in de buurt toevoegt.
+[help editor flags summary]
+Plaats vlaggen en eenheden
+[help editor flags details]
+Selecteer eerst het team en kies vervolgens een vlag of eenheid om te plaatsen. Controleer de teamkleur op de kaart voordat je meer objecten aan dezelfde groep toevoegt.
+[help editor teams summary]
+Beheer de teams op de kaart.
+[help editor teams details]
+Selecteer het team waarvan je de objecten wilt bewerken of wijzig de teams die beschikbaar zijn op de kaart. Controleer de startposities na het toevoegen of verwijderen van een team.
+[help editor team summary]
+Bepaal wie de nieuwe objecten bezit.
+[help editor team details]
+Selecteer het team dat je wilt gebruiken bij het plaatsen van eenheden, gebouwen en vlaggen. Controleer de actieve kleur voordat je gaat schilderen, zodat nieuwe objecten bij de kolonie horen die je voor ogen hebt.
+[help editor shape summary]
+Kies de penseelvoetafdruk
+[help editor shape details]
+Bepaal de vorm en grootte van het gebied dat door elke penseelstreek wordt beïnvloed. Gebruik een breed penseel voor open terrein en een smal penseel in de buurt van gedetailleerde contouren.
+[help editor rename summary]
+Geef het geselecteerde kaartgebied een naam.
+[help editor rename details]
+Geef dit genummerde gebied een naam die het doel ervan beschrijft. Controleer eerst het gebiedsnummer, zodat u hetzelfde gebied later weer kunt vinden tijdens het bewerken van een scenario.
+[help editor refresh summary]
+Herbereken de vruchtbaarheidsweergave
+[help editor refresh details]
+Vernieuw de vruchtbaarheidsinformatie na het wijzigen van de kaart. Gebruik de bijgewerkte weergave om de groeiomstandigheden rond de startposities te vergelijken voordat je meer grondstoffen of terrein plaatst.
+[help editor experiment summary]
+Een experimentele bewerkingsfunctie inschakelen
+[help editor experiment details]
+Bekijk het vereiste experiment voordat u het voor deze kaart inschakelt. Zodra het beschikbaar is, kunt u met de bijbehorende tools functies gebruiken die op gewone kaarten mogelijk niet beschikbaar zijn.
+[help account summary]
+Open uw online accountopties
+[help account details]
+Controleer welk account je gebruikt voordat je deelneemt aan een wedstrijd. Open hier de beschikbare accountacties als je je profiel wilt bekijken of je inlogmethode wilt wijzigen.
+[help match page summary]
+Open de wedstrijdpagina online
+[help match page details]
+Bekijk het online wedstrijdverslag van deze specifieke wedstrijd in uw browser. Controleer eerst de datum en de spelers in de geschiedenislijst om de gewenste wedstrijd te openen.
+[help back summary]
+Ga terug naar het vorige scherm.
+[help back details]
+Ga een stap terug om een eerdere keuze te bekijken of keer terug naar de lijst waar u vandaan kwam. Controleer alle onvoltooide bewerkingen voordat u het huidige scherm verlaat.
+[help refresh summary]
+Haal de nieuwste online informatie op.
+[help refresh details]
+Vraag een bijgewerkte lijst aan via de online service. Gebruik deze optie als een kamer of recent resultaat ontbreekt. Controleer vervolgens uw internetverbinding als de lijst ongewijzigd blijft.
+[help like summary]
+Markeer een kaart die je mooi vindt.
+[help like details]
+Meld je aan met een account om een community-map leuk te vinden. Jouw stem helpt andere spelers populaire maps te vinden. Gebruik het hartje opnieuw om je keuze te wijzigen.
+[help room kick summary]
+Verwijder een speler uit de kamer.
+[help room kick details]
+Controleer de stoel en de naam van de speler voordat je iemand uit de lobby verwijdert. Bekijk de resterende teams en beschikbare plaatsen voordat je de wedstrijd met de andere spelers start.
+[help room seat summary]
+Bekijk de opties voor deze stoel
+[help room seat details]
+Open de bedieningselementen voor deze plek in de wedstrijd. De beschikbare acties zijn afhankelijk van wie de plek bezet en of je de host bent of deelneemt aan de kamer.
+[help send summary]
+Stuur je bericht naar de chatroom.
+[help send details]
+Plaats de tekst die je hebt ingevoerd zodat andere spelers in de kamer deze kunnen lezen. Controleer het bericht voordat je het verzendt en houd privé-informatie buiten de chat van de kamer.
+[help room leave summary]
+Verlaat de multiplayer-ruimte.
+[help room leave details]
+Verlaat de lobby voordat het spel begint. Als je toch nog met deze groep wilt spelen, bewaar dan de uitnodiging of de kamergegevens zodat je de groep later weer kunt vinden.
+[help room start summary]
+Start de wedstrijd voor iedereen.
+[help room start details]
+Start het spel met de huidige kaart, teams en regels. Als de knop niet beschikbaar is, controleer dan de status van de kamer en wacht tot de andere spelers klaar zijn.
+[help ready summary]
+Geef aan dat je er klaar voor bent.
+[help ready details]
+Controleer je stoel, team en de wedstrijdregels voordat je jezelf als klaar markeert. Als er iets verandert, wis dan je klaarstatus terwijl je de nieuwe instellingen controleert.
+[help find summary]
+Zoek naar een geschikte partner.
+[help find details]
+Sluit je aan bij de wachtrij voor de geselecteerde modus. Houd de zoekstatus in de gaten en wees klaar om te reageren zodra de service een match voor je vindt.
+[help stop search summary]
+Verlaat de matchmaking-wachtrij
+[help stop search details]
+Stop met zoeken naar een wedstrijd in deze wachtrij. Je kunt de beschikbare spelmodi bekijken en een nieuwe zoekopdracht starten wanneer je klaar bent om te spelen.
+[help accept summary]
+Accepteer de voorgestelde match
+[help accept details]
+Bevestig dat je kunt meedoen voordat de reactietimer afloopt. Het spel kan beginnen zodra het vereiste aantal spelers heeft ingestemd, dus blijf beschikbaar terwijl iedereen reageert.
+[help decline summary]
+Weiger de voorgestelde wedstrijd.
+[help decline details]
+Kies deze optie als je de gevonden wedstrijd niet kunt spelen. De andere spelers kunnen dan verder zonder te wachten tot jouw reactietijd is verstreken.
+[help destination summary]
+Bepaal het lesdoel.
+[help destination details]
+Richt de camera op de locatie die in de huidige les is gemarkeerd. Gebruik dit wanneer je de bestemming uit het oog verliest na het verkennen van een ander deel van de kaart.
+[help hint summary]
+Toon een hint voor deze stap
+[help hint details]
+Vouw de instructies voor de huidige taak uit als je niet zeker weet hoe je verder moet. Lees de extra instructies en ga terug naar de kaart om de volgende actie te proberen.
+[help mission summary]
+Start de geselecteerde campagnemissie
+[help mission details]
+Controleer de naam en doelstellingen van de missie en start vervolgens het scenario. Ga na het spelen terug naar het campagnescherm om je voortgang te bekijken en een andere beschikbare missie te kiezen.
+[help launch summary]
+Gebruik de huidige wedstrijdinstellingen
+[help launch details]
+Controleer de kaart, de spelers en de regels nog een laatste keer voordat je verdergaat met deze keuzes. Als de actie is uitgeschakeld, bekijk dan het bericht waarin wordt uitgelegd welke instellingsvoorwaarde nog niet is voldaan.
+[help community summary]
+Bezoek de spelerscommunity
+[help community details]
+Open de community-informatie om andere spelers te vinden, vragen te stellen of strategieën te bespreken. Controleer de bestemming voordat je op een link naar een service buiten het spel klikt.
+[help privacy summary]
+Lees het privacybeleid van de game.
+[help privacy details]
+Open het privacybeleid voor deze editie in uw browser. Lees hoe uw gegevens worden verwerkt voordat u besluit welke online functies of meldingsmogelijkheden u wilt gebruiken.
+[help setup next summary]
+Ga verder naar de volgende installatiestap.
+[help setup next details]
+Behoud je huidige selecties en ga verder met het volgende deel van het instellen van de wedstrijd. Je kunt terugkeren naar een eerdere stap om je selecties te bekijken of te wijzigen.
+[help campaign load summary]
+Ga door met een lopende campagne.
+[help campaign load details]
+Selecteer een campagne die je al bent begonnen om voltooide missies te bekijken en te zien wat er nog te doen is. Kies een missie in het campagnescherm om deze te spelen.
+[help editor zones summary]
+Verfbestellingen voor het geselecteerde team
+[help editor zones details]
+Kies een zone en markeer het gebied dat deze zone aan het begin van het spel moet beslaan. Controleer het gekozen team en laat routes vrij rond obstakels.
+[help editor areas summary]
+Markeer een gebied voor een scenario.
+[help editor areas details]
+Kies het gebiedsnummer en kleur het gebied op de kaart. Geef het gebied een beschrijvende naam, zodat je het kunt herkennen wanneer je aan scenario-evenementen werkt.
+[help editor tools summary]
+Kies een bewerkingstool
+[help editor tools details]
+Selecteer een tool om de kaart te wijzigen, controleer vervolgens de impact ervan en het geselecteerde team voordat u de wijziging toepast. Sla een kopie op voordat u grootschalige wijzigingen aanbrengt.
+[help setting buildings.tab.0 summary]
+Stel personeelsbezetting vast voor voltooide gebouwen
+[help setting buildings.tab.0 details]
+Bepaal het aantal eenheden dat gebouwen nodig hebben zodra de bouw is voltooid. Vergelijk de niveaus van een gebouw om te beslissen of er na upgrades meer werkers moeten worden ingezet.
+[help setting buildings.tab.1 summary]
+Personeelsbezetting voor nieuwbouw
+[help setting buildings.tab.1 details]
+Bepaal hoeveel werkers een nieuwe website nodig heeft tijdens de bouw. Gebruik een kleiner aantal als u vaak meerdere projecten tegelijk start.
+[help setting buildings.tab.2 summary]
+Plan de personeelsbezetting voor de upgrades.
+[help setting buildings.tab.2 details]
+Bepaal hoeveel werkers u wilt aanvragen tijdens de renovatie van een bestaand gebouw. Na de voltooiing van de werkzaamheden kan een ander streefgetal worden gehanteerd.
+[help setting buildings.tab.3 summary]
+Wijs taken toe aan nieuwe vlaggen.
+[help setting buildings.tab.3 details]
+Kies het aantal eenheden en de straal waarmee elke vlag moet beginnen. Je kunt een vlag nog aanpassen nadat je deze op de kaart hebt geplaatst.
+[help motion summary]
+Beperk beweging in de interface
+[help motion details]
+Beperk bewegingseffecten als geanimeerde overgangen of scrollen onprettig aanvoelen. Probeer dit eerst en pas vervolgens aan hoe lijsten en de kaart bewegen wanneer u uw vinger optilt.
+[help setting controls.momentum summary]
+Pas aan hoe ver lijsten verschuiven
+[help setting controls.momentum details]
+Verhoog de snelheid om verder te scrollen in een lange lijst na een veegbeweging. Verlaag de snelheid voor nauwkeurig scrollen of zet hem op nul om te stoppen wanneer je je vinger optilt.
+[help setting controls.bounce summary]
+Pas de beweging aan bij de randen van de lijst.
+[help setting controls.bounce details]
+Kies hoeveel een lijst voorbij het einde beweegt voordat hij terugkeert naar zijn beginpositie. Verlaag de waarde als de beweging storend is, of stel deze in op nul om het stuiteren uit te schakelen.
+[help setting controls.mapmomentum summary]
+Pas aan hoe ver de kaart verschuift.
+[help setting controls.mapmomentum details]
+Verhoog de snelheid om na een veegbeweging grote afstanden af te leggen. Verlaag de snelheid voor nauwkeurige positionering of zet deze op nul om de camera te stoppen wanneer u uw vinger optilt.
+[help setting controls.edgefullscreen summary]
+Pannen aan de randen van het volledige scherm
+[help setting controls.edgefullscreen details]
+Beweeg de muiswijzer naar de rand van het scherm om de kaart in volledig scherm te scrollen. Schakel deze functie uit als u bij het selecteren van bedieningselementen vaak per ongeluk uw weergave verplaatst.
+[help setting controls.edgewindowed summary]
+Beweeg langs de randen van het venster.
+[help setting controls.edgewindowed details]
+Beweeg de muiswijzer naar de rand van het spelvenster om de kaart te scrollen. Schakel deze functie uit als het wisselen tussen vensters de camera vaak onbedoeld verschuift.
+[help setting keys.restore summary]
+Herstel de oorspronkelijke toetsenbordinstellingen
+[help setting keys.restore details]
+Controleer de bevestiging om uw aangepaste sneltoetsen te vervangen door de standaardinstellingen voor de geselecteerde besturingselementen. Controleer eerst of u het spel of de kaarteditor bewerkt.
+[help setting conflict.replace summary]
+Vervang sneltoetsen met behulp van deze toetsen.
+[help setting conflict.replace details]
+Sla deze sneltoets op en vervang de hier vermelde conflicterende sneltoetsen. Controleer eerst de betreffende acties, zodat u weet welke opdrachten een andere sneltoets nodig hebben.
+[help setting binding.advanced summary]
+Toon geavanceerde sneltoetsopties
+[help setting binding.advanced details]
+Kies of een commando wordt uitgevoerd wanneer een toets wordt ingedrukt of wanneer u deze loslaat. U kunt ook afzonderlijke stappen in een toetsencombinatie bewerken.
+[help setting binding.addkey summary]
+Verleng deze sneltoetsreeks
+[help setting binding.addkey details]
+Voeg nog een toets toe aan het einde van de reeks. Druk de toetsen in de aangegeven volgorde in wanneer u de sneltoets gebruikt. Verwijder een extra stap als u een kortere opdracht wilt.
+[help setting binding.escape summary]
+Gebruik Escape in deze sneltoets.
+[help setting binding.escape details]
+Wijs de Escape-toets toe aan de toets die u momenteel bewerkt. Gebruik deze knop wanneer het direct indrukken van Escape de editor zou sluiten of de huidige toetsaanslag zou annuleren.
+[help setting binding.save summary]
+Sla deze sneltoets op
+[help setting binding.save details]
+Behoud de hier getoonde toetsencombinatie voor de geselecteerde opdracht. Als deze conflicteert met een andere sneltoets, controleer dan de betreffende opdrachten voordat u besluit of u ze wilt vervangen.
+[help setting binding.delete summary]
+Verwijder deze sneltoets
+[help setting binding.delete details]
+Verwijder deze binding van de geselecteerde opdracht. Andere bindingen voor dezelfde opdracht blijven beschikbaar. U kunt later een nieuwe reeks toevoegen vanuit de lijst met besturingselementen.
+[help trigger summary]
+Publicatie via persbericht of release
+[help trigger details]
+Kies welk deel van de toetsaanslag voor deze stap meetelt. 'Press' reageert zodra de toets wordt ingedrukt. 'Release' wacht tot je je vinger optilt.
+[help controller summary]
+Kies wie deze kolonie bestuurt.
+[help controller details]
+Wijs een mens, een computer of beide toe aan de kolonie, of sluit de kolonie af. Gedeelde besturing vereist ruimte voor een extra controller binnen de matchlimiet.
+[help teams summary]
+Kies startallianties
+[help teams details]
+Plaats kolonies in hetzelfde team om als bondgenoten te beginnen. Controleer de teamgroottes na het wijzigen van de algehele lay-out, vooral als je wilt dat meerdere tegenstanders samenwerken.
+[help ai summary]
+Kies een computerspeler
+[help ai details]
+Selecteer de strategie waarmee je deze kolonie wilt besturen. Open de informatieknop naast de keuze om te zien hoe de computer speelt en wat je ervan kunt verwachten.
+[help all ai summary]
+Bepaal één strategie voor de computertegenstanders.
+[help all ai details]
+Wijzig de strategie voor elke actieve kolonie met computerbesturing, inclusief gedeelde kolonies. Je kunt individuele kolonies nog steeds verschillende strategieën geven met behulp van de onderstaande opties.
+[help landscape summary]
+Kies een landschapsgenerator
+[help landscape details]
+Kies de methode die gebruikt wordt om de kaart vorm te geven. Verschillende landschappen bieden verschillende terrein- en grondstofopties. Bekijk de preview na het wisselen om te zien hoe de startposities veranderen.
+[help generator width summary]
+Stel de horizontale afmeting van de kaart in.
+[help generator width details]
+Kies hoeveel tegels de kaart van links naar rechts beslaat. Een bredere kaart geeft kolonies meer ruimte om zich uit te breiden en kan de reisafstanden vergroten.
+[help generator height summary]
+Stel de verticale afmetingen van de kaart in.
+[help generator height details]
+Kies hoeveel tegels de kaart van boven naar beneden beslaat. Vergelijk dit met de breedte om een vierkante kaart of een langgerekt gebied te maken.
+[help generator teams summary]
+Stel het aantal kolonies in.
+[help generator teams details]
+Kies hoeveel kolonies er op de gegenereerde kaart moeten komen. Een groter aantal betekent minder ruimte per kolonie op dezelfde kaart. Wijs spelers en allianties toe in het volgende tabblad.
+[help generator reset summary]
+Standaard landschapsinstellingen herstellen
+[help generator reset details]
+Zet de parameters van deze generator terug naar hun beginwaarden. Gebruik dit om een combinatie te herstellen die een ongeschikte kaart oplevert, voordat je één voor één de instellingen aanpast.
+[help generator random summary]
+Probeer een andere landschapsconfiguratie.
+[help generator random details]
+Kies nieuwe parameterwaarden voor dit landschap en controleer het resulterende voorbeeld. Controleer de kaartgrootte en de startposities voordat u het resultaat gebruikt voor een match.
+[help generator parameter summary]
+Pas het gegenereerde landschap aan
+[help generator parameter details]
+Wijzig deze waarde om een nieuwe preview te genereren met het geselecteerde landschap. Probeer één aanpassing tegelijk en vergelijk het terrein en de grondstoffen in de buurt van elke kolonie.
+[help stats overview summary]
+Controleer in één oogopslag uw kolonie.
+[help stats overview details]
+Begin met de belangrijkste indicatoren en open vervolgens een categorie om een verandering te onderzoeken. Selecteer een meetwaarde om te zien hoe deze zich in de loop van de wedstrijd heeft ontwikkeld.
+[help stats colony summary]
+Inspecteer de bevolkingsaantallen en de behoeften van de afdeling.
+[help stats colony details]
+Controleer hoeveel eenheden er nog in leven zijn, hoe snel hun aantal verandert en of ze voedsel en genezing kunnen vinden. Open de details van de eenheden voor een beter overzicht.
+[help stats economy summary]
+Controleer de voorraden en de activiteiten van de werkers.
+[help stats economy details]
+Vergelijk de oogst, leveringen en opgeslagen materialen om te zien waar de voorraden schaars worden. Controleer de activiteit van de werkers en de afgelegde afstanden voordat je de zwerm om meer werkers vraagt.
+[help stats military summary]
+Vergelijk de strijdkrachten en de verliezen in de strijd.
+[help stats military details]
+Analyseer de sterkte, verdediging en schade van de soldaten tijdens de strijd. Vergelijk het moment van verliezen met de training en de vijandelijke activiteiten om te bepalen waar versterkingen het meest nodig zijn.
+[help stats world summary]
+Inspecteer de grondstoffen en het gebied.
+[help stats world details]
+Bekijk wat er gebeurt met de grondstoffen in de buurt van je kolonie en op de kaart. Vergelijk de groei met de ontginning om te zien waar de aanvoer of routes mogelijk veranderen.
+[help stats engine summary]
+Controleer hoe het spel draait.
+[help stats engine details]
+Controleer de prestaties van de engine tijdens een wedstrijd. Als het spel traag aanvoelt, vergelijk dan de simulatiesnelheid met hoe vaak het spel een nieuw frame tekent.
+[help stats history summary]
+Onderzoek deze maatregel gedurende een bepaalde periode.
+[help stats history details]
+Open een grotere grafiek van de geselecteerde waarde. Volg de trend gedurende de wedstrijd om te achterhalen wanneer deze veranderde, en vergelijk dat punt vervolgens met gebeurtenissen in uw kolonie.
+[help stats breakdown summary]
+Controleer het aantal eenheden en hun vaardigheden.
+[help stats breakdown details]
+Verdiep de gegevens om beschikbare eenheden, dringende behoeften, opleidingsniveaus en onvervulde vacatures te vergelijken. Gebruik deze aantallen om te bepalen of het verstandig is om taken te wijzigen of in training te investeren.
+[help stats free summary]
+Tel het aantal beschikbare eenheden voor toewijzing.
+[help stats free details]
+Deze eenheden zijn beschikbaar voor nieuwe taken. Het aantal beschikbare werkers houdt rekening met de werkers die nodig zijn voor bestaande aanvragen, waardoor het nooit onder nul komt.
+[help stats seeking summary]
+Tel het aantal werkzoekenden
+[help stats seeking details]
+Hierbij worden beschikbare werkers meegerekend die openstaande aanvragen kunnen invullen, tot het aantal vacatures dat nog openstaat. Controleer de vereiste vaardigheden en routes als dezelfde aanvragen nog openstaan.
+[help stats healthy summary]
+Tel eenheden die geen directe behoeften hebben.
+[help stats healthy details]
+Deze eenheden hebben momenteel geen voedsel of behandeling nodig. Vergelijk dit aantal met de totale populatie om te zien hoeveel van de kolonie zich kan concentreren op haar gebruikelijke taken.
+[help stats critical summary]
+Tel eenheden die bijna uitgehongerd zijn.
+[help stats critical details]
+Deze eenheden hebben een zorgwekkend tekort aan voedsel. Controleer of nabijgelegen herbergen maaltijden serveren en of de hongerige eenheden een vrije doorgang hebben om deze te bereiken.
+[help stats skills summary]
+Vergelijk eenheden op basis van vaardigheidsniveau
+[help stats skills details]
+Elk getal geeft het aantal eenheden op één niveau van deze vaardigheid aan, te beginnen met het laagste weergegeven niveau. Vergelijk de aantallen om te zien of er voldoende eenheden een geavanceerde training hebben gevolgd.
+[help stats jobs summary]
+Tel het aantal vacatures op basis van het vereiste vaardigheidsniveau.
+[help stats jobs details]
+Voor deze vacatures zijn werkers met het aangegeven opleidingsniveau nodig. Als er ondanks beschikbare werkers nog steeds vacatures openstaan, controleer dan of uw scholen de vereiste vaardigheden kunnen aanleren.
+[help stats happiness summary]
+Vergelijk eenheden op basis van geluksniveau
+[help stats happiness details]
+De getallen groeperen eenheden op basis van geluksniveau. Controleer de variëteit aan fruit die bij de maaltijden beschikbaar is en let op veranderingen in de omrekening wanneer andere kolonies beter voedsel aanbieden.
+[stat overview summary]
+Vergelijk de kolonies over de hele wedstrijd.
+[stat population details]
+Hoeveel levende eenheden telde de kolonie: werkers, verkenners en soldaten samen? Vergelijk dit totaal met de voedselvoorraden en de geserveerde maaltijden om te zien of de kolonie haar groei kon volhouden.
+[stat population summary]
+Tel alle wooneenheden.
+[stat births details]
+Hoe snel produceerden de zwermen nieuwe eenheden? Splits de gegevens op om werkers, verkenners en soldaten afzonderlijk te bekijken. Vergelijk het tempo met het aantal sterfgevallen om te zien of de nieuwe rekruten de verliezen compenseerden.
+[stat births summary]
+Productietempo van de zwermen
+[stat deaths details]
+Hoe snel de kolonie eenheden verloor, ongeacht de oorzaak: gevechten, hongersnood, verwondingen tijdens het zuiveren of vastzitten in een hinderlaag. Controleer de doodsoorzaken voordat je besluit of meer voedsel of betere verdedigingswerken zouden helpen.
+[stat deaths summary]
+Houd bij hoe snel eenheden sneuvelen.
+[stat net growth details]
+Aantal geboren eenheden min aantal verloren eenheden. Boven nul groeide de kolonie; onder nul kromp ze. Vergelijk de timing van een achteruitgang met veldslagen en tekorten om de oorzaak ervan te vinden.
+[stat net growth summary]
+Vergelijk geboorten met sterfgevallen
+[stat death causes details]
+Waaraan stierven de eenheden van de kolonie: gevechten, honger, verwondingen tijdens het delven van grondstoffen, vastzitten zonder uitweg, of andere oorzaken. Zoek naar de belangrijkste oorzaak voordat je je strategie aanpast.
+[stat death causes summary]
+Ontdek waarom eenheden zijn omgekomen
+[stat conversions details]
+Eenheden die van andere kolonies zijn overgenomen, min de eenheden die aan hen verloren zijn gegaan. Eenheden wisselen van kant wanneer een andere kolonie hen beter voedt. Controleer de voedselbeschikbaarheid wanneer het evenwicht sterk verandert.
+[stat conversions summary]
+Vergelijk de gewonnen en verloren eenheden.
+[stat hunger details]
+De eenheden worden ingedeeld op basis van de hoeveelheid voedsel die ze nog hebben, van bijna leeg tot goed gevoed. Sommige eenheden zullen altijd hongerig blijven als ze op weg zijn naar een herberg. Let op een groeiend aantal eenheden waarvan nog maar een kwart of minder voedsel over is.
+[stat hunger summary]
+Controleer de resterende voedselvoorraad in de verpakkingen.
+[stat health summary]
+Vergelijk eenheden op basis van resterende gezondheid
+[stat seeking food details]
+Eenheden die hun werk hadden neergelegd om een herberg te zoeken. Degenen die ook niet volledig hersteld zijn, worden als verzwakt beschouwd. Een aanhoudende stijging kan lange reizen of te weinig maaltijden betekenen.
+[stat seeking food summary]
+Eenheden tellen die op zoek zijn naar een herberg.
+[stat in care details]
+Eenheden die zich in een herberg bevinden om te eten of in een ziekenhuis om te herstellen en dus niet aan het werk zijn. Vergelijk dit met de bevolking om te zien hoeveel eenheden niet aan hun gebruikelijke taken voldeden.
+[stat in care summary]
+Tel de personen die eten of een behandeling ondergaan.
+[stat wheat harvested details]
+Grote hoeveelheden voedsel worden door werkers geoogst van de voedselproducerende gewassen. Herbergen verwerken dit voedsel tot maaltijden. Vergelijk de oogst met de geserveerde maaltijden om een tekort te signaleren voordat de voedselvoorraden opraken.
+[stat wheat harvested summary]
+Houd bij hoeveel voedsel er afkomstig is van de oogst.
+[stat wheat stored details]
+Voedsel ligt opgeslagen in de gebouwen van de kolonie, klaar om geserveerd of gebruikt te worden. Een gestage afname terwijl de bevolking groeit, is een waarschuwing om de oogst- en transportroutes te controleren.
+[stat wheat stored summary]
+Controleer of er eten verkrijgbaar is in de gebouwen.
+[stat meals details]
+De maaltijden die in de herbergen van de kolonie werden geserveerd, zowel aan de eigen eenheden als aan bezoekers uit andere koloniën. Vergelijk dit met de voedselreserves om te zien of het aanbod gelijke tred hield met de vraag.
+[stat meals summary]
+Tel het aantal maaltijden dat in herbergen wordt geserveerd.
+[stat starvation details]
+Eenheden die omkwamen omdat ze niet op tijd voedsel konden vinden. Controleer de voedselvoorraden en reisafstanden om een lege herberg te onderscheiden van een herberg die door hongerige eenheden niet bereikt kon worden.
+[stat starvation summary]
+Tel het aantal doden door honger
+[stat healing details]
+Het aantal levenspunten dat de ziekenhuizen van de kolonie teruggaf aan gewonde eenheden. Vergelijk dit met de geleden schade om te zien hoeveel druk de ziekenhuizen op de kolonie konden verlichten.
+[stat healing summary]
+Meet de door ziekenhuizen herstelde gezondheid.
+[stat gathered details]
+Vrachthoeveelheden van alle door de werkers geoogste materialen. Splits de hoeveelheid op om de afzonderlijke materialen te bekijken. Vergelijk dit met de leveringen om te zien of het transport gelijke tred hield met de oogst.
+[stat gathered summary]
+Volg de materialen die door de werkers zijn geoogst.
+[stat stored details]
+Materialen die in de gebouwen van de kolonie liggen opgeslagen. Splits de lijst om elk materiaal afzonderlijk te bekijken. Stijgende voorraden in combinatie met stilgelegde bouwprojecten kunnen erop wijzen dat de materialen ergens anders worden bewaard.
+[stat stored summary]
+Controleer de materialen die in de gebouwen worden bewaard.
+[stat spending details]
+Waar gingen de geleverde materialen naartoe: maaltijden, nieuwe eenheden, munitie voor de torens, nieuwe gebouwen of upgrades. Zoek naar concurrerende toepassingen wanneer een bepaald type gebouw op leveringen wacht.
+[stat spending summary]
+Bekijk welke materialen zijn verbruikt
+[stat delivered details]
+De ladingen die werkers naar gebouwen droegen. Vergelijk dit met de geoogste materialen om te zien of de werkers het transport bijhielden of lange tijd bezig waren met het dragen van voorraden over de kaart.
+[stat delivered summary]
+Tel de ladingen die bij de gebouwen zijn afgeleverd.
+[stat traded details]
+Ontvangen materialen via de markt min de weggegeven materialen. Een positief saldo betekent dat de kolonie meer heeft ontvangen dan ze heeft weggegeven. Controleer de materiaalverdeling om te zien wat er van eigenaar is gewisseld.
+[stat traded summary]
+Vergelijk de import en export van de markt.
+[stat buildings details]
+Voltooide gebouwen in de kolonie. Splits ze op om elk type gebouw te bekijken. Vergelijk de bouw en de verliezen om te verklaren waarom het aantal steeg of daalde.
+[stat buildings summary]
+Tel het aantal voltooide gebouwen per type.
+[stat construction details]
+Voltooide bouwwerkzaamheden: nieuwbouw, renovaties en reparaties. Een reparatie of renovatie kan deze waarde verhogen zonder dat er een gebouw bijkomt. Vergelijk dit met het aantal voltooide gebouwen.
+[stat construction summary]
+Volg voltooide bouwprojecten
+[stat buildings lost details]
+Gebouwen die door vijanden zijn verwoest of door de kolonie zelf zijn gesloopt. Vergelijk de verliezen met de geleden schade en de nieuwbouw om te zien of de kolonie werd aangevallen of herbouwd.
+[stat buildings lost summary]
+Tel de vernielde en gesloopte gebouwen
+[stat blocked buildings details]
+Gebouwen waarvan de ingangen geblokkeerd waren, waardoor mensen er niet in of uit konden. Controleer op muren, obstakels of dichtbebouwde gebieden rond de ingangen wanneer dit aantal toeneemt.
+[stat blocked buildings summary]
+Zoek gebouwen met geblokkeerde ingangen.
+[stat attack details]
+Een score voor de gezamenlijke gevechtskracht van de soldaten van de kolonie: hoe hard en hoe snel ze slaan. Vergelijk dit met het aantal soldaten om de bijdrage van training te beoordelen.
+[stat attack summary]
+Schat de gezamenlijke kracht van de soldaten
+[stat defence details]
+Een score voor de gecombineerde vuurkracht van de verdedigingstorens van de kolonie. Raadpleeg ook de kaart, want zelfs krachtige torens kunnen bepaalde toegangswegen tot de kolonie onbeschermd laten.
+[stat defence summary]
+Schat de gecombineerde sterkte van de torens
+[stat hit points details]
+Het totaal aantal levenspunten van alle eenheden en gebouwen van de kolonie bij elkaar opgeteld. Groei kan dit totaal zelfs tijdens een gevecht verhogen, dus vergelijk het met de opgelopen schade.
+[stat hit points summary]
+Meet de algehele gezondheid van de hele kolonie.
+[stat damage dealt details]
+Schade die de kolonie aanrichtte aan vijandelijke eenheden en gebouwen. Splits de gegevens op om te zien welke eenheden, welke magie en welke torens het meest hebben bijgedragen tijdens een gevecht.
+[stat damage dealt summary]
+Meet de schade die aan vijanden is toegebracht.
+[stat damage taken details]
+Schade die vijanden hebben toegebracht aan de eenheden en gebouwen van de kolonie. Vergelijk de timing met het aantal doden in de strijd, genezing en gebouwverliezen om te zien welke aanvallen blijvende gevolgen hadden.
+[stat damage taken summary]
+De schade die de kolonie heeft geleden, in kaart brengen.
+[stat damage traded details]
+Toegebrachte schade min ontvangen schade. Boven nul betekent dat de kolonie de gevechten aan het winnen was. Controleer ook de verliezen, aangezien schade na een gevecht kan worden hersteld.
+[stat damage traded summary]
+Vergelijk de toegebrachte en ontvangen schade.
+[stat combat deaths details]
+Eenheden van deze kolonie gedood door vijanden. Splits de kolonie op om werkers, verkenners en soldaten afzonderlijk te bekijken. Gebruik de uitsplitsing om te zien of de gevechten de werkers achter het front hebben bereikt.
+[stat combat deaths summary]
+Tel het aantal eenheden dat in de strijd is gesneuveld.
+[stat accuracy details]
+Het percentage schoten dat door de torens en verkenners van de kolonie werd afgevuurd en hun doel raakte. Vergelijk dit met de toegebrachte schade om te beoordelen hoe effectief die treffers waren in een gevecht.
+[stat accuracy summary]
+Controleer hoe vaak afstandsaanvallen raak zijn.
+[stat training details]
+Bezoeken van eenheden aan scholen, kazernes, racebanen en zwembaden om een vaardigheid te leren. Vergelijk dit met de verworven vaardigheden om te zien in hoeverre de training de eenheden van de kolonie heeft verbeterd.
+[stat training summary]
+Tel het aantal bezoeken aan trainingsgebouwen.
+[stat skills details]
+De vaardigheidsniveaus die de eenheden van de kolonie door training hebben bereikt. Vergelijk deze met het aantal geboorten en sterfgevallen om te zien of nieuwe rekruten snel genoeg ervaring opdeden om de getrainde eenheden te vervangen.
+[stat skills summary]
+Tel de behaalde vaardigheidsniveaus.
+[stat growth nearby summary]
+Meet de grondstoffengroei in de buurt van gebouwen.
+[stat growth map summary]
+Meet de groei van de natuurlijke hulpbronnen over de hele kaart.
+[stat stranded details]
+Eenheden ingesloten zonder vrije ruimte om op te stappen. Zoek naar geblokkeerde uitgangen of ruimtes omsloten door muren en toenemende hoeveelheid grondstoffen wanneer het aantal begint te stijgen.
+[stat stranded summary]
+Zoek naar eenheden die vastzitten door obstakels.
+[stat cleared details]
+Door werkers verwijderde materialen bij het vrijmaken van terrein. Vergelijk de timing met de bouwwerkzaamheden om te zien wanneer werkers ruimte creëerden voor nieuwe gebouwen of routes vrijmaakten door obstakels.
+[stat cleared summary]
+Tel de verwijderde resources door het wissen.
+[stat win probability summary]
+Schat de kans op overwinning van een alliantie in.
+[stat prestige details]
+Het prestige van de kolonie, verdiend door gebouwen van topniveau. Een wedstrijd met een prestigedoel eindigt wanneer dit doel is bereikt. Controleer de resterende vereisten en de voorsprong op rivaliserende kolonies.
+[stat prestige summary]
+Houd bij hoeveel prestige gebouwen verdienen
+[stat prestige needed summary]
+Controleer hoeveel prestige je nog nodig hebt om te winnen.
+[stat prestige lead summary]
+Vergelijk het prestige met de naaste concurrent.
+[stat school levels summary]
+Spoorwegbouw en -verbeteringen
+[stat worker time summary]
+Zie hoe werkers hun tijd besteden.
+[stat idle workers summary]
+Meet de tijd die werkers inactief doorbrengen.
+[stat work by job summary]
+Vergelijk de taakverdeling van werkers per gebouw.
+[stat haul distance details]
+De gemiddelde afstand tussen een oogstmedewerker en het gebouw dat hij bevoorraadde, wordt weergegeven in rechte lijnvakjes op de kaart. Langere afstanden laten minder tijd over voor het oogsten.
+[stat haul distance summary]
+Meet de afstand tot verzamelplaatsen.
+[stat hauling summary]
+Zie hoe de levertijd verloopt
+[stat eating time summary]
+Meet de werktijd die besteed wordt aan het zoeken naar maaltijden.
+[stat inn distance summary]
+Meet hoe ver hongerige werkers reizen.
+[stat warriors summary]
+Tel de soldaten en bepaal hun posities.
+[stat warrior level summary]
+Vergelijk de gemiddelde aanvalstraining van een krijger.
+[stat warrior duties summary]
+Controleer welke soldaten beschikbaar zijn.
+[stat intruders details]
+Hoeveel vijandelijke soldaten bevonden zich binnen een straal van 16 vakjes van de gebouwen van de kolonie? Als twee kolonies dicht bij elkaar liggen, telt elke kolonie de verdedigers van de andere. Controleer het nabijgelegen gebied voordat je een aanval overweegt.
+[stat intruders summary]
+Tel de vijandelijke soldaten in de buurt van huis.
+[stat home defence summary]
+Vergelijk de kracht van soldaten in de buurt.
+[stat combat death places summary]
+Bepaal de locatie van de verliezen per kolonie.
+[stat ground movement details]
+Bewonende grondeenheden op basis van een geschatte snelheidsverhouding. 'Twee keer zo snel zwemmen' betekent twee keer zo snel zwemmen als rennen. Vliegende en immobiele eenheden zijn uitgesloten. Gebruik dit om de waarde van zwemtraining op kaarten met water te beoordelen.
+[stat ground movement summary]
+Vergelijk de zwem- en hardloopsnelheid.
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Het Riftland heeft een kaart nodig van minstens 256 vakjes aan de kortste zijde.
+[settings Tooltips]
+Knopinfo
+[settings Normal]
+Normaal (1,2 s)
+[settings Delayed]
+Vertraagd (2,5 s)
+[settings Manual only]
+Alleen handmatig
+[library Hold click for more info]
+Houd de muisknop ingedrukt voor meer info
+[help setting display.tooltips summary]
+Kies wanneer hulp verschijnt
+[help setting display.tooltips details]
+Houd de muisknop ingedrukt voor meer info (F1)

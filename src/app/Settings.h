@@ -50,6 +50,7 @@ public:
 	int screenHeight;
 	//! interface scale in percent; 0 follows the desktop
 	int uiScale;
+	int tooltipDelayMs = 1200; // Zero disables automatic help.
     // Local drawing ceiling; zero is Unlimited. Never part of saves or orders.
     int targetRenderFps = 60;
     static constexpr int RENDER_FPS_PRESETS[] = {25, 30, 60, 90, 120, 144, 165, 240, 0};

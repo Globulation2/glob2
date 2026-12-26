@@ -12,6 +12,27 @@ spec.loader.exec_module(checker)
 
 
 class TranslationAuditTest(unittest.TestCase):
+    def test_tooltips_have_distinct_summaries_and_details(self):
+        data = Path(__file__).resolve().parents[1] / 'content/data'
+        english, errors = checker.read_table(data / 'texts.en.txt')
+        self.assertFalse(errors)
+        topics = {key.rsplit(' ', 1)[0] for key in english
+                  if key.startswith('[help ') and key.endswith((' summary]', ' details]'))}
+        manifest = json.loads((data / 'buildings/manifest.json').read_text())
+        for name in manifest['files']:
+            building = json.loads((data / 'buildings' / name).read_text())
+            for variant in building['variants']:
+                topics.add('[help building ' + variant['key'].split('.')[0])
+        topics.update('[help unit ' + unit for unit in ('worker', 'explorer', 'warrior'))
+        topics.update(key[:-len(' about]')] for key in english
+                      if key.startswith('[stat ') and key.endswith(' about]'))
+        for topic in sorted(topics):
+            with self.subTest(topic=topic):
+                summary = english[topic + ' summary]']
+                details = english.get(topic + ' details]', english.get(topic + ' about]'))
+                self.assertTrue(summary and details)
+                self.assertNotEqual(summary, details)
+
     def test_current_tutorial_text_is_translated_in_every_catalog(self):
         root = Path(__file__).resolve().parents[1]
         lesson_keys = set().union(*checker.lesson_translation_keys(root).values())
