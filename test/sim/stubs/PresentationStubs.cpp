@@ -22,7 +22,7 @@
 #include <cstdlib>
 
 // Called by GlobalContainer's constructor and destructor, and by HeadlessGlobals.
-void Glob2UI::applyThemes(const std::string&, const std::string&) {}
+void Glob2UI::applyThemes(const std::string&, const std::string&, unsigned) {}
 void ResourceSprites::clear() {}
 void GameGUIKeyActions::init() {}
 void MapEditKeyActions::init() {}

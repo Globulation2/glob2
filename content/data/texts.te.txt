@@ -8642,3 +8642,17 @@ MCP సర్వర్‌కు కనెక్షన్‌లను అను�
 ఈత మరియు పరుగు వేగాలను పోల్చండి
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 పగుళ్ల సీమకు చిన్న వైపు కనీసం 256 గడులు ఉన్న మ్యాప్ అవసరం.
+[settings Tooltips]
+సాధన చిట్కాలు
+[settings Normal]
+సాధారణం (1.2 సె.)
+[settings Delayed]
+ఆలస్యంగా (2.5 సె.)
+[settings Manual only]
+మాన్యువల్ మాత్రమే
+[library Hold click for more info]
+మరిన్ని వివరాలకు మౌస్ బటన్ నొక్కి ఉంచండి
+[help setting display.tooltips summary]
+సహాయం ఎప్పుడు చూపాలో ఎంచుకోండి
+[help setting display.tooltips details]
+మరిన్ని వివరాలకు మౌస్ బటన్ నొక్కి ఉంచండి (F1)

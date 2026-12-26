@@ -8642,3 +8642,17 @@ MCP சேவையகத்துடன் இணைக்க அனுமத�
 நீச்சல் மற்றும் ஓட்ட வேகங்களை ஒப்பிடுக
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 பிளவு நாட்டிற்கு குறுகிய பக்கம் குறைந்தது 256 கட்டங்கள் கொண்ட வரைபடம் தேவை.
+[settings Tooltips]
+கருவிக்குறிப்புகள்
+[settings Normal]
+இயல்பு (1.2 வி)
+[settings Delayed]
+தாமதம் (2.5 வி)
+[settings Manual only]
+கைமுறை மட்டும்
+[library Hold click for more info]
+மேலும் அறிய சுட்டி பொத்தானை அழுத்திப் பிடிக்கவும்
+[help setting display.tooltips summary]
+உதவி எப்போது தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்
+[help setting display.tooltips details]
+மேலும் அறிய சுட்டி பொத்தானை அழுத்திப் பிடிக்கவும் (F1)

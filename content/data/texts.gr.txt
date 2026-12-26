@@ -8642,3 +8642,17 @@ CPU (αυτόματα)
 Συγκρίνετε τις ταχύτητες κολύμβησης και τρεξίματος
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Η Χώρα των Ρηγμάτων χρειάζεται χάρτη με τουλάχιστον 256 τετράγωνα στη μικρότερη πλευρά.
+[settings Tooltips]
+Συμβουλές
+[settings Normal]
+Κανονικά (1,2 δ.)
+[settings Delayed]
+Με καθυστέρηση (2,5 δ.)
+[settings Manual only]
+Μόνο χειροκίνητα
+[library Hold click for more info]
+Κρατήστε πατημένο το κουμπί του ποντικιού για λεπτομέρειες
+[help setting display.tooltips summary]
+Επιλέξτε πότε εμφανίζεται η βοήθεια
+[help setting display.tooltips details]
+Κρατήστε πατημένο το κουμπί του ποντικιού για λεπτομέρειες (F1)

@@ -221,6 +221,18 @@ void SettingsScreen::buildGeneral()
 		}
 #endif
 		section("Interface appearance");
+		if (!touchLayout || globalContainer->gfx->isNativeDesktop())
+		{
+			choice("display.tooltips", "Tooltips", "", s.tooltipDelayMs == 0 ? 2 : s.tooltipDelayMs == 2500 ? 1 : 0,
+				   {tr("Normal"), tr("Delayed"), tr("Manual only")}, [this](int v)
+				   {
+					   auto &settings = globalContainer->settings;
+					   settings.tooltipDelayMs = v == 2 ? 0 : v == 1 ? 2500 : 1200;
+					   Glob2UI::applyThemes(settings.menuTheme, settings.gameTheme, settings.tooltipDelayMs);
+					   commit();
+				   });
+			form.back().help = form.back().tooltip.details;
+		}
 		{
 			// Menus and matches each wear their own theme; both apply at once.
 			const auto &themes = Glob2UI::ThemeCatalog::shared().themes();
@@ -243,7 +255,7 @@ void SettingsScreen::buildGeneral()
 					const auto &list = Glob2UI::ThemeCatalog::shared().themes();
 					auto &settings = globalContainer->settings;
 					settings.*field = list.at(std::clamp(v, 0, int(list.size()) - 1)).id;
-					Glob2UI::applyThemes(settings.menuTheme, settings.gameTheme);
+					Glob2UI::applyThemes(settings.menuTheme, settings.gameTheme, settings.tooltipDelayMs);
 					commit();
 				});
 			};

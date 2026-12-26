@@ -47,6 +47,12 @@ std::optional<int> scrollBoxValue(int local, int current, int maximum)
 
 } // namespace
 
+static bool canHoldForHelp(const GAGGUI::ui::PositionedControl &control)
+{
+	return control.role != "slider" && control.role != "canvas" && control.role != "scroll" &&
+		   control.key != "game/placement" && (control.tap || control.role == "label");
+}
+
 // The HUD owns its gestures. Only the card layout and painting are shared with GAG.
 bool GameGUI::hudHelpEvent(const SDL_Event &event)
 {
@@ -144,8 +150,7 @@ bool GameGUI::hudHelpEvent(const SDL_Event &event)
 		return true;
 	}
 	h = {};
-	if (target == controls.rend() || target->role == "slider" || target->role == "canvas" ||
-		target->key == "game/placement" || (!target->tap && target->role != "label")) return false;
+	if (target == controls.rend() || !canHoldForHelp(*target)) return false;
 	h.key = target->key;
 	h.identity = target->identity;
 	h.at = at;
@@ -179,7 +184,9 @@ void GameGUI::drawHudHelp()
 			h.since = now;
 		}
 	}
-	if (h.key.empty() || (!h.open && now - h.since < 600)) return;
+	const auto &theme = Glob2UI::inGameTheme();
+	const unsigned delay = h.pressed || touch->usesHUD() ? 600 : theme.tooltipDelayMs;
+	if (h.key.empty() || (!h.open && (!delay || now - h.since < delay))) return;
 	const auto it = std::find_if(controls.begin(), controls.end(), [&](const auto &c) { return c.key == h.key; });
 	if (it == controls.end() || it->key == "game/map" || it->key.ends_with("/scroll") ||
 		(h.pressed && (!it->contains(h.at) || h.identity != it->identity)))
@@ -198,14 +205,14 @@ void GameGUI::drawHudHelp()
 		h.open = true;
 		h.pressed = false;
 	}
-	const auto &theme = Glob2UI::inGameTheme();
 	auto &surface = *globalContainer->gfx;
 	const auto p = resolvePresentation(surface, theme.touchTextScale);
 	SurfaceCanvas canvas(surface, theme, p);
 	auto tip = it->help;
 	if (tip.summary.empty()) tip.summary = it->label;
 	if (!it->disabledReason.empty()) tip.details = it->disabledReason;
-	h.more = paintTooltip(canvas, theme, p, p.safe, anchor, tip, h.open, h.page);
+	h.more = paintTooltip(canvas, theme, p, p.safe, anchor, tip, h.open, h.page,
+						  focus.empty() && !touch->usesHUD() && canHoldForHelp(*it));
 }
 
 Host &GameGUI::hudInspectionHost()

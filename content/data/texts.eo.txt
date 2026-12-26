@@ -8642,3 +8642,17 @@ Vivantaj surteraj unuoj laŭ proksimuma rapidproporcio. 'Naĝi 2x' signifas naĝ
 Komparu naĝrapidojn kaj kurrapidojn
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Rifta lando bezonas mapon kun almenaŭ 256 kaheloj sur la pli mallonga flanko.
+[settings Tooltips]
+Ŝpruchelpiloj
+[settings Normal]
+Normala (1,2 s)
+[settings Delayed]
+Prokrastita (2,5 s)
+[settings Manual only]
+Nur mane
+[library Hold click for more info]
+Tenu la musbutonon premita por detaloj
+[help setting display.tooltips summary]
+Elektu kiam montri helpon
+[help setting display.tooltips details]
+Tenu la musbutonon premita por detaloj (F1)

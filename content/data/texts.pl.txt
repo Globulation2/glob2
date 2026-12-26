@@ -8642,3 +8642,17 @@ Jednostki naziemne według przybliżonego współczynnika prędkości. „Pływa
 Porównaj prędkość pływania i biegania
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Kraina ryftów wymaga mapy o krótszym boku co najmniej 256 pól.
+[settings Tooltips]
+Podpowiedzi
+[settings Normal]
+Normalnie (1,2 s)
+[settings Delayed]
+Z opóźnieniem (2,5 s)
+[settings Manual only]
+Tylko ręcznie
+[library Hold click for more info]
+Przytrzymaj przycisk myszy, aby zobaczyć szczegóły
+[help setting display.tooltips summary]
+Wybierz, kiedy wyświetlać pomoc
+[help setting display.tooltips details]
+Przytrzymaj przycisk myszy, aby zobaczyć szczegóły (F1)

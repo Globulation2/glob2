@@ -8642,3 +8642,17 @@ Unit darat hidup mengikut nisbah kelajuan anggaran. 'Berenang 2x' bermaksud bere
 Bandingkan kelajuan berenang dan berlari
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Negeri Rekahan memerlukan peta dengan sisi terpendek sekurang-kurangnya 256 petak.
+[settings Tooltips]
+Petua alat
+[settings Normal]
+Biasa (1.2 saat)
+[settings Delayed]
+Lewat (2.5 saat)
+[settings Manual only]
+Manual sahaja
+[library Hold click for more info]
+Tekan dan tahan butang tetikus untuk maklumat lanjut
+[help setting display.tooltips summary]
+Pilih masa bantuan dipaparkan
+[help setting display.tooltips details]
+Tekan dan tahan butang tetikus untuk maklumat lanjut (F1)

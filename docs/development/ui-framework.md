@@ -1375,8 +1375,12 @@ any detailed tips they already have. A disabled control can provide
 a `disabledReason` without accepting actions. Keep a stable key on controls that
 rebuild while held. A slider retains its drag gesture, so put help on its label too.
 
-- Hover or keyboard focus shows the summary after 600 ms. It stays inside the
-  safe viewport or the smaller area set by `Host::setTooltipArea`.
+- Desktop hover or keyboard focus shows a summary after 1.2 seconds. Under
+  Display → Interface appearance, Tooltips can delay this to 2.5 seconds or
+  disable automatic help with Manual only. Pointer summaries include a muted
+  hold hint when a long click reveals more. Waiting longer never expands them.
+  Summaries stay inside the safe viewport or the smaller area set by
+  `Host::setTooltipArea`. Touch gestures use their own timing.
 - Hold a finger or the left mouse button still for 600 ms, or press F1 on the
   focused control, to pin the explanation. The release performs no action.
 - When the description would take more than half the available height, the

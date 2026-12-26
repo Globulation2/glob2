@@ -8642,3 +8642,17 @@ MCP сървър
 Сравнете скоростта на плуване и бягане
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Рифтовата земя се нуждае от карта с по-къса страна поне 256 полета.
+[settings Tooltips]
+Подсказки
+[settings Normal]
+Нормално (1,2 сек.)
+[settings Delayed]
+Със забавяне (2,5 сек.)
+[settings Manual only]
+Само ръчно
+[library Hold click for more info]
+Задръжте бутона на мишката за подробности
+[help setting display.tooltips summary]
+Изберете кога да се показва помощта
+[help setting display.tooltips details]
+Задръжте бутона на мишката за подробности (F1)

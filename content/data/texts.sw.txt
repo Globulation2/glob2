@@ -8642,3 +8642,17 @@ Viumbe vya kuishi chini kwa uwiano wa kasi unaokadiriwa. 'Kuogelea mara 2' inama
 Linganisha kasi ya kuogelea na kukimbia
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Nchi ya Bonde la Ufa inahitaji ramani yenye upande mfupi wa angalau vigae 256.
+[settings Tooltips]
+Vidokezo
+[settings Normal]
+Kawaida (sek 1.2)
+[settings Delayed]
+Kwa kuchelewa (sek 2.5)
+[settings Manual only]
+Kwa ombi tu
+[library Hold click for more info]
+Shikilia kitufe cha kipanya kwa maelezo zaidi
+[help setting display.tooltips summary]
+Chagua wakati wa kuonyesha msaada
+[help setting display.tooltips details]
+Shikilia kitufe cha kipanya kwa maelezo zaidi (F1)

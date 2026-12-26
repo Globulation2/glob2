@@ -8642,3 +8642,17 @@ Discord відкрито. Ви можете повернутися до гри �
 Порівняйте швидкість плавання та бігу
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Рифтовому краю потрібна карта з коротшою стороною щонайменше 256 клітинок.
+[settings Tooltips]
+Підказки
+[settings Normal]
+Звичайно (1,2 с)
+[settings Delayed]
+Із затримкою (2,5 с)
+[settings Manual only]
+Лише вручну
+[library Hold click for more info]
+Утримуйте кнопку миші для подробиць
+[help setting display.tooltips summary]
+Виберіть, коли показувати підказки
+[help setting display.tooltips details]
+Утримуйте кнопку миші для подробиць (F1)

@@ -8642,3 +8642,17 @@ Levende bakkeenheter etter omtrentlig hastighetsforhold. «Svøm 2x» betyr å s
 Sammenlign svømme- og løpehastigheter
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Riftlandet trenger et kart med minst 256 ruter på den korteste siden.
+[settings Tooltips]
+Verktøytips
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Forsinket (2,5 s)
+[settings Manual only]
+Kun manuelt
+[library Hold click for more info]
+Hold museknappen inne for mer info
+[help setting display.tooltips summary]
+Velg når hjelpen vises
+[help setting display.tooltips details]
+Hold museknappen inne for mer info (F1)

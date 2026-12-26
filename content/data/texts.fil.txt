@@ -8642,3 +8642,17 @@ Mga yunit ng buhay na lupa ayon sa tinatayang ratio ng bilis. Ang 'Lumangoy ng 2
 Paghambingin ang bilis ng paglangoy at pagtakbo
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Kailangan ng Lupain ng Bitak ng mapang hindi bababa sa 256 tile ang mas maikling gilid.
+[settings Tooltips]
+Mga tooltip
+[settings Normal]
+Karaniwan (1.2 s)
+[settings Delayed]
+May antala (2.5 s)
+[settings Manual only]
+Manwal lang
+[library Hold click for more info]
+Pindutin nang matagal ang mouse para sa detalye
+[help setting display.tooltips summary]
+Piliin kung kailan lalabas ang tulong
+[help setting display.tooltips details]
+Pindutin nang matagal ang mouse para sa detalye (F1)

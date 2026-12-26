@@ -8,7 +8,7 @@
 namespace GAGGUI::ui
 {
 Rect paintTooltip(Canvas &canvas, const Theme &theme, const Presentation &presentation,
-				  Rect area, Rect anchor, const Tooltip &tip, bool detailed, int page)
+				  Rect area, Rect anchor, const Tooltip &tip, bool detailed, int page, bool showHoldHint)
 {
 	if (area.empty() || tip.summary.empty()) return {};
 	const auto m = resolveMetrics(theme, presentation);
@@ -37,8 +37,11 @@ Rect paintTooltip(Canvas &canvas, const Theme &theme, const Presentation &presen
 	if (count <= 0) return {};
 	const auto label = more && theme.moreInfo ? theme.moreInfo() : "More info";
 	const int titleWidth = showTitle ? font.width(role, tip.summary) : 0;
-	const int w = std::min(width, std::max({titleWidth, text.width, more ? font.width(role, label) + 2 * pad : 0})) + 2 * pad;
-	const int h = std::min(area.h, (count + int(showTitle)) * step - m.lineGap + 2 * pad + (more ? footer : 0));
+	const auto hint = showHoldHint && !detailed && presentation.hover && theme.holdHint &&
+					  !tip.details.empty() && tip.details != tip.summary ? wrap(theme.holdHint()) : decltype(text){};
+	const bool showHint = !hint.lines.empty() && text.height + m.lineGap + hint.height <= available;
+	const int w = std::min(width, std::max({titleWidth, text.width, showHint ? hint.width : 0, more ? font.width(role, label) + 2 * pad : 0})) + 2 * pad;
+	const int h = std::min(area.h, (count + int(showTitle) + (showHint ? int(hint.lines.size()) : 0)) * step - m.lineGap + 2 * pad + (more ? footer : 0));
 	const int x = std::clamp(anchor.x, area.x, area.right() - w);
 	const int below = anchor.bottom() + m.halfGap;
 	const int y = std::clamp(below + h <= area.bottom() ? below : anchor.y - h - m.halfGap,
@@ -60,6 +63,16 @@ Rect paintTooltip(Canvas &canvas, const Theme &theme, const Presentation &presen
 		const auto &line = text.lines[start + i];
 		const int left = rightToLeftParagraph(line) ? box.right() - pad - font.width(role, line) : x + pad;
 		canvas.text({left, y + pad + step * (i + int(showTitle))}, role, line, palette.ink);
+	}
+	if (showHint)
+	{
+		int top = y + pad + count * step;
+		for (const auto &line : hint.lines)
+		{
+			const int left = rightToLeftParagraph(line) ? box.right() - pad - font.width(role, line) : x + pad;
+			canvas.text({left, top}, role, line, palette.muted);
+			top += step;
+		}
 	}
 	Rect action{};
 	if (more)

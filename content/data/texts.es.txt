@@ -8642,3 +8642,17 @@ Unidades terrestres vivientes según su relación de velocidad aproximada. «Nad
 Compara las velocidades de natación y carrera.
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 La Tierra del Rift necesita un mapa de al menos 256 casillas en su lado más corto.
+[settings Tooltips]
+Información emergente
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Con retraso (2,5 s)
+[settings Manual only]
+Solo manual
+[library Hold click for more info]
+Mantén pulsado el botón del ratón para ver más
+[help setting display.tooltips summary]
+Elige cuándo mostrar la ayuda
+[help setting display.tooltips details]
+Mantén pulsado el botón del ratón para ver más (F1)

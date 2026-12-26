@@ -8642,3 +8642,17 @@ MCP クライアントがゲームへの接続に使うポートを選びます�
 水泳とランニングの速度を比較する
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 地溝の国には短い辺が256マス以上のマップが必要です。
+[settings Tooltips]
+ツールチップ
+[settings Normal]
+通常（1.2秒）
+[settings Delayed]
+遅め（2.5秒）
+[settings Manual only]
+手動のみ
+[library Hold click for more info]
+左クリック長押しで詳細を表示
+[help setting display.tooltips summary]
+ヘルプを表示するタイミングを選択
+[help setting display.tooltips details]
+左クリック長押しで詳細を表示 (F1)

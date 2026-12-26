@@ -8642,3 +8642,17 @@ Unitats terrestres vives per relació de velocitat aproximada. "Nedar 2x" signif
 Comparar les velocitats de natació i carrera
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 La Terra del Rift necessita un mapa d'almenys 256 caselles al costat més curt.
+[settings Tooltips]
+Indicadors de funció
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Amb retard (2,5 s)
+[settings Manual only]
+Només manual
+[library Hold click for more info]
+Mantén premut el botó del ratolí per saber-ne més
+[help setting display.tooltips summary]
+Tria quan es mostra l’ajuda
+[help setting display.tooltips details]
+Mantén premut el botó del ratolí per saber-ne més (F1)

@@ -1130,7 +1130,8 @@ void Host::paint(Canvas &canvas, Uint32 tick)
 	Node *tip = nullptr;
 	// No tooltip while content is dragged, coasting or springing back: the
 	// target moves under a still pointer, and the delay restarts once it settles.
-	if (!tooltipOpen() && !popup && holdKey.empty() && pressedKey.empty() && !scrolling)
+	const unsigned delay = current.hover ? themeValue.tooltipDelayMs : 600;
+	if (delay && !tooltipOpen() && !popup && holdKey.empty() && pressedKey.empty() && !scrolling)
 	{
 		if (keyboardFocus)
 			tip = focusedNode();
@@ -1149,8 +1150,9 @@ void Host::paint(Canvas &canvas, Uint32 tick)
 	const Rect area = tooltipArea.empty() ? current.safe : tooltipArea.intersect(current.safe);
 	if (tooltipOpen())
 		moreButton = paintTooltip(canvas, themeValue, current, current.safe, tipAnchor, pinned, true, tipPage);
-	else if (!candidate.empty() && candidate != tooltipSuppressedKey && Uint32(tick - tooltipSince) >= 600)
-		paintTooltip(canvas, themeValue, current, area, visibleRect(*tip), helpFor(*tip), false, 0);
+	else if (!candidate.empty() && candidate != tooltipSuppressedKey && Uint32(tick - tooltipSince) >= delay)
+		paintTooltip(canvas, themeValue, current, area, visibleRect(*tip), helpFor(*tip), false, 0,
+					 !keyboardFocus && !tip->capturesPointer(hover));
 	if (debugOverlay)
 		tree->visit(
 			[&](Node &node)

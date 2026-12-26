@@ -8642,3 +8642,17 @@ Unidades terrestres com velocidade aproximada. 'Nadar 2x' significa nadar duas v
 Compare as velocidades de natação e corrida
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 A Terra do Rifte precisa de um mapa com pelo menos 256 casas no lado menor.
+[settings Tooltips]
+Dicas
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Com atraso (2,5 s)
+[settings Manual only]
+Só manual
+[library Hold click for more info]
+Mantenha o botão do mouse pressionado para saber mais
+[help setting display.tooltips summary]
+Escolha quando mostrar a ajuda
+[help setting display.tooltips details]
+Mantenha o botão do mouse pressionado para saber mais (F1)

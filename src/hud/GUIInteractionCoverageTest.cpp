@@ -1830,7 +1830,7 @@ TEST_CASE("desktop statistics list stays inside its viewport and on the right me
         // Paint twice, longer apart than the tooltip delay, as a pointer
         // resting over the moving list would see it.
         capture(std::string("statistics-gesture-") + std::to_string(step) + "a");
-        SDL_Delay(650);
+        SDL_Delay(host.theme().tooltipDelayMs + 50);
         const auto frame = capture(std::string("statistics-gesture-") + std::to_string(step));
         CHECK(region(frame, above) == restAbove);
         CHECK(region(frame, below) == restBelow);
@@ -1872,7 +1872,7 @@ TEST_CASE("desktop statistics list stays inside its viewport and on the right me
     motion.motion.x = float(target.center().x); motion.motion.y = float(target.center().y);
     gui.processEvent(&motion);
     const auto hovered = capture("statistics-hover");
-    SDL_Delay(700);
+    SDL_Delay(host.theme().tooltipDelayMs + 50);
     const auto described = capture("statistics-tooltip");
     CHECK(region(described, root) != region(hovered, root));
     CHECK(region(described, beside) == restBeside);

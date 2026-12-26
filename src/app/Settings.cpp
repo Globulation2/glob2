@@ -282,6 +282,8 @@ void Settings::load(std::string filename)
                 GAGCore::RendererBackend::Auto;
 #endif
 		READ_PARSED_INT(uiScale);
+		READ_PARSED_INT(tooltipDelayMs);
+		if (tooltipDelayMs != 0 && tooltipDelayMs != 2500) tooltipDelayMs = 1200;
         if (const auto value = parsed.find("targetRenderFps"); value != parsed.end())
         {
             int fps = -1;
@@ -500,6 +502,7 @@ bool Settings::save(std::string filename)
 		Utilities::streamprintf(stream, "screenFlags=%d\n", screenFlags);
         Utilities::streamprintf(stream, "rendererBackend=%s\n", std::string(GAGCore::rendererBackendName(rendererBackend)).c_str());
 		Utilities::streamprintf(stream, "uiScale=%d\n", uiScale);
+		Utilities::streamprintf(stream, "tooltipDelayMs=%d\n", tooltipDelayMs);
         Utilities::streamprintf(stream, "interfacePresentation=%s\n", interfacePresentation.c_str());
         Utilities::streamprintf(stream, "mcpEnabled=%d\nmcpPort=%d\n", int(mcpEnabled), mcpPort);
         Utilities::streamprintf(stream, "menuTheme=%s\n", menuTheme.c_str());

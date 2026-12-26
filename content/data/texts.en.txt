@@ -8642,3 +8642,17 @@ Living ground units by approximate speed ratio. 'Swim 2x' means swimming twice a
 Compare swimming and running speeds
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Rift Country needs a map at least 256 tiles on its shorter side.
+[settings Tooltips]
+Tooltips
+[settings Normal]
+Normal (1.2 s)
+[settings Delayed]
+Delayed (2.5 s)
+[settings Manual only]
+Manual only
+[library Hold click for more info]
+Hold click for more info
+[help setting display.tooltips summary]
+Choose when help appears
+[help setting display.tooltips details]
+Hold click for more info (F1)

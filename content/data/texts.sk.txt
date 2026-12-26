@@ -8642,3 +8642,17 @@ Lokalizujte straty vo vzťahu ku každej kolónii
 Porovnajte rýchlosť plávania a behu
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Riftová krajina potrebuje mapu s kratšou stranou aspoň 256 polí.
+[settings Tooltips]
+Popisy
+[settings Normal]
+Normálne (1,2 s)
+[settings Delayed]
+Oneskorene (2,5 s)
+[settings Manual only]
+Iba ručne
+[library Hold click for more info]
+Podržaním tlačidla myši zobrazíte podrobnosti
+[help setting display.tooltips summary]
+Vyberte, kedy zobraziť pomoc
+[help setting display.tooltips details]
+Podržaním tlačidla myši zobrazíte podrobnosti (F1)

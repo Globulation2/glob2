@@ -8642,3 +8642,17 @@ AI สำหรับ​ทุก​อาณานิคม​ที่​ค�
 เปรียบเทียบ​ความเร็ว​ใน​การ​ว่ายน้ำ​และ​การ​วิ่ง
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 ดินแดน​รอยแยก​ต้อง​ใช้​แผนที่​ที่​ด้าน​สั้น​ยาว​อย่าง​น้อย 256 ช่อง
+[settings Tooltips]
+คำแนะนำเครื่องมือ
+[settings Normal]
+ปกติ (1.2 วินาที)
+[settings Delayed]
+หน่วงเวลา (2.5 วินาที)
+[settings Manual only]
+กำหนดเองเท่านั้น
+[library Hold click for more info]
+คลิกค้างไว้เพื่อดูข้อมูลเพิ่มเติม
+[help setting display.tooltips summary]
+เลือกเวลาที่จะแสดงความช่วยเหลือ
+[help setting display.tooltips details]
+คลิกค้างไว้เพื่อดูข้อมูลเพิ่มเติม (F1)

@@ -8642,3 +8642,17 @@ MCP सर्व्हरशी जोडणी करण्यास परव�
 पोहण्याच्या आणि धावण्याच्या वेगांची तुलना करा
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 भेगांच्या प्रदेशासाठी नकाशाची लहान बाजू किमान २५६ चौकटी असावी.
+[settings Tooltips]
+साधन सूचना
+[settings Normal]
+सामान्य (१.२ सेकंद)
+[settings Delayed]
+उशिरा (२.५ सेकंद)
+[settings Manual only]
+फक्त स्वतःहून
+[library Hold click for more info]
+अधिक माहितीसाठी माउसचे बटण दाबून ठेवा
+[help setting display.tooltips summary]
+मदत कधी दाखवायची ते निवडा
+[help setting display.tooltips details]
+अधिक माहितीसाठी माउसचे बटण दाबून ठेवा (F1)

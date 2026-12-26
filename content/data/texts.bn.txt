@@ -8642,3 +8642,17 @@ MCP সার্ভারে সংযোগের অনুমতি দিন
 সাঁতার এবং দৌড়ের গতি তুলনা করুন
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 ফাটলের দেশের জন্য মানচিত্রের ছোট দিকটি অন্তত ২৫৬ ঘর হতে হবে।
+[settings Tooltips]
+টুলটিপ
+[settings Normal]
+স্বাভাবিক (১.২ সেকেন্ড)
+[settings Delayed]
+দেরিতে (২.৫ সেকেন্ড)
+[settings Manual only]
+শুধু ম্যানুয়াল
+[library Hold click for more info]
+আরও জানতে মাউসের বোতাম চেপে রাখুন
+[help setting display.tooltips summary]
+কখন সহায়তা দেখাবে তা বেছে নিন
+[help setting display.tooltips details]
+আরও জানতে মাউসের বোতাম চেপে রাখুন (F1)

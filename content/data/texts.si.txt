@@ -8642,3 +8642,17 @@ Poiščite izgube glede na vsako kolonijo
 Primerjajte hitrost plavanja in teka
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Riftna dežela potrebuje zemljevid s krajšo stranico vsaj 256 polj.
+[settings Tooltips]
+Orodni namigi
+[settings Normal]
+Običajno (1,2 s)
+[settings Delayed]
+Z zamikom (2,5 s)
+[settings Manual only]
+Samo ročno
+[library Hold click for more info]
+Za podrobnosti pridržite miškino tipko
+[help setting display.tooltips summary]
+Izberite, kdaj naj se prikaže pomoč
+[help setting display.tooltips details]
+Za podrobnosti pridržite miškino tipko (F1)

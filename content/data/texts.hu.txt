@@ -8642,3 +8642,17 @@ Az egyes kolóniákhoz viszonyított veszteségek meghatározása
 Hasonlítsa össze az úszás és a futás sebességét
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 A Hasadékvidékhez olyan térkép kell, amelynek rövidebb oldala legalább 256 mező.
+[settings Tooltips]
+Eszköztippek
+[settings Normal]
+Normál (1,2 mp)
+[settings Delayed]
+Késleltetett (2,5 mp)
+[settings Manual only]
+Csak kézzel
+[library Hold click for more info]
+A részletekhez tartsa lenyomva az egérgombot
+[help setting display.tooltips summary]
+Válassza ki, mikor jelenjen meg a súgó
+[help setting display.tooltips details]
+A részletekhez tartsa lenyomva az egérgombot (F1)

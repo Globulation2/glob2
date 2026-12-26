@@ -8642,3 +8642,17 @@ Unités terrestres vivantes selon un rapport de vitesse approximatif. « Nager 
 Comparer les vitesses de nage et de course à pied
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Le Pays du rift nécessite une carte d'au moins 256 cases sur son côté le plus court.
+[settings Tooltips]
+Infobulles
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Retardé (2,5 s)
+[settings Manual only]
+Manuel uniquement
+[library Hold click for more info]
+Maintenez le clic pour en savoir plus
+[help setting display.tooltips summary]
+Choisissez quand afficher l’aide
+[help setting display.tooltips details]
+Maintenez le clic pour en savoir plus (F1)

@@ -8642,3 +8642,17 @@ Lebende Einheiten werden anhand des ungefähren Geschwindigkeitsverhältnisses b
 Vergleiche Schwimm- und Laufgeschwindigkeiten
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Das Riftland braucht eine Karte mit mindestens 256 Feldern an der kürzeren Seite.
+[settings Tooltips]
+Kurzinfos
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Verzögert (2,5 s)
+[settings Manual only]
+Nur manuell
+[library Hold click for more info]
+Für mehr Infos Maustaste gedrückt halten
+[help setting display.tooltips summary]
+Wann soll die Hilfe erscheinen?
+[help setting display.tooltips details]
+Für mehr Infos Maustaste gedrückt halten (F1)

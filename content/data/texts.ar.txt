@@ -8642,3 +8642,17 @@ GL فقط
 قارن بين سرعات السباحة والجري
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 تحتاج بلاد الصدع إلى خريطة لا يقل ضلعها الأقصر عن 256 مربعًا.
+[settings Tooltips]
+تلميحات الأدوات
+[settings Normal]
+عادي (١٫٢ ث)
+[settings Delayed]
+متأخر (٢٫٥ ث)
+[settings Manual only]
+يدوي فقط
+[library Hold click for more info]
+اضغط باستمرار على زر الفأرة لمزيد من المعلومات
+[help setting display.tooltips summary]
+اختر متى تظهر المساعدة
+[help setting display.tooltips details]
+اضغط باستمرار على زر الفأرة لمزيد من المعلومات (F1)

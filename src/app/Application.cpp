@@ -176,7 +176,7 @@ namespace
 // Themes are read once every data directory is known (after argument parsing).
 std::unique_ptr<FrontendTheme> themedFrontend()
 {
-	Glob2UI::applyThemes(globalContainer->settings.menuTheme, globalContainer->settings.gameTheme);
+	Glob2UI::applyThemes(globalContainer->settings.menuTheme, globalContainer->settings.gameTheme, globalContainer->settings.tooltipDelayMs);
 	return std::make_unique<FrontendTheme>();
 }
 } // namespace

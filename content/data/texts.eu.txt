@@ -8642,3 +8642,17 @@ Lurreko unitate bizidunak abiadura-erlazio gutxi gorabeherakoaren arabera. 'Iger
 Konparatu igeriketa eta korrika abiadurak
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Rift Lurraldeak alde laburrenean gutxienez 256 lauki dituen mapa behar du.
+[settings Tooltips]
+Argibideak
+[settings Normal]
+Arrunta (1,2 s)
+[settings Delayed]
+Atzeratua (2,5 s)
+[settings Manual only]
+Eskuz soilik
+[library Hold click for more info]
+Mantendu saguaren botoia sakatuta gehiago jakiteko
+[help setting display.tooltips summary]
+Aukeratu noiz erakutsi laguntza
+[help setting display.tooltips details]
+Mantendu saguaren botoia sakatuta gehiago jakiteko (F1)

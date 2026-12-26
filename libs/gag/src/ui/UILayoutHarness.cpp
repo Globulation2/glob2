@@ -234,8 +234,8 @@ void checkIconsAndTooltips()
 		tip.host.paint(canvas, tick);
 		return canvas;
 	};
-	require(draw(100).texts.empty() && draw(699).texts.empty(), "tooltip waits 600ms");
-	auto shown = draw(700);
+	require(draw(100).texts.empty() && draw(1299).texts.empty(), "tooltip waits 1200ms");
+	auto shown = draw(1300);
 	require(shown.texts.size() == 1 && shown.texts[0].second == "Settings",
 			"keyboard focus shows translated tooltip");
 	require(shown.texts[0].first.x >= 0 && shown.texts[0].first.y >= 0 &&
@@ -251,28 +251,28 @@ void checkIconsAndTooltips()
 	motion.motion.y = 15;
 	tip.host.event(motion);
 	require(draw(1500).texts.empty(), "hover starts a new timer");
-	require(draw(2100).texts.size() == 1, "pointer hover shows tooltip");
+	require(draw(2700).texts.size() == 1, "pointer hover shows tooltip");
 	SDL_Event press{};
 	press.type = SDL_EVENT_MOUSE_BUTTON_DOWN;
 	press.button.button = SDL_BUTTON_LEFT;
 	press.button.x = 15;
 	press.button.y = 15;
 	tip.host.event(press);
-	draw(2101);
+	draw(2701);
 	press.type = SDL_EVENT_MOUSE_BUTTON_UP;
 	tip.host.event(press);
-	require(draw(2800).texts.empty(), "pointer activation hides tooltip even after pressed frame");
+	require(draw(4000).texts.empty(), "pointer activation hides tooltip even after pressed frame");
 	motion.motion.x = 99;
 	motion.motion.y = 79;
 	tip.host.event(motion);
-	require(draw(2200).texts.empty(), "pointer departure hides tooltip");
+	require(draw(4100).texts.empty(), "pointer departure hides tooltip");
 	tip.host.focus("tip", true);
-	draw(2300);
+	draw(4200);
 	PopupSpec popup;
 	popup.anchor = tip.host.bounds("tip");
 	popup.options = {"Choice"};
 	tip.host.openPopup(popup);
-	auto popupPaint = draw(3000);
+	auto popupPaint = draw(5500);
 	for (const auto &text : popupPaint.texts)
 		require(text.second != "Settings", "popup hides background tooltip");
 }
@@ -1414,6 +1414,41 @@ TEST_SUITE("UILayout")
 		passive.mouse(SDL_EVENT_MOUSE_BUTTON_DOWN, {10, 10});
 		passive.advance(600);
 		CHECK(passive.host.tooltipOpen());
+	}
+
+	TEST_CASE("desktop hover delay and manual help are independent")
+	{
+		Theme custom;
+		custom.tooltipDelayMs = 2500;
+		custom.holdHint = [] { return "Hold for details"; };
+		Host host(custom, [](const Presentation &) {
+			return button("run", "Run", [] {}, {.tooltip = "Start", .tooltipDetails = "Run the task"});
+		});
+		host.setMeasurer(&measurer);
+		host.setPresentation(Presentation::forSurface(320, 160));
+		host.layoutIfNeeded();
+		SDL_Event motion{};
+		motion.type = SDL_EVENT_MOUSE_MOTION;
+		motion.motion.x = motion.motion.y = 10;
+		host.event(motion);
+		auto lastText = [&](Uint32 tick) {
+			RecordingCanvas canvas({320, 160}, measurer);
+			host.paint(canvas, tick);
+			return canvas.texts.back().second;
+		};
+		CHECK(lastText(100) == "Run");
+		CHECK(lastText(2599) == "Run");
+		CHECK(lastText(2600) == "Hold for details");
+		CHECK(lastText(10000) == "Hold for details");
+		custom.tooltipDelayMs = 0;
+		CHECK(lastText(20000) == "Run");
+		host.focus("run", true);
+		CHECK(lastText(30000) == "Run");
+		SDL_Event key{};
+		key.type = SDL_EVENT_KEY_DOWN;
+		key.key.key = SDLK_F1;
+		host.event(key);
+		CHECK(lastText(30001) == "Run the task");
 	}
 
 	TEST_CASE("icons and tooltips")

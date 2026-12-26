@@ -8642,3 +8642,17 @@ Unit-unit darat yang hidup berdasarkan rasio kecepatan perkiraan. 'Berenang 2x' 
 Bandingkan kecepatan berenang dan berlari
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Negeri Retakan membutuhkan peta dengan sisi terpendek minimal 256 petak.
+[settings Tooltips]
+Kiat alat
+[settings Normal]
+Normal (1,2 dtk)
+[settings Delayed]
+Tertunda (2,5 dtk)
+[settings Manual only]
+Hanya manual
+[library Hold click for more info]
+Tahan tombol mouse untuk info lebih lanjut
+[help setting display.tooltips summary]
+Pilih kapan bantuan muncul
+[help setting display.tooltips details]
+Tahan tombol mouse untuk info lebih lanjut (F1)

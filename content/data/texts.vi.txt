@@ -8642,3 +8642,17 @@ Các đơn vị di chuyển trên mặt đất được xác định bằng tỷ
 So sánh tốc độ bơi và tốc độ chạy
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Xứ khe nứt cần bản đồ có cạnh ngắn ít nhất 256 ô.
+[settings Tooltips]
+Chú giải
+[settings Normal]
+Bình thường (1,2 giây)
+[settings Delayed]
+Chậm (2,5 giây)
+[settings Manual only]
+Chỉ thủ công
+[library Hold click for more info]
+Nhấn giữ nút chuột để xem thêm
+[help setting display.tooltips summary]
+Chọn thời điểm hiện trợ giúp
+[help setting display.tooltips details]
+Nhấn giữ nút chuột để xem thêm (F1)

@@ -8642,3 +8642,17 @@ MCP सर्वर से कनेक्शन की अनुमति द�
 तैराकी और दौड़ने की गति की तुलना करें
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 दरारों के देश के लिए नक्शे की छोटी भुजा कम से कम 256 खाने होनी चाहिए।
+[settings Tooltips]
+टूलटिप
+[settings Normal]
+सामान्य (1.2 सेकंड)
+[settings Delayed]
+देर से (2.5 सेकंड)
+[settings Manual only]
+केवल मैन्युअल
+[library Hold click for more info]
+अधिक जानकारी के लिए माउस बटन दबाए रखें
+[help setting display.tooltips summary]
+चुनें कि सहायता कब दिखे
+[help setting display.tooltips details]
+अधिक जानकारी के लिए माउस बटन दबाए रखें (F1)

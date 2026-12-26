@@ -8642,3 +8642,17 @@ AI
 比较游泳和跑步的速度
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 裂谷之地需要短边至少 256 格的地图。
+[settings Tooltips]
+工具提示
+[settings Normal]
+正常（1.2 秒）
+[settings Delayed]
+延迟（2.5 秒）
+[settings Manual only]
+仅手动
+[library Hold click for more info]
+按住鼠标左键查看更多信息
+[help setting display.tooltips summary]
+选择何时显示帮助
+[help setting display.tooltips details]
+按住鼠标左键查看更多信息 (F1)

@@ -8642,3 +8642,17 @@ Escape اس کلید کو تفویض کریں جس میں آپ فی الحال �
 تیراکی اور دوڑنے کی رفتار کا موازنہ کریں۔
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 دراڑوں کے دیس کے لیے ایسا نقشہ چاہیے جس کا چھوٹا ضلع کم از کم 256 خانے ہو۔
+[settings Tooltips]
+اشارے
+[settings Normal]
+عام (۱٫۲ سیکنڈ)
+[settings Delayed]
+تاخیر سے (۲٫۵ سیکنڈ)
+[settings Manual only]
+صرف دستی
+[library Hold click for more info]
+مزید معلومات کے لیے ماؤس کا بٹن دبائے رکھیں
+[help setting display.tooltips summary]
+مدد دکھانے کا وقت منتخب کریں
+[help setting display.tooltips details]
+مزید معلومات کے لیے ماؤس کا بٹن دبائے رکھیں (F1)

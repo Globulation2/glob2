@@ -52,7 +52,7 @@ double contrastRatio(const GAGCore::Color &a, const GAGCore::Color &b);
 
 // Puts the named themes into the menu and in-game slots that every screen,
 // dialog and HUD reads from, falling back to the defaults for unknown ids.
-void applyThemes(const std::string &menuId, const std::string &gameId);
+void applyThemes(const std::string &menuId, const std::string &gameId, unsigned tooltipDelayMs = 1200);
 // The live menu and in-game themes (frontendTheme() and inGameTheme() alias them).
 const GAGGUI::ui::Theme &menuTheme();
 const GAGGUI::ui::Theme &gameTheme();

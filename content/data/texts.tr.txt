@@ -8642,3 +8642,17 @@ Yaklaşık hız oranına göre karada yaşayan birimler. '2x yüz' ifadesi, koş
 Yüzme ve koşu hızlarını karşılaştırın.
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Rift Ülkesi, kısa kenarı en az 256 kare olan bir harita gerektirir.
+[settings Tooltips]
+Araç ipuçları
+[settings Normal]
+Normal (1,2 sn)
+[settings Delayed]
+Gecikmeli (2,5 sn)
+[settings Manual only]
+Yalnızca elle
+[library Hold click for more info]
+Ayrıntılar için fare düğmesini basılı tutun
+[help setting display.tooltips summary]
+Yardımın ne zaman görüneceğini seçin
+[help setting display.tooltips details]
+Ayrıntılar için fare düğmesini basılı tutun (F1)

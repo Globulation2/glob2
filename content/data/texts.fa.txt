@@ -8642,3 +8642,17 @@ Discord باز شد. هر زمان بخواهید می‌توانید به با�
 مقایسه سرعت شنا و دویدن
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 سرزمین کافت به نقشه‌ای نیاز دارد که ضلع کوتاه‌ترش دست‌کم ۲۵۶ خانه باشد.
+[settings Tooltips]
+راهنماها
+[settings Normal]
+عادی (۱٫۲ ثانیه)
+[settings Delayed]
+با تأخیر (۲٫۵ ثانیه)
+[settings Manual only]
+فقط دستی
+[library Hold click for more info]
+برای جزئیات دکمهٔ ماوس را نگه دارید
+[help setting display.tooltips summary]
+زمان نمایش راهنما را انتخاب کنید
+[help setting display.tooltips details]
+برای جزئیات دکمهٔ ماوس را نگه دارید (F1)

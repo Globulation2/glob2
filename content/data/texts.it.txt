@@ -8642,3 +8642,17 @@ Unità terrestri viventi in base al rapporto di velocità approssimativo. "Nuota
 Confronta la velocità nel nuoto e nella corsa.
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 La Terra del Rift richiede una mappa di almeno 256 caselle sul lato più corto.
+[settings Tooltips]
+Suggerimenti
+[settings Normal]
+Normale (1,2 s)
+[settings Delayed]
+Ritardato (2,5 s)
+[settings Manual only]
+Solo manuale
+[library Hold click for more info]
+Tieni premuto il tasto del mouse per i dettagli
+[help setting display.tooltips summary]
+Scegli quando mostrare l’aiuto
+[help setting display.tooltips details]
+Tieni premuto il tasto del mouse per i dettagli (F1)

@@ -8642,3 +8642,17 @@ Elävät maayksiköt likimääräisen nopeussuhteen mukaan. 'Uinti 2x' tarkoitta
 Vertaa uinti- ja juoksunopeuksia
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Repeämämaa tarvitsee kartan, jonka lyhyempi sivu on vähintään 256 ruutua.
+[settings Tooltips]
+Työkaluvihjeet
+[settings Normal]
+Normaali (1,2 s)
+[settings Delayed]
+Viivästetty (2,5 s)
+[settings Manual only]
+Vain pyydettäessä
+[library Hold click for more info]
+Saat lisätietoja pitämällä hiiren painiketta pohjassa
+[help setting display.tooltips summary]
+Valitse milloin ohje näytetään
+[help setting display.tooltips details]
+Saat lisätietoja pitämällä hiiren painiketta pohjassa (F1)

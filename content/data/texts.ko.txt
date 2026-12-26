@@ -8642,3 +8642,17 @@ MCP 클라이언트가 게임에 연결할 때 사용할 포트를 선택하세�
 수영 속도와 달리기 속도를 비교해 보세요.
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 열곡의 땅에는 짧은 변이 256칸 이상인 지도가 필요합니다.
+[settings Tooltips]
+도구 설명
+[settings Normal]
+보통(1.2초)
+[settings Delayed]
+느리게(2.5초)
+[settings Manual only]
+수동으로만
+[library Hold click for more info]
+마우스 왼쪽 버튼을 길게 누르면 자세한 정보가 표시됩니다
+[help setting display.tooltips summary]
+도움말을 표시할 시점 선택
+[help setting display.tooltips details]
+마우스 왼쪽 버튼을 길게 누르면 자세한 정보가 표시됩니다 (F1)

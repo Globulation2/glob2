@@ -472,7 +472,7 @@ const Theme &ThemeCatalog::resolve(std::string_view id, std::string_view fallbac
 	return list.front();
 }
 
-void applyThemes(const std::string &menuId, const std::string &gameId)
+void applyThemes(const std::string &menuId, const std::string &gameId, unsigned tooltipDelayMs)
 {
 	const auto &catalog = ThemeCatalog::shared();
 	const Theme &menu = catalog.resolve(menuId, ThemeCatalog::menuDefault);
@@ -482,6 +482,8 @@ void applyThemes(const std::string &menuId, const std::string &gameId)
 		++generation;
 	menuSlot() = menu;
 	gameSlot() = game;
+	menuSlot().tooltipDelayMs = gameSlot().tooltipDelayMs = tooltipDelayMs;
+	menuSlot().holdHint = gameSlot().holdHint = [] { return libraryText("Hold click for more info"); };
 	menuSlot().moreInfo = gameSlot().moreInfo = [] { return libraryText("More info"); };
 }
 

@@ -107,7 +107,7 @@ GlobalContainer::GlobalContainer(const char *profileName, const std::string& bui
 			return false;
 		},
 	});
-	Glob2UI::applyThemes(settings.menuTheme, settings.gameTheme);
+	Glob2UI::applyThemes(settings.menuTheme, settings.gameTheme, settings.tooltipDelayMs);
 
 	applyScrollTuning(settings, reducedMotion);
 	runNoX = false;

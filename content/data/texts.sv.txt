@@ -8642,3 +8642,17 @@ Levande markenheter med ungefärligt hastighetsförhållande. 'Simma 2x' betyder
 Jämför sim- och löphastigheter
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Riftlandet behöver en karta med minst 256 rutor på den kortare sidan.
+[settings Tooltips]
+Verktygstips
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Fördröjd (2,5 s)
+[settings Manual only]
+Endast manuellt
+[library Hold click for more info]
+Håll musknappen nedtryckt för mer info
+[help setting display.tooltips summary]
+Välj när hjälpen visas
+[help setting display.tooltips details]
+Håll musknappen nedtryckt för mer info (F1)

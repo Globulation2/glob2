@@ -8642,3 +8642,17 @@ Bewonende grondeenheden op basis van een geschatte snelheidsverhouding. 'Twee ke
 Vergelijk de zwem- en hardloopsnelheid.
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Het Riftland heeft een kaart nodig van minstens 256 vakjes aan de kortste zijde.
+[settings Tooltips]
+Knopinfo
+[settings Normal]
+Normaal (1,2 s)
+[settings Delayed]
+Vertraagd (2,5 s)
+[settings Manual only]
+Alleen handmatig
+[library Hold click for more info]
+Houd de muisknop ingedrukt voor meer info
+[help setting display.tooltips summary]
+Kies wanneer hulp verschijnt
+[help setting display.tooltips details]
+Houd de muisknop ingedrukt voor meer info (F1)

@@ -8642,3 +8642,17 @@ Unități terestre vii prin raport aproximativ de viteză. „Înoată 2x” în
 Compară vitezele de înot și de alergare
 [Rift Country needs a map at least 256 tiles on its shorter side.]
 Ținutul riftului are nevoie de o hartă cu latura mai scurtă de cel puțin 256 de pătrate.
+[settings Tooltips]
+Indicații
+[settings Normal]
+Normal (1,2 s)
+[settings Delayed]
+Întârziat (2,5 s)
+[settings Manual only]
+Doar manual
+[library Hold click for more info]
+Ține apăsat butonul mouse-ului pentru detalii
+[help setting display.tooltips summary]
+Alege când apare ajutorul
+[help setting display.tooltips details]
+Ține apăsat butonul mouse-ului pentru detalii (F1)
