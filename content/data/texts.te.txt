@@ -2776,6 +2776,8 @@ HP ≤ 25/50/75 %
 చెరువు నాచు
 [Starting towers]
 ప్రారంభ టవర్లు
+[Caravan trails]
+బిడారు దారులు
 [Starting school]
 ప్రారంభంలో పాఠశాల
 [Mesas]

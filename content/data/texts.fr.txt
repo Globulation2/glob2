@@ -2798,6 +2798,8 @@ Oasis cachée
 Algues de l'étang
 [Starting towers]
 Tourelles de départ
+[Caravan trails]
+Pistes caravanières
 [Starting school]
 École de départ
 [Mesas]

@@ -2798,6 +2798,8 @@ Ezkutuko oasia
 Urmaeleko algak
 [Starting towers]
 Hasierako dorreak
+[Caravan trails]
+Karabana-bideak
 [Starting school]
 Hasierako eskola
 [Mesas]

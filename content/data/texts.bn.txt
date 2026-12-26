@@ -2776,6 +2776,8 @@ HP ≤25/50/75%
 পুকুরের শৈবাল
 [Starting towers]
 প্রারম্ভিক টাওয়ার
+[Caravan trails]
+কাফেলার পথ
 [Starting school]
 শুরুতে বিদ্যালয়
 [Mesas]

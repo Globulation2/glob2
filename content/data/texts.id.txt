@@ -2798,6 +2798,8 @@ Oasis Tersembunyi
 Ganggang kolam
 [Starting towers]
 Menara awal
+[Caravan trails]
+Jalur kafilah
 [Starting school]
 Sekolah awal
 [Mesas]

@@ -2798,6 +2798,8 @@ Oásis oculto
 Algas da lagoa
 [Starting towers]
 Torres iniciais
+[Caravan trails]
+Trilhas de caravanas
 [Starting school]
 Escola inicial
 [Mesas]

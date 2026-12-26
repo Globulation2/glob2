@@ -2776,6 +2776,8 @@ Globulation 2 का कर्सर दिखाएँ।
 तालाब का शैवाल
 [Starting towers]
 शुरुआती मीनारें
+[Caravan trails]
+कारवाँ के रास्ते
 [Starting school]
 शुरुआती विद्यालय
 [Mesas]

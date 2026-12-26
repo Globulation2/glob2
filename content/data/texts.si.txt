@@ -2798,6 +2798,8 @@ Skrita oaza
 Alge v mlaki
 [Starting towers]
 Začetni stolpi
+[Caravan trails]
+තවලම් මාර්ග
 [Starting school]
 Začetna šola
 [Mesas]

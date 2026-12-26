@@ -2776,6 +2776,8 @@ HP ≤25/50/75%
 तलावातील शेवाळ
 [Starting towers]
 सुरुवातीचे मनोरे
+[Caravan trails]
+काफिल्याच्या वाटा
 [Starting school]
 सुरुवातीची शाळा
 [Mesas]

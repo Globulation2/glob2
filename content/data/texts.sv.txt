@@ -2798,6 +2798,8 @@ Dold oas
 Alger i dammen
 [Starting towers]
 Starttorn
+[Caravan trails]
+Karavanleder
 [Starting school]
 Startskola
 [Mesas]

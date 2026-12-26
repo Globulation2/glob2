@@ -2798,6 +2798,8 @@ Emoji
 Φύκια της λιμνούλας
 [Starting towers]
 Αρχικοί πύργοι
+[Caravan trails]
+Μονοπάτια καραβανιών
 [Starting school]
 Αρχικό σχολείο
 [Mesas]

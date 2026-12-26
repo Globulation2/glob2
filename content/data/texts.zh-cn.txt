@@ -2798,6 +2798,8 @@ OpenGL 在此版本中不可用。
 池塘海藻
 [Starting towers]
 初始塔
+[Caravan trails]
+商队小径
 [Starting school]
 初始学校
 [Mesas]

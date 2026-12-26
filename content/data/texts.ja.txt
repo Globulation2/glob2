@@ -2798,6 +2798,8 @@ Globulation 2のカーソルを表示します。
 池の藻
 [Starting towers]
 初期防衛塔
+[Caravan trails]
+隊商路
 [Starting school]
 初期の学校
 [Mesas]

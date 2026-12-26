@@ -1387,6 +1387,7 @@
 [Hidden Oasis]
 [Pond algae]
 [Starting towers]
+[Caravan trails]
 [Starting school]
 [Mesas]
 [Springs]

@@ -2798,6 +2798,8 @@ Oasis oculto
 Algas del estanque
 [Starting towers]
 Torres iniciales
+[Caravan trails]
+Senderos de caravanas
 [Starting school]
 Escuela inicial
 [Mesas]

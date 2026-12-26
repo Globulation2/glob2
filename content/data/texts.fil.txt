@@ -2800,6 +2800,8 @@ Nakatagong Oasis
 Lumot sa lawa
 [Starting towers]
 Mga panimulang tore
+[Caravan trails]
+Mga daanan ng karaban
 [Starting school]
 Panimulang paaralan
 [Mesas]

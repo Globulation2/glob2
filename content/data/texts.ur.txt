@@ -2776,6 +2776,8 @@ HP ≤25/50/75%
 تالاب کی کائی
 [Starting towers]
 ابتدائی مینار
+[Caravan trails]
+قافلوں کے راستے
 [Starting school]
 ابتدائی اسکول
 [Mesas]

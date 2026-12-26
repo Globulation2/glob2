@@ -304,6 +304,7 @@ struct GenerationBuildingType
 /// A placed building.
 struct GenerationBuilding
 {
+	bool hasClearShotTo(int x, int y) const;
 	Building *handle = nullptr;
 	int typeNum = -1;
 	int posX = 0, posY = 0;

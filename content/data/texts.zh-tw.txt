@@ -2798,6 +2798,8 @@ Emoji
 池塘海藻
 [Starting towers]
 初始塔
+[Caravan trails]
+商隊小徑
 [Starting school]
 初始學校
 [Mesas]

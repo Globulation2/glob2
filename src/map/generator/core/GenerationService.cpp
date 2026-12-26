@@ -474,6 +474,10 @@ void GenerationWorld::registerBuilding(int team, const GenerationBuilding &build
 {
 	game->teams[team]->addToStaticAbilitiesLists(building.handle);
 }
+bool GenerationBuilding::hasClearShotTo(int x, int y) const
+{
+	return handle && handle->hasClearShotTo(x, y);
+}
 void GenerationWorld::setBuildingBullets(const GenerationBuilding &building, int bullets)
 {
 	building.handle->bullets = bullets;

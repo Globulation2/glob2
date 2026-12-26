@@ -2776,6 +2776,8 @@ HP ≤25/50/75%
 Езерни водорасли
 [Starting towers]
 Стартови кули
+[Caravan trails]
+Кервански пътеки
 [Starting school]
 Начално училище
 [Mesas]
