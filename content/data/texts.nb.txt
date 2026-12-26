@@ -2776,6 +2776,8 @@ Skjult oase
 Dammens alger
 [Starting towers]
 Starttårn
+[Caravan trails]
+Karavanestier
 [Starting school]
 Skole ved start
 [Mesas]

@@ -2798,6 +2798,8 @@ Oasi nascosta
 Alghe dello stagno
 [Starting towers]
 Torri iniziali
+[Caravan trails]
+Piste carovaniere
 [Starting school]
 Scuola iniziale
 [Mesas]

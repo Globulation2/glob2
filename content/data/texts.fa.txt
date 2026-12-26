@@ -2798,6 +2798,8 @@ Emoji
 جلبک برکه
 [Starting towers]
 برج‌های آغازین
+[Caravan trails]
+مسیرهای کاروان
 [Starting school]
 مدرسهٔ آغازین
 [Mesas]

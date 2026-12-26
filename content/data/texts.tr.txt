@@ -2798,6 +2798,8 @@ Gizli Vaha
 Gölet yosunu
 [Starting towers]
 Başlangıç kuleleri
+[Caravan trails]
+Kervan yolları
 [Starting school]
 Başlangıç akademisi
 [Mesas]

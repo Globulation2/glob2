@@ -2800,6 +2800,8 @@ Oasis Tersembunyi
 Alga kolam
 [Starting towers]
 Menara permulaan
+[Caravan trails]
+Laluan kafilah
 [Starting school]
 Sekolah permulaan
 [Mesas]

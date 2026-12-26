@@ -2776,6 +2776,8 @@ Chemchemi iliyofichwa
 Mwani wa kidimbwi
 [Starting towers]
 Minara ya mwanzo
+[Caravan trails]
+Njia za misafara
 [Starting school]
 Shule ya mwanzo
 [Mesas]

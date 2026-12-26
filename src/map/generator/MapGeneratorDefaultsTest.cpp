@@ -1368,6 +1368,55 @@ TEST_SUITE("MapGeneratorDefaults")
         }
 #endif
     }
+	TEST_CASE("Hidden Oasis preserves the siege when ambient deposits are disabled")
+	{
+		DefaultsFixture fixture;
+		MapGeneratorDefaultsTest::globalsInit();
+		const auto &registry = GeneratorRegistry::builtins();
+		const auto &definition = registry.at(registry.idOf("hidden-oasis"));
+		for (int trails : {0, 1})
+		{
+			D request;
+			request.setMethodDefaults(definition.legacyId);
+			request.seed = 7;
+			request.wDec = request.hDec = 8;
+			request.nbTeams = 4;
+			request.options["caravan-trails"] = trails;
+			request.options["stone-amount"] = 0;
+			request.options["pond-algae"] = 48;
+			request.options["springs"] = 0;
+			Game world(nullptr);
+			const auto result = GenerationService().generate(world, request);
+			REQUIRE_MESSAGE(bool(result), result.diagnostic());
+
+			int stone = 0, algae = 0, paths = 0, cliffs = 0, windows = 0, loam = 0;
+			for (int y = 0; y < world.map.getH(); ++y)
+				for (int x = 0; x < world.map.getW(); ++x)
+				{
+					const auto terrain = world.map.vertexTerrainAt(x, y);
+					stone += world.map.getResource(x, y).type == STONE;
+					algae += world.map.getResource(x, y).type == ALGA;
+					paths += terrain == TRAIL;
+					cliffs += terrain == SANDSTONE_BENCHES;
+					windows += terrain == HOODOOS;
+					loam += terrain == LOAM;
+				}
+			CHECK(stone == 5 * request.nbTeams);
+			CHECK(algae == 48);
+			CHECK((paths > 0) == bool(trails));
+			CHECK(cliffs > 0);
+			CHECK(windows > 0);
+			CHECK(loam > 0);
+
+			// The range and walking rules stay identical, but a cliff blocks shots.
+			for (int y = 0; y < world.map.getH(); ++y)
+				for (int x = 0; x < world.map.getW(); ++x)
+					if (world.map.vertexTerrainAt(x, y) == HOODOOS)
+						world.map.setVertexTerrain(x, y, SANDSTONE_BENCHES);
+			GenerationContext probe(request);
+			CHECK(definition.validateWorld(world, probe).find("does not reach its pinch") != std::string::npos);
+		}
+	}
 	TEST_CASE("Shattered Coast stocks expansion clumps with resource controls")
 	{
 		DefaultsFixture fixture;

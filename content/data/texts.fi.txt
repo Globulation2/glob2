@@ -2798,6 +2798,8 @@ Kätketty keidas
 Lammen levät
 [Starting towers]
 Aloitustornit
+[Caravan trails]
+Karavaanipolut
 [Starting school]
 Aloituskoulu
 [Mesas]

@@ -2798,6 +2798,8 @@ Ukryta oaza
 Algi w stawie
 [Starting towers]
 Wieże startowe
+[Caravan trails]
+Szlaki karawan
 [Starting school]
 Szkoła startowa
 [Mesas]

@@ -2798,6 +2798,8 @@ Rejtett oázis
 A tavacska algái
 [Starting towers]
 Kezdő tornyok
+[Caravan trails]
+Karavánutak
 [Starting school]
 Kezdő iskola
 [Mesas]

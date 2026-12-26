@@ -2798,6 +2798,8 @@ Skrytá oáza
 Řasy v tůni
 [Starting towers]
 Počáteční věže
+[Caravan trails]
+Karavanní stezky
 [Starting school]
 Počáteční škola
 [Mesas]

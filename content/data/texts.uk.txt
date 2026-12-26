@@ -2798,6 +2798,8 @@ OpenGL недоступний у цій збірці.
 Водорості ставка
 [Starting towers]
 Початкові вежі
+[Caravan trails]
+Караванні стежки
 [Starting school]
 Стартова школа
 [Mesas]

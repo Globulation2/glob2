@@ -2798,6 +2798,8 @@ OpenGL غير متوفر في هذا الإصدار.
 طحالب البركة
 [Starting towers]
 أبراج أولية
+[Caravan trails]
+مسارات القوافل
 [Starting school]
 مدرسة أولية
 [Mesas]
