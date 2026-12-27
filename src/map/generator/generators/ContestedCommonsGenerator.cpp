@@ -86,6 +86,8 @@ constexpr int kMostPatches = 24, kFewestPatches = 7;
 // Deals of the patches' roles, each improved by this many swaps.
 constexpr int kDeals = 6, kSwaps = 1200;
 constexpr double kHomeCropsMost = 0.85;
+// Below kSmallHome, any more crowds the start, and the relief for that clears one home's crops and not another's.
+constexpr double kSmallHomeCropsMost = 0.5;
 // The worst placed colony may walk this many times the best placed one's way, and this much further.
 constexpr int kWalkRatio = 2, kWalkSlack = 12;
 constexpr double kGrainFill = 0.62, kCopseFill = 0.6, kOrchardShare = 0.075;
@@ -1380,10 +1382,11 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	const double area = kPi * L.homeRadius * L.homeRadius * std::clamp(L.homeRadius / 16, 0.5, 1.0);
 	const double woodRoom = o.ditches && L.homeRadius >= kDitchedHome ? copseRoom(o.homeCrops) * L.homeRadius + 1 : 0;
 	const int stone = plantHomePatch(map, L, 0.05, -0.72, STONE, std::max(2, int(area * 0.005)), woodRoom);
-	// Crops never take more than kHomeCropsMost of the ground that can hold them, shared as they were asked for.
+	// Crops never take more than this share of the ground that can hold them, divided as they were asked for.
+	const double most = L.homeRadius < kSmallHome ? kSmallHomeCropsMost : kHomeCropsMost;
 	const double ground = double(commonHomeTiles(map, L, L.homes, 0, 0, WHEAT, 0).size());
 	const double asked = area * (0.10 + 0.08) * o.homeCrops / 100;
-	const double eased = std::min(1.0, ground * kHomeCropsMost / std::max(1.0, asked)) * area * o.homeCrops / 100;
+	const double eased = std::min(1.0, ground * most / std::max(1.0, asked)) * area * o.homeCrops / 100;
 	const double crops = L.homeRadius >= kWantedHome ? eased : area * o.homeCrops / 100;
 	int wood = 0, wheat = 0;
 	const auto plantWheat = [&] { wheat = plantHomePatch(map, L, -0.55, -0.42, WHEAT, std::max(12, int(crops * 0.10)), woodRoom); };
