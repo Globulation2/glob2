@@ -7,11 +7,84 @@
 #include "LatticeNoise.h"
 #include "Points.h"
 #include <algorithm>
+#include <cmath>
 #include <cstdlib>
 #include <functional>
 #include <unordered_map>
 namespace MapGeneration
 {
+namespace
+{
+// One site a sector round the request's centre (WalkBandRequest::sectorLean), at the turn of the cut
+// whose closest pair walks farthest, stopping at the first that reaches `enough`. Empty when no turn
+// has an acceptable site in every sector.
+std::vector<int> sectorSites(const Torus &t, const std::vector<unsigned char> &candidates,
+							 const std::vector<unsigned char> &walkable, int teams, int enough,
+							 GenerationContext &context, const std::string &stream,
+							 const WalkBandRequest &request, const std::function<bool(int)> *prefer,
+							 const std::function<std::int64_t(int)> &yieldAt, std::int64_t yieldWanted)
+{
+	const int cx = t.remainderX(request.centre), cy = request.centre / t.w;
+	const double sector = 2 * kPi / teams;
+	std::vector<std::pair<double, int>> round;
+	for (int i = 0; i < t.size(); ++i)
+	{
+		::MapGeneration::generationCheckpoint();
+		if (candidates.at(i))
+			round.emplace_back(std::atan2(t.offsetY(cy, i / t.w), t.offsetX(cx, t.remainderX(i))) + kPi, i);
+	}
+	std::sort(round.begin(), round.end());
+	const double first = context.bounded(stream, 1000) / 1000.0 * sector;
+	std::vector<int> best;
+	int bestSpacing = -1;
+	for (int turn = 0; turn < request.turns; ++turn)
+	{
+		std::vector<int> sites;
+		for (int k = 0; k < teams && int(sites.size()) == k; ++k)
+		{
+			const double middle = std::fmod(first + sector * (k + double(turn) / request.turns), 2 * kPi);
+			std::vector<int> lane;
+			for (const double wrap : {-2 * kPi, 0.0, 2 * kPi})
+			{
+				const double low = middle + wrap - request.sectorLean * sector,
+							 high = middle + wrap + request.sectorLean * sector;
+				for (auto it = std::lower_bound(round.begin(), round.end(), std::make_pair(low, -1));
+					 it != round.end() && it->first <= high; ++it)
+					lane.push_back(it->second);
+			}
+			// Of the acceptable sites drawn, the one whose food comes nearest to what every colony is meant
+			// to have, so neighbours are fed alike.
+			int chosen = -1;
+			std::int64_t miss = INT64_MAX;
+			for (int attempt = 0; attempt < request.sectorTries && !lane.empty(); ++attempt)
+			{
+				const int site = lane[context.bounded(stream, std::uint32_t(lane.size()))];
+				if (prefer && !(*prefer)(site))
+					continue;
+				if (const std::int64_t off = std::abs(yieldAt(site) - yieldWanted); off < miss)
+				{
+					miss = off;
+					chosen = site;
+				}
+			}
+			if (chosen >= 0)
+				sites.push_back(chosen);
+		}
+		if (int(sites.size()) < teams)
+			continue;
+		const int spacing = closestWalk(t, sites, walkable);
+		if (spacing > bestSpacing)
+		{
+			bestSpacing = spacing;
+			best = sites;
+		}
+		if (bestSpacing >= enough)
+			break;
+	}
+	return best;
+}
+} // namespace
+
 WalkBandStarts spreadInWalkBand(const Torus &t, const std::vector<unsigned char> &roomy,
 								const std::vector<unsigned char> &walkable,
 								const std::vector<int> &toGoal, const std::vector<int> &swimToGoal,
@@ -140,8 +213,21 @@ WalkBandStarts spreadInWalkBand(const Torus &t, const std::vector<unsigned char>
 			for (const auto &preference : preferences)
 			{
 				::MapGeneration::generationCheckpoint();
-				const std::vector<int> sites = farthestSites(t, candidates, walkable, teams, context, stream,
-															 request.trials, preference.prefer);
+				std::vector<int> sites;
+				if (request.sectorLean > 0)
+				{
+					// The sectors weigh food themselves, so the hard band of yields has nothing to add.
+					if (preference.prefer == &evenlyFed)
+						continue;
+					sites = sectorSites(t, candidates, walkable, teams, wantedSpacing, context, stream, request,
+										preference.prefer, yieldAt, (yieldLow + yieldHigh) / 2);
+				}
+				// The last resort for a band with gaps in it (a narrow map holds only its two ends) or
+				// sectors that crowd neighbours: spread by walking distance, whatever the sectors.
+				const bool crowded = sites.empty() || closestWalk(t, sites, walkable) < request.leastSpacing;
+				if (request.sectorLean <= 0 || (crowded && preference.prefer == nullptr))
+					sites = farthestSites(t, candidates, walkable, teams, context, stream, request.trials,
+										  preference.prefer);
 				if (int(sites.size()) < teams)
 					continue;
 				const int spacing = closestWalk(t, sites, walkable);

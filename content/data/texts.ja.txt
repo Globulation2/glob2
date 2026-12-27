@@ -2784,20 +2784,28 @@ Globulation 2のカーソルを表示します。
 中央の採石場
 [Quarry size]
 採石場の大きさ
-[Sand bars]
-砂州
+[Quarry design]
+採石場の形
+[Open pit]
+露天掘り
+[Cutting]
+切り通し
+[Flooded pit]
+水没した採石場
 [Woodland]
 森林
 [Central Quarry needs at least two colonies.]
 中央の採石場には少なくとも2つのコロニーが必要です。
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 湖がこのマップに収まりません。湖を小さくするか、より大きなマップを使ってください。
-[A sand bar did not reach the island.]
-砂州が島まで届きませんでした。
+[A crossing did not reach the island.]
+通路が島に届きませんでした。
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 このマップにはそれだけのコロニーを置く場所がありません。より大きなマップを使うか、コロニーを減らしてください。
 [The island has no room for its quarry; use a bigger island.]
 島に採石場を置く場所がありません。島を大きくしてください。
+[The island has no room for its garden; use a bigger island.]
+島に畑を置く場所がありません。もっと大きな島にしてください。
 [Hidden Oasis]
 隠されたオアシス
 [Pond algae]

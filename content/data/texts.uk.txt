@@ -2784,20 +2784,28 @@ OpenGL недоступний у цій збірці.
 Центральна каменоломня
 [Quarry size]
 Розмір каменоломні
-[Sand bars]
-Піщані коси
+[Quarry design]
+Вигляд каменоломні
+[Open pit]
+Відкрита каменоломня
+[Cutting]
+Виїмка в скелі
+[Flooded pit]
+Затоплена каменоломня
 [Woodland]
 Ліси
 [Central Quarry needs at least two colonies.]
 Для центральної каменоломні потрібно щонайменше дві колонії.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Озеро не вміщується на цій карті; використайте менше озеро або більшу карту.
-[A sand bar did not reach the island.]
-Піщана коса не дійшла до острова.
+[A crossing did not reach the island.]
+Одна з переправ не досягла острова.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 На цій карті немає місця для такої кількості колоній; використайте більшу карту або менше колоній.
 [The island has no room for its quarry; use a bigger island.]
 На острові немає місця для каменоломні; використайте більший острів.
+[The island has no room for its garden; use a bigger island.]
+На острові немає місця для городу; візьміть більший острів.
 [Hidden Oasis]
 Прихована оаза
 [Pond algae]

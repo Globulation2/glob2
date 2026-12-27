@@ -2784,20 +2784,28 @@ OpenGL није доступан у овој верзији.
 Средишњи каменолом
 [Quarry size]
 Величина каменолома
-[Sand bars]
-Пешчани спрудови
+[Quarry design]
+Облик каменолома
+[Open pit]
+Отворени каменолом
+[Cutting]
+Усек
+[Flooded pit]
+Поплављени каменолом
 [Woodland]
 Шуме
 [Central Quarry needs at least two colonies.]
 Средишњем каменолому су потребне најмање две колоније.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Језеро не стаје на ову мапу; користите мање језеро или већу мапу.
-[A sand bar did not reach the island.]
-Пешчани спруд није стигао до острва.
+[A crossing did not reach the island.]
+Један прелаз није стигао до острва.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 На овој мапи нема места за толико колонија; користите већу мапу или мање колонија.
 [The island has no room for its quarry; use a bigger island.]
 На острву нема места за каменолом; користите веће острво.
+[The island has no room for its garden; use a bigger island.]
+На острву нема места за башту; користите веће острво.
 [Hidden Oasis]
 Скривена оаза
 [Pond algae]

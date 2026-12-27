@@ -2784,20 +2784,28 @@ OpenGL غير متوفر في هذا الإصدار.
 المحجر المركزي
 [Quarry size]
 حجم المحجر
-[Sand bars]
-الحواجز الرملية
+[Quarry design]
+تصميم المحجر
+[Open pit]
+محجر مفتوح
+[Cutting]
+شق صخري
+[Flooded pit]
+محجر مغمور
 [Woodland]
 الغابات
 [Central Quarry needs at least two colonies.]
 يحتاج المحجر المركزي إلى مستعمرتين على الأقل.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 البحيرة لا تتسع في هذه الخريطة؛ استخدم بحيرة أصغر أو خريطة أكبر.
-[A sand bar did not reach the island.]
-لم يصل حاجز رملي إلى الجزيرة.
+[A crossing did not reach the island.]
+لم يصل أحد المعابر إلى الجزيرة.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 لا تتسع هذه الخريطة لهذا العدد من المستعمرات؛ استخدم خريطة أكبر أو عددًا أقل من المستعمرات.
 [The island has no room for its quarry; use a bigger island.]
 لا تتسع الجزيرة لمحجرها؛ استخدم جزيرة أكبر.
+[The island has no room for its garden; use a bigger island.]
+لا تتسع الجزيرة لبستانها؛ استخدم جزيرة أكبر.
 [Hidden Oasis]
 الواحة الخفية
 [Pond algae]

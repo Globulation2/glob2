@@ -2762,20 +2762,28 @@ Bajadaene er for smale for hjemmeområdene. Bruk et større kart, større avstan
 Sentralt steinbrudd
 [Quarry size]
 Størrelsen på steinbruddet
-[Sand bars]
-Sandbanker
+[Quarry design]
+Steinbruddets form
+[Open pit]
+Åpent steinbrudd
+[Cutting]
+Fjellskjæring
+[Flooded pit]
+Oversvømt steinbrudd
 [Woodland]
 Skogland
 [Central Quarry needs at least two colonies.]
 Sentralsteinbruddet trenger minst to kolonier.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Innsjøen passer ikke inn på dette kartet; bruk en mindre innsjø eller et større kart.
-[A sand bar did not reach the island.]
-En sandbanke nådde ikke øya.
+[A crossing did not reach the island.]
+En overgang nådde ikke øya.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Dette kartet har ikke plass til så mange kolonier; bruk et større kart eller færre kolonier.
 [The island has no room for its quarry; use a bigger island.]
 Øya har ikke plass til steinbruddet sitt; bruk en større øy.
+[The island has no room for its garden; use a bigger island.]
+Øya har ikke plass til hagen sin; bruk en større øy.
 [Hidden Oasis]
 Skjult oase
 [Pond algae]

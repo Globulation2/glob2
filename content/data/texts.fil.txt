@@ -2786,20 +2786,28 @@ Masyadong makitid ang mga bajada para sa mga panimulang lugar; gumamit ng mas ma
 Gitnang Tibagan
 [Quarry size]
 Laki ng tibagan
-[Sand bars]
-Mga buhanginan
+[Quarry design]
+Disenyo ng tibagan
+[Open pit]
+Bukas na tibagan
+[Cutting]
+Hiwa sa bato
+[Flooded pit]
+Binahang tibagan
 [Woodland]
 Kakahuyan
 [Central Quarry needs at least two colonies.]
 Nangangailangan ng kahit dalawang kolonya ang Gitnang Tibagan.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Hindi akma ang lawa sa mapang ito; gumamit ng mas maliit na lawa o mas malaking mapa.
-[A sand bar did not reach the island.]
-Hindi umabot sa isla ang isang buhanginan.
+[A crossing did not reach the island.]
+Hindi umabot sa isla ang isang tawiran.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Walang espasyo ang mapang ito para sa ganito karaming kolonya; gumamit ng mas malaking mapa o mas kaunting kolonya.
 [The island has no room for its quarry; use a bigger island.]
 Walang lugar ang isla para sa quarry nito; gumamit ka ng mas malaking isla.
+[The island has no room for its garden; use a bigger island.]
+Walang lugar ang isla para sa hardin nito; gumamit ng mas malaking isla.
 [Hidden Oasis]
 Nakatagong Oasis
 [Pond algae]

@@ -2784,20 +2784,28 @@ Els ventalls al·luvials són massa estrets per a les bases; fes servir un mapa 
 Pedrera central
 [Quarry size]
 Mida de la pedrera
-[Sand bars]
-Bancs de sorra
+[Quarry design]
+Disseny de la pedrera
+[Open pit]
+Pedrera oberta
+[Cutting]
+Trinxera
+[Flooded pit]
+Pedrera inundada
 [Woodland]
 Bosc
 [Central Quarry needs at least two colonies.]
 Pedrera central necessita almenys dues colònies.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 El llac no cap en aquest mapa; utilitza un llac més petit o un mapa més gran.
-[A sand bar did not reach the island.]
-Un banc de sorra no ha arribat a l'illa.
+[A crossing did not reach the island.]
+Un pas no ha arribat a l'illa.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Aquest mapa no té espai per a tantes colònies; utilitza un mapa més gran o menys colònies.
 [The island has no room for its quarry; use a bigger island.]
 L'illa no té espai per a la seva pedrera; utilitza una illa més gran.
+[The island has no room for its garden; use a bigger island.]
+L'illa no té espai per a l'hort; feu servir una illa més gran.
 [Hidden Oasis]
 Oasi amagat
 [Pond algae]

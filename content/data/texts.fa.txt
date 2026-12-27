@@ -2784,20 +2784,28 @@ Emoji
 معدن سنگ مرکزی
 [Quarry size]
 اندازهٔ معدن سنگ
-[Sand bars]
-پشته‌های شنی
+[Quarry design]
+طرح معدن سنگ
+[Open pit]
+معدن روباز
+[Cutting]
+برش کوه
+[Flooded pit]
+معدن غرقاب
 [Woodland]
 جنگل
 [Central Quarry needs at least two colonies.]
 معدن سنگ مرکزی دست‌کم به دو مستعمره نیاز دارد.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 دریاچه در این نقشه جا نمی‌شود؛ از دریاچهٔ کوچک‌تر یا نقشهٔ بزرگ‌تر استفاده کنید.
-[A sand bar did not reach the island.]
-یک پشتهٔ شنی به جزیره نرسید.
+[A crossing did not reach the island.]
+یکی از گذرگاه‌ها به جزیره نرسید.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 این نقشه برای این تعداد مستعمره جا ندارد؛ از نقشهٔ بزرگ‌تر یا مستعمره‌های کمتر استفاده کنید.
 [The island has no room for its quarry; use a bigger island.]
 جزیره برای معدن سنگش جا ندارد؛ از جزیرهٔ بزرگ‌تر استفاده کنید.
+[The island has no room for its garden; use a bigger island.]
+جزیره جایی برای باغچه ندارد؛ جزیره‌ای بزرگ‌تر به کار ببرید.
 [Hidden Oasis]
 واحهٔ پنهان
 [Pond algae]

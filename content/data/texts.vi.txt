@@ -2784,20 +2784,28 @@ Sườn quạt bồi tích quá hẹp cho các căn cứ; hãy dùng bản đồ
 Mỏ đá trung tâm
 [Quarry size]
 Kích thước mỏ đá
-[Sand bars]
-Doi cát
+[Quarry design]
+Kiểu mỏ đá
+[Open pit]
+Mỏ lộ thiên
+[Cutting]
+Khe xẻ núi
+[Flooded pit]
+Mỏ ngập nước
 [Woodland]
 Rừng
 [Central Quarry needs at least two colonies.]
 Mỏ đá trung tâm cần ít nhất hai thuộc địa.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Hồ không vừa bản đồ này; hãy dùng hồ nhỏ hơn hoặc bản đồ lớn hơn.
-[A sand bar did not reach the island.]
-Một doi cát không nối tới đảo.
+[A crossing did not reach the island.]
+Một lối qua không tới được đảo.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Bản đồ này không đủ chỗ cho số thuộc địa này; hãy dùng bản đồ lớn hơn hoặc ít thuộc địa hơn.
 [The island has no room for its quarry; use a bigger island.]
 Đảo không đủ chỗ cho mỏ đá; hãy dùng đảo lớn hơn.
+[The island has no room for its garden; use a bigger island.]
+Đảo không còn chỗ cho khu vườn; hãy dùng đảo lớn hơn.
 [Hidden Oasis]
 Ốc đảo ẩn
 [Pond algae]

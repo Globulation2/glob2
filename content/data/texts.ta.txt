@@ -2762,20 +2762,28 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 மையக் கற்குவாரி
 [Quarry size]
 கற்குவாரி அளவு
-[Sand bars]
-மணல் திட்டுகள்
+[Quarry design]
+கற்குவாரி வடிவம்
+[Open pit]
+திறந்த குவாரி
+[Cutting]
+பாறை வெட்டு
+[Flooded pit]
+நீர் நிறைந்த குவாரி
 [Woodland]
 வனப்பகுதி
 [Central Quarry needs at least two colonies.]
 மையக் கற்குவாரிக்குக் குறைந்தது இரண்டு குடியிருப்புகள் தேவை.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 இந்த வரைபடத்தில் ஏரி பொருந்தவில்லை; சிறிய ஏரியையோ அல்லது பெரிய வரைபடத்தையோ பயன்படுத்தவும்.
-[A sand bar did not reach the island.]
-மணல் திட்டு தீவை அடையவில்லை.
+[A crossing did not reach the island.]
+ஒரு கடப்புப் பாதை தீவை அடையவில்லை.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 இந்த வரைபடத்தில் அத்தனை குடியிருப்புகளுக்கு இடமில்லை; பெரிய வரைபடத்தையோ அல்லது குறைவான குடியிருப்புகளையோ பயன்படுத்துங்கள்.
 [The island has no room for its quarry; use a bigger island.]
 தீவில் கற்குவாரிக்கு இடமில்லை; பெரிய தீவைப் பயன்படுத்தவும்.
+[The island has no room for its garden; use a bigger island.]
+தீவில் தோட்டத்திற்கு இடமில்லை; பெரிய தீவைப் பயன்படுத்தவும்.
 [Hidden Oasis]
 மறைந்த பாலைவனச் சோலை
 [Pond algae]

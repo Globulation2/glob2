@@ -2784,20 +2784,28 @@ Vifterne er for smalle til hjemmene; brug et større kort, større afstand melle
 Centralt stenbrud
 [Quarry size]
 Stenbruddets størrelse
-[Sand bars]
-Sandbanker
+[Quarry design]
+Stenbruddets form
+[Open pit]
+Åbent stenbrud
+[Cutting]
+Gennemskæring
+[Flooded pit]
+Oversvømmet stenbrud
 [Woodland]
 Skovland
 [Central Quarry needs at least two colonies.]
 Centralt stenbrud kræver mindst to kolonier.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Søen passer ikke til dette kort; brug en mindre sø eller et større kort.
-[A sand bar did not reach the island.]
-En sandbanke nåede ikke øen.
+[A crossing did not reach the island.]
+En overgang nåede ikke øen.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Dette kort har ikke plads til så mange kolonier; brug et større kort eller færre kolonier.
 [The island has no room for its quarry; use a bigger island.]
 Øen har ikke plads til sit stenbrud; brug en større ø.
+[The island has no room for its garden; use a bigger island.]
+Øen har ikke plads til sin have; brug en større ø.
 [Hidden Oasis]
 Skjult oase
 [Pond algae]

@@ -2784,20 +2784,28 @@ Pobočja z vršaji so preozka za domove; uporabite večji zemljevid, večji razm
 Osrednji kamnolom
 [Quarry size]
 Velikost kamnoloma
-[Sand bars]
-Peščine
+[Quarry design]
+Oblika kamnoloma
+[Open pit]
+Odprt kamnolom
+[Cutting]
+Usek
+[Flooded pit]
+Poplavljen kamnolom
 [Woodland]
 Gozdovi
 [Central Quarry needs at least two colonies.]
 Osrednji kamnolom potrebuje vsaj dve koloniji.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Jezero ne gre na ta zemljevid; uporabite manjše jezero ali večji zemljevid.
-[A sand bar did not reach the island.]
-Peščina ni dosegla otoka.
+[A crossing did not reach the island.]
+Eden od prehodov ni dosegel otoka.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Na tem zemljevidu ni prostora za toliko kolonij; uporabite večji zemljevid ali manj kolonij.
 [The island has no room for its quarry; use a bigger island.]
 Na otoku ni prostora za kamnolom; uporabite večji otok.
+[The island has no room for its garden; use a bigger island.]
+Na otoku ni prostora za vrt; uporabite večji otok.
 [Hidden Oasis]
 Skrita oaza
 [Pond algae]
@@ -2805,7 +2813,7 @@ Alge v mlaki
 [Starting towers]
 Začetni stolpi
 [Caravan trails]
-තවලම් මාර්ග
+Karavanske poti
 [Starting school]
 Začetna šola
 [Mesas]

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "CentralQuarryGenerator.h"
 #include "Biomes.h"
+#include "Climates.h"
 #include "Contact.h"
 #include "DesignCache.h"
 #include "Drawing.h"
@@ -36,70 +37,91 @@
 #include <vector>
 using namespace MapGeneration;
 
-// Central Quarry: open country of woods, meadows, lakes and winding streams, all draining to one lake
-// in the middle of the map. In the lake stands an island, and on the island is the only stone in the
-// world: a small grey outcrop that every colony wants and only one can hold.
+// Central Quarry: granite highland of woods, meadows, tors, lakes and winding streams, all draining to
+// one lake in the middle of the map. In the lake stands a hill worked hollow: a pit walled by its own
+// cliffs, and at the foot of the wall the only stone in the world.
 //
 // WHY IT PLAYS (docs/map-generators/game-rules-for-map-design.md). Stone never runs out and is never
 // cleared, so a quarry of a handful of tiles is a permanent site whose output is limited only by how
 // many workers can stand beside it. Everything a colony needs to start and grow is stone-free (level-0
 // inns, hospitals, schools, pools, barracks and swarms, and the towers themselves), but a tower fires
 // stone, and walls, racetracks, markets and every upgrade cost it. So the colonies start as equals and
-// the game turns on the isle: whoever holds the quarry arms its towers and upgrades its buildings, and
-// everyone else has to take it from them. The isle joins the shore only by sand bars, and every bar
-// lands at one place on it, the landing, where the lake is narrowest: a holder's few towers there
-// cover every way in, and towers on the shore opposite still reach it. A colony that learns to swim (a
-// level-0 pool costs no stone) can cross anywhere. A small sealed garden of wheat and wood on the far
-// shore of the isle lets a holder build and feed a garrison there (maintainer request, 2026-09-17).
+// the game turns on the pit: whoever holds it arms its towers and upgrades its buildings, and everyone
+// else has to take it from them.
+//
+// THE TERRAIN DOES THE WORK. Each kind of ground is used for its rule and the look is painted last.
+//   Obstacles  the pit's wall: no walking, swimming or shooting through it
+//   Ridges     the wall's shoulders beside each gate, which towers shoot over, and the country's tors
+//   Paths      the haul roads and the crossings' decks: twice the speed
+//   Rough      the crossings' gravel banks, the fords, scree and spoil: slow, and nothing can be built,
+//              so nobody walls a crossing shut
+//   Barren     the pit's floor and the high heath: open to building, and nothing grows
+//   Fertile    the pit's garden and the meadows along the streams
+// Every crossing has its own gate, spread round the island, so no side of the lake is the far side. One
+// slipway in the widest stretch of wall is the swimmers' way in: a level-0 pool costs no stone, so
+// swimming stays the counter to a holder, at a place the holder can watch.
 //
 // NATURE, NOT PLOTS (maintainer, 2026-09-17: "avoid too much symmetry ... don't do a home plot ...
 // ideally this is kind of a natural landscape"). No home is stamped. The country is woodland and open
-// farmland (Biomes.h kits without their stone outcrops), zoned by distance from the lake, with rough
-// lakes and curving streams whose fords are sand; an open common rings the lake's shore. Colonies are
-// spread by walking distance (farthestSites) over roomy, watered grass, as Continents spreads them, but
-// only within a narrow band of walking distance from the isle, so who lives next to whom is irregular
-// while the race to the stone is even. A start that landed dry is dug a pond off its road to the isle,
-// and every colony's trail to the isle is cleared.
+// farmland (Biomes.h kits without their stone outcrops) with rough lakes, curving streams and tors along
+// one grain; an open common rings the lake's shore. Colonies stand all round the lake, one to a sector,
+// within a narrow band of walking distance from the pit and at ground of a similar food yield, and a
+// road leads from each to the nearest crossing. A start that landed dry is dug a pond.
 //
-// THE PROMISES validateWorld KEEPS. No stone off the isle, and a quarry of exactly the size asked; no
-// crop on the isle outside its garden; with the bars shut, nobody walks onto the isle; every colony
-// walks to every other and to the isle, those walks within twice the band plus slack of each other;
-// no colony a short swim from the isle; no two colonies closer than the spacing floor; at least
-// kLeastWheatNearby wheat near every swarm.
+// THE PROMISES validateWorld KEEPS. A quarry of exactly the size asked and no other stone; no crop in
+// the pit outside its garden, which has wheat and wood; nobody walks in without a crossing or swims in
+// but by a gate or the slipway, and the slipway does let a swimmer in; every colony walks to every other
+// and to the stone, no haul more than kGreatestHaulRatio times another; no colony a short swim from the
+// pit; no two colonies closer than the spacing floor; at least kLeastWheatNearby wheat near every swarm.
 //
-// REVIEW HISTORY (2026-09-17, eight rounds with one independent reviewer on frozen builds; look and
-// playability out of 10: 5/5, 6.5/5, 6/5, 6.5/6, 6.5/6.5, 7/6.5, 7.5/7, 8/7.5). The comments on the
-// constants below say which finding each answers. In short: sizes and walks capped in tiles so 512
-// plays like 256 (round 1); the kit protected from trails and starts picked on watered ground (2);
-// field-edge trims kept away from homes after they starved one seed, and the shared Biomes dry reserve
-// fixed to deal its fields patchiest first rather than from the top rows (3); site yield scored by a
-// 48-step flood (4); the single landing, streams, zoning, shoal bars and the garden (5, 6); a bigger
-// island, restored water, spline streams and a compact quarry (7); wider spacing, a shore-sealed oval
-// garden, jittered fords and a cheap request check that cut generation time threefold (8). The AIs mine
-// the quarry but never defend the landing, so whether a person can hold it is for a human playtest.
+// The comments on the constants say which review finding or measurement each answers.
 namespace
 {
 // The lake's radius is the control's, in tiles, whatever the map's size, so a 512 map plays like a 256
-// one with more country behind the homes (review round 1: as a share of the map, on 512 the isle had
-// 1,588 tiles and the colonies started 172 steps out, beyond a unit's walk on one meal). A map too
-// small for it shrinks it to fit.
-// The island is never smaller than this radius in tiles (room round the quarry for a few towers),
-// and the lake is at least this much wider than the island all round before its own rough outline.
-constexpr double kLeastIsland = 7;
-constexpr double kSmallMapLakeShare = 0.22;
-constexpr double kLeastMoat = 5;
+// one with more country behind the homes. A map too small for it shrinks it to fit: the lake keeps to
+// kSmallMapLakeShare of the half side. The island is never smaller than kLeastIsland (a wall, a floor
+// to work and build on, and the garden), and the lake is at least kLeastMoat wider all round.
+constexpr double kLeastIsland = 13, kIslandPerCrossing = 1.5;
+constexpr double kSmallMapLakeShare = 0.32;
+constexpr double kLeastMoat = 6;
 // Outline roughness of the lake and the island (RadialShape).
-constexpr double kLakeRoughness = 0.35, kIslandRoughness = 0.3;
-// The lake is stretched along a random axis by up to this much more than its width, so it is a lake
-// and not a ring; the island's middle sits up to this share of the spare room (along the long axis:
-// lake radius times stretch, less island and moat) off the lake's middle.
-constexpr int kLakeStretchPercent = 70;
-constexpr double kIslandDrift = 0.75;
+constexpr double kLakeRoughness = 0.3, kIslandRoughness = 0.17;
+// The lake is stretched along a random axis by up to this much more than its width, and the island's
+// middle sits up to kIslandDrift of the spare room off the lake's middle. Both are modest: every
+// colony's walk crosses the lake at the crossing nearest it, so a lopsided lake is a lopsided walk.
+constexpr int kLakeStretchPercent = 35;
+constexpr double kIslandDrift = 0.35;
+// The pit. The island's rim is a wall of cliff, kWallLeast to kWallLeast + kWallSpread vertices thick
+// (never under three, or it draws no rock), broken by one gate for every crossing and one slipway.
+// Within kShoulder tiles of a gate the wall is a ridge, which towers shoot over: a holder's tower
+// behind the shoulder covers the crossing, and an attacker's on the crossing can answer.
+constexpr double kWallLeast = 3.4, kWallSpread = 2.4;
+constexpr double kSmallWallLeast = 3.1, kSmallWallSpread = 0.8, kSmallIsland = 14;
+constexpr double kGateHalf = 4.5, kShoulder = 5;
+constexpr int kPitSqueezes = 3;
+// The slipway: the one place besides the gates where a swimmer can land, in the middle of the widest
+// stretch of wall, so a holder has a known place to watch and never a sealed pit.
+constexpr double kSlipHalf = 1.8;
+// The cutting: the hill keeps its rock except a slot this many tiles either side of its road and a
+// yard round the middle.
+constexpr double kCuttingHalf = 5, kCuttingYard = 0.58;
+// The flooded pit: the pool's radius as a share of the island's. Its channel is the slipway.
+constexpr double kPoolShare = 0.27;
+// Stone faces stand at the wall's foot, dealt evenly: as many workers can stand at three faces of
+// three as round one loose knot of nine.
+constexpr int kFaceGateGap = 3, kFaceSlipGap = 2, kFaceSpacing = 5;
+// Crossings: evenly spaced round the island give or take kCrossingJitterDegrees, turned to where the
+// longest of them is shortest. Each is a gravel bank kBankHalf wide either side of its middle with a
+// haul road kRoadHalf either side on top. Nothing can be built on the gravel shoulders, so nobody
+// can wall a crossing shut; building on the road only narrows it.
+constexpr double kCrossingJitterDegrees = 14, kCrossingWander = 3;
+constexpr double kBankHalf = 3.4, kRoadHalf = 1.3;
+constexpr double kCrossingLandfall = 4;
 // The country's own lakes: one per this many tiles, each a rough, stretched outline between the
 // least and greatest radius, kept this far from any other water.
-// Review round 6: halving the lakes to one per 9000 tiles cost up to a third of the yield on three
-// seeds; one per 6000 with the wider streams restores it.
-constexpr int kTilesPerLake = 6000, kDenseLakeArea = 256 * 256;
+// Review round 6: one per 9000 tiles cost up to a third of the yield on three seeds, so one per 6000;
+// slightly fewer since the shores lost their sand.
+constexpr int kTilesPerLake = 7000, kDenseLakeArea = 256 * 256;
 constexpr int kLeastLakeRadius = 3, kGreatestLakeRadius = 12;
 // No country lake is more than this share of the isle's lake's radius, nor nearer to it than
 // kPrizeLakeGap tiles, so the isle's lake is always the one that stands out.
@@ -107,27 +129,9 @@ constexpr double kCountryLakeShare = 0.5;
 constexpr int kPrizeLakeGap = 20;
 constexpr double kCountryLakeRoughness = 0.5;
 constexpr int kLakeGap = 10, kLakeAttempts = 30;
-// A sand bar's half width in corners and how far it wanders sideways. The angle of every bar is
-// evenly spaced plus up to this share of the spacing either way.
-constexpr double kBarWander = 6;
-// Review round 5: with bars at even angles every colony walked in and mined, and no holder could
-// close them all. Every bar now lands at one place on the island, the landing, where the lake is
-// narrowest (so towers on the shore there still reach it, and a holder's few towers cover every way
-// in), and fans out to shore ends spread either side of it. A bar is kBarWideHalf corners wide at
-// both shores and kBarNarrowHalf in its middle, like a shoal, with kIsletsPerBar sand islets along it.
-constexpr double kBarWideHalf = 2.4, kBarNarrowHalf = 1.3;
-constexpr double kBarFanDegrees[4][4] = {{0}, {-50, 50}, {-65, 0, 65}, {-80, -27, 27, 80}};
-constexpr double kBarFanJitterDegrees = 8, kLandingSpreadTiles = 2.5;
-constexpr int kIsletsPerBar = 2;
-// A bar hugs the shore when more than kBarHugLimit of its points lie within kBarShoreReach tiles of
-// the mainland's grass farther than kBarEndReach from its shore end; it is drawn again with its fan
-// angle kBarFanShrink times closer to the landing's, up to kBarAttempts times.
-constexpr int kBarHugLimit = 8, kBarShoreReach = 3, kBarAttempts = 5;
-constexpr double kBarEndReach = 8, kBarFanShrink = 0.7;
-constexpr double kLeastIsletRadius = 1.8, kIsletRadiusSpread = 1.2;
 // Streams (review round 5: "leopard print, not a landscape"): kLeastStreams to kLeastStreams +
 // kStreamSpread - 1 winding streams run from the country into the lake, so it reads as the basin the
-// land drains to. Each is kStreamShare of the map's shorter side long. A sand ford crosses it every kFordSpacing
+// land drains to. Each is kStreamShare of the map's shorter side long. A gravel ford crosses it every kFordSpacing
 // tiles, the first kFordSpacing / 2 from its source, none within kFordLakeGap of the lake.
 constexpr int kLeastStreams = 2, kStreamSpread = 2;
 // A stream bends through kStreamBends waypoints pushed sideways by up to kStreamSway of its length,
@@ -157,28 +161,28 @@ constexpr int kStreamMeadow = 6, kCommons = 10;
 // On maps bigger than 256 the centrepiece grows: the lake by kLakeGrowth and the walk cap by
 // kWalkGrowth of the map's scale beyond 1 (512: lake x1.5, walk x1.3).
 constexpr double kLakeGrowth = 0.5, kWalkGrowth = 0.3;
-// The island's garden (maintainer, 2026-09-17: "a bit of small isolated food or wood so players can
-// build there in order to hold it"): a plot against the island's shore on the side away from the
-// landing, kGardenShare of the island's radius (between kLeastGarden and kGreatestGarden tiles),
-// with up to kGardenWheat wheat and kGardenWood wood (half and two fifths of its tiles on a small
-// plot), sealed by a one-corner sand line so its crops never spread over the island's building
-// ground. Against the shore, its keep-out overlaps the water rather than the quarry's room (in the
-// island's middle it left 128x128 islands no room for the quarry).
-constexpr double kGardenShare = 0.45, kLeastGarden = 3.5, kGreatestGarden = 5,
-				 kGardenSealWidth = 1.2;
-// Review round 7: a round plot with its own sand ring inside the island's beach read as a bullseye.
-// The plot is now an oval kGardenStretch times as long along the shore as across, centred on the
-// island's rim so the shore's own beach seals half of it, its seal's radius swaying by up to
-// kGardenSealSway tiles on a noise of period kGardenSealPeriod, and its crops dealt over the plot by
-// noise rather than grown as two blobs.
-constexpr double kGardenStretch = 1.6, kGardenSealSway = 0.6;
-constexpr int kGardenSealPeriod = 4;
-constexpr int kGardenWheat = 10, kGardenWood = 8;
-// The island is this much bigger for its garden (review round 6: the garden's plot and seal took the
-// island from about 100 building sites to 35 to 53).
-constexpr double kGardenIslandGrowth = 1.15;
+// The pit's garden (maintainer, 2026-09-17: "a bit of small isolated food or wood so players can
+// build there in order to hold it"): a plot of loam at the wall's foot, held in by the barren floor.
+// Loam waters itself, so it regrows although the wall keeps it from the lake.
+constexpr int kGardenTiles = 46, kSmallGardenTiles = 22;
+constexpr int kGardenWheat = 14, kGardenWood = 10, kLeastGardenTiles = 6;
 // On maps no bigger than 128 country lakes keep to kSmallMapCountryLakeShare of the prize lake.
 constexpr double kSmallMapCountryLakeShare = 0.35;
+// Tors: one to every kTilesPerTor tiles, kLeastTor to kGreatestTor across the half width, only where the
+// relief noise passes kTorRelief, clear of water, crossings and one another. Heath wanders up to
+// kHeathReach tiles from a tor and never comes within kHeathDry of water: bare ground stops crops
+// regrowing round it like sand does. The meadow reaches kMeadowReach tiles past a stream's bank.
+constexpr int kTilesPerTor = 3000, kTorRelief = 34000, kTorClearance = 6, kTorGap = 7;
+constexpr double kLeastTor = 2.2, kGreatestTor = 4.6, kScreeReach = 4.5;
+constexpr int kHeathReach = 13, kHeathDry = 22, kMeadowReach = 5;
+constexpr double kGreatestHaulRatio = 2.25;
+// Haul roads leave a dooryard kRoadDooryard tiles out, keep kRoadHomeGap from other homes, and wander:
+// broad swells and fine ripples of cost turn them, and a warp of up to kRoadBend tiles bends them.
+constexpr int kRoadDooryard = 6, kRoadHomeGap = 14;
+constexpr double kRoadSwell = 0.5, kRoadRipple = 0.6, kRoadBend = 8;
+// The highland climate of Climates.h: granite tors, ridge rock, shale, scree and moss.
+constexpr int kQuarryClimate = 2;
+static_assert(kClimateLooks[kQuarryClimate].cliff == GRANITE_TORS, "the quarry is granite");
 // The country keeps its ponds this far from the lake.
 constexpr int kLakeKeepOut = 8;
 // A site needs a square of pure grass this many tiles out on every side (Continents' kSiteRoom),
@@ -213,13 +217,15 @@ constexpr int kGoodEnoughSpacingPercent = 85;
 constexpr int kBandDivisor = 14;
 // A colony across the water from the isle is a short swim from it: every site's straight-line steps to
 // the isle are at least this share of the walk, so nobody starts on the shore facing the quarry.
-constexpr int kLeastSwimPercent = 80;
-// Picks prefer sites whose yield (crop growth summed over the ground within kYieldSteps) lies between
-// these percentiles of the band's candidates (sampled): watered ground, and alike. Review round 2: a band of +-30% round the
-// median put starts on the dry open ground most of the band is, where the kit was the only food.
-// Review round 8: 60th to 90th left 2:1 yield splits on two seeds; 70th to 90th.
-constexpr int kYieldSteps = 48, kYieldSamples = 300, kYieldLowPercentile = 70,
-			  kYieldHighPercentile = 90;
+constexpr int kLeastSwimPercent = 70;
+// The colonies stand all round the lake: each within this share of a sector either side of its middle.
+constexpr double kSectorLean = 0.2;
+// Each sector takes the site whose yield (crop growth summed over the ground within kYieldSteps) comes
+// nearest the middle of these percentiles of the band's candidates (sampled), so neighbours are fed
+// alike. Without beaches the shores grow more than they used to: the 70th to 90th percentiles gave homes
+// 40% more food within 24 steps than revision 4, these about 17%.
+constexpr int kYieldSteps = 32, kYieldSamples = 300, kYieldLowPercentile = 30,
+			  kYieldHighPercentile = 50;
 // A site's reachable room, as Continents checks it.
 constexpr int kCatchmentSteps = 24;
 constexpr int kCatchmentFloor = 900;
@@ -230,7 +236,7 @@ constexpr std::uint32_t kFertilityFloor = 2500;
 // kPondRipple tiles so it is a pond and not a disc (review round 2: two small round ponds side by
 // side read as binoculars and barely watered the start).
 constexpr int kPondsPerColony = 2;
-constexpr int kPondCorners = 180;
+constexpr int kPondCorners = 140;
 constexpr int kPondNearest = 7, kPondFarthest = 13, kSecondPondStep = 3;
 constexpr double kPondRipple = 3;
 // Ground within kRouteKeepMargin tiles of any walk from a site to the isle at most kRouteKeepSlack
@@ -248,13 +254,6 @@ constexpr int kLeastWheatNearby = 30, kNearbyReach = 12, kWheatMargin = 12;
 constexpr int kTrailCorridor = 2;
 // A kit looks for the water it faces this many tiles round its site.
 constexpr int kKitWaterReach = 20;
-// The quarry grows as an irregular outcrop from a tile up to kQuarryDrift from the island's middle,
-// each next tile a random neighbour of the rock so far, never within kQuarryInset of the shore (review
-// round 1: the patch was the same "+" stamp on every seed).
-// On a small island the inset shrinks until the outcrop fits with kQuarryRoomFactor times its size
-// of ground to grow in; if even an inset of one does not, the request is refused (review round 2:
-// quarry 16 on the smallest island always failed at generation).
-constexpr int kQuarryDrift = 2, kQuarryInset = 3, kQuarryRoomFactor = 2;
 // Crops regrow only within the engine's square growth probe of water, and the kits plant the most
 // fertile ground first, so fields end in ruler-straight lines along the probe's square contours
 // (maintainer's first look, 2026-09-17). Crops up to this many tiles in from any field's edge are
@@ -270,7 +269,7 @@ constexpr int kLeastFieldReach = 9, kFieldReachSpread = 4;
 // Neither the trim nor the fray touches ground within kHomeFields tiles of a site: review round 3
 // found the trim had stripped the fields round some homes, which then food-capped with every AI.
 constexpr int kHomeFields = 20;
-// Nothing is planted within this many tiles of a sand bar, nor on the island.
+// Nothing is planted within this many tiles of a crossing, nor on the island.
 // Round 5 (P2): wide enough to leave an inn plot at each bar's shore end.
 constexpr int kBarClearance = 5;
 // Routes between colonies: open ground 1, a clearable deposit 3; stone and water are never crossed,
@@ -292,19 +291,20 @@ constexpr int kTrailNoisePeriod = 16;
 struct Layout
 {
 	Torus t{1, 1};
-	TerrainSketch terrain;               // with beaches laid
-	std::vector<unsigned char> island;   // tiles of the island's ground
-	std::vector<unsigned char> bars;     // tiles touching a sand bar's corners
+	TerrainSketch terrain;               // the rules, painted with the map's look
+	std::vector<unsigned char> island;   // tiles of the pit's ground
+	std::vector<unsigned char> bars;     // tiles touching a crossing's corners, one bit a crossing
+	std::vector<unsigned char> gates;    // tiles of the openings in the wall, one for every crossing
+	std::vector<unsigned char> slipway;  // tiles where swimmers land
+	std::vector<unsigned char> quarry;   // the stone, tile for tile
+	std::vector<unsigned char> wall, shoulder; // vertices of cliff and of ridge
+	std::vector<unsigned char> roads;    // vertices paved outside the pit
 	std::vector<unsigned char> woodland; // country tiles furnished as woodland
 	std::vector<unsigned char> open;     // country tiles furnished as farmland
-	BiomeTerrain woodPonds, farmPonds;
 	std::vector<unsigned char> noCover, noFields, commons, streams;
-	std::vector<unsigned char> garden; // the island garden's tiles, inside its sand seal
-	double gardenX = 0, gardenY = 0, gardenAngle = 0, gardenRadius = 0;
+	std::vector<unsigned char> garden; // the pit garden's tiles
 	std::vector<int> sites, territory;
-	int quarryX = 0, quarryY = 0, quarryInset = kQuarryInset;
-	std::vector<unsigned char> quarryGround; // where the outcrop may grow
-	int distance = 0, band = 0;
+	int distance = 0, band = 0, faces = 0;
 	std::string failure;
 };
 
@@ -327,9 +327,10 @@ BiomeKit farmlandKit()
 }
 
 // The constants above as the shared search's request (WalkBandStarts.h).
-WalkBandRequest walkBand()
+WalkBandRequest walkBand(int centre)
 {
 	WalkBandRequest r;
+	r.centre = centre;
 	r.percentiles.assign(std::begin(kDistancePercentiles), std::end(kDistancePercentiles));
 	r.greatestWalk = kGreatestWalk;
 	r.walkPerExtraColony = kWalkPerExtraColony;
@@ -343,6 +344,7 @@ WalkBandRequest walkBand()
 	r.goodEnoughSpacingPercent = kGoodEnoughSpacingPercent;
 	r.ringSpacingShare = kRingSpacingShare;
 	r.leastSwimPercent = kLeastSwimPercent;
+	r.sectorLean = kSectorLean;
 	r.yieldSteps = kYieldSteps;
 	r.yieldSamples = kYieldSamples;
 	r.yieldLowPercentile = kYieldLowPercentile;
@@ -380,16 +382,361 @@ LakeSize lakeSizeFor(const GenerationRequest &request)
 	const int w = 1 << request.wDec, h = 1 << request.hDec;
 	LakeSize size;
 	const double half = std::min(w, h) / 2.0;
-	// On a small map the lake keeps to kSmallMapLakeShare of the half side (128x128: 14 tiles), or its
-	// long axis filled the map and pushed every colony to the edges.
 	const double fits = std::min(kSmallMapLakeShare * half,
 								 0.9 * half / ((1 + kLakeRoughness) * (1 + kLakeStretchPercent / 100.0)));
 	size.mapScale = std::max(1.0, std::min(w, h) / 256.0);
 	const double asked = std::min(fits, o.lakeSize * (1 + kLakeGrowth * (size.mapScale - 1)));
-	size.island = std::max(kLeastIsland, asked * o.islandSize / 100.0) * kGardenIslandGrowth;
+	// Every crossing past the second cuts another road and gate out of the floor.
+	const double least = kLeastIsland + kIslandPerCrossing * std::max(0, o.sandBars - 2);
+	size.island = std::max(least, asked * o.islandSize / 100.0);
 	size.lake = std::max(asked, size.island + kLeastMoat + 3);
 	size.fits = size.lake * (1 + kLakeRoughness) * (1 + kLakeStretchPercent / 100.0) <= 0.9 * half;
 	return size;
+}
+
+// The three pits. Every one has the same stone, the same gates and a slipway; what differs is the
+// room inside and how it is held.
+enum class PitDesign
+{
+	Open,    // a broad floor inside a ring of cliff
+	Cutting, // the hill keeps its rock; a road slot runs through it to a yard in the middle
+	Flooded, // a pool in the floor, joined to the lake, that swimmers surface in
+	Count
+};
+const char *pitName(PitDesign d)
+{
+	return d == PitDesign::Open ? "open" : d == PitDesign::Cutting ? "cutting" : "flooded";
+}
+
+// Where the island stands and how its crossings run, for drawPit.
+struct PitFrame
+{
+	double x = 0, y = 0, radius = 0;
+	std::vector<double> gates; // angles of the crossings from the island's middle
+	double slip = 0;           // the slipway's
+	PitDesign design = PitDesign::Open;
+	// 0 as designed; each step up thins the wall, narrows the gates and lets the stone stand nearer them,
+	// for an isle crowded by its crossings, its stone or its size.
+	int squeeze = 0;
+	bool lastResort = false; // the stone may stand in fewer faces than its size asks
+};
+
+// Whether a tile beside `i` was reached by the walk `walked` (-1 where it was not).
+bool besideReached(const Torus &t, const std::vector<int> &walked, int i)
+{
+	for (int dy = -1; dy <= 1; ++dy)
+		for (int dx = -1; dx <= 1; ++dx)
+			if (walked[t.at(t.remainderX(i) + dx, i / t.w + dy)] >= 0)
+				return true;
+	return false;
+}
+
+// Draws the pit into the sketch over the island's vertices: wall, shoulders, floor, slipway, roads,
+// stone faces and garden. Fills the layout's masks. Returns "" or why it does not fit.
+std::string drawPit(Layout &L, const std::vector<unsigned char> &isle, const PitFrame &f, int stone,
+					GenerationContext &context)
+{
+	const Torus &t = L.t;
+	const int n = t.size();
+	const auto offset = [&](int i)
+	{
+		const double cx = std::lround(f.x), cy = std::lround(f.y);
+		return ShapePoint{t.offsetX(int(cx), t.remainderX(i)) - (f.x - cx),
+						  t.offsetY(int(cy), i / t.w) - (f.y - cy)};
+	};
+	const auto inLane = [&](int i, double angle, double half)
+	{
+		const ShapePoint p = offset(i);
+		const double along = p.x * std::cos(angle) + p.y * std::sin(angle);
+		const double across = -p.x * std::sin(angle) + p.y * std::cos(angle);
+		return along > 0 && std::abs(across) <= half;
+	};
+	// The roads inside: a spoke from every gate to the yard, bowed a little so no two maps' spokes
+	// are ruled alike, or on to a ring round the pool, which the pool's channel to the lake cuts once.
+	std::vector<unsigned char> road(n, 0), slot(n, 0), pool(n, 0);
+	const double poolRadius = f.design == PitDesign::Flooded ? std::max(3.2, f.radius * kPoolShare) : 0;
+	const double ringRadius = poolRadius + 3.2;
+	for (double gate : f.gates)
+	{
+		const double bow = (context.bounded("central-quarry-pit", 1000) / 1000.0 * 2 - 1) * 3;
+		const double inner = poolRadius > 0 ? ringRadius : 0, reach = f.radius * 1.3;
+		std::vector<StrokePoint> spoke;
+		for (int k = 0; k <= 12; ++k)
+		{
+			const double u = k / 12.0, r = inner + (reach - inner) * u;
+			const double side = bow * std::sin(kPi * std::min(1.0, u * 1.4));
+			spoke.push_back({f.x + std::cos(gate) * r - std::sin(gate) * side,
+							 f.y + std::sin(gate) * r + std::cos(gate) * side, kRoadHalf});
+		}
+		strokePath(road, t, spoke);
+		for (StrokePoint &p : spoke)
+			p.halfWidth = kCuttingHalf;
+		strokePath(slot, t, spoke);
+	}
+	if (poolRadius > 0)
+	{
+		strokePath(road, t, arcPath(f.x, f.y, ringRadius, 0, 2 * kPi, kRoadHalf, 1.5));
+		const RadialShape shape(poolRadius, 0.18, context, "central-quarry-pool");
+		fillShape(pool, t, f.x, f.y, shape);
+	}
+	else
+		strokePath(road, t, {StrokePoint{f.x, f.y, 2.6}});
+	strokePath(slot, t, {StrokePoint{f.x, f.y, std::max(6.5, f.radius * kCuttingYard)}});
+
+	// The wall: every island vertex within its thickness of the water, and in a cutting every vertex
+	// off the slot.
+	std::vector<unsigned char> water(n, 0);
+	for (int i = 0; i < n; ++i)
+		water[i] = !isle[i];
+	const std::vector<std::int64_t> fromRim = distanceSquaredTo(t, water);
+	const std::vector<int> fray = periodicNoise(t.w, t.h, 6, context.stream("central-quarry-wall"));
+	const bool small = f.radius < kSmallIsland;
+	const bool thin = small || f.squeeze > 0;
+	const double least = thin ? kSmallWallLeast : kWallLeast, spread = thin ? kSmallWallSpread : kWallSpread;
+	const double gateHalf = kGateHalf - 0.5 * f.squeeze;
+	const int gateGap = std::max(1, kFaceGateGap - f.squeeze), slipGap = std::max(1, kFaceSlipGap - f.squeeze);
+	std::vector<unsigned char> gate(n, 0), slip(n, 0), rock(n, 0), floor(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		if (!isle[i])
+			continue;
+		for (double angle : f.gates)
+			gate[i] = gate[i] || inLane(i, angle, gateHalf);
+		slip[i] = !gate[i] && inLane(i, f.slip, kSlipHalf);
+		const double depth = std::sqrt(double(fromRim[i]));
+		const double thick = least + spread * fray[i] / 65536.0;
+		rock[i] = !gate[i] && !slip[i] && !road[i] &&
+				  (depth <= thick || (f.design == PitDesign::Cutting && !slot[i]));
+		floor[i] = !rock[i];
+	}
+	// One floor: a pocket of ground the rock cut off is rock.
+	{
+		const std::vector<unsigned char> joined = largestRegion(t, floor, GridNeighbors::Cardinal);
+		for (int i = 0; i < n; ++i)
+			if (floor[i] && !joined[i])
+			{
+				floor[i] = 0;
+				rock[i] = 1;
+			}
+	}
+	std::vector<unsigned char> opening(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		const double depth = std::sqrt(double(fromRim[i]));
+		opening[i] = gate[i] && depth <= least + spread;
+	}
+	const std::vector<std::int64_t> fromGate = distanceSquaredTo(t, opening);
+	for (int i = 0; i < n; ++i)
+		if (isle[i])
+			L.terrain[i] = !rock[i]                                 ? DIRT
+						   : fromGate[i] <= kShoulder * kShoulder ? RIDGE_ROCK
+																	: CLIFFS;
+	const auto canGrow = [&](int i)
+	{ return isle[i] && L.terrain[i] == DIRT && !road[i] && !gate[i] && !slip[i]; };
+	thickenRidges(L.terrain, t, canGrow, nullptr, CLIFFS);
+	thickenRidges(L.terrain, t, canGrow, nullptr, RIDGE_ROCK);
+	for (int i = 0; i < n; ++i)
+	{
+		if (!isle[i])
+			continue;
+		if (L.terrain[i] == CLIFFS || L.terrain[i] == RIDGE_ROCK)
+		{
+			(L.terrain[i] == CLIFFS ? L.wall : L.shoulder)[i] = 1;
+			continue;
+		}
+		const double depth = std::sqrt(double(fromRim[i]));
+		if (pool[i] || (slip[i] && poolRadius > 0 &&
+						std::hypot(offset(i).x, offset(i).y) > poolRadius - 1))
+			L.terrain[i] = WATER;
+		else if (slip[i] && depth <= least + spread + 1)
+			L.terrain[i] = MUD;
+		else if (road[i])
+			L.terrain[i] = TRAIL;
+		else if (opening[i])
+			L.terrain[i] = MUD; // nothing can be built here, so no gate can be walled shut
+	}
+	// The pit's tiles: those a unit walks whose corners are all the island's.
+	const auto corners = [&](int i, const auto &every)
+	{
+		const int x = t.remainderX(i), y = i / t.w;
+		return every(i) && every(t.at(x + 1, y)) && every(t.at(x, y + 1)) && every(t.at(x + 1, y + 1));
+	};
+	const std::vector<unsigned char> walkable = walkableTiles(L.terrain, t);
+	for (int i = 0; i < n; ++i)
+	{
+		L.island[i] = walkable[i] && corners(i, [&](int c) { return isle[c] != 0; });
+		const auto touches = [&](const std::vector<unsigned char> &mask)
+		{ return !corners(i, [&](int c) { return mask[c] == 0; }); };
+		L.gates[i] = touches(opening);
+		L.slipway[i] = touches(slip);
+	}
+
+	// The garden, laid before the stone so it always finds its room: the floor with the most room round
+	// it, away from the roads, grown to size in a lobed patch.
+	{
+		std::vector<unsigned char> busy(n, 0);
+		for (int i = 0; i < n; ++i)
+			busy[i] = road[i] || gate[i] || slip[i];
+		const std::vector<std::int64_t> clear = distanceSquaredTo(t, busy);
+		const std::vector<int> lobes = periodicNoise(t.w, t.h, 4, context.stream("central-quarry-garden"));
+		std::vector<unsigned char> plot(n, 0);
+		int seed = -1;
+		std::int64_t best = 0;
+		for (int i = 0; i < n; ++i)
+			if (isle[i] && L.terrain[i] == DIRT && clear[i] >= 2 && clear[i] > best)
+			{
+				best = clear[i];
+				seed = i;
+			}
+		if (seed < 0)
+			return "The island has no room for its garden; use a bigger island.";
+		std::vector<int> queued(n, 0);
+		growWater(
+			t, plot, seed, small ? kSmallGardenTiles : kGardenTiles,
+			[&](int i) { return isle[i] && L.terrain[i] == DIRT && clear[i] >= 2; },
+			[&](int i) { return (long long)t.dist2(t.remainderX(seed), seed / t.w, t.remainderX(i), i / t.w) * 4000 + lobes[i]; },
+			queued, 1);
+		for (int i = 0; i < n; ++i)
+			if (plot[i])
+				L.terrain[i] = LOAM;
+		for (int i = 0; i < n; ++i)
+			L.garden[i] = L.island[i] && corners(i, [&](int c) { return L.terrain[c] == LOAM; });
+		if (std::count(L.garden.begin(), L.garden.end(), 1) < kLeastGardenTiles)
+			return "The island has no room for its garden; use a bigger island.";
+	}
+	// The faces: tiles of plain floor touching the wall, clear of the gates and the slipway.
+	std::vector<unsigned char> blocked(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		const int x = t.remainderX(i), y = i / t.w;
+		int rocky = 0;
+		for (int c : {i, t.at(x + 1, y), t.at(x, y + 1), t.at(x + 1, y + 1)})
+			rocky += L.wall[c] || L.shoulder[c];
+		blocked[i] = rocky >= 2;
+	}
+	const std::vector<unsigned char> foot = dilate(t, blocked, 1);
+	const std::vector<int> gateSteps = stepsFrom(t, L.gates), slipSteps = stepsFrom(t, L.slipway);
+	std::vector<unsigned char> bare(n, 0);
+	for (int i = 0; i < n; ++i)
+		bare[i] = L.island[i] && corners(i, [&](int c) { return L.terrain[c] == DIRT; });
+	std::vector<int> feet;
+	for (int i = 0; i < n; ++i)
+		if (bare[i] && foot[i] && gateSteps[i] >= gateGap && slipSteps[i] >= slipGap)
+			feet.push_back(i);
+	const int faces = std::max(1, stone <= 5 ? 2 : stone <= 11 ? 3 : 4);
+	std::vector<unsigned char> stoneTiles(n, 0);
+	std::vector<unsigned char> canStand(n, 0);
+	for (int i : feet)
+		canStand[i] = 1;
+	int laid = 0, facesLaid = 0;
+	for (int face = 0; face < faces; ++face)
+	{
+		const int share = stone * (face + 1) / faces - stone * face / faces;
+		// The next face starts at the foot tile farthest from the faces so far, the first at the one
+		// farthest from the gates; a face too cramped for its share leaves the rest to the next.
+		const std::vector<int> away = stepsFrom(t, facesLaid ? stoneTiles : L.gates);
+		int seed = -1;
+		for (int i : feet)
+			if (!stoneTiles[i] && (!facesLaid || away[i] >= kFaceSpacing) && (seed < 0 || away[i] > away[seed]))
+				seed = i;
+		if (seed < 0)
+			break;
+		++facesLaid;
+		const int wanted = face + 1 == faces ? stone - laid : share;
+		std::vector<int> queue{seed};
+		std::vector<unsigned char> seen(n, 0);
+		seen[seed] = 1;
+		int grown = 0;
+		for (size_t head = 0; head < queue.size() && grown < wanted; ++head)
+		{
+			const int i = queue[head];
+			stoneTiles[i] = 1;
+			++grown;
+			for (const auto &step : kCardinalSteps)
+			{
+				const int j = t.at(t.remainderX(i) + step[0], i / t.w + step[1]);
+				if (canStand[j] && !stoneTiles[j] && !seen[j])
+				{
+					seen[j] = 1;
+					queue.push_back(j);
+				}
+			}
+		}
+		laid += grown;
+	}
+	// What the faces had no foot for goes beside them, a second row out from the wall.
+	while (laid < stone)
+	{
+		int best = -1;
+		for (int i = 0; i < n; ++i)
+		{
+			if (!bare[i] || stoneTiles[i] || gateSteps[i] < gateGap || slipSteps[i] < slipGap)
+				continue;
+			bool beside = false, buries = false;
+			for (const auto &step : kCardinalSteps)
+				beside = beside || stoneTiles[t.at(t.remainderX(i) + step[0], i / t.w + step[1])];
+			// Never the last standing room beside a stone already laid.
+			for (int dy = -1; dy <= 1 && beside; ++dy)
+				for (int dx = -1; dx <= 1; ++dx)
+				{
+					const int j = t.at(t.remainderX(i) + dx, i / t.w + dy);
+					if (!stoneTiles[j])
+						continue;
+					int room = 0;
+					for (int ey = -1; ey <= 1; ++ey)
+						for (int ex = -1; ex <= 1; ++ex)
+						{
+							const int k = t.at(t.remainderX(j) + ex, j / t.w + ey);
+							room += k != i && L.island[k] && !stoneTiles[k];
+						}
+					buries = buries || room == 0;
+				}
+			if (beside && !buries && (best < 0 || foot[i] > foot[best]))
+				best = i;
+		}
+		if (best < 0)
+			return "The island has no room for its quarry; use a bigger island.";
+		stoneTiles[best] = 1;
+		++laid;
+	}
+	if (facesLaid < faces && !f.lastResort)
+		return "The island has no room for its quarry; use a bigger island.";
+	// Every tile of stone has somewhere to stand beside it that is walked to from a gate.
+	{
+		std::vector<unsigned char> free(n, 0), from(n, 0);
+		for (int i = 0; i < n; ++i)
+		{
+			free[i] = L.island[i] && !stoneTiles[i];
+			from[i] = free[i] && L.gates[i];
+		}
+		const std::vector<int> walked = stepsFrom(t, from, free);
+		for (int i = 0; i < n; ++i)
+			if (stoneTiles[i] && !besideReached(t, walked, i))
+				return "The island has no room for its quarry; use a bigger island.";
+	}
+	L.quarry = stoneTiles;
+	const std::vector<unsigned char> stoneCorners = tileCorners(t, stoneTiles);
+	for (int i = 0; i < n; ++i)
+		if (stoneCorners[i])
+			L.terrain[i] = GRASS;
+
+	// Spoil: gravel heaps on bare floor at the wall's foot, where nothing else stands.
+	{
+		const std::vector<int> heaps = periodicNoise(t.w, t.h, 5, context.stream("central-quarry-spoil"));
+		std::vector<unsigned char> rockMask(n, 0), used(n, 0);
+		for (int i = 0; i < n; ++i)
+		{
+			rockMask[i] = L.wall[i] || L.shoulder[i];
+			used[i] = road[i] || stoneCorners[i] || L.terrain[i] == LOAM || L.terrain[i] == WATER;
+		}
+		const std::vector<unsigned char> near = dilate(t, rockMask, 2), keep = dilate(t, used, 1);
+		for (int i = 0; i < n; ++i)
+			if (isle[i] && L.terrain[i] == DIRT && near[i] && !keep[i] && heaps[i] > 40000)
+				L.terrain[i] = MUD;
+	}
+	L.faces = facesLaid;
+
+	return "";
 }
 
 Layout designAfresh(const GenerationRequest &request, GenerationContext &context)
@@ -437,13 +784,6 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 	for (int i = 0; i < n; ++i)
 		if ((lakeCorners[i] || moat[i]) && !islandCorners[i])
 			L.terrain[i] = WATER;
-	L.quarryX = t.remainderX(int(std::lround(ix)));
-	L.quarryY = t.remainderY(int(std::lround(iy)));
-	if (L.quarryX < 0)
-		L.quarryX += t.w;
-	if (L.quarryY < 0)
-		L.quarryY += t.h;
-
 	// Along a ray from the island's middle: where the island ends and where the water beyond it ends.
 	const double limit = lakeR * lakeStretch * (1 + kLakeRoughness) + std::abs(drift) + kLeastMoat + 4;
 	const auto ray = [&](double angle)
@@ -461,102 +801,116 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 			shore += 0.5;
 		return std::pair<double, double>{rim, shore};
 	};
-	// The landing: where the crossing is shortest, ties to the first of 72 directions from a random
-	// start, so the landing is not always on the same side.
-	const double firstDirection = context.bounded("central-quarry-bars", 72) * 2 * kPi / 72;
-	double landing = firstDirection, shortest = 1e9;
-	for (int d = 0; d < 72; ++d)
-	{
-		const double angle = firstDirection + d * 2 * kPi / 72;
-		const auto [rim, shore] = ray(angle);
-		if (shore - rim < shortest)
-		{
-			shortest = shore - rim;
-			landing = angle;
-		}
-	}
+	// The crossings, evenly round the island give or take a little, turned to where the longest of
+	// them is shortest, ties to the first of 72 turns from a random start.
 	const int bars = std::clamp(o.sandBars, 1, 4);
-	std::vector<unsigned char> barCorners(n, 0);
-	std::vector<unsigned char> mainlandGrass(n, 0);
-	for (int i = 0; i < n; ++i)
-		mainlandGrass[i] = L.terrain[i] == GRASS && !islandCorners[i];
-	const std::vector<unsigned char> nearShore = dilate(t, mainlandGrass, kBarShoreReach);
 	std::vector<double> barAngles;
-	for (int b = 0; b < bars; ++b)
 	{
-		// A bar that would hug the shore (on a stretched lake a wide fan angle ran along it, review round
-		// 6) is drawn again with its fan angle closer to the landing's.
-		std::vector<StrokePoint> path;
-		double angle = landing;
-		ShapePoint to{0, 0};
-		for (int attempt = 0; attempt < kBarAttempts; ++attempt)
+		std::vector<double> lean;
+		for (int b = 0; b < bars; ++b)
+			lean.push_back((context.bounded("central-quarry-bars", 1000) / 1000.0 * 2 - 1) *
+						   kCrossingJitterDegrees * kPi / 180);
+		const double first = context.bounded("central-quarry-bars", 72) * 2 * kPi / 72;
+		double shortest = 1e9;
+		for (int d = 0; d < 72; ++d)
 		{
-		const double jitter = (context.bounded("central-quarry-bars", 1000) / 1000.0 * 2 - 1) *
-							  kBarFanJitterDegrees * kPi / 180;
-		angle = landing + (kBarFanDegrees[bars - 1][b] * kPi / 180 + (bars > 1 ? jitter : 0)) *
-							  std::pow(kBarFanShrink, attempt);
-		// Its island end: on the landing, a little either side along the rim.
-		const auto [landRim, landShore] = ray(landing);
-		(void)landShore;
-		const double along = (context.bounded("central-quarry-bars", 1000) / 1000.0 * 2 - 1) *
-							 kLandingSpreadTiles;
-		const ShapePoint from{ix + std::cos(landing) * (landRim - 2) - std::sin(landing) * along,
-							  iy + std::sin(landing) * (landRim - 2) + std::cos(landing) * along};
+			std::vector<double> angles;
+			double longest = 0;
+			for (int b = 0; b < bars; ++b)
+			{
+				angles.push_back(first + d * 2 * kPi / 72 + b * 2 * kPi / bars + lean[b]);
+				const auto [rim, shore] = ray(angles.back());
+				longest = std::max(longest, shore - rim);
+			}
+			if (longest < shortest)
+			{
+				shortest = longest;
+				barAngles = angles;
+			}
+		}
+		context.telemetry.measure("central-quarry.bars.longest-crossing", shortest);
+	}
+	std::vector<unsigned char> barCorners(n, 0), deckCorners(n, 0);
+	std::vector<int> landfalls; // where each crossing's road comes ashore
+	for (double angle : barAngles)
+	{
 		const auto [rim, shore] = ray(angle);
-		(void)rim;
-		to = ShapePoint{ix + std::cos(angle) * (shore + 3), iy + std::sin(angle) * (shore + 3)};
-		path = wanderingPath(t, from, to, kBarWideHalf, kBarWander, 0, context.stream("central-quarry-bars"));
-		int hugging = 0;
-		for (const StrokePoint &point : path)
-			hugging += nearShore[t.at(int(std::lround(point.x)), int(std::lround(point.y)))] &&
-					   std::hypot(point.x - to.x, point.y - to.y) > kBarEndReach;
-		if (hugging <= kBarHugLimit)
-			break;
-		context.telemetry.fallback("central-quarry.bars.hugged-shore", "A bar ran along the shore; fan narrowed", b);
-		}
-		barAngles.push_back(angle);
-		// A shoal: wide at both shores, narrow in the middle.
-		for (size_t k = 0; k < path.size(); ++k)
-		{
-			const double f = path.size() > 1 ? double(k) / (path.size() - 1) : 0;
-			path[k].halfWidth =
-				kBarNarrowHalf + (kBarWideHalf - kBarNarrowHalf) * std::pow(std::abs(2 * f - 1), 1.5);
-		}
-		strokePath(barCorners, t, path);
-		// Islets along the bar.
-		for (int k = 0; k < kIsletsPerBar && path.size() > 4; ++k)
-		{
-			const size_t at =
-				path.size() / 4 + context.bounded("central-quarry-bars", std::uint32_t(path.size() / 2));
-			const double radius =
-				kLeastIsletRadius +
-				context.bounded("central-quarry-bars", 1000) / 1000.0 * kIsletRadiusSpread;
-			strokePath(barCorners, t, {StrokePoint{path[at].x, path[at].y, radius}});
-		}
+		const ShapePoint from{ix + std::cos(angle) * (rim - 2), iy + std::sin(angle) * (rim - 2)};
+		const ShapePoint to{ix + std::cos(angle) * (shore + kCrossingLandfall),
+							iy + std::sin(angle) * (shore + kCrossingLandfall)};
+		std::vector<StrokePoint> path =
+			wanderingPath(t, from, to, kBankHalf, kCrossingWander, 0.12, context.stream("central-quarry-bars"));
+		std::vector<unsigned char> own(n, 0);
+		strokePath(own, t, path);
+		for (int i = 0; i < n; ++i)
+			barCorners[i] |= own[i] ? 1 << int(landfalls.size()) : 0;
+		for (StrokePoint &p : path)
+			p.halfWidth = kRoadHalf;
+		strokePath(deckCorners, t, path);
+		landfalls.push_back(t.at(int(std::lround(to.x)), int(std::lround(to.y))));
 	}
 	for (int i = 0; i < n; ++i)
-		if (barCorners[i] && L.terrain[i] == WATER)
-			L.terrain[i] = SAND;
-	context.telemetry.measure("central-quarry.bars.landing-crossing", shortest);
+		if (!islandCorners[i])
+		{
+			if (barCorners[i] && L.terrain[i] == WATER)
+				L.terrain[i] = MUD;
+			if (o.haulRoads && deckCorners[i])
+				L.terrain[i] = TRAIL;
+		}
 
-	// The garden, on the far side of the island from the landing, sealed by a line of sand corners.
-	L.gardenAngle = landing + kPi;
+	// The pit. Its slipway breaks the wall in the middle of the widest stretch between two gates.
+	PitFrame frame;
+	frame.x = ix;
+	frame.y = iy;
+	frame.radius = islandR;
+	frame.gates = barAngles;
+	frame.design = o.pit > 0 ? PitDesign(o.pit - 1)
+							 : PitDesign(context.bounded("central-quarry-design", int(PitDesign::Count)));
 	{
-		const auto [rim, shore] = ray(L.gardenAngle);
-		(void)shore;
-		L.gardenRadius = std::clamp(islandR * kGardenShare, kLeastGarden, kGreatestGarden);
-		const double reach = std::max(0.0, rim - 1);
-		L.gardenX = ix + std::cos(L.gardenAngle) * reach;
-		L.gardenY = iy + std::sin(L.gardenAngle) * reach;
+		std::vector<double> turns;
+		for (double angle : barAngles)
+			turns.push_back(std::fmod(std::fmod(angle, 2 * kPi) + 2 * kPi, 2 * kPi));
+		std::sort(turns.begin(), turns.end());
+		double widest = -1;
+		for (size_t b = 0; b < turns.size(); ++b)
+		{
+			const double next = b + 1 < turns.size() ? turns[b + 1] : turns[0] + 2 * kPi;
+			if (next - turns[b] > widest)
+			{
+				widest = next - turns[b];
+				frame.slip = (turns[b] + next) / 2;
+			}
+		}
 	}
-	L.garden = stampSealedOval(
-		L.terrain, t, islandCorners,
-		SealedOval{L.gardenX, L.gardenY, L.gardenAngle, L.gardenRadius, kGardenStretch, kGardenSealWidth,
-				   kGardenSealSway},
-		periodicNoise(t.w, t.h, kGardenSealPeriod, context.stream("central-quarry-garden")));
+	for (auto *mask : {&L.island, &L.gates, &L.slipway, &L.quarry, &L.wall, &L.shoulder, &L.garden, &L.roads})
+		mask->assign(n, 0);
+	const PitDesign asked = frame.design;
+	// A small isle has no floor to spare for a hill or a pool.
+	if (islandR < kSmallIsland)
+		frame.design = PitDesign::Open;
+	// Squeezed until everything fits; a hill or a pool that never does gives way to the open floor.
+	const Layout unpitted = L;
+	for (int attempt = 0; attempt < 2 * kPitSqueezes; ++attempt)
+	{
+		L = unpitted;
+		frame.squeeze = attempt % kPitSqueezes;
+		if (attempt >= kPitSqueezes)
+			frame.design = PitDesign::Open;
+		frame.lastResort = attempt + 1 == 2 * kPitSqueezes;
+		if (L.failure = drawPit(L, islandCorners, frame, o.quarrySize, context); L.failure.empty())
+			break;
+	}
+	if (!L.failure.empty())
+		return L;
+	context.telemetry.choice("central-quarry.pit", pitName(frame.design));
+	if (frame.design != asked)
+		context.telemetry.fallback("central-quarry.pit.opened", "No room for the pit's design; an open pit instead");
+	context.telemetry.measure("central-quarry.pit.squeeze", frame.squeeze);
+	context.telemetry.measure("central-quarry.quarry.faces", L.faces);
+	context.telemetry.measure("central-quarry.garden.tiles", int(std::count(L.garden.begin(), L.garden.end(), 1)));
 
 	// Streams from the country into the lake, keeping clear of the bars' shore ends, each crossed by
-	// sand fords.
+	// gravel fords.
 	L.streams.assign(n, 0);
 	const std::vector<unsigned char> barKeepOut = dilate(t, barCorners, kStreamBarGap);
 	// Other streams, except where they meet the lake: every stream ends there.
@@ -651,7 +1005,7 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 									kFordHalf * (0.8 + 0.4 * context.bounded("central-quarry-fords", 1000) / 1000.0)}});
 			for (int i = 0; i < n; ++i)
 				if (ford[i] && L.streams[i])
-					L.terrain[i] = SAND;
+					L.terrain[i] = MUD;
 		}
 		++streamsDrawn;
 		streamKeepOut = dilate(t, L.streams, kStreamGap);
@@ -666,7 +1020,7 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 		if (barCorners[i])
 			for (int dy = -1; dy <= 0; ++dy)
 				for (int dx = -1; dx <= 0; ++dx)
-					L.bars[t.at(t.remainderX(i) + dx, i / t.w + dy)] = 1;
+					L.bars[t.at(t.remainderX(i) + dx, i / t.w + dy)] |= barCorners[i];
 
 	// The country round the lake: woodland where a noise field is highest, farmland elsewhere, each
 	// with its ponds, kept off the lake.
@@ -755,21 +1109,89 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 		}
 	context.telemetry.measure("central-quarry.lakes.wanted", wanted);
 	context.telemetry.measure("central-quarry.lakes.placed", placed);
-	const std::vector<unsigned char> none(n, 0);
-	L.woodPonds = BiomeTerrain{none, none, none};
-	L.farmPonds = BiomeTerrain{none, none, none};
+	// The highland: tors of bare rock on the high ground, their long axes along one grain, each with a
+	// broken skirt of scree, and dry heath round them where no water is near enough for bare ground to
+	// cost a field its growth. Damp meadow lines the streams.
+	{
+		const std::vector<int> relief = fractalNoise(t.w, t.h, 56, 3, context.stream("central-quarry-relief"));
+		const std::vector<int> scatter = periodicNoise(t.w, t.h, 6, context.stream("central-quarry-scree"));
+		const std::vector<int> heath = fractalNoise(t.w, t.h, 18, 2, context.stream("central-quarry-scree"));
+		const double grain = context.bounded("central-quarry-relief", 1800) / 1800.0 * kPi;
+		std::vector<unsigned char> water(n, 0), busy(n, 0), tors(n, 0), spaced(n, 0), grass(n, 0);
+		for (int i = 0; i < n; ++i)
+		{
+			water[i] = L.terrain[i] == WATER;
+			busy[i] = L.terrain[i] != GRASS || islandCorners[i];
+		}
+		const std::vector<int> fromWet = stepsFrom(t, water), fromBusy = stepsFrom(t, busy);
+		const int wantedTors = n / kTilesPerTor;
+		int raised = 0;
+		for (int attempt = 0; attempt < wantedTors * 12 && raised < wantedTors; ++attempt)
+		{
+			const int cx = int(context.bounded("central-quarry-tors", std::uint32_t(t.w)));
+			const int cy = int(context.bounded("central-quarry-tors", std::uint32_t(t.h)));
+			const double r = kLeastTor + (kGreatestTor - kLeastTor) * context.bounded("central-quarry-tors", 1000) / 1000.0;
+			const double stretch = 1.2 + context.bounded("central-quarry-tors", 121) / 100.0;
+			const double axis = grain + (context.bounded("central-quarry-tors", 61) - 30.0) * kPi / 180;
+			const RadialShape shape(r, 0.32, context, "central-quarry-tors");
+			if (relief[t.at(cx, cy)] < kTorRelief)
+				continue;
+			std::vector<int> corners;
+			bool clear = true;
+			const int reach = int(std::ceil(r * stretch * 1.32)) + 1;
+			for (int dy = -reach; dy <= reach && clear; ++dy)
+				for (int dx = -reach; dx <= reach && clear; ++dx)
+					if (insideOutline(t, shape, cx, cy, stretch, axis, cx + dx, cy + dy))
+					{
+						const int i = t.at(cx + dx, cy + dy);
+						clear = fromBusy[i] >= kTorClearance && !spaced[i];
+						corners.push_back(i);
+					}
+			if (!clear || corners.empty())
+				continue;
+			++raised;
+			for (int i : corners)
+			{
+				tors[i] = 1;
+				for (int dy = -kTorGap; dy <= kTorGap; ++dy)
+					for (int dx = -kTorGap; dx <= kTorGap; ++dx)
+						spaced[t.at(t.remainderX(i) + dx, i / t.w + dy)] = 1;
+			}
+		}
+		for (int i = 0; i < n; ++i)
+			grass[i] = L.terrain[i] == GRASS && !tors[i] && fromBusy[i] >= 2;
+		// Round distances, not steps: a skirt by steps is a box.
+		const std::vector<std::int64_t> fromTor = distanceSquaredTo(t, tors), fromStreams = distanceSquaredTo(t, L.streams);
+		const auto within = [&](std::int64_t squared, double reach) { return squared >= 0 && double(squared) <= reach * reach; };
+		for (int i = 0; i < n; ++i)
+		{
+			if (tors[i])
+				L.terrain[i] = RIDGE_ROCK;
+			else if (grass[i] && within(fromTor[i], 0.6 + kScreeReach * std::clamp((scatter[i] - 26000) / 22000.0, 0.0, 1.0)))
+				L.terrain[i] = MUD;
+			else if (grass[i] && fromWet[i] >= kHeathDry && within(fromTor[i], kHeathReach * std::clamp((heath[i] - 27000) / 14000.0, 0.0, 1.0)))
+				L.terrain[i] = DIRT;
+			else if (L.terrain[i] == GRASS && !islandCorners[i] && !barCorners[i] && relief[i] < 36000 &&
+					 within(fromStreams[i], 1 + kMeadowReach * scatter[i] / 65536.0))
+				L.terrain[i] = LOAM;
+		}
+		thickenRidges(L.terrain, t, [&](int i)
+					  { return fromBusy[i] >= 4 && (L.terrain[i] == MUD || L.terrain[i] == GRASS || L.terrain[i] == DIRT); },
+					  nullptr, RIDGE_ROCK);
+		for (int i = 0; i < n; ++i)
+		{
+			const bool soil = L.terrain[i] == GRASS || L.terrain[i] == LOAM;
+			L.woodland[i] = L.woodland[i] && soil;
+			L.open[i] = L.open[i] && soil;
+		}
+		context.telemetry.measure("central-quarry.tors", raised);
+		context.telemetry.measure("central-quarry.heath", int(std::count(L.terrain.begin(), L.terrain.end(), DIRT)));
+	}
 
 	// The ground as the game will draw it, and every tile's walk to the isle.
-	TerrainSketch beached = L.terrain;
-	layBeaches(beached, t);
-	const std::vector<unsigned char> pureWater = pureTiles(beached, t, WATER);
-	const std::vector<unsigned char> pureGrass = pureTiles(beached, t, GRASS);
-	const auto walkable = walkableTiles(beached, t);
-	TerrainSketch islandSketch(n, WATER);
-	for (int i = 0; i < n; ++i)
-		if (islandCorners[i])
-			islandSketch[i] = GRASS;
-	L.island = pureTiles(islandSketch, t, GRASS);
+	const std::vector<unsigned char> pureWater = pureTiles(L.terrain, t, WATER);
+	const std::vector<unsigned char> pureGrass = pureTiles(L.terrain, t, GRASS);
+	const auto walkable = walkableTiles(L.terrain, t);
 	const std::vector<unsigned char> mainland = largestRegion(t, walkable, GridNeighbors::Eight);
 	int islandTiles = 0;
 	for (int i = 0; i < n; ++i)
@@ -778,44 +1200,16 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 			++islandTiles;
 			if (!mainland[i])
 			{
-				L.failure = "A sand bar did not reach the island.";
+				L.failure = "A crossing did not reach the island.";
 				return L;
 			}
 		}
-	// The quarry's ground: the largest connected piece of the island at least quarryInset from its
-	// shore and clear of the garden, which must hold the outcrop kQuarryRoomFactor times over. The
-	// island's inner ground can come apart in pieces (128x128, seed 8: the outcrop stopped at 6 tiles in
-	// a small piece while the design counted room across all of them).
-	const std::vector<unsigned char> nearGarden = dilate(t, L.garden, 2);
-	for (L.quarryInset = kQuarryInset; L.quarryInset >= 1; --L.quarryInset)
-	{
-		std::vector<unsigned char> inland = erode(t, L.island, L.quarryInset);
-		for (int i = 0; i < n; ++i)
-			inland[i] = inland[i] && !nearGarden[i];
-		L.quarryGround = largestRegion(t, inland, GridNeighbors::Eight);
-		if (std::count(L.quarryGround.begin(), L.quarryGround.end(), 1) >= kQuarryRoomFactor * o.quarrySize)
-			break;
-	}
-	if (L.quarryInset < 1)
-	{
-		L.failure = "The island has no room for its quarry; use a bigger island.";
-		return L;
-	}
-	// The outcrop starts from the tile of its ground nearest the island's middle.
-	{
-		const int cx = int(std::lround(ix)), cy = int(std::lround(iy));
-		int nearest = -1, best = INT_MAX;
-		for (int i = 0; i < n; ++i)
-			if (L.quarryGround[i] && t.dist2(cx, cy, t.remainderX(i), i / t.w) < best)
-			{
-				best = t.dist2(cx, cy, t.remainderX(i), i / t.w);
-				nearest = i;
-			}
-		L.quarryX = t.remainderX(nearest);
-		L.quarryY = nearest / t.w;
-	}
 	const std::vector<int> toIsle = stepsFrom(t, L.island, walkable);
-	const std::vector<int> swimToIsle = stepsFrom(t, L.island);
+	// A swimmer's way in: over land and water, but only by a gate or the slipway.
+	std::vector<unsigned char> amphibious = walkable;
+	for (int i = 0; i < n; ++i)
+		amphibious[i] = amphibious[i] || pureWater[i];
+	const std::vector<int> swimToIsle = stepsFrom(t, L.island, amphibious);
 	const std::vector<int> fromWater = stepsFrom(t, pureWater);
 
 	// The sites: roomy grass on the mainland, clear of the lake, all at about the same walk from the
@@ -844,10 +1238,11 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 	}
 	// A pick prefers a site whose crops already regrow and whose reachable room is enough, so a
 	// pond is dug only where the band holds no watered ground (spreadInWalkBand, WalkBandStarts.h).
-	const Fertility::Field startField = cropGrowthField(beached, t);
+	const Fertility::Field startField = cropGrowthField(L.terrain, t);
 	const WalkBandStarts starts =
 		spreadInWalkBand(t, roomy, walkable, toIsle, swimToIsle, startField, teams, mapScale, lakeR,
-						 context, "central-quarry-sites", "central-quarry.sites.candidates", walkBand());
+						 context, "central-quarry-sites", "central-quarry.sites.candidates",
+						 walkBand(t.at(int(std::lround(lx)), int(std::lround(ly)))));
 	L.sites = starts.sites;
 	L.distance = starts.distance;
 	L.band = starts.band;
@@ -910,18 +1305,97 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 		context.telemetry.measure("central-quarry.ponds.fertility-after", watered.after, k);
 	}
 
+	// The haul roads: from every colony's dooryard to the crossing it reaches soonest, wandering with
+	// the land and sharing a road already laid. Paths double a unit's speed and take no crop.
 	std::vector<unsigned char> homes(n, 0);
 	for (int site : L.sites)
 		homes[site] = 1;
+	if (o.haulRoads)
+	{
+		const std::vector<int> broad = fractalNoise(t.w, t.h, 26, 3, context.stream("central-quarry-roads"));
+		const std::vector<int> fine = fractalNoise(t.w, t.h, 8, 2, context.stream("central-quarry-roads"));
+		const std::vector<int> warpX = fractalNoise(t.w, t.h, 24, 2, context.stream("central-quarry-roads"));
+		const std::vector<int> warpY = fractalNoise(t.w, t.h, 24, 2, context.stream("central-quarry-roads"));
+		const std::vector<unsigned char> land = walkableTiles(L.terrain, t);
+		std::vector<unsigned char> wet(n, 0), gravel(n, 0);
+		for (int i = 0; i < n; ++i)
+		{
+			wet[i] = L.terrain[i] == WATER;
+			gravel[i] = L.terrain[i] == MUD || L.terrain[i] == TRAIL;
+		}
+		const std::vector<unsigned char> shore = dilate(t, wet, 2), crossing = dilate(t, gravel, 3);
+		const std::vector<unsigned char> goal = tileMask(t, landfalls);
+		std::vector<unsigned char> paved(n, 0);
+		for (int k = 0; k < teams; ++k)
+		{
+			const int sx = t.remainderX(L.sites[k]), sy = L.sites[k] / t.w;
+			// Off the water unless on a ford or a crossing, and well clear of every other home: a road
+			// skirting one closes its dooryard in with its own timber (the Hungry Marches).
+			const auto sound = [&](int i)
+			{
+				if (!land[i] || L.island[i] || (shore[i] && !crossing[i]))
+					return false;
+				for (int other = 0; other < teams; ++other)
+					if (t.chebyshev(t.remainderX(L.sites[other]), L.sites[other] / t.w, t.remainderX(i), i / t.w) <
+						(other == k ? kRoadDooryard : kRoadHomeGap))
+						return false;
+				return true;
+			};
+			std::vector<int> door;
+			for (int i = 0; i < n; ++i)
+				if (t.chebyshev(sx, sy, t.remainderX(i), i / t.w) == kRoadDooryard && sound(i))
+					door.push_back(i);
+			std::vector<int> route = cheapestWalk(
+				t, GridNeighbors::Eight, door, goal,
+				[&](int, int to, int dx, int dy)
+				{
+					if (!sound(to))
+						return -1;
+					const int length = dx && dy ? 14 : 10;
+					const double b = broad[to] / 65535.0, f = fine[to] / 65535.0;
+					return paved[to] ? length * 8 / 10 : length + int(length * (kRoadSwell * b * b + kRoadRipple * f * f * f));
+				});
+			if (route.empty())
+			{
+				context.telemetry.fallback("central-quarry.roads.none", "No ground for a colony's haul road", k);
+				continue;
+			}
+			if (goal[route.front()])
+				std::reverse(route.begin(), route.end());
+			// The new road ends where its walk first meets one already laid; following that road on
+			// would bend apart from it and lay two abreast.
+			if (const auto joined = std::find_if(route.begin(), route.end(), [&](int i) { return paved[i] != 0; });
+				joined != route.end())
+				route.erase(joined + 1, route.end());
+			std::vector<int> bent = route;
+			for (double reach : {kRoadBend, kRoadBend / 2, kRoadBend / 4, 0.0})
+				if (const std::vector<int> tried = bendRoute(t, route, warpX, warpY, reach);
+					std::all_of(tried.begin(), tried.end(), sound))
+				{
+					bent = tried;
+					break;
+				}
+			for (int i : bent)
+				for (int dy = 0; dy <= 1; ++dy)
+					for (int dx = 0; dx <= 1; ++dx)
+						paved[t.at(t.remainderX(i) + dx, i / t.w + dy)] = 1;
+		}
+		paveRoute(L.terrain, t, paved, 2, TRAIL,
+				  [&](int c) { return L.terrain[c] != WATER && !islandCorners[c]; });
+	}
+	for (int i = 0; i < n; ++i)
+		L.roads[i] = L.terrain[i] == TRAIL && !islandCorners[i];
 	L.noCover = dilate(t, homes, kHomeClearing);
 	L.noFields = dilate(t, homes, kFieldClearing);
-	layBeaches(L.terrain, t);
+	// The look: granite highland, the country grey stone belongs to. The rules are already fixed.
+	paintClimate(L.terrain, t, kClimateLooks[kQuarryClimate], LookRoles{});
 
 	context.telemetry.measure("central-quarry.lake.radius", lakeR);
 	context.telemetry.measure("central-quarry.island.radius", islandR);
 	context.telemetry.measure("central-quarry.island.tiles", islandTiles);
 	context.telemetry.measure("central-quarry.island.drift", drift);
 	context.telemetry.measure("central-quarry.bars", bars);
+	context.telemetry.measure("central-quarry.roads.vertices", int(std::count(L.roads.begin(), L.roads.end(), 1)));
 	context.telemetry.measure("central-quarry.sites.distance", L.distance);
 	context.telemetry.measure("central-quarry.sites.band", L.band);
 	context.telemetry.measure("central-quarry.sites.spacing", bestSpacing);
@@ -934,6 +1408,26 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 Layout design(const GenerationRequest &request, GenerationContext &context)
 {
 	return cachedDesign<Layout>(request, context, designAfresh);
+}
+
+// What a colony's haul costs: from its workers to the nearest tile they can mine the quarry from, in
+// tiles of ordinary ground, a road counting half and gravel more, deposits and buildings in the way.
+// -1 when no worker reaches the stone.
+double haulCost(const GenerationMap &map, const Torus &t, const std::vector<int> &workers,
+				const std::vector<unsigned char> &quarry)
+{
+	const std::vector<unsigned char> beside = dilate(t, quarry, 1), open = walkableTiles(map);
+	const auto enter = [&](int i)
+	{ return 10 * 256 / std::max(1, int(map.terrainPropertiesAt(t.remainderX(i), i / t.w).groundSpeedQ8)); };
+	const std::vector<int> route =
+		cheapestWalk(t, GridNeighbors::Eight, workers, beside,
+					 [&](int, int to, int, int) { return open[to] ? enter(to) : -1; });
+	if (route.empty())
+		return -1;
+	double cost = 0;
+	for (size_t k = 0; k + 1 < route.size(); ++k)
+		cost += enter(route[k]) / 10.0;
+	return cost;
 }
 
 bool generate(GenerationWorld &game, GenerationContext &context)
@@ -975,9 +1469,10 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	const std::vector<unsigned char> reserved = swarmSurroundings(t, context);
 	const std::vector<unsigned char> nearBars = dilate(t, L.bars, kBarClearance);
 	const std::vector<unsigned char> nearIsland = dilate(t, L.island, 1);
+	const std::vector<unsigned char> nearRoads = dilate(t, L.roads, 1);
 	std::vector<unsigned char> ambientClear(n, 0);
 	for (int i = 0; i < n; ++i)
-		ambientClear[i] = reserved[i] || L.noFields[i] || nearBars[i] || nearIsland[i] || L.commons[i];
+		ambientClear[i] = reserved[i] || L.noFields[i] || nearBars[i] || nearIsland[i] || nearRoads[i] || L.commons[i];
 	// Woodland's cover only where no crop regrows: on watered ground it grew from 24% of the map to
 	// 31% in 50,000 ticks and took a fifth of the building sites (review round 1). Watered woodland
 	// still carries the kit's fields and woodlots.
@@ -985,9 +1480,12 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	std::vector<unsigned char> noCover = L.noCover;
 	for (int i = 0; i < n; ++i)
 		noCover[i] = noCover[i] || watered.at(t.remainderX(i), i / t.w) > 0;
-	furnishBiome(map, t, context, L.woodland, L.woodPonds, scaledBiome(woodlandKit(), amounts),
+	// The biomes dig no ponds of their own: the design has laid every lake.
+	const std::vector<unsigned char> none(n, 0);
+	const BiomeTerrain noPonds{none, none, none};
+	furnishBiome(map, t, context, L.woodland, noPonds, scaledBiome(woodlandKit(), amounts),
 				 ambientClear, "central-quarry-woodland", &noCover);
-	furnishBiome(map, t, context, L.open, L.farmPonds, scaledBiome(farmlandKit(), amounts),
+	furnishBiome(map, t, context, L.open, noPonds, scaledBiome(farmlandKit(), amounts),
 				 ambientClear, "central-quarry-farmland", &noCover);
 	std::vector<unsigned char> homeSites(n, 0);
 	for (int site : L.sites)
@@ -1023,7 +1521,8 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 					const int x = t.remainderX(to), y = to / t.w;
 					if (!map.terrainPropertiesAt(x, y).walkable || map.getBuilding(x, y) != NOGBID)
 						return -1;
-					return map.isResource(x, y) ? 11 : 10;
+					return 10 * 256 / std::max(1, int(map.terrainPropertiesAt(x, y).groundSpeedQ8)) +
+						   (map.isResource(x, y) ? 1 : 0);
 				});
 			for (int i : route)
 				for (int dy = -kTrailCorridor; dy <= kTrailCorridor; ++dy)
@@ -1079,7 +1578,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	for (int i = 0; i < n; ++i)
 		kit[i] = !kit[i] && map.isResource(t.remainderX(i), i / t.w);
 
-	// The island's garden, unscaled: a holder's foothold whatever the amounts say.
+	// The pit's garden, unscaled: a holder's foothold whatever the amounts say.
 	context.stage = "central-quarry garden";
 	{
 		const auto [wheat, wood] =
@@ -1089,60 +1588,13 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		context.telemetry.measure("central-quarry.garden.wood", wood);
 	}
 
-	// The quarry: the only stone, on the island's middle.
+	// The quarry: the only stone, on the faces the design kept grass for.
 	context.stage = "central-quarry quarry";
-	const auto rock = [&](int i) { return L.quarryGround[i] && clearGround(map, t.remainderX(i), i / t.w); };
-	const int span = 2 * kQuarryDrift + 1;
-	int first = seedNear(
-		t,
-		L.quarryX - kQuarryDrift + int(context.bounded("central-quarry-quarry", std::uint32_t(span))),
-		L.quarryY - kQuarryDrift + int(context.bounded("central-quarry-quarry", std::uint32_t(span))),
-		kQuarryDrift * 2, rock);
-	std::vector<unsigned char> outcrop(n, 0);
-	int quarryTilesPlaced = 0;
-	if (first >= 0)
-	{
-		outcrop[first] = 1;
-		quarryTilesPlaced = 1;
-	}
-	while (first >= 0 && quarryTilesPlaced < o.quarrySize)
-	{
-		// The frontier tiles touching the most rock so far, so the outcrop grows as a compact knot
-		// rather than a twig (review round 6), still rough from the random pick among them.
-		std::vector<int> frontier;
-		int mostTouching = 0;
-		for (int i = 0; i < n; ++i)
-		{
-			if (outcrop[i] || !rock(i))
-				continue;
-			int touching = 0;
-			for (int dy = -1; dy <= 1; ++dy)
-				for (int dx = -1; dx <= 1; ++dx)
-					touching += outcrop[t.at(t.remainderX(i) + dx, i / t.w + dy)] != 0;
-			if (touching == 0 || touching < mostTouching)
-				continue;
-			if (touching > mostTouching)
-			{
-				frontier.clear();
-				mostTouching = touching;
-			}
-			frontier.push_back(i);
-		}
-		if (frontier.empty())
-			break;
-		outcrop[frontier[context.bounded("central-quarry-quarry",
-										 std::uint32_t(frontier.size()))]] = 1;
-		++quarryTilesPlaced;
-	}
 	for (int i = 0; i < n; ++i)
-		if (outcrop[i])
+		if (L.quarry[i])
 			map.setResourceByIndex(t.remainderX(i), i / t.w, STONE, 1);
-	context.telemetry.measure("central-quarry.quarry.tiles", quarryTilesPlaced);
-	if (quarryTilesPlaced != o.quarrySize)
-	{
-		context.detail = "The island has no room for its quarry; use a bigger island.";
-		return false;
-	}
+	context.telemetry.measure("central-quarry.quarry.tiles",
+							  int(std::count(L.quarry.begin(), L.quarry.end(), 1)));
 
 	// The routes between colonies and from every colony to the isle, then the crop guarantee, then
 	// the routes again in case a top-up landed on a lane.
@@ -1150,6 +1602,11 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	const std::vector<int> lie =
 		periodicNoise(t.w, t.h, kTrailNoisePeriod, context.stream("central-quarry-trails"));
 	std::vector<unsigned char> quarryTiles(n, 0), protect(n, 0);
+	// Nothing ever stands on a road, so with haul roads a trail only has to reach one.
+	std::vector<unsigned char> trailhead = L.island;
+	for (int i = 0; i < n; ++i)
+		trailhead[i] = trailhead[i] || (o.haulRoads && L.roads[i] &&
+										map.terrainPropertiesAt(t.remainderX(i), i / t.w).groundSpeedQ8 > 256);
 	for (int i = 0; i < n; ++i)
 	{
 		quarryTiles[i] = map.getResource(t.remainderX(i), i / t.w).type == STONE;
@@ -1169,12 +1626,15 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	{
 		const std::vector<std::vector<int>> workers = unitTilesByTeam(map, teams);
 		for (int k = 0; k < teams; ++k)
-			if (!workers[k].empty() && !openTrail(map, t, workers[k], L.island, protect, protect, &lie, 10, kRouteRadius) &&
-				!openTrail(map, t, workers[k], L.island, quarryTiles, protect, &lie, 10, kRouteRadius))
+			if (!workers[k].empty() && !openTrail(map, t, workers[k], trailhead, protect, protect, &lie, 10, kRouteRadius) &&
+				!openTrail(map, t, workers[k], trailhead, quarryTiles, protect, &lie, 10, kRouteRadius))
 			{
 				context.detail = "Colony " + std::to_string(k) + " has no walk to the isle.";
 				return false;
 			}
+		// With haul roads the trail was only to the road, which nothing blocks.
+		if (o.haulRoads)
+			return true;
 		// A natural trail that wandered too far round the woods is cut again straight, so every
 		// colony's walk stays within the band the design balanced (512x512 with eight colonies: walks
 		// differed by up to 37 steps with natural trails alone).
@@ -1190,15 +1650,15 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 				// First a trail with half the bend, then, if that still wanders, a straight one.
 				context.telemetry.fallback("central-quarry.trails.recut",
 										   "A natural trail wandered; cut again with less bend", k);
-				if (!openTrail(map, t, workers[k], L.island, protect, protect, &lie, 5, kRouteRadius))
-					openTrail(map, t, workers[k], L.island, quarryTiles, protect, &lie, 5, kRouteRadius);
+				if (!openTrail(map, t, workers[k], trailhead, protect, protect, &lie, 5, kRouteRadius))
+					openTrail(map, t, workers[k], trailhead, quarryTiles, protect, &lie, 5, kRouteRadius);
 				if (reachesWithin(tileMask(t, workers[k]), walkableTiles(map), limit))
 					continue;
 				context.telemetry.fallback("central-quarry.trails.straightened",
 										   "A trail still wandered; cut straight", k);
 				// Round the kit, which it may not clear, and through it only if nothing else reaches.
-				if (!openTrail(map, t, workers[k], L.island, protect, protect, nullptr, 0, kRouteRadius) &&
-					!openTrail(map, t, workers[k], L.island, quarryTiles, protect, nullptr, 0, kRouteRadius))
+				if (!openTrail(map, t, workers[k], trailhead, protect, protect, nullptr, 0, kRouteRadius) &&
+					!openTrail(map, t, workers[k], trailhead, quarryTiles, protect, nullptr, 0, kRouteRadius))
 				{
 					context.detail = "Colony " + std::to_string(k) + " has no walk to the isle.";
 					return false;
@@ -1217,7 +1677,10 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		return false;
 	// Where trails and routes cut through fields they leave one-tile strips of crop between two lanes
 	// (review round 4, 128 maps); a crop tile open on two opposite sides goes, outside the kits.
-	const int slivers = removeCropSlivers(map, t, protect);
+	std::vector<unsigned char> keepCrops = protect;
+	for (int i = 0; i < n; ++i)
+		keepCrops[i] = keepCrops[i] || L.garden[i];
+	const int slivers = removeCropSlivers(map, t, keepCrops);
 	context.telemetry.measure("central-quarry.fields.slivers", slivers);
 	if (context.telemetry.enabled())
 	{
@@ -1240,6 +1703,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 						bestTerrain = std::min(bestTerrain, terrain[i]);
 				}
 			context.telemetry.measure("central-quarry.isle.walk", best, k);
+			context.telemetry.measure("central-quarry.haul", haulCost(map, t, workers[k], L.quarry), k);
 			context.telemetry.measure("central-quarry.isle.terrain-walk", bestTerrain, k);
 		}
 	}
@@ -1258,9 +1722,7 @@ std::string validateRequest(const GenerationRequest &request)
 	return "";
 }
 
-// Checked on the finished world against the rebuilt design: the only stone is the quarry, on the
-// island, of the size asked; with the sand bars shut nobody walks onto the island; every colony
-// walks to colony 0 and to the isle, and their walks to it are even.
+// Checked on the finished world against the rebuilt design: the promises in the header comment.
 std::string validateWorld(const GenerationWorld &game, const GenerationContext &context)
 {
 	GenerationContext replay(context.request);
@@ -1271,48 +1733,76 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 	const CentralQuarryOptions o(context.request);
 	const Torus &t = L.t;
 	const int n = t.size(), teams = context.request.nbTeams;
-	int stone = 0;
-	for (int i = 0; i < n; ++i)
-		if (map.getResource(t.remainderX(i), i / t.w).type == STONE)
-		{
-			if (!L.island[i])
-				return "Stone at (" + std::to_string(t.remainderX(i)) + ", " + std::to_string(i / t.w) +
-					   ") is off the isle.";
-			++stone;
-		}
-	if (stone != o.quarrySize)
-		return "The quarry has " + std::to_string(stone) + " tiles, not " +
-			   std::to_string(o.quarrySize) + ".";
-	// The island's crops are its garden's, and the garden has some of each.
-	int gardenWheat = 0, gardenWood = 0;
+	const auto at = [&](int i)
+	{ return "(" + std::to_string(t.remainderX(i)) + ", " + std::to_string(i / t.w) + ")"; };
+	int stone = 0, gardenWheat = 0, gardenWood = 0;
 	for (int i = 0; i < n; ++i)
 	{
 		const int type = map.getResource(t.remainderX(i), i / t.w).type;
+		if ((type == STONE) != (L.quarry[i] != 0))
+			return (type == STONE ? "Stone off the quarry at " : "The quarry has no stone at ") + at(i) + ".";
+		stone += type == STONE;
 		if ((type == WHEAT || type == WOOD) && L.island[i] && !L.garden[i])
-			return "A crop at (" + std::to_string(t.remainderX(i)) + ", " + std::to_string(i / t.w) +
-				   ") lies on the isle outside its garden.";
+			return "A crop at " + at(i) + " lies in the pit outside its garden.";
 		gardenWheat += L.garden[i] && type == WHEAT;
 		gardenWood += L.garden[i] && type == WOOD;
 	}
+	if (stone != o.quarrySize)
+		return "The quarry has " + std::to_string(stone) + " tiles, not " + std::to_string(o.quarrySize) + ".";
 	if (gardenWheat == 0 || gardenWood == 0)
-		return "The isle's garden has no wheat or no wood.";
+		return "The pit's garden has " + std::to_string(gardenWheat) + " wheat and " + std::to_string(gardenWood) + " wood on " +
+			   std::to_string(std::count(L.garden.begin(), L.garden.end(), 1)) + " tiles.";
 
 	const ColonyWalk walk = walkFromFirstColony(map, teams, "the country", "");
 	if (!walk.error.empty())
 		return walk.error;
 
-	// With the bars shut, the island is out of reach on foot (terrain alone: deposits come and go).
-	std::vector<unsigned char> ground(n, 0), sources(n, 0);
-	for (int i = 0; i < n; ++i)
-		ground[i] = map.terrainPropertiesAt(t.remainderX(i), i / t.w).walkable && !L.bars[i];
+	// The wall holds. With the crossings shut nobody walks into the pit, and with the gates and the
+	// slipway shut nobody swims in either; the slipway itself does let a swimmer in.
+	std::vector<int> everyone;
 	for (const std::vector<int> &tiles : walk.workers)
-		for (int i : tiles)
-			sources[i] = 1;
-	const Flood shut = floodFrom(t, sources, ground);
-	for (int i : shut.visited)
-		if (L.island[i])
-			return "The isle can be walked to without a sand bar, at (" + std::to_string(t.remainderX(i)) +
-				   ", " + std::to_string(i / t.w) + ").";
+		everyone.insert(everyone.end(), tiles.begin(), tiles.end());
+	const auto outside = [&](int i) { return !L.island[i]; };
+	if (const int leak = leakWithShut(map, t, everyone, L.bars, false, outside); leak >= 0)
+		return "The pit can be walked into without a crossing, at " + at(leak) + ".";
+	for (int b = 0; b < std::clamp(o.sandBars, 1, 4); ++b)
+	{
+		std::vector<unsigned char> others(n, 0);
+		for (int i = 0; i < n; ++i)
+			others[i] = L.bars[i] && !(L.bars[i] >> b & 1);
+		if (leakWithShut(map, t, everyone, others, false, outside) < 0)
+			return "Crossing " + std::to_string(b + 1) + " does not lead into the pit.";
+	}
+	std::vector<unsigned char> openings(n, 0), crossingsShut(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		openings[i] = L.gates[i] || L.slipway[i];
+		crossingsShut[i] = L.gates[i] || L.bars[i];
+	}
+	if (const int leak = leakWithShut(map, t, everyone, openings, true, outside); leak >= 0)
+		return "The pit can be swum into past its wall, at " + at(leak) + ".";
+	if (leakWithShut(map, t, everyone, crossingsShut, true, outside) < 0)
+		return "The slipway lets no swimmer in.";
+	for (int i = 0; i < n; ++i)
+		if (map.vertexTerrainAt(t.remainderX(i), i / t.w) != L.terrain[i])
+			return "The ground at " + at(i) + " is not as designed.";
+	const std::vector<int> walked = stepsFrom(t, tileMask(t, everyone), walkableTiles(map));
+	for (int i = 0; i < n; ++i)
+		if (L.quarry[i] && !besideReached(t, walked, i))
+			return "Nobody can stand beside the stone at " + at(i) + ".";
+	double nearestHaul = 1e9, farthestHaul = 0;
+	for (int k = 0; k < teams; ++k)
+	{
+		const double cost = haulCost(map, t, walk.workers[k], L.quarry);
+		if (cost < 0)
+			return "Colony " + std::to_string(k) + " cannot reach the stone.";
+		nearestHaul = std::min(nearestHaul, cost);
+		farthestHaul = std::max(farthestHaul, cost);
+	}
+	// Nobody starts hopelessly farther from the stone than another.
+	if (farthestHaul > kGreatestHaulRatio * nearestHaul)
+		return "The colonies' hauls range from " + std::to_string(int(nearestHaul)) + " to " +
+			   std::to_string(int(farthestHaul)) + ".";
 
 	// Every colony's walk to the isle: to the nearest open island tile its workers reach.
 	const std::vector<unsigned char> open = walkableTiles(map);
@@ -1331,7 +1821,8 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 	const WalkSpread spread = walkSpread(map, t, walk.workers, targets);
 	if (spread.unreached >= 0)
 		return "Colony " + std::to_string(spread.unreached) + " cannot walk to the isle.";
-	if (spread.longest - spread.shortest > 2 * L.band + kWalkSlack)
+	// A road bends for the easiest ground, so with roads the haul above is what is balanced.
+	if (!o.haulRoads && spread.longest - spread.shortest > 2 * L.band + kWalkSlack)
 		return "The colonies' walks to the isle differ by " +
 			   std::to_string(spread.longest - spread.shortest) + " steps.";
 
@@ -1340,7 +1831,13 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 	std::vector<unsigned char> land(n, 0);
 	for (int i = 0; i < n; ++i)
 		land[i] = map.terrainPropertiesAt(t.remainderX(i), i / t.w).walkable;
-	const std::vector<int> swim = stepsFrom(t, L.island);
+	std::vector<unsigned char> amphibious(n, 0);
+	for (int i = 0; i < n; ++i)
+	{
+		const TerrainProperties &p = map.terrainPropertiesAt(t.remainderX(i), i / t.w);
+		amphibious[i] = p.walkable || p.swimmable;
+	}
+	const std::vector<int> swim = stepsFrom(t, L.island, amphibious);
 	std::vector<int> firstWorkers;
 	for (int k = 0; k < teams; ++k)
 	{
@@ -1372,6 +1869,7 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 CentralQuarryOptions::CentralQuarryOptions(const GenerationRequest &r)
 	: lakeSize(r.option("lake-size")), islandSize(r.option("island-size")),
 	  quarrySize(r.option("quarry-size")), sandBars(r.option("sand-bars")),
+	  pit(r.option("quarry-design")), haulRoads(r.option("haul-roads") != 0),
 	  woodland(r.option("woodland")), wheat(r.option("wheat-amount")), wood(r.option("wood-amount")),
 	  algae(r.option("algae-amount")), fruit(r.option("fruit-amount"))
 {
@@ -1379,23 +1877,28 @@ CentralQuarryOptions::CentralQuarryOptions(const GenerationRequest &r)
 
 GeneratorDefinition centralQuarryDefinition()
 {
-	// The lake's radius as a percentage of half the shorter side, the island's as a percentage of
-	// the lake's; the quarry in tiles (the only stone on the map, so there is no stone amount); the
-	// sand bars to the island; the share of the country under woodland.
+	// The lake's radius in tiles, the island's as a percentage of the lake's; the quarry in tiles (the
+	// only stone on the map, so there is no stone amount); the crossings to the island (their id is from
+	// when they were sand bars); the share of the country under woodland.
 	return {
 		"central-quarry",
 		56,
 		"Central Quarry",
-		4, // 4: algae now regrows near any coast, so its best-growing water moved
+		5, // 5: Central Quarry 2.0: a walled pit with gates round the lake, haul roads, highland terrain
 		false,
-		{GeneratorControl{"lake-size", "Lake size", 14, 30, 2, 24, ControlGroup::Terrain}
-			 .withSearchRange(20, 28),
-		 GeneratorControl{"island-size", "Island size", 30, 60, 5, 45, ControlGroup::Terrain}
-			 .withSearchRange(40, 55),
+		{GeneratorControl{"lake-size", "Lake size", 22, 34, 2, 28, ControlGroup::Terrain}
+			 .withSearchRange(24, 32),
+		 GeneratorControl{"island-size", "Island size", 45, 75, 5, 60, ControlGroup::Terrain}
+			 .withSearchRange(55, 70),
 		 GeneratorControl{"quarry-size", "Quarry size", 4, 16, 1, 9, ControlGroup::Layout}
 			 .withSearchRange(7, 12),
-		 GeneratorControl{"sand-bars", "Sand bars", 1, 4, 1, 2, ControlGroup::Terrain}
+		 GeneratorControl{"sand-bars", "Crossings", 1, 4, 1, 2, ControlGroup::Terrain}
 			 .withSearchRange(2, 4),
+		 GeneratorControl::choice("quarry-design", "Quarry design",
+								  {"Random", "Open pit", "Cutting", "Flooded pit"}, 0, ControlGroup::Layout)
+			 .withSearchValues({0}),
+		 GeneratorControl::toggle("haul-roads", "Paved roads", true, ControlGroup::Layout)
+			 .withSearchValues({1}),
 		 GeneratorControl{"woodland", "Woodland", 0, 80, 10, 40, ControlGroup::Terrain}
 			 .withSearchRange(20, 60),
 		 GeneratorControl::percentage("wheat-amount", "Wheat amount"),

@@ -2762,20 +2762,28 @@ HP ≤25/50/75%
 কেন্দ্রীয় খনি
 [Quarry size]
 খনির আকার
-[Sand bars]
-বালুচর
+[Quarry design]
+খনির নকশা
+[Open pit]
+খোলা খনি
+[Cutting]
+পাহাড় কাটা পথ
+[Flooded pit]
+জলমগ্ন খনি
 [Woodland]
 বনভূমি
 [Central Quarry needs at least two colonies.]
 কেন্দ্রীয় খনিতে অন্তত দুটি উপনিবেশ প্রয়োজন।
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 হ্রদটি এই মানচিত্রে আঁটছে না; একটি ছোট হ্রদ অথবা একটি বড় মানচিত্র ব্যবহার করুন।
-[A sand bar did not reach the island.]
-একটি বালুচর দ্বীপ পর্যন্ত পৌঁছায়নি।
+[A crossing did not reach the island.]
+একটি পারাপার দ্বীপে পৌঁছায়নি।
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 এই মানচিত্রে এতগুলো উপনিবেশের জন্য জায়গা নেই; আরও বড় মানচিত্র ব্যবহার করুন অথবা কম উপনিবেশ নিন।
 [The island has no room for its quarry; use a bigger island.]
 দ্বীপটিতে খনির জন্য জায়গা নেই; আরও বড় একটি দ্বীপ ব্যবহার করুন।
+[The island has no room for its garden; use a bigger island.]
+দ্বীপে বাগানের জায়গা নেই; আরও বড় দ্বীপ ব্যবহার করুন।
 [Hidden Oasis]
 লুকানো মরূদ্যান
 [Pond algae]

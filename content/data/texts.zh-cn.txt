@@ -2784,20 +2784,28 @@ OpenGL 在此版本中不可用。
 中央采石场
 [Quarry size]
 采石场大小
-[Sand bars]
-沙洲
+[Quarry design]
+采石场样式
+[Open pit]
+露天采石场
+[Cutting]
+岩石通道
+[Flooded pit]
+积水采石场
 [Woodland]
 林地
 [Central Quarry needs at least two colonies.]
 中央采石场至少需要两个殖民地。
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 湖泊放不进这张地图；请使用更小的湖泊或更大的地图。
-[A sand bar did not reach the island.]
-有一条沙洲没有连到岛上。
+[A crossing did not reach the island.]
+有一条通道未能到达岛屿。
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 这张地图容纳不下这么多殖民地；请使用更大的地图或减少殖民地数量。
 [The island has no room for its quarry; use a bigger island.]
 岛上没有放置采石场的空间；请使用更大的岛屿。
+[The island has no room for its garden; use a bigger island.]
+岛上没有空间容纳园地；请使用更大的岛屿。
 [Hidden Oasis]
 隐秘绿洲
 [Pond algae]

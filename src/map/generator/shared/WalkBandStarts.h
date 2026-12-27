@@ -42,6 +42,13 @@ struct WalkBandRequest
 	int catchmentSteps = 24, catchmentFloor = 900, roomRadius = 10;
 	std::uint32_t fertilityFloor = 2500;
 	int trials = 6;
+	// Above 0, the colonies stand all round the tile `centre`: the circle is cut into one sector a colony
+	// and each site lies within this share of a sector of its sector's middle, the best fed to the middle
+	// of the yield percentiles of `sectorTries` draws, over `turns` turns of the
+	// cut; farthestSites answers only where no turn has a site in every sector. 0 spreads by walking
+	// distance alone, which can leave half the circle empty.
+	double sectorLean = 0;
+	int centre = 0, turns = 12, sectorTries = 20;
 };
 
 /// What the search found: the sites (undealt; run dealStarts), the walk and band they were picked at,

@@ -2784,20 +2784,28 @@ Emoji
 Κεντρικό λατομείο
 [Quarry size]
 Μέγεθος λατομείου
-[Sand bars]
-Αμμοσύρτεις
+[Quarry design]
+Σχέδιο λατομείου
+[Open pit]
+Ανοιχτό λατομείο
+[Cutting]
+Όρυγμα
+[Flooded pit]
+Πλημμυρισμένο λατομείο
 [Woodland]
 Δασικές εκτάσεις
 [Central Quarry needs at least two colonies.]
 Το Κεντρικό λατομείο χρειάζεται τουλάχιστον δύο αποικίες.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Η λίμνη δεν χωράει σε αυτόν τον χάρτη· χρησιμοποιήστε μικρότερη λίμνη ή μεγαλύτερο χάρτη.
-[A sand bar did not reach the island.]
-Μια αμμοσύρτις δεν έφτασε στο νησί.
+[A crossing did not reach the island.]
+Ένα πέρασμα δεν έφτασε στο νησί.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Αυτός ο χάρτης δεν έχει χώρο για τόσες αποικίες· χρησιμοποιήστε μεγαλύτερο χάρτη ή λιγότερες αποικίες.
 [The island has no room for its quarry; use a bigger island.]
 Το νησί δεν έχει χώρο για το λατομείο του· χρησιμοποιήστε μεγαλύτερο νησί.
+[The island has no room for its garden; use a bigger island.]
+Το νησί δεν έχει χώρο για τον κήπο του· χρησιμοποιήστε μεγαλύτερο νησί.
 [Hidden Oasis]
 Κρυφή όαση
 [Pond algae]

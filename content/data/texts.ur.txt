@@ -2762,20 +2762,28 @@ HP ≤25/50/75%
 مرکزی کان
 [Quarry size]
 کان کا سائز
-[Sand bars]
-ریت کی پٹیاں
+[Quarry design]
+کان کی بناوٹ
+[Open pit]
+کھلی کان
+[Cutting]
+چٹانی کٹاؤ
+[Flooded pit]
+زیرِ آب کان
 [Woodland]
 جنگلاتی علاقہ
 [Central Quarry needs at least two colonies.]
 مرکزی کان کے لیے کم از کم دو بستیاں درکار ہیں۔
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 جھیل نقشے میں نہیں سماتی؛ چھوٹی جھیل یا بڑا نقشہ چنیں۔
-[A sand bar did not reach the island.]
-ریت کی پٹی جزیرے تک نہیں پہنچی۔
+[A crossing did not reach the island.]
+ایک گزرگاہ جزیرے تک نہیں پہنچی۔
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 نقشے پر اتنی بستیوں کی جگہ نہیں؛ بڑا نقشہ یا کم بستیاں چنیں۔
 [The island has no room for its quarry; use a bigger island.]
 جزیرے پر کان کی جگہ نہیں؛ بڑا جزیرہ چنیں۔
+[The island has no room for its garden; use a bigger island.]
+جزیرے پر باغ کے لیے جگہ نہیں؛ بڑا جزیرہ استعمال کریں۔
 [Hidden Oasis]
 پوشیدہ نخلستان
 [Pond algae]
