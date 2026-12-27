@@ -1772,6 +1772,12 @@ AI 策略與對抗
 隘口寬度
 [Pond size]
 池塘大小
+[Mountain ruggedness]
+山地崎嶇度
+[Moisture]
+土壤濕度
+[Trail frequency]
+小徑出現頻率
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 這些山谷對於地圖來說太大；請使用更大的地圖或更小的山谷。
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

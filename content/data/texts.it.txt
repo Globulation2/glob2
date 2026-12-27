@@ -1772,6 +1772,12 @@ Dimensione della valle
 Larghezza del passo
 [Pond size]
 Dimensione dello stagno
+[Mountain ruggedness]
+Asperità dei monti
+[Moisture]
+Umidità
+[Trail frequency]
+Frequenza dei sentieri
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Queste valli sono troppo grandi per la mappa; usa una mappa più grande o valli più piccole.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

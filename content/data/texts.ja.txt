@@ -1772,6 +1772,12 @@ Globulation 2のカーソルを表示します。
 峠の幅
 [Pond size]
 池の大きさ
+[Mountain ruggedness]
+山の険しさ
+[Moisture]
+地面の湿り気
+[Trail frequency]
+小道の出現頻度
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 谷がマップに対して大きすぎます。より大きなマップを使うか、谷を小さくしてください。
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

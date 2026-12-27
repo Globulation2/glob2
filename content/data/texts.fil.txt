@@ -1760,6 +1760,12 @@ Laki ng lambak
 Lapad ng daanan sa bundok
 [Pond size]
 Laki ng lawa
+[Mountain ruggedness]
+Kagaspangan ng mga bundok
+[Moisture]
+Halumigmig ng lupa
+[Trail frequency]
+Dalas ng mga daanan
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Masyadong malaki ang mga lambak na ito para sa mapa; gumamit ng mas malaking mapa o mas maliliit na lambak.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

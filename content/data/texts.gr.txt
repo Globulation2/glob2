@@ -1772,6 +1772,12 @@ Cortex
 Πλάτος διάσελου
 [Pond size]
 Μέγεθος λιμνούλας
+[Mountain ruggedness]
+Τραχύτητα των βουνών
+[Moisture]
+Υγρασία
+[Trail frequency]
+Συχνότητα μονοπατιών
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Αυτές οι κοιλάδες είναι πολύ μεγάλες για τον χάρτη. Χρησιμοποιήστε μεγαλύτερο χάρτη ή μικρότερες κοιλάδες.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

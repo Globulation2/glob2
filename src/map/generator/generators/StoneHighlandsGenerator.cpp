@@ -9,6 +9,7 @@
 #include "Pipeline.h"
 #include "Points.h"
 #include "Resources.h"
+#include "Rock.h"
 #include "Settlements.h"
 #include "Sketch.h"
 #include "Topology.h"
@@ -27,26 +28,8 @@
 #include <vector>
 using namespace MapGeneration;
 
-// Stone highlands: open grass valleys divided by thin ridgelines of stone, joined by narrow
-// passes, with a pond in every basin.
-//
-// The ridgelines are the zero contour of a domain-warped cellular noise field: scattered basin
-// sites, each tile labelled with its nearest site after the warp, and a stone tile wherever a
-// tile touches a lower label. Stone is eternal and can't be cleared, so ridges never erode.
-// Valleys are the walkable components that remain; a random spanning tree of passes joins them
-// all, and loopiness opens extra passes for routes to flank along. Colonies take the roomiest
-// valleys, one each while they last, and ponds fill the basins around them. The whole design is a
-// pure function of the request, so validateWorld rebuilds it and checks the finished world.
-//
-// WHY IT PLAYS WELL (docs/map-generators/game-rules-for-map-design.md). Stone blocks movement and
-// can never be cleared, so ridges are permanent walls, and the passes are the only doors: a valley
-// is a room whose passes are worth holding, and loopiness (30% of spare ridgelines by default)
-// makes sure a held pass can be flanked. Stone is also the upgrade resource, so every colony's
-// quarry is simply the nearest ridge; stone is everywhere and never runs out, and the fight is
-// over passes and fertile ground instead. Wheat and wood regrow only near water, so each valley's
-// ponds decide how much farmland it can carry; colonies take the roomiest valleys. The ring road
-// along every ridge (nothing placed within 3 tiles of it) keeps every pass reachable however much
-// grows.
+// Stone Highlands. A thin, warped divide gives us the valley graph. Reserve the passes and
+// homes first, then grow mountains around them. Terrain and quarry deposits are independent.
 namespace
 {
 
@@ -59,33 +42,27 @@ constexpr int kMinimumBoundary = 3;
 constexpr int kPassSpacing = 10;
 // Ponds keep this far from any ridge or pass (falling back to the minimum in cramped valleys), so
 // the ground along every ridgeline stays walkable and no pond can close a valley or a pass off.
-// Below the minimum, a pond's sand would reach the corners of ridge tiles, which need grass.
 constexpr int kPondClearance = 6;
-constexpr int kPondMinimumClearance = 4;
+constexpr int kPondMinimumClearance = 3;
 // Valleys smaller than this get no pond; bigger ones get another pond per kPondArea tiles.
 constexpr int kPondMinimumValley = 120;
 constexpr int kPondArea = 1600;
 constexpr int kPondSeparation = 16;
 constexpr int kMinimumPond = 12;
-// Farmland, fruit and starter kits keep this far from ridges and passes: the band along every
-// ridgeline is the valley's ring road, which is what keeps every pass reachable.
+// Keep ambient crops and fruit away from the paths along the mountains.
 constexpr int kRidgeRoad = 3;
-// A swarm centre keeps at least kHomeRidge (or half its valley's depth) from any ridge, sits up
-// to kHomeOffset tiles out from its valley's deepest point, and keeps ponds kHomePondGap away;
-// its valley's first pond is centred about kHomePondReach from it, towards the interior.
-constexpr int kHomeRidge = 5;
-constexpr int kHomeOffset = 10;
-constexpr int kHomePondGap = 8;
+// Reserve a central court, then place the pond on the inward side of the swarm.
+constexpr int kHomeRidge = 8;
 constexpr int kHomePondReach = 11;
-// Colonies sharing a valley, once every roomy valley has one, keep this far apart.
-constexpr int kHomeSeparation = 16;
+constexpr int kHomeStone = 4;
 // Every colony starts with the same wheat and wood, 1:1, a few steps from the swarm: each patch
-// takes the kHomeKit free tiles of the home valley nearest its anchor.
-constexpr int kHomeKit = 20;
+// takes the free tiles of the home valley nearest its anchor.
+constexpr int kHomeKit = 32;
+constexpr int kCompactKit = 20;
 constexpr int kKitReach = 7;
 constexpr int kKitSearch = 16;
 // Ambient farmland stays this far from a swarm centre, so no colony is ringed in by it.
-constexpr int kHomeClear = 9;
+constexpr int kHomeClear = 12;
 constexpr int kFarmlandPercent = 110; // ambient farmland tiles per 100 pond tiles
 constexpr int kAlgaePercent = 12;     // of each pond's open water
 constexpr int kFruitGrove = 6;
@@ -118,9 +95,10 @@ struct Home
 struct Layout
 {
 	Torus t{1, 1};
-	std::vector<unsigned char> ridge; // designed stone
+	std::vector<unsigned char> ridge; // rock footprint
 	std::vector<int> valley;          // valley id; -1 on ridge tiles
 	int valleys = 0;
+	int kit = kHomeKit;
 	std::vector<Pass> passes;
 	std::vector<unsigned char> passTile;   // inside a pass's cleared box
 	std::vector<int> ridgeDistance;        // Chebyshev steps to the nearest ridge or pass tile
@@ -128,9 +106,11 @@ struct Layout
 	std::vector<int> pole;                 // each valley's tile deepest inside it
 	std::vector<Home> homes;
 	std::vector<unsigned char> pond; // water vertices
+	std::vector<unsigned char> quarry;
+	std::vector<int> face;
+	std::vector<int> owner;
 	std::string failure;
 };
-
 
 // Up to three distinct valley ids, in ascending order, so a pair of valleys keys the same map entry
 // whichever of the two a scan met first.
@@ -272,9 +252,7 @@ bool carvePass(Layout &L, GenerationContext &context, int a, int b, std::vector<
 	return false;
 }
 
-// Homes by farthest-point spreading over the roomier valleys, one colony per valley while they
-// last, then anywhere deep enough and well away from every other home. A valley's home site sits
-// out from its deepest point, leaving that interior for the pond beside it.
+// Spread starts among roomy basins. Every colony, including an ally, needs its own basin.
 bool chooseHomes(Layout &L, GenerationContext &context, int teams)
 {
 	const Torus &t = L.t;
@@ -287,20 +265,16 @@ bool chooseHomes(Layout &L, GenerationContext &context, int teams)
 		const int pole = L.pole[v];
 		if (pole < 0 || L.ridgeDistance[pole] < kHomeRidge)
 			continue;
-		// About halfway out from the pole towards the ridge: room to build on the ridge side, and
-		// the valley's interior left for the pond on the other.
-		const int depth = std::max(kHomeRidge, L.ridgeDistance[pole] / 2);
-		const int offset = std::min(kHomeOffset, L.ridgeDistance[pole] - depth);
+		// Prefer a consistent haul to the future quarry. The wall will grow one tile
+		// inward and the face sits one more tile in front of it.
+		const int depth = std::min(11, L.ridgeDistance[pole]);
 		int bestKey = INT_MAX;
 		for (int i : L.tilesOf[v])
 		{
 			if (L.ridgeDistance[i] < depth)
 				continue;
-			const double d = std::sqrt(double(t.dist2(t.remainderX(i), i / t.w, t.remainderX(pole), pole / t.w)));
-			// Closeness to the wanted offset from the valley's deepest point weighs 64 times a tile
-			// of extra distance from the ridge: the offset decides, and room from the ridge only
-			// breaks ties.
-			const int key = std::abs(int(std::lround(d)) - offset) * 64 - L.ridgeDistance[i];
+			const int key = 256 * (L.ridgeDistance[i] - depth) +
+							t.dist2(t.remainderX(i), i / t.w, t.remainderX(pole), pole / t.w);
 			if (key < bestKey)
 			{
 				bestKey = key;
@@ -309,9 +283,9 @@ bool chooseHomes(Layout &L, GenerationContext &context, int teams)
 		}
 		rooms.push_back(room[v]);
 	}
-	if (rooms.empty())
+	if (teams < 1 || int(rooms.size()) < teams)
 	{
-		L.failure = "no valley is deep enough for a colony";
+		L.failure = "Too few separate valleys.";
 		return false;
 	}
 	// Colonies take the roomiest valleys, the 2 x colonies largest and none under half the median,
@@ -357,34 +331,21 @@ bool chooseHomes(Layout &L, GenerationContext &context, int teams)
 			}
 		}
 		if (chosen < 0)
-			context.telemetry.fallback("stone-highlands.homes.secondary-search",
-									   "Primary valleys exhausted; search all deep ground",
-									   int(L.homes.size()));
-		if (chosen < 0)
-		{
 			for (int v = 0; v < L.valleys; ++v)
-				for (int i : L.tilesOf[v])
+				if (!used[v] && site[v] >= 0 &&
+					spread(t.remainderX(site[v]), site[v] / t.w) > chosenSpread)
 				{
-					const int x = t.remainderX(i), y = i / t.w;
-					if (((x | y) & 1) || L.ridgeDistance[i] < kHomeRidge)
-						continue;
-					const int s = spread(x, y);
-					if (s > chosenSpread)
-					{
-						chosen = i;
-						chosenSpread = s;
-					}
+					chosen = site[v];
+					chosenSpread = spread(t.remainderX(chosen), chosen / t.w);
 				}
-			if (chosenSpread < kHomeSeparation * kHomeSeparation)
-				chosen = -1;
-		}
 		if (chosen < 0)
 		{
-			L.failure = "no room for colony " + std::to_string(L.homes.size()) + " in any valley";
+			L.failure = "Too few separate valleys.";
 			return false;
 		}
 		take(chosen);
 	}
+	dealStarts(context, L.homes);
 	for (size_t k = 0; k < L.homes.size(); ++k)
 	{
 		const Home &home = L.homes[k];
@@ -414,7 +375,7 @@ void growPond(Layout &L, const std::vector<int> &depth, const std::vector<int> &
 		queued, queuedStamp);
 }
 
-void placePonds(Layout &L, GenerationContext &context, int spacing, int pondSize)
+void placePonds(Layout &L, GenerationContext &context, int spacing, int pondSize, int homeGap)
 {
 	const Torus &t = L.t;
 	const int n = t.w * t.h;
@@ -431,9 +392,9 @@ void placePonds(Layout &L, GenerationContext &context, int spacing, int pondSize
 		const Home &h = L.homes[k];
 		if (homeOf[h.valley] < 0)
 			homeOf[h.valley] = int(k);
-		for (int dy = -kHomePondGap; dy <= kHomePondGap; ++dy)
-			for (int dx = -kHomePondGap; dx <= kHomePondGap; ++dx)
-				if (dx * dx + dy * dy < kHomePondGap * kHomePondGap)
+		for (int dy = -homeGap; dy <= homeGap; ++dy)
+			for (int dx = -homeGap; dx <= homeGap; ++dx)
+				if (dx * dx + dy * dy < homeGap * homeGap)
 					reserved[t.at(h.x + dx, h.y + dy)] = 1;
 		// And a five-wide way out, straight down to the band along the ridges, so however the ponds
 		// grow around a home they can never close it in.
@@ -471,8 +432,24 @@ void placePonds(Layout &L, GenerationContext &context, int spacing, int pondSize
 				if (L.ridgeDistance[i] >= clearance && !reserved[i])
 					room.push_back(i);
 		}
+		// A small or elongated basin may lack a full beach. Reserve a compact
+		// pool in its deepest hollow, keeping a walk around it and room for the swarm.
 		if (int(room.size()) < kMinimumPond)
-			continue;
+		{
+			room.clear();
+			for (int i : tiles)
+			{
+				if (L.ridgeDistance[i] < 2)
+					continue;
+				if (homeOf[v] >= 0)
+				{
+					const Home &h = L.homes[homeOf[v]];
+					if (t.dist2(h.x, h.y, t.remainderX(i), i / t.w) < 36)
+						continue;
+				}
+				room.push_back(i);
+			}
+		}
 		for (int i : room)
 			eligible[i] = v;
 		// A colony's pond lies beside it, towards the middle of its valley.
@@ -480,7 +457,8 @@ void placePonds(Layout &L, GenerationContext &context, int spacing, int pondSize
 		if (homeOf[v] >= 0)
 		{
 			const Home &h = L.homes[homeOf[v]];
-			const int ox = t.offsetX(h.x, t.remainderX(L.pole[v])), oy = t.offsetY(h.y, L.pole[v] / t.w);
+			const int ox = t.offsetX(h.x, t.remainderX(L.pole[v])),
+					  oy = t.offsetY(h.y, L.pole[v] / t.w);
 			const double length = std::sqrt(double(ox * ox + oy * oy));
 			const double ux = length < 1 ? 0.0 : ox / length, uy = length < 1 ? 1.0 : oy / length;
 			targetX = t.x(h.x + int(std::lround(ux * kHomePondReach)));
@@ -507,19 +485,19 @@ void placePonds(Layout &L, GenerationContext &context, int spacing, int pondSize
 				return depth[i] < depth[current];
 			};
 			// A seed with room all round it, where there is one, so the pond has somewhere to grow.
-			const auto interior = [&](int i)
+			const auto interior = [&](int i, int radius)
 			{
-				for (int dy = -2; dy <= 2; ++dy)
-					for (int dx = -2; dx <= 2; ++dx)
+				for (int dy = -radius; dy <= radius; ++dy)
+					for (int dx = -radius; dx <= radius; ++dx)
 						if (eligible[t.at(t.remainderX(i) + dx, i / t.w + dy)] != v)
 							return false;
 				return true;
 			};
 			int seed = -1;
-			for (int pass = 0; pass < 2 && seed < 0; ++pass)
+			for (int pass = 0; pass < 3 && seed < 0; ++pass)
 				for (int i : room)
 				{
-					if (L.pond[i] || (pass == 0 && !interior(i)))
+					if (L.pond[i] || !interior(i, 2 - pass))
 						continue;
 					bool apart = true;
 					for (int s : seeds)
@@ -534,6 +512,24 @@ void placePonds(Layout &L, GenerationContext &context, int spacing, int pondSize
 				}
 			if (seed < 0)
 				break;
+			// A disconnected fringe can win the depth comparison but hold
+			// just one vertex. At least one full water tile must survive.
+			if (k == 0 && !interior(seed, 1))
+			{
+				for (int i : tiles)
+				{
+					const int x = t.remainderX(i), y = i / t.w;
+					if (L.ridgeDistance[i] < 3 ||
+						(homeOf[v] >= 0 &&
+						 t.dist2(x, y, L.homes[homeOf[v]].x, L.homes[homeOf[v]].y) < 49))
+						continue;
+					seed = i;
+					for (int dy = -1; dy <= 1; ++dy)
+						for (int dx = -1; dx <= 1; ++dx)
+							eligible[t.at(x + dx, y + dy)] = v;
+					break;
+				}
+			}
 			seeds.push_back(seed);
 			growPond(L, depth, eligible, v, queued, queuedStamp++, seed, each);
 		}
@@ -552,7 +548,28 @@ void placePonds(Layout &L, GenerationContext &context, int spacing, int pondSize
 			L.pond[i] = 1;
 }
 
-Layout design(const GenerationRequest &request, GenerationContext &context)
+void indexValleys(Layout &L)
+{
+	const Torus &t = L.t;
+	const int n = t.size();
+	std::vector<unsigned char> wall(n);
+	for (int i = 0; i < n; ++i)
+		wall[i] = L.ridge[i] || L.passTile[i];
+	L.ridgeDistance = chebyshevDistance(t, wall);
+	L.tilesOf.assign(L.valleys, {});
+	L.pole.assign(L.valleys, -1);
+	for (int i = 0; i < n; ++i)
+	{
+		const int v = L.valley[i];
+		if (v < 0 || L.passTile[i])
+			continue;
+		L.tilesOf[v].push_back(i);
+		if (L.pole[v] < 0 || L.ridgeDistance[i] > L.ridgeDistance[L.pole[v]])
+			L.pole[v] = i;
+	}
+}
+
+Layout propose(const GenerationRequest &request, GenerationContext &context, int attempt)
 {
 	const StoneHighlandsOptions o(request);
 	Layout L;
@@ -560,39 +577,20 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	const Torus &t = L.t;
 	const int n = t.w * t.h;
 
-	// Basin sites by dart throwing, kept 0.83 of the requested spacing apart, which once the map is
-	// saturated leaves one site per spacing-squared tiles on average. The warp's noise has features one
-	// and a half valleys across and moves positions by up to 30% of the spacing: enough to bend the
-	// straight edges of nearest-site cells into wandering ridgelines, not enough to tear a cell into
-	// scraps (which the pocket rule would then have to fill with stone).
-	const std::vector<Site> sites =
-		spreadPoints(t, o.valleySize, context, "highlands-sites", 83, 60);
-	const std::vector<int> label =
-		nearestSiteLabels(t, sites, o.valleySize, context, "highlands-warp", 150, 30);
-
-	// A tile is ridge when any of its eight neighbours has a lower label (labelBorders), so no unit
-	// can step, even diagonally, from one cell into another.
+	// Allow another basin on crowded maps. Even the smallest setting needs about
+	// 18 tiles between sites for a pond, the swarm and room to expand.
+	const int spacing = std::min(o.valleySize, int(std::sqrt(double(n) / (request.nbTeams + 1))));
+	// Crowded maps need a little extra room for quarries and starter fields.
+	const bool crowded = n / request.nbTeams <= 2 * kAreaPerColony;
+	const int separation = crowded ? 1900 : 1800;
+	// Reduce all kits together on crowded maps or when larger fields repeatedly
+	// squeeze out building sites. Every colony still gets the same stock.
+	if (crowded || attempt >= 8)
+		L.kit = kCompactKit;
+	const auto sites = spreadPoints(t, spacing, context, "highlands-sites",
+									std::max(83, separation / spacing), 60);
+	const auto label = nearestSiteLabels(t, sites, spacing, context, "highlands-warp", 150, 30);
 	L.ridge = labelBorders(t, label);
-	// Stretches of ridgeline two tiles thick, where a noise field says so: 45% of the ridge at the
-	// default stone amount, which scales that share. More stone never opens a gap.
-	const std::vector<int> thickness =
-		periodicNoise(t.w, t.h, std::max(4, o.valleySize / 2), context.stream("highlands-ridge"));
-	const int thickShare = int(std::min<std::int64_t>(100, scaledCount(45, o.stone)));
-	const int thickLevel = percentile(thickness, 100 - thickShare);
-	std::vector<unsigned char> thick = L.ridge;
-	const auto &steps = kCardinalSteps;
-	for (int i = 0; i < n; ++i)
-	{
-		if (!L.ridge[i] || thickShare <= 0 || thickness[i] < thickLevel)
-			continue;
-		for (const auto &s : steps)
-		{
-			const int j = t.at(t.remainderX(i) + s[0], i / t.w + s[1]);
-			if (label[j] < label[i])
-				thick[j] = 1;
-		}
-	}
-	L.ridge.swap(thick);
 
 	// Valleys are the walkable components left between the ridges; pockets too small to live in
 	// are filled with stone.
@@ -607,9 +605,9 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		L.ridge[i] = L.ridge[i] || !roomy[i];
 		L.valleys = std::max(L.valleys, L.valley[i] + 1);
 	}
-	if (L.valleys < 1)
+	if (L.valleys < 2)
 	{
-		L.failure = "the ridges left no valley to live in";
+		L.failure = "Not enough valleys to connect.";
 		return L;
 	}
 
@@ -640,8 +638,6 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	const std::vector<int> alongRidge = stepsFrom(t, junction, L.ridge);
 
 	context.telemetry.measure("stone-highlands.valleys.actual", L.valleys);
-	context.telemetry.measure("stone-highlands.ridges.thick-share", thickShare);
-	context.telemetry.measure("stone-highlands.ridges.noise-threshold", thickLevel);
 	// A random spanning tree of passes joins every valley; loopiness then opens that share of the
 	// remaining shared ridgelines as well.
 	L.passTile.assign(n, 0);
@@ -689,6 +685,58 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			"passes could not join every valley (" + std::to_string(groups) + " groups remain)";
 		return L;
 	}
+	indexValleys(L);
+	if (!chooseHomes(L, context, request.nbTeams))
+		return L;
+
+	// Root the tree at a home. The tree edges on paths to the other homes must each
+	// belong to a cycle. Each extra crossing covers exactly the tree path between its
+	// endpoints. Buy only useful crossings before applying the optional loopiness.
+	RegionGraph tree(L.valleys);
+	for (const Pass &p : L.passes)
+	{
+		tree[p.a].push_back(p.b);
+		tree[p.b].push_back(p.a);
+	}
+	const int root = L.homes.front().valley;
+	const auto depth = graphDistances(tree, {root});
+	std::vector<int> parent(L.valleys, root);
+	for (int v = 0; v < L.valleys; ++v)
+		for (int u : tree[v])
+			if (depth[u] < depth[v])
+				parent[v] = u;
+	std::vector<unsigned char> needed(L.valleys, 0);
+	for (const Home &h : L.homes)
+		for (int v = h.valley; v != root; v = parent[v])
+			needed[v] = 1;
+	if (L.homes.size() == 1 && tree[root].size() == 1)
+		needed[tree[root].front()] = 1;
+	std::vector<std::pair<int, int>> optional;
+	for (auto edge : spare)
+	{
+		auto [a, b] = edge;
+		std::vector<int> covered;
+		while (a != b)
+		{
+			if (depth[a] < depth[b])
+				std::swap(a, b);
+			if (needed[a])
+				covered.push_back(a);
+			a = parent[a];
+		}
+		if (covered.empty())
+			optional.push_back(edge);
+		else if (carvePass(L, context, edge.first, edge.second, exclusive[edge], alongRidge,
+						   o.passWidth))
+			for (int v : covered)
+				needed[v] = 0;
+	}
+	if (std::count(needed.begin(), needed.end(), 1) || tree[root].empty())
+	{
+		L.failure = "No alternate route between homes.";
+		return L;
+	}
+	spare.swap(optional);
 	// Rounded to the nearest pass: loopiness is the share of ridgelines left closed by the spanning
 	// tree that get a pass too.
 	const int extra = int((std::int64_t(spare.size()) * o.loopiness + 50) / 100);
@@ -699,77 +747,213 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 
 	context.telemetry.measure("stone-highlands.passes.extra-requested", extra);
 	context.telemetry.measure("stone-highlands.passes.actual", L.passes.size());
-	std::vector<unsigned char> wall(n);
-	for (int i = 0; i < n; ++i)
-		wall[i] = L.ridge[i] || L.passTile[i];
-	L.ridgeDistance = chebyshevDistance(t, wall);
-	L.tilesOf.assign(L.valleys, {});
-	L.pole.assign(L.valleys, -1);
+	// Keep the approaches open. Away from them a smooth relief field broadens the
+	// spine into spurs, with less room consumed in cramped basins.
+	const auto relief = fractalNoise(t.w, t.h, spacing, 3, context.stream("highlands-relief"));
+	const auto divide = chebyshevDistance(t, L.ridge);
+	const auto pass = chebyshevDistance(t, L.passTile);
+	std::vector<unsigned char> centres(n, 0);
+	for (const Home &h : L.homes)
+		centres[t.at(h.x, h.y)] = 1;
+	const auto home = chebyshevDistance(t, centres);
+	const int shoulder = percentile(relief, 95 - o.ruggedness / 2);
+	const int summit = percentile(relief, 100 - o.ruggedness / 4);
 	for (int i = 0; i < n; ++i)
 	{
-		const int v = L.valley[i];
-		if (v < 0 || L.passTile[i])
-			continue;
-		L.tilesOf[v].push_back(i);
-		if (L.pole[v] < 0 || L.ridgeDistance[i] > L.ridgeDistance[L.pole[v]])
-			L.pole[v] = i;
+		int width = 1;
+		if (pass[i] > 3 && home[i] > 10 && spacing >= 24)
+			width += (relief[i] > shoulder) + (relief[i] > summit) * (spacing / 12);
+		if (!L.passTile[i] && divide[i] <= std::min(width, pass[i]))
+		{
+			L.ridge[i] = 1;
+			L.valley[i] = -1;
+		}
 	}
-	if (!chooseHomes(L, context, request.nbTeams))
-		return L;
-	placePonds(L, context, o.valleySize, o.pondSize);
+	indexValleys(L);
+	// On crowded shores try a wider building court before giving up on this setting.
+	placePonds(L, context, spacing, o.pondSize, attempt >= 3 && spacing >= 28 ? 10 : 8);
 	for (size_t k = 0; k < L.homes.size(); ++k)
 		if (L.pond[t.at(L.homes[k].x, L.homes[k].y)])
 			L.failure = "a pond covered the home of colony " + std::to_string(k);
 	return L;
 }
 
-// Terrain straight from the design: pond water inside a two-tile sand beach, grass everywhere
-// else, and stone on every ridge tile. Algae only regrows beside a tile of pure sand, which a
-// one-tile beach never makes: every tile takes its terrain from its four corner vertices.
-bool stampTerrain(GenerationMap &map, GenerationContext &context, const Layout &L)
+// A quarry sits just outside the rock wall. Keep all four corners grass, and leave
+// room to walk behind the face. The closest four cells form the owned deposit.
+bool quarries(Layout &L, GenerationContext &context, int amount)
 {
-	const Torus &t = L.t;
-	constexpr int kBeach = 2;
-	TerrainSketch terrain(size_t(t.size()), GRASS);
-	for (int y = 0; y < t.h; ++y)
-		for (int x = 0; x < t.w; ++x)
+	const auto &t = L.t;
+	L.quarry.assign(t.size(), 0);
+	L.face.resize(L.homes.size());
+	L.owner.assign(t.size(), -1);
+	const auto ridge = chebyshevDistance(t, L.ridge);
+	const auto pass = chebyshevDistance(t, L.passTile);
+	const auto pond = chebyshevDistance(t, L.pond);
+	std::vector<int> team(L.valleys, -1);
+	for (int k = 0; k < int(L.homes.size()); ++k)
+		team[L.homes[k].valley] = k;
+	for (int v = 0; v < L.valleys; ++v)
+	{
+		std::vector<int> rim;
+		for (int i : L.tilesOf[v])
+			if (ridge[i] == 1 && pass[i] > 4 && pond[i] >= 4)
+				rim.push_back(i);
+		const int k = team[v];
+		if (k >= 0)
 		{
-			const int i = y * t.w + x;
-			if (L.pond[i])
+			const Home &h = L.homes[k];
+			auto cost = [&](int i)
 			{
-				terrain[i] = WATER;
-				continue;
-			}
-			bool shore = false;
-			for (int dy = -kBeach; dy <= kBeach && !shore; ++dy)
-				for (int dx = -kBeach; dx <= kBeach; ++dx)
-					if (L.pond[t.at(x + dx, y + dy)])
-					{
-						shore = true;
-						break;
-					}
-			terrain[i] = shore ? SAND : GRASS;
-		}
-	writeVertices(map, terrain);
-	for (int y = 0; y < t.h; ++y)
-		for (int x = 0; x < t.w; ++x)
-		{
-			if (!L.ridge[size_t(y) * t.w + x])
-				continue;
-			if (!map.terrainSupportsResourceAtByIndex(x, y, STONE))
-			{
-				context.detail = "ridge tile (" + std::to_string(x) + ", " + std::to_string(y) +
-								 ") is not solid grass";
+				const int dx = t.offsetX(h.x, t.remainderX(i)), dy = t.offsetY(h.y, i / t.w);
+				const int length = std::max(std::abs(dx), std::abs(dy));
+				int blocked = 0;
+				for (int step = 1; step < length; ++step)
+				{
+					const int j = t.at(h.x + step * dx / length, h.y + step * dy / length);
+					blocked += pond[j] <= 2 || L.ridge[j];
+				}
+				return 100 * blocked + 10 * std::abs(length - 9) +
+					   std::min(std::abs(dx), std::abs(dy));
+			};
+			if (rim.size() < kHomeStone)
 				return false;
+			const int centre = *std::min_element(rim.begin(), rim.end(),
+												 [&](int a, int b) { return cost(a) < cost(b); });
+			L.face[k] = centre;
+			auto distance = [&](int i)
+			{ return t.dist2(t.remainderX(i), i / t.w, t.remainderX(centre), centre / t.w); };
+			std::stable_sort(rim.begin(), rim.end(),
+							 [&](int a, int b) { return distance(a) < distance(b); });
+			for (int j = 0; j < kHomeStone; ++j)
+			{
+				L.quarry[rim[j]] = 1;
+				L.owner[rim[j]] = k;
 			}
-			map.setResourceByIndex(x, y, STONE, 1);
+			rim.erase(std::remove_if(rim.begin(), rim.end(),
+									 [&](int i)
+									 {
+										 return t.chebyshev(h.x, h.y, t.remainderX(i), i / t.w) <=
+													12 ||
+												distance(i) <= 16;
+									 }),
+					  rim.end());
 		}
+		context.shuffle(rim.begin(), rim.end(), "highlands-quarries");
+		const int extra = int(scaledCount((rim.size() + 7) / 14, amount));
+		int added = 0;
+		for (int anchor : rim)
+		{
+			if (added >= extra)
+				break;
+			for (int i : rim)
+				if (!L.quarry[i] && added < extra &&
+					t.chebyshev(t.remainderX(anchor), anchor / t.w, t.remainderX(i), i / t.w) <= 2)
+				{
+					L.quarry[i] = 1;
+					++added;
+				}
+		}
+	}
 	return true;
 }
 
-// Every home gets the same kit: a wheat patch and a wood patch of kHomeKit tiles each, a few
+void stampTerrain(GenerationMap &map, GenerationContext &context, const Layout &L)
+{
+	const StoneHighlandsOptions o(context.request);
+	const Torus &t = L.t;
+	const auto rock = rockVertices(t, L.ridge);
+	const auto grass = tileCorners(t, L.quarry);
+	const auto water = chebyshevDistance(t, L.pond);
+	const auto deep = deepCore(t, L.pond, 3);
+	const auto geology =
+		fractalNoise(t.w, t.h, o.valleySize, 3, context.stream("highlands-geology"));
+	const auto climate =
+		fractalNoise(t.w, t.h, o.valleySize * 2, 3, context.stream("highlands-climate"));
+	const int cliffs = percentile(geology, 46);
+	const int dry = percentile(climate, (100 - o.moisture) / 2);
+	const int wet = percentile(climate, 100 - o.moisture / 2);
+	const int marsh = percentile(climate, 100 - o.moisture / 9);
+	std::vector<unsigned char> centres(t.size(), 0), trail(t.size(), 0);
+	for (const Home &h : L.homes)
+		centres[t.at(h.x, h.y)] = 1;
+	const auto home = distanceSquaredTo(t, centres);
+	const auto banks = periodicNoise(t.w, t.h, 8, context.stream("highlands-banks"));
+	const int beach = percentile(banks, 56);
+	const auto talus =
+		talusApron(t, rock, std::vector<unsigned char>(t.size(), 1), geology, 0,
+				   1 + o.ruggedness / 40, percentile(geology, 85 - o.ruggedness / 2));
+	// A fixed ordering makes successive settings add trails without rerolling earlier routes.
+	auto routes = L.passes;
+	context.shuffle(routes.begin(), routes.end(), "highlands-trails");
+	routes.resize((routes.size() * o.trails + 50) / 100);
+	for (const Pass &p : routes)
+	{
+		// Trace the route from one valley into the next, following the local
+		// normal of the divide, without paving the entire pass box.
+		int nx = 0, ny = 0;
+		for (int y = -5; y <= 5; ++y)
+			for (int x = -5; x <= 5; ++x)
+			{
+				const int v = L.valley[t.at(p.x + x, p.y + y)];
+				const int sign = (v == p.a) - (v == p.b);
+				nx += sign * x;
+				ny += sign * y;
+			}
+		const int scale = std::max({1, std::abs(nx), std::abs(ny)});
+		const int bend = geology[t.at(p.x, p.y)] < cliffs ? -1 : 1;
+		for (int d = -5; d <= 5; ++d)
+		{
+			const int side = bend * d * std::abs(d) / 12;
+			trail[t.at(p.x + (d * nx - side * ny) / scale, p.y + (d * ny + side * nx) / scale)] = 1;
+		}
+	}
+	const auto path = tileCorners(t, trail);
+	TerrainSketch terrain(t.size(), GRASS);
+	for (int i = 0; i < t.size(); ++i)
+	{
+		if (rock[i])
+			terrain[i] =
+				geology[i] < cliffs ? RIDGE_ROCK : (climate[i] > wet ? GRANITE_TORS : CLIFFS);
+		else if (grass[i])
+			terrain[i] = GRASS;
+		else if (L.pond[i])
+			terrain[i] = deep[i] ? DEEP_WATER : WATER;
+		else if (water[i] == 1 || (water[i] == 2 && banks[i] > beach))
+			terrain[i] = SAND;
+		else if (path[i] && home[i] > 36)
+			terrain[i] = TRAIL;
+		else if (home[i] <= (banks[i] > beach ? 81 : 64))
+			terrain[i] = water[i] <= 8 ? SPRING_MEADOW : (climate[i] > wet ? LUSH_GRASS : GRASS);
+		else if (talus[i])
+			terrain[i] = SCREE;
+		else if (climate[i] > marsh && water[i] <= 4)
+			terrain[i] = MUD;
+		else if (climate[i] > wet && water[i] <= 10)
+			terrain[i] = geology[i] < cliffs ? MOSS : LOAM;
+		else if (climate[i] < dry && water[i] > 6)
+			terrain[i] = L.ridgeDistance[i] <= 2 ? SHALE : DRY_GRASS;
+		else if (water[i] <= 5)
+			terrain[i] = LUSH_GRASS;
+	}
+	context.telemetry.measure("stone-highlands.trail-vertices", countTiles(terrain, TRAIL));
+	context.telemetry.measure("stone-highlands.scree-vertices", countTiles(terrain, SCREE));
+	context.telemetry.measure("stone-highlands.wet-vertices", countTiles(terrain, LOAM) +
+																  countTiles(terrain, MOSS) +
+																  countTiles(terrain, MUD));
+	writeVertices(map, terrain);
+	for (int i = 0; i < t.size(); ++i)
+		if (L.quarry[i])
+		{
+			map.setResourceByIndex(t.remainderX(i), i / t.w, STONE, 1);
+			if (L.owner[i] >= 0)
+				map.setResourceAmount(i, 2);
+		}
+}
+
+// Every home gets equal-sized wheat and wood patches, a few
 // steps from the swarm on either side of the way down to its pond.
-void furnishHome(GenerationMap &map, const Layout &L, int bootX, int bootY, int homeValley)
+bool furnishHome(GenerationMap &map, const Layout &L, int bootX, int bootY, int homeValley,
+				 const std::vector<unsigned char> &reserved)
 {
 	const Torus &t = L.t;
 	const int cx = bootX + 2, cy = bootY + 2;
@@ -786,11 +970,11 @@ void furnishHome(GenerationMap &map, const Layout &L, int bootX, int bootY, int 
 			}
 	const double length = std::max(1.0, std::sqrt(double(ox * ox + oy * oy)));
 	const double ux = ox / length, uy = oy / length;
-	// The wheat and wood patches are anchored 7 tiles out, 50 degrees to either side of the way
+	// The wheat and wood patches are anchored 7 tiles out, 40 degrees to either side of the way
 	// down to the pond: both near the water they regrow by, with the direct path from swarm to pond
 	// open between them.
-	const double cosine = std::cos(50.0 * 3.14159265358979 / 180.0);
-	const double sine = std::sin(50.0 * 3.14159265358979 / 180.0);
+	const double cosine = std::cos(40.0 * 3.14159265358979 / 180.0);
+	const double sine = std::sin(40.0 * 3.14159265358979 / 180.0);
 	for (int side : {1, -1})
 	{
 		const double rx = ux * cosine - side * uy * sine, ry = side * ux * sine + uy * cosine;
@@ -801,25 +985,34 @@ void furnishHome(GenerationMap &map, const Layout &L, int bootX, int bootY, int 
 			for (int dx = -kKitSearch; dx <= kKitSearch; ++dx)
 			{
 				const int x = t.x(ax + dx), y = t.y(ay + dy), i = y * t.w + x;
-				if (L.valley[i] != homeValley || L.passTile[i] || L.ridgeDistance[i] < kRidgeRoad)
+				if (L.valley[i] != homeValley || reserved[i] || L.ridgeDistance[i] < 2)
 					continue;
-				if (!map.terrainSupportsResourceAtByIndex(x, y, side > 0 ? WHEAT : WOOD) || map.isResource(x, y) ||
-					map.getBuilding(x, y) != NOGBID ||
+				if (!map.terrainSupportsResourceAtByIndex(x, y, side > 0 ? WHEAT : WOOD) ||
+					map.isResource(x, y) || map.getBuilding(x, y) != NOGBID ||
 					map.getGroundUnit(x, y) != NOGUID)
 					continue;
 				// Two clear tiles all round the swarm, where its workers stand and walk out.
 				const int fx = t.offsetX(bootX, x), fy = t.offsetY(bootY, y);
 				const int gapX = fx < 0 ? -fx : std::max(0, fx - 3),
 						  gapY = fy < 0 ? -fy : std::max(0, fy - 3);
-				if (std::max(gapX, gapY) <= 2)
+				if (std::max(gapX, gapY) <= 2 ||
+					std::max(std::abs(fx - 2), std::abs(fy - 2)) > kHomeClear)
 					continue;
 				tiles.push_back({dx * dx + dy * dy, i});
 			}
 		std::sort(tiles.begin(), tiles.end());
-		for (int k = 0; k < kHomeKit && k < int(tiles.size()); ++k)
-			map.setResourceByIndex(t.remainderX(tiles[k].second), tiles[k].second / t.w, side > 0 ? WHEAT : WOOD,
-							1);
+		if (int(tiles.size()) < L.kit)
+			return false;
+		for (int k = 0; k < L.kit; ++k)
+		{
+			const int i = tiles[k].second;
+			map.setResourceByIndex(t.remainderX(i), i / t.w, side > 0 ? WHEAT : WOOD, 1);
+			// Equal initial stock as well as patch size. Alternate around the
+			// normal mean of 2.5 units per tile.
+			map.setResourceAmount(i, 2 + k % 2);
+		}
 	}
+	return true;
 }
 
 void stampBox(const Torus &t, std::vector<unsigned char> &mask, int cx, int cy, int radius)
@@ -862,7 +1055,8 @@ void scatterFarmland(GenerationMap &map, GenerationContext &context, const Layou
 		if (keepClear[i] || L.ridgeDistance[i] < kRidgeRoad || pondDistance[i] < 2 ||
 			pondDistance[i] > 9 || patch[i] < patchLevel || fertility.at(x, y) == 0)
 			continue;
-		if (!(map.terrainSupportsResourceAtByIndex(x, y, WHEAT) && map.terrainSupportsResourceAtByIndex(x, y, WOOD)) ||
+		if (!(map.terrainSupportsResourceAtByIndex(x, y, WHEAT) &&
+			  map.terrainSupportsResourceAtByIndex(x, y, WOOD)) ||
 			map.isResource(x, y) || map.getBuilding(x, y) != NOGBID ||
 			map.getGroundUnit(x, y) != NOGUID)
 			continue;
@@ -887,14 +1081,18 @@ void scatterFarmland(GenerationMap &map, GenerationContext &context, const Layou
 		}
 		if (total <= 0)
 			continue;
-		std::stable_sort(
-			tiles.begin(), tiles.end(), [&](int a, int b)
-			{ return fertility.at(t.remainderX(a), a / t.w) > fertility.at(t.remainderX(b), b / t.w); });
+		std::stable_sort(tiles.begin(), tiles.end(),
+						 [&](int a, int b)
+						 {
+							 return fertility.at(t.remainderX(a), a / t.w) >
+									fertility.at(t.remainderX(b), b / t.w);
+						 });
 		tiles.resize(total);
 		std::stable_sort(tiles.begin(), tiles.end(),
 						 [&](int a, int b) { return split[a] < split[b]; });
 		for (int k = 0; k < total; ++k)
-			map.setResourceByIndex(t.remainderX(tiles[k]), tiles[k] / t.w, k < wheat ? WHEAT : WOOD, 1);
+			map.setResourceByIndex(t.remainderX(tiles[k]), tiles[k] / t.w, k < wheat ? WHEAT : WOOD,
+								   1);
 	}
 }
 
@@ -939,25 +1137,41 @@ void plantFruit(GenerationMap &map, GenerationContext &context, const Layout &L,
 		if (v < 0 || keepClear[i] || L.pond[i] || L.ridgeDistance[i] < kRidgeRoad + 1 ||
 			pondDistance[i] < 3 || pondDistance[i] > 8)
 			continue;
-		if (!(map.terrainSupportsResourceAtByIndex(x, y, CHERRY) && map.terrainSupportsResourceAtByIndex(x, y, ORANGE) &&
-			map.terrainSupportsResourceAtByIndex(x, y, PRUNE)) || map.isResource(x, y) || map.getBuilding(x, y) != NOGBID ||
+		if (!(map.terrainSupportsResourceAtByIndex(x, y, CHERRY) &&
+			  map.terrainSupportsResourceAtByIndex(x, y, ORANGE) &&
+			  map.terrainSupportsResourceAtByIndex(x, y, PRUNE)) ||
+			map.isResource(x, y) || map.getBuilding(x, y) != NOGBID ||
 			map.getGroundUnit(x, y) != NOGUID)
 			continue;
 		pool[v].push_back(i);
 	}
 	std::vector<int> valleys;
-	for (int pass = 0; pass < 2 && valleys.empty(); ++pass)
-		for (int v = 0; v < L.valleys; ++v)
-			if (!pool[v].empty() && (pass == 1 || inHomeValleys || !homeValley[v]))
-				valleys.push_back(v);
+	for (int v = 0; v < L.valleys; ++v)
+		if (!pool[v].empty() && !homeValley[v])
+			valleys.push_back(v);
+	context.shuffle(valleys.begin(), valleys.end(), "highlands-fruit");
+	// Reserve the first round for occupied valleys. Even a small map needs one
+	// grove per eligible home when the switch is on and fruit is nonzero.
+	int homes = 0;
+	if (inHomeValleys)
+		for (const Home &h : L.homes)
+			if (!pool[h.valley].empty())
+			{
+				valleys.insert(valleys.begin() + homes, h.valley);
+				++homes;
+			}
+	context.telemetry.measure("stone-highlands.fruit-homes", homes);
 	if (valleys.empty())
 		return;
-	context.shuffle(valleys.begin(), valleys.end(), "highlands-fruit");
 	// Groves per 128x128 tiles (the default 4 gives 16 on a 256 map), each 6 trees within about 3
 	// tiles of its anchor, 3 to 8 steps from a pond. Kinds are dealt in turn and, by default,
 	// groves avoid home valleys: fruit lets an inn pull hungry enemy units across, so it is a prize
 	// to take from a neutral valley, not something a colony starts next to.
-	const int groves = std::max(1, int(std::int64_t(fruit) * n / 16384));
+	// Scale trees before rounding to whole groves. Share a small budget across
+	// the homes so increasing fruit still matters on a crowded 64x64 map.
+	const int trees =
+		std::max({1, homes, int((std::int64_t(fruit) * n * kFruitGrove + 8192) / 16384)});
+	const int groves = std::max(homes, (trees + kFruitGrove - 1) / kFruitGrove);
 	const int firstType = int(context.bounded("highlands-fruit", 3));
 	for (int g = 0; g < groves; ++g)
 	{
@@ -972,13 +1186,14 @@ void plantFruit(GenerationMap &map, GenerationContext &context, const Layout &L,
 				grove.push_back({d, tile});
 		}
 		std::sort(grove.begin(), grove.end());
-		for (int k = 0; k < kFruitGrove && k < int(grove.size()); ++k)
+		const int share = trees / groves + (g < trees % groves);
+		for (int k = 0; k < share && k < int(grove.size()); ++k)
 			map.setResourceByIndex(t.remainderX(grove[k].second), grove[k].second / t.w,
-							CHERRY + (firstType + g) % 3, 1);
+								   CHERRY + (firstType + g) % 3, 1);
 	}
 }
 
-bool generate(GenerationWorld &game, GenerationContext &context)
+bool build(GenerationWorld &game, GenerationContext &context, const Layout &L)
 {
 	context.stage = "highland layout";
 	const StoneHighlandsOptions o(context.request);
@@ -987,19 +1202,11 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	map.fillTerrain(GRASS);
 	for (int i = 0; i < teams; ++i)
 		game.addTeam();
-	const Layout L = design(context.request, context);
-	if (!L.failure.empty())
-	{
-		context.telemetry.fallback("stone-highlands.layout.failure", L.failure);
-		context.detail = L.failure;
-		return false;
-	}
 	const Torus &t = L.t;
 	const int n = t.w * t.h;
 
 	context.stage = "highland terrain";
-	if (!stampTerrain(map, context, L))
-		return false;
+	stampTerrain(map, context, L);
 
 	context.stage = "highland colonies";
 	const std::vector<int> pondDistance = chebyshevDistance(t, L.pond);
@@ -1025,6 +1232,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	if (!settleColonies(game, context, "highlands-starts", valleyFloor, centre))
 		return false;
 	context.stage = "highland resources";
+	auto reserved = dilate(t, L.passTile, 2);
 	std::vector<unsigned char> keepClear(n, 0), homeValley(L.valleys, 0);
 	for (const Pass &p : L.passes)
 		stampBox(t, keepClear, p.x, p.y, p.hi + kRidgeRoad + 1);
@@ -1032,25 +1240,33 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	{
 		stampBox(t, keepClear, context.bootX[team] + 2, context.bootY[team] + 2, kHomeClear);
 		homeValley[L.homes[team].valley] = 1;
-		furnishHome(map, L, context.bootX[team], context.bootY[team], L.homes[team].valley);
+		// Leave a lane through the two starter patches for the quarry workers.
+		const int cx = context.bootX[team] + 2, cy = context.bootY[team] + 2;
+		const int dx = t.offsetX(cx, t.remainderX(L.face[team])),
+				  dy = t.offsetY(cy, L.face[team] / t.w);
+		const int length = std::max(std::abs(dx), std::abs(dy));
+		for (int j = 1; j < length; ++j)
+			reserved[t.at(cx + dx * j / length, cy + dy * j / length)] = 1;
+		if (!furnishHome(map, L, context.bootX[team], context.bootY[team], L.homes[team].valley,
+						 reserved))
+		{
+			context.detail = "Too little room for the starting fields.";
+			return false;
+		}
 	}
 	scatterFarmland(map, context, L, pondDistance, keepClear, o.wheat, o.wood);
 	seedAlgae(map, context, L, o.algae);
+	if (o.homeValleyFruit && o.fruit)
+	{
+		// Let groves reach the pond bank, keeping the swarm, passes and quarry approach clear.
+		keepClear = reserved;
+		for (const Pass &p : L.passes)
+			stampBox(t, keepClear, p.x, p.y, p.hi + kRidgeRoad + 1);
+		for (int team = 0; team < teams; ++team)
+			stampBox(t, keepClear, context.bootX[team] + 2, context.bootY[team] + 2, 7);
+	}
 	plantFruit(map, context, L, pondDistance, keepClear, homeValley,
 			   int(scaledCount(kValleyFruit, o.fruit)), o.homeValleyFruit);
-	// The kits above already put wheat and wood a few steps from every swarm; this is only the
-	// backstop, and the ridges are designed walls it must never clear.
-	guaranteeStartingResources(game, context, 24, 32, 0, &L.ridge);
-	// The backstop places what it has to wherever a colony can walk, and that includes passes.
-	// Passes and their mouths hold nothing but their own ridge stone.
-	for (const Pass &p : L.passes)
-		for (int dy = p.lo - 2; dy <= p.hi + 2; ++dy)
-			for (int dx = p.lo - 2; dx <= p.hi + 2; ++dx)
-			{
-				const int x = t.x(p.x + dx), y = t.y(p.y + dy);
-				if (map.isResource(x, y) && map.getResource(x, y).type != STONE)
-					map.setNoResource(x, y, 1);
-			}
 	return true;
 }
 
@@ -1067,24 +1283,159 @@ std::string validateRequest(const GenerationRequest &r)
 	return "";
 }
 
-// Checked on the finished world against the rebuilt design: every ridge still carries its stone,
-// every pass is open and reachable on foot, and every colony can walk to every other. Water,
-// buildings and every resource tile (farmland included) block the flood; units don't.
-std::string validateWorld(const GenerationWorld &game, const GenerationContext &context)
+// Collapse the actual walkable ground outside the passes into components. Rejoining
+// all but one box at a time is equivalent to flooding the whole map for each closure.
+std::string checkRoutes(const Layout &L, const GenerationMap &map, const ColonyWalk &walk)
 {
-	GenerationContext replay(context.request);
-	const Layout L = design(context.request, replay);
+	const auto &t = L.t;
+	auto open = walkableTiles(map);
+	for (int i = 0; i < t.size(); ++i)
+		if (L.passTile[i])
+			open[i] = 0;
+	const auto region = connectedRegions(open, t.w, t.h, true, GridNeighbors::Eight);
+	if (labelComponents(region, L.valley).conflictTile >= 0)
+		return "A ridge leaks between valleys outside a pass.";
+	std::vector<std::vector<int>> contacts;
+	std::vector<int> exits(L.valleys, 0);
+	for (const Pass &p : L.passes)
+	{
+		++exits[p.a];
+		++exits[p.b];
+		auto &touch = contacts.emplace_back();
+		for (int dy = p.lo - 1; dy <= p.hi + 1; ++dy)
+			for (int dx = p.lo - 1; dx <= p.hi + 1; ++dx)
+			{
+				int id = region[t.at(p.x + dx, p.y + dy)];
+				if (id >= 0 && std::find(touch.begin(), touch.end(), id) == touch.end())
+					touch.push_back(id);
+			}
+		if (touch.empty())
+			return "A pass is sealed.";
+	}
+	std::vector<int> starts;
+	for (size_t k = 0; k < L.homes.size(); ++k)
+	{
+		const int v = L.homes[k].valley;
+		if (exits[v] < 2 || walk.workers[k].empty())
+			return "A colony lacks two exits.";
+		const int i = walk.workers[k].front();
+		if (region[i] < 0 || L.valley[i] != v)
+			return "A colony lies outside its valley.";
+		starts.push_back(region[i]);
+	}
+	const int count = *std::max_element(region.begin(), region.end()) + 1;
+	for (size_t cut = 0; cut < contacts.size(); ++cut)
+	{
+		DisjointSets network(count);
+		for (size_t j = 0; j < contacts.size(); ++j)
+			if (j != cut)
+				for (int r : contacts[j])
+					network.unite(contacts[j].front(), r);
+		for (int r : starts)
+			if (!network.joined(starts.front(), r))
+				return "A single pass isolates a colony.";
+	}
+	return "";
+}
+
+// Measure just the opening, before an expansion through a pass. Travel is in
+// sixteenths of a grass step, using the speed of the actual mixed terrain.
+std::string checkOpenings(const Layout &L, const GenerationMap &map, const ColonyWalk &walk)
+{
+	const auto &t = L.t;
+	const auto fertility = Fertility::forMap(map, false);
+	std::vector<int> cost(t.size(), kFar);
+	int leastFarm = kFar, mostFarm = 0, leastSites = kFar, mostSites = 0;
+	for (int k = 0; k < int(L.homes.size()); ++k)
+	{
+		const Home &h = L.homes[k];
+		using Entry = std::pair<int, int>;
+		std::priority_queue<Entry, std::vector<Entry>, std::greater<Entry>> queue;
+		for (int i : walk.workers[k])
+		{
+			cost[i] = 0;
+			queue.emplace(0, i);
+		}
+		int wheat = kFar, wood = kFar, stone = kFar, farm = 0, sites = 0;
+		while (!queue.empty())
+		{
+			const auto [d, i] = queue.top();
+			queue.pop();
+			if (cost[i] != d)
+				continue;
+			const int x = t.remainderX(i), y = i / t.w;
+			if (t.chebyshev(x, y, h.x, h.y) <= 7)
+			{
+				farm += map.terrainSupportsResourceAtByIndex(x, y, WHEAT) && fertility.at(x, y) > 0;
+				sites += map.isFreeForBuilding(t.x(x - 2), t.y(y - 2), 4, 4);
+			}
+			for (int dy = -1; dy <= 1; ++dy)
+				for (int dx = -1; dx <= 1; ++dx)
+				{
+					const int j = t.at(x + dx, y + dy);
+					if (L.valley[j] != h.valley || L.passTile[j])
+						continue;
+					const int type = map.getResource(j).type;
+					if (type == WHEAT)
+						wheat = std::min(wheat, d);
+					if (type == WOOD)
+						wood = std::min(wood, d);
+					if (L.owner[j] == k)
+						stone = std::min(stone, d);
+					const auto &p = map.terrainPropertiesAt(j);
+					if (!p.walkable || type != NO_RES_TYPE ||
+						map.getBuilding(x + dx, y + dy) != NOGBID)
+						continue;
+					const int next = d + (4096 + p.groundSpeedQ8 / 2) / p.groundSpeedQ8;
+					if (next <= 12 * 16 && next < cost[j])
+					{
+						cost[j] = next;
+						queue.emplace(next, j);
+					}
+				}
+		}
+		if (stone > 11 * 16)
+			return "A quarry is too far from its colony.";
+		if (wheat > 5 * 16 || wood > 5 * 16)
+			return "A starting field is too far from its colony.";
+		leastFarm = std::min(leastFarm, farm);
+		mostFarm = std::max(mostFarm, farm);
+		leastSites = std::min(leastSites, sites);
+		mostSites = std::max(mostSites, sites);
+		if (sites < 16 || farm < 56)
+			return "A colony lacks local farmland or building sites.";
+	}
+	if (mostFarm - leastFarm > 52 || mostSites - leastSites > 60)
+		return "Uneven farmland or building space at the starting swarms.";
+	return "";
+}
+
+std::string checkWorld(const GenerationWorld &game, const GenerationContext &context,
+					   const Layout &L)
+{
 	const GenerationMap &map = game.map;
-	if (const std::string mismatch = designMismatch(L, map, "highland"); !mismatch.empty())
-		return mismatch;
 	const Torus &t = L.t;
-	const int n = t.w * t.h, teams = context.request.nbTeams;
-	for (int i = 0; i < n; ++i)
-		if (L.ridge[i] && map.getResource(t.remainderX(i), i / t.w).type != STONE)
-			return "The ridge at (" + std::to_string(t.remainderX(i)) + ", " + std::to_string(i / t.w) +
-				   ") has lost its stone.";
+	const int teams = context.request.nbTeams;
+	if (auto error = quarryFault(map, t, L.quarry, L.owner, teams, kHomeStone); !error.empty())
+		return error;
+	const auto rock = rockVertices(t, L.ridge);
+	std::vector<int> ponds(L.valleys, 0);
+	for (int i = 0; i < t.size(); ++i)
+	{
+		const auto type = map.vertexTerrainAt(i);
+		if (rock[i] && type != RIDGE_ROCK && type != CLIFFS && type != GRANITE_TORS)
+			return "A mountain divide has lost its rock.";
+		if (L.valley[i] >= 0 && L.pond[i] && map.terrainPropertiesAt(i).swimmable)
+			++ponds[L.valley[i]];
+	}
+	for (int v = 0; v < L.valleys; ++v)
+		if (int(L.tilesOf[v].size()) >= kPondMinimumValley && !ponds[v])
+			return "A sizeable valley has no pond.";
 	const auto walkable = [&](int x, int y)
-	{ return map.terrainPropertiesAt(x, y).walkable && !map.isResource(x, y) && map.getBuilding(x, y) == NOGBID; };
+	{
+		return map.terrainPropertiesAt(x, y).walkable && !map.isResource(x, y) &&
+			   map.getBuilding(x, y) == NOGBID;
+	};
 	for (size_t k = 0; k < L.passes.size(); ++k)
 	{
 		const Pass &p = L.passes[k];
@@ -1105,7 +1456,7 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		const Pass &p = L.passes[k];
 		const std::string where = "Pass " + std::to_string(k) + " at (" + std::to_string(p.x) +
 								  ", " + std::to_string(p.y) + ")";
-		if (!reached[t.at(p.x, p.y)])
+		if (reached[t.at(p.x, p.y)] < 0)
 			return where + " cannot be reached on foot.";
 		const int radius = p.hi + 4, side = 2 * radius + 1;
 		std::vector<unsigned char> seen(size_t(side) * side, 0);
@@ -1139,16 +1490,91 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		if (!sideA || !sideB)
 			return where + " does not lead through to both of its valleys.";
 	}
-	return "";
+	if (auto fault = checkRoutes(L, map, walk); !fault.empty())
+		return fault;
+	return checkOpenings(L, map, walk);
+}
+
+constexpr int kAttempts = 24;
+Layout candidate(GenerationContext &context, int attempt)
+{
+	Layout L = propose(context.request, context, attempt);
+	if (L.failure.empty() && !quarries(L, context, StoneHighlandsOptions(context.request).stone))
+		L.failure = "No accessible quarry face fits in a home valley.";
+	return L;
+}
+
+bool generate(GenerationWorld &game, GenerationContext &context)
+{
+	const auto &r = context.request;
+	context.stage = "highland layout";
+	for (int attempt = 0; attempt < kAttempts; ++attempt)
+	{
+		const Layout L = candidate(context, attempt);
+		if (!L.failure.empty())
+		{
+			context.telemetry.choice("stone-highlands.rejected", L.failure, attempt);
+			context.detail = L.failure;
+			continue;
+		}
+		// Try the real settlement and planting pipeline without leaving rejected
+		// buildings, workers or random draws in the destination world.
+		GenerationScratchWorld trial;
+		trial->map.setSize(r.wDec, r.hDec);
+		trial->attachMap();
+		trial->seedRandom(r.seed);
+		GenerationContext probe(context);
+		if (!build(*trial, probe, L))
+		{
+			context.telemetry.choice("stone-highlands.rejected", probe.detail, attempt);
+			context.detail = probe.detail;
+			continue;
+		}
+		context.detail = checkWorld(*trial, probe, L);
+		if (!context.detail.empty())
+		{
+			context.telemetry.choice("stone-highlands.rejected", context.detail, attempt);
+			continue;
+		}
+		context.telemetry.measure("stone-highlands.layout.selected", attempt);
+		context.telemetry.measure("stone-highlands.field-tiles", L.kit);
+		context.telemetry.measure("stone-highlands.quarry-tiles",
+								  std::count(L.quarry.begin(), L.quarry.end(), 1));
+		context.telemetry.measure("stone-highlands.rock-tiles",
+								  std::count(L.ridge.begin(), L.ridge.end(), 1));
+		return build(game, context, L);
+	}
+	context.detail += " Try a larger map or fewer colonies.";
+	return false;
+}
+
+std::string validateWorld(const GenerationWorld &game, const GenerationContext &context)
+{
+	GenerationContext replay(context.request);
+	for (int attempt = 0; attempt < kAttempts; ++attempt)
+	{
+		const Layout L = candidate(replay, attempt);
+		if (!L.failure.empty())
+			continue;
+		bool matches = true;
+		for (int i = 0; i < L.t.size() && matches; ++i)
+			if (L.quarry[i])
+				matches = game.map.getResource(L.t.remainderX(i), i / L.t.w).type == STONE;
+		if (matches)
+			return checkWorld(game, context, L);
+	}
+	return "The highlands do not match the requested landscape.";
 }
 } // namespace
 
 StoneHighlandsOptions::StoneHighlandsOptions(const GenerationRequest &r)
 	: valleySize(r.option("valley-size")), passWidth(r.option("pass-width")),
 	  loopiness(r.option("loopiness")), pondSize(r.option("pond-size")),
-	  homeValleyFruit(r.option("home-valley-fruit") != 0), wheat(r.option("wheat-amount")),
-	  wood(r.option("wood-amount")), stone(r.option("stone-amount")),
-	  algae(r.option("algae-amount")), fruit(r.option("fruit-amount"))
+	  ruggedness(r.option("mountain-ruggedness")), moisture(r.option("moisture")),
+	  trails(r.option("trail-frequency")), homeValleyFruit(r.option("home-valley-fruit") != 0),
+	  wheat(r.option("wheat-amount")), wood(r.option("wood-amount")),
+	  stone(r.option("stone-amount")), algae(r.option("algae-amount")),
+	  fruit(r.option("fruit-amount"))
 {
 }
 
@@ -1158,19 +1584,26 @@ GeneratorDefinition stoneHighlandsDefinition()
 		"stone-highlands",
 		14,
 		"Stone highlands",
-		6,
+		7,
 		false,
 		{// Average spacing between valley centres, in tiles.
 		 GeneratorControl{"valley-size", "Valley size", 20, 44, 4, 32, ControlGroup::Layout}
 			 .withSearchRange(28, 40),
 		 GeneratorControl{"pass-width", "Pass width", 3, 5, 1, 4, ControlGroup::Layout}
 			 .withSearchRange(4, 5),
-		 // Share of the ridgelines left over after the spanning tree that get a pass as well.
+		 // Share of the ridgelines left over after mandatory routes that get a pass as well.
 		 GeneratorControl{"loopiness", "Loopiness", 0, 100, 5, 30, ControlGroup::Layout}
 			 .withSearchRange(20, 60),
 		 // Pond area as a percentage of each valley's area.
 		 GeneratorControl{"pond-size", "Pond size", 4, 16, 2, 8, ControlGroup::Terrain}
 			 .withSearchRange(6, 12),
+		 GeneratorControl{"mountain-ruggedness", "Mountain ruggedness", 0, 100, 5, 50,
+						  ControlGroup::Terrain}
+			 .withSearchRange(20, 80),
+		 GeneratorControl{"moisture", "Moisture", 0, 100, 5, 50, ControlGroup::Terrain}
+			 .withSearchRange(20, 80),
+		 GeneratorControl{"trail-frequency", "Trail frequency", 0, 100, 5, 35, ControlGroup::Layout}
+			 .withSearchRange(20, 80),
 		 // Fruit groves per 128x128 tiles of map.
 		 // Groves per map at 100, as a percentage of kValleyFruit (a count of 0 to 12 until
 		 // 2026-09-14, when every generator's amounts became percentages).
@@ -1180,7 +1613,7 @@ GeneratorDefinition stoneHighlandsDefinition()
 								  ControlGroup::Resources)
 			 .withSearchValues({0, 1}),
 		 // Wheat and wood scale the farmland around the ponds and algae the ponds' own; stone
-		 // scales how much of the ridgeline is two tiles thick (45% at 100). Every colony's
+		 // scales extra quarry faces. Every colony's
 		 // starting kit stays as it is.
 		 GeneratorControl::percentage("wheat-amount", "Wheat amount"),
 		 GeneratorControl::percentage("wood-amount", "Wood amount"),

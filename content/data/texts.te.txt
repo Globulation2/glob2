@@ -1736,6 +1736,12 @@ Globulation 2 కర్సర్‌ను ప్రదర్శించండ�
 కనుమ వెడల్పు
 [Pond size]
 చెరువు పరిమాణం
+[Mountain ruggedness]
+పర్వతాల ఎగుడుదిగుడులు
+[Moisture]
+తేమ
+[Trail frequency]
+కాలిబాటల సాంద్రత
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 ఈ లోయలు మ్యాప్‌కు చాలా పెద్దవి; పెద్ద మ్యాప్ లేదా చిన్న లోయలను ఎంచుకోండి.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

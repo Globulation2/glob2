@@ -1736,6 +1736,12 @@ Ukubwa wa bonde
 Upana wa njia ya milimani
 [Pond size]
 Ukubwa wa kidimbwi
+[Mountain ruggedness]
+Ukwaru wa milima
+[Moisture]
+Unyevu
+[Trail frequency]
+Msongamano wa vijia
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Mabonde haya ni makubwa mno kwa ramani; tumia ramani kubwa au mabonde madogo zaidi.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

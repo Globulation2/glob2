@@ -1772,6 +1772,12 @@ Tamanho do vale
 Largura da passagem
 [Pond size]
 Tamanho da lagoa
+[Mountain ruggedness]
+Irregularidade das montanhas
+[Moisture]
+Umidade
+[Trail frequency]
+Frequência de trilhas
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Estes vales são grandes demais para o mapa; use um mapa maior ou vales menores.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

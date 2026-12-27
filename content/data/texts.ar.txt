@@ -1772,6 +1772,12 @@ OpenGL غير متوفر في هذا الإصدار.
 عرض الممر الجبلي
 [Pond size]
 حجم البركة
+[Mountain ruggedness]
+وعورة الجبال
+[Moisture]
+الرطوبة
+[Trail frequency]
+كثافة الدروب
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 هذه الوديان أكبر من أن تتسع لها الخريطة؛ استخدم خريطة أكبر أو وديانًا أصغر.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

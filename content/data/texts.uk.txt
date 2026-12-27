@@ -1772,6 +1772,12 @@ OpenGL недоступний у цій збірці.
 Ширина перевалу
 [Pond size]
 Розмір ставка
+[Mountain ruggedness]
+Порізаність гір
+[Moisture]
+Вологість
+[Trail frequency]
+Густота стежок
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Ці долини завеликі для карти; використайте більшу карту або менші долини.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

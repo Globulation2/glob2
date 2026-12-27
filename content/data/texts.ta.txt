@@ -1736,6 +1736,12 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 கணவாய் அகலம்
 [Pond size]
 குளத்தின் அளவு
+[Mountain ruggedness]
+மலைகளின் கரடுமுரடு
+[Moisture]
+ஈரப்பதம்
+[Trail frequency]
+பாதைகளின் அடர்த்தி
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 இந்தப் பள்ளத்தாக்குகள் வரைபடத்திற்கு மிகவும் பெரியவை; ஒரு பெரிய வரைபடத்தையோ அல்லது சிறிய பள்ளத்தாக்குகளையோ பயன்படுத்துங்கள்.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

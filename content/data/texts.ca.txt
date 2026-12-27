@@ -1772,6 +1772,12 @@ Mida de la vall
 Amplada del pas
 [Pond size]
 Mida de la bassa
+[Mountain ruggedness]
+Rugositat de les muntanyes
+[Moisture]
+Humitat
+[Trail frequency]
+Freqüència de corriols
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Aquestes valls són massa grans per al mapa; fes servir un mapa més gran o valls més petites.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

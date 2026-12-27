@@ -1772,6 +1772,12 @@ OpenGL در این نسخه موجود نیست.
 پهنای گردنه
 [Pond size]
 اندازهٔ برکه
+[Mountain ruggedness]
+ناهمواری کوه‌ها
+[Moisture]
+رطوبت
+[Trail frequency]
+تراکم کوره‌راه‌ها
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 این دره‌ها برای نقشه بیش از حد بزرگ‌اند؛ از نقشهٔ بزرگ‌تر یا دره‌های کوچک‌تر استفاده کنید.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

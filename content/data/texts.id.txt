@@ -1772,6 +1772,12 @@ Ukuran lembah
 Lebar celah gunung
 [Pond size]
 Ukuran kolam
+[Mountain ruggedness]
+Kekasaran pegunungan
+[Moisture]
+Kelembapan
+[Trail frequency]
+Frekuensi jalur
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Lembah-lembah ini terlalu besar untuk peta; gunakan peta yang lebih besar atau lembah yang lebih kecil.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

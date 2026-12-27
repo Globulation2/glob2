@@ -1760,6 +1760,12 @@ Saiz lembah
 Lebar laluan
 [Pond size]
 Saiz kolam
+[Mountain ruggedness]
+Kekasaran gunung
+[Moisture]
+Kelembapan
+[Trail frequency]
+Kekerapan laluan
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Lembah-lembah ini terlalu besar untuk peta ini; gunakan peta yang lebih besar atau lembah yang lebih kecil.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

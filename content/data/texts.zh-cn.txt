@@ -1772,6 +1772,12 @@ OpenGL 在此版本中不可用。
 山口宽度
 [Pond size]
 池塘大小
+[Mountain ruggedness]
+山地崎岖度
+[Moisture]
+土壤湿度
+[Trail frequency]
+小径出现频率
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 这些山谷对于地图来说太大；请使用更大的地图或更小的山谷。
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

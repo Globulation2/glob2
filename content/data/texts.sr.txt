@@ -1772,6 +1772,12 @@ OpenGL није доступан у овој верзији.
 Ширина превоја
 [Pond size]
 Величина баре
+[Mountain ruggedness]
+Разуђеност планина
+[Moisture]
+Влажност
+[Trail frequency]
+Густина стаза
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Ове долине су превелике за мапу; користите већу мапу или мање долине.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

@@ -2161,6 +2161,138 @@ TEST_SUITE("MapGeneratorRegistry")
         MapGeneratorDefaultsTest::globalsInit();
         GeneratorContracts::generatorContracts();
     }
+    TEST_CASE("Stone Highlands ranks trails and reserves groves for occupied valleys [map-generators]")
+    {
+        DefaultsFixture fixture;
+        MapGeneratorDefaultsTest::globalsInit();
+        D r;
+        r.setMethodDefaults(GeneratorRegistry::builtins().idOf("stone-highlands"));
+        r.wDec = r.hDec = 8;
+        r.nbTeams = 4;
+        r.seed = 1;
+        r.options["fruit-amount"] = 25;
+        r.options["home-valley-fruit"] = 1;
+        int previous = 0;
+        for (int frequency : {30, 35, 40})
+        {
+            r.options["trail-frequency"] = frequency;
+            Game game(nullptr);
+            const auto result = GenerationService().generate(game, r, true);
+            REQUIRE_MESSAGE(bool(result), result.diagnostic());
+            int homes = -1, trails = 0;
+            for (const auto &record : result.telemetry.records())
+                if (record.key == "stone-highlands.fruit-homes")
+                    homes = int(std::get<std::int64_t>(record.value));
+            CHECK(homes == r.nbTeams);
+            for (size_t i = 0; i < 256 * 256; ++i)
+                trails += game.map.vertexTerrainAt(i) == TRAIL;
+            CHECK(trails > previous);
+            previous = trails;
+        }
+
+        r.wDec = r.hDec = 6;
+        r.seed = 7;
+        r.options["wheat-amount"] = 0;
+        r.options["wood-amount"] = 0;
+        int previousFruit = -1;
+        for (int amount : {0, 25, 300})
+        {
+            r.options["fruit-amount"] = amount;
+            Game game(nullptr);
+            REQUIRE(GenerationService().generate(game, r));
+            int fruit = 0, wheat = 0, wood = 0;
+            for (int i = 0; i < 64 * 64; ++i)
+            {
+                const auto &resource = game.map.getResource(i % 64, i / 64);
+                const int type = resource.type;
+                if (type == WHEAT)
+                    wheat += resource.amount;
+                if (type == WOOD)
+                    wood += resource.amount;
+                fruit += type == CHERRY || type == ORANGE || type == PRUNE;
+            }
+            CHECK(wheat == 50 * r.nbTeams);
+            CHECK(wood == 50 * r.nbTeams);
+            CHECK(fruit > previousFruit);
+            previousFruit = fruit;
+        }
+    }
+    TEST_CASE("Stone Highlands keeps separate homes and alternate routes at minimum loopiness [map-generators]")
+    {
+        DefaultsFixture fixture;
+        MapGeneratorDefaultsTest::globalsInit();
+        GenerationService service;
+        D r;
+        r.setMethodDefaults(GeneratorRegistry::builtins().idOf("stone-highlands"));
+        r.wDec = r.hDec = 7;
+        r.nbTeams = 4;
+        r.seed = 7;
+        r.options["loopiness"] = 0;
+        r.options["stone-amount"] = 0;
+        r.options["trail-frequency"] = 0;
+        r.options["mountain-ruggedness"] = 0;
+        r.options["moisture"] = 0;
+        r.options["wheat-amount"] = 0;
+        r.options["wood-amount"] = 0;
+        const auto &definition = GeneratorRegistry::builtins().at(r.method);
+        Game game(nullptr);
+        REQUIRE(service.generate(game, r));
+        GenerationContext context(r);
+        REQUIRE(definition.validateWorld(game, context).empty());
+        int quarry = -1, stone = 0, cliffs = 0, ridges = 0, trails = 0;
+        int wheat = 0, wood = 0, scree = 0;
+        for (int i = 0; i < 128 * 128; ++i)
+        {
+            const auto vertex = game.map.vertexTerrainAt(size_t(i));
+            cliffs += vertex == CLIFFS;
+            ridges += vertex == RIDGE_ROCK;
+            trails += vertex == TRAIL;
+            scree += vertex == SCREE;
+            const auto &resource = game.map.getResource(i % 128, i / 128);
+            if (resource.type == WHEAT)
+                wheat += resource.amount;
+            if (resource.type == WOOD)
+                wood += resource.amount;
+            if (resource.type == STONE)
+            {
+                ++stone;
+                quarry = i;
+            }
+        }
+        CHECK(cliffs > 0);
+        CHECK(ridges > 0);
+        CHECK(trails == 0);
+        CHECK(wheat == 80 * r.nbTeams);
+        CHECK(wood == 80 * r.nbTeams);
+        REQUIRE(stone == 4 * r.nbTeams);
+        game.map.setNoResource(quarry % 128, quarry / 128, 1);
+        CHECK_FALSE(definition.validateWorld(game, context).empty());
+
+        r.options["trail-frequency"] = 100;
+        r.options["mountain-ruggedness"] = 100;
+        r.options["moisture"] = 100;
+        r.options["stone-amount"] = 200;
+        Game rich(nullptr);
+        REQUIRE(service.generate(rich, r));
+        int deposits = 0, wet = 0, rough = 0, rock = -1;
+        for (int i = 0; i < 128 * 128; ++i)
+        {
+            const auto type = rich.map.vertexTerrainAt(size_t(i));
+            trails += type == TRAIL;
+            wet += type == MOSS || type == LOAM || type == MUD;
+            rough += type == SCREE;
+            if (type == RIDGE_ROCK)
+                rock = i;
+            deposits += rich.map.getResource(i % 128, i / 128).type == STONE;
+        }
+        CHECK(trails > 0);
+        CHECK(deposits > stone);
+        CHECK(wet > 0);
+        CHECK(rough > scree);
+        REQUIRE(rock >= 0);
+        rich.map.setVertexTerrain(rock % 128, rock / 128, GRASS);
+        CHECK_FALSE(definition.validateWorld(rich, GenerationContext(r)).empty());
+    }
     TEST_CASE("catalog generation contracts: portage-lakes [slow][map-generators]")
     {
         DefaultsFixture fixture;

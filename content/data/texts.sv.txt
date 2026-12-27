@@ -1772,6 +1772,12 @@ Dalstorlek
 Passbredd
 [Pond size]
 Dammstorlek
+[Mountain ruggedness]
+Bergens kuperingsgrad
+[Moisture]
+Fuktighet
+[Trail frequency]
+Stigtäthet
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 De här dalarna är för stora för kartan; använd en större karta eller mindre dalar.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

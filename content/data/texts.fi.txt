@@ -1772,6 +1772,12 @@ Laakson koko
 Solan leveys
 [Pond size]
 Lammen koko
+[Mountain ruggedness]
+Vuoriston rosoisuus
+[Moisture]
+Kosteus
+[Trail frequency]
+Polkujen tiheys
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Nämä laaksot ovat liian suuria kartalle; käytä suurempaa karttaa tai pienempiä laaksoja.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

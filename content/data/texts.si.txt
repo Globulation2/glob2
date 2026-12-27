@@ -1772,6 +1772,12 @@ Velikost doline
 Širina prelaza
 [Pond size]
 Velikost mlake
+[Mountain ruggedness]
+Razgibanost gora
+[Moisture]
+Vlažnost
+[Trail frequency]
+Pogostost poti
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Te doline so prevelike za zemljevid; uporabite večji zemljevid ali manjše doline.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

@@ -1736,6 +1736,12 @@ Globulation 2 का कर्सर दिखाएँ।
 दर्रे की चौड़ाई
 [Pond size]
 तालाब का आकार
+[Mountain ruggedness]
+पहाड़ों का ऊबड़पन
+[Moisture]
+नमी
+[Trail frequency]
+पगडंडियों का घनत्व
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 इस नक्शे के लिए घाटियाँ बहुत बड़ी हैं; बड़ा नक्शा या छोटी घाटियाँ चुनें।
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]
