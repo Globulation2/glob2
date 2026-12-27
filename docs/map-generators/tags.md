@@ -2,7 +2,8 @@
 
 Every playable generator carries catalog tags in its `GeneratorDefinition::tags`, each
 `category:value`. The landscape picker builds one filter per category from them, and
-`glob2 map generators --format json` and `glob2 info catalog --format json` list them.
+`glob2 map generators --format json` and `glob2 info catalog --format json` list them. The first
+also lists the vocabulary as `tagVocabulary`, which [the gap analysis](tag-gaps.md) reads.
 The vocabulary lives in
 [GeneratorTags.h](../../src/map/generator/core/GeneratorTags.h); a built-in generator
 that uses an unknown tag, or misses a required category, fails the registry test.

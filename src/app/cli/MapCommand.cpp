@@ -27,6 +27,7 @@
 #include "GenerationService.h"
 #include "GenerationValidation.h"
 #include "GeneratorRegistry.h"
+#include "GeneratorTags.h"
 #include "GeneratorPackage.h"
 #include "GlobalContainer.h"
 #include "IntBuildingType.h"
@@ -130,7 +131,15 @@ void catalog(const std::string &name, bool json = false)
             }
             list.push_back(row);
         }
-        std::cout<<nlohmann::json({{"schema_version",1},{"generators",list}}).dump()<<'\n';return;
+        // The built-in tag vocabulary (docs/map-generators/tags.md), so tools can see the
+        // values no generator carries yet (tools/map-generators/tag_gaps.py).
+        nlohmann::json vocabulary=nlohmann::json::array();
+        for(const auto &c:GeneratorTags::vocabulary()) {
+            nlohmann::json values=nlohmann::json::array();
+            for(const char *value:c.values)values.push_back(std::string(value));
+            vocabulary.push_back({{"category",c.name},{"minimum",c.minimum},{"maximum",c.maximum},{"values",values}});
+        }
+        std::cout<<nlohmann::json({{"schema_version",1},{"generators",list},{"tagVocabulary",vocabulary}}).dump()<<'\n';return;
     }
 	for (int id : methods)
 	{
