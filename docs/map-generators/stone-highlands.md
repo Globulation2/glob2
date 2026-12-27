@@ -32,7 +32,7 @@ exposed ground or a slow scramble over scree behind a cliff.
 | Trail frequency | Sets the share of passes that get trails, rounded to the nearest pass. The default is 35. This does not open new passes. |
 | Stone amount | Scales extra deposits. Each colony keeps a four-tile quarry even at zero. |
 | Wheat, wood and algae amounts | Scale ambient planting. Each home keeps 20 tiles each of wheat and wood, with 50 units of each resource. |
-| Fruit amount and Fruit in home valleys | Scale fruit groves. With home fruit on and a positive amount, each eligible home gets a grove first, even if this exceeds the usual map budget. By default fruit grows only in unoccupied valleys. |
+| Fruit amount and Fruit in home valleys | Scale fruit groves. With home fruit on and a positive amount, each eligible home gets a share first, with a minimum of one tree. By default fruit grows only in unoccupied valleys. |
 
 ## Starting conditions and limits
 

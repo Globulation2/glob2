@@ -2161,6 +2161,53 @@ TEST_SUITE("MapGeneratorRegistry")
         MapGeneratorDefaultsTest::globalsInit();
         GeneratorContracts::generatorContracts();
     }
+    TEST_CASE("Stone Highlands ranks trails and reserves groves for occupied valleys [map-generators]")
+    {
+        DefaultsFixture fixture;
+        MapGeneratorDefaultsTest::globalsInit();
+        D r;
+        r.setMethodDefaults(GeneratorRegistry::builtins().idOf("stone-highlands"));
+        r.wDec = r.hDec = 8;
+        r.nbTeams = 4;
+        r.seed = 1;
+        r.options["fruit-amount"] = 25;
+        r.options["home-valley-fruit"] = 1;
+        int previous = 0;
+        for (int frequency : {30, 35, 40})
+        {
+            r.options["trail-frequency"] = frequency;
+            Game game(nullptr);
+            const auto result = GenerationService().generate(game, r, true);
+            REQUIRE_MESSAGE(bool(result), result.diagnostic());
+            int homes = -1, trails = 0;
+            for (const auto &record : result.telemetry.records())
+                if (record.key == "stone-highlands.fruit-homes")
+                    homes = int(std::get<std::int64_t>(record.value));
+            CHECK(homes == r.nbTeams);
+            for (size_t i = 0; i < 256 * 256; ++i)
+                trails += game.map.vertexTerrainAt(i) == TRAIL;
+            CHECK(trails > previous);
+            previous = trails;
+        }
+
+        r.wDec = r.hDec = 6;
+        r.seed = 7;
+        int previousFruit = -1;
+        for (int amount : {0, 25, 300})
+        {
+            r.options["fruit-amount"] = amount;
+            Game game(nullptr);
+            REQUIRE(GenerationService().generate(game, r));
+            int fruit = 0;
+            for (int i = 0; i < 64 * 64; ++i)
+            {
+                const int type = game.map.getResource(i % 64, i / 64).type;
+                fruit += type == CHERRY || type == ORANGE || type == PRUNE;
+            }
+            CHECK(fruit > previousFruit);
+            previousFruit = fruit;
+        }
+    }
     TEST_CASE("Stone Highlands keeps separate homes and alternate routes at minimum loopiness [map-generators]")
     {
         DefaultsFixture fixture;

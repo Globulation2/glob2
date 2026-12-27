@@ -576,7 +576,7 @@ Layout propose(const GenerationRequest &request, GenerationContext &context, int
 	const int n = t.w * t.h;
 
 	// Allow another basin on crowded maps. Even the smallest setting needs about
-	// 19 tiles between sites for a pond, the swarm and room to expand.
+	// 18 tiles between sites for a pond, the swarm and room to expand.
 	const int spacing = std::min(o.valleySize, int(std::sqrt(double(n) / (request.nbTeams + 1))));
 	const auto sites =
 		spreadPoints(t, spacing, context, "highlands-sites", std::max(83, 1800 / spacing), 60);
@@ -1158,7 +1158,11 @@ void plantFruit(GenerationMap &map, GenerationContext &context, const Layout &L,
 	// tiles of its anchor, 3 to 8 steps from a pond. Kinds are dealt in turn and, by default,
 	// groves avoid home valleys: fruit lets an inn pull hungry enemy units across, so it is a prize
 	// to take from a neutral valley, not something a colony starts next to.
-	const int groves = std::max({1, homes, int(std::int64_t(fruit) * n / 16384)});
+	// Scale trees before rounding to whole groves. Share a small budget across
+	// the homes so increasing fruit still matters on a crowded 64x64 map.
+	const int trees =
+		std::max({1, homes, int((std::int64_t(fruit) * n * kFruitGrove + 8192) / 16384)});
+	const int groves = std::max(homes, (trees + kFruitGrove - 1) / kFruitGrove);
 	const int firstType = int(context.bounded("highlands-fruit", 3));
 	for (int g = 0; g < groves; ++g)
 	{
@@ -1173,7 +1177,8 @@ void plantFruit(GenerationMap &map, GenerationContext &context, const Layout &L,
 				grove.push_back({d, tile});
 		}
 		std::sort(grove.begin(), grove.end());
-		for (int k = 0; k < kFruitGrove && k < int(grove.size()); ++k)
+		const int share = trees / groves + (g < trees % groves);
+		for (int k = 0; k < share && k < int(grove.size()); ++k)
 			map.setResourceByIndex(t.remainderX(grove[k].second), grove[k].second / t.w,
 								   CHERRY + (firstType + g) % 3, 1);
 	}
