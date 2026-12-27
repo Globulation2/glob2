@@ -1498,6 +1498,24 @@ TEST_SUITE("MapGeneratorDefaults")
 			CHECK(count(world, CLIFFS) > 0);
 			CHECK(count(world, LOAM) > 0);
 		}
+		// Switched off means none, whatever the middle was dealt. Homes and islets keep their own stone.
+		for (int seed : {7, 22})
+		{
+			D request = requestFor(0);
+			request.seed = seed;
+			request.options["quarries"] = request.options["orchards"] = request.options["ponds"] = 0;
+			Game world(nullptr);
+			const auto result = GenerationService().generate(world, request);
+			REQUIRE_MESSAGE(bool(result), result.diagnostic());
+			int fruit = 0;
+			for (int y = 0; y < world.map.getH(); ++y)
+				for (int x = 0; x < world.map.getW(); ++x)
+				{
+					const int type = world.map.getResource(x, y).type;
+					fruit += type == CHERRY || type == ORANGE || type == PRUNE;
+				}
+			CHECK(fruit == 0);
+		}
 		// Swim-first: nothing crosses the moat, and the world still validates.
 		{
 			D request = requestFor(0);
@@ -1511,15 +1529,18 @@ TEST_SUITE("MapGeneratorDefaults")
 		struct Fault
 		{
 			const char *caught;
-			std::function<TerrainType(TerrainType, bool)> change; ///< From the terrain, and whether well inland.
+			std::function<TerrainType(TerrainType, double)> change; ///< From the terrain and the way to the middle.
 		};
 		const Fault faults[] = {
-			{"past its cliffs", [](TerrainType was, bool) { return was == CLIFFS ? GRASS : was; }},
-			{"cannot walk to the commons", [](TerrainType was, bool) { return was == BOARDWALK || was == MUDFLAT ? WATER : was; }},
-			{"can be built shut", [](TerrainType was, bool) { return was == MUDFLAT ? GRASS : was; }},
-			{"Crops can spread", [](TerrainType was, bool inland)
-			 { return inland && (was == MUDFLAT || was == OVERGROWN_ROAD) ? GRASS : was; }},
-			{"is not as designed", [](TerrainType was, bool inland) { return inland && was == LOAM ? GRASS : was; }},
+			{"past its cliffs", [](TerrainType was, double) { return was == CLIFFS ? GRASS : was; }},
+			{"cannot walk to the commons", [](TerrainType was, double out) { return was == BOARDWALK || (was == MUDFLAT && out < 84) ? WATER : was; }},
+			{"without a causeway", [](TerrainType was, double) { return was == WATER ? MUDFLAT : was; }},
+			{"lets no swimmer inland", [](TerrainType was, double out) { return was == PALE_SAND && out < 85 ? CLIFFS : was; }},
+			{"wood can spread", [](TerrainType was, double out) { return out > 85 && was == MUDFLAT ? GRASS : was; }},
+			{"can be built shut", [](TerrainType was, double) { return was == MUDFLAT ? GRASS : was; }},
+			{"Crops can spread", [](TerrainType was, double out)
+			 { return out < 40 && (was == MUDFLAT || was == OVERGROWN_ROAD) ? GRASS : was; }},
+			{"is not as designed", [](TerrainType was, double out) { return out < 60 && was == LOAM ? GRASS : was; }},
 		};
 		const D request = requestFor(1);
 		for (const Fault &fault : faults)
@@ -1532,12 +1553,12 @@ TEST_SUITE("MapGeneratorDefaults")
 				for (int x = 0; x < world.map.getW(); ++x)
 				{
 					const TerrainType was = world.map.vertexTerrainAt(x, y);
-					const TerrainType now = fault.change(was, std::hypot(x - 128, y - 128) < 40);
+					const TerrainType now = fault.change(was, std::hypot(x - 128, y - 128));
 					if (now != was)
 						world.map.setVertexTerrain(x, y, now);
 				}
 			const std::string message = definition.validateWorld(world, faulty);
-			CHECK_MESSAGE(message.find(fault.caught) != std::string::npos, fault.caught << ": " << message);
+			CHECK_MESSAGE(message.find(fault.caught) != std::string::npos, (std::string(fault.caught) + ": " + message));
 		}
 	}
 	TEST_CASE("Shattered Coast stocks expansion clumps with resource controls")
