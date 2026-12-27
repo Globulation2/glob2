@@ -579,7 +579,7 @@ Layout propose(const GenerationRequest &request, GenerationContext &context, int
 	// 19 tiles between sites for a pond, the swarm and room to expand.
 	const int spacing = std::min(o.valleySize, int(std::sqrt(double(n) / (request.nbTeams + 1))));
 	const auto sites =
-		spreadPoints(t, spacing, context, "highlands-sites", std::max(83, 1900 / spacing), 60);
+		spreadPoints(t, spacing, context, "highlands-sites", std::max(83, 1800 / spacing), 60);
 	const auto label = nearestSiteLabels(t, sites, spacing, context, "highlands-warp", 150, 30);
 	L.ridge = labelBorders(t, label);
 
@@ -873,29 +873,31 @@ void stampTerrain(GenerationMap &map, GenerationContext &context, const Layout &
 	const auto talus =
 		talusApron(t, rock, std::vector<unsigned char>(t.size(), 1), geology, 0,
 				   1 + o.ruggedness / 40, percentile(geology, 85 - o.ruggedness / 2));
-	for (const Pass &p : L.passes)
-		if (int(context.bounded("highlands-trails", 100)) < o.trails)
-		{
-			// Trace the route from one valley into the next, following the local
-			// normal of the divide, without paving the entire pass box.
-			int nx = 0, ny = 0;
-			for (int y = -5; y <= 5; ++y)
-				for (int x = -5; x <= 5; ++x)
-				{
-					const int v = L.valley[t.at(p.x + x, p.y + y)];
-					const int sign = (v == p.a) - (v == p.b);
-					nx += sign * x;
-					ny += sign * y;
-				}
-			const int scale = std::max({1, std::abs(nx), std::abs(ny)});
-			const int bend = geology[t.at(p.x, p.y)] < cliffs ? -1 : 1;
-			for (int d = -5; d <= 5; ++d)
+	// A fixed ordering makes successive settings add trails without rerolling earlier routes.
+	auto routes = L.passes;
+	context.shuffle(routes.begin(), routes.end(), "highlands-trails");
+	routes.resize((routes.size() * o.trails + 50) / 100);
+	for (const Pass &p : routes)
+	{
+		// Trace the route from one valley into the next, following the local
+		// normal of the divide, without paving the entire pass box.
+		int nx = 0, ny = 0;
+		for (int y = -5; y <= 5; ++y)
+			for (int x = -5; x <= 5; ++x)
 			{
-				const int side = bend * d * std::abs(d) / 12;
-				trail[t.at(p.x + (d * nx - side * ny) / scale,
-						   p.y + (d * ny + side * nx) / scale)] = 1;
+				const int v = L.valley[t.at(p.x + x, p.y + y)];
+				const int sign = (v == p.a) - (v == p.b);
+				nx += sign * x;
+				ny += sign * y;
 			}
+		const int scale = std::max({1, std::abs(nx), std::abs(ny)});
+		const int bend = geology[t.at(p.x, p.y)] < cliffs ? -1 : 1;
+		for (int d = -5; d <= 5; ++d)
+		{
+			const int side = bend * d * std::abs(d) / 12;
+			trail[t.at(p.x + (d * nx - side * ny) / scale, p.y + (d * ny + side * nx) / scale)] = 1;
 		}
+	}
 	const auto path = tileCorners(t, trail);
 	TerrainSketch terrain(t.size(), GRASS);
 	for (int i = 0; i < t.size(); ++i)
@@ -912,7 +914,7 @@ void stampTerrain(GenerationMap &map, GenerationContext &context, const Layout &
 		else if (path[i] && home[i] > 36)
 			terrain[i] = TRAIL;
 		else if (home[i] <= (banks[i] > beach ? 81 : 64))
-			terrain[i] = water[i] <= 6 ? SPRING_MEADOW : (climate[i] > wet ? LUSH_GRASS : GRASS);
+			terrain[i] = water[i] <= 8 ? SPRING_MEADOW : (climate[i] > wet ? LUSH_GRASS : GRASS);
 		else if (talus[i])
 			terrain[i] = SCREE;
 		else if (climate[i] > marsh && water[i] <= 4)
@@ -959,11 +961,11 @@ bool furnishHome(GenerationMap &map, const Layout &L, int bootX, int bootY, int 
 			}
 	const double length = std::max(1.0, std::sqrt(double(ox * ox + oy * oy)));
 	const double ux = ox / length, uy = oy / length;
-	// The wheat and wood patches are anchored 7 tiles out, 50 degrees to either side of the way
+	// The wheat and wood patches are anchored 7 tiles out, 40 degrees to either side of the way
 	// down to the pond: both near the water they regrow by, with the direct path from swarm to pond
 	// open between them.
-	const double cosine = std::cos(50.0 * 3.14159265358979 / 180.0);
-	const double sine = std::sin(50.0 * 3.14159265358979 / 180.0);
+	const double cosine = std::cos(40.0 * 3.14159265358979 / 180.0);
+	const double sine = std::sin(40.0 * 3.14159265358979 / 180.0);
 	for (int side : {1, -1})
 	{
 		const double rx = ux * cosine - side * uy * sine, ry = side * ux * sine + uy * cosine;
@@ -1136,16 +1138,27 @@ void plantFruit(GenerationMap &map, GenerationContext &context, const Layout &L,
 	}
 	std::vector<int> valleys;
 	for (int v = 0; v < L.valleys; ++v)
-		if (!pool[v].empty() && (inHomeValleys || !homeValley[v]))
+		if (!pool[v].empty() && !homeValley[v])
 			valleys.push_back(v);
+	context.shuffle(valleys.begin(), valleys.end(), "highlands-fruit");
+	// Reserve the first round for occupied valleys. Even a small map needs one
+	// grove per eligible home when the switch is on and fruit is nonzero.
+	int homes = 0;
+	if (inHomeValleys)
+		for (const Home &h : L.homes)
+			if (!pool[h.valley].empty())
+			{
+				valleys.insert(valleys.begin() + homes, h.valley);
+				++homes;
+			}
+	context.telemetry.measure("stone-highlands.fruit-homes", homes);
 	if (valleys.empty())
 		return;
-	context.shuffle(valleys.begin(), valleys.end(), "highlands-fruit");
 	// Groves per 128x128 tiles (the default 4 gives 16 on a 256 map), each 6 trees within about 3
 	// tiles of its anchor, 3 to 8 steps from a pond. Kinds are dealt in turn and, by default,
 	// groves avoid home valleys: fruit lets an inn pull hungry enemy units across, so it is a prize
 	// to take from a neutral valley, not something a colony starts next to.
-	const int groves = std::max(1, int(std::int64_t(fruit) * n / 16384));
+	const int groves = std::max({1, homes, int(std::int64_t(fruit) * n / 16384)});
 	const int firstType = int(context.bounded("highlands-fruit", 3));
 	for (int g = 0; g < groves; ++g)
 	{
@@ -1229,6 +1242,15 @@ bool build(GenerationWorld &game, GenerationContext &context, const Layout &L)
 	}
 	scatterFarmland(map, context, L, pondDistance, keepClear, o.wheat, o.wood);
 	seedAlgae(map, context, L, o.algae);
+	if (o.homeValleyFruit && o.fruit)
+	{
+		// Let groves reach the pond bank, keeping the swarm, passes and quarry approach clear.
+		keepClear = reserved;
+		for (const Pass &p : L.passes)
+			stampBox(t, keepClear, p.x, p.y, p.hi + kRidgeRoad + 1);
+		for (int team = 0; team < teams; ++team)
+			stampBox(t, keepClear, context.bootX[team] + 2, context.bootY[team] + 2, 7);
+	}
 	plantFruit(map, context, L, pondDistance, keepClear, homeValley,
 			   int(scaledCount(kValleyFruit, o.fruit)), o.homeValleyFruit);
 	return true;
