@@ -2192,18 +2192,27 @@ TEST_SUITE("MapGeneratorRegistry")
 
         r.wDec = r.hDec = 6;
         r.seed = 7;
+        r.options["wheat-amount"] = 0;
+        r.options["wood-amount"] = 0;
         int previousFruit = -1;
         for (int amount : {0, 25, 300})
         {
             r.options["fruit-amount"] = amount;
             Game game(nullptr);
             REQUIRE(GenerationService().generate(game, r));
-            int fruit = 0;
+            int fruit = 0, wheat = 0, wood = 0;
             for (int i = 0; i < 64 * 64; ++i)
             {
-                const int type = game.map.getResource(i % 64, i / 64).type;
+                const auto &resource = game.map.getResource(i % 64, i / 64);
+                const int type = resource.type;
+                if (type == WHEAT)
+                    wheat += resource.amount;
+                if (type == WOOD)
+                    wood += resource.amount;
                 fruit += type == CHERRY || type == ORANGE || type == PRUNE;
             }
+            CHECK(wheat == 50 * r.nbTeams);
+            CHECK(wood == 50 * r.nbTeams);
             CHECK(fruit > previousFruit);
             previousFruit = fruit;
         }
@@ -2253,8 +2262,8 @@ TEST_SUITE("MapGeneratorRegistry")
         CHECK(cliffs > 0);
         CHECK(ridges > 0);
         CHECK(trails == 0);
-        CHECK(wheat == 50 * r.nbTeams);
-        CHECK(wood == 50 * r.nbTeams);
+        CHECK(wheat == 80 * r.nbTeams);
+        CHECK(wood == 80 * r.nbTeams);
         REQUIRE(stone == 4 * r.nbTeams);
         game.map.setNoResource(quarry % 128, quarry / 128, 1);
         CHECK_FALSE(definition.validateWorld(game, context).empty());

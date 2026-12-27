@@ -31,7 +31,7 @@ exposed ground or a slow scramble over scree behind a cliff.
 | Moisture | Shifts the ground from dry uplands toward fertile soil and muddy banks. The default is 50. |
 | Trail frequency | Sets the share of passes that get trails, rounded to the nearest pass. The default is 35. This does not open new passes. |
 | Stone amount | Scales extra deposits. Each colony keeps a four-tile quarry even at zero. |
-| Wheat, wood and algae amounts | Scale ambient planting. Each home keeps 20 tiles each of wheat and wood, with 50 units of each resource. |
+| Wheat, wood and algae amounts | Scale ambient planting. Each colony starts with 32 tiles each of wheat and wood (80 units of each resource). On crowded maps or after eight unsuccessful layouts, all colonies use 20 tiles per crop (50 units) to leave space for buildings. |
 | Fruit amount and Fruit in home valleys | Scale fruit groves. With home fruit on and a positive amount, each eligible home gets a share first, with a minimum of one tree. By default fruit grows only in unoccupied valleys. If all valleys are occupied, enable home fruit to grow any. On small maps adjacent settings can round to the same number of trees or trails. |
 
 ## Starting conditions and limits

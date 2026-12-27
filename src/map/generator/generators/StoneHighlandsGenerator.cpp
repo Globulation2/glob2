@@ -56,8 +56,9 @@ constexpr int kHomeRidge = 8;
 constexpr int kHomePondReach = 11;
 constexpr int kHomeStone = 4;
 // Every colony starts with the same wheat and wood, 1:1, a few steps from the swarm: each patch
-// takes the kHomeKit free tiles of the home valley nearest its anchor.
-constexpr int kHomeKit = 20;
+// takes the free tiles of the home valley nearest its anchor.
+constexpr int kHomeKit = 32;
+constexpr int kCompactKit = 20;
 constexpr int kKitReach = 7;
 constexpr int kKitSearch = 16;
 // Ambient farmland stays this far from a swarm centre, so no colony is ringed in by it.
@@ -97,6 +98,7 @@ struct Layout
 	std::vector<unsigned char> ridge; // rock footprint
 	std::vector<int> valley;          // valley id; -1 on ridge tiles
 	int valleys = 0;
+	int kit = kHomeKit;
 	std::vector<Pass> passes;
 	std::vector<unsigned char> passTile;   // inside a pass's cleared box
 	std::vector<int> ridgeDistance;        // Chebyshev steps to the nearest ridge or pass tile
@@ -578,8 +580,15 @@ Layout propose(const GenerationRequest &request, GenerationContext &context, int
 	// Allow another basin on crowded maps. Even the smallest setting needs about
 	// 18 tiles between sites for a pond, the swarm and room to expand.
 	const int spacing = std::min(o.valleySize, int(std::sqrt(double(n) / (request.nbTeams + 1))));
-	const auto sites =
-		spreadPoints(t, spacing, context, "highlands-sites", std::max(83, 1800 / spacing), 60);
+	// Crowded maps need a little extra room for quarries and starter fields.
+	const bool crowded = n / request.nbTeams <= 2 * kAreaPerColony;
+	const int separation = crowded ? 1900 : 1800;
+	// Reduce all kits together on crowded maps or when larger fields repeatedly
+	// squeeze out building sites. Every colony still gets the same stock.
+	if (crowded || attempt >= 8)
+		L.kit = kCompactKit;
+	const auto sites = spreadPoints(t, spacing, context, "highlands-sites",
+									std::max(83, separation / spacing), 60);
 	const auto label = nearestSiteLabels(t, sites, spacing, context, "highlands-warp", 150, 30);
 	L.ridge = labelBorders(t, label);
 
@@ -941,7 +950,7 @@ void stampTerrain(GenerationMap &map, GenerationContext &context, const Layout &
 		}
 }
 
-// Every home gets the same kit: a wheat patch and a wood patch of kHomeKit tiles each, a few
+// Every home gets equal-sized wheat and wood patches, a few
 // steps from the swarm on either side of the way down to its pond.
 bool furnishHome(GenerationMap &map, const Layout &L, int bootX, int bootY, int homeValley,
 				 const std::vector<unsigned char> &reserved)
@@ -992,9 +1001,9 @@ bool furnishHome(GenerationMap &map, const Layout &L, int bootX, int bootY, int 
 				tiles.push_back({dx * dx + dy * dy, i});
 			}
 		std::sort(tiles.begin(), tiles.end());
-		if (int(tiles.size()) < kHomeKit)
+		if (int(tiles.size()) < L.kit)
 			return false;
-		for (int k = 0; k < kHomeKit; ++k)
+		for (int k = 0; k < L.kit; ++k)
 		{
 			const int i = tiles[k].second;
 			map.setResourceByIndex(t.remainderX(i), i / t.w, side > 0 ? WHEAT : WOOD, 1);
@@ -1528,6 +1537,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 			continue;
 		}
 		context.telemetry.measure("stone-highlands.layout.selected", attempt);
+		context.telemetry.measure("stone-highlands.field-tiles", L.kit);
 		context.telemetry.measure("stone-highlands.quarry-tiles",
 								  std::count(L.quarry.begin(), L.quarry.end(), 1));
 		context.telemetry.measure("stone-highlands.rock-tiles",
