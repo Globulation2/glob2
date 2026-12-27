@@ -290,5 +290,8 @@ GeneratorDefinition concreteIslandsDefinition()
 			validateWorld,
 			// Sharp rectangular/triangular plots cut by channels, not a natural coastline, and no
 			// open ocean is visible in a render - the water is the channels themselves.
-			{"terrain:novelty", "feature:islands", "feature:canals", "style:sprawling"}};
+			{"terrain:novelty", "style:sprawling", "style:expansion", "water:moderate",
+			 "land:separate-islands", "access:swimming", "homes:defined", "center:none",
+			 "fruit:contested", "vegetation:lush", "economy:rich-wheat", "economy:scarce-stone",
+			 "layout:organic", "feature:canals", "feature:islands"}};
 }

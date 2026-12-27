@@ -1913,6 +1913,9 @@ GeneratorDefinition centralQuarryDefinition()
 		// commons' commons island); the streams read as rivers; woods are scenery here, not a
 		// forest map (Old growth, Locust). Colonies are found by a walk-band search, not a
 		// repeated module, so no fairness tag.
-		{"terrain:natural", "feature:lakes", "feature:islands", "feature:river",
-		 "style:contested-center", "style:wide-open"}};
+		{"terrain:natural", "style:wide-open", "water:moderate", "land:connected", "access:open",
+		 "homes:open", "center:prize", "fruit:scattered", "vegetation:moderate",
+		 "economy:rich-wood", "economy:scarce-stone", "layout:radial", "feature:lakes",
+		 "feature:river", "feature:islands", "feature:mountains", "feature:cliffs",
+		 "feature:forest", "feature:roads", "feature:causeways"}};
 }

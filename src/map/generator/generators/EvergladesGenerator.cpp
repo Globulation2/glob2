@@ -1093,7 +1093,9 @@ GeneratorDefinition evergladesDefinition()
 		// "style:wide-open" (from the code's own "sprawling" framing) was wrong at a glance:
 		// FEEDBACK 2026-09-17 asked for tags read off the rendered map, and this one is nearly
 		// wall-to-wall pools and sloughs, not open ground - dense and growth-pressured, not
-		// wide-open. Left with no style tag rather than a second guess; see the skill's own
+		// wide-open: building room between the pools is the constraint. See the skill's own
 		// "A growth-pressure map can intentionally creep into bases" characterization.
-		{"terrain:natural", "feature:swamp", "feature:lakes"}};
+		{"terrain:natural", "style:tight-building", "water:abundant", "land:connected",
+		 "access:chokepoints", "homes:defined", "center:none", "fruit:scattered", "vegetation:lush",
+		 "economy:rich-wood", "layout:organic", "feature:lakes", "feature:swamp", "feature:forest"}};
 }

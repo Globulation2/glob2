@@ -1232,6 +1232,9 @@ GeneratorDefinition whoAteTheMapDefinition()
 			true,
 			validateRequest,
 			validateWorld,
-			{"terrain:novelty", "feature:novelty-shapes", "feature:forest", "feature:islands",
-			 "feature:lakes", "feature:ocean", "feature:stone-walls", "style:tight-building"}};
+			{"terrain:novelty", "style:tight-building", "water:dominant", "land:connected",
+			 "access:open", "homes:open", "center:none", "fruit:scattered", "vegetation:moderate",
+			 "economy:rich-wood", "layout:figurative", "feature:lakes", "feature:ocean",
+			 "feature:islands", "feature:cliffs", "feature:snow", "feature:volcanic",
+			 "feature:forest", "feature:novelty-shapes"}};
 }

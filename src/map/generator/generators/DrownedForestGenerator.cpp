@@ -1844,6 +1844,9 @@ GeneratorDefinition drownedForestDefinition()
 			true,
 			requestFailure,
 			validateWorld,
-			{"terrain:natural", "feature:islands", "feature:forest", "feature:lakes",
-			 "style:expansion"}};
+			{"terrain:natural", "style:tight-building", "style:sprawling", "style:expansion",
+			 "water:abundant", "land:connected", "access:chokepoints", "homes:defined",
+			 "center:none", "fruit:contested", "vegetation:lush", "economy:rich-wood",
+			 "layout:organic", "feature:lakes", "feature:islands", "feature:forest",
+			 "feature:causeways"}};
 }

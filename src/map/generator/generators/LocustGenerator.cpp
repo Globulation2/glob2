@@ -263,5 +263,8 @@ GeneratorDefinition locustDefinition()
 			designFailure<design>,
 			validateWorld,
 			// Independently offset clearings preserve room while breaking up the lattice.
-			{"terrain:natural", "feature:forest", "style:expansion"}};
+			{"terrain:natural", "style:expansion", "water:scarce", "land:connected",
+			 "access:chokepoints", "homes:defined", "center:none", "fruit:none", "vegetation:lush",
+			 "economy:rich-wheat", "economy:scarce-stone", "layout:organic", "feature:lakes",
+			 "feature:farmland"}};
 }

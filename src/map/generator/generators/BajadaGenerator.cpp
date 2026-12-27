@@ -1965,6 +1965,9 @@ GeneratorDefinition bajadaDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:natural", "feature:mountains", "feature:desert", "feature:lakes",
-		 "style:sprawling", "fairness:stamped-lattice"}};
+		{"terrain:natural", "style:sprawling", "style:expansion", "water:moderate",
+		 "land:connected", "access:open", "access:chokepoints", "homes:defined",
+		 "center:open-ground", "fruit:contested", "vegetation:barren", "economy:balanced",
+		 "layout:banded", "feature:lakes", "feature:oases", "feature:mountains", "feature:desert",
+		 "fairness:stamped-lattice"}};
 }

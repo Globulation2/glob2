@@ -1253,7 +1253,9 @@ GeneratorDefinition evenGroundDefinition()
 		true,
 		latticeFailure,
 		validateWorld,
-		{"terrain:natural", "feature:lakes", "style:wide-open", "fairness:solved-catchment"}};
+		{"terrain:natural", "style:wide-open", "water:moderate", "land:connected", "access:open",
+		 "homes:open", "center:none", "fruit:none", "vegetation:moderate", "economy:balanced",
+		 "layout:organic", "feature:lakes", "feature:plains", "fairness:solved-catchment"}};
 }
 
 // The JavaScript toolkit binds this blueprint; an edition without it leaves it out.

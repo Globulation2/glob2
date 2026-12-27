@@ -1226,6 +1226,9 @@ GeneratorDefinition lavaShieldDefinition()
 			true,
 			requestFailure,
 			validateWorld,
-			{"terrain:natural", "feature:volcanic", "feature:mountains", "style:contested-center",
-			 "fairness:repeated-wedge"}};
+			{"terrain:natural", "style:expansion", "water:abundant", "land:connected",
+			 "access:open", "access:chokepoints", "homes:open", "center:prize", "fruit:central",
+			 "vegetation:sparse", "economy:rich-stone", "layout:radial", "feature:ocean",
+			 "feature:fords", "feature:islands", "feature:mountains", "feature:craters",
+			 "feature:volcanic", "feature:roads", "fairness:repeated-wedge"}};
 }

@@ -1176,6 +1176,7 @@ GeneratorDefinition lastTreelineDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:natural", "feature:forest", "feature:lakes", "style:contested-center",
-		 "style:wide-open"}};
+		{"terrain:natural", "style:wide-open", "water:moderate", "land:connected", "access:open",
+		 "homes:open", "center:prize", "fruit:home", "vegetation:sparse", "economy:scarce-wood",
+		 "layout:radial", "feature:lakes", "feature:plains", "feature:roads"}};
 }

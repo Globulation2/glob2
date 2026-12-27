@@ -121,7 +121,7 @@ void catalog(const std::string &name, bool json = false)
         nlohmann::json list=nlohmann::json::array();
         for(const auto id:methods) {
             const auto &d=registry.at(id);
-            nlohmann::json row={{"id",d.id},{"method",id},{"revision",d.revision},{"editorOnly",d.editorOnly},{"controls",nlohmann::json::array()}};
+            nlohmann::json row={{"id",d.id},{"method",id},{"revision",d.revision},{"editorOnly",d.editorOnly},{"tags",d.tags},{"controls",nlohmann::json::array()}};
             for(const auto &c:controls(id)) {
                 std::vector<int> values;for(int v:c.values())values.push_back(c.displayValue(v));
                 row["controls"].push_back({{"id",c.id},{"default",c.displayValue(c.defaultValue)},{"values",values}});

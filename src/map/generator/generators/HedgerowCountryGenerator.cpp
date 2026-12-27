@@ -1873,6 +1873,9 @@ GeneratorDefinition hedgerowCountryDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:natural", "feature:farmland", "feature:river", "feature:orchard",
+		{"terrain:natural", "style:expansion", "water:scarce", "land:connected",
+		 "access:chokepoints", "homes:walled", "center:none", "fruit:scattered",
+		 "vegetation:moderate", "economy:scarce-stone", "layout:grid", "feature:river",
+		 "feature:fords", "feature:orchard", "feature:farmland", "feature:hedges", "feature:roads",
 		 "fairness:stamped-lattice"}};
 }

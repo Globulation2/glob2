@@ -817,6 +817,9 @@ GeneratorDefinition gauntletDefinition()
 			true,
 			validateRequest,
 			validateWorld,
-			{"terrain:arena", "feature:stone-walls", "feature:orchard", "style:siege",
-			 "fairness:repeated-wedge"}};
+			{"terrain:arena", "style:siege", "style:fortified", "water:abundant", "land:connected",
+			 "access:chokepoints", "homes:walled", "center:water", "fruit:contested",
+			 "vegetation:sparse", "economy:scarce-wood", "layout:radial", "feature:lakes",
+			 "feature:volcanic", "feature:orchard", "feature:farmland", "feature:stone-walls",
+			 "feature:roads", "fairness:repeated-wedge"}};
 }

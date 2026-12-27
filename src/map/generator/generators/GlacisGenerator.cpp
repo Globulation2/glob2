@@ -1494,6 +1494,9 @@ GeneratorDefinition glacisDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:arena", "feature:stone-walls", "feature:forest", "feature:river",
-		 "style:fortified", "style:siege", "fairness:stamped-lattice"}};
+		{"terrain:arena", "style:siege", "style:fortified", "water:moderate", "land:connected",
+		 "access:chokepoints", "homes:walled", "center:none", "fruit:contested", "vegetation:lush",
+		 "economy:rich-wood", "layout:grid", "feature:river", "feature:moats", "feature:fords",
+		 "feature:forest", "feature:orchard", "feature:stone-walls", "feature:roads",
+		 "feature:causeways", "fairness:stamped-lattice"}};
 }

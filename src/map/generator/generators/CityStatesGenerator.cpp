@@ -2014,6 +2014,9 @@ GeneratorDefinition cityStatesDefinition()
 		// The homes are walled by sea cliffs (stone-walls is the catalog's tag for walled
 		// homes, whatever the walls are made of); the islets are forward posts, not a mapped
 		// feature of their own.
-		{"terrain:urban", "feature:stone-walls", "style:tight-building", "style:contested-center",
-		 "fairness:repeated-wedge"}};
+		{"terrain:urban", "style:expansion", "style:fortified", "water:abundant", "land:connected",
+		 "access:chokepoints", "homes:walled", "center:prize", "fruit:central",
+		 "vegetation:moderate", "economy:balanced", "layout:radial", "feature:lakes",
+		 "feature:ocean", "feature:islands", "feature:cliffs", "feature:orchard",
+		 "feature:stone-walls", "feature:roads", "feature:causeways", "fairness:repeated-wedge"}};
 }

@@ -1112,5 +1112,8 @@ GeneratorDefinition craterLakesDefinition()
 			true,
 			nullptr,
 			validateWorld,
-			{"terrain:natural", "feature:lakes", "style:wide-open"}};
+			{"terrain:natural", "style:wide-open", "water:moderate", "land:connected",
+			 "access:open", "homes:open", "center:none", "fruit:scattered", "vegetation:moderate",
+			 "economy:balanced", "layout:organic", "feature:lakes", "feature:craters",
+			 "feature:volcanic"}};
 }

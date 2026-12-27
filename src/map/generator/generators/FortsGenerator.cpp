@@ -1489,8 +1489,12 @@ GeneratorDefinition fortsDefinition()
 		validateWorld,
 		// See BreachableHighlands: "arena" means one shared battleground elsewhere in this file
 		// set, but each colony here gets its own walled fort, so it uses "stronghold" instead.
-		{"terrain:stronghold", "feature:stone-walls", "feature:river", "style:siege",
-		 "style:fortified", "fairness:stamped-lattice"}};
+		{"terrain:stronghold", "style:expansion", "style:siege", "style:fortified",
+		 "water:moderate", "land:connected", "access:chokepoints", "homes:walled", "center:none",
+		 "fruit:home", "fruit:scattered", "vegetation:moderate", "economy:rich-stone",
+		 "layout:organic", "feature:lakes", "feature:river", "feature:moats", "feature:fords",
+		 "feature:forest", "feature:orchard", "feature:farmland", "feature:hedges",
+		 "feature:stone-walls", "feature:roads", "feature:bridges", "fairness:stamped-lattice"}};
 }
 
 // The JavaScript toolkit binds this blueprint; an edition without it leaves it out.

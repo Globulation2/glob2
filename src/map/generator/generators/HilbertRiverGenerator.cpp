@@ -413,5 +413,8 @@ GeneratorDefinition hilbertRiverDefinition()
 			true,
 			validateRequest,
 			validateWorld,
-			{"terrain:urban", "feature:river", "feature:canals", "style:tight-building"}};
+			{"terrain:urban", "style:tight-building", "water:moderate", "land:connected",
+			 "access:chokepoints", "homes:defined", "center:none", "fruit:contested",
+			 "vegetation:moderate", "economy:scarce-wood", "layout:recursive", "feature:river",
+			 "feature:canals", "feature:orchard", "feature:roads", "feature:bridges"}};
 }

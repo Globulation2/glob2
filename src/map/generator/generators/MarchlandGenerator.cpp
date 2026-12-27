@@ -1842,5 +1842,9 @@ GeneratorDefinition marchlandDefinition()
 		true,
 		requestFailure,
 		validateWorld,
-		{"terrain:natural", "feature:lakes", "style:contested-center", "fairness:solved-rope"}};
+		{"terrain:natural", "style:expansion", "water:moderate", "land:connected", "access:open",
+		 "access:chokepoints", "homes:defined", "center:prize", "fruit:contested",
+		 "vegetation:lush", "economy:rich-wheat", "economy:rich-wood", "layout:organic",
+		 "feature:lakes", "feature:river", "feature:fords", "feature:oases", "feature:mountains",
+		 "feature:forest", "feature:orchard", "feature:farmland", "fairness:solved-rope"}};
 }

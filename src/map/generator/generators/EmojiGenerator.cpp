@@ -878,6 +878,9 @@ GeneratorDefinition emojiDefinition()
 			true,
 			designFailure<design>,
 			validateWorld,
-			{"terrain:novelty", "feature:novelty-shapes", "style:tight-building",
+			{"terrain:novelty", "style:wide-open", "water:moderate", "land:connected",
+			 "access:open", "homes:open", "center:prize", "fruit:scattered", "vegetation:moderate",
+			 "economy:balanced", "layout:figurative", "feature:lakes", "feature:ocean",
+			 "feature:islands", "feature:roads", "feature:bridges", "feature:novelty-shapes",
 			 "fairness:repeated-wedge"}};
 }

@@ -27,7 +27,8 @@ struct GeneratorDefinition
 	// ...Definition() alongside its other registration fields (controls, revision, ...) rather
 	// than in a separate lookup table, so tagging a generator stays colocated with the rest of
 	// its registration and there is nothing extra to keep in sync when adding one. Required for
-	// every non-editor-only generator (GeneratorRegistry's constructor checks it).
+	// every non-editor-only generator (GeneratorRegistry's constructor checks it). Built-ins use
+	// the vocabulary in GeneratorTags.h (docs/map-generators/tags.md), which a test enforces.
 	std::vector<std::string> tags;
 	// Keeps imported metadata and frozen module bytes alive, including during worker jobs.
 	std::shared_ptr<const void> owner;

@@ -872,5 +872,8 @@ GeneratorDefinition swampDefinition()
 			true,
 			nullptr,
 			validateWorld,
-			{"terrain:natural", "feature:lakes", "feature:swamp", "style:wide-open"}};
+			{"terrain:natural", "style:wide-open", "water:abundant", "land:connected",
+			 "access:open", "access:chokepoints", "homes:open", "center:none", "fruit:scattered",
+			 "vegetation:moderate", "economy:rich-stone", "layout:organic", "feature:lakes",
+			 "feature:swamp"}};
 }

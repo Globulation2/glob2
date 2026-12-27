@@ -387,5 +387,7 @@ GeneratorDefinition ruggedArchipelagoDefinition()
 		true,
 		nullptr,
 		validateWorld,
-		{"terrain:natural", "feature:islands", "feature:ocean", "style:sprawling"}};
+		{"terrain:natural", "style:sprawling", "water:abundant", "land:separate-islands",
+		 "access:swimming", "homes:defined", "center:none", "fruit:none", "vegetation:lush",
+		 "economy:rich-wood", "layout:organic", "feature:ocean", "feature:islands"}};
 }

@@ -1767,5 +1767,7 @@ GeneratorDefinition shatteredCoastDefinition()
 		true,
 		nullptr,
 		validateWorld,
-		{"terrain:natural", "feature:ocean", "style:wide-open"}};
+		{"terrain:natural", "style:sprawling", "water:moderate", "land:connected", "access:open",
+		 "access:chokepoints", "homes:open", "center:none", "fruit:none", "vegetation:moderate",
+		 "economy:balanced", "layout:organic", "feature:lakes", "feature:islands"}};
 }

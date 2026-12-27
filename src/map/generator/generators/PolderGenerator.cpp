@@ -428,6 +428,8 @@ GeneratorDefinition polderDefinition()
 		designFailure<design>,
 		validateWorld,
 		// Engineered grid of dead-straight canals and diked fields, not a natural landscape.
-		{"terrain:urban", "feature:river", "feature:canals", "style:sprawling",
-		 "fairness:stamped-lattice"}};
+		{"terrain:urban", "style:tight-building", "style:sprawling", "water:abundant",
+		 "land:connected", "access:chokepoints", "homes:defined", "center:none", "fruit:contested",
+		 "vegetation:lush", "economy:rich-wheat", "layout:banded", "feature:canals",
+		 "feature:farmland", "feature:bridges", "feature:causeways", "fairness:stamped-lattice"}};
 }

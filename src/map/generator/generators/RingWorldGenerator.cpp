@@ -1954,6 +1954,8 @@ GeneratorDefinition ringWorldDefinition()
 			validateWorld,
 			// The belt's start-bearing stretches are periodic along its length, not arranged around
 			// one shared centre, so this is a stamped lattice rather than a repeated wedge.
-			{"terrain:natural", "feature:ocean", "feature:lakes", "feature:mountains", "style:wide-open",
-			 "fairness:stamped-lattice"}};
+			{"terrain:natural", "style:wide-open", "water:dominant", "land:connected",
+			 "access:open", "homes:open", "center:none", "fruit:scattered", "vegetation:moderate",
+			 "economy:balanced", "layout:banded", "feature:lakes", "feature:ocean",
+			 "feature:islands", "feature:mountains", "feature:roads", "fairness:stamped-lattice"}};
 }

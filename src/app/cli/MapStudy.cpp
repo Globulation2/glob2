@@ -596,6 +596,10 @@ int runMapStudy(int argc, char **argv)
 				}
 				std::printf("}");
 			}
+			std::printf("],\"tags\":[");
+			const auto &tags = GeneratorRegistry::active().at(m).tags;
+			for (size_t i = 0; i < tags.size(); ++i)
+				std::printf("%s%s", i ? "," : "", Headless::quote(tags[i]).c_str());
 			std::printf("]}%s\n", m == methods.back() ? "" : ",");
 		}
 		std::puts("]");

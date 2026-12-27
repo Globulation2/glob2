@@ -838,5 +838,8 @@ GeneratorDefinition oldTownDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:urban", "feature:stone-walls", "feature:lakes", "feature:farmland", "style:tight-building"}};
+		{"terrain:urban", "style:tight-building", "water:moderate", "land:connected",
+		 "access:chokepoints", "homes:open", "center:prize", "fruit:contested", "fruit:central",
+		 "vegetation:moderate", "economy:rich-wheat", "layout:grid", "feature:lakes",
+		 "feature:orchard", "feature:farmland", "feature:stone-walls", "feature:roads"}};
 }

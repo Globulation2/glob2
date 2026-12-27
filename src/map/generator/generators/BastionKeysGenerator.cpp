@@ -934,6 +934,9 @@ GeneratorDefinition bastionKeysDefinition()
 		true,
 		requestFailure,
 		validateWorld,
-		{"terrain:stronghold", "feature:islands", "feature:ocean", "feature:stone-walls",
-		 "style:siege", "style:fortified"}};
+		{"terrain:stronghold", "style:sprawling", "style:siege", "style:fortified",
+		 "water:dominant", "land:separate-islands", "access:swimming", "homes:walled",
+		 "center:none", "fruit:contested", "vegetation:sparse", "economy:scarce-wood",
+		 "economy:rich-stone", "layout:organic", "feature:ocean", "feature:islands",
+		 "feature:orchard", "feature:farmland", "feature:stone-walls", "feature:bridges"}};
 }

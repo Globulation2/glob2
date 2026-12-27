@@ -307,5 +307,9 @@ GeneratorDefinition fingerprintDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:natural", "feature:river", "feature:maze", "style:tight-building"}};
+		{"terrain:natural", "style:tight-building", "water:scarce", "land:connected",
+		 "access:chokepoints", "homes:defined", "center:none", "fruit:scattered",
+		 "vegetation:sparse", "economy:scarce-wheat", "economy:scarce-wood", "economy:rich-stone",
+		 "layout:organic", "feature:lakes", "feature:river", "feature:islands",
+		 "feature:stone-walls", "feature:maze"}};
 }

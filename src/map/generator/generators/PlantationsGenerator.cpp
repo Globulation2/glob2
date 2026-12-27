@@ -1126,7 +1126,10 @@ GeneratorDefinition plantationsDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:natural", "feature:islands", "feature:ocean", "style:sprawling",
+		{"terrain:natural", "style:tight-building", "style:sprawling", "water:dominant",
+		 "land:separate-islands", "access:swimming", "homes:defined", "center:none",
+		 "fruit:scattered", "vegetation:lush", "economy:balanced", "layout:organic",
+		 "feature:ocean", "feature:islands", "feature:orchard", "feature:farmland",
 		 "fairness:stamped-lattice"}};
 	definition.workersPerStartingSwarm = true;
 	return definition;

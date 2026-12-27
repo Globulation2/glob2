@@ -1297,5 +1297,10 @@ GeneratorDefinition canalsDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:urban", "feature:canals", "feature:bridges", "style:tight-building"}};
+		{"terrain:urban", "style:tight-building", "style:sprawling", "water:moderate",
+		 "land:shared-islands", "access:chokepoints", "homes:defined", "center:none",
+		 "fruit:scattered", "vegetation:lush", "economy:rich-wheat", "layout:grid", "feature:lakes",
+		 "feature:canals", "feature:moats", "feature:islands", "feature:orchard",
+		 "feature:farmland", "feature:hedges", "feature:stone-walls", "feature:bridges",
+		 "feature:hexagons"}};
 }

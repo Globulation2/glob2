@@ -2297,5 +2297,8 @@ GeneratorDefinition portageLakesDefinition()
 			true,
 			validateRequest,
 			validateWorld,
-			{"terrain:natural", "feature:lakes", "feature:forest", "style:wide-open"}};
+			{"terrain:natural", "style:expansion", "water:moderate", "land:connected",
+			 "access:chokepoints", "homes:open", "center:none", "fruit:scattered",
+			 "vegetation:lush", "economy:rich-wood", "layout:organic", "feature:lakes",
+			 "feature:forest", "feature:roads"}};
 }
