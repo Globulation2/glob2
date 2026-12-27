@@ -1736,6 +1736,12 @@ OpenGL не е наличен в тази компилация.
 Ширина на прохода
 [Pond size]
 Размер на езерото
+[Mountain ruggedness]
+Пресеченост на планините
+[Moisture]
+Влажност
+[Trail frequency]
+Гъстота на пътеките
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Тези долини са твърде големи за картата; използвайте по-голяма карта или по-малки долини.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

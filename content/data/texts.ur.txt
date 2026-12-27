@@ -1736,6 +1736,12 @@ Globulation 2 کا کرسر دکھائیں۔
 درے کی چوڑائی
 [Pond size]
 تالاب کا سائز
+[Mountain ruggedness]
+پہاڑوں کی ناہمواری
+[Moisture]
+نمی
+[Trail frequency]
+پگڈنڈیوں کی کثرت
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 وادیوں کی جسامت نقشے کے لیے بہت بڑی ہے؛ بڑا نقشہ یا چھوٹی وادیاں چنیں۔
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

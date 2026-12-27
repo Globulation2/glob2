@@ -1772,6 +1772,12 @@ Kích thước thung lũng
 Độ rộng đèo
 [Pond size]
 Kích thước ao
+[Mountain ruggedness]
+Độ gồ ghề của núi
+[Moisture]
+Độ ẩm
+[Trail frequency]
+Tần suất đường mòn
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Các thung lũng này quá lớn so với bản đồ; hãy dùng bản đồ lớn hơn hoặc thung lũng nhỏ hơn.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

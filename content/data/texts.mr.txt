@@ -1736,6 +1736,12 @@ Globulation 2 कर्सर दाखवा.
 खिंडीची रुंदी
 [Pond size]
 तलावाचा आकार
+[Mountain ruggedness]
+पर्वतांचा खडबडीतपणा
+[Moisture]
+ओलावा
+[Trail frequency]
+पायवाटांची घनता
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 या दऱ्या नकाशासाठी खूप मोठ्या आहेत; मोठा नकाशा वापरा किंवा लहान दऱ्या वापरा.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

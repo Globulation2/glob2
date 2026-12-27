@@ -1736,6 +1736,12 @@ OpenGL ไม่​พร้อม​ใช้งาน​ใน​เวอร�
 ความ​กว้าง​ช่องเขา
 [Pond size]
 ขนาด​บ่อ
+[Mountain ruggedness]
+ความ​ขรุขระ​ของ​ภูเขา
+[Moisture]
+ความชื้น
+[Trail frequency]
+ความถี่​ของ​เส้นทาง
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 หุบเขา​ใหญ่​เกินขนาด​แผนที่ ให้​ใช้​แผนที่​ใหญ่​ขึ้น​หรือ​ลด​ขนาด​หุบเขา
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

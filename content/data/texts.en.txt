@@ -1736,6 +1736,12 @@ Valley size
 Pass width
 [Pond size]
 Pond size
+[Mountain ruggedness]
+Mountain ruggedness
+[Moisture]
+Moisture
+[Trail frequency]
+Trail frequency
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 These valleys are too big for the map; use a bigger map or smaller valleys.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

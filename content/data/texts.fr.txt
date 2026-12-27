@@ -1772,6 +1772,12 @@ Taille des vallées
 Largeur des cols
 [Pond size]
 Taille des étangs
+[Mountain ruggedness]
+Relief des montagnes
+[Moisture]
+Humidité
+[Trail frequency]
+Fréquence des sentiers
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Ces vallées sont trop grandes pour la carte ; utilisez une carte plus grande ou des vallées plus petites.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

@@ -1772,6 +1772,12 @@ OpenGL недоступен в этой сборке.
 Ширина перевала
 [Pond size]
 Размер пруда
+[Mountain ruggedness]
+Изрезанность гор
+[Moisture]
+Влажность
+[Trail frequency]
+Густота троп
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Эти долины слишком велики для карты; используйте карту побольше или долины поменьше.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

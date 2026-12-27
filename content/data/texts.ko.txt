@@ -1772,6 +1772,12 @@ Globulation 2 커서를 표시합니다.
 고갯길 너비
 [Pond size]
 연못 크기
+[Mountain ruggedness]
+산의 험준함
+[Moisture]
+토양 수분
+[Trail frequency]
+오솔길 출현 빈도
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 골짜기가 지도에 비해 너무 큽니다. 더 큰 지도를 사용하거나 골짜기를 더 작게 하세요.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

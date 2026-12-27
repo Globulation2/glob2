@@ -1772,6 +1772,12 @@ Dalgrootte
 Pasbreedte
 [Pond size]
 Vijvergrootte
+[Mountain ruggedness]
+Grilligheid van de bergen
+[Moisture]
+Vochtigheid
+[Trail frequency]
+Padendichtheid
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Deze dalen zijn te groot voor de kaart; gebruik een grotere kaart of kleinere dalen.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

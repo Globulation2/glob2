@@ -1772,6 +1772,12 @@ Tamaño del valle
 Anchura del paso
 [Pond size]
 Tamaño del estanque
+[Mountain ruggedness]
+Irregularidad de las montañas
+[Moisture]
+Humedad
+[Trail frequency]
+Frecuencia de senderos
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Estos valles son demasiado grandes para el mapa; usa un mapa más grande o valles más pequeños.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

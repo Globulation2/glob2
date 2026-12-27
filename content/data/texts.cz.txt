@@ -1772,6 +1772,12 @@ Velikost údolí
 Šířka průsmyku
 [Pond size]
 Velikost tůně
+[Mountain ruggedness]
+Členitost pohoří
+[Moisture]
+Vlhkost
+[Trail frequency]
+Četnost stezek
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Tato údolí jsou pro mapu příliš velká; použijte větší mapu nebo menší údolí.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

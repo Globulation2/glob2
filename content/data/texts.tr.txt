@@ -1772,6 +1772,12 @@ Vadi boyutu
 Geçit genişliği
 [Pond size]
 Gölet boyutu
+[Mountain ruggedness]
+Dağ engebesi
+[Moisture]
+Nem
+[Trail frequency]
+Patika sıklığı
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Bu vadiler harita için çok büyük; daha büyük bir harita veya daha küçük vadiler kullanın.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

@@ -1772,6 +1772,12 @@ Talgröße
 Passbreite
 [Pond size]
 Teichgröße
+[Mountain ruggedness]
+Zerklüftung des Gebirges
+[Moisture]
+Feuchtigkeit
+[Trail frequency]
+Pfaddichte
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Diese Täler sind zu groß für die Karte; verwenden Sie eine größere Karte oder kleinere Täler.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

@@ -1772,6 +1772,12 @@ Haranaren tamaina
 Mendatearen zabalera
 [Pond size]
 Urmaelaren tamaina
+[Mountain ruggedness]
+Mendien malkartasuna
+[Moisture]
+Hezetasuna
+[Trail frequency]
+Bidezidorren maiztasuna
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Haran hauek handiegiak dira maparako; erabili mapa handiagoa edo haran txikiagoak.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

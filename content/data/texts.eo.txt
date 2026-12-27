@@ -1772,6 +1772,12 @@ Grandeco de valo
 Larĝo de montpasejo
 [Pond size]
 Grandeco de lageto
+[Mountain ruggedness]
+Malglateco de montoj
+[Moisture]
+Humideco
+[Trail frequency]
+Ofteco de padoj
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Ĉi tiuj valoj estas tro grandaj por la mapo; uzu pli grandan mapon aŭ pli malgrandajn valojn.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

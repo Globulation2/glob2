@@ -1736,6 +1736,12 @@ Globulation 2-এর কার্সার দেখান।
 গিরিপথের প্রস্থ
 [Pond size]
 পুকুরের আকার
+[Mountain ruggedness]
+পাহাড়ের রুক্ষতা
+[Moisture]
+আর্দ্রতা
+[Trail frequency]
+পথের ঘনত্ব
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 এই উপত্যকাগুলো মানচিত্রের জন্য অনেক বড়; আরও বড় মানচিত্র অথবা ছোট উপত্যকা ব্যবহার করুন।
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

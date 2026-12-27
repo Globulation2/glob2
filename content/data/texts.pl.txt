@@ -1772,6 +1772,12 @@ Rozmiar doliny
 Szerokość przełęczy
 [Pond size]
 Rozmiar stawu
+[Mountain ruggedness]
+Urwistość gór
+[Moisture]
+Wilgotność
+[Trail frequency]
+Gęstość ścieżek
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Te doliny są za duże na tę mapę; użyj większej mapy lub mniejszych dolin.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]

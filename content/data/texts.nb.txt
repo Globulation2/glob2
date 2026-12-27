@@ -1736,6 +1736,12 @@ Dalstørrelse
 Passbredde
 [Pond size]
 Størrelse på dammen
+[Mountain ruggedness]
+Fjellenes kuperthet
+[Moisture]
+Fuktighet
+[Trail frequency]
+Stitetthet
 [These valleys are too big for the map; use a bigger map or smaller valleys.]
 Disse dalene er for store for kartet; bruk et større kart eller mindre daler.
 [The highlands have too little room for this many colonies; use a bigger map or fewer colonies.]
