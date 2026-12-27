@@ -9,6 +9,7 @@
 #include "GlobalContainer.h"
 #include "HeightMap.h"
 #include "Pipeline.h"
+#include "Planting.h"
 #include "Regions.h"
 #include "Resources.h"
 #include "StartingPositions.h"
@@ -38,7 +39,7 @@ using namespace MapGeneration;
 // 3. Dig the channels: tiles within `channel-width` steps of an area boundary are lowered by 13 per
 //   step closer (see below), and the heights are read as water below 45, sand from 45 to 55 and
 //   grass above.
-// 4. Put algae down the deepest middle of each channel, fill each neutral island half with wheat
+// 4. Seed clumps of algae along the channels, fill each neutral island half with wheat
 //   and half with a few fruit trees, and lay out each colony's island (divideUpPlayerLands: wheat
 //   and wood fields along its coast, stone in its interior, the swarm beside its wheat).
 //
@@ -163,25 +164,10 @@ static bool generate(GenerationWorld &game, GenerationContext &context)
 	}
 	game.map.layBeaches();
 
-	// Go through the map again and place alga, down the deepest middle of every channel; the algae
-	// amount moves how deep that is.
-	//
-	// At the default amount the cut-off is 10: only the boundary tiles of a width-5 channel (23
-	// before noise) reach it, and only where the noise dips by 13 or more, so algae is a broken
-	// thread down the channel's middle. Wider channels dig deeper and grow more of it. Algae needs
-	// a coast within reach to regrow, which a channel a few tiles wide always has.
-	const int algaeDepth = int(scaledCount(10, options.algae));
-	for (int x = 0; x < game.map.getW() && options.algae > 0; ++x)
-	{
-		for (int y = 0; y < game.map.getH(); ++y)
-		{
-			int total_height = heights[y * game.map.getW() + x];
-			if (total_height <= algaeDepth)
-			{
-				game.map.setResourceByIndex(x, y, ALGA, 1);
-			}
-		}
-	}
+	// Algae in clumps along the channels. They are only a few tiles wide, so all of their water is
+	// near enough to a coast for algae to regrow.
+	seedAlgae(game.map, context, Torus(game.map), "concrete-islands-algae", options.algae,
+			  AlgaeBand::anyWater(185));
 
 	// Reset the grid, and recompute within the boundaries of the various islands: the same points
 	// and weights, grown again over grass only, so each area now covers exactly its island's
@@ -278,7 +264,7 @@ GeneratorDefinition concreteIslandsDefinition()
 	return {"concrete-islands",
 			5,
 			"Concrete islands",
-			3,
+			4, // 4: about 25 algae tiles a colony
 			false,
 			// Channel width is how many steps from a boundary are dug (about two tiles of water per
 			// step beyond 3); extra islands is the number of neutral islands.

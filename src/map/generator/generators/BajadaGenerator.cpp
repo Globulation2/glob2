@@ -226,7 +226,7 @@ constexpr int kDryReach = 22, kPaveCell = 14, kPaveCut = 20000;
 // this many desert tiles), before the amounts scale them.
 constexpr int kFarmWheatPercent = 26, kFarmWoodPercent = 9;
 constexpr int kDesertPerOutcrop = 400, kDesertPerScrub = 110, kMeadowPerGrove = 350;
-constexpr int kWaterPerAlgae = 400;
+constexpr int kWaterPerAlgae = 110;
 
 // A stencil's local frame: vertex (dx, dy) from the apex, dy running downhill.
 constexpr int kStencilHalf = 128;
@@ -1929,7 +1929,7 @@ GeneratorDefinition bajadaDefinition()
 		"Bajada",
 		// Revision 5: one look per role (lush and dry grass by the water, one sand, the salt flats,
 		// one pavement).
-		5,
+		6, // 6: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"range-spacing", "Range spacing", 128, 256, 16, 128,
 						  ControlGroup::Terrain}

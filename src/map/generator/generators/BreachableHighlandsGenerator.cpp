@@ -419,7 +419,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 				growPatch(map, t, seed, CHERRY + cell % 3, int(scaledCount(6, o.fruit)), eligible);
 		}
 	}
-	seedAlgae(map, context, t, "breachable-algae", o.algae, AlgaeBand::anyWater(25));
+	seedAlgae(map, context, t, "breachable-algae", o.algae, AlgaeBand::anyWater(36));
 	// Protection includes wood plugs: start repairs may never pre-clear a strategic saddle.
 	secureStartingCrops(game, context, t, 24, 32, 0, &L.protectedTiles);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, 100, o.algae, o.fruit}, 24, 32, 0,
@@ -530,7 +530,7 @@ GeneratorDefinition breachableHighlandsDefinition()
 		"breachable-highlands",
 		37,
 		"Breachable highlands",
-		6,
+		7, // 7: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"valley-size", "Valley size", 64, 96, 8, 64, ControlGroup::Layout}
 			 .withSearchRange(64, 80),

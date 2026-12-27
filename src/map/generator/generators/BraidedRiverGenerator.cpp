@@ -352,7 +352,7 @@ constexpr double kDeepBarShare = 0.5;
 constexpr int kBarKitRadius = 2, kBarKitSpacing = 7;
 // Algae in every channel, one clump per this many water tiles at 100%, on the half of the water
 // where it regrows best (near a coast, which the banks and riffles supply everywhere).
-constexpr int kWaterTilesPerAlgae = 50;
+constexpr int kWaterTilesPerAlgae = 80;
 constexpr double kAlgaeBestShare = 0.5;
 
 double sq(double v)
@@ -1923,7 +1923,7 @@ GeneratorDefinition braidedRiverDefinition()
 	return {"braided-river",
 			42,
 			"Braided river",
-			7, // 7: one look per role
+			8, // 8: about 25 algae tiles a colony
 			false,
 			{// The belt of channels and bars as a share of the map's breadth; what is left either
 			 // side is terrace. Below 30 the braid is two threads; above 60 a 128 map has no

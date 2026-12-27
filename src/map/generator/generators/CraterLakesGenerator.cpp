@@ -974,7 +974,8 @@ bool craterPass(GenerationWorld &game, GenerationContext &context, const CraterL
 static bool generate(GenerationWorld &game, GenerationContext &context)
 {
 	const CraterLakesOptions options(context.request);
-	const HeightFieldOptions terrain = HeightFieldOptions::fromRequest(context.request, false);
+	HeightFieldOptions terrain = HeightFieldOptions::fromRequest(context.request, false);
+	terrain.shallowsPerAlgaeClump = 440;
 	if (!generateHeightField(
 			game, context, terrain,
 			[&](HeightMap &hm, unsigned w, unsigned h, float smoothing)
@@ -1104,7 +1105,7 @@ GeneratorDefinition craterLakesDefinition()
 			"crater-lakes",
 			4,
 			"Crater lakes",
-			7, // 7: one look per role (one grass, sand and upland per crater type)
+			8, // 8: about 25 algae tiles a colony
 			false,
 			std::move(controls),
 			generate,

@@ -1298,7 +1298,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 				growPatch(map, t, seed, CHERRY + fruit, int(scaledCount(5, o.fruit)), eligible);
 		}
 	}
-	seedAlgae(map, context, t, "forts-algae", o.algae, AlgaeBand::anyWater());
+	seedAlgae(map, context, t, "forts-algae", o.algae, AlgaeBand::anyWater(300));
 	secureStartingCrops(game, context, t, 24, 32, 0, &L.wall);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit}, 24, 32, 0,
 						&L.wall);
@@ -1465,7 +1465,7 @@ GeneratorDefinition fortsDefinition()
 		"Forts",
 		// Revision 9: the terrain catalogue - granite and ridge-rock ramparts with quarry faces in
 		// the baileys, paved roads and baileys, loam beds, granite crowns and hedgerows.
-		9,
+		10, // 10: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"home-size", "Home size", 20, 26, 2, 22, ControlGroup::Layout}
 			 .withSearchRange(22, 26),

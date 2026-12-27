@@ -936,7 +936,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	context.stage = "glades resources";
 	furnishHomes(map, L, context);
 	stockSwamp(map, L, context, o);
-	seedAlgae(map, context, t, "glades-algae", o.algae, AlgaeBand::anyWater());
+	seedAlgae(map, context, t, "glades-algae", o.algae, AlgaeBand::anyWater(510));
 	secureStartingCrops(game, context, t);
 	context.stage = "glades routes";
 	context.telemetry.measure("everglades.routes.boardwalk-vertices", openRoutes(game, L, context));
@@ -1052,7 +1052,7 @@ GeneratorDefinition evergladesDefinition()
 		"everglades",
 		19,
 		"Everglades",
-		5, // 5: one look per role
+		6, // 6: about 25 algae tiles a colony
 		false,
 		// Pool spacing and pool size in tiles; sloughs is the share of pools grown and stretched
 		// into sloughs; the clearings' radius in tiles; the levee is the share of each clearing's

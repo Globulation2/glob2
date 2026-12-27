@@ -470,7 +470,7 @@ inline void hedgerowContracts()
 {
 	const auto &definition =
 		GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("hedgerow-country"));
-	REQUIRE((definition.legacyId == 38 && definition.revision == 11));
+	REQUIRE((definition.legacyId == 38 && definition.revision == 12));
 	GenerationService service;
 	D request;
 	request.setMethodDefaults(definition.legacyId);
@@ -849,9 +849,9 @@ inline void rebuiltLandscapeContracts()
 	for (const char *id : {"glacis", "allotments", "caravanserai"})
 	{
 		const auto &definition = GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf(id));
-		// Current versions of the rebuilt landscapes (The Glacis 7, Allotments 4, Caravanserai 6).
+		// Current versions of the rebuilt landscapes (The Glacis 8, Allotments 5, Caravanserai 6).
 		REQUIRE(definition.revision ==
-				(std::string(id) == "allotments" ? 4 : std::string(id) == "glacis" ? 7 : 6));
+				(std::string(id) == "allotments" ? 5 : std::string(id) == "glacis" ? 8 : 6));
 		// The supported envelope: square and rectangular maps, one colony to a crowd.
 		for (const auto &[w, h, teams] :
 			 {std::tuple{8, 8, 1}, std::tuple{8, 8, 4}, std::tuple{8, 8, 6}, std::tuple{9, 8, 4},
@@ -982,7 +982,7 @@ inline void honeycombIsleContracts()
 {
 	const auto &definition =
 		GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("honeycomb-isle"));
-	REQUIRE((definition.legacyId == 53 && definition.revision == 7));
+	REQUIRE((definition.legacyId == 53 && definition.revision == 8));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("block-shape") == 1 && request.option("river-width") == 12 &&
@@ -1121,7 +1121,7 @@ inline void karstTowersContracts()
 {
 	const auto &definition =
 		GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("karst-towers"));
-	REQUIRE((definition.legacyId == 54 && definition.revision == 4));
+	REQUIRE((definition.legacyId == 54 && definition.revision == 5));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("tower-spacing") == 16 && request.option("river-width") == 7 &&
@@ -1227,7 +1227,7 @@ inline void karstTowersContracts()
 inline void bajadaContracts()
 {
 	const auto &definition = GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("bajada"));
-	REQUIRE((definition.legacyId == 55 && definition.revision == 5));
+	REQUIRE((definition.legacyId == 55 && definition.revision == 6));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("range-spacing") == 128 && request.option("passes") == 2 &&
@@ -1405,7 +1405,7 @@ inline void braidedRiverContracts()
 {
 	const auto &definition =
 		GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("braided-river"));
-	REQUIRE((definition.legacyId == 42 && definition.revision == 7));
+	REQUIRE((definition.legacyId == 42 && definition.revision == 8));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("braid-width") == 40 && request.option("channels") == 6 &&
@@ -1789,7 +1789,7 @@ inline void evenGroundContracts()
 {
 	const auto &definition =
 		GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("even-ground"));
-	REQUIRE((definition.legacyId == 60 && definition.revision == 5));
+	REQUIRE((definition.legacyId == 60 && definition.revision == 6));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("water-share") == 10 && request.option("balance") == 70 &&
@@ -3158,7 +3158,7 @@ inline void bastionKeysContracts()
 inline void rainShadowContracts()
 {
 	const auto &definition = GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("rain-shadow"));
-	REQUIRE((definition.legacyId == 27 && definition.revision == 9));
+	REQUIRE((definition.legacyId == 27 && definition.revision == 10));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("ridges") == 4 && request.option("ridge-thickness") == 3 &&
@@ -3873,7 +3873,7 @@ inline void watershedContracts()
 inline void evergladesContracts()
 {
 	const auto &definition = GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("everglades"));
-	REQUIRE((definition.legacyId == 19 && definition.revision == 5));
+	REQUIRE((definition.legacyId == 19 && definition.revision == 6));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("mudflats") == 50 && request.option("hammocks") == 3 && request.option("season") == 0 &&
@@ -4180,7 +4180,7 @@ inline void evergladesContracts()
 inline void ringWorldContracts()
 {
 	const auto &definition = GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("ring-world"));
-	REQUIRE((definition.legacyId == 16 && definition.revision == 6));
+	REQUIRE((definition.legacyId == 16 && definition.revision == 7));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("deep-water") == 1 && request.option("rock-spine") == 1 && request.option("ring-road") == 1 &&
@@ -4512,7 +4512,7 @@ inline void shatteredCoastContracts()
 {
 	const auto &definition =
 		GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("shattered-coast"));
-	REQUIRE((definition.legacyId == 7 && definition.revision == 10));
+	REQUIRE((definition.legacyId == 7 && definition.revision == 11));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("deep-water") == 1 && request.option("mudflats") == 1 && request.option("outcrops") == 1 &&
@@ -4843,7 +4843,7 @@ inline void shatteredCoastContracts()
 inline void riverContracts()
 {
 	const auto &definition = GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("river"));
-	REQUIRE((definition.legacyId == 2 && definition.revision == 9));
+	REQUIRE((definition.legacyId == 2 && definition.revision == 10));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("banks") == 0 && request.option("deep-channel") == 1 && request.option("bluffs") == 1 &&
@@ -5196,7 +5196,7 @@ inline void riverContracts()
 inline void craterLakesContracts()
 {
 	const auto &definition = GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("crater-lakes"));
-	REQUIRE((definition.legacyId == 4 && definition.revision == 7));
+	REQUIRE((definition.legacyId == 4 && definition.revision == 8));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("crater-type") == 0 && request.option("deep-water") == 1 && request.option("crater-rims") == 1 &&
@@ -5474,7 +5474,7 @@ inline void craterLakesContracts()
 inline void swampContracts()
 {
 	const auto &definition = GeneratorRegistry::builtins().at(GeneratorRegistry::builtins().idOf("swamp"));
-	REQUIRE((definition.legacyId == 1 && definition.revision == 7));
+	REQUIRE((definition.legacyId == 1 && definition.revision == 8));
 	D request;
 	request.setMethodDefaults(definition.legacyId);
 	REQUIRE((request.option("deep-water") == 1 && request.option("mudflats") == 40 && request.option("moss") == 0 &&

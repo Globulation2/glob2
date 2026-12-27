@@ -1412,7 +1412,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 						 [&](int i)
 						 { return L.orchard[i] && clearGround(map, t.remainderX(i), i / t.w); });
 		}
-	seedAlgae(map, context, t, "honeycomb-isle-algae", o.algae, AlgaeBand::shallows(0, 4, 60));
+	seedAlgae(map, context, t, "honeycomb-isle-algae", o.algae, AlgaeBand::shallows(0, 4, 330));
 	// No generic crop or route repair: an unrestricted top-up would break the hexes' seal. The
 	// validator refuses a colony short of crops or room instead.
 	return true;
@@ -1474,7 +1474,7 @@ GeneratorDefinition honeycombIsleDefinition()
 		// Revision 5: a board of terrain hexes on the terrain catalogue (fields, forests, pastures,
 		// hills, mountains, lakes, a desert oasis), cobbled roads and a deep sea.
 		// Revision 7: fertile ground contributes 48 Q8 to crop growth.
-		7,
+		8, // 8: about 25 algae tiles a colony
 		false,
 		// Hexes of 18 with roads of 3 leave a hex's inside about 15 tiles across, room for a
 		// cistern garden and a swarm's neighbourhood, or a mountain and its quarry.

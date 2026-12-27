@@ -1345,7 +1345,7 @@ void stockCommons(GenerationMap &map, const Layout &L, const ContestedCommonsOpt
 		growPatchesNear(map, t, x - 2, y - 1, 5, STONE, o.stone > 0 ? 3 : 0, [&](int i) { return open(i) && t.offsetX(x, t.remainderX(i)) < 0 && free(i, STONE); });
 		growPatchesNear(map, t, x + 3, y + 1, 5, WOOD, o.wood > 0 ? 8 : 0, [&](int i) { return open(i) && t.offsetX(x, t.remainderX(i)) > 0 && free(i, WOOD); });
 	}
-	seedAlgae(map, context, t, "contested-commons-algae", o.algae, AlgaeBand::shallows(1, 9).thriving(0.6));
+	seedAlgae(map, context, t, "contested-commons-algae", o.algae, AlgaeBand::shallows(1, 9, 600).thriving(0.6));
 }
 
 bool generate(GenerationWorld &game, GenerationContext &context)
@@ -1566,7 +1566,7 @@ GeneratorDefinition contestedCommonsDefinition()
 		"contested-commons",
 		9,
 		"Contested commons",
-		5, // 5: Contested Commons 2.0: a causeway for every colony, a cliff coast with coves
+		6, // 6: about 25 algae tiles a colony
 		false,
 		// The home islands' size, 25 being the size the map is balanced at; the commons' and the moat's
 		// as percentages of a home's radius. Crowded maps shrink all three.

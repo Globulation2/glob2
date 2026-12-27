@@ -95,7 +95,7 @@ constexpr int kWheatShare = 60;
 constexpr int kWoodShare = 13;
 // One algae clump per this many tiles of shallows at 100, all on the share of each colony's
 // shallows where algae regrows most readily.
-constexpr int kAlgaeTilesPerClump = 30;
+constexpr int kAlgaeTilesPerClump = 420;
 constexpr double kAlgaeBestShare = 0.3;
 // The thread width control is the width on a 256-tile map. A smaller map thins its threads with
 // the square root of its size, down to this share, so a 128-tile web still reads as threads rather
@@ -1041,7 +1041,7 @@ GeneratorDefinition spiderWebDefinition()
 		// moss dew drops and a hub meadow, pale beaches, no sand patches). Revision 6: algae regrows
 		// near any coast now, so its best-growing water moved. Revision 7: the frost web, frozen
 		// cells with open leads, tundra threads, hot-spring pads and islets, a glacier dome.
-		7,
+		8, // 8: about 25 algae tiles a colony
 		false,
 		// Spokes per colony (more on a web with few colonies); the spacing between capture threads
 		// and every thread's width in tiles; how far the capture threads sag and the share of them

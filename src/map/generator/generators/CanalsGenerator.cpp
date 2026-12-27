@@ -1166,7 +1166,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 			break;
 		}
 	}
-	seedAlgae(map, context, t, "canals-algae", o.algae, AlgaeBand::anyWater(25));
+	seedAlgae(map, context, t, "canals-algae", o.algae, AlgaeBand::anyWater(210));
 	secureStartingCrops(game, context, t);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit});
 	// The bridges join every colony to the first; only deposits could close the way, so only those
@@ -1260,7 +1260,7 @@ GeneratorDefinition canalsDefinition()
 		// Revision 10: Canals 2.0, the lagoon city on the terrain catalogue (quays, boardwalk
 		// bridges, paved campi, terrain walls, marshes, gardens and the grand canal).
 		// Revision 11: every starting tower opens with full bullets and a full stone reserve.
-		11,
+		12, // 12: about 25 algae tiles a colony
 		false,
 		// Blocks of 24 give a 256 map about a hundred blocks; a canal of 3 corners (two tiles of
 		// water) is sealed against diagonal steps and is reached by a level-2 tower, one upgrade

@@ -1795,7 +1795,7 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 				fruit += growPatch(map, t, seed, CHERRY + f.kind, perTree, eligible);
 		}
 	c.telemetry.measure("hedgerow.fruit.tiles", fruit);
-	seedAlgae(map, c, t, "hedgerow-algae", o.algae, AlgaeBand::anyWater(25));
+	seedAlgae(map, c, t, "hedgerow-algae", o.algae, AlgaeBand::anyWater(54));
 	return true;
 }
 
@@ -1851,7 +1851,7 @@ GeneratorDefinition hedgerowCountryDefinition()
 		// Revision 10 (2.0): a bocage on the terrain catalogue. Permanent hedges with gates, fast
 		// lanes, a brook with boardwalk fords, stamped farmsteads and a deck of field landscapes.
 		// Revision 11: every farmstead plants the same kit where a lane takes part of a home plot.
-		11,
+		12, // 12: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"field-size", "Field size", 48, 80, 8, 48, ControlGroup::Layout}
 			 .withSearchRange(48, 64),

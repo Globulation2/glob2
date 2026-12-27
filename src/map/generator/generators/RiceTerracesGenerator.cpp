@@ -948,7 +948,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 			{ placeResourceClump(map, context, p, CHERRY + int(context.bounded(stream, 3)), 1); });
 		context.telemetry.measure("rice.groves.placed", actual);
 	}
-	seedAlgae(map, context, t, "rice-algae", o.algae, AlgaeBand::anyWater(60));
+	seedAlgae(map, context, t, "rice-algae", o.algae, AlgaeBand::anyWater(400));
 	// The generic first-crop rescue may only plant on a rice strip, never in a town or the valley.
 	std::vector<unsigned char> topup(n, 0);
 	for (int i = 0; i < n; ++i)
@@ -1042,7 +1042,7 @@ GeneratorDefinition riceTerracesDefinition()
 		"rice-terraces",
 		52,
 		"Rice terraces",
-		6,
+		7, // 7: about 25 algae tiles a colony
 		false,
 		// One hillside at a slant of one is a single terraced slope spiralling round the torus: on
 		// a 256 map it crosses twice. Terraces should be most of the map (a first render with two

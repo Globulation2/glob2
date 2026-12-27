@@ -10,6 +10,7 @@
 #include "GeneratorDefinition.h"
 #include "HeightMap.h"
 #include "Pipeline.h"
+#include "Planting.h"
 #include "Resources.h"
 #include <algorithm>
 #include <cassert>
@@ -23,13 +24,13 @@
 // commented it; giszmo also added "repeative landscapes" (the repeat control) in 2006-07. On this
 // branch the pipeline was split into the stages below, colony sites came to be chosen after the
 // resources exist and for equality (BalancedStarts), and resource amounts and a hilltop stone
-// switch were added; the default maps still come out of Leo's thresholds unchanged.
+// switch were added; the default terrain still comes out of Leo's thresholds unchanged.
 //
 // THE IDEA. One smooth height field decides everything, by rank rather than by value. The lobby's
 // terrain weights are turned into tile counts, and a histogram of the field finds the heights below
 // which exactly that many tiles lie: the lowest tiles are water, the next beach, the next grass,
 // and anything higher is desert. Resources are bands of the same ranking: algae in the deepest
-// water, stone just above the beach, wheat and wood on the low grass above the stone. So a
+// water (or, as all four generators ask, in clumps along the shores: shallowsPerAlgaeClump), stone just above the beach, wheat and wood on the low grass above the stone. So a
 // generator only has to shape the field (islands, craters, a river), and the map always comes out
 // in the shares the player asked for, whatever the shape.
 //
@@ -120,7 +121,8 @@ HeightFieldLevels classifyHeightField(HeightMap &hm, const HeightFieldTiling &ti
 	}
 	/// wheat/wood needs ground to stand on and water. So:
 	// half the scarcer of water and grass: a watery map has little land to farm, a dry map little
-	// shore for fields to regrow against. Algae takes the deepest sixth of the water.
+	// shore for fields to regrow against. Algae takes the deepest sixth of the water
+	// unless the generator seeds it in clumps instead.
 	wheatWoodTiles = waterTiles < grassTiles ? waterTiles / 2 : grassTiles / 2;
 	algaeTiles = scaledCount(waterTiles / 6, options.algae);
 	// A third of that share is stone, right above the beach, and the rest farmland above the stone;
@@ -498,7 +500,11 @@ bool generateHeightField(GenerationWorld &game, GenerationContext &context,
 	/// lets generate a patch of perlin noise. That's a smooth mapping R^2 to ]0;1[
 	HeightMap hm(tiling.w, tiling.h, context.stream("heightmap"));
 	build(hm, tiling.w, tiling.h, smoothingFactor);
-	const HeightFieldLevels levels = classifyHeightField(hm, tiling, options);
+	// Clumped algae replaces the deep band, so the field is classified and painted without one.
+	HeightFieldOptions bands = options;
+	if (options.shallowsPerAlgaeClump > 0)
+		bands.algae = 0;
+	const HeightFieldLevels levels = classifyHeightField(hm, tiling, bands);
 	context.telemetry.measure("terrain.height_field.smoothing_factor", smoothingFactor);
 	context.telemetry.measure("terrain.height_field.patch_width", tiling.w);
 	context.telemetry.measure("terrain.height_field.patch_height", tiling.h);
@@ -514,7 +520,10 @@ bool generateHeightField(GenerationWorld &game, GenerationContext &context,
 	context.telemetry.measure("terrain.height_field.algae_threshold", levels.algae);
 	paintHeightFieldTerrain(map, hm, tiling, levels);
 	context.stage = "resources";
-	paintHeightFieldResources(map, hm, tiling, levels, options);
+	paintHeightFieldResources(map, hm, tiling, levels, bands);
+	if (options.shallowsPerAlgaeClump > 0)
+		seedAlgae(map, context, Torus(map), "height-field-algae", options.algae,
+				  AlgaeBand::shallows(1, 6, options.shallowsPerAlgaeClump));
 	context.stage = "starting locations";
 	if (!chooseHeightFieldStarts(game, context))
 		return false;

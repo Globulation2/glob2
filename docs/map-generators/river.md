@@ -104,7 +104,7 @@ round it (`partingBarrier`), and (revision 8) requires every colony to walk to c
 | Deep channels | on/off (on) | Deep water in the middle of the wide water: slower swimming, no algae there. Every route on foot is the same either way. |
 | River bluffs | on/off (on) | Rock bluffs on the outside of the bends, quarry faces and scree. |
 | Fruit | 0–64 (4) | Fruit groves, as before. |
-| Wheat, wood, algae amount | 0–300% (100) | The field's bands. |
+| Wheat, wood, algae amount | 0–300% (100) | The field's bands and the algae clumps. |
 | Stone amount | 0–300% (100) | The share of bluffs with a quarry face (none at 0, two flanks from 150%). Every colony keeps its home quarry at any amount. |
 | Repeat landscape | 0–5 (0) | As before; the post-pass runs over the whole map, so repeats differ in their bluffs and gardens. |
 

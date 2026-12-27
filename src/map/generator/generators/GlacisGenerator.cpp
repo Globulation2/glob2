@@ -1330,7 +1330,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 								 int(scaledCount(area / kGroveTilesPer, o.fruit))};
 		},
 		"glacis-outcrops", "glacis-groves");
-	seedAlgae(map, context, t, "glacis-algae", o.algae, AlgaeBand::anyWater(50));
+	seedAlgae(map, context, t, "glacis-algae", o.algae, AlgaeBand::anyWater(95));
 
 	secureStartingCrops(game, context, t, 24, 32, 0, &L.wall, &topup);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit}, 24, 32, 0,
@@ -1468,7 +1468,7 @@ GeneratorDefinition glacisDefinition()
 		// Revision 6: the terrain catalogue - a cliffed scarp and ridge-rock bastions, a scree glacis,
 		// slate paving, clay arcs, ford outcrops and quarry faces where the walls were stone.
 		// Revision 7: every starting tower opens with full bullets and a full stone reserve.
-		7,
+		8, // 8: about 25 algae tiles a colony
 		false,
 		// Fort size is the bastion tip radius: 28 holds a small town and three gardens; 20 is
 		// the least with a courtyard. Bastions Mixed deals four, five or six per map. A glacis of

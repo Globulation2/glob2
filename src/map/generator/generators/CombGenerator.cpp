@@ -438,7 +438,7 @@ bool populate(GenerationWorld &game, GenerationContext &c, const Layout &L,
 	};
 	plant(stones, int(stones.size()) / 8 + scaledCount(int(stones.size()) / 6, o.stone), STONE);
 	plant(fruits, scaledCount(int(fruits.size()) / 6, o.fruit), CHERRY);
-	plant(algae, scaledCount(int(algae.size()) / 12, o.algae), ALGA);
+	plant(algae, scaledCount(int(algae.size()) / 30, o.algae), ALGA);
 	return true;
 }
 
@@ -748,7 +748,7 @@ GeneratorDefinition combDefinition()
 		62,
 		"The Comb",
 		// Revision 6: fuller mixed inlet planting and open, naturally edged coastal farms.
-		6,
+		7, // 7: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"peninsulas", "Peninsulas per shore", 2, 4, 1, 3, ControlGroup::Layout}
 			 .withSearchRange(2, 4),

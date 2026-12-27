@@ -931,7 +931,7 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 	const int grainCount = plantShoreFields(game.map, t, L.shoreFields, fertility, o.wheat);
 	c.telemetry.measure("treeline.shore.fields", L.shoreFields.size());
 	c.telemetry.measure("treeline.shore.wheat", grainCount);
-	seedAlgae(game.map, c, t, "treeline-algae", o.algae, AlgaeBand::anyWater(25));
+	seedAlgae(game.map, c, t, "treeline-algae", o.algae, AlgaeBand::anyWater(215));
 	return true;
 }
 
@@ -1160,7 +1160,7 @@ GeneratorDefinition lastTreelineDefinition()
 		"last-treeline",
 		70,
 		"The Last Treeline",
-		5, // 5: one dying lake in a clay bed, a broken wooded shore, open wheat, catalogue terrain
+		6, // 6: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"woodland-depth", "Woodland depth", 12, 16, 2, 14, ControlGroup::Layout}
 			 .withSearchRange(12, 16),

@@ -550,7 +550,7 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 			L.shoreFields[k].growthPotential / double(Fertility::kScale), int(k));
 	c.telemetry.measure("orchard.shore.wheat", grainCount);
 	c.telemetry.measure("orchard.woodland.tiles", trees);
-	seedAlgae(game.map, c, t, "orchard-algae", o.algae, AlgaeBand::anyWater(25));
+	seedAlgae(game.map, c, t, "orchard-algae", o.algae, AlgaeBand::anyWater(200));
 	// Pick the actual swarm anchor after deposits, beaches and fords exist. Geometric
 	// distance alone missed river detours and asymmetric gathering faces at high amounts.
 	c.stage = "orchard colonies";
@@ -821,7 +821,7 @@ GeneratorDefinition orchardCommonsDefinition()
 	return {"orchard-commons",
 			58,
 			"Orchard Commons",
-			4,
+			5, // 5: about 25 algae tiles a colony
 			false,
 			{GeneratorControl::choice("orchard-spacing", "Orchard spacing",
 									  {"Compact", "Balanced", "Spread"}, 1, ControlGroup::Layout)

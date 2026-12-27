@@ -981,7 +981,7 @@ bool populate(GenerationWorld &game, GenerationContext &c, const Layout &L,
 			if (c.bounded("faulted-city-plaza-fruit", 100) < unsigned(avenue))
 			{ map.setResourceByIndex(t.remainderX(i), i / t.w, type, 1); ++prize; }
 		}
-	seedAlgae(map, c, t, "faulted-city-algae", o.algae, AlgaeBand::anyWater());
+	seedAlgae(map, c, t, "faulted-city-algae", o.algae, AlgaeBand::anyWater(145));
 	if (const auto routes = colonyRoutes(map, L, c.request.nbTeams); !routes.empty())
 	{ c.telemetry.choice("faulted-city.rejected-check", "routes"); c.detail = routes; return false; }
 	if (const auto food = colonyFood(map, L, c.request.nbTeams, &sites); !food.empty())
@@ -1177,7 +1177,7 @@ GeneratorDefinition faultedCityDefinition()
 	return {"faulted-city",
 			64,
 			"The Faulted City",
-			6, // 6: Faulted City 2.0, rifts, ramps, paved streets, Ridges facades, home blocks, plaza prize
+			7, // 7: about 25 algae tiles a colony
 			false,
 			{GeneratorControl{"fault-displacement", "Fault displacement", 4, 14, 1, 10,
 							  ControlGroup::Terrain}

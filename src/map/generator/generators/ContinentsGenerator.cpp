@@ -1236,7 +1236,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 					 "continents-home", &L.noCover);
 	stockIslands(map, context, L.islets, "continents-islets");
 	seedAlgae(map, context, t, "continents-algae", o.algae,
-			  AlgaeBand::shallows(1, 8).thriving(0.5));
+			  AlgaeBand::shallows(1, 8, 165).thriving(0.5));
 
 	// The starter kit, unscaled, on each colony's own ground: wheat and wood either side of the
 	// site and a quarry beyond, wherever clear ground allows. The guarantee that follows tops up a
@@ -1325,7 +1325,7 @@ GeneratorDefinition continentsDefinition()
 		44,
 		// 33 was Patchwork, retired 2026-09-13 and never reused
 		"Continents",
-		8, // 8: ten sub-regions (Random draws among all sixteen on maps of 256 and up) and archipelagos whose colonies stand on different islands; 7: the atlas's second edition (relief, land cover, finer coasts) and the full terrain palette; 6: algae now regrows near any coast, so its best-growing water moved; 3: the dry reserve's fields are dealt patchiest first, not from the top rows
+		9, // 9: about 25 algae tiles a colony; 8: ten sub-regions (Random draws among all sixteen on maps of 256 and up) and archipelagos whose colonies stand on different islands; 7: the atlas's second edition (relief, land cover, finer coasts) and the full terrain palette; 6: algae now regrows near any coast, so its best-growing water moved; 3: the dry reserve's fields are dealt patchiest first, not from the top rows
 		false,
 		{GeneratorControl::choice(
 			 "continent", "Region",

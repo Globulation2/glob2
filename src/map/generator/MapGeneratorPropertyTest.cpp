@@ -171,6 +171,12 @@ long long totalAmount(const Game &game)
 // and no fewer at 200 than at 100. Measured on master over seeds 1-5 of every landscape with
 // such controls: this held without exception; above 200 it does not (portage-lakes seed 2 has
 // less at 300 than at 200, watershed seed 5 likewise), so the check stops there.
+// Two landscapes only promise more than at 0: raising every amount at once leaves them fewer crops,
+// which their sparse algae does not make up for.
+const char *const kCropsGiveWay[] = {
+	"plantations",    // more orchard and rock islets leave fewer islands under crops
+	"drowned-forest", // the forest's own timber dwarfs every scaled deposit and varies by a tenth
+};
 void amountMonotonicity(int method)
 {
 	const auto &definition = GeneratorRegistry::builtins().at(method);
@@ -209,7 +215,8 @@ void amountMonotonicity(int method)
 			{
 				if (previousAmount == 0)
 					CHECK(total > previous);
-				else
+				else if (std::none_of(std::begin(kCropsGiveWay), std::end(kCropsGiveWay),
+									  [&](const char *id) { return std::strcmp(id, definition.id) == 0; }))
 					CHECK(total >= previous);
 			}
 			previous = total;

@@ -741,6 +741,7 @@ static void resources(GenerationWorld &game, GenerationContext &context, const S
 	// per-resource amounts, 7 by default), scaled in area by the amount controls. Map::setResource
 	// draws each tile's starting amount from the gameplay RNG, so the order below is part of the
 	// map.
+	std::vector<MapGeneratorPoint> algae;
 	for (int team = 0; team < nbTeams; team++)
 	{
 		int smallestWidth = limitDist;
@@ -914,7 +915,10 @@ static void resources(GenerationWorld &game, GenerationContext &context, const S
 
 		int amount = context.request.resourceAmounts[ALGA];
 		if (amount > 0)
+		{
 			setScaledResource(map, bootX[team] + dx, bootY[team] + dy, ALGA, amount, options.algae);
+			algae.emplace_back(bootX[team] + dx, bootY[team] + dy);
+		}
 	}
 
 	// Map::smoothResources frays the square deposits into natural fields, three rounds per tile of
@@ -929,6 +933,15 @@ static void resources(GenerationWorld &game, GenerationContext &context, const S
 			maxAmount = context.request.resourceAmounts[r];
 	context.telemetry.measure("shattered-coast.materials.smoothing-rounds", maxAmount * 3);
 	map.smoothResources(maxAmount * 3);
+	// The smoothing grows the algae many times over. Replace what it made with a three by three patch
+	// a colony at the default amount; expansionResources adds the rest farther out. The large squares
+	// still go through the smoothing so that its draws, and so the crops and stone, stay as they were.
+	for (int y = 0; y < map.getH(); ++y)
+		for (int x = 0; x < map.getW(); ++x)
+			if (map.isResource(x, y) && map.getResource(x, y).type == ALGA)
+				map.setNoResource(x, y, 0);
+	for (const MapGeneratorPoint &p : algae)
+		setScaledResource(map, p.x, p.y, ALGA, 3, options.algae);
 }
 
 // A second, independent furnishing pass gives the coast destinations beyond the home deposits.
@@ -1708,7 +1721,7 @@ GeneratorDefinition shatteredCoastDefinition()
 		"shattered-coast",
 		7,
 		"Old random",
-		10, // 10: one look per role (one grass, one sand per climate)
+		11, // 11: about 25 algae tiles a colony
 		false,
 		// The three terrain weights are relative (40/4/60 asks for 38% water, 4% sand, 58% grass
 		// before sand control adds the beaches); smoothing is the number of passes, which sets the

@@ -786,7 +786,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 			}
 		}
 	}
-	seedAlgae(game.map, context, t, "bastion-keys-algae", o.algae, AlgaeBand::shallows(1, 4));
+	seedAlgae(game.map, context, t, "bastion-keys-algae", o.algae, AlgaeBand::shallows(1, 4, 590));
 	return true;
 }
 
@@ -917,7 +917,7 @@ GeneratorDefinition bastionKeysDefinition()
 		68,
 		"Bastion Keys",
 		// Revision 5: fertile ground contributes 48 Q8 to crop growth.
-		5,
+		6, // 6: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"home-size", "Home size", 13, 15, 1, 14, ControlGroup::Layout}
 			 .withSearchRange(13, 15),

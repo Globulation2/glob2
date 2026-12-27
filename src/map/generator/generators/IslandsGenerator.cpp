@@ -19,11 +19,12 @@ using namespace MapGeneration;
 //
 // Game rules: water blocks ground units until a colony trains swimmers, so the channels are a
 // timer on first contact rather than a wall (docs/map-generators/game-rules-for-map-design.md).
-// Wheat and wood lie on the grass just above the shore, where they can regrow.
+// Algae grows in clumps along the shores. Wheat and wood lie on the grass just above the shore, where they can regrow.
 static bool generate(GenerationWorld &game, GenerationContext &context)
 {
 	const IslandsOptions options(context.request);
-	const HeightFieldOptions terrain = HeightFieldOptions::fromRequest(context.request, false);
+	HeightFieldOptions terrain = HeightFieldOptions::fromRequest(context.request, false);
+	terrain.shallowsPerAlgaeClump = 495;
 	if (!generateHeightField(game, context, terrain,
 							 [&](HeightMap &hm, unsigned w, unsigned h, float smoothing)
 							 {
@@ -84,7 +85,7 @@ GeneratorDefinition islandsDefinition()
 			"islands",
 			3,
 			"Islands",
-			5,
+			6, // 6: about 25 algae tiles a colony
 			false,
 			std::move(controls),
 			generate,

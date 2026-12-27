@@ -562,7 +562,7 @@ bool furnish(GenerationWorld &game, GenerationContext &context, const Arena &a, 
 	const auto outcrops = topShare(orbitNoise(context, s, "arena-stone", coarse, false), rock,
 								   scaledShare(0.012 * richness, o.stone), true);
 	const auto algae = topShare(orbitNoise(context, s, "arena-algae", coarse, false), alga,
-								scaledShare(0.1 * richness, o.algae), true);
+								scaledShare(0.011 * richness, o.algae), true);
 	for (size_t i = 0; i < n; ++i)
 	{
 		if (farmland[i])
@@ -906,7 +906,7 @@ GeneratorDefinition symmetricArenaDefinition()
 		"symmetric-arena",
 		15,
 		"Symmetric arena",
-		3,
+		4, // 4: about 25 algae tiles a colony
 		false,
 		// centre-size: the orchard island's radius as a share of the shorter side (over a
 		// small floor); moat and causeway widths are in tiles; causeways per colony, one

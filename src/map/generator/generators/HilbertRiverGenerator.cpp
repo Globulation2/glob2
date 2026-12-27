@@ -406,7 +406,7 @@ GeneratorDefinition hilbertRiverDefinition()
 	return {"hilbert-river",
 			50,
 			"Hilbert River",
-			11,
+			12, // 12: about 25 algae tiles a colony
 			false,
 			controls,
 			generate,
