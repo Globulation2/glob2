@@ -63,6 +63,8 @@ constexpr double kCore = 0.82, kRim = 1.2, kRimRoughness = 0.34;
 constexpr double kFrontPlain = 32 * kPi / 180, kFrontBlend = 38 * kPi / 180;
 // Homes no bigger than this take no inlet, pond or brook: their crops all stand near the sea.
 constexpr double kSmallHome = 12.5;
+// Homes from this size have a ditch round their copse; a smaller one can't spare the ground.
+constexpr double kDitchedHome = 16;
 constexpr double kCommonsRoughness = 0.26;
 // Both coasts are broken up by a noise field of this period, by up to this many tiles each way.
 constexpr int kCoastPeriod = 9;
@@ -83,7 +85,7 @@ constexpr double kCrowdedPatch = 330, kPatchesPerColony = 3.5;
 constexpr int kMostPatches = 24, kFewestPatches = 7;
 // Deals of the patches' roles, each improved by this many swaps.
 constexpr int kDeals = 6, kSwaps = 1200;
-constexpr double kHomeCropsMost = 0.6;
+constexpr double kHomeCropsMost = 0.85;
 // The worst placed colony may walk this many times the best placed one's way, and this much further.
 constexpr int kWalkRatio = 2, kWalkSlack = 12;
 constexpr double kGrainFill = 0.62, kCopseFill = 0.6, kOrchardShare = 0.075;
@@ -1086,7 +1088,7 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 			strokePath(deck, t, {{yard.x, yard.y, 1.3}, {quay.x, quay.y, 1.3}});
 		}
 		// A ditch between the home copse and the town, coast to coast, or the wood takes the island.
-		if (o.ditches && L.homeRadius >= kSmallHome)
+		if (o.ditches && L.homeRadius >= kDitchedHome)
 		{
 			const double room = copseRoom(o.homeCrops) * L.homeRadius + 1;
 			const int reach = int(Numeric::ceil(L.homeRadius * greatestRim(L.homeRadius))) + 1;
@@ -1197,7 +1199,8 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 }
 
 // The tiles that may hold `type` in every one of `homes` alike, in the design's frame, nearest (u, v)
-// first; wood only within `woodRoom` of the copse's middle, inside its ditch. A coast that comes in further at one home takes the ground from them all.
+// first. Where the copse has a ditch, `woodRoom` from its middle, wood stays inside it and all else
+// outside. A coast that comes in further at one home takes the ground from them all.
 std::vector<std::array<double, 2>> commonHomeTiles(const GenerationMap &map, const Layout &L, const std::vector<Home> &homes, double u, double v, int type,
 												   double woodRoom)
 {
@@ -1212,7 +1215,7 @@ std::vector<std::array<double, 2>> commonHomeTiles(const GenerationMap &map, con
 			const double a = dx + 0.5, b = dy + 0.5;
 			// Never the way out to the causeway.
 			if (Numeric::hypot(a, b) > limit || std::max(std::abs(a), std::abs(b)) < clear ||
-				(a > 0 && a > std::abs(b) * 0.6) || (type == WOOD && fromCopse(a, b, L.homeRadius) > woodRoom))
+				(a > 0 && a > std::abs(b) * 0.6) || (woodRoom > 0 && (type == WOOD) != (fromCopse(a, b, L.homeRadius) <= woodRoom)))
 				continue;
 			const bool everywhere = std::all_of(homes.begin(), homes.end(), [&](const Home &home)
 			{
@@ -1337,8 +1340,8 @@ void stockCommons(GenerationMap &map, const Layout &L, const ContestedCommonsOpt
 	{
 		const int x = t.remainderX(islet), y = islet / t.w;
 		const auto open = [&](int i) { return L.land[i] == int(L.homes.size()) + 1; };
-		growPatchesNear(map, t, x - 2, y - 1, 5, STONE, 3, [&](int i) { return open(i) && t.offsetX(x, t.remainderX(i)) < 0 && free(i, STONE); });
-		growPatchesNear(map, t, x + 3, y + 1, 5, WOOD, 8, [&](int i) { return open(i) && t.offsetX(x, t.remainderX(i)) > 0 && free(i, WOOD); });
+		growPatchesNear(map, t, x - 2, y - 1, 5, STONE, o.stone > 0 ? 3 : 0, [&](int i) { return open(i) && t.offsetX(x, t.remainderX(i)) < 0 && free(i, STONE); });
+		growPatchesNear(map, t, x + 3, y + 1, 5, WOOD, o.wood > 0 ? 8 : 0, [&](int i) { return open(i) && t.offsetX(x, t.remainderX(i)) > 0 && free(i, WOOD); });
 	}
 	seedAlgae(map, context, t, "contested-commons-algae", o.algae, AlgaeBand::shallows(1, 9).thriving(0.6));
 }
@@ -1375,10 +1378,10 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	const ContestedCommonsOptions o(context.request);
 	// A small home keeps more of its ground to build on.
 	const double area = kPi * L.homeRadius * L.homeRadius * std::clamp(L.homeRadius / 16, 0.5, 1.0);
-	const double woodRoom = o.ditches && L.homeRadius >= kSmallHome ? copseRoom(o.homeCrops) * L.homeRadius + 1 : L.homeRadius * 2;
+	const double woodRoom = o.ditches && L.homeRadius >= kDitchedHome ? copseRoom(o.homeCrops) * L.homeRadius + 1 : 0;
 	const int stone = plantHomePatch(map, L, 0.05, -0.72, STONE, std::max(2, int(area * 0.005)), woodRoom);
 	// Crops never take more than kHomeCropsMost of the ground that can hold them, shared as they were asked for.
-	const double ground = double(commonHomeTiles(map, L, L.homes, 0, 0, WHEAT, woodRoom).size());
+	const double ground = double(commonHomeTiles(map, L, L.homes, 0, 0, WHEAT, 0).size());
 	const double asked = area * (0.10 + 0.08) * o.homeCrops / 100;
 	const double eased = std::min(1.0, ground * kHomeCropsMost / std::max(1.0, asked)) * area * o.homeCrops / 100;
 	const double crops = L.homeRadius >= kWantedHome ? eased : area * o.homeCrops / 100;
@@ -1502,7 +1505,7 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		}
 		std::vector<unsigned char> woods(n, 0);
 		queue.clear();
-		for (int i = 0; i < n && L.homeRadius >= kSmallHome; ++i)
+		for (int i = 0; i < n && L.homeRadius >= kDitchedHome; ++i)
 			if (L.land[i] >= 0 && L.land[i] < teams && map.getResource(t.remainderX(i), i / t.w).type == WOOD)
 			{
 				woods[i] = 1;
@@ -1582,7 +1585,7 @@ GeneratorDefinition contestedCommonsDefinition()
 		 GeneratorControl::choice("home-design", "Home design", {"Random", "Cove", "Spring", "Brook"}, 0,
 								  ControlGroup::Layout)
 			 .withSearchValues({0}),
-		 GeneratorControl{"home-crops", "Home crops", 50, 200, 25, 100, ControlGroup::Resources}
+		 GeneratorControl{"home-crops", "Home crops", 50, 150, 25, 100, ControlGroup::Resources}
 			 .withSearchRange(75, 150),
 		 // What stands on the middle patch.
 		 GeneratorControl::choice("commons-centre", "Commons centre",
