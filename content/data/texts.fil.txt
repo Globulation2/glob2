@@ -1776,6 +1776,34 @@ Simetrikong arena
 Laki ng sentro
 [Causeway width]
 Lapad ng daanan
+[Commons centre]
+Gitna ng pinagbahaging lupain
+[Cove]
+Maliit na look
+[Spring]
+Bukal
+[Brook]
+Sapa
+[Home crops]
+Mga pananim sa panimulang lugar
+[Quarry]
+Tibagan
+[Lake]
+Lawa
+[Orchard]
+Taniman ng prutas
+[Open ground]
+Bukas na lupa
+[Patch size]
+Laki ng mga bahagi
+[Orchards]
+Mga taniman ng prutas
+[Ponds]
+Maliliit na lawa
+[Ditches]
+Mga kanal
+[Coves]
+Maliliit na look
 [Causeways]
 Mga daanan
 [Lakes]

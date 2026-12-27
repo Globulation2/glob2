@@ -1752,6 +1752,34 @@ OpenGL не е наличен в тази компилация.
 Размер на центъра
 [Causeway width]
 Ширина на насипите
+[Commons centre]
+Център на общите земи
+[Cove]
+Заливче
+[Spring]
+Извор
+[Brook]
+Поток
+[Home crops]
+Посеви у дома
+[Quarry]
+Кариера
+[Lake]
+Езеро
+[Orchard]
+Овощна градина
+[Open ground]
+Открит терен
+[Patch size]
+Размер на участъците
+[Orchards]
+Овощни градини
+[Ponds]
+Малки езера
+[Ditches]
+Канавки
+[Coves]
+Заливчета
 [Causeways]
 Насипи
 [Lakes]

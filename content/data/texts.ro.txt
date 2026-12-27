@@ -1788,6 +1788,34 @@ Arenă simetrică
 Mărimea centrului
 [Causeway width]
 Lățimea digului
+[Commons centre]
+Centrul teritoriului comun
+[Cove]
+Golfuleț
+[Spring]
+Izvor
+[Brook]
+Pârâu
+[Home crops]
+Culturile bazei
+[Quarry]
+Carieră
+[Lake]
+Lac
+[Orchard]
+Livadă
+[Open ground]
+Teren deschis
+[Patch size]
+Mărimea parcelelor
+[Orchards]
+Livezi
+[Ponds]
+Iazuri
+[Ditches]
+Șanțuri
+[Coves]
+Golfulețe
 [Causeways]
 Diguri
 [Lakes]

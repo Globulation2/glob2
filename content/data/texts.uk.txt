@@ -1788,6 +1788,34 @@ OpenGL недоступний у цій збірці.
 Розмір центру
 [Causeway width]
 Ширина дамби
+[Commons centre]
+Центр спільної землі
+[Cove]
+Бухта
+[Spring]
+Джерело
+[Brook]
+Струмок
+[Home crops]
+Посіви біля бази
+[Quarry]
+Каменоломня
+[Lake]
+Озеро
+[Orchard]
+Фруктовий сад
+[Open ground]
+Відкрита місцевість
+[Patch size]
+Розмір ділянок
+[Orchards]
+Фруктові сади
+[Ponds]
+Ставки
+[Ditches]
+Канави
+[Coves]
+Бухти
 [Causeways]
 Дамби
 [Lakes]

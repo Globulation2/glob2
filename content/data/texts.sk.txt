@@ -1788,6 +1788,34 @@ Symetrická aréna
 Veľkosť stredu
 [Causeway width]
 Šírka hrádze
+[Commons centre]
+Stred spoločného územia
+[Cove]
+Zátoka
+[Spring]
+Prameň
+[Brook]
+Potok
+[Home crops]
+Plodiny pri domove
+[Quarry]
+Lom
+[Lake]
+Jazero
+[Orchard]
+Ovocný sad
+[Open ground]
+Voľné priestranstvo
+[Patch size]
+Veľkosť políčok
+[Orchards]
+Ovocné sady
+[Ponds]
+Jazierka
+[Ditches]
+Priekopy
+[Coves]
+Zátoky
 [Causeways]
 Hrádze
 [Lakes]

@@ -1788,6 +1788,34 @@ AI 策略與對抗
 中心大小
 [Causeway width]
 堤道寬度
+[Commons centre]
+公地中心
+[Cove]
+小海灣
+[Spring]
+泉水
+[Brook]
+小溪
+[Home crops]
+基地作物
+[Quarry]
+採石場
+[Lake]
+湖泊
+[Orchard]
+果園
+[Open ground]
+空地
+[Patch size]
+地塊大小
+[Orchards]
+果園數量
+[Ponds]
+池塘
+[Ditches]
+溝渠
+[Coves]
+小海灣數量
 [Causeways]
 堤道
 [Lakes]

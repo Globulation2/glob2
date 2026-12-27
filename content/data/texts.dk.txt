@@ -1788,6 +1788,34 @@ Symmetrisk arena
 Centrets størrelse
 [Causeway width]
 Dæmningsvejsbredde
+[Commons centre]
+Fællesområdets midte
+[Cove]
+Vig
+[Spring]
+Kilde
+[Brook]
+Bæk
+[Home crops]
+Afgrøder ved hjemmet
+[Quarry]
+Stenbrud
+[Lake]
+Sø
+[Orchard]
+Frugthave
+[Open ground]
+Åbent terræn
+[Patch size]
+Størrelse på jordlodder
+[Orchards]
+Frugthaver
+[Ponds]
+Damme
+[Ditches]
+Grøfter
+[Coves]
+Vige
 [Causeways]
 Dæmningsveje
 [Lakes]

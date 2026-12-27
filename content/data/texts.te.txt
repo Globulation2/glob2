@@ -1752,6 +1752,34 @@ Globulation 2 కర్సర్‌ను ప్రదర్శించండ�
 కేంద్ర పరిమాణం
 [Causeway width]
 భూ వంతెన వెడల్పు
+[Commons centre]
+ఉమ్మడి భూముల కేంద్రం
+[Cove]
+చిన్న అఖాతం
+[Spring]
+ఊట
+[Brook]
+వాగు
+[Home crops]
+స్వస్థల పంటలు
+[Quarry]
+క్వారీ
+[Lake]
+సరస్సు
+[Orchard]
+పండ్ల తోట
+[Open ground]
+బహిరంగ భూమి
+[Patch size]
+భూభాగాల పరిమాణం
+[Orchards]
+పండ్ల తోటలు
+[Ponds]
+చెరువులు
+[Ditches]
+కాలువలు
+[Coves]
+చిన్న అఖాతాలు
 [Causeways]
 భూ వంతెనలు
 [Lakes]

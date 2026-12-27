@@ -1788,6 +1788,34 @@ Symmetrische arena
 Grootte van het centrum
 [Causeway width]
 Dijkwegbreedte
+[Commons centre]
+Midden van het gemeenschappelijke gebied
+[Cove]
+Baai
+[Spring]
+Bron
+[Brook]
+Beek
+[Home crops]
+Gewassen bij de thuisbasis
+[Quarry]
+Steengroeve
+[Lake]
+Meer
+[Orchard]
+Boomgaard
+[Open ground]
+Open terrein
+[Patch size]
+Perceelgrootte
+[Orchards]
+Boomgaarden
+[Ponds]
+Vijvers
+[Ditches]
+Greppels
+[Coves]
+Baaien
 [Causeways]
 Dijkwegen
 [Lakes]

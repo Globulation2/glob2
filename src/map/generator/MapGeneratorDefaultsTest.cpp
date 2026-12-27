@@ -55,6 +55,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <functional>
 #include <set>
 #include <map>
 #include <tuple>
@@ -1461,6 +1462,82 @@ TEST_SUITE("MapGeneratorDefaults")
 						world.map.setVertexTerrain(x, y, SCREE);
 			GenerationContext probe(request);
 			CHECK(definition.validateWorld(world, probe).find("past its wall") != std::string::npos);
+		}
+	}
+	TEST_CASE("Contested Commons keeps its crossings, cliffs and crops where they were laid")
+	{
+		DefaultsFixture fixture;
+		MapGeneratorDefaultsTest::globalsInit();
+		const auto &registry = GeneratorRegistry::builtins();
+		const auto &definition = registry.at(registry.idOf("contested-commons"));
+		const auto requestFor = [&](int homeDesign)
+		{
+			D request;
+			request.setMethodDefaults(definition.legacyId);
+			request.seed = 7;
+			request.wDec = request.hDec = 8;
+			request.nbTeams = 4;
+			request.options["home-design"] = homeDesign;
+			return request;
+		};
+		const auto count = [](const Game &world, TerrainType terrain)
+		{
+			int found = 0;
+			for (int y = 0; y < world.map.getH(); ++y)
+				for (int x = 0; x < world.map.getW(); ++x)
+					found += world.map.vertexTerrainAt(x, y) == terrain;
+			return found;
+		};
+		for (int homeDesign : {1, 2, 3})
+		{
+			const D request = requestFor(homeDesign);
+			Game world(nullptr);
+			const auto result = GenerationService().generate(world, request);
+			REQUIRE_MESSAGE(bool(result), result.diagnostic());
+			CHECK(count(world, BOARDWALK) > 0);
+			CHECK(count(world, CLIFFS) > 0);
+			CHECK(count(world, LOAM) > 0);
+		}
+		// Swim-first: nothing crosses the moat, and the world still validates.
+		{
+			D request = requestFor(0);
+			request.options["moat-bridges"] = 0;
+			Game world(nullptr);
+			const auto result = GenerationService().generate(world, request);
+			REQUIRE_MESSAGE(bool(result), result.diagnostic());
+			CHECK(count(world, BOARDWALK) == 0);
+		}
+		// Each fault, put into a finished world, is caught by the check that is there for it.
+		struct Fault
+		{
+			const char *caught;
+			std::function<TerrainType(TerrainType, bool)> change; ///< From the terrain, and whether well inland.
+		};
+		const Fault faults[] = {
+			{"past its cliffs", [](TerrainType was, bool) { return was == CLIFFS ? GRASS : was; }},
+			{"cannot walk to the commons", [](TerrainType was, bool) { return was == BOARDWALK || was == MUDFLAT ? WATER : was; }},
+			{"can be built shut", [](TerrainType was, bool) { return was == MUDFLAT ? GRASS : was; }},
+			{"Crops can spread", [](TerrainType was, bool inland)
+			 { return inland && (was == MUDFLAT || was == OVERGROWN_ROAD) ? GRASS : was; }},
+			{"is not as designed", [](TerrainType was, bool inland) { return inland && was == LOAM ? GRASS : was; }},
+		};
+		const D request = requestFor(1);
+		for (const Fault &fault : faults)
+		{
+			Game world(nullptr);
+			REQUIRE(bool(GenerationService().generate(world, request)));
+			GenerationContext sound(request), faulty(request);
+			CHECK(definition.validateWorld(world, sound).empty());
+			for (int y = 0; y < world.map.getH(); ++y)
+				for (int x = 0; x < world.map.getW(); ++x)
+				{
+					const TerrainType was = world.map.vertexTerrainAt(x, y);
+					const TerrainType now = fault.change(was, std::hypot(x - 128, y - 128) < 40);
+					if (now != was)
+						world.map.setVertexTerrain(x, y, now);
+				}
+			const std::string message = definition.validateWorld(world, faulty);
+			CHECK_MESSAGE(message.find(fault.caught) != std::string::npos, fault.caught << ": " << message);
 		}
 	}
 	TEST_CASE("Shattered Coast stocks expansion clumps with resource controls")

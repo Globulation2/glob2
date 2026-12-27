@@ -1752,6 +1752,34 @@ Globulation 2-এর কার্সার দেখান।
 কেন্দ্রের আকার
 [Causeway width]
 সংযোগপথের প্রস্থ
+[Commons centre]
+যৌথ ভূমির কেন্দ্র
+[Cove]
+ছোট খাড়ি
+[Spring]
+ঝরনা
+[Brook]
+ছোট নদী
+[Home crops]
+নিজ এলাকার ফসল
+[Quarry]
+পাথরের খনি
+[Lake]
+হ্রদ
+[Orchard]
+ফলের বাগান
+[Open ground]
+খোলা জমি
+[Patch size]
+খণ্ডের আকার
+[Orchards]
+ফলের বাগানসমূহ
+[Ponds]
+পুকুর
+[Ditches]
+নালা
+[Coves]
+ছোট খাড়িসমূহ
 [Causeways]
 সংযোগপথ
 [Lakes]

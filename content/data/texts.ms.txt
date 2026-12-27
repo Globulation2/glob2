@@ -1776,6 +1776,34 @@ Arena simetri
 Saiz pusat
 [Causeway width]
 Lebar tambak
+[Commons centre]
+Pusat kawasan bersama
+[Cove]
+Teluk kecil
+[Spring]
+Mata air
+[Brook]
+Anak sungai
+[Home crops]
+Tanaman pangkalan
+[Quarry]
+Kuari
+[Lake]
+Tasik
+[Orchard]
+Dusun buah
+[Open ground]
+Tanah lapang
+[Patch size]
+Saiz petak
+[Orchards]
+Dusun-dusun buah
+[Ponds]
+Kolam
+[Ditches]
+Parit
+[Coves]
+Teluk-teluk kecil
 [Causeways]
 Tambak
 [Lakes]

@@ -1788,6 +1788,34 @@ Simetrik arena
 Merkez boyutu
 [Causeway width]
 Set yolu genişliği
+[Commons centre]
+Ortak alanın merkezi
+[Cove]
+Koy
+[Spring]
+Pınar
+[Brook]
+Dere
+[Home crops]
+Üs ekinleri
+[Quarry]
+Taş ocağı
+[Lake]
+Göl
+[Orchard]
+Meyve bahçesi
+[Open ground]
+Açık arazi
+[Patch size]
+Parsel boyutu
+[Orchards]
+Meyve bahçeleri
+[Ponds]
+Göletler
+[Ditches]
+Hendekler
+[Coves]
+Koylar
 [Causeways]
 Set yolları
 [Lakes]

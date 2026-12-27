@@ -1788,6 +1788,34 @@ Symmetrisk arena
 Centrumstorlek
 [Causeway width]
 Vägbankarnas bredd
+[Commons centre]
+Allmänningens mitt
+[Cove]
+Vik
+[Spring]
+Källa
+[Brook]
+Bäck
+[Home crops]
+Grödor vid hemmet
+[Quarry]
+Stenbrott
+[Lake]
+Sjö
+[Orchard]
+Fruktträdgård
+[Open ground]
+Öppen mark
+[Patch size]
+Jordlotternas storlek
+[Orchards]
+Fruktträdgårdar
+[Ponds]
+Dammar
+[Ditches]
+Diken
+[Coves]
+Vikar
 [Causeways]
 Vägbankar
 [Lakes]

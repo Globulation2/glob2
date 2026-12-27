@@ -1788,6 +1788,34 @@ Arena simmetrica
 Dimensione del centro
 [Causeway width]
 Larghezza della strada rialzata
+[Commons centre]
+Centro dell'area comune
+[Cove]
+Insenatura
+[Spring]
+Sorgente
+[Brook]
+Ruscello
+[Home crops]
+Colture della base
+[Quarry]
+Cava
+[Lake]
+Lago
+[Orchard]
+Frutteto
+[Open ground]
+Terreno aperto
+[Patch size]
+Dimensione degli appezzamenti
+[Orchards]
+Frutteti
+[Ponds]
+Stagni
+[Ditches]
+Fossi
+[Coves]
+Insenature
 [Causeways]
 Strade rialzate
 [Lakes]

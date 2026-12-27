@@ -1788,6 +1788,34 @@ Simetria areno
 Grandeco de centro
 [Causeway width]
 Larĝo de digvojo
+[Commons centre]
+Centro de komunareo
+[Cove]
+Golfeto
+[Spring]
+Fonto
+[Brook]
+Rivereto
+[Home crops]
+Kultivaĵoj de la hejmo
+[Quarry]
+Ŝtonminejo
+[Lake]
+Lago
+[Orchard]
+Fruktarbaro
+[Open ground]
+Libera tereno
+[Patch size]
+Grandeco de parceloj
+[Orchards]
+Fruktarbaroj
+[Ponds]
+Lagetoj
+[Ditches]
+Fosaĵoj
+[Coves]
+Golfetoj
 [Causeways]
 Digvojoj
 [Lakes]

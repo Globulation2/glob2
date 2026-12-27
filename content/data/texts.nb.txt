@@ -1752,6 +1752,34 @@ Symmetrisk arena
 Senterstørrelse
 [Causeway width]
 Bredde på veifyllinger
+[Commons centre]
+Midten av fellesområdet
+[Cove]
+Vik
+[Spring]
+Kilde
+[Brook]
+Bekk
+[Home crops]
+Avlinger hjemme
+[Quarry]
+Steinbrudd
+[Lake]
+Innsjø
+[Orchard]
+Frukthage
+[Open ground]
+Åpent terreng
+[Patch size]
+Størrelse på jordlapper
+[Orchards]
+Frukthager
+[Ponds]
+Dammer
+[Ditches]
+Grøfter
+[Coves]
+Viker
 [Causeways]
 Veifyllinger
 [Lakes]

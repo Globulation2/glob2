@@ -1788,6 +1788,34 @@ Arena simetrikoa
 Erdigunearen tamaina
 [Causeway width]
 Galtzadaren zabalera
+[Commons centre]
+Eremu komunaren erdigunea
+[Cove]
+Kala
+[Spring]
+Iturburua
+[Brook]
+Erreka
+[Home crops]
+Etxeko laboreak
+[Quarry]
+Harrobia
+[Lake]
+Aintzira
+[Orchard]
+Fruta-baratza
+[Open ground]
+Lur irekia
+[Patch size]
+Lursailen tamaina
+[Orchards]
+Fruta-baratzak
+[Ponds]
+Urmaelak
+[Ditches]
+Zangak
+[Coves]
+Kalak
 [Causeways]
 Galtzadak
 [Lakes]

@@ -1788,6 +1788,34 @@ OpenGL در این نسخه موجود نیست.
 اندازهٔ مرکز
 [Causeway width]
 پهنای گذرگاه مرتفع
+[Commons centre]
+مرکز سرزمین مشترک
+[Cove]
+خلیج کوچک
+[Spring]
+چشمه
+[Brook]
+جویبار
+[Home crops]
+کشت پایگاه
+[Quarry]
+معدن سنگ
+[Lake]
+دریاچه
+[Orchard]
+باغ میوه
+[Open ground]
+زمین باز
+[Patch size]
+اندازهٔ قطعه‌ها
+[Orchards]
+باغ‌های میوه
+[Ponds]
+برکه‌ها
+[Ditches]
+جوی‌ها
+[Coves]
+خلیج‌های کوچک
 [Causeways]
 گذرگاه‌های مرتفع
 [Lakes]

@@ -1752,6 +1752,34 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 மைய அளவு
 [Causeway width]
 நிலப்பால அகலம்
+[Commons centre]
+பொது நிலத்தின் மையம்
+[Cove]
+சிறு விரிகுடா
+[Spring]
+நீரூற்று
+[Brook]
+ஓடை
+[Home crops]
+தொடக்கப் பகுதிப் பயிர்கள்
+[Quarry]
+கற்குவாரி
+[Lake]
+ஏரி
+[Orchard]
+பழத்தோட்டம்
+[Open ground]
+திறந்த நிலம்
+[Patch size]
+நிலத்துண்டுகளின் அளவு
+[Orchards]
+பழத்தோட்டங்கள்
+[Ponds]
+குளங்கள்
+[Ditches]
+வாய்க்கால்கள்
+[Coves]
+சிறு விரிகுடாக்கள்
 [Causeways]
 நிலப்பாலங்கள்
 [Lakes]

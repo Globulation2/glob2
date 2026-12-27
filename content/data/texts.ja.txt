@@ -1788,6 +1788,34 @@ Globulation 2のカーソルを表示します。
 中央の大きさ
 [Causeway width]
 土手道の幅
+[Commons centre]
+共有地の中心
+[Cove]
+入り江
+[Spring]
+泉
+[Brook]
+小川
+[Home crops]
+本拠地の作物
+[Quarry]
+採石場
+[Lake]
+湖
+[Orchard]
+果樹園
+[Open ground]
+開けた土地
+[Patch size]
+区画の大きさ
+[Orchards]
+果樹園の数
+[Ponds]
+池
+[Ditches]
+溝
+[Coves]
+入り江の数
 [Causeways]
 土手道
 [Lakes]
