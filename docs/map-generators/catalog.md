@@ -30,7 +30,7 @@ guide is warranted.
 | [City states](city-states.md) | `city-states` | 17 |
 | [Concrete islands](../../src/map/generator/generators/ConcreteIslandsGenerator.cpp) | `concrete-islands` | 5 |
 | [Continents](continents.md) | `continents` | 44 |
-| [Contested commons](../../src/map/generator/generators/ContestedCommonsGenerator.cpp) | `contested-commons` | 9 |
+| [Contested commons](contested-commons.md) | `contested-commons` | 9 |
 | [Coral](coral.md) | `coral` | 21 |
 | [Crater lakes](crater-lakes.md) | `crater-lakes` | 4 |
 | [Drowned Forest](drowned-forest.md) | `drowned-forest` | 67 |

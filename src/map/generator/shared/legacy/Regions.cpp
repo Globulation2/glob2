@@ -133,9 +133,7 @@ void createOval(GenerationMap &map, std::vector<int> &grid, int areaN, int x, in
 // squared straight-line distance to the other points, until no point moves (or maxPasses runs out).
 // Local searches only the 7x7 around the point, so points creep; WholeRegion searches every free
 // tile of the area, so points jump. A weight scales the distances measured *to* that point, so a
-// light point is the one whose distance binds: Contested commons gives its commons seed half a
-// colony's weight, and every colony then keeps its distance from the commons first. With equal
-// weights, as every other caller passes, this is plain maximin spacing.
+// light point is the one whose distance binds. With equal weights this is plain maximin spacing.
 //
 // Last, the points (and weights with them) are shuffled, so which colony lands on which point is
 // random rather than decided by the order the sampling happened to find them in.

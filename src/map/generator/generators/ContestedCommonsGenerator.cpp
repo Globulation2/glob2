@@ -1,4 +1,3 @@
-#define _LIBCPP_HARDENING_MODE _LIBCPP_HARDENING_MODE_DEBUG
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "ContestedCommonsGenerator.h"
 #include "Climates.h"
@@ -40,7 +39,7 @@ using namespace MapGeneration;
 // throats, where nothing can be built, so nobody walls a crossing shut. Obstacles close the coast, and
 // Ridges stand beside each landing, which towers shoot over. The look is always pastoral.
 //
-// FAIRNESS. One home design serves the whole map, stamped by share turns to face the commons, so the
+// FAIRNESS. One home design serves the whole map, stamped by quarter turns to face the commons, so the
 // ground, crops and stone inside every home match tile for tile. Only the outer coast differs, at equal
 // area. Every landing stands the same distance from its home's shore.
 namespace
@@ -54,7 +53,7 @@ constexpr int kDefaultHomeSize = 25;
 // The commons' radius is this share of its size percentage of a home's radius: 400 is 2.8 homes, or
 // about eight times a home's area, which is what the first version's maps measured.
 constexpr double kCommonsShare = 0.7;
-constexpr double kLeastCommons = 1.7, kLeastSmallCommons = 1.3;
+constexpr double kLeastCommons = 1.7, kLeastSmallCommons = 0.8;
 // The moat's width at each home, as a multiple of the control's percentage of a home's radius. Six
 // corners is the least that a level 3 tower cannot shoot across (Channels.h).
 constexpr double kMoatShare = 1.6, kLeastMoat = 6;
@@ -71,6 +70,8 @@ constexpr double kCoastFray = 3.2;
 // Landings and coves: half the opening's width, the headland a causeway comes ashore on, and the bite
 // a cove takes out of the coast.
 constexpr double kLandingHalf = 5, kHeadland = 7.5, kCoveBite = 4.5, kCoveOpening = 8, kCoveInland = 4.5;
+// Coves narrow together on a crowded coast, down to this opening and this much wall beside a landing.
+constexpr double kLeastCove = 3.5, kLeastCoveWall = 2.5;
 constexpr double kShoulder = 5.5;
 constexpr double kCliffLeast = 3.1, kCliffSpread = 2.2;
 // The causeway's bank reaches this far past its deck on both sides.
@@ -82,11 +83,15 @@ constexpr double kCrowdedPatch = 330, kPatchesPerColony = 3.5;
 constexpr int kMostPatches = 24, kFewestPatches = 7;
 // Deals of the patches' roles, each improved by this many swaps.
 constexpr int kDeals = 6, kSwaps = 1200;
+constexpr double kHomeCropsMost = 0.6;
+// The worst placed colony may walk this many times the best placed one's way, and this much further.
+constexpr int kWalkRatio = 2, kWalkSlack = 12;
 constexpr double kGrainFill = 0.62, kCopseFill = 0.6, kOrchardShare = 0.075;
 constexpr int kGreatQuarry = 18, kSmallQuarry = 9;
 // Water between a home's farthest rim and its islet.
 constexpr double kIsletGap = 7;
-constexpr int kPlacementTurns = 72, kShrinkSteps = 24, kGrowSteps = 24;
+constexpr int kPlacementTurns = 72, kShrinkSteps = 24, kGrowSteps = 28;
+constexpr double kGrowBy = 1.06;
 
 enum class HomeDesign
 {
@@ -99,10 +104,27 @@ const char *designName(HomeDesign d)
 	return d == HomeDesign::Cove ? "cove" : d == HomeDesign::Spring ? "spring" : "brook";
 }
 
+// The home copse's middle, in radii, and how far its ditch stands from it: room for the wood the home
+// is given, and no more.
+constexpr double kCopseU = -0.05, kCopseV = 0.72;
+double copseRoom(int homeCrops)
+{
+	return std::min(0.5, 0.4 * Numeric::sqrt(std::max(100, homeCrops) / 100.0));
+}
+
+// How far (u, v), in tiles in a home's frame, stands from its copse's middle, or beyond the middle from
+// the line out to sea through it, so a ditch at one distance runs out to the coast on both sides.
+double fromCopse(double u, double v, double radius)
+{
+	u -= kCopseU * radius;
+	v -= kCopseV * radius;
+	return v > 0 ? std::abs(u) : Numeric::hypot(u, v);
+}
+
 struct Home
 {
 	int x = 0, y = 0;	 // the vertex at its middle, which is its swarm's
-	int facing = 0;		 // share turns from east to the side nearest the commons
+	int facing = 0;		 // quarter turns from east to the side nearest the commons
 	double heading = 0;	 // of its causeway, radians
 	/// Offset (dx, dy) in the design's frame: `u` towards the commons, `v` to its left.
 	template <typename T> std::array<T, 2> local(T dx, T dy) const
@@ -113,6 +135,17 @@ struct Home
 		case 1: return {dy, -dx};
 		case 2: return {-dx, -dy};
 		default: return {-dy, dx};
+		}
+	}
+	/// The way back: an offset in the design's frame as one on the map.
+	std::array<double, 2> world(double u, double v) const
+	{
+		switch (facing)
+		{
+		case 0: return {u, v};
+		case 1: return {-v, u};
+		case 2: return {-u, -v};
+		default: return {v, -u};
 		}
 	}
 };
@@ -144,7 +177,7 @@ struct Layout
 	TerrainSketch terrain;
 	std::vector<int> land; // per vertex: -1 sea, a home's number, or `teams` for the commons
 	std::vector<Home> homes;
-	std::vector<unsigned char> causeways; // tiles touching a causeway, one bit a colony (mod 8)
+	std::vector<unsigned char> causeways; // tiles touching a causeway
 	std::vector<unsigned char> landings; // tiles touching a landing's throat
 	std::vector<int> coves;				 // tiles touching a cove's opening, by its number from 1
 	std::vector<unsigned char> commons;			// tiles wholly on the commons
@@ -155,6 +188,7 @@ struct Layout
 	std::vector<Patch> patches;
 	std::vector<int> islets; // the middle vertex of each
 	double homeRadius = 0, commonsRadius = 0, moat = 0;
+	int nearestWalk = 0, farthestWalk = 0; // inland for one of every kind: the best placed colony's, the worst's
 	HomeDesign design = HomeDesign::Cove;
 	std::string failure;
 };
@@ -299,7 +333,7 @@ Budget budgetFor(const Torus &t, const ContestedCommonsOptions &o, int teams, Ge
 			if (Budget b = attempt(home, 1 - double(step) / kShrinkSteps); !b.homes.empty())
 				return b;
 		for (int step = 1; step <= kGrowSteps; ++step)
-			if (Budget b = attempt(home, 1 + step * 0.05); !b.homes.empty())
+			if (Budget b = attempt(home, Numeric::pow(kGrowBy, step)); !b.homes.empty())
 				return b;
 		if (home <= kLeastHome)
 			return {};
@@ -492,25 +526,34 @@ void dealRoles(Layout &L, const std::vector<int> &gates, const ContestedCommonsO
 {
 	const Torus &t = L.t;
 	const int patches = int(L.patches.size()), teams = int(gates.size());
-	const int centre = o.centre > 0 ? o.centre : 1 + int(context.bounded("contested-commons-centre", 4));
+	// Left to chance, the middle is never of a kind the options have switched off.
+	std::vector<int> centres{4};
+	if (o.quarries > 0 && o.stone > 0)
+		centres.push_back(1);
+	if (o.ponds > 0)
+		centres.push_back(2);
+	if (o.orchards > 0 && o.fruit > 0)
+		centres.push_back(3);
+	const int centre = o.centre > 0 ? o.centre : centres[context.bounded("contested-commons-centre", std::uint32_t(centres.size()))];
 	const Role middle = centre == 1 ? Role::Quarry : centre == 2 ? Role::Pond : centre == 3 ? Role::Orchard : Role::Green;
-	// How many of each, never so many of one that the rest are crowded out.
+	// The open ground asked for and a quarter for crops come first; quarries, orchards and ponds take
+	// turns at what is left, none past three patches in ten.
 	std::vector<Role> deck;
 	const int rest = patches - 1;
-	const auto add = [&](Role role, int count)
-	{
-		count -= role == middle;
-		// Two patches are always kept for a field and a copse.
-		for (int k = 0; k < count && int(deck.size()) < rest - 2; ++k)
-			deck.push_back(role);
-	};
+	const int food = std::min(rest, std::max(2, rest / 4));
+	const int greens = std::clamp(int(Numeric::lround(patches * o.openGround / 100.0)) - (middle == Role::Green), 0, rest - food);
 	const int share = std::max(1, int(patches * 0.3));
-	add(Role::Quarry, o.stone > 0 ? std::min(o.quarries, share) : 0);
-	add(Role::Orchard, o.fruit > 0 ? std::min(o.orchards, share) : 0);
-	add(Role::Pond, std::min(o.ponds, share));
-	const int greens = int(Numeric::lround(patches * o.openGround / 100.0)) - (middle == Role::Green);
+	std::array<std::pair<Role, int>, 3> features{{{Role::Quarry, o.stone > 0 ? std::min(o.quarries, share) : 0},
+												  {Role::Orchard, o.fruit > 0 ? std::min(o.orchards, share) : 0},
+												  {Role::Pond, std::min(o.ponds, share)}}};
+	for (auto &[role, count] : features)
+		count -= role == middle;
+	for (int turn = 0; turn < share; ++turn)
+		for (const auto &[role, count] : features)
+			if (turn < count && int(deck.size()) < rest - food - greens)
+				deck.push_back(role);
 	const int left = rest - int(deck.size());
-	const int crops = std::max(std::min(2, left), left - std::max(0, greens));
+	const int crops = left - greens;
 	const int weight = o.wheat + o.wood;
 	// An amount above the default takes fields from the open ground, one below gives some back.
 	const int planted = std::clamp(int(Numeric::lround(crops * Numeric::sqrt(weight / 200.0))), 0, left);
@@ -613,8 +656,21 @@ void dealRoles(Layout &L, const std::vector<int> &gates, const ContestedCommonsO
 	context.telemetry.choice("contested-commons.centre", centre == 1 ? "quarry" : centre == 2 ? "lake" : centre == 3 ? "orchard" : "green");
 	context.telemetry.measure("contested-commons.patches", patches);
 	const Walks walks = walksOf(kept);
+	L.nearestWalk = walks.nearest;
+	L.farthestWalk = walks.farthest;
 	context.telemetry.measure("contested-commons.deal.nearest", walks.nearest);
 	context.telemetry.measure("contested-commons.deal.farthest", walks.farthest);
+	for (int k = 0; k < teams; ++k)
+		for (const auto &[role, key] : {std::pair{Role::Grain, "contested-commons.walk.grain"}, {Role::Copse, "contested-commons.walk.copse"},
+										{Role::Quarry, "contested-commons.walk.quarry"}, {Role::Orchard, "contested-commons.walk.orchard"}})
+		{
+			int best = INT_MAX;
+			for (int p = 0; p < patches; ++p)
+				if (kept[p] == role)
+					best = std::min(best, walk[k][p]);
+			if (best != INT_MAX)
+				context.telemetry.measure(key, best, k);
+		}
 }
 
 // The lanes: from every landing to the middle, then from every patch no lane passes, along the borders
@@ -882,34 +938,41 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 		}
 		std::sort(bearings.begin(), bearings.end());
 		std::vector<ShapePoint> coves;
-		const int each = !o.cliffs ? 0 : (teams == 1 ? 3 : teams == 2 ? 2 : 1) * o.coves;
-		for (int k = 0; k < teams; ++k)
+		double coveScale = 1;
+		// As many between each two landings as fit between every two, so nobody lacks a flank another has.
+		for (int asked = o.cliffs ? o.coves : 0; asked > 0 && coves.empty(); --asked)
 		{
-			const double from = bearings[k], to = k + 1 < teams ? bearings[k + 1] : bearings[0] + 2 * kPi;
-			for (int c = 1; c <= each; ++c)
+			const int each = (teams == 1 ? 3 : teams == 2 ? 2 : 1) * asked;
+			double opening = kCoveOpening;
+			for (int k = 0; k < teams; ++k)
 			{
-				const double lean = (unit(context, "contested-commons-coves") - 0.5) * 0.24 / each;
-				const double bearing = from + (to - from) * (double(c) / (each + 1) + lean);
-				double rim = 0;
-				for (double r = 0; r < t.w + t.h; r += 0.5)
+				const double from = bearings[k], to = k + 1 < teams ? bearings[k + 1] : bearings[0] + 2 * kPi;
+				for (int c = 1; c <= each; ++c)
 				{
-					const ShapePoint p = polarPoint(cx, cy, r, bearing);
-					if (raised[t.at(int(Numeric::lround(p.x)), int(Numeric::lround(p.y)))])
-						rim = r;
-					else if (r > rim + 6)
-						break;
-				}
-				const ShapePoint p = polarPoint(cx, cy, rim + 1, bearing);
-				bool room = true;
-				for (const Home &home : L.homes)
-				{
-					const ShapePoint q = landfall(home, 0);
-					room = room && Numeric::hypot(std::remainder(p.x - q.x, double(t.w)), std::remainder(p.y - q.y, double(t.h))) >=
-									   kLandingHalf + kShoulder + kCoveOpening;
-				}
-				if (room)
+					const double lean = (unit(context, "contested-commons-coves") - 0.5) * 0.24 / each;
+					const double bearing = from + (to - from) * (double(c) / (each + 1) + lean);
+					double rim = 0;
+					for (double r = 0; r < t.w + t.h; r += 0.5)
+					{
+						const ShapePoint p = polarPoint(cx, cy, r, bearing);
+						if (raised[t.at(int(Numeric::lround(p.x)), int(Numeric::lround(p.y)))])
+							rim = r;
+						else if (r > rim + 6)
+							break;
+					}
+					const ShapePoint p = polarPoint(cx, cy, rim + 1, bearing);
+					for (const Home &home : L.homes)
+					{
+						const ShapePoint q = landfall(home, 0);
+						const double apart = Numeric::hypot(std::remainder(p.x - q.x, double(t.w)), std::remainder(p.y - q.y, double(t.h)));
+						opening = std::min(opening, apart - kLandingHalf - kLeastCoveWall);
+					}
 					coves.push_back(p);
+				}
 			}
+			coveScale = opening / kCoveOpening;
+			if (opening < kLeastCove)
+				coves.clear();
 		}
 		context.telemetry.measure("contested-commons.coves", int(coves.size()));
 		std::vector<unsigned char> bite(n, 0);
@@ -918,11 +981,11 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 		{
 			const ShapePoint p = coves[c];
 			std::vector<unsigned char> opening(n, 0);
-			strokePath(bite, t, {{p.x, p.y, kCoveBite}});
+			strokePath(bite, t, {{p.x, p.y, kCoveBite * coveScale}});
 			// The opening runs on inland past the thickest cliff behind the bite.
 			const ShapePoint in = polarPoint(p.x, p.y, kCoveBite + kCliffLeast + kCliffSpread + 2,
 											 Numeric::atan2(cy - p.y, cx - p.x));
-			strokePath(opening, t, {{p.x, p.y, kCoveOpening}, {in.x, in.y, kCoveInland}});
+			strokePath(opening, t, {{p.x, p.y, kCoveOpening * coveScale}, {in.x, in.y, kCoveInland * std::max(0.6, coveScale)}});
 			for (int i = 0; i < n; ++i)
 				if (opening[i])
 					beach[i] = int(c) + 1;
@@ -938,6 +1001,12 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 		for (int i = 0; i < n; ++i)
 			L.terrain[i] = L.land[i] >= 0 ? GRASS : WATER;
 		layBeaches(L.terrain, t);
+		// A strip of mud keeps an islet's wood off its stone.
+		for (int islet : L.islets)
+			for (int dy = -12; dy <= 12; ++dy)
+				for (int dx = 0; dx <= 1; ++dx)
+					if (const int i = t.at(t.remainderX(islet) + dx, islet / t.w + dy); L.land[i] == teams + 1)
+						L.terrain[i] = MUD;
 
 		// The coast: cliff of an uneven thickness everywhere but the openings, ridge beside a landing.
 		std::vector<unsigned char> sea(n, 0), landing(n, 0);
@@ -1012,9 +1081,26 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 					L.terrain[i] = MUD;
 					for (int dy = -1; dy <= 0; ++dy)
 						for (int dx = -1; dx <= 0; ++dx)
-							L.causeways[t.at(t.remainderX(i) + dx, i / t.w + dy)] |= 1 << (k % 8);
+							L.causeways[t.at(t.remainderX(i) + dx, i / t.w + dy)] = 1;
 				}
 			strokePath(deck, t, {{yard.x, yard.y, 1.3}, {quay.x, quay.y, 1.3}});
+		}
+		// A ditch between the home copse and the town, coast to coast, or the wood takes the island.
+		if (o.ditches && L.homeRadius >= kSmallHome)
+		{
+			const double room = copseRoom(o.homeCrops) * L.homeRadius + 1;
+			const int reach = int(Numeric::ceil(L.homeRadius * greatestRim(L.homeRadius))) + 1;
+			for (int dy = -reach; dy <= reach; ++dy)
+				for (int dx = -reach; dx <= reach; ++dx)
+				{
+					const std::array<int, 2> at = home.local(dx, dy);
+					const int i = t.at(home.x + dx, home.y + dy);
+					if (L.land[i] != k || L.terrain[i] == WATER)
+						continue;
+					const double from = fromCopse(at[0], at[1], L.homeRadius);
+					if (from >= room && from < room + 2)
+						L.terrain[i] = MUD;
+				}
 		}
 		// The yard round the swarm.
 		const int yardReach = yardHalf(L.homeRadius);
@@ -1095,7 +1181,7 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 			++commonsLand;
 		else if (L.land[i] >= 0 && L.land[i] < teams)
 			++homeLand[L.land[i]];
-	context.telemetry.choice("contested-commons.home.design", designName(L.design));
+	context.telemetry.choice("contested-commons.home.design", L.homeRadius < kSmallHome ? "plain" : designName(L.design));
 	context.telemetry.measure("contested-commons.home.radius", L.homeRadius);
 	context.telemetry.measure("contested-commons.commons.radius", L.commonsRadius);
 	context.telemetry.measure("contested-commons.commons.land", commonsLand);
@@ -1110,33 +1196,67 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	return cachedDesign<Layout>(request, context, designAfresh);
 }
 
-// One patch of a home's kit: the `count` tiles nearest (u, v) in the design's frame that may hold it,
-// ties by place in that frame, so every home gets the same tiles.
-int plantHomePatch(GenerationMap &map, const Layout &L, int k, double u, double v, int type, int count)
+// The tiles that may hold `type` in every one of `homes` alike, in the design's frame, nearest (u, v)
+// first; wood only within `woodRoom` of the copse's middle, inside its ditch. A coast that comes in further at one home takes the ground from them all.
+std::vector<std::array<double, 2>> commonHomeTiles(const GenerationMap &map, const Layout &L, const std::vector<Home> &homes, double u, double v, int type,
+												   double woodRoom)
 {
 	const Torus &t = L.t;
-	const Home &home = L.homes[k];
-	const int reach = int(Numeric::ceil(L.homeRadius * kCore));
 	const double clear = yardHalf(L.homeRadius) + (L.homeRadius < kSmallHome ? 0.6 : 2);
-	std::vector<std::array<double, 4>> tiles;
+	const double limit = L.homeRadius * (L.homeRadius < kWantedHome ? kCore : 1);
+	const int reach = int(Numeric::ceil(L.homeRadius));
+	std::vector<std::array<double, 3>> tiles;
 	for (int dy = -reach; dy < reach; ++dy)
 		for (int dx = -reach; dx < reach; ++dx)
 		{
-			// Only the core, which is the same in every home, and never the way out to the causeway.
-			const std::array<double, 2> at = home.local(dx + 0.5, dy + 0.5);
-			if (Numeric::hypot(at[0], at[1]) > L.homeRadius * kCore || std::max(std::abs(at[0]), std::abs(at[1])) < clear ||
-				(at[0] > 0 && at[0] > std::abs(at[1]) * 0.6))
+			const double a = dx + 0.5, b = dy + 0.5;
+			// Never the way out to the causeway.
+			if (Numeric::hypot(a, b) > limit || std::max(std::abs(a), std::abs(b)) < clear ||
+				(a > 0 && a > std::abs(b) * 0.6) || (type == WOOD && fromCopse(a, b, L.homeRadius) > woodRoom))
 				continue;
-			const int i = t.at(home.x + dx, home.y + dy);
-			if (!clearGround(map, t.remainderX(i), i / t.w) || !map.isResourceAllowed(t.remainderX(i), i / t.w, type))
-				continue;
-			tiles.push_back({Numeric::hypot(at[0] - u * L.homeRadius, at[1] - v * L.homeRadius), at[0], at[1], double(i)});
+			const bool everywhere = std::all_of(homes.begin(), homes.end(), [&](const Home &home)
+			{
+				const auto [x, y] = home.world(a, b);
+				const int i = t.at(home.x + int(Numeric::floor(x)), home.y + int(Numeric::floor(y)));
+				return clearGround(map, t.remainderX(i), i / t.w) && map.isResourceAllowed(t.remainderX(i), i / t.w, type);
+			});
+			if (everywhere)
+				tiles.push_back({Numeric::hypot(a - u * L.homeRadius, b - v * L.homeRadius), a, b});
 		}
 	std::sort(tiles.begin(), tiles.end());
-	const int placed = std::min(count, int(tiles.size()));
-	for (int j = 0; j < placed; ++j)
-		map.setResourceByIndex(t.remainderX(int(tiles[j][3])), int(tiles[j][3]) / t.w, type, 1);
-	return placed;
+	std::vector<std::array<double, 2>> places;
+	for (const auto &tile : tiles)
+		places.push_back({tile[1], tile[2]});
+	return places;
+}
+
+// One patch of every home's kit: the same `count` tiles in each, or on the tiniest maps, where no home
+// has ground to give up for another's coast, the nearest in each. Returns how many the least home got.
+int plantHomePatch(GenerationMap &map, const Layout &L, double u, double v, int type, int count, double woodRoom)
+{
+	const Torus &t = L.t;
+	std::vector<std::vector<Home>> groups{L.homes};
+	if (L.homeRadius < kWantedHome)
+	{
+		groups.clear();
+		for (const Home &home : L.homes)
+			groups.push_back({home});
+	}
+	int least = count;
+	for (const std::vector<Home> &homes : groups)
+	{
+		const std::vector<std::array<double, 2>> tiles = commonHomeTiles(map, L, homes, u, v, type, woodRoom);
+		const int placed = std::min(count, int(tiles.size()));
+		least = std::min(least, placed);
+		for (const Home &home : homes)
+			for (int j = 0; j < placed; ++j)
+			{
+				const auto [x, y] = home.world(tiles[j][0], tiles[j][1]);
+				const int i = t.at(home.x + int(Numeric::floor(x)), home.y + int(Numeric::floor(y)));
+				map.setResourceByIndex(t.remainderX(i), i / t.w, type, 1);
+			}
+	}
+	return least;
 }
 
 // The commons' resources, patch by patch, and the islets'.
@@ -1187,7 +1307,7 @@ void stockCommons(GenerationMap &map, const Layout &L, const ContestedCommonsOpt
 					trees.push_back({dx * dx + dy * dy + row * 100000, i});
 			}
 			std::sort(trees.begin(), trees.end());
-			const int wanted = std::clamp(int(patch.ground.size() * kOrchardShare * o.fruit / 100), 3, 400);
+			const int wanted = o.fruit == 0 ? 0 : std::clamp(int(patch.ground.size() * kOrchardShare * o.fruit / 100), 3, 400);
 			for (int j = 0; j < std::min(wanted, int(trees.size())); ++j)
 			{
 				const int i = trees[j].second;
@@ -1198,7 +1318,7 @@ void stockCommons(GenerationMap &map, const Layout &L, const ContestedCommonsOpt
 		}
 		else if (patch.role == Role::Quarry)
 		{
-			const int stone = std::max(2, int(Numeric::lround((p == 0 ? kGreatQuarry : kSmallQuarry) * o.stone / 100.0)));
+			const int stone = o.stone == 0 ? 0 : std::max(2, int(Numeric::lround((p == 0 ? kGreatQuarry : kSmallQuarry) * o.stone / 100.0)));
 			const int reach = int(patch.room) + 2;
 			std::vector<KitSeed> seeds;
 			for (int side = 0; side < 3; ++side)
@@ -1207,7 +1327,7 @@ void stockCommons(GenerationMap &map, const Layout &L, const ContestedCommonsOpt
 				seeds.push_back({int(Numeric::lround(q.x)), int(Numeric::lround(q.y)), reach});
 			}
 			int placed = 0;
-			for (int side = 0; side < 3; ++side)
+			for (int side = 0; side < 3 && stone > 0; ++side)
 				placed += plantQuarryFaces(map, t, {seeds[side]}, stone * (side + 1) / 3 - stone * side / 3,
 										   [&](int i) { return L.patchOf[i] == int(p) && free(i, STONE); });
 			context.telemetry.measure("contested-commons.quarry.stone", placed, int(p));
@@ -1217,8 +1337,8 @@ void stockCommons(GenerationMap &map, const Layout &L, const ContestedCommonsOpt
 	{
 		const int x = t.remainderX(islet), y = islet / t.w;
 		const auto open = [&](int i) { return L.land[i] == int(L.homes.size()) + 1; };
-		growPatchesNear(map, t, x - 1, y - 1, 5, STONE, 3, [&](int i) { return open(i) && free(i, STONE); });
-		growPatchesNear(map, t, x + 2, y + 1, 5, WOOD, 8, [&](int i) { return open(i) && free(i, WOOD); });
+		growPatchesNear(map, t, x - 2, y - 1, 5, STONE, 3, [&](int i) { return open(i) && t.offsetX(x, t.remainderX(i)) < 0 && free(i, STONE); });
+		growPatchesNear(map, t, x + 3, y + 1, 5, WOOD, 8, [&](int i) { return open(i) && t.offsetX(x, t.remainderX(i)) > 0 && free(i, WOOD); });
 	}
 	seedAlgae(map, context, t, "contested-commons-algae", o.algae, AlgaeBand::shallows(1, 9).thriving(0.6));
 }
@@ -1255,15 +1375,24 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	const ContestedCommonsOptions o(context.request);
 	// A small home keeps more of its ground to build on.
 	const double area = kPi * L.homeRadius * L.homeRadius * std::clamp(L.homeRadius / 16, 0.5, 1.0);
-	for (int k = 0; k < teams; ++k)
-	{
-		const int stone = plantHomePatch(map, L, k, 0.05, -0.72, STONE, std::max(2, int(area * 0.005)));
-		const int wheat = plantHomePatch(map, L, k, -0.55, -0.42, WHEAT, std::max(12, int(area * 0.10 * o.homeCrops / 100)));
-		const int wood = plantHomePatch(map, L, k, -0.05, 0.72, WOOD, std::max(8, int(area * 0.08 * o.homeCrops / 100)));
-		context.telemetry.measure("contested-commons.home.stone", stone, k);
-		context.telemetry.measure("contested-commons.home.wheat", wheat, k);
-		context.telemetry.measure("contested-commons.home.wood", wood, k);
-	}
+	const double woodRoom = o.ditches && L.homeRadius >= kSmallHome ? copseRoom(o.homeCrops) * L.homeRadius + 1 : L.homeRadius * 2;
+	const int stone = plantHomePatch(map, L, 0.05, -0.72, STONE, std::max(2, int(area * 0.005)), woodRoom);
+	// Crops never take more than kHomeCropsMost of the ground that can hold them, shared as they were asked for.
+	const double ground = double(commonHomeTiles(map, L, L.homes, 0, 0, WHEAT, woodRoom).size());
+	const double asked = area * (0.10 + 0.08) * o.homeCrops / 100;
+	const double eased = std::min(1.0, ground * kHomeCropsMost / std::max(1.0, asked)) * area * o.homeCrops / 100;
+	const double crops = L.homeRadius >= kWantedHome ? eased : area * o.homeCrops / 100;
+	int wood = 0, wheat = 0;
+	const auto plantWheat = [&] { wheat = plantHomePatch(map, L, -0.55, -0.42, WHEAT, std::max(12, int(crops * 0.10)), woodRoom); };
+	const auto plantWood = [&] { wood = plantHomePatch(map, L, kCopseU, kCopseV, WOOD, std::max(8, int(crops * 0.08)), woodRoom); };
+	// Where the two meet, a tiny home goes without wood before it goes without food.
+	if (L.homeRadius < kWantedHome)
+		plantWheat(), plantWood();
+	else
+		plantWood(), plantWheat();
+	context.telemetry.measure("contested-commons.home.stone", stone);
+	context.telemetry.measure("contested-commons.home.wheat", wheat);
+	context.telemetry.measure("contested-commons.home.wood", wood);
 	context.stage = "contested-commons resources";
 	stockCommons(map, L, o, context);
 	// Tiny homes lean on the ground beyond their landings for room; elsewhere this changes nothing.
@@ -1283,6 +1412,9 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 	const int n = t.size(), teams = context.request.nbTeams;
 	if (const std::string floor = startingFloorFailure(map, teams); !floor.empty())
 		return floor;
+	if (L.farthestWalk > L.nearestWalk * kWalkRatio + kWalkSlack)
+		return "One colony walks " + std::to_string(L.farthestWalk) + " tiles for the commons' goods, another " +
+			   std::to_string(L.nearestWalk) + ".";
 	const auto at = [&](int i)
 	{ return "(" + std::to_string(t.remainderX(i)) + ", " + std::to_string(i / t.w) + ")"; };
 	const std::vector<std::vector<int>> workers = unitTilesByTeam(map, teams);
@@ -1322,7 +1454,22 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		if (teams > 1 && leakWithShut(map, t, workers[k], none, false, [&](int i) { return !neighbour[i]; }) < 0)
 			return colony + " cannot walk to the next colony.";
 	}
-	// With the ditches dug, no field or copse can grow out of its own patch.
+	// Every home has the same crops and stone.
+	std::vector<std::array<int, 3>> kits(size_t(teams), {0, 0, 0});
+	for (int i = 0; i < n; ++i)
+		if (L.land[i] >= 0 && L.land[i] < teams)
+		{
+			const int type = map.getResource(t.remainderX(i), i / t.w).type;
+			std::array<int, 3> &kit = kits[L.land[i]];
+			kit[0] += type == WHEAT;
+			kit[1] += type == WOOD;
+			kit[2] += type == STONE;
+		}
+	// On the tiniest maps the relief for a cramped start may have cleared some.
+	for (int k = 1; k < teams && L.homeRadius >= kWantedHome; ++k)
+		if (kits[k] != kits[0])
+			return "Colony " + std::to_string(k) + "'s home is not stocked like colony 0's.";
+	// With the ditches dug, no field or copse can grow out of its own patch, nor a home's wood reach its field.
 	if (o.ditches)
 	{
 		std::vector<int> grown(n, -1), queue;
@@ -1353,6 +1500,26 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 					queue.push_back(j);
 				}
 		}
+		std::vector<unsigned char> woods(n, 0);
+		queue.clear();
+		for (int i = 0; i < n && L.homeRadius >= kSmallHome; ++i)
+			if (L.land[i] >= 0 && L.land[i] < teams && map.getResource(t.remainderX(i), i / t.w).type == WOOD)
+			{
+				woods[i] = 1;
+				queue.push_back(i);
+			}
+		for (size_t head = 0; head < queue.size(); ++head)
+			for (int dy = -1; dy <= 1; ++dy)
+				for (int dx = -1; dx <= 1; ++dx)
+				{
+					const int j = t.at(t.remainderX(queue[head]) + dx, queue[head] / t.w + dy);
+					if (woods[j] || !map.terrainPropertiesAt(t.remainderX(j), j / t.w).resourcesGrow)
+						continue;
+					if (map.getResource(t.remainderX(j), j / t.w).type == WHEAT)
+						return "A home's wood can spread to its field, at " + at(j) + ".";
+					woods[j] = 1;
+					queue.push_back(j);
+				}
 	}
 	// Every cove lets a swimmer inland by itself.
 	for (int c = 1; c <= coves; ++c)
