@@ -1752,6 +1752,34 @@ Globulation 2 کا کرسر دکھائیں۔
 مرکز کا سائز
 [Causeway width]
 بند نما راستے کی چوڑائی
+[Commons centre]
+مشترکہ میدان کا مرکز
+[Cove]
+چھوٹی خلیج
+[Spring]
+چشمہ
+[Brook]
+نالہ
+[Home crops]
+ابتدائی علاقے کی فصلیں
+[Quarry]
+پتھر کی کان
+[Lake]
+جھیل
+[Orchard]
+پھلوں کا باغ
+[Open ground]
+کھلی زمین
+[Patch size]
+قطعوں کا سائز
+[Orchards]
+پھلوں کے باغات
+[Ponds]
+تالاب
+[Ditches]
+نالیاں
+[Coves]
+چھوٹی خلیجیں
 [Causeways]
 بند نما راستے
 [Lakes]

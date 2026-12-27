@@ -1788,6 +1788,34 @@ Arena simétrica
 Tamaño del centro
 [Causeway width]
 Anchura de la calzada
+[Commons centre]
+Centro del área común
+[Cove]
+Cala
+[Spring]
+Manantial
+[Brook]
+Arroyo
+[Home crops]
+Cultivos de la base
+[Quarry]
+Cantera
+[Lake]
+Lago
+[Orchard]
+Huerto de frutales
+[Open ground]
+Terreno abierto
+[Patch size]
+Tamaño de las parcelas
+[Orchards]
+Huertos de frutales
+[Ponds]
+Estanques
+[Ditches]
+Zanjas
+[Coves]
+Calas
 [Causeways]
 Calzadas
 [Lakes]

@@ -1788,6 +1788,34 @@ Cao nguyên có quá ít chỗ cho số thuộc địa này; hãy dùng bản đ
 Kích thước trung tâm
 [Causeway width]
 Độ rộng đường đắp cao
+[Commons centre]
+Trung tâm vùng đất chung
+[Cove]
+Vịnh nhỏ
+[Spring]
+Suối nguồn
+[Brook]
+Suối
+[Home crops]
+Cây trồng ở căn cứ
+[Quarry]
+Mỏ đá
+[Lake]
+Hồ
+[Orchard]
+Vườn cây ăn quả
+[Open ground]
+Đất trống
+[Patch size]
+Kích thước các mảnh đất
+[Orchards]
+Số vườn cây ăn quả
+[Ponds]
+Ao
+[Ditches]
+Mương
+[Coves]
+Số vịnh nhỏ
 [Causeways]
 Đường đắp cao
 [Lakes]

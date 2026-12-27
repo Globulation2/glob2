@@ -1788,6 +1788,34 @@ Cortex
 Μέγεθος κέντρου
 [Causeway width]
 Πλάτος αναχώματος
+[Commons centre]
+Κέντρο κοινής περιοχής
+[Cove]
+Όρμος
+[Spring]
+Πηγή
+[Brook]
+Ρυάκι
+[Home crops]
+Καλλιέργειες βάσης
+[Quarry]
+Λατομείο
+[Lake]
+Λίμνη
+[Orchard]
+Οπωρώνας
+[Open ground]
+Ανοιχτό έδαφος
+[Patch size]
+Μέγεθος τμημάτων
+[Orchards]
+Οπωρώνες
+[Ponds]
+Λιμνούλες
+[Ditches]
+Χαντάκια
+[Coves]
+Όρμοι
 [Causeways]
 Αναχώματα
 [Lakes]

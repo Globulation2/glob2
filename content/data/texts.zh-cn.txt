@@ -1788,6 +1788,34 @@ OpenGL 在此版本中不可用。
 中心大小
 [Causeway width]
 堤道宽度
+[Commons centre]
+公地中心
+[Cove]
+小海湾
+[Spring]
+泉水
+[Brook]
+小溪
+[Home crops]
+基地作物
+[Quarry]
+采石场
+[Lake]
+湖泊
+[Orchard]
+果园
+[Open ground]
+空地
+[Patch size]
+地块大小
+[Orchards]
+果园数量
+[Ponds]
+池塘
+[Ditches]
+沟渠
+[Coves]
+小海湾数量
 [Causeways]
 堤道
 [Lakes]

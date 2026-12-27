@@ -246,7 +246,7 @@ Named `std::mt19937` streams, `bounded` draws and `shuffle`
 
 ## legacy/Regions, legacy/Distances, legacy/StartingPositions
 
-The older area-grid toolkit: point dispersion (`splitUpPoints`, `splitUpArea`, `divideUpArea`), the legacy distance encoding, `divideUpPlayerLands` and the boot-tile placers `placeStarts`/`placeArchipelagoStarts`. Concrete islands, Isles, Contested commons and the height-field generators still build on it; nothing new should
+The older area-grid toolkit: point dispersion (`splitUpPoints`, `splitUpArea`, `divideUpArea`), the legacy distance encoding, `divideUpPlayerLands` and the boot-tile placers `placeStarts`/`placeArchipelagoStarts`. Concrete islands, Isles and the height-field generators still build on it; nothing new should
 
 See [lifecycle](map-generator-framework.md), [resource placement](resources-and-starts.md) and [adding a generator](adding-a-generator.md).
 

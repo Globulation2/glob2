@@ -1788,6 +1788,34 @@ Arena simètrica
 Mida del centre
 [Causeway width]
 Amplada de la calçada
+[Commons centre]
+Centre de l'àrea comuna
+[Cove]
+Cala
+[Spring]
+Font
+[Brook]
+Rierol
+[Home crops]
+Conreus de la base
+[Quarry]
+Pedrera
+[Lake]
+Llac
+[Orchard]
+Horta de fruiters
+[Open ground]
+Terreny obert
+[Patch size]
+Mida de les parcel·les
+[Orchards]
+Hortes de fruiters
+[Ponds]
+Basses
+[Ditches]
+Rases
+[Coves]
+Cales
 [Causeways]
 Calçades
 [Lakes]

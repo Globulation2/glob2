@@ -1788,6 +1788,34 @@ Symmetrinen areena
 Keskialueen koko
 [Causeway width]
 Pengertien leveys
+[Commons centre]
+Yhteisalueen keskusta
+[Cove]
+Poukama
+[Spring]
+Lähde
+[Brook]
+Puro
+[Home crops]
+Kotialueen viljelmät
+[Quarry]
+Louhos
+[Lake]
+Järvi
+[Orchard]
+Hedelmätarha
+[Open ground]
+Avoin maa
+[Patch size]
+Lohkojen koko
+[Orchards]
+Hedelmätarhat
+[Ponds]
+Lammet
+[Ditches]
+Ojat
+[Coves]
+Poukamat
 [Causeways]
 Pengertiet
 [Lakes]

@@ -1788,6 +1788,34 @@ OpenGL غير متوفر في هذا الإصدار.
 حجم المركز
 [Causeway width]
 عرض الممر المرتفع
+[Commons centre]
+مركز الأراضي المشاع
+[Cove]
+خليج صغير
+[Spring]
+نبع
+[Brook]
+جدول
+[Home crops]
+محاصيل الموطن
+[Quarry]
+محجر
+[Lake]
+بحيرة
+[Orchard]
+بستان
+[Open ground]
+أرض مفتوحة
+[Patch size]
+حجم القطع
+[Orchards]
+بساتين
+[Ponds]
+برك
+[Ditches]
+خنادق
+[Coves]
+خلجان صغيرة
 [Causeways]
 الممرات المرتفعة
 [Lakes]

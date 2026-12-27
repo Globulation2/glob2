@@ -1788,6 +1788,34 @@ Globulation 2 커서를 표시합니다.
 중앙 크기
 [Causeway width]
 둑길 너비
+[Commons centre]
+공유지 중심
+[Cove]
+작은 만
+[Spring]
+샘
+[Brook]
+개울
+[Home crops]
+본거지 작물
+[Quarry]
+채석장
+[Lake]
+호수
+[Orchard]
+과수원
+[Open ground]
+빈 땅
+[Patch size]
+구역 크기
+[Orchards]
+과수원 수
+[Ponds]
+연못
+[Ditches]
+도랑
+[Coves]
+작은 만 수
 [Causeways]
 둑길
 [Lakes]

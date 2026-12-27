@@ -1788,6 +1788,34 @@ Simetrična arena
 Velikost središča
 [Causeway width]
 Širina nasipa
+[Commons centre]
+Središče skupnega ozemlja
+[Cove]
+Zalivček
+[Spring]
+Izvir
+[Brook]
+Potok
+[Home crops]
+Pridelki pri domu
+[Quarry]
+Kamnolom
+[Lake]
+Jezero
+[Orchard]
+Sadovnjak
+[Open ground]
+Odprt teren
+[Patch size]
+Velikost parcel
+[Orchards]
+Sadovnjaki
+[Ponds]
+Mlake
+[Ditches]
+Jarki
+[Coves]
+Zalivčki
 [Causeways]
 Nasipi
 [Lakes]

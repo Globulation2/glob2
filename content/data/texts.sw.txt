@@ -1752,6 +1752,34 @@ Uwanja wenye ulinganifu
 Ukubwa wa kitovu
 [Causeway width]
 Upana wa njia iliyoinuliwa
+[Commons centre]
+Katikati ya eneo la pamoja
+[Cove]
+Ghuba ndogo
+[Spring]
+Chemchemi
+[Brook]
+Kijito
+[Home crops]
+Mazao ya nyumbani
+[Quarry]
+Chimbo la mawe
+[Lake]
+Ziwa
+[Orchard]
+Bustani ya matunda
+[Open ground]
+Ardhi ya wazi
+[Patch size]
+Ukubwa wa vipande
+[Orchards]
+Bustani za matunda
+[Ponds]
+Vidimbwi
+[Ditches]
+Mitaro
+[Coves]
+Ghuba ndogo ndogo
 [Causeways]
 Njia zilizoinuliwa
 [Lakes]

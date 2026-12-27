@@ -1788,6 +1788,34 @@ Symmetrische Arena
 Größe des Zentrums
 [Causeway width]
 Breite der Dammwege
+[Commons centre]
+Mitte des Gemeinschaftslands
+[Cove]
+Bucht
+[Spring]
+Quelle
+[Brook]
+Bach
+[Home crops]
+Pflanzen der Heimat
+[Quarry]
+Steinbruch
+[Lake]
+See
+[Orchard]
+Obstgarten
+[Open ground]
+Offenes Gelände
+[Patch size]
+Größe der Parzellen
+[Orchards]
+Obstgärten
+[Ponds]
+Teiche
+[Ditches]
+Gräben
+[Coves]
+Buchten
 [Causeways]
 Dammwege
 [Lakes]

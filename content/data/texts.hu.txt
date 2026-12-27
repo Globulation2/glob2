@@ -1788,6 +1788,34 @@ Szimmetrikus aréna
 Középrész mérete
 [Causeway width]
 Töltésút szélessége
+[Commons centre]
+Közös terület közepe
+[Cove]
+Öböl
+[Spring]
+Forrás
+[Brook]
+Patak
+[Home crops]
+Otthoni termények
+[Quarry]
+Kőbánya
+[Lake]
+Tó
+[Orchard]
+Gyümölcsös
+[Open ground]
+Nyílt terep
+[Patch size]
+Parcellák mérete
+[Orchards]
+Gyümölcsösök
+[Ponds]
+Tavacskák
+[Ditches]
+Árkok
+[Coves]
+Öblök
 [Causeways]
 Töltésutak
 [Lakes]

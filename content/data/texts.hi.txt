@@ -1752,6 +1752,34 @@ Globulation 2 का कर्सर दिखाएँ।
 केंद्र का आकार
 [Causeway width]
 ऊँचे रास्ते की चौड़ाई
+[Commons centre]
+साझा मैदान का केंद्र
+[Cove]
+छोटी खाड़ी
+[Spring]
+झरना
+[Brook]
+नाला
+[Home crops]
+शुरुआती क्षेत्र की फ़सलें
+[Quarry]
+खदान
+[Lake]
+झील
+[Orchard]
+फलों का बाग
+[Open ground]
+खुली ज़मीन
+[Patch size]
+टुकड़ों का आकार
+[Orchards]
+फलों के बाग
+[Ponds]
+तालाब
+[Ditches]
+नालियाँ
+[Coves]
+छोटी खाड़ियाँ
 [Causeways]
 ऊँचे रास्ते
 [Lakes]

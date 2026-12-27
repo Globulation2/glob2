@@ -1752,6 +1752,34 @@ Symmetric arena
 Centre size
 [Causeway width]
 Causeway width
+[Commons centre]
+Commons centre
+[Cove]
+Cove
+[Spring]
+Spring
+[Brook]
+Brook
+[Home crops]
+Home crops
+[Quarry]
+Quarry
+[Lake]
+Lake
+[Orchard]
+Orchard
+[Open ground]
+Open ground
+[Patch size]
+Patch size
+[Orchards]
+Orchards
+[Ponds]
+Ponds
+[Ditches]
+Ditches
+[Coves]
+Coves
 [Causeways]
 Causeways
 [Lakes]

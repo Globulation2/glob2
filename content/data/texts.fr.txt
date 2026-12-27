@@ -1788,6 +1788,34 @@ Arène symétrique
 Taille du centre
 [Causeway width]
 Largeur des chaussées
+[Commons centre]
+Centre de la zone commune
+[Cove]
+Crique
+[Spring]
+Source
+[Brook]
+Ruisseau
+[Home crops]
+Cultures de la base
+[Quarry]
+Carrière
+[Lake]
+Lac
+[Orchard]
+Verger
+[Open ground]
+Terrain dégagé
+[Patch size]
+Taille des parcelles
+[Orchards]
+Vergers
+[Ponds]
+Étangs
+[Ditches]
+Fossés
+[Coves]
+Criques
 [Causeways]
 Chaussées
 [Lakes]

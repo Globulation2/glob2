@@ -1788,6 +1788,34 @@ Arena simétrica
 Tamanho do centro
 [Causeway width]
 Largura dos caminhos elevados
+[Commons centre]
+Centro da área comum
+[Cove]
+Enseada
+[Spring]
+Nascente
+[Brook]
+Riacho
+[Home crops]
+Cultivos da base
+[Quarry]
+Pedreira
+[Lake]
+Lago
+[Orchard]
+Pomar
+[Open ground]
+Terreno aberto
+[Patch size]
+Tamanho dos lotes
+[Orchards]
+Pomares
+[Ponds]
+Lagoas
+[Ditches]
+Valas
+[Coves]
+Enseadas
 [Causeways]
 Caminhos elevados
 [Lakes]

@@ -1788,6 +1788,34 @@ Symetryczna arena
 Rozmiar centrum
 [Causeway width]
 Szerokość grobli
+[Commons centre]
+Środek terenu wspólnego
+[Cove]
+Zatoczka
+[Spring]
+Źródło
+[Brook]
+Strumień
+[Home crops]
+Uprawy przy bazie
+[Quarry]
+Kamieniołom
+[Lake]
+Jezioro
+[Orchard]
+Sad
+[Open ground]
+Otwarty teren
+[Patch size]
+Rozmiar działek
+[Orchards]
+Sady
+[Ponds]
+Stawy
+[Ditches]
+Rowy
+[Coves]
+Zatoczki
 [Causeways]
 Groble
 [Lakes]

@@ -1752,6 +1752,34 @@ Globulation 2 कर्सर दाखवा.
 केंद्राचा आकार
 [Causeway width]
 भराव मार्गाची रुंदी
+[Commons centre]
+सामायिक प्रदेशाचे केंद्र
+[Cove]
+लहान खाडी
+[Spring]
+झरा
+[Brook]
+ओढा
+[Home crops]
+तळावरील पिके
+[Quarry]
+खाण
+[Lake]
+तलाव
+[Orchard]
+फळबाग
+[Open ground]
+मोकळी जमीन
+[Patch size]
+तुकड्यांचा आकार
+[Orchards]
+फळबागा
+[Ponds]
+तळी
+[Ditches]
+चर
+[Coves]
+लहान खाड्या
 [Causeways]
 भराव मार्ग
 [Lakes]

@@ -1788,6 +1788,34 @@ OpenGL није доступан у овој верзији.
 Величина средишта
 [Causeway width]
 Ширина насипа
+[Commons centre]
+Средиште заједничког подручја
+[Cove]
+Увала
+[Spring]
+Извор
+[Brook]
+Поток
+[Home crops]
+Усеви код базе
+[Quarry]
+Каменолом
+[Lake]
+Језеро
+[Orchard]
+Воћњак
+[Open ground]
+Отворен терен
+[Patch size]
+Величина парцела
+[Orchards]
+Воћњаци
+[Ponds]
+Баре
+[Ditches]
+Јаркови
+[Coves]
+Увале
 [Causeways]
 Насипи
 [Lakes]
