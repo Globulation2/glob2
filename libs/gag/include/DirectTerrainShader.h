@@ -180,7 +180,7 @@ vec3 hdEdgeAt(int atlas, float index, vec2 pixel, vec2 size, float tile) {
 #endif
 
 vec4 variantRecord(float index, float field) {
-    float address = index * 8.0 + field;
+    float address = index * 16.0 + field;
     vec2 slot = gridCell(address, variantSize.x);
     return readRecord(variants, slot, variantSize);
 }
@@ -199,7 +199,64 @@ vec4 lowArt(float index, vec2 uv) {
 }
 #endif
 
-vec4 material(float index, vec2 uv, float calm) {
+// Sunken terrain: dropAt, rockHash, rockStrata and sunkenTone follow their
+// namesakes in src/render/terrain/TerrainCompositor.cpp in floating point;
+// the constants are explained there. `drop` holds
+// the cell's corner depths in rows and f the position in the cell; the result is the
+// Q8 pixel distance straight up to the rim.
+float dropColumn(float top, float bottom, float fy) {
+    if (top > 0.0 && bottom > 0.0) return mix(top, bottom, fy);
+    if (bottom > 0.0) return bottom * (2.0 * fy - 1.0); // Negative above the rim.
+    return top + fy; // Level ground lies below: a row deeper each row.
+}
+float dropAt(vec4 drop, vec2 f) {
+    bool left = drop.x + drop.z > 0.0, right = drop.y + drop.w > 0.0;
+    float l = dropColumn(drop.x, drop.z, f.y), r = dropColumn(drop.y, drop.w, f.y);
+    // A lone corner: the rim cuts it off diagonally.
+    if (!left) l = r - (drop.y > 0.0 ? 0.0 : 2.0 * drop.w);
+    if (!right) r = l - (drop.x > 0.0 ? 0.0 : 2.0 * drop.z);
+    float sharp = clamp(abs(l - r), 1.0, 4.0);
+    return max(0.0, mix(l, r, clamp((f.x - 0.5) * sharp + 0.5, 0.0, 1.0))) * 8192.0;
+}
+float rockHash(float i, float j) {
+    float a = mod(i, 16.0), b = mod(j, 64.0);
+    return mod(a * a * 3.0 + a * 17.0 + b * b * 5.0 + b * 29.0 + a * b * 7.0, 61.0);
+}
+float rockStrata(float x, float depth, float width, float height, float strength, float ledge) {
+    float i = floor(x / (width * 256.0)), fx = (x - i * width * 256.0) / (width * 256.0);
+    float ease = fx * fx * (3.0 - 2.0 * fx);
+    float row = depth + floor(mix(rockHash(i, 61.0), rockHash(i + 1.0, 61.0), ease)) * 24.0;
+    float j = floor(row / (height * 256.0)), fy = (row - j * height * 256.0) / height;
+    float gain = 1.0 + (mix(rockHash(i, j), rockHash(i + 1.0, j), ease) - 30.0) * strength / 7680.0;
+    if (fy < 56.0) gain *= (256.0 - ledge + ledge * fy / 56.0) / 256.0;
+    return gain;
+}
+// seam: wall height, floor tone and reference luma (variant record 8); wall:
+// the rock face's colour (record 9). pit: the Q8 pixel distances to the rim
+// above and to the left, and the world x in Q8 pixels. color is premultiplied.
+vec4 sunkenTone(vec4 seam, vec3 wall, vec3 pit, vec4 color) {
+    float up = pit.x, left = pit.y;
+    if (up < seam.x) {
+        float t = up / seam.x;
+        float shade = 1.0 - 0.6875 * (t + t * (1.0 - t) * 0.5);
+        float luma = color.a > 0.0 ? dot(color.rgb, vec3(85.0)) / color.a : 0.0;
+        shade *= rockStrata(pit.z, up, 16.0, 5.0, 56.0, 88.0) * rockStrata(pit.z + 1536.0, up, 8.0, 3.0, 22.0, 0.0);
+        if (up < 896.0) shade *= (141.0 + 115.0 * up / 896.0) / 256.0;
+        float lit = left - up * 0.75 - 512.0;
+        if (lit < 1536.0) shade *= (150.0 + 106.0 * max(lit, 0.0) / 1536.0) / 256.0;
+        shade *= (luma + seam.z + 128.0) / (2.0 * seam.z + 128.0);
+        color.rgb = min(wall / 255.0 * shade, vec3(1.0)) * color.a;
+    } else {
+        float beyond = min(up - seam.x, 10240.0);
+        float tone = (seam.y + (max(56.0, seam.y) - seam.y) * (10240.0 - beyond) / 10240.0) / 256.0;
+        if (left < 12288.0) tone *= (160.0 + 96.0 * left / 12288.0) / 256.0;
+        color.rgb *= tone;
+    }
+    return color;
+}
+
+// pit: see sunkenTone; pit.x is negative when the cell has no sunken corner.
+vec4 material(float index, vec2 uv, float calm, vec3 pit) {
     vec4 data = variantRecord(index, 0.0);
     vec4 color;
 #ifdef DIRECT_TERRAIN_HD_MASKS
@@ -229,6 +286,11 @@ vec4 material(float index, vec2 uv, float calm) {
     if (calm > 0.0) {
         vec4 quiet = variantRecord(index, 7.0);
         color.rgb = mix(color.rgb, quiet.rgb * (color.a / 255.0), calm * quiet.w / 256.0);
+    }
+    if (pit.x >= 0.0) {
+        vec4 seam = variantRecord(index, 8.0);
+        if (seam.x > 0.0)
+            color = sunkenTone(seam, variantRecord(index, 9.0).rgb, pit, color);
     }
     return color;
 }
@@ -261,15 +323,37 @@ vec3 contact(vec4 indices, vec3 edge, vec3 color) {
     int neighbor = int(edge.z);
     if (dominant == neighbor)
         return color;
+    float margin = edge.x;
+    // A liquid beside a pit is held in by a rim of the pit's rock (retained,
+    // rimColor and the Rim constants in TerrainCompositor.cpp).
+    if (variantRecord(indices[dominant], 1.0).x > 0.0 && variantRecord(indices[neighbor], 8.0).x > 0.0) {
+        if (margin < 2304.0) color *= 1.0 - 120.0 * (2304.0 - margin) / (256.0 * 2304.0);
+        vec3 rim = min(variantRecord(indices[neighbor], 9.0).rgb * 1.25, vec3(255.0)) / 255.0;
+        return mix(color, rim, clamp((1536.0 - margin) / 384.0, 0.0, 1.0));
+    }
     vec4 adjacent = variantRecord(indices[neighbor], 5.0);
     float selfHeight = variantRecord(indices[dominant], 5.0).x;
-    float margin = edge.x;
     if (adjacent.x > selfHeight && margin < adjacent.z)
         color *= 1.0 - adjacent.y * (adjacent.z - margin) / (256.0 * adjacent.z);
     vec4 fringe = variantRecord(indices[neighbor], 6.0);
-    if (margin < fringe.w)
+    // Two sunken materials share one pit: no lip runs between them.
+    if (margin < fringe.w &&
+        !(variantRecord(indices[dominant], 8.0).x > 0.0 && variantRecord(indices[neighbor], 8.0).x > 0.0))
         color = mix(color, fringe.rgb / 255.0, adjacent.w * (fringe.w - margin) / (256.0 * fringe.w));
     return color;
+}
+
+// Under a sunken material's near rims the ground overhangs: a short shade on
+// its floor, where the reference compositor tones the texel itself.
+vec3 sunkenRim(vec4 indices, vec3 edge, float up, vec3 color) {
+    int dominant = int(edge.y);
+    if (up < 0.0 || dominant == int(edge.z) || edge.x >= 2560.0)
+        return color;
+    float wall = variantRecord(indices[dominant], 8.0).x;
+    // Another pit's material overhangs nothing.
+    if (wall <= 0.0 || up < wall || variantRecord(indices[int(edge.z)], 8.0).x > 0.0)
+        return color;
+    return color * (102.0 + 154.0 * edge.x / 2560.0) / 256.0;
 }
 
 // Authored shoreline bands. Coverage supplies the same dominant/neighbor
@@ -288,6 +372,9 @@ vec3 surf(vec4 indices, vec2 uv, vec3 edge, vec3 color) {
     vec4 other = variantRecord(indices[neighbor], 1.0);
     bool liquidSide = shape.x > 0.0;
     if (liquidSide == (other.x > 0.0))
+        return color;
+    // No surf at a pit's edge (surfReaches in TerrainCompositor.cpp).
+    if (variantRecord(indices[dominant], 8.0).x > 0.0 || variantRecord(indices[neighbor], 8.0).x > 0.0)
         return color;
     float index = liquidSide ? indices[dominant] : indices[neighbor];
     if (!liquidSide)
@@ -384,10 +471,23 @@ void main() {
     if (mask >= 65535.0) discard;
     bool mixed = mask > 0.0;
 #endif
-    vec4 quiet = DIRECT_TERRAIN_SAMPLE(shoreCalm, cell);
+    // Each byte is a corner's shore calm halved, or for a sunken corner 128,
+    // 64 when calmed, and its drop and reach (DirectTerrainData::packCalm).
+    vec4 packedCalm = floor(DIRECT_TERRAIN_SAMPLE(shoreCalm, cell) * 255.0 + 0.5);
+    vec4 deep = step(128.0, packedCalm);
+    vec4 rest = packedCalm - 128.0 * deep;
+    vec4 quiet = mix(rest / 127.0, step(64.0, rest), deep);
+    // Four bits of depth in quarter rows from a half, two of reach in columns.
+    vec4 drop = deep * (floor(rest / 4.0) - 16.0 * step(64.0, rest) + 1.0) / 4.0;
+    vec4 reach = deep * (mod(rest, 4.0) + 0.5);
     vec2 position = uv / 32.0;
+    // The left rim is the rim above with the cell's axes exchanged.
+    vec3 pit = dot(drop, vec4(1.0)) > 0.0
+        ? vec3(dropAt(drop, position), dropAt(reach.xzyw, position.yx), (slot.x + position.x) * 8192.0)
+        : vec3(-1.0);
+    float up = pit.x;
     float calm = mix(mix(quiet.x, quiet.y, position.x), mix(quiet.z, quiet.w, position.x), position.y);
-    vec4 color = material(indices.x, artPixel, calm);
+    vec4 color = material(indices.x, artPixel, calm, pit);
 #ifdef DIRECT_TERRAIN_HD_MASKS
     vec4 weights = vec4(0.0);
     if (mixed) {
@@ -410,9 +510,9 @@ void main() {
 #endif
         weights /= max(dot(weights, vec4(1.0)), 0.00001);
         color *= weights.x;
-        if (weights.y > 0.0) color += weights.y * material(indices.y, artPixel, calm);
-        if (weights.z > 0.0) color += weights.z * material(indices.z, artPixel, calm);
-        if (weights.w > 0.0) color += weights.w * material(indices.w, artPixel, calm);
+        if (weights.y > 0.0) color += weights.y * material(indices.y, artPixel, calm, pit);
+        if (weights.z > 0.0) color += weights.z * material(indices.z, artPixel, calm, pit);
+        if (weights.w > 0.0) color += weights.w * material(indices.w, artPixel, calm, pit);
 #ifdef DIRECT_TERRAIN_HD_MASKS
         // The split carries no edge: no contact shading or surf until the mask lands.
         vec3 edge = split ? vec3(0.0) : hdEdgeAt(base ? 2 : retired ? 1 : 0, hd - 1.0, uv, atlasSize, atlasTile);
@@ -420,7 +520,7 @@ void main() {
         vec3 edge = edgeAt(mask - 1.0, uv);
 #endif
         if (color.a > 0.0)
-            color.rgb = surf(indices, uv, edge, contact(indices, edge, color.rgb / color.a)) * color.a;
+            color.rgb = surf(indices, uv, edge, contact(indices, edge, sunkenRim(indices, edge, up, color.rgb / color.a))) * color.a;
     }
     terrainColor = color;
 }

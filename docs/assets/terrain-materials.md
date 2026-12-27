@@ -57,7 +57,8 @@ Each material supplies:
   path's stone map, so its borders keep or drop whole stones; see
   [Whole-stone edges](terrain-rendering.md#whole-stone-edges);
 - optional `seam` (version 3) with `height`, `cast_q8`, `cast_width_q8`, `fringe`,
-  `fringe_q8` and `fringe_width_q8`, see [Seams](terrain-rendering.md#seams).
+  `fringe_q8` and `fringe_width_q8`, and for a sunken material `wall_q8`, `wall`,
+  `wall_luma` and `abyss_q8`, see [Seams](terrain-rendering.md#seams).
 - optional `shore_wash_q8` (version 3, 0–256, default 256), how far a liquid's
   wash runs and swings where it meets this material, see [Surf](terrain-rendering.md#surf);
 - optional `surf` (version 3) with `period`, `ticks`, `reach_q8`, `shallow`, `shallow_q8`,

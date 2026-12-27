@@ -400,6 +400,54 @@ lowest. Keep casts short
 (two to three pixels) and under about a third strength; the goal is a sense of
 thickness, not an outline.
 
+A seam with `wall_q8` (Q8 pixels, at most 12288, a tile and a half; default 0) makes its material
+*sunken*: a pit seen from above, as the hole and the chasm are. Under every far
+rim the material draws a rock face that tall in the `wall` color (RGB): layered
+strata with a dark line under each ledge (`rockStrata`, a hashed lattice in
+world coordinates, so the layers run unbroken across cells), grained by the
+texel's luma about `wall_luma`, lit at the top and falling into shade. Light
+comes from the upper left, as for building shadows, so the left rim shadows
+the face beside it, wider the deeper it goes, and lays a shadow across the
+floor. `wall` defaults to [100, 76, 72] and `wall_luma` to 40. Past the wall's
+foot the texture is the floor, darkened
+toward `abyss_q8`/256 (default 256) over the next forty pixels; 256 keeps the texture, as the
+hole's navy floor does, and a low value drops the chasm into black. Near rims
+(sides and the bottom) show no wall, only a short shade where the ground
+overhangs. Level ground inside the pit (a bridge, an island) gets a wall of its
+own beneath it. A pit one or two vertices tall is too shallow for the whole
+wall, so its depth is stretched to keep the wall under half of it, and a
+one-tile fissure reads as a slot instead of a strip of rock. Two sunken
+materials share one pit: no wall, fringe or overhang shade runs between them.
+Give a sunken material a pale `fringe` instead of a cast, about five pixels
+wide and well over half strength, so the grass gives way to a worn earth edge
+before the drop. A liquid beside a pit gets neither the lip nor surf (it has
+no beach to break on): it is held in by a rim of the pit's wall rock about six
+pixels wide, with a soft shade on the liquid inside it (`retained` and
+`rimColor` in `TerrainCompositor.cpp`, mirrored in both shaders).
+
+Each cell corner carries its depth below the rim straight above and its
+distance from the rim to its left (`Recipe::drop` and `Recipe::reach`, from
+`Compositor::describeDrop`), and samples interpolate them (`dropAt`), so
+neighbouring cells place the wall's foot alike. Where the rim cuts a corner
+off, the depth runs on above the rim, so the foot stays a straight diagonal;
+where the rim climbs a row every few columns, each corner's depth is the
+weighted mean of its column and the two beside it, so the foot is a straight
+line under a stepped rim rather than stepping with it. The page shader
+(`terrain-compose-fragment.glsl`) mirrors the arithmetic exactly. The direct
+shader (`DirectTerrainShader.h`) reads the seam from two variant records and
+the corner values from the shore-calm texel: a sunken corner is land, whose
+calm is all or nothing, so its byte holds a flag, that bit and the two codes
+where a level corner holds its calm in the remaining seven bits
+(`DirectTerrainData::packCalm`).
+
+The three implementations (`sunkenTone` in `TerrainCompositor.cpp`,
+`terrainSunken` in the page shader and `sunkenTone` in the direct shader) must
+change together; the compositor's comments explain the constants and the
+integer versions keep every division non-negative so GLSL agrees. Every cell
+with a sunken corner composes as a mixed cell, even deep inside a pit where
+its tone is constant (`Recipe::uniform`), so a large pit costs coverage masks
+that the same area of level ground would not.
+
 ### Surf
 
 A liquid material's optional `surf` object animates its shoreline wherever it

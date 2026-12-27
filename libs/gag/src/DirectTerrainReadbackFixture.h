@@ -35,9 +35,10 @@ inline void verifyDirectTerrainReadback(GAGCore::RenderDevice &device)
     setTexture(Terrain::Art, std::move(art));
     setTexture(Terrain::Coverage, filled(32, 32, {255, 0, 0, 0}));
     setTexture(Terrain::Edges, filled(16, 32, {0, 0, 0, 0}));
-    auto variants = filled(512, 9, {0, 0, 0, 0});
-    REQUIRE(SDL_WriteSurfacePixel(variants.get(), 16, 0, 0, 1, 1, 0));
-    REQUIRE(SDL_WriteSurfacePixel(variants.get(), 16, 8, 1, 1, 1, 0));
+    // Sixteen records a variant, two texels a record: variants 1 and 257.
+    auto variants = filled(512, 17, {0, 0, 0, 0});
+    REQUIRE(SDL_WriteSurfacePixel(variants.get(), 32, 0, 0, 1, 1, 0));
+    REQUIRE(SDL_WriteSurfacePixel(variants.get(), 32, 16, 1, 1, 1, 0));
     setTexture(Terrain::Variants, std::move(variants));
     setTexture(Terrain::Discovery, filled(1, 1, {0, 255, 0, 0}));
     setTexture(Terrain::ShoreCalm, filled(2, 1, {0, 0, 0, 0}));

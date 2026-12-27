@@ -297,4 +297,175 @@ TEST_SUITE("TerrainContinuity")
 		CHECK(stonesSeen > 1000);
 		CHECK(mixed == 0);
 	}
+
+	// Sunken materials (the hole and the chasm) are pits seen from above: a rock
+	// face under each far rim, the floor beyond it, nothing between two of them.
+	TEST_CASE("sunken terrain draws a wall under far rims, a floor beyond and none between pits [display]")
+	{
+		glob2test::HeadlessGlobals globals({.display = true});
+		auto &compositor = globals->terrainCompositor();
+		glob2test::HeadlessGame fixture({.wDec = 5, .hDec = 5, .terrain = GRASS, .discovered = true});
+		auto &map = fixture.game.map;
+		const auto fill = [&](int x0, int y0, int x1, int y1, TerrainType type)
+		{
+			for (int y = y0; y <= y1; ++y)
+				for (int x = x0; x <= x1; ++x)
+					map.setVertexTerrain(x, y, type);
+		};
+		fill(3, 4, 14, 14, CHASM);       // A wide pit,
+		fill(9, 9, 9, 9, GRASS);         // an island in it,
+		fill(3, 20, 12, 20, CHASM);      // a slot one vertex tall,
+		fill(18, 4, 21, 12, VOID_HOLE);  // and a hole beside a chasm.
+		fill(22, 4, 25, 12, CHASM);
+		fill(5, 15, 8, 17, WATER);       // Water against the wide pit's near rim.
+		for (int x = 16; x <= 27; ++x)   // A rim climbing a row every two columns.
+			fill(x, 22 + (27 - x) / 2, x, 30, CHASM);
+		SceneMap scene;
+		glob2test::observeMap(map, scene);
+		constexpr int n = 32;
+		GAGCore::DrawableSurface image(32 * n, 32 * n);
+		auto *surface = image.getSDLSurface();
+		compositor.prepareVisible(true, 0, scene, 0, 0, 31, 31);
+		unsigned sunkenCells = 0;
+		for (int y = 0; y < 32; ++y)
+			for (int x = 0; x < 32; ++x)
+			{
+				const auto recipe = compositor.describe(scene, x, y);
+				sunkenCells += recipe.sunken();
+				// A cell wholly inside a pit keeps one material but is not uniform:
+				// it still tones every sample.
+				CHECK_FALSE((recipe.sunken() && recipe.uniform()));
+				compositor.compose(recipe, surface, x * n, y * n, 1);
+			}
+		CHECK(sunkenCells > 150);
+		// Corner depths and reaches in eighths (Recipe::drop, Recipe::reach),
+		// for the cell's vertices in row-major order.
+		using Corners = std::array<std::uint8_t, 4>;
+		// A straight rim: half a row down, then a row more each row, alike in
+		// the pit's outermost column and its interior.
+		CHECK(compositor.describe(scene, 3, 5).drop == Corners{12, 12, 20, 20});
+		CHECK(compositor.describe(scene, 7, 5).drop == Corners{12, 12, 20, 20});
+		CHECK(compositor.describe(scene, 7, 7).drop == Corners{28, 28, 28, 28});
+		CHECK(compositor.describe(scene, 3, 5).reach == Corners{4, 12, 4, 12});
+		CHECK(compositor.describe(scene, 7, 5).reach == Corners{28, 28, 28, 28});
+		// Under the island the depth starts again; the columns beside it keep theirs.
+		CHECK(compositor.describe(scene, 9, 10).drop == Corners{4, 28, 12, 28});
+		CHECK(compositor.describe(scene, 9, 10).reach == Corners{28, 28, 28, 28});
+		CHECK(compositor.describe(scene, 10, 9).reach == Corners{4, 12, 28, 28});
+		// A slot one vertex tall is stretched to a row and a half.
+		CHECK(compositor.describe(scene, 5, 20).drop == Corners{12, 12, 0, 0});
+		// Under the stepped rim each depth is the mean of its column and the
+		// two beside it (20 and 12 unsmoothed here).
+		CHECK(compositor.describe(scene, 21, 26).drop[0] == 14);
+		CHECK(compositor.describe(scene, 21, 26).drop[1] == 18);
+		// Cell (x, y) spans the vertices x..x+1, so vertex v sits at pixel 32 v.
+		const auto luma = [&](int x, int y)
+		{
+			const auto pixel = reinterpret_cast<const std::uint32_t *>(
+				static_cast<const std::uint8_t *>(surface->pixels) + std::size_t(y) * surface->pitch)[x];
+			return int(((pixel >> 16) & 255) + ((pixel >> 8) & 255) + (pixel & 255)) / 3;
+		};
+		const auto mean = [&](int x0, int y0, int x1, int y1)
+		{
+			long total = 0;
+			for (int y = y0; y < y1; ++y)
+				for (int x = x0; x < x1; ++x)
+					total += luma(x, y);
+			return double(total) / ((x1 - x0) * (y1 - y0));
+		};
+		// The wide pit's rim lies half a tile above its top vertices (y = 112).
+		const double wallTop = mean(160, 122, 400, 132), wallFoot = mean(160, 146, 400, 154);
+		const double floor = mean(160, 230, 260, 250);
+		CAPTURE(wallTop); CAPTURE(wallFoot); CAPTURE(floor);
+		CHECK(wallTop > 30);
+		CHECK(wallTop > wallFoot + 8); // Lit at the top, falling into shade.
+		CHECK(wallFoot > floor + 4);
+		CHECK(floor < 8);              // The chasm's floor is black.
+		// The near rims (left, right, bottom) show no wall.
+		CHECK(mean(102, 230, 112, 250) < 12);
+		CHECK(mean(160, 448, 400, 458) < 12);
+		// The island (vertex 9,9: pixels 272..304 each way) has a wall beneath it
+		// as wide as itself, ending squarely.
+		const double under = mean(278, 312, 298, 322);
+		CAPTURE(under);
+		CHECK(under > 25);
+		CHECK(mean(230, 312, 250, 322) < 10);
+		CHECK(mean(326, 312, 346, 322) < 10);
+		// A slot one vertex tall (pixels 624..656 down) keeps a wall no taller
+		// than half of it and stays dark below: a slot, not a strip of rock.
+		const double slotWall = mean(160, 630, 320, 636), slotFloor = mean(160, 644, 320, 650);
+		CAPTURE(slotWall); CAPTURE(slotFloor);
+		CHECK(slotWall > slotFloor + 10);
+		CHECK(slotFloor < 16);
+		// Hole and chasm meet at x = 688: one pit, with no wall and no lip between.
+		double brightest = 0;
+		for (int x = 672; x < 704; ++x)
+			brightest = std::max(brightest, mean(x, 260, x + 1, 360));
+		CAPTURE(brightest);
+		CHECK(brightest < 40);
+		// The hole keeps its own floor where the chasm falls to black.
+		CHECK(mean(600, 260, 660, 360) > mean(720, 260, 780, 360) + 3);
+		// Neighbouring cells place the wall's foot alike: the columns either
+		// side of a cell edge differ no more than columns within a cell.
+		double across = 0, within = 0;
+		for (int y = 114; y < 160; ++y)
+			for (int edge = 160; edge < 400; edge += 32)
+			{
+				across += std::abs(luma(edge - 1, y) - luma(edge, y));
+				within += std::abs(luma(edge + 15, y) - luma(edge + 16, y));
+			}
+		CAPTURE(across); CAPTURE(within);
+		CHECK(across <= within * 1.5 + 100);
+		// Water beside the pit (its edge is at y = 464) is held in by a rim of
+		// the pit's rock, redder than it is blue, with no foam or beach.
+		const auto channel = [&](int x, int y, int shift)
+		{
+			const auto pixel = reinterpret_cast<const std::uint32_t *>(
+				static_cast<const std::uint8_t *>(surface->pixels) + std::size_t(y) * surface->pitch)[x];
+			return int(pixel >> shift & 255);
+		};
+		int rimRows = 0, brightestRim = 0;
+		for (int y = 456; y < 480; ++y)
+		{
+			int red = 0, blue = 0;
+			for (int x = 180; x < 240; ++x)
+			{
+				red += channel(x, y, 16);
+				blue += channel(x, y, 0);
+				brightestRim = std::max(brightestRim, luma(x, y));
+			}
+			rimRows += red > blue && red > 60 * 60;
+		}
+		CAPTURE(rimRows); CAPTURE(brightestRim);
+		CHECK(rimRows >= 3);
+		CHECK(rimRows <= 9);
+		CHECK(brightestRim < 170);
+		int waterRed = 0, waterBlue = 0;
+		for (int x = 180; x < 240; ++x)
+		{
+			waterRed += channel(x, 505, 16);
+			waterBlue += channel(x, 505, 0);
+		}
+		CHECK(waterBlue > waterRed + 60 * 40);
+		// Under the stepped rim the wall's foot is a straight line: it rises 16
+		// pixels a column, and no pixel column strays far from that line.
+		const auto foot = [&](int x)
+		{
+			int y = 30 * 32;
+			while (y > 20 * 32 && luma(x, y) < 14)
+				--y;
+			return y;
+		};
+		int low = 1 << 20, high = -(1 << 20);
+		for (int x = 19 * 32; x < 25 * 32; ++x)
+		{
+			const int offset = 2 * foot(x) + x; // Constant along a foot of slope one half.
+			low = std::min(low, offset);
+			high = std::max(high, offset);
+		}
+		CAPTURE(low); CAPTURE(high);
+		CHECK(foot(22 * 32) > 22 * 32);
+		CHECK(foot(22 * 32) < 28 * 32);
+		CHECK(high - low <= 20); // Ten pixels; a foot stepping with the rim strays 32.
+	}
 }

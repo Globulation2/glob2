@@ -455,6 +455,7 @@ class Compositor
 	void describeShoreCalm(const SceneMap&, Recipe &) const;
 	void describeStones(const SceneMap &, Recipe &) const;
 	void describeHalo(const SceneMap &, Recipe &) const;
+	void describeDrop(const SceneMap &, Recipe &) const;
 	std::shared_ptr<const StoneMaps> stoneMaps;
 	std::uint64_t instance = 0; // Distinguishes compositors in shared presentation caches.
     unsigned decorSlot(MaterialId) const;
