@@ -2756,20 +2756,28 @@ Globulation 2 का कर्सर दिखाएँ।
 बीच की खदान
 [Quarry size]
 खदान का आकार
-[Sand bars]
-रेत की पट्टियाँ
+[Quarry design]
+खदान की बनावट
+[Open pit]
+खुली खदान
+[Cutting]
+चट्टानी कटाव
+[Flooded pit]
+जलमग्न खदान
 [Woodland]
 वनभूमि
 [Central Quarry needs at least two colonies.]
 बीच की खदान के लिए कम से कम दो बस्तियाँ चाहिए।
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 झील इस नक्शे में नहीं समाती; छोटी झील या बड़ा नक्शा चुनें।
-[A sand bar did not reach the island.]
-रेत की एक पट्टी द्वीप तक नहीं पहुँची।
+[A crossing did not reach the island.]
+एक पारपथ द्वीप तक नहीं पहुँचा।
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 इस नक्शे में इतनी बस्तियों के लिए जगह नहीं है; बड़ा नक्शा या कम बस्तियाँ चुनें।
 [The island has no room for its quarry; use a bigger island.]
 द्वीप पर उसकी खदान के लिए जगह नहीं है; बड़ा द्वीप चुनें।
+[The island has no room for its garden; use a bigger island.]
+द्वीप पर बगीचे के लिए जगह नहीं है; बड़ा द्वीप चुनें।
 [Hidden Oasis]
 छिपा नखलिस्तान
 [Pond algae]

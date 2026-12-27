@@ -2778,20 +2778,28 @@ De puinwaaiers zijn te smal voor de thuisbases; gebruik een grotere kaart, meer 
 Centrale steengroeve
 [Quarry size]
 Grootte van de steengroeve
-[Sand bars]
-Zandbanken
+[Quarry design]
+Vorm van de steengroeve
+[Open pit]
+Open groeve
+[Cutting]
+Rotsdoorgang
+[Flooded pit]
+Ondergelopen groeve
 [Woodland]
 Bosland
 [Central Quarry needs at least two colonies.]
 Centrale steengroeve heeft minstens twee kolonies nodig.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Het meer past niet op deze kaart; gebruik een kleiner meer of een grotere kaart.
-[A sand bar did not reach the island.]
-Een zandbank heeft het eiland niet bereikt.
+[A crossing did not reach the island.]
+Een oversteek bereikte het eiland niet.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Deze kaart heeft geen ruimte voor zoveel kolonies; gebruik een grotere kaart of minder kolonies.
 [The island has no room for its quarry; use a bigger island.]
 Het eiland heeft geen ruimte voor zijn steengroeve; gebruik een groter eiland.
+[The island has no room for its garden; use a bigger island.]
+Het eiland heeft geen plaats voor zijn tuin; gebruik een groter eiland.
 [Hidden Oasis]
 Verborgen oase
 [Pond algae]

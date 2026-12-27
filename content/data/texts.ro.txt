@@ -2778,20 +2778,28 @@ Conurile aluviale sunt prea înguste pentru baze; folosiți o hartă mai mare, o
 Cariera centrală
 [Quarry size]
 Mărimea carierei
-[Sand bars]
-Bancuri de nisip
+[Quarry design]
+Forma carierei
+[Open pit]
+Carieră deschisă
+[Cutting]
+Tranșee
+[Flooded pit]
+Carieră inundată
 [Woodland]
 Pădure
 [Central Quarry needs at least two colonies.]
 Cariera centrală are nevoie de cel puțin două colonii.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Lacul nu încape pe această hartă; folosiți un lac mai mic sau o hartă mai mare.
-[A sand bar did not reach the island.]
-Un banc de nisip nu a ajuns la insulă.
+[A crossing did not reach the island.]
+O trecere nu a ajuns la insulă.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Această hartă nu are loc pentru atâtea colonii; folosiți o hartă mai mare sau mai puține colonii.
 [The island has no room for its quarry; use a bigger island.]
 Insula nu are loc pentru cariera sa; folosiți o insulă mai mare.
+[The island has no room for its garden; use a bigger island.]
+Insula nu are loc pentru grădină; folosiți o insulă mai mare.
 [Hidden Oasis]
 Oaza ascunsă
 [Pond algae]

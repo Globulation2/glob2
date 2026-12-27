@@ -2756,20 +2756,28 @@ HP ≤ 25/50/75 %
 సెంట్రల్ క్వారీ
 [Quarry size]
 క్వారీ పరిమాణం
-[Sand bars]
-ఇసుక దిబ్బలు
+[Quarry design]
+క్వారీ రూపం
+[Open pit]
+తెరిచిన క్వారీ
+[Cutting]
+రాతి కోత
+[Flooded pit]
+నీట మునిగిన క్వారీ
 [Woodland]
 అటవీప్రాంతం
 [Central Quarry needs at least two colonies.]
 సెంట్రల్ క్వారీకి కనీసం రెండు కాలనీలు అవసరం.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 ఈ సరస్సు ఈ పటంలో సరిపోవడం లేదు; చిన్న సరస్సును లేదా పెద్ద పటాన్ని ఉపయోగించండి.
-[A sand bar did not reach the island.]
-ఇసుక దిబ్బ ద్వీపాన్ని చేరలేదు.
+[A crossing did not reach the island.]
+ఒక దాటు మార్గం ద్వీపాన్ని చేరలేదు.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 ఈ మ్యాప్‌లో అన్ని కాలనీలకు స్థలం లేదు; పెద్ద మ్యాప్‌ను లేదా తక్కువ కాలనీలను ఉపయోగించండి.
 [The island has no room for its quarry; use a bigger island.]
 ఈ ద్వీపంలో క్వారీకి స్థలం లేదు; ఇంకా పెద్ద ద్వీపాన్ని ఉపయోగించండి.
+[The island has no room for its garden; use a bigger island.]
+ద్వీపంలో తోటకు చోటు లేదు; పెద్ద ద్వీపాన్ని ఉపయోగించండి.
 [Hidden Oasis]
 దాగి ఉన్న ఒయాసిస్
 [Pond algae]

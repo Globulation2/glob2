@@ -2778,20 +2778,28 @@ Die Schwemmfächer sind zu schmal für die Heimaten; verwenden Sie eine größer
 Zentraler Steinbruch
 [Quarry size]
 Steinbruchgröße
-[Sand bars]
-Sandbänke
+[Quarry design]
+Steinbruchform
+[Open pit]
+Offener Steinbruch
+[Cutting]
+Felseinschnitt
+[Flooded pit]
+Gefluteter Steinbruch
 [Woodland]
 Bewaldung
 [Central Quarry needs at least two colonies.]
 Zentraler Steinbruch benötigt mindestens zwei Kolonien.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Der See passt nicht auf diese Karte; verwenden Sie einen kleineren See oder eine größere Karte.
-[A sand bar did not reach the island.]
-Eine Sandbank hat die Insel nicht erreicht.
+[A crossing did not reach the island.]
+Ein Übergang hat die Insel nicht erreicht.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Auf dieser Karte ist kein Platz für so viele Kolonien; verwenden Sie eine größere Karte oder weniger Kolonien.
 [The island has no room for its quarry; use a bigger island.]
 Die Insel hat keinen Platz für ihren Steinbruch; verwenden Sie eine größere Insel.
+[The island has no room for its garden; use a bigger island.]
+Die Insel hat keinen Platz für ihren Garten; nimm eine größere Insel.
 [Hidden Oasis]
 Verborgene Oase
 [Pond algae]

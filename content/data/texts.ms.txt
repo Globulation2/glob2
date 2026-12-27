@@ -2780,20 +2780,28 @@ Bajada terlalu sempit untuk pangkalan; gunakan peta yang lebih besar, jarak banj
 Kuari Pusat
 [Quarry size]
 Saiz kuari
-[Sand bars]
-Beting pasir
+[Quarry design]
+Reka bentuk kuari
+[Open pit]
+Kuari terbuka
+[Cutting]
+Potongan batu
+[Flooded pit]
+Kuari ditenggelami air
 [Woodland]
 Hutan
 [Central Quarry needs at least two colonies.]
 Kuari Pusat memerlukan sekurang-kurangnya dua koloni.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Tasik ini tidak sesuai dengan peta ini; gunakan tasik yang lebih kecil atau peta yang lebih besar.
-[A sand bar did not reach the island.]
-Beting pasir tidak mencapai pulau itu.
+[A crossing did not reach the island.]
+Satu lintasan tidak sampai ke pulau.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Peta ini tidak mempunyai ruang untuk koloni sebanyak itu; gunakan peta yang lebih besar atau koloni yang lebih sedikit.
 [The island has no room for its quarry; use a bigger island.]
 Pulau ini tiada ruang untuk kuarinya; gunakanlah pulau yang lebih besar.
+[The island has no room for its garden; use a bigger island.]
+Pulau tiada ruang untuk kebunnya; gunakan pulau yang lebih besar.
 [Hidden Oasis]
 Oasis Tersembunyi
 [Pond algae]

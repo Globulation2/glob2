@@ -84,6 +84,14 @@ std::vector<int> cheapestWalk(const Torus &t, GridNeighbors neighbours,
 	return route;
 }
 
+/// A route a road can be laid along: a walk found on the grid (cheapestWalk) runs in straight legs a
+/// multiple of an eighth turn apart, so this takes its moving average over `window` tiles either side
+/// and bends that by up to `reach` tiles through two smooth noise fields (0 to 65535), both easing to
+/// nothing over the last eight tiles so the ends stay where they were. Consecutive tiles always touch.
+/// The bend can leave the ground the walk kept to: the caller checks each tile and falls back to `route`.
+std::vector<int> bendRoute(const Torus &, const std::vector<int> &route, const std::vector<int> &warpX,
+						   const std::vector<int> &warpY, double reach, int window = 3);
+
 /// The cheapest walk from any source tile to any goal tile, eight-connected on the torus:
 /// stepping onto a `costly` tile costs one, any other open tile nothing, and `blocked` tiles
 /// are impassable. Returns the tiles of the walk from the goal it reached back to its source, or

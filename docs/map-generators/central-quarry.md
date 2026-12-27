@@ -1,81 +1,98 @@
 # Central Quarry
 
-**Central Quarry** (`central-quarry`, numeric ID 56) is natural country of woods, meadows,
-lakes and winding streams, all draining to one lake in the middle of the map. In the lake stands an
-island, and on the island is the only stone in the world: a small grey outcrop every colony wants and
-only one can hold. There are no home plots and no symmetry; colonies start wherever the country lets
-them, all at about the same walk from the stone.
+**Central Quarry** (`central-quarry`, numeric ID 56) is granite highland: woods, meadows, bare tors,
+lakes and winding streams, all draining to one lake in the middle of the map. In the lake stands a hill
+worked hollow, a pit walled by its own cliffs, and at the foot of the wall is the only stone in the
+world. Every colony wants it. There are no home plots and no symmetry; colonies stand all round the
+lake, each with a paved road to the pit.
 
 ## How it plays
 
 - **Stone is the prize.** Stone never runs out and cannot be cleared, so the quarry is permanent and
-  its output is limited by how many workers can stand beside it. Every level-0 building costs no stone
-  (inns, hospitals, schools, pools, barracks, swarms, and towers themselves), so every colony grows.
-  But towers fire stone, and walls, racetracks, markets and every level-1 and level-2 upgrade cost it:
-  whoever holds the quarry arms its towers and upgrades its town.
-- **The isle is holdable.** It joins the shore only by sand bars, and every bar lands at one place on
-  the island, the landing, where the lake is narrowest. A couple of towers at the landing cover every
-  way in; towers on the shore opposite still reach it. Each bar's shore end is left clear for an inn.
-- **A holder can live there.** A small garden of wheat and wood, sealed by sand against the island's
-  far shore so its crops never spread, lets a holder build and feed a garrison on the isle.
-- **Swimming is the counter.** A level-0 pool costs no stone, and a swimmer can cross the lake anywhere.
-- **Every colony walks as far to the stone.** Starts are spread by walking distance within a narrow
-  band of equal walk to the isle (70 steps on 256×256 maps, more with many colonies or on 512), never
-  a short swim from it, on watered ground with a similar food yield.
+  its output is limited by how many workers can stand at its faces. Every level-0 building costs no
+  stone (inns, hospitals, schools, pools, barracks, swarms, and towers themselves), so every colony
+  grows. But towers fire stone, and walls, racetracks, markets and every level-1 and level-2 upgrade
+  cost it: whoever holds the quarry arms its towers and upgrades its town.
+- **The pit is a fortress with known doors.** Cliffs stop walkers, swimmers and shots. Each crossing
+  has one gate, and the low ridge beside a gate lets towers shoot over it, both ways.
+- **No crossing or gate can be walled shut.** A paved deck runs down the middle of a gravel bank. The deck
+  is quick and can be built on; the gravel is slow and cannot, so there is always a way past.
+- **Swimming is the counter.** A level-0 pool costs no stone, and the one slipway, in the widest
+  stretch of wall, lets swimmers in where a holder can watch for them.
+- **A holder can live there.** The floor is bare, open building ground with one plot of wheat and wood
+  at the wall's foot, held in by the barren floor.
+- **The haul is even.** Colonies start within a narrow band of equal walk to the pit, one to each
+  sector round the lake. Roads double a unit's speed and nearly halve the haul.
+
+The pit comes in three designs with the same stone and the same doors:
+
+| Design | What differs |
+| --- | --- |
+| Open pit | A broad floor inside a ring of cliff: the most room to build. |
+| Cutting | The hill keeps its rock; the road runs through a slot to a yard in the middle. |
+| Flooded pit | A pool in the floor joined to the lake: swimmers surface in the middle, and the road rings it. |
+
+Small islands (128-wide maps, or the smallest sizes) always get the open pit.
+
+## What the terrain does
+
+| Ground | Where | Rule used |
+| --- | --- | --- |
+| Granite tors (Obstacles) | The pit's wall | Nothing passes or shoots through |
+| Ridge rock (Ridges) | The wall beside each gate; tors in the country | Nothing passes, towers shoot over |
+| Road (Paths) | Haul roads, crossing decks, roads in the pit | Twice the speed, open to building |
+| Scree (Rough) | Crossing banks, gates, fords, skirts of tors, spoil, the slipway | Slow, no building |
+| Shale (Barren) | The pit's floor, dry heath | Building, but nothing grows |
+| Moss (Fertile) | The pit's garden, stream meadows | Crops grow, and it waters itself |
+
+Heath stays 22 tiles from water, because barren ground there would stop crops regrowing nearby. There
+is no sand on the map.
 
 ## How it is built
 
-`src/map/generator/generators/CentralQuarryGenerator.cpp`; the header comment and the comments on the
-constants record why each choice was made, round by round of review.
+`src/map/generator/generators/CentralQuarryGenerator.cpp`; the comments on the constants record why
+each value was chosen.
 
 | Stage | What happens |
 | --- | --- |
-| Lake and isle | A rough, stretched lake at the map's middle (radius the lake-size control in tiles, larger on bigger maps, capped on 128), and a rough island drifted along the lake's long axis with a moat at least five corners wide. |
-| Bars | The landing is the direction with the shortest crossing from the island's rim to the shore. Every bar starts within a few tiles of it and fans out to shore ends spread either side, a shoal wide at both shores and narrow in the middle with sand islets; a bar that would hug the shore is drawn again closer to the landing. |
-| Garden | An oval plot against the island's shore opposite the landing, sealed by a swaying line of sand corners that the shore's beach closes. |
-| Streams | One to three streams from the country into the lake along smooth curves through swayed waypoints, widening towards the mouth, with sand fords at uneven spacing; they keep clear of the bars and of one another. |
-| Country | Woodland where a noise field biased towards the map's edges is highest (none beside streams), open farmland elsewhere, rough lakes of varied size kept off the prize lake and the streams. |
-| Sites | Candidates are roomy grass with a walk to the isle within a band of a target, a straight-line distance at least 80% of it, and preferably watered ground whose 48-step yield is between the 70th and 90th percentile. Sites are spread by walking distance and dealt to colonies. |
-| Ponds and territories | Each colony's ground is what it walks to first from its site; a start that is still dry gets one rough pond, kept off every route from the site to the isle. |
-| Resources | Biome kits without stone; field edges frayed and bounded by distance from water (never within 20 tiles of a home); an open common round the lake; algae; starter kits facing the nearest water, topped up if crowded. |
-| Quarry | A compact outcrop grown in the largest piece of island ground inset from the shore and clear of the garden. |
-| Routes | A trail from every colony to the isle (re-cut with less bend, then straight, if it wanders), routes between colonies, the crop guarantee, and removal of one-tile crop slivers; the kits, the garden and the quarry are never cleared. |
+| Lake and island | A rough, stretched lake at the map's middle and a rough island in it, with a moat at least six corners wide. |
+| Crossings | Evenly spaced round the island give or take a few degrees, turned to where the longest is shortest. |
+| Pit | The wall, gates, shoulders and slipway; the roads inside; the garden; then the stone in two to four faces along the wall's foot; last, spoil. An island crowded by its crossings or stone is squeezed (thinner wall, narrower gates), then falls back to the open pit. |
+| Streams and lakes | One to three streams into the lake, forded with gravel, and rough country lakes kept off it. |
+| Highland | Tors on high ground along one grain, scree round them, heath where it is dry, meadow along streams. |
+| Sites | Roomy grass within the band of equal walk, one site to a sector (`WalkBandRequest::sectorLean`), choosing the site whose food is nearest a common target. Dry starts get a pond. |
+| Roads | From each dooryard to the crossing reached cheapest, joining roads already laid, bent by `bendRoute`. |
+| Look | `paintClimate` paints the highland climate over the finished rules. |
+| Resources | Biome kits without stone; field edges frayed and kept near water; algae; starter kits facing water; trails to the roads; routes between colonies; the crop guarantee. |
 
 ## Controls
 
-Effects measured over 6 seeds at 256×256 with 4 colonies (low / default / high), 168 maps.
+Means over 6 seeds at 256×256 with 4 colonies (low / default / high).
 
 | Control | Range (default) | Effect |
 | --- | --- | --- |
-| Lake size | 14–30 (24) | The prize lake's radius in tiles (×1.5 on 512 maps, capped on 128): water 4.1% / 6.2% / 7.6%, island 174 / 438 / 613 tiles. |
-| Island size | 30–60 (45) | The island as a share of the lake: 184 / 438 / 802 tiles; a bigger island narrows the landing crossing (9.4 / 6.2 / 4.6 steps). |
+| Lake size | 22–34 (28) | The lake's radius in tiles (larger on 512 maps, capped on 128): pit 334 / 469 / 728 tiles. |
+| Island size | 45–75 (60) | The island as a share of the lake: pit 320 / 469 / 785 tiles. |
 | Quarry size | 4–16 (9) | Stone tiles, exactly: the only stone on the map. |
-| Sand bars | 1–4 (2) | Bars from the landing, fanned to the shore. |
-| Woodland | 0–80 (40) | Wood 4.7% / 11.6% / 19.4%, 4×4 building sites 40.1k / 34.7k / 29.0k. |
-| Wheat amount | 0–300% (100) | Wheat 0.3% / 6.2% / 14.3%; starter kits and the island garden are guaranteed. |
-| Wood amount | 0–300% (100) | Wood 0.1% / 11.6% / 24.3%. |
+| Crossings | 1–4 (2) | Crossings, each with its own gate. More of them make a pit harder to hold. |
+| Quarry design | Random, Open pit, Cutting, Flooded pit | See above: 519 / 414 / 437 pit tiles. |
+| Paved roads | on / off (on) | Mean haul 44.5 against 78.1 tiles of ordinary ground. |
+| Woodland | 0–80 (40) | Wood 2.7k / 6.3k / 9.9k tiles, 4×4 building sites 37.8k / 33.6k / 29.4k. |
+| Wheat amount | 0–300% (100) | Wheat 0.2k / 3.5k / 7.7k tiles; starter kits and the pit's garden are guaranteed. |
+| Wood amount | 0–300% (100) | Wood 0.1k / 6.3k / 12.9k tiles. |
 | Algae, fruit amount | 0–300% (100) | Linear. |
 
-There is no stone amount: the quarry is the only stone, and `validateWorld` refuses any stone off the isle.
+The crossings' control keeps the id `sand-bars`. There is no stone amount: `validateWorld` refuses any
+stone away from the quarry's faces.
 
 ## Limits
 
-- **Holdability is untested by AIs.** No AI garrisons the landing; whether a person can hold it with a
-  couple of towers, whether swimming is a fair counter and whether the holder's lead feels earned need
-  a human playtest.
-- **Maxima never mines the quarry.** It counts stone only within 20 tiles of its own buildings
-  (`environment.local_territory_radius` in `content/data/maxima/base.strategy`).
-- **Nicowar starves more than Cabino** (up to 80 starvation deaths in a 30,000-tick game) while its
-  weak colonies lose the fight for the isle.
-- **The ring of equal walk is offset towards the landing**, so colonies can bunch on one side of the
-  lake, most visibly on 512×512 with eight colonies.
-- **Crowded shapes are refused**: twelve colonies on maps 128 tiles wide, some counts of six to eight on
-  128×128 and 128×512, and occasionally twelve on 512×256 ("This map has no room for that many
-  colonies").
-
-## Playtest limitations
-
-A reachable central stone supply does not imply every AI discovers or uses it. Verify stone delivery and military contact during play rather than accepting a path metric alone.
+- **Holding it is untested by AIs.** AIs mine the quarry and some build towers, but none garrisons the
+  gates. Whether a person can hold two gates and a slipway needs a human playtest.
+- **Hauls are even, not equal.** The longest is about 1.15 times the shortest with four colonies and
+  1.3 times with eight or twelve; more than 2.25 times is refused.
+- **A single crossing is tight on 128-wide maps**: with six or more colonies, a few seeds are refused
+  ("This map has no room for that many colonies").
 
 ## Verification
 

@@ -2778,20 +2778,28 @@ Globulation 2 커서를 표시합니다.
 중앙 채석장
 [Quarry size]
 채석장 크기
-[Sand bars]
-모래톱
+[Quarry design]
+채석장 형태
+[Open pit]
+노천 채석장
+[Cutting]
+바위 절개지
+[Flooded pit]
+물에 잠긴 채석장
 [Woodland]
 삼림
 [Central Quarry needs at least two colonies.]
 중앙 채석장에는 식민지가 최소 두 개 필요합니다.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 호수가 이 지도에 들어가지 않습니다. 더 작은 호수나 더 큰 지도를 사용하세요.
-[A sand bar did not reach the island.]
-모래톱이 섬까지 닿지 않았습니다.
+[A crossing did not reach the island.]
+통로가 섬에 닿지 않았습니다.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 이 지도에는 그만큼의 식민지를 둘 공간이 없습니다. 더 큰 지도를 사용하거나 식민지 수를 줄이세요.
 [The island has no room for its quarry; use a bigger island.]
 섬에 채석장을 둘 공간이 없습니다. 더 큰 섬을 사용하세요.
+[The island has no room for its garden; use a bigger island.]
+섬에 밭을 둘 자리가 없습니다. 더 큰 섬을 사용하세요.
 [Hidden Oasis]
 숨겨진 오아시스
 [Pond algae]

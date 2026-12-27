@@ -2778,20 +2778,28 @@ Svämkäglorna är för smala för hemmen; använd en större karta, större avs
 Centralt stenbrott
 [Quarry size]
 Stenbrottets storlek
-[Sand bars]
-Sandrevlar
+[Quarry design]
+Stenbrottets form
+[Open pit]
+Öppet stenbrott
+[Cutting]
+Bergskärning
+[Flooded pit]
+Översvämmat stenbrott
 [Woodland]
 Skogsmark
 [Central Quarry needs at least two colonies.]
 Centralt stenbrott kräver minst två kolonier.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Sjön får inte plats på den här kartan; använd en mindre sjö eller en större karta.
-[A sand bar did not reach the island.]
-En sandrevel nådde inte fram till ön.
+[A crossing did not reach the island.]
+En övergång nådde inte ön.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Den här kartan har inte plats för så många kolonier; använd en större karta eller färre kolonier.
 [The island has no room for its quarry; use a bigger island.]
 Ön har inte plats för sitt stenbrott; använd en större ö.
+[The island has no room for its garden; use a bigger island.]
+Ön har inte plats för sin trädgård; använd en större ö.
 [Hidden Oasis]
 Dold oas
 [Pond algae]

@@ -2778,20 +2778,28 @@ Stoki ze stożkami napływowymi są zbyt wąskie dla baz; użyj większej mapy, 
 Centralny kamieniołom
 [Quarry size]
 Wielkość kamieniołomu
-[Sand bars]
-Mielizny
+[Quarry design]
+Kształt kamieniołomu
+[Open pit]
+Otwarty kamieniołom
+[Cutting]
+Przekop
+[Flooded pit]
+Zalany kamieniołom
 [Woodland]
 Lasy
 [Central Quarry needs at least two colonies.]
 Centralny kamieniołom wymaga co najmniej dwóch kolonii.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Jezioro nie mieści się na tej mapie; użyj mniejszego jeziora lub większej mapy.
-[A sand bar did not reach the island.]
-Mielizna nie dotarła do wyspy.
+[A crossing did not reach the island.]
+Jedno z przejść nie dotarło do wyspy.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Na tej mapie nie ma miejsca na tyle kolonii; użyj większej mapy lub mniejszej liczby kolonii.
 [The island has no room for its quarry; use a bigger island.]
 Na wyspie nie ma miejsca na kamieniołom; użyj większej wyspy.
+[The island has no room for its garden; use a bigger island.]
+Na wyspie nie ma miejsca na ogród; użyj większej wyspy.
 [Hidden Oasis]
 Ukryta oaza
 [Pond algae]

@@ -2778,20 +2778,28 @@ Os leques aluviais são demasiado estreitos para as bases; use um mapa maior, um
 Pedreira central
 [Quarry size]
 Tamanho da pedreira
-[Sand bars]
-Bancos de areia
+[Quarry design]
+Desenho da pedreira
+[Open pit]
+Pedreira aberta
+[Cutting]
+Corte na rocha
+[Flooded pit]
+Pedreira inundada
 [Woodland]
 Bosque
 [Central Quarry needs at least two colonies.]
 Pedreira central precisa de pelo menos duas colónias.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 O lago não cabe neste mapa; use um lago mais pequeno ou um mapa maior.
-[A sand bar did not reach the island.]
-Um banco de areia não chegou à ilha.
+[A crossing did not reach the island.]
+Uma travessia não chegou à ilha.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Este mapa não tem espaço para tantas colónias; use um mapa maior ou menos colónias.
 [The island has no room for its quarry; use a bigger island.]
 A ilha não tem espaço para a sua pedreira; use uma ilha maior.
+[The island has no room for its garden; use a bigger island.]
+A ilha não tem espaço para a horta; use uma ilha maior.
 [Hidden Oasis]
 Oásis oculto
 [Pond algae]

@@ -2778,20 +2778,28 @@ Viuhkarinteet ovat liian kapeita kotialueille; käytä suurempaa karttaa, suurem
 Keskuslouhos
 [Quarry size]
 Louhoksen koko
-[Sand bars]
-Hiekkasärkät
+[Quarry design]
+Louhoksen muoto
+[Open pit]
+Avolouhos
+[Cutting]
+Kallioleikkaus
+[Flooded pit]
+Tulvinut louhos
 [Woodland]
 Metsämaa
 [Central Quarry needs at least two colonies.]
 Keskuslouhos tarvitsee vähintään kaksi siirtokuntaa.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Järvi ei mahdu tälle kartalle; käytä pienempää järveä tai suurempaa karttaa.
-[A sand bar did not reach the island.]
-Hiekkasärkkä ei ulottunut saareen.
+[A crossing did not reach the island.]
+Ylityspaikka ei yltänyt saareen.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Tällä kartalla ei ole tilaa näin monelle siirtokunnalle; käytä suurempaa karttaa tai vähemmän siirtokuntia.
 [The island has no room for its quarry; use a bigger island.]
 Saarella ei ole tilaa louhokselle; käytä suurempaa saarta.
+[The island has no room for its garden; use a bigger island.]
+Saarella ei ole tilaa puutarhalle; käytä suurempaa saarta.
 [Hidden Oasis]
 Kätketty keidas
 [Pond algae]

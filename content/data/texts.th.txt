@@ -2756,20 +2756,28 @@ HP ≤25/50/75%
 เหมือง​หิน​กลาง
 [Quarry size]
 ขนาด​เหมือง​หิน
-[Sand bars]
-สันดอน​ทราย
+[Quarry design]
+รูปแบบ​เหมือง​หิน
+[Open pit]
+เหมือง​เปิด
+[Cutting]
+ช่อง​ตัด​หิน
+[Flooded pit]
+เหมือง​น้ำท่วม
 [Woodland]
 ป่าไม้
 [Central Quarry needs at least two colonies.]
 เหมือง​หิน​กลาง​ต้องการ​อาณานิคม​อย่าง​น้อย​สอง​แห่ง
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 ทะเลสาบ​ใหญ่​เกิน​แผนที่ ให้​ลด​ขนาด​ทะเลสาบ​หรือ​ใช้​แผนที่​ใหญ่​ขึ้น
-[A sand bar did not reach the island.]
-สันดอน​ทราย​ไม่​ได้​ทอด​ยาว​ไป​ถึง​เกาะ
+[A crossing did not reach the island.]
+ทาง​ข้าม​ไป​ไม่​ถึง​เกาะ
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 แผนที่​นี้​ไม่​มี​พื้นที่​เพียงพอ​สำหรับ​อาณานิคม​จำนวนมาก โปรด​ใช้​แผนที่​ที่​ใหญ่​กว่า​หรือ​ลด​จำนวน​อาณานิคม​ลง
 [The island has no room for its quarry; use a bigger island.]
 เกาะ​นี้​ไม่​มี​พื้นที่​เพียงพอ​สำหรับ​เหมือง​หิน ควร​ใช้​เกาะ​ที่​ใหญ่​กว่า​นี้
+[The island has no room for its garden; use a bigger island.]
+เกาะ​ไม่​มี​ที่​สำหรับ​สวน ใช้​เกาะ​ที่​ใหญ่​กว่า​นี้
 [Hidden Oasis]
 โอเอซิส​ที่​ซ่อนเร้น
 [Pond algae]

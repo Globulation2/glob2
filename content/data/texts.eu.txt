@@ -2778,20 +2778,28 @@ Konoen maldak estuegiak dira etxeentzat; erabili mapa handiagoa, mendilerroen ar
 Erdiko harrobia
 [Quarry size]
 Harrobiaren tamaina
-[Sand bars]
-Hondar-bankuak
+[Quarry design]
+Harrobiaren diseinua
+[Open pit]
+Harrobi irekia
+[Cutting]
+Lubakia
+[Flooded pit]
+Harrobi urperatua
 [Woodland]
 Basoa
 [Central Quarry needs at least two colonies.]
 Erdiko harrobiak gutxienez bi kolonia behar ditu.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Aintzira ez da mapa honetan sartzen; erabili aintzira txikiagoa edo mapa handiagoa.
-[A sand bar did not reach the island.]
-Hondar-banku bat ez da uhartera iritsi.
+[A crossing did not reach the island.]
+Pasabide bat ez da uhartera iritsi.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Mapa honetan ez dago leku nahikorik hainbeste koloniarentzat; erabili mapa handiagoa edo kolonia gutxiago.
 [The island has no room for its quarry; use a bigger island.]
 Uhartean ez dago lekurik harrobiarentzat; erabili uharte handiagoa.
+[The island has no room for its garden; use a bigger island.]
+Uharteak ez du lekurik baratzerako; erabili uharte handiago bat.
 [Hidden Oasis]
 Ezkutuko oasia
 [Pond algae]

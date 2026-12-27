@@ -841,49 +841,10 @@ Layout designAfresh(const GenerationRequest &r, GenerationContext &c)
 			// A stub of a few tiles is no road.
 			if (route.size() < 10)
 				return;
-			// The walk steps by tiles and so runs in straight octile legs. Lay the road along its
-			// moving average instead, wherever that still lies on ground a road may take; a road
-			// that would leave such ground keeps the walk as found.
-			const int ox = t.remainderX(route[0]), oy = route[0] / t.w;
-			std::vector<std::pair<double, double>> walk;
-			for (int i : route)
-				walk.emplace_back(ox + t.offsetX(ox, t.remainderX(i)), oy + t.offsetY(oy, i / t.w));
-			// Then bend it through the warp that bends the shores, pinned at both ends: a walk on
-			// a grid turns only by eighths, and a road should not.
-			std::vector<std::pair<double, double>> bent;
-			const int count = int(walk.size()), window = 3;
-			for (int k = 0; k < count; ++k)
-			{
-				double sx = 0, sy = 0;
-				int taken = 0;
-				for (int j = std::max(0, k - window); j <= std::min(count - 1, k + window); ++j, ++taken)
-				{
-					sx += walk[j].first;
-					sy += walk[j].second;
-				}
-				const double weight = std::min({1., k / 8., (count - 1 - k) / 8.});
-				const double px = walk[k].first + (sx / taken - walk[k].first) * weight,
-							 py = walk[k].second + (sy / taken - walk[k].second) * weight;
-				const int at = t.at(int(std::lround(px)), int(std::lround(py)));
-				bent.emplace_back(px + (warpX[at] - 32768) / 32768. * 6 * weight,
-								  py + (warpY[at] - 32768) / 32768. * 6 * weight);
-			}
-			std::vector<int> smooth;
-			for (int k = 0; k < count; ++k)
-			{
-				// Join each point to the next, so the bend never leaves a gap.
-				const double ax = bent[k].first, ay = bent[k].second;
-				const double bx = bent[std::min(count - 1, k + 1)].first,
-							 by = bent[std::min(count - 1, k + 1)].second;
-				const int steps = std::max(1, int(std::ceil(std::max(std::abs(bx - ax), std::abs(by - ay)))));
-				for (int j = 0; j < steps; ++j)
-				{
-					const int i = t.at(int(std::lround(ax + (bx - ax) * j / steps)),
-									   int(std::lround(ay + (by - ay) * j / steps)));
-					if (smooth.empty() || smooth.back() != i)
-						smooth.push_back(i);
-				}
-			}
+			// The walk runs in straight octile legs: lay the road along its bent moving average
+			// instead (bendRoute), wherever that still lies on ground a road may take; a road that
+			// would leave such ground keeps the walk as found.
+			const std::vector<int> smooth = bendRoute(t, route, warpX, warpY, 6);
 			bool sound = true;
 			for (size_t k = 0; k < smooth.size() && sound; ++k)
 			{

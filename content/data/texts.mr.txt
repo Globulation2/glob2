@@ -2756,20 +2756,28 @@ HP ≤25/50/75%
 मध्यवर्ती खाण
 [Quarry size]
 खाणीचा आकार
-[Sand bars]
-वाळूचे पट्टे
+[Quarry design]
+खाणीची रचना
+[Open pit]
+उघडी खाण
+[Cutting]
+खडकातील खिंड
+[Flooded pit]
+जलमय खाण
 [Woodland]
 वनप्रदेश
 [Central Quarry needs at least two colonies.]
 मध्यवर्ती खाणीला किमान दोन वसाहतींची आवश्यकता आहे.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 हे सरोवर या नकाशात बसत नाही; लहान सरोवर किंवा मोठा नकाशा वापरा.
-[A sand bar did not reach the island.]
-वाळूचा पट्टा बेटापर्यंत पोहोचला नाही.
+[A crossing did not reach the island.]
+एक मार्ग बेटापर्यंत पोहोचला नाही.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 या नकाशावर तेवढ्या वसाहतींसाठी जागा नाही; मोठा नकाशा वापरा किंवा कमी वसाहती ठेवा.
 [The island has no room for its quarry; use a bigger island.]
 बेटावर त्याच्या खाणीसाठी जागा नाही; मोठे बेट वापरा.
+[The island has no room for its garden; use a bigger island.]
+बेटावर बागेसाठी जागा नाही; मोठे बेट वापरा.
 [Hidden Oasis]
 लपलेले मरूद्यान
 [Pond algae]

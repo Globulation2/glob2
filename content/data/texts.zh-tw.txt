@@ -2778,20 +2778,28 @@ Emoji
 中央採石場
 [Quarry size]
 採石場大小
-[Sand bars]
-沙洲
+[Quarry design]
+採石場樣式
+[Open pit]
+露天採石場
+[Cutting]
+岩石通道
+[Flooded pit]
+積水採石場
 [Woodland]
 林地
 [Central Quarry needs at least two colonies.]
 中央採石場至少需要兩個殖民地。
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 湖泊放不進這張地圖；請使用更小的湖泊或更大的地圖。
-[A sand bar did not reach the island.]
-有一條沙洲沒有連到島上。
+[A crossing did not reach the island.]
+有一條通道未能到達島嶼。
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 這張地圖容納不下這麼多殖民地；請使用更大的地圖或減少殖民地數量。
 [The island has no room for its quarry; use a bigger island.]
 島上沒有放置採石場的空間；請使用更大的島嶼。
+[The island has no room for its garden; use a bigger island.]
+島上沒有空間容納園地；請使用更大的島嶼。
 [Hidden Oasis]
 隱秘綠洲
 [Pond algae]

@@ -1417,6 +1417,52 @@ TEST_SUITE("MapGeneratorDefaults")
 			CHECK(definition.validateWorld(world, probe).find("does not reach its pinch") != std::string::npos);
 		}
 	}
+	TEST_CASE("Central Quarry walls its stone in behind gates and a slipway")
+	{
+		DefaultsFixture fixture;
+		MapGeneratorDefaultsTest::globalsInit();
+		const auto &registry = GeneratorRegistry::builtins();
+		const auto &definition = registry.at(registry.idOf("central-quarry"));
+		for (int design : {1, 2, 3})
+		{
+			D request;
+			request.setMethodDefaults(definition.legacyId);
+			request.seed = 7;
+			request.wDec = request.hDec = 8;
+			request.nbTeams = 4;
+			request.options["quarry-design"] = design;
+			request.options["quarry-size"] = 12;
+			request.options["wheat-amount"] = request.options["wood-amount"] = 0;
+			request.options["haul-roads"] = design != 2;
+			Game world(nullptr);
+			const auto result = GenerationService().generate(world, request);
+			REQUIRE_MESSAGE(bool(result), result.diagnostic());
+			int stone = 0, cliffs = 0, ridges = 0, sand = 0, countryRoad = 0;
+			for (int y = 0; y < world.map.getH(); ++y)
+				for (int x = 0; x < world.map.getW(); ++x)
+				{
+					const auto terrain = world.map.vertexTerrainAt(x, y);
+					stone += world.map.getResource(x, y).type == STONE;
+					cliffs += terrain == GRANITE_TORS;
+					ridges += terrain == RIDGE_ROCK;
+					sand += terrain == SAND;
+					countryRoad += terrain == TRAIL && std::hypot(x - 128, y - 128) > 60;
+				}
+			CHECK(stone == 12);
+			CHECK(cliffs > 0);
+			CHECK(ridges > 0);
+			CHECK(sand == 0);
+			CHECK((countryRoad > 0) == (design != 2));
+
+			// A breach in the cliff is a way in for swimmers that no gate covers.
+			for (int y = 0; y < world.map.getH(); ++y)
+				for (int x = 0; x < world.map.getW(); ++x)
+					if (world.map.vertexTerrainAt(x, y) == GRANITE_TORS)
+						world.map.setVertexTerrain(x, y, SCREE);
+			GenerationContext probe(request);
+			CHECK(definition.validateWorld(world, probe).find("past its wall") != std::string::npos);
+		}
+	}
 	TEST_CASE("Shattered Coast stocks expansion clumps with resource controls")
 	{
 		DefaultsFixture fixture;

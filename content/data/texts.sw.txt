@@ -2756,20 +2756,28 @@ Tambarare za mashapo chini ya milima ni nyembamba mno kwa makazi; tumia ramani k
 Machimbo ya kati
 [Quarry size]
 Ukubwa wa machimbo
-[Sand bars]
-Mafungu ya mchanga
+[Quarry design]
+Muundo wa machimbo
+[Open pit]
+Machimbo ya wazi
+[Cutting]
+Mkato wa mwamba
+[Flooded pit]
+Machimbo yaliyofurika
 [Woodland]
 Msitu
 [Central Quarry needs at least two colonies.]
 Machimbo ya kati yanahitaji angalau makazi mawili.
 [The lake does not fit this map; use a smaller lake or a bigger map.]
 Ziwa halitoshei katika ramani hii; tumia ziwa dogo au ramani kubwa zaidi.
-[A sand bar did not reach the island.]
-Fungu la mchanga halikufikia kisiwa.
+[A crossing did not reach the island.]
+Kivuko hakikufika kisiwani.
 [This map has no room for that many colonies; use a bigger map or fewer colonies.]
 Ramani hii haina nafasi ya makazi haya mengi; tumia ramani kubwa au makazi machache zaidi.
 [The island has no room for its quarry; use a bigger island.]
 Kisiwa hakina nafasi ya machimbo yake; tumia kisiwa kikubwa zaidi.
+[The island has no room for its garden; use a bigger island.]
+Kisiwa hakina nafasi ya bustani; tumia kisiwa kikubwa zaidi.
 [Hidden Oasis]
 Chemchemi iliyofichwa
 [Pond algae]

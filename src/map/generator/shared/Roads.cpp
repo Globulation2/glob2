@@ -95,6 +95,52 @@ std::vector<int> reserveSandRoute(TerrainSketch &sketch, const Torus &t,
 	return path;
 }
 
+std::vector<int> bendRoute(const Torus &t, const std::vector<int> &route, const std::vector<int> &warpX,
+						   const std::vector<int> &warpY, double reach, int window)
+{
+	if (route.empty())
+		return {};
+	const int ox = t.remainderX(route[0]), oy = route[0] / t.w;
+	std::vector<std::pair<double, double>> walk;
+	for (int i : route)
+		walk.emplace_back(ox + t.offsetX(ox, t.remainderX(i)), oy + t.offsetY(oy, i / t.w));
+	std::vector<std::pair<double, double>> bent;
+	const int count = int(walk.size());
+	for (int k = 0; k < count; ++k)
+	{
+		double sx = 0, sy = 0;
+		int taken = 0;
+		for (int j = std::max(0, k - window); j <= std::min(count - 1, k + window); ++j, ++taken)
+		{
+			sx += walk[j].first;
+			sy += walk[j].second;
+		}
+		const double weight = std::min({1., k / 8., (count - 1 - k) / 8.});
+		const double px = walk[k].first + (sx / taken - walk[k].first) * weight,
+					 py = walk[k].second + (sy / taken - walk[k].second) * weight;
+		const int at = t.at(int(std::lround(px)), int(std::lround(py)));
+		bent.emplace_back(px + (warpX.at(at) - 32768) / 32768. * reach * weight,
+						  py + (warpY.at(at) - 32768) / 32768. * reach * weight);
+	}
+	std::vector<int> smooth;
+	for (int k = 0; k < count; ++k)
+	{
+		// Join each point to the next, so the bend never leaves a gap.
+		const double ax = bent[k].first, ay = bent[k].second;
+		const double bx = bent[std::min(count - 1, k + 1)].first,
+					 by = bent[std::min(count - 1, k + 1)].second;
+		const int steps = std::max(1, int(std::ceil(std::max(std::abs(bx - ax), std::abs(by - ay)))));
+		for (int j = 0; j < steps; ++j)
+		{
+			const int i = t.at(int(std::lround(ax + (bx - ax) * j / steps)),
+							   int(std::lround(ay + (by - ay) * j / steps)));
+			if (smooth.empty() || smooth.back() != i)
+				smooth.push_back(i);
+		}
+	}
+	return smooth;
+}
+
 std::vector<int> cheapestRoute(const Torus &t, const std::vector<int> &sources,
 							   const std::vector<unsigned char> &goal,
 							   const std::vector<unsigned char> &blocked,
