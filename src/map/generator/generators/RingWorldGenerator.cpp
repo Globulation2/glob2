@@ -1639,9 +1639,9 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 					  /*wood=*/int(scaledCount(12, options.wood)),
 					  /*stone=*/int(scaledCount(10, options.stone)), /*algae=*/0,
 					  /*fruit=*/int(scaledCount(3, options.fruit))});
-	// Algae 2 to 5 tiles off the shore, one clump per 90 tiles of that band: beside the beaches it
+	// Algae 2 to 5 tiles off the shore, one clump per 170 tiles of that band: beside the beaches it
 	// needs in order to regrow.
-	seedAlgae(map, context, t, "resources", options.algae, AlgaeBand::shallows(2, 5));
+	seedAlgae(map, context, t, "resources", options.algae, AlgaeBand::shallows(2, 5, 170));
 	// The ground before every quarry face stays open.
 	{
 		const std::vector<unsigned char> front = dilate(t, features.quarry, kTorOpen);
@@ -1903,7 +1903,7 @@ GeneratorDefinition ringWorldDefinition()
 	return {"ring-world",
 			16,
 			"Ring world",
-			6, // 6: one look per role
+			7, // 7: about 25 algae tiles a colony
 			false,
 			// Belt width is the share of the map's breadth the belt covers on average; lake density
 			// is lakes per 4096 tiles of belt; resource islands are counted per 128x128 of map.

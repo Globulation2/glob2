@@ -356,7 +356,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 				seed >= 0)
 				placeResourceClump(map, context, MapGeneratorPoint(t.remainderX(seed), seed / t.w),
 								   CHERRY + int(context.bounded("polder-fruit", 3)), 1);
-	seedAlgae(map, context, t, "polder-algae", o.algae, AlgaeBand::anyWater(60));
+	seedAlgae(map, context, t, "polder-algae", o.algae, AlgaeBand::anyWater(420));
 	clearFarmPlots(map, t, {L.farm});
 	secureStartingCrops(game, context, t);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit});
@@ -394,7 +394,7 @@ GeneratorDefinition polderDefinition()
 		"polder",
 		30,
 		"Polder",
-		8, // 7: expanded ground (dirt-track dykes, gravel village rings) is the default
+		9, // 9: about 25 algae tiles a colony
 		false,
 		// A dyke every 24 tiles is a lane every one and a half rows' walk; villages of radius 14
 		// hold a swarm, its kit and a few more buildings and no more (11 before the first play, and

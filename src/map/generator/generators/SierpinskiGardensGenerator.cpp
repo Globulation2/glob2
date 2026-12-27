@@ -534,10 +534,11 @@ struct GardenMap
 									 : type == ALGA  ? 3
 													 : 4];
 				int chance = starter ? (type == STONE ? 100 : 55 + amount / 6)
-									 : (type == ALGA ? amount / 12 : amount / 3);
+									 : (type == ALGA ? amount * 23 / 100 : amount / 3);
 				if (!starter && type >= CHERRY && type <= CHERRY + 2 && beds[i] != -1)
 					chance = amount;
-				if (int(context.bounded("garden-stock", 100)) >= chance)
+				// Algae is sparse enough to need a chance in thousandths; everything else is a percentage.
+				if (int(context.bounded("garden-stock", type == ALGA ? 1000 : 100)) >= chance)
 					continue;
 				for (int u : {x, t.w - 1 - x})
 					for (int v : {y, t.h - 1 - y})
@@ -668,7 +669,7 @@ GeneratorDefinition sierpinskiGardensDefinition()
 	return {"sierpinski-gardens",
 			49,
 			"Sierpiński Gardens",
-			11,
+			12, // 12: about 25 algae tiles a colony
 			false,
 			controls,
 			generate,

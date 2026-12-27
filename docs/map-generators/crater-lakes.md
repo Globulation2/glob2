@@ -87,7 +87,7 @@ swarm corners.
 | Deep water | on/off (on) | Deep middles in the bigger lakes. Routes on foot are the same either way. |
 | Crater rims | on/off (on) | Broken rock rims with quarry faces and talus. |
 | Fruit | 0–64 (4) | Fruit groves. |
-| Wheat, wood, algae amount | 0–300% (100) | Each resource band's size. |
+| Wheat, wood, algae amount | 0–300% (100) | Each resource band's size and the number of algae clumps. |
 | Stone amount | 0–300% (100) | The stone band and how many rim arcs carry a quarry face. |
 | Stone on hilltops | on/off (off) | Stone on the highest grass instead of by the shore. |
 | Repeat landscape | 0–5 (0) | Tiles the height field; the 2.0 pass runs once over the whole map. |

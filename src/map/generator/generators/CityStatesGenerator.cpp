@@ -1817,7 +1817,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	furnishHomes(map, L, context, o);
 	stockCommons(map, L, context, o);
 	stockIslets(map, L, isletPlots);
-	seedAlgae(map, context, t, "city-algae", o.algae, AlgaeBand::shallows(2, 4));
+	seedAlgae(map, context, t, "city-algae", o.algae, AlgaeBand::shallows(2, 4, 420));
 	// The kits already put wheat and wood a short walk from every swarm; this is only the backstop.
 	secureStartingCrops(game, context, t, 24, 32, 0, &line);
 	clearRoads(map, L, line);
@@ -1965,7 +1965,7 @@ GeneratorDefinition cityStatesDefinition()
 		"city-states",
 		17,
 		"City states",
-		17, // 17: homes are grass again outside their paved towns, so their wings farm
+		18, // 18: about 25 algae tiles a colony
 		false,
 		// The commons' radius as a share of half the shorter side, the strait's width as a share of
 		// the shorter side, the causeway's road in tiles; valleys per 128x128 of commons; rings of

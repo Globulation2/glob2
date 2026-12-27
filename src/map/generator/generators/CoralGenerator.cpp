@@ -133,7 +133,7 @@ constexpr int kDeepReach = 8;
 constexpr int kDeepLeast = 64;
 // One algae clump per this many tiles of shallows at 100, all on the share of each colony's
 // shallows where algae regrows most readily.
-constexpr int kAlgaeTilesPerClump = 35;
+constexpr int kAlgaeTilesPerClump = 850;
 constexpr double kAlgaeBestShare = 0.3;
 constexpr double kHomeLean = 0.6;
 // Forks carrying stone, in tenths of a percent at 100, and a deposit's size from the home end of
@@ -1121,7 +1121,7 @@ GeneratorDefinition coralDefinition()
 		// tropical reef, drawn from the terrain catalogue (paved roads, reef-flat bridges, deep
 		// ocean, lush grass and pale sand looks, no sand patches). Revision 6: algae regrows near
 		// any coast now, so its best-growing water moved.
-		8, // 8: land bridges are grass and beach like the branches, not reef flats
+		9, // 9: about 25 algae tiles a colony
 		false,
 		// Forks from the trunk to the tips; how far each fork's children turn from their parent's
 		// heading, in degrees either side; the trunk's width in tiles (branches taper from it); the

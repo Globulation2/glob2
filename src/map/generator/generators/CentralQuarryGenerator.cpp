@@ -1500,7 +1500,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		periodicNoise(t.w, t.h, kFrayPeriod, context.stream("central-quarry-fray"));
 	context.telemetry.measure("central-quarry.fields.frayed",
 							  frayFieldEdges(map, t, homeFields, kFrayDepth, fray));
-	seedAlgae(map, context, t, "central-quarry-algae", o.algae, AlgaeBand::shallows(1, 8).thriving(0.5));
+	seedAlgae(map, context, t, "central-quarry-algae", o.algae, AlgaeBand::shallows(1, 8, 150).thriving(0.5));
 	std::vector<unsigned char> kit(n, 0);
 	for (int i = 0; i < n; ++i)
 		kit[i] = map.isResource(t.remainderX(i), i / t.w);
@@ -1884,7 +1884,7 @@ GeneratorDefinition centralQuarryDefinition()
 		"central-quarry",
 		56,
 		"Central Quarry",
-		5, // 5: Central Quarry 2.0: a walled pit with gates round the lake, haul roads, highland terrain
+		6, // 6: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"lake-size", "Lake size", 22, 34, 2, 28, ControlGroup::Terrain}
 			 .withSearchRange(24, 32),

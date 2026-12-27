@@ -74,7 +74,7 @@ take their rules from the canonical terrains they are painted over.
   stands in the middle of a sheet of radius 12 or more (or on a lone colony's sheet), with 2 groves
   of every fruit. The fruit amount scales the groves. Harvesting fruit means sending workers across
   ice. A very small sheet (low `lake-size` on a small map) has no nunataks, and so no fruit.
-- **Algae**: one clump per 40 plain-water tiles 1-14 steps offshore at amount 100, on the
+- **Algae**: one clump per 95 plain-water tiles 1-14 steps offshore at amount 100, on the
   best-growing 60% of that water. The open sea beyond has a deep-water core.
 - **Islands**: `resource-islands` plus up to one more, each 8 tiles of water from any coast with one
   themed prize, for the first colony to swim.

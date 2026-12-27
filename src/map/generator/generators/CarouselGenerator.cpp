@@ -1042,7 +1042,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	context.stage = "carousel resources";
 	furnish(map, L, context, o, towers, pads);
 	const WedgeFrame algaeWedges(t, L.phase - L.g.wedge / 2, L.g.teams);
-	seedAlgae(map, context, t, "carousel-algae", o.algae, AlgaeBand::shallows(1, 4), &algaeWedges);
+	seedAlgae(map, context, t, "carousel-algae", o.algae, AlgaeBand::shallows(1, 4, 560), &algaeWedges);
 	secureStartingCrops(game, context, t, 24, 32, 0, &none);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit}, 24, 32, 0,
 						&none);
@@ -1243,7 +1243,7 @@ GeneratorDefinition carouselDefinition()
 		"carousel",
 		22,
 		"Carousel",
-		10, // 10: every starting tower opens with full bullets and a full stone reserve
+		11, // 11: about 25 algae tiles a colony
 		false,
 		// Each home's radius and each court's as percentages of the standard; the corridors' and the
 		// spokes' widths and the wall between a court and the next home in tiles; the plaza's radius as

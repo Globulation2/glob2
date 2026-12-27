@@ -546,7 +546,7 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 			plantContainedPlot(map, t, orchards[k], fertility, CHERRY + fruit,
 							   int(scaledCount(std::max(4, int(g.half / 24)), o.fruit)), false);
 	}
-	seedAlgae(map, c, t, "gauntlet-algae", o.algae, AlgaeBand::shallows(1, 4));
+	seedAlgae(map, c, t, "gauntlet-algae", o.algae, AlgaeBand::shallows(1, 4, 295));
 	secureStartingCrops(game, c, t, 24, 32, 0, &L.wall);
 	// Last, each door's tower gets a face at the foot of the outer wall beside it: the towers stand
 	// back from the wall by their doors, a long walk from the face between the doors. Stone takes
@@ -797,7 +797,7 @@ GeneratorDefinition gauntletDefinition()
 	return {"gauntlet",
 			59,
 			"The Gauntlet",
-			9, // 9: plain water, lava in rings, partitions stop at the ring's cliff
+			10, // 10: about 25 algae tiles a colony
 			false,
 			{GeneratorControl{"court-size", "Court size", 80, 120, 10, 100, ControlGroup::Layout}
 				 .withSearchRange(90, 120),

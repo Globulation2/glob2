@@ -1172,7 +1172,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	context.telemetry.measure(
 		"even-ground.stone.tiles",
 		plantCoverShare(map, t, ground.at(kStone), STONE, kStoneCover, level));
-	seedAlgae(map, context, t, "even-ground-algae", o.algae, AlgaeBand::shallows(1, 4).thriving(0.5));
+	seedAlgae(map, context, t, "even-ground-algae", o.algae, AlgaeBand::shallows(1, 4, 185).thriving(0.5));
 
 	context.stage = "even ground openings";
 	secureStartingCrops(game, context, t);
@@ -1212,7 +1212,7 @@ GeneratorDefinition evenGroundDefinition()
 		"even-ground",
 		60,
 		"Even Ground",
-		5, // 5: algae now regrows near any coast, so its best-growing water moved
+		6, // 6: about 25 algae tiles a colony
 		false,
 		// The sliders are the targets the solver is given, not the terrain it draws. Water share
 		// and the resource amounts are budgets it may arrange but never change; balance and

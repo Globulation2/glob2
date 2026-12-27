@@ -666,7 +666,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 					  });
 		}
 	}
-	seedAlgae(map, context, t, "allotments-algae", o.algae, AlgaeBand::anyWater(40));
+	seedAlgae(map, context, t, "allotments-algae", o.algae, AlgaeBand::anyWater(170));
 
 	// The engine rolls amounts per deposit and the ambient algae pass samples all water.
 	// Repeat the first village's stocks, including the ditch, at the same local offsets.
@@ -774,7 +774,7 @@ GeneratorDefinition allotmentsDefinition()
 		"allotments",
 		40,
 		"Allotments",
-		4,
+		5, // 5: about 25 algae tiles a colony
 		false,
 		// Site size is the pitch of the parcel tiling: 36 gives a 256 map seven parcels a side.
 		// Plots four tiles wide are narrow enough to read as strips and wide enough to work.

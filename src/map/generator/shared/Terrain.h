@@ -26,6 +26,9 @@ struct HeightFieldOptions
 	// Off, the stone band keeps its width (so the crops lie where they would) but holds no stone: for a
 	// generator that lays its stone as quarries instead (River).
 	bool paintStone = true;
+	// Above 0, algae is seeded as clumps along the shores, one per this many tiles of shallow water,
+	// instead of filling the deepest sixth of the water.
+	int shallowsPerAlgaeClump = 0;
 	/// The shared terrain and resource controls of a request. A swamp has no sand or desert
 	/// weight and takes its water against its grass alone.
 	static HeightFieldOptions fromRequest(const GenerationRequest &, bool swamp);

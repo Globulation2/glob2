@@ -878,7 +878,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 								 int(scaledCount(area / 1100, o.fruit))};
 		},
 		"eaten-stone", "eaten-fruit");
-	seedAlgae(map, context, t, "eaten-algae", o.algae, AlgaeBand::shallows(1, 6, 60));
+	seedAlgae(map, context, t, "eaten-algae", o.algae, AlgaeBand::shallows(1, 6, 330));
 	stockIslands(map, context, L.crumbs, "eaten-crumb-stock");
 	context.stage = "cliff-foot quarries";
 	{
@@ -1213,7 +1213,7 @@ GeneratorDefinition whoAteTheMapDefinition()
 	return {"who-ate-the-map",
 			66,
 			"Who Ate the Map?",
-			4, // 4: flavours, centrepieces, cliffs, crumbs
+			5, // 5: about 25 algae tiles a colony
 			false,
 			{GeneratorControl::choice("appetite", "Appetite",
 									  {"A Little Nibble", "Hungry", "Who Ate the Map?"}, 1)

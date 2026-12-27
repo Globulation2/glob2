@@ -1032,7 +1032,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 								 int(scaledCount(area / 2000, o.fruit))};
 		},
 		"rain-stone", "rain-fruit");
-	seedAlgae(map, context, t, "rain-algae", o.algae, AlgaeBand::anyWater(30));
+	seedAlgae(map, context, t, "rain-algae", o.algae, AlgaeBand::anyWater(135));
 	secureStartingCrops(game, context, t, 24, 32, 0, &L.band);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit}, 24, 32, 0, &L.band);
 	// The passes join every valley, but the fields can close one; the cheapest cut through crops is
@@ -1096,7 +1096,7 @@ GeneratorDefinition rainShadowDefinition()
 		// Revision 8: one look per role (lush grass by the water and plain beyond, one sand per
 		// climate, spring-meadow seeps). Revision 9: quarry faces at the rock's foot, the ridges
 		// whole.
-		9,
+		10, // 10: about 25 algae tiles a colony
 		false,
 		// Four ridges on a 256 map give 64-tile valleys: a 12-tile home, a pass every 48 tiles
 		// and a lee band of 6 leave a valley wide enough to farm and to fight in. Ridges three

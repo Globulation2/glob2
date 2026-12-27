@@ -249,6 +249,7 @@ static void resources(GenerationWorld &game, GenerationContext &context,
 	// little against wheat. Stone is one tile. Map::setResource draws each tile's starting amount
 	// from the gameplay RNG, so the order of these calls is part of the map.
 	int smoothResources = islandsSize / 4;
+	std::vector<int> algaeX(context.request.nbTeams);
 	for (int s = 0; s < context.request.nbTeams; s++)
 	{
 		int d, p, amount;
@@ -309,13 +310,11 @@ static void resources(GenerationWorld &game, GenerationContext &context,
 		// ALGAE
 		// East to the first water, then out past it by the spreading margin, so the algae sits a
 		// little offshore of the beach, where it has water all round and sand in reach to regrow.
+		// It is only planted after the smoothing below, which would grow it many times over.
 		for (d = 0; d < 2 * islandsSize; d++)
 			if (map.terrainSupportsResourceAtByIndex(bootX[s] + d, bootY[s], ALGA))
 				break;
-		amount = smoothResources;
-		p = d + smoothResources - 1 + amount / 2;
-		if (amount > 0)
-			setScaledResource(map, bootX[s] + p, bootY[s], ALGA, amount, options.algae);
+		algaeX[s] = bootX[s] + d + smoothResources - 1 + smoothResources / 2;
 	}
 
 	// Let's smooth resources... Frays the squares into fields: each of the smoothResources * 2
@@ -326,6 +325,9 @@ static void resources(GenerationWorld &game, GenerationContext &context,
 	// wood.
 	context.telemetry.measure("rugged-archipelago.materials.smoothing-rounds", smoothResources * 2);
 	map.smoothResources(smoothResources * 2);
+	// A five by five patch of algae a colony at the default amount.
+	for (int s = 0; s < context.request.nbTeams; s++)
+		setScaledResource(map, algaeX[s], bootY[s], ALGA, 5, options.algae);
 }
 
 static bool generate(GenerationWorld &game, GenerationContext &context)
@@ -364,7 +366,7 @@ GeneratorDefinition ruggedArchipelagoDefinition()
 		"rugged-archipelago",
 		8,
 		"Old islands",
-		4,
+		5, // 5: about 25 algae tiles a colony
 		false,
 		// Island size scales the growth passes (see plantBootstraps for why its range is narrow);
 		// beach size is the number of beach-widening passes.

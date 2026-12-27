@@ -585,7 +585,7 @@ bool furnishAndSettle(GenerationWorld &game, GenerationContext &context, const L
 		context.telemetry.measure("fractal.quarries.nearest-home-distance", nearest);
 	}
 	seedAlgae(map, context, t, "fractal-algae", context.request.option("algae-amount"),
-			  AlgaeBand::anyWater(100));
+			  AlgaeBand::anyWater(195));
 
 	context.stage = "fractal finished-terrain start evaluation";
 	context.telemetry.measure("fractal.homes.starter-north-offset", kStarterNorthOffset);

@@ -96,7 +96,7 @@ constexpr double kGrassShare = 0.45;
 // How far from home the fallback face may stand.
 constexpr int kQuarrySearch = 40;
 // Algae: one clump per this many shallow tiles at an amount of 100, on the best-growing share.
-constexpr int kAlgaeTilesPerClump = 40;
+constexpr int kAlgaeTilesPerClump = 95;
 // Fruit clumps on each nunatak between neighbours, and of each fruit on the middle one.
 constexpr int kNunatakGroves = 3, kCentreGroves = 2;
 // The ring of nunataks between neighbours, as a share of the sheet's radius.
@@ -1418,7 +1418,7 @@ GeneratorDefinition fjordContinentDefinition()
 		// Revision 17: on a rectangular map the fjords' sideways swing, their banks' crop and quarry
 		// seeds and the fallback quarry search follow the map's stretch, so a fjord no longer runs
 		// along the coast and starves one bank. Square maps are unchanged.
-		17,
+		18, // 18: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"continent-size", "Continent size", 28, 40, 2, 34, ControlGroup::Terrain}
 			 .withSearchRange(34, 38),

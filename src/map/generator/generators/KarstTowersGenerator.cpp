@@ -1356,7 +1356,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		growPatch(map, t, i, CHERRY + g % 3, 10,
 				  [&](int j) { return !L.bowl[j] && !L.paddyZone[j] && !L.tower[j] && open(j); });
 	}
-	seedAlgae(map, context, t, "karst-algae", o.algae, AlgaeBand::shallows(1, 4, 70));
+	seedAlgae(map, context, t, "karst-algae", o.algae, AlgaeBand::shallows(1, 4, 270));
 	secureStartingCrops(game, context, t, 24, 32, 0, &L.tower);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit}, 24, 32, 0, &L.tower);
 
@@ -1430,7 +1430,7 @@ GeneratorDefinition karstTowersDefinition()
 		"Karst towers",
 		// Revision 4: the terrain catalogue - travertine pillars and gate outcrops, quarry faces, a
 		// stone amount, trail bunds, spring-meadow terraces, scree talus and deep river channels.
-		4,
+		5, // 5: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"tower-spacing", "Tower spacing", 14, 32, 2, 16, ControlGroup::Terrain}
 			 .withSearchRange(14, 24),

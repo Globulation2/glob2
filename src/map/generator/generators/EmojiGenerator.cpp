@@ -764,7 +764,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	}
 	context.telemetry.measure("emoji.islets.groves", groves);
 	context.telemetry.measure("emoji.islets.stone-heaps", heaps);
-	seedAlgae(map, context, t, "emoji-algae", o.algae, AlgaeBand::shallows(1, 6, 60));
+	seedAlgae(map, context, t, "emoji-algae", o.algae, AlgaeBand::shallows(1, 6, 215));
 	const auto units = unitTilesByTeam(map, teams);
 	// Only deposits may be cleared. openRoad cannot paint a ford or edit any terrain corner.
 	for (int k = 1; k < teams; ++k)
@@ -850,7 +850,7 @@ GeneratorDefinition emojiDefinition()
 	return {"emoji",
 			34,
 			"Emoji",
-			14,
+			15, // 15: about 25 algae tiles a colony
 			false,
 			{GeneratorControl::choice("character", "Emoji character", characterLabels, 0,
 									  ControlGroup::Terrain)

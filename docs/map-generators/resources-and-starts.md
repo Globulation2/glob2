@@ -23,8 +23,8 @@ were counts of their own until that audit and are percentages since.
 
 | Generator | What the amounts scale | Switches (default) |
 |---|---|---|
-| Swamp, River, Islands, Crater lakes | Each resource's band of the height field: algae the lowest sixth of the water, stone a third of the farmland share just above the beach, wheat and wood the rest as two separate bands, none past the top of the grass. Fruit still counts groves | Stone on hilltops (off): stone on the highest grass instead of by the shore. River also: Winding river (on) |
-| Concrete islands | Each colony's wheat and wood fields (how far in from the coast they reach) and its six stone deposits; the channels' algae (how deep it grows); the neutral islands' wheat half and fruit count | Sandy beaches (on) |
+| Swamp, River, Islands, Crater lakes | Each resource's band of the height field: algae in clumps along the shores, stone a third of the farmland share just above the beach, wheat and wood the rest as two separate bands, none past the top of the grass. Fruit still counts groves | Stone on hilltops (off): stone on the highest grass instead of by the shore. River also: Winding river (on) |
+| Concrete islands | Each colony's wheat and wood fields (how far in from the coast they reach) and its six stone deposits; the channels' algae clumps; the neutral islands' wheat half and fruit count | Sandy beaches (on) |
 | Isles | Each colony's fields and stone deposits, and its algae patch (5×5 at 100) | Land bridges (on); Sandy beaches (on) |
 | Old random | The area of each colony's wheat, wood, stone and algae squares | Colony meadows (on): the cleared grass square round each colony |
 | Old islands | The area of each island's deposits | Extra starting deposit (on): the fourth deposit, of whichever of wheat or wood came out smaller |
@@ -104,6 +104,11 @@ fixed resource pass:
   have no growth rule to prefer and so use a plain noise field rather than fertility. Stone is
   shared out between landmasses and algae between water bodies (a lake apart from the sea), since
   algae only places on water.
+- Algae is sparse on purpose: a landscape's default averages roughly 25 algae tiles a colony on a
+  256×256 map with four colonies. Pick the tiles per clump of `seedAlgae`'s `AlgaeBand` by measuring
+  `resources.types.algae` over some 25 seeds. The count follows the water, so other sizes and colony
+  counts get more or less. Landscapes with a design reason or little water differ: Hidden Oasis has
+  one contested pond, and Anthill and Stone Highlands keep theirs in small ponds.
 - `scatterResources(game, context, densities)` is the shared ambient layer — ordinary, unclaimed
   deposits filling the interior between a generator's deliberate placements — used by Fjord and
   Ring world.

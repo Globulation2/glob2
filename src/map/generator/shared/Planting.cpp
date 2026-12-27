@@ -208,7 +208,8 @@ void seedAlgaeIn(GenerationMap &map, GenerationContext &context, const Torus &t,
 		return;
 	// The count follows the whole band. With a best share, the clumps then go only on the water
 	// in it where algae regrows most readily, so the same amount of algae sits where it lasts.
-	const int clumps = scaledCount(int(water.size()) / band.tilesPerClump, algaePercent);
+	// However little water there is, a map that asks for algae gets a clump.
+	const int clumps = algaePercent <= 0 ? 0 : std::max(1, int(scaledCount(int(water.size()) / band.tilesPerClump, algaePercent)));
 	if (band.bestShare <= 0 && !groupAt)
 	{
 		for (int clump = 0; clump < clumps; ++clump)
@@ -239,7 +240,8 @@ void seedAlgaeIn(GenerationMap &map, GenerationContext &context, const Torus &t,
 		if (band.bestShare > 0)
 			group.resize(std::max<size_t>(
 				1, size_t(::MapGeneration::Numeric::lround(group.size() * band.bestShare))));
-		for (int clump = 0; clump < clumps / groups; ++clump)
+		// Rounded up, so a small map shared by many colonies still gives each its clump.
+		for (int clump = 0; clump < (clumps + groups - 1) / groups; ++clump)
 		{
 			::MapGeneration::generationCheckpoint();
 			const int i = group.at(context.bounded(stream, group.size())).second;

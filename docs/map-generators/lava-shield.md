@@ -223,7 +223,7 @@ Prizes sample jittered five-tile cells. On the rim, base fruit probability is
 450/1000, scaled by fruit amount; each deposit draws one of the three fruit types.
 Outside the rim, optional stone probability is 30/10000, scaled independently.
 These sparse deposits leave circulation and outpost room. Algae uses one clump per
-100 eligible shallow tiles at 100%, 1–12 steps offshore, preferring the best-growing
+370 eligible shallow tiles at 100%, 1–12 steps offshore, preferring the best-growing
 half of that band. The shared algae helper evaluates its own engine growth rule.
 
 ### Fallbacks, errors and final checks

@@ -53,7 +53,7 @@ again), then the bog pass over a mechanic sketch of canonical types:
 | Stage | What happens |
 | --- | --- |
 | Height field | `makeSwamp` noise; water is `water / (1 + water + grass)` of the map, the rest grass; `layBeaches` rings every pond. |
-| Resources and starts | Algae, stone, wheat and wood as bands of the field; balanced starts, the starting-crop guarantee, fruit groves, `placeStarts`, `openStartsBuriedByResources`. |
+| Resources and starts | Stone, wheat and wood as bands of the field and algae in clumps along the shores; balanced starts, the starting-crop guarantee, fruit groves, `placeStarts`, `openStartsBuriedByResources`. |
 | Hammocks | Seeds at the field's local maxima above the 78th percentile of the land, 16 tiles apart; a lobed disc of 3 to 5.5 tiles on vacant pure grass, trimmed to blocks two thick and drawn with `rockVertices`; any hammock whose blocked tiles part the walkable ground is dropped (`partingGroup`). |
 | Deep cores | Water at least four tiles from land in a straight line (`distanceSquaredTo`), never at a corner of a tile holding a deposit or within 2.5 tiles of algae, opened, specks under 12 vertices dropped. |
 | Mud | Beach sand within two steps of water, outside 12 tiles of every swarm and 6 of algae, ranked by smooth noise; the `mudflats` share of it. |
@@ -74,7 +74,7 @@ again), then the bog pass over a mechanic sketch of canonical types:
 | Hammocks | 0–8 (3) | Thicket hammocks per 128×128 tiles. |
 | Causeways | on/off (on) | Boardwalks across necks of water near homes where the walk round is long. |
 | Climate | Random, Temperate, Tropical | Looks only: Temperate is a bog (plain grass, pale sand, black water, mud, moss, brown thicket); Tropical a mangrove swamp (lush grass, yellow sand, blue deep water, mudflats, loam, dark hedge canopy). Plays identically. |
-| Wheat, wood, stone, algae amount | 0–300% (100) | The resource bands of the field. |
+| Wheat, wood, stone, algae amount | 0–300% (100) | The resource bands of the field and the algae clumps. |
 | Stone on hilltops | on/off (off) | Stone on the highest grass rather than above the beaches. |
 | Repeat landscape | 0–5 (0) | Tile the field so colonies can share one patch. The bog pass runs once over the whole map, so the repeated patches no longer match exactly in hammocks, deep cores, mud, causeways and looks. |
 

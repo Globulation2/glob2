@@ -904,7 +904,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 	context.stage = "switchbacks resources";
 	furnish(map, L, context, o, towers, pads);
 	const WedgeFrame algaeWedges(t, L.phase - L.g.wedge / 2, L.g.teams);
-	seedAlgae(map, context, t, "switchbacks-algae", o.algae, AlgaeBand::shallows(1, 4),
+	seedAlgae(map, context, t, "switchbacks-algae", o.algae, AlgaeBand::shallows(1, 4, 400),
 			  &algaeWedges);
 	secureStartingCrops(game, context, t, 24, 32, 0, &none);
 	reopenCrampedStarts(game, context, {o.wheat, o.wood, o.stone, o.algae, o.fruit}, 24, 32, 0,
@@ -1067,7 +1067,7 @@ GeneratorDefinition switchbacksDefinition()
 		"switchbacks",
 		24,
 		"Switchbacks",
-		12, // 12: every starting tower opens with full bullets and a full stone reserve
+		13, // 13: about 25 algae tiles a colony
 		false,
 		// The trail's width and the stone between its legs in tiles; the plateau's radius as a
 		// share of the half side (the mountains fill the rest with as many legs as fit); each home's

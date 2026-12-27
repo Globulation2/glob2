@@ -748,7 +748,7 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 								 int(scaledCount(plazaFertile * 10 / 100, o.wood)), 0, 0};
 		},
 		"town-stone", "town-fruit");
-	seedAlgae(map, context, t, "town-algae", o.algae, AlgaeBand::anyWater(50));
+	seedAlgae(map, context, t, "town-algae", o.algae, AlgaeBand::anyWater(440));
 	std::vector<unsigned char> stone(n, 0);
 	for (int i = 0; i < n; ++i)
 		stone[i] = map.getResource(t.remainderX(i), i / t.w).type == STONE;
@@ -812,7 +812,7 @@ GeneratorDefinition oldTownDefinition()
 		"old-town",
 		31,
 		"Old town",
-		10, // 10: Old town 2.0, urban blocks, paved streets, placed stone, ruined wall, climates
+		11, // 11: about 25 algae tiles a colony
 		false,
 		{GeneratorControl{"city-size", "City size", 40, 90, 5, 70, ControlGroup::Layout}
 			 .withSearchRange(55, 80),
