@@ -8706,3 +8706,19 @@ CPU (αυτόματα)
 Επιλέξτε πότε εμφανίζεται η βοήθεια
 [help setting display.tooltips details]
 Κρατήστε πατημένο το κουμπί του ποντικιού για λεπτομέρειες (F1)
+[Twin Shores]
+Δίδυμες ακτές
+[Island length]
+Μήκος νησιού
+[Island divide]
+Διαχωριστικό νησιού
+[Narrows]
+Στένωμα
+[Inlet]
+Κολπίσκος
+[Ridge]
+Κορυφογραμμή
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Οι Δίδυμες ακτές τοποθετούν δύο αποικίες σε κάθε νησί: επιλέξτε 2, 4, 8 ή 16 αποικίες.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Οι Δίδυμες ακτές δεν μπορούν να κρατήσουν το έδαφος μιας αποικίας ενιαίο με αυτόν τον σπόρο.

@@ -8706,3 +8706,19 @@ MCP সার্ভারে সংযোগের অনুমতি দিন
 কখন সহায়তা দেখাবে তা বেছে নিন
 [help setting display.tooltips details]
 আরও জানতে মাউসের বোতাম চেপে রাখুন (F1)
+[Twin Shores]
+যমজ তীর
+[Island length]
+দ্বীপের দৈর্ঘ্য
+[Island divide]
+দ্বীপের বিভাজক
+[Narrows]
+যোজক
+[Inlet]
+খাঁড়ি
+[Ridge]
+শৈলশিরা
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+যমজ তীর প্রতিটি দ্বীপে দুটি উপনিবেশ রাখে: ২, ৪, ৮ অথবা ১৬টি উপনিবেশ বেছে নিন।
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+এই বীজে যমজ তীর কোনো উপনিবেশের জমি অখণ্ড রাখতে পারছে না।

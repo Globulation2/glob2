@@ -8706,3 +8706,19 @@ Escape اس کلید کو تفویض کریں جس میں آپ فی الحال �
 مدد دکھانے کا وقت منتخب کریں
 [help setting display.tooltips details]
 مزید معلومات کے لیے ماؤس کا بٹن دبائے رکھیں (F1)
+[Twin Shores]
+جڑواں ساحل
+[Island length]
+جزیرے کی لمبائی
+[Island divide]
+جزیرے کی حدِ فاصل
+[Narrows]
+تنگ پٹی
+[Inlet]
+کھاڑی
+[Ridge]
+پہاڑی دھار
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+جڑواں ساحل ہر جزیرے پر دو بستیاں بساتا ہے: 2، 4، 8 یا 16 بستیاں چنیں۔
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+اس سیڈ پر جڑواں ساحل کسی بستی کی زمین کو ایک ٹکڑے میں نہیں رکھ سکتا۔

@@ -5932,10 +5932,119 @@ struct NamedContracts
 };
 
 // Every generator's contracts, by the kebab-case names GLOB2_CONTRACTS takes.
+// Twin Shores: two colonies an island, mirrored exactly; an island-mate is a walk away and every
+// other colony a swim; nobody walks to the spine; the pairing holds after the woods have grown.
+inline void twinShoresContracts()
+{
+	const int method = GeneratorRegistry::builtins().idOf("twin-shores");
+	const auto &definition = GeneratorRegistry::builtins().at(method);
+	D request;
+	request.setMethodDefaults(method);
+	// Colonies come in pairs, and an island has to fit.
+	for (int teams : {3, 5, 6, 12})
+	{
+		request.nbTeams = teams;
+		REQUIRE(!definition.validateRequest(request).empty());
+	}
+	request.nbTeams = 4;
+	request.wDec = request.hDec = 6;
+	REQUIRE(!definition.validateRequest(request).empty());
+	request.wDec = request.hDec = 8;
+	request.nbTeams = 16;
+	REQUIRE(!definition.validateRequest(request).empty());
+	struct Shape
+	{
+		int wDec, hDec, teams, amount, length, divide;
+	};
+	for (const Shape &shape : {Shape{8, 8, 4, 100, 85, 0}, Shape{8, 8, 4, 100, 85, 1}, Shape{8, 8, 4, 100, 85, 2},
+							   Shape{8, 8, 2, 0, 80, 3}, Shape{8, 8, 8, 200, 95, 3}, Shape{7, 7, 4, 100, 85, 3},
+							   Shape{9, 8, 4, 100, 80, 1}, Shape{8, 9, 8, 100, 90, 0}, Shape{9, 9, 16, 100, 85, 2}})
+	{
+		request.wDec = shape.wDec;
+		request.hDec = shape.hDec;
+		request.nbTeams = shape.teams;
+		request.seed = 70 + shape.teams + shape.divide;
+		request.options["island-length"] = shape.length;
+		request.options["divide"] = shape.divide;
+		for (const char *key : {"wheat-amount", "wood-amount", "stone-amount", "algae-amount", "fruit-amount"})
+			request.options[key] = shape.amount;
+		INFO("twin-shores " << (1 << shape.wDec) << "x" << (1 << shape.hDec) << " teams " << shape.teams
+							<< " amount " << shape.amount << " divide " << shape.divide);
+		REQUIRE(definition.validateRequest(request).empty());
+		Game world(nullptr);
+		const auto result = GenerationService().generate(world, request, true);
+		if (!result)
+			std::fprintf(stderr, "Twin Shores: %s\n", result.diagnostic().c_str());
+		REQUIRE(result);
+		GenerationContext context(request);
+		REQUIRE(definition.validateWorld(world, context).empty());
+		// Exact mirror copies score as equal starts.
+		REQUIRE(result.quality.measured);
+		CHECK(result.quality.fairness >= 0.98);
+		const Torus t(world.map);
+		int water = 0, lava = 0, obsidian = 0;
+		for (int i = 0; i < t.size(); ++i)
+		{
+			const TerrainType terrain = world.map.vertexTerrainAt(i % t.w, i / t.w);
+			water += terrain == WATER;
+			lava += terrain == LAVA || terrain == EMBER_FIELD;
+			obsidian += terrain == OBSIDIAN_RIDGE;
+		}
+		// The sea is a quarter to a half of the map (the water:abundant tag) at the default length, and the spine is there.
+		CHECK(water * 4 >= t.size());
+		if (shape.length >= 85 && shape.wDec + shape.hDec > 14)
+			CHECK(water * 2 <= t.size());
+		CHECK(obsidian > 0);
+		CHECK(lava > 0);
+		// Every colony walks to exactly one other, its island-mate, and swims to all the rest.
+		const auto pairing = [&](const Game &game)
+		{
+			const std::vector<unsigned char> walk = MapGeneration::groundUnitTiles(game.map),
+											 swim = MapGeneration::groundUnitTiles(game.map, true);
+			const auto workers = MapGeneration::unitTilesByTeam(game.map, shape.teams);
+			for (int a = 0; a < shape.teams; ++a)
+			{
+				REQUIRE(!workers[size_t(a)].empty());
+				const std::vector<int> walked =
+					MapGeneration::stepsFrom(t, MapGeneration::tileMask(t, workers[size_t(a)]), walk);
+				const std::vector<int> swum =
+					MapGeneration::stepsFrom(t, MapGeneration::tileMask(t, workers[size_t(a)]), swim);
+				int mates = 0;
+				for (int b = 0; b < shape.teams; ++b)
+					if (b != a)
+					{
+						mates += walked[size_t(workers[size_t(b)][0])] >= 0;
+						CHECK(swum[size_t(workers[size_t(b)][0])] >= 0);
+					}
+				CHECK(mates == 1);
+			}
+		};
+		pairing(world);
+		if (shape.amount >= 100)
+		{
+			// Woods and fields left to grow with nobody harvesting close neither the road between
+			// island-mates nor the beaches a swimmer lands on.
+			setSyncRandSeed(4471);
+			for (int tick = 0; tick < 4096; ++tick)
+				world.map.growResources();
+			pairing(world);
+		}
+		// A spine with its lava cooled, or an island joined to it, is refused.
+		Game damaged(nullptr);
+		REQUIRE(GenerationService().generate(damaged, request, false));
+		for (int i = 0; i < t.size(); ++i)
+			if (damaged.map.vertexTerrainAt(i % t.w, i / t.w) == LAVA ||
+				damaged.map.vertexTerrainAt(i % t.w, i / t.w) == EMBER_FIELD)
+				damaged.map.setVertexTerrain(i % t.w, i / t.w, GRASS);
+		REQUIRE(!definition.validateWorld(damaged, context).empty());
+	}
+}
+
 inline const std::vector<NamedContracts> &catalogContracts()
 {
 	static const std::vector<NamedContracts> all = {
 		{"rift-country", riftCountryContracts},
+		{"twin-shores", twinShoresContracts},
 		{"bastion-keys", bastionKeysContracts},
 		{"drowned-forest", drownedForestContracts},
 		{"portage-lakes", portageLakesContracts},

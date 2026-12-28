@@ -8706,3 +8706,19 @@ Hold click for more info
 Choose when help appears
 [help setting display.tooltips details]
 Hold click for more info (F1)
+[Twin Shores]
+Twin Shores
+[Island length]
+Island length
+[Island divide]
+Island divide
+[Narrows]
+Narrows
+[Inlet]
+Inlet
+[Ridge]
+Ridge
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Twin Shores cannot keep a colony's ground in one piece on this seed.

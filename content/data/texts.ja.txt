@@ -8706,3 +8706,19 @@ MCP クライアントがゲームへの接続に使うポートを選びます�
 ヘルプを表示するタイミングを選択
 [help setting display.tooltips details]
 左クリック長押しで詳細を表示 (F1)
+[Twin Shores]
+双子の岸辺
+[Island length]
+島の長さ
+[Island divide]
+島の区切り
+[Narrows]
+くびれ
+[Inlet]
+入り江
+[Ridge]
+尾根
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+双子の岸辺では各島にコロニーが2つずつ置かれます。コロニー数は2、4、8、16のいずれかを選んでください。
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+このシードでは、双子の岸辺はコロニーの土地をひと続きに保てません。

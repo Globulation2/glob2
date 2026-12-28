@@ -8706,3 +8706,19 @@ Podrobnosti zobrazíte podržením tlačítka myši
 Zvolte, kdy zobrazit nápovědu
 [help setting display.tooltips details]
 Podrobnosti zobrazíte podržením tlačítka myši (F1)
+[Twin Shores]
+Sesterské břehy
+[Island length]
+Délka ostrova
+[Island divide]
+Předěl ostrova
+[Narrows]
+Šíje
+[Inlet]
+Zátoka
+[Ridge]
+Hřeben
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Sesterské břehy umisťují na každý ostrov dvě kolonie: zvolte 2, 4, 8 nebo 16 kolonií.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+S tímto semínkem Sesterské břehy nedokážou udržet území kolonie vcelku.

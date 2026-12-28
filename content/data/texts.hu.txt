@@ -8706,3 +8706,19 @@ A részletekhez tartsa lenyomva az egérgombot
 Válassza ki, mikor jelenjen meg a súgó
 [help setting display.tooltips details]
 A részletekhez tartsa lenyomva az egérgombot (F1)
+[Twin Shores]
+Ikerpartok
+[Island length]
+Sziget hossza
+[Island divide]
+Sziget választóvonala
+[Narrows]
+Szűkület
+[Inlet]
+Öböl
+[Ridge]
+Gerinc
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Az Ikerpartok minden szigetre két kolóniát helyez: válassz 2, 4, 8 vagy 16 kolóniát.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Az Ikerpartok ezzel a kezdőértékkel nem tudja egyben tartani egy kolónia földjét.

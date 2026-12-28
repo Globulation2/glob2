@@ -8706,3 +8706,19 @@ Maintenez le clic pour en savoir plus
 Choisissez quand afficher l’aide
 [help setting display.tooltips details]
 Maintenez le clic pour en savoir plus (F1)
+[Twin Shores]
+Rivages jumeaux
+[Island length]
+Longueur de l'île
+[Island divide]
+Séparation de l'île
+[Narrows]
+Étranglement
+[Inlet]
+Bras de mer
+[Ridge]
+Crête
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Rivages jumeaux place deux colonies sur chaque île : choisissez 2, 4, 8 ou 16 colonies.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Rivages jumeaux ne peut pas garder le terrain d'une colonie d'un seul tenant avec cette graine.

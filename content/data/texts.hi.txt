@@ -8706,3 +8706,19 @@ MCP सर्वर से कनेक्शन की अनुमति द�
 चुनें कि सहायता कब दिखे
 [help setting display.tooltips details]
 अधिक जानकारी के लिए माउस बटन दबाए रखें (F1)
+[Twin Shores]
+जुड़वाँ तट
+[Island length]
+द्वीप की लंबाई
+[Island divide]
+द्वीप का विभाजक
+[Narrows]
+सँकरी पट्टी
+[Inlet]
+खाड़ी
+[Ridge]
+पर्वत धार
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+जुड़वाँ तट हर द्वीप पर दो बस्तियाँ बसाता है: 2, 4, 8 या 16 बस्तियाँ चुनें।
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+इस सीड पर जुड़वाँ तट किसी बस्ती की ज़मीन को एक टुकड़े में नहीं रख सकता।

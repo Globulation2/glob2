@@ -8706,3 +8706,19 @@ Discord відкрито. Ви можете повернутися до гри �
 Виберіть, коли показувати підказки
 [help setting display.tooltips details]
 Утримуйте кнопку миші для подробиць (F1)
+[Twin Shores]
+Береги-близнюки
+[Island length]
+Довжина острова
+[Island divide]
+Розділювач острова
+[Narrows]
+Перешийок
+[Inlet]
+Затока
+[Ridge]
+Хребет
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+«Береги-близнюки» розміщує по дві колонії на кожному острові: виберіть 2, 4, 8 або 16 колоній.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+«Береги-близнюки» не може зберегти землю колонії цілісною з цим сідом.

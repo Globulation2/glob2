@@ -8706,3 +8706,19 @@ Ayrıntılar için fare düğmesini basılı tutun
 Yardımın ne zaman görüneceğini seçin
 [help setting display.tooltips details]
 Ayrıntılar için fare düğmesini basılı tutun (F1)
+[Twin Shores]
+İkiz kıyılar
+[Island length]
+Ada uzunluğu
+[Island divide]
+Ada ayracı
+[Narrows]
+Kıstak
+[Inlet]
+Koy
+[Ridge]
+Sırt
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+İkiz kıyılar her adaya iki koloni yerleştirir: 2, 4, 8 veya 16 koloni seçin.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+İkiz kıyılar bu tohumla bir koloninin toprağını tek parça tutamıyor.

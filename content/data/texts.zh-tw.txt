@@ -8706,3 +8706,19 @@ AI
 選擇何時顯示說明
 [help setting display.tooltips details]
 按住滑鼠左鍵以查看更多資訊 (F1)
+[Twin Shores]
+雙子海岸
+[Island length]
+島嶼長度
+[Island divide]
+島嶼分隔
+[Narrows]
+窄腰
+[Inlet]
+海灣
+[Ridge]
+山脊
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+雙子海岸在每座島上放置兩個殖民地：請選擇 2、4、8 或 16 個殖民地。
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+雙子海岸無法在此種子下讓殖民地的土地保持連成一片。

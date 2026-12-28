@@ -8706,3 +8706,19 @@ GL فقط
 اختر متى تظهر المساعدة
 [help setting display.tooltips details]
 اضغط باستمرار على زر الفأرة لمزيد من المعلومات (F1)
+[Twin Shores]
+الشواطئ التوأم
+[Island length]
+طول الجزيرة
+[Island divide]
+فاصل الجزيرة
+[Narrows]
+برزخ
+[Inlet]
+خور
+[Ridge]
+حافة صخرية
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+خريطة الشواطئ التوأم تضع مستعمرتين على كل جزيرة: اختر 2 أو 4 أو 8 أو 16 مستعمرة.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+تعذّر على الشواطئ التوأم إبقاء أرض المستعمرة قطعة واحدة مع هذه البذرة.

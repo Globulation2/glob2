@@ -8706,3 +8706,19 @@ MCP сървър
 Изберете кога да се показва помощта
 [help setting display.tooltips details]
 Задръжте бутона на мишката за подробности (F1)
+[Twin Shores]
+Брегове близнаци
+[Island length]
+Дължина на острова
+[Island divide]
+Разделител на острова
+[Narrows]
+Провлак
+[Inlet]
+Залив
+[Ridge]
+Хребет
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+„Брегове близнаци“ поставя по две колонии на всеки остров: изберете 2, 4, 8 или 16 колонии.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+„Брегове близнаци“ не може да запази земята на колония цяла при тази начална стойност.

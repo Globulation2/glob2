@@ -8706,3 +8706,19 @@ Mantendu saguaren botoia sakatuta gehiago jakiteko
 Aukeratu noiz erakutsi laguntza
 [help setting display.tooltips details]
 Mantendu saguaren botoia sakatuta gehiago jakiteko (F1)
+[Twin Shores]
+Itsasertz bikiak
+[Island length]
+Uhartearen luzera
+[Island divide]
+Uhartearen banalerroa
+[Narrows]
+Estugunea
+[Inlet]
+Itsasadarra
+[Ridge]
+Gailurra
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Itsasertz bikiak mapak bi kolonia jartzen ditu uharte bakoitzean: aukeratu 2, 4, 8 edo 16 kolonia.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Itsasertz bikiak mapak ezin du kolonia baten lurra zati bakarrean mantendu hazi honekin.
