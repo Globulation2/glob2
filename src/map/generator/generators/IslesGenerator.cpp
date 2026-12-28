@@ -389,5 +389,8 @@ GeneratorDefinition islesDefinition()
 		true,
 		nullptr,
 		validateWorld,
-		{"terrain:natural", "feature:islands", "feature:ocean", "style:sprawling"}};
+		{"terrain:natural", "style:sprawling", "water:dominant", "land:connected",
+		 "access:chokepoints", "homes:defined", "center:none", "fruit:none", "vegetation:moderate",
+		 "economy:scarce-stone", "layout:organic", "feature:ocean", "feature:islands",
+		 "feature:causeways"}};
 }

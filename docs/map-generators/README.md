@@ -9,10 +9,12 @@ launches the previewed snapshot.
 ## Start here
 
 1. [Generator catalog](catalog.md): browse every registered landscape and its design guide.
-2. [Map tools](cli.md): generate, preview, render and import/export maps.
-3. [Game rules for map design](game-rules-for-map-design.md): terrain, supplies, economy and routes.
-4. [Add a generator](adding-a-generator.md): module and registration workflow.
-5. [JavaScript generators](javascript.md): portable local and online packages.
+2. [Landscape tags](tags.md): the categories and values each landscape is filed under.
+3. [Catalog gaps](tag-gaps.md): which combinations of tags no landscape has yet.
+4. [Map tools](cli.md): generate, preview, render and import/export maps.
+5. [Game rules for map design](game-rules-for-map-design.md): terrain, supplies, economy and routes.
+6. [Add a generator](adding-a-generator.md): module and registration workflow.
+7. [JavaScript generators](javascript.md): portable local and online packages.
 
 ## Implementation references
 

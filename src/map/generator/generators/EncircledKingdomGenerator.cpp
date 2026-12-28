@@ -1225,6 +1225,9 @@ GeneratorDefinition encircledKingdomDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:stronghold", "feature:stone-walls", "feature:lakes", "style:siege",
-		 "style:fortified"}};
+		{"terrain:stronghold", "style:siege", "style:fortified", "water:moderate", "land:connected",
+		 "access:open", "access:chokepoints", "homes:open", "center:stronghold", "fruit:home",
+		 "vegetation:sparse", "economy:scarce-wheat", "layout:radial", "feature:moats",
+		 "feature:oases", "feature:desert", "feature:orchard", "feature:farmland",
+		 "feature:stone-walls", "feature:roads", "feature:bridges"}};
 }

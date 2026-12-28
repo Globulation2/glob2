@@ -725,5 +725,8 @@ GeneratorDefinition anthillDefinition()
 		designFailure<design>,
 		validateWorld,
 		// An organic tunnel network in solid rock, not a constructed battle arena.
-		{"terrain:natural", "feature:caves", "feature:stone-walls", "style:tight-building"}};
+		{"terrain:natural", "style:tight-building", "style:sprawling", "water:scarce",
+		 "land:connected", "access:chokepoints", "homes:walled", "center:none", "fruit:scattered",
+		 "vegetation:barren", "economy:balanced", "layout:organic", "feature:caves",
+		 "feature:roads"}};
 }

@@ -1458,6 +1458,9 @@ GeneratorDefinition fjordContinentDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:natural", "feature:ocean", "feature:islands", "feature:snow", "style:sprawling",
+		{"terrain:natural", "style:expansion", "water:dominant", "land:connected",
+		 "access:chokepoints", "homes:defined", "center:prize", "fruit:contested", "fruit:central",
+		 "vegetation:barren", "economy:scarce-wheat", "economy:scarce-wood", "layout:radial",
+		 "feature:ocean", "feature:islands", "feature:cliffs", "feature:snow",
 		 "fairness:repeated-wedge"}};
 }

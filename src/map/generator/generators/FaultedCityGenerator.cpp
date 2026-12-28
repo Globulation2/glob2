@@ -1198,5 +1198,9 @@ GeneratorDefinition faultedCityDefinition()
 			true,
 			validateRequest,
 			validateWorld,
-			{"terrain:urban", "feature:stone-walls", "feature:lakes", "style:expansion"}};
+			{"terrain:urban", "style:expansion", "water:moderate", "land:connected",
+			 "access:chokepoints", "homes:defined", "center:none", "fruit:scattered",
+			 "fruit:contested", "vegetation:sparse", "economy:rich-stone", "layout:grid",
+			 "feature:lakes", "feature:cliffs", "feature:orchard", "feature:stone-walls",
+			 "feature:roads"}};
 }

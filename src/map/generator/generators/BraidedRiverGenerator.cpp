@@ -1976,5 +1976,9 @@ GeneratorDefinition braidedRiverDefinition()
 			true,
 			requestFault,
 			validateWorld,
-			{"terrain:natural", "feature:river", "feature:islands", "style:sprawling"}};
+			{"terrain:natural", "style:sprawling", "style:expansion", "water:moderate",
+			 "land:connected", "access:open", "access:chokepoints", "homes:open", "center:prize",
+			 "fruit:contested", "vegetation:sparse", "economy:balanced", "layout:banded",
+			 "feature:river", "feature:fords", "feature:islands", "feature:cliffs",
+			 "feature:plains"}};
 }

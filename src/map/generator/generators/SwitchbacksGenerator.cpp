@@ -1113,6 +1113,9 @@ GeneratorDefinition switchbacksDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:arena", "feature:mountains", "feature:stone-walls", "style:siege",
-		 "style:contested-center", "fairness:repeated-wedge"}};
+		{"terrain:arena", "style:siege", "style:fortified", "water:moderate", "land:connected",
+		 "access:chokepoints", "homes:walled", "center:prize", "fruit:home", "fruit:central",
+		 "vegetation:lush", "economy:rich-wheat", "layout:radial", "feature:mountains",
+		 "feature:orchard", "feature:farmland", "feature:stone-walls", "feature:roads",
+		 "fairness:repeated-wedge"}};
 }

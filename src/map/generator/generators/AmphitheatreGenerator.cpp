@@ -936,6 +936,9 @@ GeneratorDefinition amphitheatreDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:arena", "feature:stone-walls", "feature:orchard", "style:siege",
-		 "style:contested-center", "fairness:repeated-wedge"}};
+		{"terrain:arena", "style:siege", "style:fortified", "water:moderate", "land:connected",
+		 "access:chokepoints", "homes:walled", "center:prize", "fruit:central",
+		 "vegetation:moderate", "economy:balanced", "layout:radial", "feature:lakes",
+		 "feature:volcanic", "feature:terraces", "feature:orchard", "feature:stone-walls",
+		 "fairness:repeated-wedge"}};
 }

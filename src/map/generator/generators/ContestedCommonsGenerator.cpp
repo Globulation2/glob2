@@ -1637,5 +1637,9 @@ GeneratorDefinition contestedCommonsDefinition()
 		true,
 		nullptr,
 		validateWorld,
-		{"terrain:natural", "feature:islands", "style:contested-center"}};
+		{"terrain:natural", "style:expansion", "water:dominant", "land:connected",
+		 "access:chokepoints", "homes:defined", "center:prize", "fruit:central",
+		 "vegetation:moderate", "economy:balanced", "layout:radial", "feature:lakes",
+		 "feature:ocean", "feature:islands", "feature:cliffs", "feature:orchard",
+		 "feature:farmland", "feature:roads", "feature:causeways"}};
 }

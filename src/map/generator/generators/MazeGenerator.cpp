@@ -1389,6 +1389,8 @@ GeneratorDefinition mazeDefinition()
 		true,
 		validate,
 		validateWorld,
-		{"terrain:arena", "feature:maze", "feature:stone-walls", "style:tight-building",
-		 "style:siege"}};
+		{"terrain:stronghold", "style:tight-building", "style:siege", "style:fortified",
+		 "water:scarce", "land:connected", "access:chokepoints", "homes:walled", "center:none",
+		 "fruit:scattered", "vegetation:moderate", "economy:rich-stone", "layout:grid",
+		 "feature:moats", "feature:cliffs", "feature:stone-walls", "feature:roads", "feature:maze"}};
 }

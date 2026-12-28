@@ -1159,6 +1159,8 @@ GeneratorDefinition coralDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:natural", "feature:islands", "feature:ocean", "style:sprawling",
-		 "fairness:repeated-wedge"}};
+		{"terrain:natural", "style:tight-building", "style:sprawling", "style:expansion",
+		 "water:dominant", "land:connected", "access:chokepoints", "homes:defined", "center:prize",
+		 "fruit:contested", "vegetation:moderate", "economy:balanced", "layout:recursive",
+		 "feature:ocean", "feature:roads", "feature:causeways", "fairness:repeated-wedge"}};
 }

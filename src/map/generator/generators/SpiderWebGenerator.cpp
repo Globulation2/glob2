@@ -1081,6 +1081,8 @@ GeneratorDefinition spiderWebDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:arena", "feature:snow", "feature:oases", "feature:islands", "style:contested-center",
-		 "fairness:repeated-wedge"}};
+		{"terrain:arena", "style:tight-building", "water:dominant", "land:connected",
+		 "access:chokepoints", "homes:defined", "center:prize", "fruit:central",
+		 "vegetation:barren", "economy:balanced", "layout:radial", "feature:ocean", "feature:oases",
+		 "feature:snow", "feature:roads", "fairness:repeated-wedge"}};
 }

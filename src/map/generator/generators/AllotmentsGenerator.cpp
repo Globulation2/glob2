@@ -797,5 +797,8 @@ GeneratorDefinition allotmentsDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:natural", "feature:farmland", "feature:orchard", "style:tight-building", "fairness:stamped-lattice"}};
+		{"terrain:natural", "style:expansion", "water:moderate", "land:connected", "access:open",
+		 "homes:defined", "center:none", "fruit:scattered", "vegetation:lush", "economy:rich-wood",
+		 "layout:grid", "feature:orchard", "feature:farmland", "feature:roads",
+		 "fairness:stamped-lattice"}};
 }

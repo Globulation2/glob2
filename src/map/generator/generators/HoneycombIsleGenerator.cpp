@@ -1514,7 +1514,10 @@ GeneratorDefinition honeycombIsleDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:novelty", "feature:hexagons", "feature:islands", "feature:river", "feature:farmland",
-		 "feature:forest", "feature:mountains", "feature:lakes", "feature:orchard",
-		 "style:contested-center"}};
+		{"terrain:novelty", "style:expansion", "water:abundant", "land:connected", "access:open",
+		 "access:chokepoints", "homes:defined", "center:prize", "fruit:central", "vegetation:lush",
+		 "economy:balanced", "layout:grid", "feature:lakes", "feature:river", "feature:ocean",
+		 "feature:oases", "feature:islands", "feature:mountains", "feature:forest",
+		 "feature:orchard", "feature:farmland", "feature:roads", "feature:bridges",
+		 "feature:hexagons"}};
 }

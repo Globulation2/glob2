@@ -1076,6 +1076,9 @@ GeneratorDefinition riceTerracesDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:natural", "feature:terraces", "feature:river", "feature:farmland",
-		 "style:tight-building", "fairness:stamped-lattice"}};
+		{"terrain:natural", "style:expansion", "water:moderate", "land:connected", "access:open",
+		 "access:chokepoints", "homes:open", "center:none", "fruit:contested", "vegetation:lush",
+		 "economy:rich-wheat", "layout:banded", "feature:river", "feature:fords",
+		 "feature:terraces", "feature:forest", "feature:farmland", "feature:roads",
+		 "feature:bridges", "fairness:stamped-lattice"}};
 }

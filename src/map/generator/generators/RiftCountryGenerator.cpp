@@ -1901,6 +1901,9 @@ GeneratorDefinition riftCountryDefinition()
 			true,
 			designFailure<design>,
 			validateWorld,
-			{"terrain:natural", "feature:volcanic", "feature:snow", "feature:lakes", "feature:bridges",
-			 "style:siege", "style:expansion"}};
+			{"terrain:natural", "style:expansion", "style:siege", "water:moderate",
+			 "land:connected", "access:chokepoints", "homes:walled", "center:none",
+			 "fruit:contested", "vegetation:sparse", "economy:balanced", "layout:organic",
+			 "feature:lakes", "feature:snow", "feature:volcanic", "feature:chasms", "feature:roads",
+			 "feature:bridges"}};
 }

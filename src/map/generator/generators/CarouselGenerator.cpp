@@ -1290,6 +1290,9 @@ GeneratorDefinition carouselDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:arena", "feature:stone-walls", "style:siege", "style:tight-building",
-		 "fairness:repeated-wedge"}};
+		{"terrain:arena", "style:tight-building", "style:siege", "style:fortified",
+		 "water:abundant", "land:connected", "access:chokepoints", "homes:walled", "center:prize",
+		 "fruit:central", "vegetation:lush", "economy:rich-wheat", "layout:radial",
+		 "feature:volcanic", "feature:orchard", "feature:farmland", "feature:stone-walls",
+		 "feature:roads", "feature:causeways", "fairness:repeated-wedge"}};
 }

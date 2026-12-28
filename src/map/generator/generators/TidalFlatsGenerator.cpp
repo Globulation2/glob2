@@ -1146,6 +1146,9 @@ GeneratorDefinition tidalFlatsDefinition()
 		validateWorld,
 		// The background is exposed mud and sand, not open ocean water - "tidal" reads more
 		// accurately than "ocean" for a render, and the two share no water color in common.
-		{"terrain:natural", "feature:islands", "feature:tidal", "style:contested-center",
+		{"terrain:natural", "style:sprawling", "style:expansion", "water:scarce", "land:connected",
+		 "access:open", "homes:defined", "center:prize", "fruit:scattered", "fruit:central",
+		 "vegetation:barren", "economy:scarce-wood", "layout:radial", "feature:lakes",
+		 "feature:tidal", "feature:oases", "feature:islands", "feature:orchard",
 		 "fairness:repeated-wedge"}};
 }

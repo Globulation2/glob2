@@ -566,5 +566,9 @@ GeneratorDefinition drumlinFieldDefinition()
 		homesFailure,
 		validateWorld,
 		// Elongated islands repeat in aligned parallel rows across the whole map.
-		{"terrain:natural", "feature:lakes", "style:tight-building", "fairness:stamped-lattice"}};
+		{"terrain:natural", "style:tight-building", "style:sprawling", "water:dominant",
+		 "land:connected", "access:chokepoints", "homes:defined", "center:none", "fruit:contested",
+		 "vegetation:lush", "economy:balanced", "layout:organic", "feature:lakes",
+		 "feature:islands", "feature:orchard", "feature:farmland", "feature:causeways",
+		 "fairness:stamped-lattice"}};
 }

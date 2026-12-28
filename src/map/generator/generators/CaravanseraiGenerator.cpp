@@ -1204,6 +1204,9 @@ GeneratorDefinition caravanseraiDefinition()
 			true,
 			designFailure<design>,
 			validateWorld,
-			{"terrain:natural", "feature:desert", "feature:oases", "style:sprawling",
-			 "fairness:stamped-lattice"}};
+			{"terrain:natural", "style:tight-building", "style:sprawling", "water:scarce",
+			 "land:connected", "access:open", "homes:defined", "center:none", "fruit:contested",
+			 "vegetation:barren", "economy:scarce-wheat", "economy:scarce-wood", "layout:grid",
+			 "feature:oases", "feature:mountains", "feature:canyons", "feature:desert",
+			 "feature:orchard", "feature:stone-walls", "feature:roads", "fairness:stamped-lattice"}};
 }

@@ -966,6 +966,9 @@ GeneratorDefinition hillsDefinition()
 			true,
 			designFailure<design>,
 			validateWorld,
-			{"terrain:natural", "feature:terraces", "feature:river", "feature:stone-walls",
-			 "feature:farmland", "style:tight-building", "fairness:stamped-lattice"}};
+			{"terrain:natural", "style:tight-building", "style:fortified", "water:abundant",
+			 "land:connected", "access:chokepoints", "homes:walled", "center:none",
+			 "fruit:contested", "vegetation:lush", "economy:rich-wheat", "layout:grid",
+			 "feature:river", "feature:fords", "feature:terraces", "feature:farmland",
+			 "feature:stone-walls", "feature:roads", "fairness:stamped-lattice"}};
 }

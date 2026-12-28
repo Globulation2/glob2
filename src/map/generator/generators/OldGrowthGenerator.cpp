@@ -354,5 +354,8 @@ GeneratorDefinition oldGrowthDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:natural", "feature:forest", "style:expansion"}};
+		{"terrain:natural", "style:expansion", "water:scarce", "land:connected", "access:clearing",
+		 "homes:defined", "center:none", "fruit:contested", "vegetation:lush",
+		 "economy:scarce-wheat", "economy:rich-wood", "layout:organic", "feature:lakes",
+		 "feature:forest", "feature:orchard"}};
 }

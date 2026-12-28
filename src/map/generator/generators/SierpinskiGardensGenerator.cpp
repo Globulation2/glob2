@@ -676,5 +676,9 @@ GeneratorDefinition sierpinskiGardensDefinition()
 			true,
 			[](const GenerationRequest &r) { return plan(r).failure; },
 			validateWorld,
-			{"terrain:urban", "feature:lakes", "style:contested-center", "style:tight-building"}};
+			{"terrain:urban", "style:expansion", "water:scarce", "land:connected", "access:open",
+			 "homes:defined", "center:prize", "fruit:scattered", "fruit:central",
+			 "vegetation:moderate", "economy:scarce-wheat", "layout:recursive", "feature:lakes",
+			 "feature:canals", "feature:moats", "feature:orchard", "feature:hedges",
+			 "feature:roads", "feature:causeways", "fairness:exact-symmetry"}};
 }

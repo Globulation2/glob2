@@ -209,10 +209,13 @@ GeneratorDefinition {lower}Definition()
 			true,
 			nullptr,
 			validateWorld,
-			// Catalog tags for the landscape picker's filters: several, one "terrain:" and every
-			// "feature:" a player would look for, a "style:", and a "fairness:" when the homes are
-			// fair by construction. Placeholders: replace them with the map's own.
-			{{"terrain:natural", "feature:lakes", "style:wide-open", "fairness:stamped-lattice"}}}};
+			// Catalog tags for the landscape picker's filters, from the vocabulary in
+			// GeneratorTags.h (docs/map-generators/tags.md): every required category, each
+			// "feature:" a player would look for, and a "fairness:" only when the homes are fair
+			// by construction. Placeholders: replace them with the map's own.
+			{{"terrain:natural", "style:wide-open", "water:moderate", "land:connected",
+			 "access:open", "homes:open", "center:none", "fruit:none", "vegetation:moderate",
+			 "economy:balanced", "layout:organic", "feature:lakes"}}}};
 }}
 '''
 

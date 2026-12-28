@@ -1145,6 +1145,8 @@ GeneratorDefinition rainShadowDefinition()
 		validateWorld,
 		// Identical ridge-and-valley bands repeat in parallel across the map, same mechanism
 		// as Bajada's fans.
-		{"terrain:natural", "feature:mountains", "feature:river", "feature:desert",
-		 "style:wide-open", "fairness:stamped-lattice"}};
+		{"terrain:natural", "style:wide-open", "water:moderate", "land:connected", "access:open",
+		 "access:chokepoints", "homes:defined", "center:none", "fruit:scattered",
+		 "vegetation:moderate", "economy:rich-wheat", "layout:banded", "feature:river",
+		 "feature:mountains", "feature:desert", "feature:farmland", "fairness:stamped-lattice"}};
 }

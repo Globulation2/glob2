@@ -1353,6 +1353,9 @@ GeneratorDefinition continentsDefinition()
 		// real GIS data and not attempting to be balanced" - the rendered map is a recognisable
 		// real coastline (this build's atlas draws Australia and New Zealand), the same kind of
 		// signature Emoji's drawn shapes are tagged novelty for, not a landscape designed for play.
-		{"terrain:natural", "terrain:novelty", "feature:river", "feature:mountains",
-		 "feature:desert", "feature:lakes", "feature:islands", "style:wide-open"}};
+		{"terrain:novelty", "style:wide-open", "water:dominant", "land:connected", "access:open",
+		 "access:swimming", "homes:open", "center:none", "fruit:scattered", "vegetation:moderate",
+		 "economy:scarce-stone", "layout:figurative", "feature:lakes", "feature:river",
+		 "feature:ocean", "feature:islands", "feature:mountains", "feature:desert", "feature:snow",
+		 "feature:forest", "feature:novelty-shapes"}};
 }

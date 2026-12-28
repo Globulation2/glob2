@@ -2852,5 +2852,7 @@ GeneratorDefinition watershedDefinition()
 		true,
 		validate,
 		validateWorld,
-		{"terrain:natural", "feature:river", "style:wide-open"}};
+		{"terrain:natural", "style:wide-open", "water:abundant", "land:connected",
+		 "access:chokepoints", "homes:open", "center:none", "fruit:scattered", "vegetation:sparse",
+		 "economy:balanced", "layout:organic", "feature:river", "feature:ocean", "feature:fords"}};
 }

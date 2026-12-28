@@ -629,9 +629,11 @@ Element LandscapePickerScreen::build(const Presentation &p)
 	fe::WrapOptions grid;
 	grid.minChildWidth = p.pt(compact ? 150 : 200);
 	grid.gap = p.pt(12);
-	// Narrow screens scroll the controls away with the grid instead of squeezing it.
+	// Narrow screens scroll the controls away with the grid instead of squeezing it, and so
+	// does a catalog with more filter categories than a fixed header can hold at large text.
+	const bool headerScrolls = compact || filterCategories.size() > 6;
 	std::vector<Element> sections;
-	if (compact)
+	if (headerScrolls)
 		sections.push_back(fe::column(std::move(header), {p.pt(8)}));
 	sections.push_back(fe::wrap(std::move(cards), grid));
 	if (!unavailable.empty())
@@ -673,7 +675,7 @@ Element LandscapePickerScreen::build(const Presentation &p)
 														std::move(names), std::move(allowed), selected,
 														[this](int index) { select(index); });
 	}
-	if (compact)
+	if (headerScrolls)
 		header.clear();
 	const bool valid = selected >= 0 && selected < int(entries.size());
 	const std::string useLabel = tr("Use") + (valid && !compact ? " " + entries[std::size_t(selected)].name : "");

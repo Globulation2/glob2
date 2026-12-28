@@ -559,6 +559,8 @@ GeneratorDefinition breachableHighlandsDefinition()
 		// "Arena" is reserved for maps built around one shared, contested battleground
 		// (Carousel, Amphitheatre, ...); this is a lattice of separate walled valleys, each a
 		// colony's own stronghold, so it gets the other terrain value that pattern uses (Forts).
-		{"terrain:stronghold", "feature:mountains", "feature:stone-walls", "style:siege",
-		 "fairness:stamped-lattice"}};
+		{"terrain:stronghold", "style:expansion", "style:siege", "style:fortified", "water:scarce",
+		 "land:connected", "access:chokepoints", "homes:walled", "center:none", "fruit:contested",
+		 "vegetation:sparse", "economy:rich-stone", "layout:grid", "feature:lakes",
+		 "feature:mountains", "feature:farmland", "feature:stone-walls", "fairness:stamped-lattice"}};
 }

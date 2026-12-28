@@ -2299,6 +2299,8 @@ GeneratorDefinition hiddenOasisDefinition()
 		// The sealed basin is the contested centre and the towers over the gorge make it a siege;
 		// the massif and buttes are terrain cliffs. Colonies are found by a walk-band search, so
 		// no fairness tag.
-		{"terrain:natural", "feature:mountains", "feature:desert",
-		 "feature:oases", "style:contested-center", "style:siege"}};
+		{"terrain:natural", "style:expansion", "style:siege", "water:scarce", "land:connected",
+		 "access:open", "homes:open", "center:prize", "fruit:scattered", "vegetation:barren",
+		 "economy:scarce-wood", "layout:organic", "feature:oases", "feature:mountains",
+		 "feature:canyons", "feature:desert", "feature:roads"}};
 }

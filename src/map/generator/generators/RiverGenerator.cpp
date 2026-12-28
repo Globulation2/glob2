@@ -1079,5 +1079,7 @@ GeneratorDefinition riverDefinition()
 			true,
 			nullptr,
 			validateWorld,
-			{"terrain:natural", "feature:river", "style:wide-open"}};
+			{"terrain:natural", "style:wide-open", "water:abundant", "land:connected",
+			 "access:open", "homes:open", "center:water", "fruit:scattered", "vegetation:moderate",
+			 "economy:balanced", "layout:banded", "feature:river", "feature:desert"}};
 }

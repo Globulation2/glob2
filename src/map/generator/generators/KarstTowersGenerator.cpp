@@ -1468,6 +1468,9 @@ GeneratorDefinition karstTowersDefinition()
 		true,
 		designFailure<design>,
 		validateWorld,
-		{"terrain:natural", "feature:river", "feature:mountains", "feature:lakes",
-		 "style:tight-building", "fairness:stamped-lattice"}};
+		{"terrain:natural", "style:tight-building", "style:fortified", "water:moderate",
+		 "land:connected", "access:chokepoints", "homes:walled", "center:none", "fruit:scattered",
+		 "vegetation:moderate", "economy:balanced", "layout:grid", "feature:lakes", "feature:river",
+		 "feature:fords", "feature:mountains", "feature:terraces", "feature:farmland",
+		 "feature:bridges", "fairness:stamped-lattice"}};
 }

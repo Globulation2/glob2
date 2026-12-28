@@ -25,6 +25,7 @@
 #include "GenerationContext.h"
 #include "GenerationService.h"
 #include "GenerationValidation.h"
+#include "GeneratorTags.h"
 #include "HeadlessGlobals.h"
 #include "HeadlessGame.h"
 #include "GlobalContainer.h"
@@ -722,6 +723,34 @@ TEST_SUITE("MapGeneratorDefaults")
             }
         }
     }
+
+	TEST_CASE("built-in generators carry catalog tags from the shared vocabulary")
+	{
+		// docs/map-generators/tags.md: every playable built-in has each required category.
+		const auto &registry = GeneratorRegistry::builtins();
+		for (int method : registry.methods())
+		{
+			const auto &definition = registry.at(method);
+			INFO(definition.id);
+			CHECK(GeneratorTags::problem(definition.tags, definition.editorOnly) == "");
+		}
+		const std::vector<std::string> complete = {
+			"terrain:natural", "style:wide-open", "water:moderate", "land:connected", "access:open",
+			"homes:open", "center:none", "fruit:home", "vegetation:moderate", "economy:balanced",
+			"layout:organic"};
+		CHECK(GeneratorTags::problem(complete, false) == "");
+		CHECK(GeneratorTags::problem({"special:editor-only"}, true) == "");
+		CHECK(GeneratorTags::problem({"special:editor-only"}, false) == "missing a terrain: tag");
+		auto tags = complete;
+		tags.push_back("feature:lagoon");
+		CHECK(GeneratorTags::problem(tags, false) == "unknown tag feature:lagoon");
+		tags.back() = "water:dominant";
+		CHECK(GeneratorTags::problem(tags, false) == "too many water: tags");
+		tags.back() = "fruit:none";
+		CHECK(GeneratorTags::problem(tags, false) == "fruit:none cannot be combined with another fruit: tag");
+		tags.back() = "layout:organic";
+		CHECK(GeneratorTags::problem(tags, false) == "duplicate tag layout:organic");
+	}
 
 	TEST_CASE("search domains preserve legal values and constrain deterministic rolls")
 	{

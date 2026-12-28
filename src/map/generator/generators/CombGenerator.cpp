@@ -761,5 +761,8 @@ GeneratorDefinition combDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:natural", "feature:river", "feature:islands", "style:siege", "style:sprawling"}};
+		{"terrain:natural", "style:sprawling", "style:siege", "water:abundant", "land:connected",
+		 "access:open", "access:chokepoints", "homes:open", "center:water", "fruit:home",
+		 "vegetation:sparse", "economy:scarce-wood", "layout:banded", "feature:river",
+		 "feature:ocean", "feature:farmland"}};
 }

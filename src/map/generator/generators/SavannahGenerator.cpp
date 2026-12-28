@@ -892,5 +892,8 @@ GeneratorDefinition savannahDefinition()
 			true,
 			designFailure<design>,
 			validateWorld,
-			{"terrain:natural", "style:wide-open"}};
+			{"terrain:natural", "style:wide-open", "style:expansion", "water:scarce",
+			 "land:connected", "access:open", "homes:open", "center:none", "fruit:contested",
+			 "vegetation:sparse", "economy:balanced", "layout:organic", "feature:lakes",
+			 "feature:plains", "feature:farmland", "feature:roads"}};
 }

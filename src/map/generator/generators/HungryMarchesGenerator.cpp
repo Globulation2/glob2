@@ -1380,5 +1380,8 @@ GeneratorDefinition hungryMarchesDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:natural", "feature:lakes", "style:wide-open", "style:contested-center"}};
+		{"terrain:natural", "style:wide-open", "style:expansion", "water:scarce", "land:connected",
+		 "access:open", "homes:open", "center:prize", "fruit:none", "vegetation:sparse",
+		 "economy:scarce-wheat", "layout:radial", "feature:lakes", "feature:fords", "feature:swamp",
+		 "feature:plains", "feature:roads", "feature:bridges"}};
 }

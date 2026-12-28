@@ -943,5 +943,8 @@ GeneratorDefinition symmetricArenaDefinition()
 		true,
 		validate,
 		validateWorld,
-		{"terrain:arena", "feature:orchard", "style:contested-center", "fairness:exact-symmetry"}};
+		{"terrain:arena", "style:wide-open", "water:moderate", "land:connected", "access:open",
+		 "homes:open", "center:prize", "fruit:central", "vegetation:moderate", "economy:rich-stone",
+		 "layout:radial", "feature:lakes", "feature:moats", "feature:orchard", "feature:causeways",
+		 "fairness:exact-symmetry"}};
 }

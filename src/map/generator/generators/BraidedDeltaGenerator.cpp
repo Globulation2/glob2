@@ -1186,6 +1186,9 @@ GeneratorDefinition braidedDeltaDefinition()
 			true,
 			designFailure<design>,
 			validateWorld,
-			{"terrain:natural", "feature:river", "feature:swamp", "feature:desert", "feature:islands",
-			 "style:contested-center"}};
+			{"terrain:natural", "style:wide-open", "style:expansion", "water:moderate",
+			 "land:connected", "access:open", "homes:open", "center:prize", "fruit:central",
+			 "vegetation:sparse", "economy:scarce-wheat", "layout:organic", "feature:river",
+			 "feature:fords", "feature:swamp", "feature:islands", "feature:mountains",
+			 "feature:desert", "feature:bridges"}};
 }

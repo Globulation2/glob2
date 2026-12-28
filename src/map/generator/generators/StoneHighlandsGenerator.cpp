@@ -1623,5 +1623,8 @@ GeneratorDefinition stoneHighlandsDefinition()
 		true,
 		validateRequest,
 		validateWorld,
-		{"terrain:natural", "feature:stone-walls", "feature:mountains", "style:tight-building"}};
+		{"terrain:natural", "style:tight-building", "water:moderate", "land:connected",
+		 "access:chokepoints", "homes:defined", "center:none", "fruit:scattered",
+		 "vegetation:moderate", "economy:balanced", "layout:organic", "feature:lakes",
+		 "feature:mountains", "feature:cliffs", "feature:roads"}};
 }

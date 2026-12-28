@@ -835,6 +835,8 @@ GeneratorDefinition orchardCommonsDefinition()
 			true,
 			validateRequest,
 			validateWorld,
-			{"terrain:natural", "feature:river", "feature:forest", "feature:lakes",
-			 "feature:desert", "style:contested-center", "style:wide-open"}};
+			{"terrain:natural", "style:wide-open", "water:moderate", "land:connected",
+			 "access:open", "homes:open", "center:prize", "fruit:central", "vegetation:moderate",
+			 "economy:scarce-stone", "layout:banded", "feature:lakes", "feature:river",
+			 "feature:fords", "feature:orchard"}};
 }
