@@ -19,7 +19,7 @@ orchard is the prize.
   | Threads | Barren: buildable, nothing grows, holds crops back like sand | Arctic tundra | Every thread farther than 7 steps from a lead or the sea |
   | Green threads, pads, islets, dome | Grass | Lush grass | Threads within 7 steps of a lead or the sea, every pad, every dew drop, a clearing round every stone knot, the dome's plateau |
   | Beaches | Sand: nothing grows on it, holds crops back | Pale sand | Every grass vertex beside open water (the sea, a lead, a spring); tundra and ice meet the water bare |
-  | Roads and ramps | Paths: twice as fast, nothing grows | Moonstone | Down every whole thread, and up the dome |
+  | Roads and ramps | Paths: half again as fast, nothing grows | Moonstone | Down every whole thread, and up the dome |
   | The dome's wall | Obstacles: stops feet and arrows | Glacier | Four tiles round the hub's edge, broken by one ramp per colony up its home spoke |
 
   A cell's key is its sector in the wedge and its radius, shared by its image in every wedge, so
@@ -70,7 +70,7 @@ orchard is the prize.
   white road runs down the middle of every spoke and the frame two vertices wide and down every
   whole capture thread one vertex wide (`paveRoute`), off the pads and dew drops and stopping at the
   dome, which every colony climbs by the ramp up its home spoke; torn stubs, which are dead ends,
-  get none. Roads double walking speed, can be built on, and nothing grows on or across them, so
+  get none. Roads raise walking speed by half, can be built on, and nothing grows on or across them, so
   no field closes a green thread. Threads thin on small maps to no less than 75% of the control.
 - **Rectangular maps.** The web is designed in a circle on the map's shorter side and placed on the
   map by `Stretch`, so on a rectangular map it fills the map as an ellipse; widths stay in tiles.

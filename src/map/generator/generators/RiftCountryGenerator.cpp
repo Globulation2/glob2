@@ -37,7 +37,7 @@ using namespace MapGeneration;
 //   fjord           deep water          no               slow   yes              yes
 //   lava flow       lava                no               no     burning          yes
 //
-// The bridge is a path: walked at double speed and built on. Ice is walked at half speed, wears
+// The bridge is a path: walked at one and a half times the speed and built on. Ice is walked at half speed, wears
 // units down, and nothing can be built on it.
 //
 // WHY IT PLAYS WELL (docs/map-generators/game-rules-for-map-design.md). Every home plate has six
@@ -1142,7 +1142,7 @@ void layAsh(Layout &L, GenerationContext &context)
 // are joined one to the next round the plate. With the bridges and the ice, which carry no crops
 // either, the tracks join the colonies for good, and validateWorld refuses a map where they do
 // not. The yard is paved too, so a swarm keeps room for a first base. Paving is the engine's
-// path ground: units walk it at double speed and it can be built on.
+// path ground: units walk it at one and a half times the speed and it can be built on.
 
 // A tile a track may take: land with no pond at a corner and no fjord beside it, whose water
 // would be stamped over the paving.

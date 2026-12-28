@@ -52,7 +52,7 @@ using namespace MapGeneration;
 // THE TERRAIN DOES THE WORK. Each kind of ground is used for its rule and the look is painted last.
 //   Obstacles  the pit's wall: no walking, swimming or shooting through it
 //   Ridges     the wall's shoulders beside each gate, which towers shoot over, and the country's tors
-//   Paths      the haul roads and the crossings' decks: twice the speed
+//   Paths      the haul roads and the crossings' decks: one and a half times the speed
 //   Rough      the crossings' gravel banks, the fords, scree and spoil: slow, and nothing can be built,
 //              so nobody walls a crossing shut
 //   Barren     the pit's floor and the high heath: open to building, and nothing grows
@@ -1306,7 +1306,7 @@ Layout designAfresh(const GenerationRequest &request, GenerationContext &context
 	}
 
 	// The haul roads: from every colony's dooryard to the crossing it reaches soonest, wandering with
-	// the land and sharing a road already laid. Paths double a unit's speed and take no crop.
+	// the land and sharing a road already laid. Paths raise a unit's speed by half and take no crop.
 	std::vector<unsigned char> homes(n, 0);
 	for (int site : L.sites)
 		homes[site] = 1;

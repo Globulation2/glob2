@@ -52,7 +52,7 @@ using namespace MapGeneration;
 //   `stone-amount` and a frayed scree apron where open ground meets them.
 // - Mud makes the shore meadows grow, which thins the forest by the lakes; when that costs the swim
 //   its shortcut, the layout is furnished again with revision 7's plain beaches.
-// - Trails and portage approaches are Paths (TRAIL; boardwalk where they meet wet ground): twice
+// - Trails and portage approaches are Paths (TRAIL; boardwalk where they meet wet ground): one and a half times
 //   the walking speed, buildable, nothing grows on them and, unlike the old sand, they inhibit no
 //   crops, so the opening network pays and the portage cut's payoff is measured in walking time.
 // - Bay farms stay grass. Loam fields (Fertile, watering the land at 48/256) were built and dropped:

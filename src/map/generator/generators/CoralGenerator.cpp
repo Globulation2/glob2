@@ -124,7 +124,7 @@ constexpr int kWoodShare = 21;
 // grass (one look all over since revision 7, homes and courts included; revision 5 mottled it with
 // plain grass and left the courts plain), pale-sand beaches kept on every shore since the algae
 // regrows from them (the courts' sand rings in the same pale sand), a paved road (Paths,
-// twice as fast, nothing grows on it) two vertices wide down every branch that forks on, the land
+// half again as fast, nothing grows on it) two vertices wide down every branch that forks on, the land
 // bridges grass and beach like the branches (reef flats until revision 8), and the open ocean
 // deep where it is kDeepReach tiles from land in bodies of at least kDeepLeast vertices that reach
 // out beyond the pads' ring. The straits and lagoons inside the fans stay

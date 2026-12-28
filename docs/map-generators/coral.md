@@ -73,7 +73,7 @@ further it is from home.
   vertices wide (`paveRoute`, so the traced tiles are pure Paths) runs down the middle of every
   branch that forks on, laid after the beaches and off the pads, buds and expansion courts; dead-end
   tips get none, since they carry no traffic and their narrow land would be left without fields.
-  Roads double walking speed, can be built on, and nothing grows on or across them; the tiles
+  Roads raise walking speed by half, can be built on, and nothing grows on or across them; the tiles
   beside them are seams nothing can be built on, and the beaches keep a walkable lane along every
   edge. The land bridges carry no road: since revision 8 they are grass with a beach on both shores,
   like the branches (they were reef flats, slow and unbuildable, until then); nothing is planted on

@@ -80,7 +80,7 @@ using namespace MapGeneration;
 //   ground off.
 // - Boardwalk causeways (`causeways`): for each colony, the straight crossing of at most kCauseSpan
 //   water tiles from ground within kCauseNear steps of its swarm that saves the longest walk round,
-//   if it saves at least kCauseSave steps, is boardwalk (Paths: twice as fast, buildable, holds
+//   if it saves at least kCauseSave steps, is boardwalk (Paths: half again as fast, buildable, holds
 //   nothing). Both ends must already be walkable from the swarm: a causeway shortens a detour, it
 //   never joins ground that was apart. Rare by construction; each one's saving is in telemetry.
 // - A climate, looks only (Temperate bog, Tropical mangrove): one look per rule group, map-wide, for

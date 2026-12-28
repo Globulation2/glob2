@@ -32,7 +32,7 @@ round.
 
 ## Streets, facades and ruins
 
-- **Streets** are paved: twice as fast to walk, still buildable, and nothing grows on them. A paved
+- **Streets** are paved: half again as fast to walk, still buildable, and nothing grows on them. A paved
   street therefore seals every block from its neighbours.
 - **Facades.** The surviving facades of civic blocks, the hall frontages round reclaimed ruins and
   the plaza's colonnades are Ridges walls, drawn on vertices that lean away from the streets and

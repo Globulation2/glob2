@@ -335,12 +335,12 @@ class RuntimeContinuationTest
             REQUIRE(load(restored,bytes,text));
             REQUIRE(save(restored,text)==bytes);
             REQUIRE(!restored.is_updated(walking));
-            REQUIRE(restored.get_gradient(walking).get_height(4,1)==2);
+            REQUIRE(restored.get_gradient(walking).get_height(4,1)==3);
             REQUIRE(restored.get_gradient(geometry).get_height(4,1)==4);
             auto copy=restored.clone();
             REQUIRE(save(*copy,text)==save(restored,text));
         }
-        REQUIRE(original.get_gradient(walking).get_height(4,1)==2);
+        REQUIRE(original.get_gradient(walking).get_height(4,1)==3);
     }
 
 public:
@@ -723,15 +723,15 @@ TEST_SUITE("RuntimeContinuation")
 TEST_CASE("terrain weighted influence retains obstacles and sub-tile trail costs" *
           doctest::test_suite("RuntimeContinuation"))
 {
-    // Isolate a corridor from toroidal shortcuts; two trail entries cost one
-    // strength unit, while one ice entry costs two.
+    // Isolate a corridor from toroidal shortcuts; a trail entry costs seven tenths
+    // of a strength unit, while one ice entry costs two.
     std::vector<unsigned char> values(64,0);
     std::vector<TerrainType> terrain(64,GRASS);
     for(int x=1;x<=6;++x)values[8+x]=1;
     values[9]=20;terrain[10]=terrain[11]=TRAIL;terrain[12]=ICE;
     field::expandTerrainInfluence(values.data(),8,8,[&](size_t i){return terrain[i];});
-    CHECK(values[9]==20);CHECK(values[10]==19);CHECK(values[11]==19);
-    CHECK(values[12]==17);CHECK(values[13]==16);CHECK(values[8]==0);
+    CHECK(values[9]==20);CHECK(values[10]==19);CHECK(values[11]==18);
+    CHECK(values[12]==16);CHECK(values[13]==15);CHECK(values[8]==0);
 }
 
 TEST_CASE("irrigation heuristics require a positive enabled fertility contribution" *

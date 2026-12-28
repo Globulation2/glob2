@@ -29,7 +29,7 @@ harvest when their army commits elsewhere.
   the whole map), and the roads. Every home has the same copse a short walk out
   besides its starting timber.
 
-Roads and fords are paths: units walk them at twice the speed, nothing grows on
+Roads and fords are paths: units walk them at one and a half times the speed, nothing grows on
 them, and they can be built on. A ford can therefore be closed with a building.
 Heath can be built on, so an inn can stand at the edge of a crop bank, where
 revision 3's sand ring kept every building several tiles from the wheat. Mud

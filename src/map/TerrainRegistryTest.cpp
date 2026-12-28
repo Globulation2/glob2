@@ -100,7 +100,7 @@ TEST_SUITE("TerrainRegistry")
 		CHECK(loaded->digest() == updated->digest());
 		CHECK(std::string(loaded->presentation(first).name) == "test:a");
 		CHECK(std::string(loaded->presentation(first).label) == "Custom terrain");
-		CHECK(loaded->movement(0).minimum == 5); // Built-in road remains an admissible lower bound.
+		CHECK(loaded->movement(0).minimum == 7); // Built-in road remains an admissible lower bound.
 	}
 	TEST_CASE("appearance presets preserve snapshot names and resolved saved metadata")
 	{

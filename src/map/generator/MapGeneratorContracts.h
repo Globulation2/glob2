@@ -1660,7 +1660,7 @@ inline void caravanseraiContracts()
 					REQUIRE((!rules.walkable && !map.isResource(x, y)));
 					rockTiles += group(map, x, y) == 4;
 				}
-				if (rules.walkable && rules.buildable && rules.groundSpeedQ8 == 512)
+				if (rules.walkable && rules.buildable && rules.groundSpeedQ8 == map.terrainProperties(TRAIL).groundSpeedQ8)
 				{
 					REQUIRE((!map.isResource(x, y) && !rules.resourcesGrow));
 					++roadTiles;

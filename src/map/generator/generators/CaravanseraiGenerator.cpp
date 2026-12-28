@@ -51,7 +51,7 @@ using namespace MapGeneration;
 // worth of building room - and everything else is out in the sand: the stone and fruit are at the
 // caravanserais, which every pair of neighbours shares at equal distance, and in the quarry faces
 // cut into the mesas; the oases between add forward ground, grain and palms. The roads are the
-// map's logistics (revision 5): path ground, twice walking speed, buildable and never overgrown,
+// map's logistics (revision 5): path ground, one and a half times walking speed, buildable and never overgrown,
 // so a colony's carriers and armies move along the trade route far faster than across the dunes,
 // and an inn or tower built on the road holds it. Mesas are walls of rock (towers shoot over them)
 // the routes go round; their stone is quarried only from faces cut into their flanks.
@@ -1115,7 +1115,7 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 		const int x = t.remainderX(i), y = i / t.w;
 		const TerrainProperties &rules = map.terrainPropertiesAt(x, y);
 		if (roadTiles[i] && L.court[i] == 0 && L.road[i] &&
-			!(rules.walkable && rules.buildable && rules.groundSpeedQ8 == 512 && !rules.resourcesGrow))
+			!(rules.walkable && rules.buildable && rules.groundSpeedQ8 == map.terrainProperties(TRAIL).groundSpeedQ8 && !rules.resourcesGrow))
 			return "A caravan road is not a road at (" + at(i) + ").";
 		if (L.rockTile[i] && map.isResource(x, y))
 			return "Something stands on a mesa's rock at (" + at(i) + ").";

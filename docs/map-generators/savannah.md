@@ -126,7 +126,7 @@ operations explain their units; the evidence section records actual verification
   no plot, never inside any home reservation but its own approach, and never inside a
   hole's disc, which is its inn clearing and fields; a trail crossing water or a plot
   has a gap there. Trails are reserved three tiles wide so plain features avoid them.
-  Track doubles walking speed along it, which changes pacing between homes and holes.
+  Track raises walking speed by half along it, which changes pacing between homes and holes.
 - **Dried pools:** shared dart throwing with spacing 40 proposes clay pans of radius
   five with a mud bottom on the open plain; a 9-tile clearance box must be free, and
   radius eight is reserved. They hold no water: the earlier revision's pools watered a
