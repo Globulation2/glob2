@@ -1669,7 +1669,7 @@ Element CustomGameScreen::customizePage(const Presentation &p, bool narrow)
 		Glob2UI::setHelp(random, "generator random");
 		groups.push_back(fe::wrap({fe::button("generator/reset", tr("Reset to defaults"), [this] { resetParameters(); }, reset),
 								   fe::button("generator/random", tr("Random parameters"), [this] { randomizeParameters(); }, random)},
-								  {p.pt(8), p.pt(200), 2}));
+								  {p.pt(8), p.pt(155), 2}));
 	}
 	else
 	{

@@ -8738,3 +8738,13 @@ Crista
 Costas gémeas coloca duas colónias em cada ilha: escolha 2, 4, 8 ou 16 colónias.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Costas gémeas não consegue manter o terreno de uma colónia inteiro com esta semente.
+[Village]
+Aldeia
+[Free Cities]
+Cidades livres
+[4]
+4
+[5]
+5
+[6]
+6

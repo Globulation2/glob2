@@ -349,6 +349,7 @@ CLIENT_SOURCES = (
     'map/generator/generators/UniformGenerator.cpp',
     'map/generator/generators/WatershedGenerator.cpp',
     'map/generator/generators/TwinShoresGenerator.cpp',
+    'map/generator/generators/FreeCitiesGenerator.cpp',
     'map/generator/generators/RiftCountryGenerator.cpp',
     'map/generator/generators/LastTreelineGenerator.cpp',
     'map/generator/generators/BastionKeysGenerator.cpp',

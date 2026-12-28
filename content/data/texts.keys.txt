@@ -4368,3 +4368,8 @@
 [Ridge]
 [Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
+[Village]
+[Free Cities]
+[4]
+[5]
+[6]

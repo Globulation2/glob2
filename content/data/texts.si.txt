@@ -8738,3 +8738,13 @@ Greben
 Sestrske obale postavijo na vsak otok dve koloniji: izberite 2, 4, 8 ali 16 kolonij.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 S tem semenom Sestrske obale ne morejo ohraniti ozemlja kolonije v enem kosu.
+[Village]
+ගම
+[Free Cities]
+නිදහස් නගර
+[4]
+4
+[5]
+5
+[6]
+6

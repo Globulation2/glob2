@@ -8738,3 +8738,13 @@ AI
 双子海岸在每座岛上放置两个殖民地：请选择 2、4、8 或 16 个殖民地。
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 双子海岸无法在此种子下让殖民地的土地保持连成一片。
+[Village]
+村庄
+[Free Cities]
+自由城市
+[4]
+4
+[5]
+5
+[6]
+6

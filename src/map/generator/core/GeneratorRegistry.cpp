@@ -80,6 +80,7 @@
 #include "HungryMarchesGenerator.h"
 #include "RiftCountryGenerator.h"
 #include "TwinShoresGenerator.h"
+#include "FreeCitiesGenerator.h"
 #endif
 #include <algorithm>
 #include <set>
@@ -252,6 +253,7 @@ const GeneratorRegistry &GeneratorRegistry::builtins()
 											 OPTIONAL_GENERATOR(locustDefinition())
 											 OPTIONAL_GENERATOR(plantationsDefinition())
 											 OPTIONAL_GENERATOR(sunkenQuarterDefinition())
+											 OPTIONAL_GENERATOR(freeCitiesDefinition())
 											 uniformDefinition()});
 #undef OPTIONAL_GENERATOR
 	return registry;

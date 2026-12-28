@@ -2249,7 +2249,8 @@ DOCTEST_TYPE_TO_STRING_AS("riceTerraces", RegistryEntry<66>);
 DOCTEST_TYPE_TO_STRING_AS("locust", RegistryEntry<67>);
 DOCTEST_TYPE_TO_STRING_AS("plantations", RegistryEntry<68>);
 DOCTEST_TYPE_TO_STRING_AS("sunkenQuarter", RegistryEntry<69>);
-DOCTEST_TYPE_TO_STRING_AS("uniform", RegistryEntry<70>);
+DOCTEST_TYPE_TO_STRING_AS("freeCities", RegistryEntry<70>);
+DOCTEST_TYPE_TO_STRING_AS("uniform", RegistryEntry<71>);
 
 TEST_CASE_TEMPLATE("default generation repeatability rectangles and rejection [slow][map-generators]", Entry,
     RegistryEntry<0>,
@@ -2322,11 +2323,12 @@ TEST_CASE_TEMPLATE("default generation repeatability rectangles and rejection [s
     RegistryEntry<67>,
     RegistryEntry<68>,
     RegistryEntry<69>,
-    RegistryEntry<70>)
+    RegistryEntry<70>,
+    RegistryEntry<71>)
 {
     DefaultsFixture fixture;
     const auto methods = GeneratorRegistry::builtins().methods();
-    REQUIRE(methods.size() == 71);
+    REQUIRE(methods.size() == 72);
     MapGeneratorDefaultsTest::defaultGenerationContract(methods[Entry::index]);
 }
 
@@ -2337,6 +2339,141 @@ TEST_SUITE("MapGeneratorRegistry")
         DefaultsFixture fixture;
         MapGeneratorDefaultsTest::globalsInit();
         GeneratorContracts::generatorContracts();
+    }
+    TEST_CASE("Free Cities keeps the gates open and the ration dry [map-generators]")
+    {
+        DefaultsFixture fixture;
+        MapGeneratorDefaultsTest::globalsInit();
+        D r;
+        r.setMethodDefaults(GeneratorRegistry::builtins().idOf("free-cities"));
+        const auto &definition = GeneratorRegistry::builtins().at(r.method);
+        r.wDec = r.hDec = 7;
+        r.nbTeams = 4;
+        r.nbWorkers = 8;
+        for (int diameter : {26, 30, 34})
+        {
+            r.seed = diameter == 26 ? 1 : 3;
+            r.options["town-diameter"] = diameter;
+            r.options["landmark"] = 1; // market
+            r.options["gates"] = 3; // six gates
+            r.options["gate-width"] = 6;
+            Game game(nullptr);
+            auto result = GenerationService().generate(game, r, true);
+            INFO(result.diagnostic());
+            REQUIRE(result);
+            GenerationContext check(r);
+            REQUIRE(definition.validateWorld(game, check).empty());
+            int wall = -1, fruit = 0;
+            for (int i = 0; i < 128 * 128; ++i)
+            {
+                if (game.map.vertexTerrainAt(size_t(i)) == BOULDERS)
+                    wall = i;
+                const int type = game.map.getResource(i).type;
+                if (std::abs(i%128-64) <= 5 && std::abs(i/128-64) <= 5 &&
+                    type >= CHERRY && type < CHERRY+3)
+                    ++fruit;
+            }
+            if (r.seed == 1)
+                REQUIRE(fruit == 18);
+            REQUIRE(wall >= 0);
+            game.map.setVertexTerrain(wall % 128, wall / 128, GRASS);
+            REQUIRE_FALSE(definition.validateWorld(game, check).empty());
+        }
+        // An abundant planting used to replace the entire fertile bank here.
+        r.seed = 1409;
+        r.nbTeams = 2;
+        r.nbWorkers = 4;
+        r.options["town-diameter"] = 26;
+        r.options["gates"] = 2;
+        r.options["wood-amount"] = 200;
+        r.options["wheat-amount"] = 50;
+        r.options["stone-amount"] = 50;
+        r.options["fruit-amount"] = 200;
+        Game narrow(nullptr);
+        REQUIRE(GenerationService().generate(narrow, r, true));
+        r.nbTeams = 5;
+        REQUIRE_FALSE(definition.validateRequest(r).empty());
+        r.wDec = 8;
+        REQUIRE_FALSE(definition.validateRequest(r).empty());
+        r.hDec = 9;
+        r.nbTeams = 12;
+        REQUIRE(definition.validateRequest(r).empty());
+        r.nbTeams = 13;
+        REQUIRE_FALSE(definition.validateRequest(r).empty());
+        r.wDec = 9;
+        r.nbTeams = 16;
+        REQUIRE(definition.validateRequest(r).empty());
+    }
+    TEST_CASE("Free Cities scales crowded fields and preserves its landmarks [map-generators]")
+    {
+        DefaultsFixture fixture;
+        MapGeneratorDefaultsTest::globalsInit();
+        D r;
+        r.setMethodDefaults(GeneratorRegistry::builtins().idOf("free-cities"));
+        r.wDec = r.hDec = 7;
+        r.nbTeams = 4;
+        r.seed = 711; // A large pond used to wash out part of the market.
+        r.options["landmark"] = 1;
+        r.options["pond-size"] = 125;
+        int lastFood = 0, lastWood = 0, lastStone = -1, lastFruit = -1;
+        for (int amount = 0; amount <= 200; amount += 25)
+        {
+            for (auto key : {"wheat-amount", "wood-amount", "fruit-amount", "stone-amount"})
+                r.options[key] = amount;
+            Game game(nullptr);
+            auto result = GenerationService().generate(game, r, true);
+            INFO(result.diagnostic());
+            REQUIRE(result);
+            int food = 0, wood = 0, stone = 0, fruit = 0;
+            for (int i = 0; i < 128 * 128; ++i)
+            {
+                const auto &resource = game.map.getResource(i);
+                if (resource.type == WHEAT) food += resource.amount;
+                if (resource.type == WOOD) wood += resource.amount;
+                if (resource.type == STONE) ++stone;
+                if (resource.type >= CHERRY && resource.type < CHERRY + 3) ++fruit;
+            }
+            CHECK(food > lastFood);
+            CHECK(wood > lastWood);
+            CHECK(stone > lastStone);
+            CHECK(fruit > lastFruit);
+            CHECK(food - wood == 4 * (72 - 36) * 5);
+            lastFood = food;
+            lastWood = wood;
+            lastStone = stone;
+            lastFruit = fruit;
+        }
+        int lastWater = 0;
+        for (int size : {75, 100, 125})
+        {
+            r.options["pond-size"] = size;
+            Game game(nullptr);
+            REQUIRE(GenerationService().generate(game, r, true));
+            int water = 0;
+            for (int i = 0; i < 128 * 128; ++i)
+                water += game.map.vertexTerrainAt(i) == WATER;
+            CHECK(water > lastWater);
+            lastWater = water;
+        }
+        for (int landmark = 1; landmark <= 3; ++landmark)
+        {
+            r.options["landmark"] = landmark;
+            Game game(nullptr);
+            REQUIRE(GenerationService().generate(game, r, true));
+            int paving = 0, ruins = 0;
+            for (int i = 0; i < 128 * 128; ++i)
+            {
+                auto v = game.map.vertexTerrainAt(i);
+                if (std::abs(i % 128 - 64) <= 4 && std::abs(i / 128 - 64) <= 4)
+                {
+                    paving += v == TRAIL;
+                    ruins += v == BOULDERS;
+                }
+            }
+            if (landmark == 1) CHECK(ruins == 0);
+            if (landmark == 2) CHECK(ruins > paving);
+            if (landmark == 3) CHECK(paving > ruins);
+        }
     }
     TEST_CASE("Stone Highlands ranks trails and reserves groves for occupied valleys [map-generators]")
     {

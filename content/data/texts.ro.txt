@@ -8738,3 +8738,13 @@ Creastă
 Țărmuri gemene pune două colonii pe fiecare insulă: alegeți 2, 4, 8 sau 16 colonii.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Țărmuri gemene nu poate păstra terenul unei colonii dintr-o bucată cu această sămânță.
+[Village]
+Sat
+[Free Cities]
+Orașe libere
+[4]
+4
+[5]
+5
+[6]
+6

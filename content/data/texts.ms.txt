@@ -8738,3 +8738,13 @@ Permatang
 Pantai kembar meletakkan dua koloni di setiap pulau: pilih 2, 4, 8 atau 16 koloni.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Pantai kembar tidak dapat mengekalkan tanah koloni dalam satu bahagian untuk benih ini.
+[Village]
+Kampung
+[Free Cities]
+Bandar Bebas
+[4]
+4
+[5]
+5
+[6]
+6

@@ -8738,3 +8738,13 @@ Grzbiet
 Bliźniacze brzegi umieszczają po dwie kolonie na każdej wyspie: wybierz 2, 4, 8 lub 16 kolonii.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Bliźniacze brzegi nie mogą utrzymać terenu kolonii w jednym kawałku przy tym ziarnie.
+[Village]
+Wieś
+[Free Cities]
+Wolne miasta
+[4]
+4
+[5]
+5
+[6]
+6
