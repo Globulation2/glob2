@@ -71,6 +71,7 @@ guide is warranted.
 | [Sierpiński Gardens](fractal-maps.md) | `sierpinski-gardens` | 49 |
 | [Spider web](spider-web.md) | `spider-web` | 20 |
 | [Stone highlands](stone-highlands.md) | `stone-highlands` | 14 |
+| [Sunken Quarter](sunken-quarter.md) | `sunken-quarter` | 72 |
 | [Swamp](swamp.md) | `swamp` | 1 |
 | [Switchbacks](switchbacks.md) | `switchbacks` | 24 |
 | [Symmetric arena](symmetric-arena.md) | `symmetric-arena` | 15 |

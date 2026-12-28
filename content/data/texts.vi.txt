@@ -7418,6 +7418,10 @@ Vườn trũng
 Vườn dạo bộ
 [Mosaic Gardens]
 Vườn khảm
+[Sunken Quarter]
+Khu phố chìm
+[Flood level]
+Mực nước lũ
 [Rift Country]
 Xứ khe nứt
 [Plate size]

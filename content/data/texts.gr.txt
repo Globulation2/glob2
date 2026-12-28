@@ -7418,6 +7418,10 @@ CPU (αυτόματα)
 Κήποι περιπάτου
 [Mosaic Gardens]
 Ψηφιδωτοί κήποι
+[Sunken Quarter]
+Βυθισμένη συνοικία
+[Flood level]
+Στάθμη πλημμύρας
 [Rift Country]
 Χώρα των Ρηγμάτων
 [Plate size]

@@ -7418,6 +7418,10 @@ Taman rendah
 Taman persiaran
 [Mosaic Gardens]
 Taman mozek
+[Sunken Quarter]
+Daerah Tenggelam
+[Flood level]
+Paras banjir
 [Rift Country]
 Negeri Rekahan
 [Plate size]

@@ -7418,6 +7418,10 @@ Nedsænkede haver
 Promenadehaver
 [Mosaic Gardens]
 Mosaikhaver
+[Sunken Quarter]
+Det sunkne kvarter
+[Flood level]
+Vandstand
 [Rift Country]
 Riftlandet
 [Plate size]

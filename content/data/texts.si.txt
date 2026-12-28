@@ -7418,6 +7418,10 @@ Poglobljeni vrtovi
 Sprehajalni vrtovi
 [Mosaic Gardens]
 Mozaični vrtovi
+[Sunken Quarter]
+Potopljena četrt
+[Flood level]
+Višina poplave
 [Rift Country]
 Riftna dežela
 [Plate size]

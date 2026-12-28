@@ -7418,6 +7418,10 @@ Upotetut puutarhat
 Kävelypuutarhat
 [Mosaic Gardens]
 Mosaiikkipuutarhat
+[Sunken Quarter]
+Uponnut kaupunginosa
+[Flood level]
+Tulvakorkeus
 [Rift Country]
 Repeämämaa
 [Plate size]

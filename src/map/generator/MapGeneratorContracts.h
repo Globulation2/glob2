@@ -5925,6 +5925,78 @@ inline void riftCountryContracts()
 	puts("PASS Rift Country: envelope, six seam kinds a home, crossings, growth and damaged-seam refusals");
 }
 
+inline void sunkenQuarterContracts()
+{
+	const int method = GeneratorRegistry::builtins().idOf("sunken-quarter");
+	const auto &definition = GeneratorRegistry::builtins().at(method);
+	D request;
+	request.setMethodDefaults(method);
+	request.wDec = 6;
+	REQUIRE(!definition.validateRequest(request).empty());
+	for (int w : {7, 8, 9})
+		for (int h : {7, 8, 9})
+			for (int teams : {2, 3, 4, 6, 8})
+			{
+				request.wDec = w;
+				request.hDec = h;
+				request.nbTeams = teams;
+				const bool allowed = teams == 2 || teams == 4 || (teams == 8 && w + h >= 16);
+				REQUIRE(definition.validateRequest(request).empty() == allowed);
+				if (!allowed)
+					continue;
+				request.seed = 100 * w + 10 * h + teams;
+				Game world(nullptr);
+				const auto result = GenerationService().generate(world, request, true);
+				INFO(result.diagnostic());
+				REQUIRE(result);
+				if (w != 8 || h != 8 || teams != 4)
+					continue;
+				auto &map = world.map;
+				int wheat = 0, wood = 0, water = 0;
+				for (int y = 0; y < map.getH(); ++y)
+					for (int x = 0; x < map.getW(); ++x)
+					{
+						water += map.isWater(x, y);
+						wheat += map.getResource(x, y).type == WHEAT;
+						wood += map.getResource(x, y).type == WOOD;
+					}
+				REQUIRE(water > 32768);
+				REQUIRE(wheat < 984);
+				REQUIRE(wood < 525);
+				GenerationContext context(request);
+				setSyncRandSeed(4471);
+				for (int tick = 0; tick < 4096; ++tick)
+					map.growResources();
+				REQUIRE(definition.validateWorld(world, context).empty());
+				paintTile(GenerationMap(map).ref(), 128, 128, SLATE_ASHLAR);
+				REQUIRE(!definition.validateWorld(world, context).empty());
+			}
+	// Same seed and size isolate the controls from differences between cities.
+	request.wDec = request.hDec = 8;
+	request.nbTeams = 4;
+	request.seed = 1;
+	for (const auto &control : definition.controls)
+	{
+		auto measure = [&](int value)
+		{
+			D r = request;
+			r.options[control.id] = value;
+			Game world(nullptr);
+			const auto result = GenerationService().generate(world, r, true);
+			REQUIRE(result);
+			const std::string key = control.id == "garden-density" ? "gardens.actual" :
+									control.id == "flood-level" ? "canal.width" : "blocks.lost";
+			for (const auto &record : result.telemetry.records())
+				if (record.key == "sunken-quarter." + key)
+					return std::get<std::int64_t>(record.value);
+			return std::int64_t(-1);
+		};
+		const auto low = measure(control.minimum);
+		REQUIRE(low >= 0);
+		REQUIRE(measure(control.maximum) > low);
+	}
+}
+
 struct NamedContracts
 {
 	const char *name;
@@ -5935,6 +6007,7 @@ struct NamedContracts
 inline const std::vector<NamedContracts> &catalogContracts()
 {
 	static const std::vector<NamedContracts> all = {
+		{"sunken-quarter", sunkenQuarterContracts},
 		{"rift-country", riftCountryContracts},
 		{"bastion-keys", bastionKeysContracts},
 		{"drowned-forest", drownedForestContracts},

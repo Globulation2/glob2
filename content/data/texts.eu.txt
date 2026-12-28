@@ -7418,6 +7418,10 @@ Lorategi hondoratuak
 Pasealekudun lorategiak
 [Mosaic Gardens]
 Mosaiko lorategiak
+[Sunken Quarter]
+Urpeko auzoa
+[Flood level]
+Uholde maila
 [Rift Country]
 Rift Lurraldea
 [Plate size]

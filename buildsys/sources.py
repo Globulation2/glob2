@@ -386,6 +386,7 @@ CLIENT_SOURCES = (
     'map/generator/generators/LavaShieldGenerator.cpp',
     'map/generator/generators/AnthillGenerator.cpp',
     'map/generator/generators/OldTownGenerator.cpp',
+    'map/generator/generators/SunkenQuarterGenerator.cpp',
     'map/generator/generators/PolderGenerator.cpp',
     'map/generator/generators/CanalsGenerator.cpp',
     'map/generator/generators/OldGrowthGenerator.cpp',
