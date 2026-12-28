@@ -239,9 +239,14 @@ TEST_CASE("settings screen; in-game slider; shortcuts and camera cadence [displa
         REQUIRE(gui.litSpeedChevrons()==0);
         SDL_Event click={}; click.type=SDL_EVENT_MOUSE_BUTTON_DOWN;
         click.button.button=SDL_BUTTON_LEFT; click.button.x=gui.topBarSpeedX()+10; click.button.y=8;
+        // The left button acts on release, so that a hold can open its help.
+        const auto leftClick=[&] {
+            SDL_Event up=click; up.type=SDL_EVENT_MOUSE_BUTTON_UP;
+            gui.processEvent(&click); gui.processEvent(&up);
+        };
         int lit=1;
         for(int expected:{0,3,5,7,10,0}) {
-            gui.processEvent(&click);
+            leftClick();
             REQUIRE(settings.gameSpeed==expected);
             REQUIRE(gui.litSpeedChevrons()==(lit>5?1:lit)); ++lit;
         }
@@ -251,7 +256,7 @@ TEST_CASE("settings screen; in-game slider; shortcuts and camera cadence [displa
         for(int expected:{5,3,0,0}) { gui.processEvent(&click); REQUIRE(settings.gameSpeed==expected); }
         gui.game.gameHeader.getBasePlayer(0).type=BasePlayer::P_IP;
         click.button.button=SDL_BUTTON_LEFT;
-        gui.processEvent(&click); REQUIRE(settings.gameSpeed==0);
+        leftClick(); REQUIRE(settings.gameSpeed==0);
         gui.game.gameHeader.getBasePlayer(0).type=BasePlayer::P_LOCAL;
         REQUIRE(gui.targetTickRate()==doctest::Approx(30));
         gui.game.gameHeader.getBasePlayer(0).type=BasePlayer::P_IP;
@@ -419,6 +424,8 @@ TEST_CASE("desktop statistics spacing and speed hit target [display][artifacts][
             globals->settings.gameSpeed=0;
             SDL_Event click{}; click.type=SDL_EVENT_MOUSE_BUTTON_DOWN;
             click.button.button=SDL_BUTTON_LEFT; click.button.x=speedX+10; click.button.y=8;
+            gui.processEvent(&click);
+            click.type=SDL_EVENT_MOUSE_BUTTON_UP;
             gui.processEvent(&click);
             CHECK(globals->settings.gameSpeed==3);
         }

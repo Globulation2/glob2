@@ -102,7 +102,7 @@ queues:
     acceptSeconds: 60
     mapPool:
       - generatorId: even-ground
-        revision: 5
+        revision: 6
         params: {{width: 7, height: 7, teams: 2}}
         candidates: 1
         startingUnitLevel: 0
