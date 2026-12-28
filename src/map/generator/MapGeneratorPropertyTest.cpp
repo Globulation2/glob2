@@ -58,6 +58,7 @@ struct Exception
 };
 const Exception kExceptions[] = {
 	// Colonies start apart by design: on islands, keys, plots cut by channels or moated homes.
+	{"sunken-quarter", false, 32, 16, "each district hosts exactly two colonies"},
 	{"islands", false, 32, 16, "colonies start on separate islands"},
 	{"rugged-archipelago", false, 32, 16, "colonies start on separate islands"},
 	{"plantations", false, 32, 16, "every colony owns its islands (validator: coloniesApart)"},

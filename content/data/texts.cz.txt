@@ -7418,6 +7418,10 @@ Zapuštěné zahrady
 Promenádní zahrady
 [Mosaic Gardens]
 Mozaikové zahrady
+[Sunken Quarter]
+Potopená čtvrť
+[Flood level]
+Úroveň záplavy
 [Rift Country]
 Riftová krajina
 [Plate size]

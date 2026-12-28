@@ -7418,6 +7418,10 @@ Bustani zilizodidimia
 Bustani za matembezi
 [Mosaic Gardens]
 Bustani za mosaiki
+[Sunken Quarter]
+Mtaa uliozama
+[Flood level]
+Kiwango cha mafuriko
 [Rift Country]
 Nchi ya Bonde la Ufa
 [Plate size]

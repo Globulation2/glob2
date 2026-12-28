@@ -7418,6 +7418,10 @@ Taman cekung
 Taman pejalan kaki
 [Mosaic Gardens]
 Taman mosaik
+[Sunken Quarter]
+Distrik Tenggelam
+[Flood level]
+Ketinggian banjir
 [Rift Country]
 Negeri Retakan
 [Plate size]

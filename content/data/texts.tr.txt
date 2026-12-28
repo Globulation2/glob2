@@ -7418,6 +7418,10 @@ Labirent bahçeleri
 Gezinti bahçeleri
 [Mosaic Gardens]
 Mozaik bahçeler
+[Sunken Quarter]
+Batık Mahalle
+[Flood level]
+Taşkın seviyesi
 [Rift Country]
 Rift Ülkesi
 [Plate size]

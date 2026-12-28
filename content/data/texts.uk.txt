@@ -7418,6 +7418,10 @@ Discord відкрито. Ви можете повернутися до гри �
 Прогулянкові сади
 [Mosaic Gardens]
 Мозаїчні сади
+[Sunken Quarter]
+Затоплений квартал
+[Flood level]
+Рівень затоплення
 [Rift Country]
 Рифтовий край
 [Plate size]

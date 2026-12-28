@@ -7418,6 +7418,10 @@ Verdiepte tuinen
 Wandeltuinen
 [Mosaic Gardens]
 Mozaïektuinen
+[Sunken Quarter]
+Verzonken wijk
+[Flood level]
+Waterpeil
 [Rift Country]
 Riftland
 [Plate size]

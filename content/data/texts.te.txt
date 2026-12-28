@@ -7418,6 +7418,10 @@ GL మాత్రమే
 నడక తోటలు
 [Mosaic Gardens]
 మొజాయిక్ తోటలు
+[Sunken Quarter]
+మునిగిన ప్రాంతం
+[Flood level]
+వరద స్థాయి
 [Rift Country]
 పగుళ్ల సీమ
 [Plate size]

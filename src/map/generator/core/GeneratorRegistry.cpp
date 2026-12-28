@@ -44,6 +44,7 @@
 #include "CanalsGenerator.h"
 #include "PolderGenerator.h"
 #include "OldTownGenerator.h"
+#include "SunkenQuarterGenerator.h"
 #include "AnthillGenerator.h"
 #include "EmojiGenerator.h"
 #include "BraidedRiverGenerator.h"
@@ -249,6 +250,7 @@ const GeneratorRegistry &GeneratorRegistry::builtins()
 											 OPTIONAL_GENERATOR(riceTerracesDefinition())
 											 OPTIONAL_GENERATOR(locustDefinition())
 											 OPTIONAL_GENERATOR(plantationsDefinition())
+											 OPTIONAL_GENERATOR(sunkenQuarterDefinition())
 											 uniformDefinition()});
 #undef OPTIONAL_GENERATOR
 	return registry;

@@ -7418,6 +7418,10 @@ Nedsänkta trädgårdar
 Promenadträdgårdar
 [Mosaic Gardens]
 Mosaikträdgårdar
+[Sunken Quarter]
+Den sjunkna stadsdelen
+[Flood level]
+Vattennivå
 [Rift Country]
 Riftlandet
 [Plate size]
