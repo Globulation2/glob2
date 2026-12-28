@@ -1257,6 +1257,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.11.10.0" date="2026-12-28">
+      <description>
+        <p>Four new landscapes arrive: Rift Country, Sunken Quarter, Twin Shores and Free Cities. Many older ones are rebuilt, including Marchland, Hidden Oasis, Central Quarry and Hedgerow Country. The Custom Game screen shows landscapes as a gallery, and hovering over or holding a button explains it. Buildings can now sit beside roads and paths, roads give 1.5 times walking speed instead of double, algae no longer closes waterways, and explorers stop burning needlessly near lava. Signing in through the browser returns you to the game. Online matches need both players on this version.</p>
+      </description>
+    </release>
     <release version="0.11.9.8" date="2026-12-23">
       <description>
         <p>The colony behind the menus now moves as smoothly as a match, and the building icons are redrawn from the HD art. Classic theme buttons are sharp again, the credits globules run across the screen, and Settings shows the game version. The Campaign button is hidden until there is a campaign to play; the training lessons are under Tutorial.</p>
