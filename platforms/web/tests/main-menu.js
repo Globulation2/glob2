@@ -20,7 +20,11 @@ async function current(page, bounds) {
     const canvas = document.getElementById('canvas');
     return {width: canvas.width, height: canvas.height};
   });
-  return Math.abs(width / bounds.surface.w - height / bounds.surface.h) < 0.02;
+  // Just after a resize the canvas and the bounds can both still be the old
+  // ones and agree with each other; clicks scale by the window, so compare it too.
+  const css = await viewport(page);
+  return Math.abs(width / bounds.surface.w - height / bounds.surface.h) < 0.02
+    && Math.abs(css.width / bounds.surface.w - css.height / bounds.surface.h) < 0.02;
 }
 async function control(page, key, {timeout = 30000, enabled = true} = {}) {
   let found;
@@ -143,7 +147,18 @@ exports.clickControl = async (page, key, options = {}) => {
   const bounds = await controlOnScreen(page, key, options);
   await page.locator('#canvas').click({position: await visibleCenter(page, bounds), delay: 80, ...(options.click || {})});
   await consumed(page);
+  if (/^popup\/\d+$/.test(key)) await popupClosed(page);
 };
+// Picking an option closes its popup a frame or more later. Until then its rows
+// are still published, and a test opening the next popup would click those.
+// Bounded like consumed(): a test may be holding frames on purpose.
+async function popupClosed(page) {
+  const deadline = Date.now() + 10000;
+  while (Date.now() < deadline) {
+    if (!await page.evaluate(() => Object.keys(glob2Diagnostics.snapshot().controls).some(key => /^popup\/\d+$/.test(key)))) return;
+    await page.waitForTimeout(20);
+  }
+}
 exports.tapControl = async (page, key, options = {}) => {
   const bounds = await control(page, key, options);
   const at = await center(page, bounds);

@@ -374,7 +374,7 @@ void Host::pinHelp(Node &node)
 
 void Host::checkHold(Uint32 tick)
 {
-	if (holdKey.empty() || Sint32(tick - holdSince) < 600) return;
+	if (holdKey.empty() || !holdTimer.reached(tick)) return;
 	auto *node = helpAt(downPoint);
 	if (node && helpKey(*node) == holdKey && !panning && !scrolling)
 		pinHelp(*node);
@@ -626,7 +626,7 @@ void Host::pointer(PointerPhase phase, Point point, std::uint64_t device, std::u
 			if (auto *target = helpAt(point); target && !helpFor(*target).summary.empty())
 			{
 				holdKey = helpKey(*target);
-				holdSince = time ? Uint32(time) : lastTick;
+				holdTimer.start(time ? Uint32(time) : lastTick);
 			}
 		auto *scrollNode = scrollableAt(point);
 		panKey = scrollNode ? scrollNode->key : "";
