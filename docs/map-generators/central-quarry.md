@@ -22,7 +22,7 @@ lake, each with a paved road to the pit.
 - **A holder can live there.** The floor is bare, open building ground with one plot of wheat and wood
   at the wall's foot, held in by the barren floor.
 - **The haul is even.** Colonies start within a narrow band of equal walk to the pit, one to each
-  sector round the lake. Roads double a unit's speed and nearly halve the haul.
+  sector round the lake. Roads raise a unit's speed by half and cut the haul by about a third.
 
 The pit comes in three designs with the same stone and the same doors:
 
@@ -40,7 +40,7 @@ Small islands (128-wide maps, or the smallest sizes) always get the open pit.
 | --- | --- | --- |
 | Granite tors (Obstacles) | The pit's wall | Nothing passes or shoots through |
 | Ridge rock (Ridges) | The wall beside each gate; tors in the country | Nothing passes, towers shoot over |
-| Road (Paths) | Haul roads, crossing decks, roads in the pit | Twice the speed, open to building |
+| Road (Paths) | Haul roads, crossing decks, roads in the pit | One and a half times the speed, open to building |
 | Scree (Rough) | Crossing banks, gates, fords, skirts of tors, spoil, the slipway | Slow, no building |
 | Shale (Barren) | The pit's floor, dry heath | Building, but nothing grows |
 | Moss (Fertile) | The pit's garden, stream meadows | Crops grow, and it waters itself |

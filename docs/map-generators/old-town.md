@@ -16,7 +16,7 @@ with grass streets, sand farm caps, sand tendril roads and beaches.
 - **Layout.** The town is a disc of `city-size` percent of the half side (40–90, default 70). It is
   tiled into blocks of `block-size` (10–20, default 14), warped by `warp` (0–100, default 50).
 - **Streets.** The band of `street-width` (3–7, default 4) along every cell border is a paved
-  street: twice as fast to walk, nothing grows on it, and it is buildable.
+  street: half again as fast to walk, nothing grows on it, and it is buildable.
 - **Blocks.** Every other town block draws one of five kinds:
 
   | Kind | Share | What it is |

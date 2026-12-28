@@ -1943,7 +1943,7 @@ TEST_SUITE("Maxima.Implementation")
         input.seekFromStart(0);
         restored.loadExecutionState(&input,VERSION_MINOR);
         REQUIRE(!restored.is_updated(walking));
-        REQUIRE(restored.get_gradient(walking).get_height(4,1)==2);
+        REQUIRE(restored.get_gradient(walking).get_height(4,1)==3);
         REQUIRE(restored.get_gradient(geometric).get_height(4,1)==4);
         Construction::MinimumDistance constraint(walking,3);
         payloadRoundTrip<Construction::Constraint>(constraint);

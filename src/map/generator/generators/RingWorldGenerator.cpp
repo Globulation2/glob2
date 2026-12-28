@@ -79,7 +79,7 @@ using namespace MapGeneration;
 //   rock, a ring of grass before it) kTorWalk steps' walk from the swarm. Every colony's face holds
 //   the same stone at the same walk (telemetry: ring-world.quarry.nearest-walk); if any colony's tor
 //   fits nowhere, no colony gets one.
-// - The ring road (`ring-road`): trail (Paths: twice the walking speed, buildable, holds nothing, so
+// - The ring road (`ring-road`): trail (Paths: one and a half times the walking speed, buildable, holds nothing, so
 //   no crop ever grows on it or across it) from each colony's doorstep to the next all the way round
 //   the world: the cheapest walk that keeps off the wet farmland, laid before any deposit. Being
 //   permanent, it keeps the belt's loop open whatever grows; openBeltRoad stays as the backstop.
@@ -1931,7 +1931,7 @@ GeneratorDefinition ringWorldDefinition()
 			 // from its swarm. Off, no rock and no quarries.
 			 GeneratorControl::toggle("rock-spine", "Rock spine", true, ControlGroup::Layout)
 				 .withSearchValues({0, 1}),
-			 // On, a road (twice the walking speed, buildable, nothing grows on it) runs from colony
+			 // On, a road (one and a half times the walking speed, buildable, nothing grows on it) runs from colony
 			 // to colony all the way round the world.
 			 GeneratorControl::toggle("ring-road", "Ring road", true, ControlGroup::Layout)
 				 .withSearchValues({0, 1}),

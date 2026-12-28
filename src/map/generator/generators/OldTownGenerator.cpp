@@ -30,7 +30,7 @@ using namespace MapGeneration;
 // with hedged fields all round it.
 //
 // The town is a warped grid of irregular blocks (Tessellation.h). Every street between blocks is
-// paved: twice as fast to walk, nothing grows on it, and it can still be built on, so every
+// paved: half again as fast to walk, nothing grows on it, and it can still be built on, so every
 // building a player puts up closes a street: the players build the town's chokepoints themselves,
 // and a tower on a street fires over the houses into the next. Some blocks are plazas: every
 // colony's home is three of them (a fountain garden, a green for the swarm and a mason's yard), the extra plazas are paved

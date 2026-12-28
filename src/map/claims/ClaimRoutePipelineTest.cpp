@@ -291,8 +291,8 @@ TEST_SUITE("ClaimRoutePipeline")
             if(phase) {
                 // A cheap detour initially moves away from the goal. Stale
                 // grass minima overestimate it and return the direct grass path.
-                for(int y=6;y<=8;++y){terrain->cellRules[cell(5,y)]=TRAIL;terrain->cellRules[cell(15,y)]=TRAIL;}
-                for(int x=5;x<=15;++x)terrain->cellRules[cell(x,8)]=TRAIL;
+                for(int y=6;y<=7;++y){terrain->cellRules[cell(5,y)]=TRAIL;terrain->cellRules[cell(15,y)]=TRAIL;}
+                for(int x=5;x<=15;++x)terrain->cellRules[cell(x,7)]=TRAIL;
             }
             auto world=original;world.terrain=terrain;
             const ResourceClaims::RouteInput input{world,{},cell(5,5),cell(15,5)};

@@ -23,7 +23,7 @@ colony has its own causeway to it.
 
 | Ground | Where | Rule used |
 | --- | --- | --- |
-| Boardwalk, overgrown road, brick (Paths) | Causeway decks, lanes, the yard round each swarm | Twice the speed, open to building, no crop grows on it |
+| Boardwalk, overgrown road, brick (Paths) | Causeway decks, lanes, the yard round each swarm | One and a half times the speed, open to building, no crop grows on it |
 | Mudflat (Rough) | Causeway banks, landings, ditches round fields and copses | Slow, no building; holds a crop in without slowing it |
 | Cliffs (Obstacles) | The commons' coast | Nothing passes or shoots through |
 | Ridge rock (Ridges) | Beside each landing, quarry knolls | Nothing passes, towers shoot over |

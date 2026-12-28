@@ -103,7 +103,7 @@ bridge. So the ways through are paved with basalt, where nothing grows:
 
 Tracks are two tiles wide, go round ponds, keep one tile off a fjord and prefer
 plain ground to a spring's meadow. Paving is the engine's path ground: units
-walk it at double speed and it can be built on, so a colony has a fast road to
+walk it at one and a half times the speed and it can be built on, so a colony has a fast road to
 each of its doors and can wall it.
 
 With the bridges and the ice, which carry no crops either, the tracks join the

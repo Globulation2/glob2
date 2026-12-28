@@ -40,7 +40,7 @@ using namespace MapGeneration;
 //    the fault is a rough rubble floor (walkable, slow, unbuildable) with sag ponds. A district
 //    is entered across its scarps only by paved RAMPS at its surviving junctions, and from its
 //    low sides straight off the rift floor: the ramps are the city's fronts.
-//  - Streets are paved: twice as fast, buildable, and nothing grows on them, so they seal blocks.
+//  - Streets are paved: half again as fast, buildable, and nothing grows on them, so they seal blocks.
 //  - Standing facades, hall frontages and the plaza's colonnades are Ridges walls three vertices
 //    thick. Collapsed ruins (the empty courtyard shells) stay stone: rubble a colony quarries,
 //    with rubble heaps in their courtyards scaled by the stone amount.

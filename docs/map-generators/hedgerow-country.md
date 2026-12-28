@@ -12,7 +12,7 @@ room) and which gates to hold.
   from every colony without swimming. More gateways open more ways round; narrower gates are
   easier to hold.
 - **Lanes.** The spanning network of gates carries lanes of overgrown road. Units walk them at
-  twice the speed, buildings can stand on them and no crop spreads across them, so the lane
+  one and a half times the speed, buildings can stand on them and no crop spreads across them, so the lane
   network decides where armies arrive first. A field at the end of the network has a gate but no
   lane.
 - **The brook.** One brook crosses the whole map under the hedge lines. Lanes cross it on

@@ -266,7 +266,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 
 // Expanded ground (ground=1): the dykes and village rings given the terrain they stand for, after the
 // beaches are laid so the ditches' banks stay sand.
-//  - Dykes are dirt track (double walking speed, buildable, nothing grows on it) and boardwalk where
+//  - Dykes are dirt track (one and a half times walking speed, buildable, nothing grows on it) and boardwalk where
 //    they cross a ditch: the polder's roads are real roads, and a lane through the crops stays open
 //    without sand.
 //  - The ring round every village is gravel, which inhibits growth as sand does but is no coastline.

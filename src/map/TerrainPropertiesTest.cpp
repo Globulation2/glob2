@@ -41,7 +41,7 @@ TEST_CASE("exclusive movement modes and bounded compile-time definitions")
     invalid.groundSpeedQ8 = 0;
     CHECK_FALSE(validTerrainProperties(invalid));
     CHECK_EQ(terrainProperties(ICE).groundSpeedQ8,128);
-    CHECK_EQ(terrainProperties(TRAIL).groundSpeedQ8,512);
+    CHECK_EQ(terrainProperties(TRAIL).groundSpeedQ8,384);
 }
 
 TEST_CASE("Trail retains legacy identities and terrain behavior")
@@ -57,7 +57,7 @@ TEST_CASE("Trail retains legacy identities and terrain behavior")
     CHECK_FALSE(properties.swimmable);
     CHECK_FALSE(properties.resourcesGrow);
     CHECK_EQ(properties.allowedResources,0);
-    CHECK_EQ(properties.groundSpeedQ8,512);
+    CHECK_EQ(properties.groundSpeedQ8,384);
     CHECK_EQ(properties.groundHealthQ8,0);
     CHECK(properties.flyable);
     CHECK_EQ(properties.airSpeedQ8,256);
@@ -1289,7 +1289,7 @@ TEST_SUITE("TerrainRuntime")
 		CHECK_FALSE(terrainProperties(DIRT).shoreline);
 		CHECK(terrainProperties(MUD).groundSpeedQ8 == 160);
 		CHECK_FALSE(terrainProperties(MUD).buildable);
-		CHECK(terrainProperties(BRICK_PATH).groundSpeedQ8 == 512);
+		CHECK(terrainProperties(BRICK_PATH).groundSpeedQ8 == 384);
 		CHECK(terrainProperties(LAVA).airHealthQ8 == -64);
 		CHECK_FALSE(terrainProperties(LAVA).walkable);
 		CHECK(terrainProvidesFertility(terrainProperties(LOAM)));
@@ -1398,8 +1398,8 @@ TEST_CASE("water-only movement minima track fast water and retain optimal obstac
     CHECK(map.hasTerrainMovementModifiers());
     CHECK_FALSE(map.terrainPropertiesAt(25,25).swimmable); // The pure trail is walking-only.
     CHECK(map.terrainPropertiesAt(24,24).swimmable);
-    CHECK(map.terrainPropertiesAt(24,24).groundSpeedQ8==320); // (3*256+512)/4.
-    CHECK(map.routeStepFloor(WATER_ONLY_CLASS).cardinal==8); // Swimming shores inherit a quarter of trail speed.
+    CHECK(map.terrainPropertiesAt(24,24).groundSpeedQ8==288); // (3*256+384)/4.
+    CHECK(map.routeStepFloor(WATER_ONLY_CLASS).cardinal==9); // Swimming shores inherit a quarter of trail speed.
     map.paintCell(25,25,WATER);
     CHECK(map.routeStepFloor(WATER_ONLY_CLASS).cardinal==10); // Removing the last fast shore restores the minimum.
 

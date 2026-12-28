@@ -11,7 +11,7 @@
 static_assert([] { for (const auto& p : TERRAIN_PROPERTIES) if (!validTerrainProperties(p)) return false; return true; }());
 // Uniform terrain profiles remain unchanged.
 static_assert(TERRAIN_PROPERTIES[ICE].groundSpeedQ8 == 128 && TERRAIN_PROPERTIES[ICE].groundHealthQ8 == -8 &&
-	TERRAIN_PROPERTIES[TRAIL].groundSpeedQ8 == 512 && TERRAIN_PROPERTIES[TRAIL].buildable &&
+	TERRAIN_PROPERTIES[TRAIL].groundSpeedQ8 == 384 && TERRAIN_PROPERTIES[TRAIL].buildable &&
 	TERRAIN_PROPERTIES[SAND].inhibitionQ8 == 256 && !TERRAIN_PROPERTIES[SAND].coast &&
 	TERRAIN_PROPERTIES[WATER].swimmable && TERRAIN_PROPERTIES[WATER].fertilityQ8 == 256 &&
 	TERRAIN_PROPERTIES[GRASS].buildable && TERRAIN_PROPERTIES[GRASS].farmMaterial == materialIndex(MaterialId::Food));

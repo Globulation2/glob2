@@ -23,7 +23,7 @@ rule, deposit and start is revision 8's.
   `portage-lakes.knob.stencil`), so the knobs never refuse a map revision 7 made. On 16 sampled maps
   every home took the large stencil, its face 9 to 13 tiles out (see Limits). The forest knots carry ambient quarry faces by `stone-amount`, and a frayed scree
   apron (slow, barren, but no growth inhibition) where open ground meets them.
-- **Trails pay.** Every opening trail and every portage approach is trail (the Paths group): twice
+- **Trails pay.** Every opening trail and every portage approach is trail (the Paths group): one and a half times
   the walking speed, buildable, nothing grows or stands on it, and unlike the old sand it inhibits
   no crops beside it. Where a trail meets wet ground it is drawn as boardwalk. Cutting a portage
   plug now joins two fast trail approaches, so the cut's payoff is measured in walking time as

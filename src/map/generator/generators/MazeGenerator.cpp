@@ -48,7 +48,7 @@ using namespace MapGeneration;
 // - Corridor and dead-end cells grow their food on loam beds along their walls' feet (Fertile ground
 //   waters itself and the ground round it). Revision 18 drops the paved temple courts (cells paved
 //   wall to wall) and lays every home's open ground as spring meadow (Fertile).
-// - A paved road (Paths, twice as fast) runs unbroken down every passage, through every doorway and
+// - A paved road (Paths, half again as fast) runs unbroken down every passage, through every doorway and
 //   over every keep's bridge.
 // - Stone comes from quarry faces at the foot of every home's back wall and from breach rubble.
 //

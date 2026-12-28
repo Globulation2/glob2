@@ -1516,7 +1516,7 @@ TEST_CASE("JavaScript path fields use terrain travel costs and invalidate speed-
     CHECK_EQ(sample(spec),4);
     for(int x=0;x<16;++x) map.paintCell(x,1,TRAIL);
     ++world.game.stepCounter;
-    CHECK_EQ(sample(spec),2);
+    CHECK_EQ(sample(spec),3);
     for(int x=0;x<16;++x) map.paintCell(x,1,ICE);
     ++world.game.stepCounter;
     // The adjoining rows tie ice with water, so they remain walkable at
@@ -1567,7 +1567,7 @@ TEST_CASE("JavaScript terrain registry exposes immutable property capabilities i
             "const ice=all[tile.corners[0]],road=all.find(t=>t.name==='road');"
             "s.name=ice.name;s.walk=ice.walkable;s.swim=ice.swimmable;s.air=ice.flyable;"
             "s.speed=ice.groundSpeedQ8;s.health=ice.groundHealthQ8;s.noExperiment=!('experiment' in ice);"
-            "s.road=road.buildable && road.groundSpeedQ8===512 && !road.resourcesGrow;"
+            "s.road=road.buildable && road.groundSpeedQ8===384 && !road.resourcesGrow;"
             "s.grass=all.find(t=>t.name==='grass').allowedResources.includes(1);"
             "s.internal=all.some(t=>!t.editorSelectable);"
             "s.frozen=Object.isFrozen(all)&&Object.isFrozen(ice)&&Object.isFrozen(ice.allowedResources);"

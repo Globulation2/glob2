@@ -81,7 +81,7 @@ inline constexpr auto TERRAIN_GROUPS = []
 		// nothing grows.
 		auto &paths = define(TerrainGroup::Paths, "paths", "[terrain group paths]", true);
 		paths.walkable = paths.buildable = true;
-		paths.groundSpeedQ8 = 512;
+		paths.groundSpeedQ8 = 384;
 	}
 	{
 		// Barriers (stone pillars, hedge, thicket, cliffs): impassable on the ground, stop projectiles.

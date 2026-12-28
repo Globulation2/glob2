@@ -20,7 +20,7 @@ were lines of sand.
   along.
 - **The roads are the logistics.** Each colony's road to each caravanserai it shares is its own
   cheapest walk from its town to its own gate, and runs on through the gate into the paved
-  courtyard. Road ground is path: twice walking speed, buildable, and nothing grows on it, so
+  courtyard. Road ground is path: one and a half times walking speed, buildable, and nothing grows on it, so
   carriers and armies move along the trade route far faster than across the dunes, and an inn or a
   tower on the road holds it.
 - **Mesas are rock; stone is a place.** Mesa rock is impassable and permanent and towers shoot over

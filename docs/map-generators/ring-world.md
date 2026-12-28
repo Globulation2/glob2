@@ -15,7 +15,7 @@ every rule, deposit and start is revision 5's.
   from water, alternating between the belt's two coasts (`both-coasts`). Each has one neighbour each
   way along the belt and the ocean at its back.
 - **A road right round the world.** A trail road (`ring-road`) runs from each colony's doorstep (five
-  tiles outside its ground, so the building room round the swarm stays whole) to the next colony's, all the way round. Road walks at twice grass speed
+  tiles outside its ground, so the building room round the swarm stays whole) to the next colony's, all the way round. Road walks at one and a half times grass speed
   and takes buildings, but holds no deposit and nothing grows on it or across it, so the ring can
   never be overgrown shut and the road is the natural line for forward inns and towers. It keeps off
   the wet farmland near water where it can.
