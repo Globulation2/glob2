@@ -11,18 +11,18 @@ import {
 } from '../src/index.ts';
 
 describe('queue config', () => {
-  it('offers Sierpinski Gardens revision 11 for duels only', () => {
+  it('offers Sierpinski Gardens revision 12 for duels only', () => {
     const id = 'sierpinski-gardens';
-    expect(defaultMapPool('1v1').find((m) => m.generatorId === id)?.revision).toBe(11);
+    expect(defaultMapPool('1v1').find((m) => m.generatorId === id)?.revision).toBe(12);
     expect(defaultMapPool('2v2').some((m) => m.generatorId === id)).toBe(false);
   });
   it('serves the current Even Ground revision in every queue mode', () => {
     for (const mode of ['1v1', '2v2'] as const) {
-      expect(defaultMapPool(mode).find((m) => m.generatorId === 'even-ground')?.revision).toBe(5);
+      expect(defaultMapPool(mode).find((m) => m.generatorId === 'even-ground')?.revision).toBe(6);
     }
   });
   it('serves the Caravanserai revision with owner-specific resource placement', () => {
-    expect(defaultMapPool('1v1').find((m) => m.generatorId === 'caravanserai')?.revision).toBe(5);
+    expect(defaultMapPool('1v1').find((m) => m.generatorId === 'caravanserai')?.revision).toBe(6);
   });
   it('fills defaults: ranked accept step, casual none, fair 128x128 map pool', () => {
     const ranked = resolveQueue({ id: 'r', name: 'R', mode: '1v1', rated: true });

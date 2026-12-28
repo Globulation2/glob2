@@ -8739,9 +8739,9 @@ Sestrske obale postavijo na vsak otok dve koloniji: izberite 2, 4, 8 ali 16 kolo
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 S tem semenom Sestrske obale ne morejo ohraniti ozemlja kolonije v enem kosu.
 [Village]
-ගම
+Vas
 [Free Cities]
-නිදහස් නගර
+Svobodna mesta
 [4]
 4
 [5]

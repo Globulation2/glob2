@@ -11,6 +11,8 @@
 #include <string>
 #include <iostream>
 #include <fstream>
+#include <iterator>
+#include <regex>
 #include <BinaryStream.h>
 #include <GzipUtil.h>
 #include <StreamBackend.h>
@@ -2709,6 +2711,25 @@ TEST_SUITE("MapGeneratorRegistry")
         MapGeneratorDefaultsTest::globalsInit();
         MapGeneratorDefaultsTest::scatterAlgaeOnWater();
     }
+}
+
+// The online service names a generator revision for every quick-match map, and an engine agent
+// refuses any revision but its own: a stale entry fails every match drawn on that map.
+TEST_CASE("the online map pool names current generator revisions" * doctest::test_suite("MapGeneratorDefaults"))
+{
+    std::ifstream file(glob2test::sourceRoot() / "services/online/packages/core/src/queueConfig.ts");
+    REQUIRE(file);
+    const std::string source{std::istreambuf_iterator<char>(file), {}};
+    const std::regex entry(R"(\{ id: '([a-z-]+)', revision: ([0-9]+))");
+    int entries=0;
+    for (std::sregex_iterator it(source.begin(), source.end(), entry), end; it!=end; ++it, ++entries)
+    {
+        const std::string id=(*it)[1];
+        CAPTURE(id);
+        const auto &registry=GeneratorRegistry::builtins();
+        CHECK(std::stoi((*it)[2])==registry.at(registry.idOf(id)).revision);
+    }
+    CHECK(entries>=20);
 }
 
 TEST_CASE("contact costs follow custom deposit obstruction and removal properties" * doctest::test_suite("MapGeneratorDefaults"))

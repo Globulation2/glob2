@@ -477,6 +477,9 @@ void verify(UIScreen &screen, const std::string &label)
 	// Text never spills out of the control that measured it, at any text size.
 	ToolkitTextMeasurer measurer(screen.theme(), p.touch, p.textUnit);
 	glob2test::RecordingCanvas canvas(p.viewport.size(), measurer);
+	// A focused control's tooltip is an overlay that may cover its neighbours, and
+	// painting at tick 0 counts as past its delay.
+	host.dismissTooltip(host.focused());
 	host.paint(canvas, 0);
 	const auto spill = glob2test::textSpill(canvas, interactive,
 											[&](Node &node) { return visibleRect(*host.root(), node); });

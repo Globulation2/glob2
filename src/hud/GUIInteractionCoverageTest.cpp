@@ -1706,6 +1706,8 @@ TEST_CASE("statistics topics history and overlays preserve gameplay state [displ
     const auto &waitingPresentation=panel.host().presentation();
     GAGGUI::ui::ToolkitTextMeasurer waitingMeasure(panel.host().theme(),waitingPresentation.touch,waitingPresentation.textUnit);
     glob2test::RecordingCanvas waitingCanvas(waitingPresentation.viewport.size(),waitingMeasure);
+    // Painting at tick 0 counts as past the tooltip delay; read the chart alone.
+    panel.host().dismissTooltip("stats/inline/chart");
     panel.host().paint(waitingCanvas,0);
     std::string paintedWaiting;
     unsigned waitingLines=0;
