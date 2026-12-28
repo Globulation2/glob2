@@ -7418,6 +7418,10 @@ MCP سرور چالو کریں
 سیرگاہیں
 [Mosaic Gardens]
 موزیک باغات
+[Sunken Quarter]
+ڈوبا ہوا محلہ
+[Flood level]
+سیلاب کی سطح
 [Rift Country]
 دراڑوں کا دیس
 [Plate size]

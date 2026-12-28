@@ -7418,6 +7418,10 @@ Senkgärten
 Promenadengärten
 [Mosaic Gardens]
 Mosaikgärten
+[Sunken Quarter]
+Versunkenes Viertel
+[Flood level]
+Wasserstand
 [Rift Country]
 Riftland
 [Plate size]

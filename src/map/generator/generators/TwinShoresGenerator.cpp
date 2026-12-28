@@ -1072,7 +1072,7 @@ TwinShoresOptions::TwinShoresOptions(const GenerationRequest &r)
 GeneratorDefinition twinShoresDefinition()
 {
 	return {"twin-shores",
-			72,
+			73,
 			"Twin Shores",
 			1,
 			false,

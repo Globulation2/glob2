@@ -7418,6 +7418,10 @@ Mga harding mababa
 Mga harding pasyalan
 [Mosaic Gardens]
 Mga harding mosaiko
+[Sunken Quarter]
+Lubog na Distrito
+[Flood level]
+Antas ng baha
 [Rift Country]
 Lupain ng Bitak
 [Plate size]

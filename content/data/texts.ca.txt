@@ -7418,6 +7418,10 @@ Jardins enfonsats
 Jardins de passeig
 [Mosaic Gardens]
 Jardins de mosaic
+[Sunken Quarter]
+Barri enfonsat
+[Flood level]
+Nivell d’inundació
 [Rift Country]
 Terra del Rift
 [Plate size]

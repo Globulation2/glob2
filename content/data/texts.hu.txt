@@ -7418,6 +7418,10 @@ Süllyesztett kertek
 Sétánykertek
 [Mosaic Gardens]
 Mozaikkertek
+[Sunken Quarter]
+Elsüllyedt városrész
+[Flood level]
+Árvízszint
 [Rift Country]
 Hasadékvidék
 [Plate size]

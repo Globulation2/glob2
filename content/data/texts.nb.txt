@@ -7418,6 +7418,10 @@ Nedsenkede hager
 Promenadehager
 [Mosaic Gardens]
 Mosaikkhager
+[Sunken Quarter]
+Den sunkne bydelen
+[Flood level]
+Flomnivå
 [Rift Country]
 Riftlandet
 [Plate size]

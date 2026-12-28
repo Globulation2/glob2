@@ -7418,6 +7418,10 @@ Jardins en contrebas
 Jardins de promenade
 [Mosaic Gardens]
 Jardins en mosaïque
+[Sunken Quarter]
+Quartier englouti
+[Flood level]
+Niveau de crue
 [Rift Country]
 Pays du rift
 [Plate size]

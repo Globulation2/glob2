@@ -7418,6 +7418,10 @@ Discord باز شد. هر زمان بخواهید می‌توانید به با�
 باغ‌های گردشگاه
 [Mosaic Gardens]
 باغ‌های موزاییکی
+[Sunken Quarter]
+محلهٔ غرق‌شده
+[Flood level]
+سطح سیلاب
 [Rift Country]
 سرزمین کافت
 [Plate size]

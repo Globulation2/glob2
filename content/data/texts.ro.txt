@@ -7418,6 +7418,10 @@ Grădini adâncite
 Grădini de promenadă
 [Mosaic Gardens]
 Grădini mozaic
+[Sunken Quarter]
+Cartierul scufundat
+[Flood level]
+Nivelul inundației
 [Rift Country]
 Ținutul riftului
 [Plate size]

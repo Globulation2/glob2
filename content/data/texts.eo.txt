@@ -7418,6 +7418,10 @@ Enprofundigitaj ĝardenoj
 Promenĝardenoj
 [Mosaic Gardens]
 Mozaikaj ĝardenoj
+[Sunken Quarter]
+Subakvigita kvartalo
+[Flood level]
+Inunda nivelo
 [Rift Country]
 Rifta lando
 [Plate size]

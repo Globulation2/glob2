@@ -7418,6 +7418,10 @@ GL فقط
 حدائق التنزه
 [Mosaic Gardens]
 حدائق الفسيفساء
+[Sunken Quarter]
+الحي الغارق
+[Flood level]
+مستوى الفيضان
 [Rift Country]
 بلاد الصدع
 [Plate size]

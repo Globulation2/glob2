@@ -7418,6 +7418,10 @@ Discord открыт. Вы можете вернуться в игру в люб
 Прогулочные сады
 [Mosaic Gardens]
 Мозаичные сады
+[Sunken Quarter]
+Затонувший квартал
+[Flood level]
+Уровень затопления
 [Rift Country]
 Рифтовый край
 [Plate size]

@@ -7418,6 +7418,10 @@ AI
 遊歩庭園
 [Mosaic Gardens]
 モザイク庭園
+[Sunken Quarter]
+水没地区
+[Flood level]
+浸水レベル
 [Rift Country]
 地溝の国
 [Plate size]

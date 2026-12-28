@@ -7418,6 +7418,10 @@ Jardines hundidos
 Jardines de paseo
 [Mosaic Gardens]
 Jardines de mosaico
+[Sunken Quarter]
+Barrio sumergido
+[Flood level]
+Nivel de inundación
 [Rift Country]
 Tierra del Rift
 [Plate size]

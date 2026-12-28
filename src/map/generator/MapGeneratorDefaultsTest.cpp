@@ -2248,7 +2248,8 @@ DOCTEST_TYPE_TO_STRING_AS("hills", RegistryEntry<65>);
 DOCTEST_TYPE_TO_STRING_AS("riceTerraces", RegistryEntry<66>);
 DOCTEST_TYPE_TO_STRING_AS("locust", RegistryEntry<67>);
 DOCTEST_TYPE_TO_STRING_AS("plantations", RegistryEntry<68>);
-DOCTEST_TYPE_TO_STRING_AS("uniform", RegistryEntry<69>);
+DOCTEST_TYPE_TO_STRING_AS("sunkenQuarter", RegistryEntry<69>);
+DOCTEST_TYPE_TO_STRING_AS("uniform", RegistryEntry<70>);
 
 TEST_CASE_TEMPLATE("default generation repeatability rectangles and rejection [slow][map-generators]", Entry,
     RegistryEntry<0>,
@@ -2320,11 +2321,12 @@ TEST_CASE_TEMPLATE("default generation repeatability rectangles and rejection [s
     RegistryEntry<66>,
     RegistryEntry<67>,
     RegistryEntry<68>,
-    RegistryEntry<69>)
+    RegistryEntry<69>,
+    RegistryEntry<70>)
 {
     DefaultsFixture fixture;
     const auto methods = GeneratorRegistry::builtins().methods();
-    REQUIRE(methods.size() == 70);
+    REQUIRE(methods.size() == 71);
     MapGeneratorDefaultsTest::defaultGenerationContract(methods[Entry::index]);
 }
 

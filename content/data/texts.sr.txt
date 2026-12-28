@@ -7418,6 +7418,10 @@ MCP сервер није доступан у овој апликацији
 Вртови са шеталиштима
 [Mosaic Gardens]
 Мозаички вртови
+[Sunken Quarter]
+Потопљена четврт
+[Flood level]
+Ниво поплаве
 [Rift Country]
 Рифтна земља
 [Plate size]

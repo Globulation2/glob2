@@ -1,6 +1,6 @@
 # Twin Shores
 
-`twin-shores` (numeric ID 72) is a sea of long green islands lying side by side,
+`twin-shores` (numeric ID 73) is a sea of long green islands lying side by side,
 with two colonies on each island, one towards either end. Down the middle of
 every channel between two islands stands a volcanic spine that nothing walks
 over and the sea bends around.

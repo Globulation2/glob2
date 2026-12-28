@@ -7418,6 +7418,10 @@ AI
 步道花園
 [Mosaic Gardens]
 鑲嵌花園
+[Sunken Quarter]
+沉沒街區
+[Flood level]
+洪水水位
 [Rift Country]
 裂谷之地
 [Plate size]

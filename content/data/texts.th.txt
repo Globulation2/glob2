@@ -7418,6 +7418,10 @@ AI สำหรับ​ทุก​อาณานิคม​ที่​ค�
 สวนทางเดิน
 [Mosaic Gardens]
 สวนโมเสก
+[Sunken Quarter]
+ย่านจมน้ำ
+[Flood level]
+ระดับน้ำท่วม
 [Rift Country]
 ดินแดน​รอยแยก
 [Plate size]

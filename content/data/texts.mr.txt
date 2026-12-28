@@ -7418,6 +7418,10 @@ MCP सर्व्हर सक्षम करा
 फेरफटक्याच्या बागा
 [Mosaic Gardens]
 मोझॅक बागा
+[Sunken Quarter]
+बुडालेली वस्ती
+[Flood level]
+पुराची पातळी
 [Rift Country]
 भेगांचा प्रदेश
 [Plate size]

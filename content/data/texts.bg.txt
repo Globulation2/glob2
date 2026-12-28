@@ -7418,6 +7418,10 @@ MCP сървър
 Градини с алеи
 [Mosaic Gardens]
 Мозаечни градини
+[Sunken Quarter]
+Потъналият квартал
+[Flood level]
+Ниво на наводнение
 [Rift Country]
 Рифтова земя
 [Plate size]

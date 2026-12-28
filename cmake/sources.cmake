@@ -389,6 +389,7 @@ set(GLOB2_CLIENT_SOURCES
     src/map/generator/generators/LavaShieldGenerator.cpp
     src/map/generator/generators/AnthillGenerator.cpp
     src/map/generator/generators/OldTownGenerator.cpp
+    src/map/generator/generators/SunkenQuarterGenerator.cpp
     src/map/generator/generators/PolderGenerator.cpp
     src/map/generator/generators/CanalsGenerator.cpp
     src/map/generator/generators/OldGrowthGenerator.cpp
@@ -814,6 +815,7 @@ set(GLOB2_STRICT_NUMERIC_SOURCES
     src/map/generator/generators/LavaShieldGenerator.cpp
     src/map/generator/generators/AnthillGenerator.cpp
     src/map/generator/generators/OldTownGenerator.cpp
+    src/map/generator/generators/SunkenQuarterGenerator.cpp
     src/map/generator/generators/PolderGenerator.cpp
     src/map/generator/generators/CanalsGenerator.cpp
     src/map/generator/generators/OldGrowthGenerator.cpp
@@ -1441,6 +1443,7 @@ set(GLOB2_ANDROID_SOURCES
     src/map/generator/generators/LavaShieldGenerator.cpp
     src/map/generator/generators/AnthillGenerator.cpp
     src/map/generator/generators/OldTownGenerator.cpp
+    src/map/generator/generators/SunkenQuarterGenerator.cpp
     src/map/generator/generators/PolderGenerator.cpp
     src/map/generator/generators/CanalsGenerator.cpp
     src/map/generator/generators/OldGrowthGenerator.cpp
@@ -2305,6 +2308,7 @@ set(GLOB2_IOS_SOURCES
     src/map/generator/generators/LavaShieldGenerator.cpp
     src/map/generator/generators/AnthillGenerator.cpp
     src/map/generator/generators/OldTownGenerator.cpp
+    src/map/generator/generators/SunkenQuarterGenerator.cpp
     src/map/generator/generators/PolderGenerator.cpp
     src/map/generator/generators/CanalsGenerator.cpp
     src/map/generator/generators/OldGrowthGenerator.cpp
@@ -2863,6 +2867,7 @@ set(GLOB2_MOBILE_STRICT_NUMERIC_SOURCES
     src/map/generator/generators/LavaShieldGenerator.cpp
     src/map/generator/generators/AnthillGenerator.cpp
     src/map/generator/generators/OldTownGenerator.cpp
+    src/map/generator/generators/SunkenQuarterGenerator.cpp
     src/map/generator/generators/PolderGenerator.cpp
     src/map/generator/generators/CanalsGenerator.cpp
     src/map/generator/generators/OldGrowthGenerator.cpp
@@ -3359,6 +3364,7 @@ set(GLOB2_WEB_SOURCES
     src/map/generator/generators/LavaShieldGenerator.cpp
     src/map/generator/generators/AnthillGenerator.cpp
     src/map/generator/generators/OldTownGenerator.cpp
+    src/map/generator/generators/SunkenQuarterGenerator.cpp
     src/map/generator/generators/PolderGenerator.cpp
     src/map/generator/generators/CanalsGenerator.cpp
     src/map/generator/generators/OldGrowthGenerator.cpp
@@ -3877,6 +3883,7 @@ set(GLOB2_WEB_STRICT_NUMERIC_SOURCES
     src/map/generator/generators/LavaShieldGenerator.cpp
     src/map/generator/generators/AnthillGenerator.cpp
     src/map/generator/generators/OldTownGenerator.cpp
+    src/map/generator/generators/SunkenQuarterGenerator.cpp
     src/map/generator/generators/PolderGenerator.cpp
     src/map/generator/generators/CanalsGenerator.cpp
     src/map/generator/generators/OldGrowthGenerator.cpp
@@ -4481,6 +4488,7 @@ set(GLOB2_CORE_EXCLUDED_SOURCES
     src/map/generator/generators/SierpinskiGardensGenerator.cpp
     src/map/generator/generators/AnthillGenerator.cpp
     src/map/generator/generators/OldTownGenerator.cpp
+    src/map/generator/generators/SunkenQuarterGenerator.cpp
     src/map/generator/generators/PolderGenerator.cpp
     src/map/generator/generators/CanalsGenerator.cpp
     src/map/generator/generators/OldGrowthGenerator.cpp

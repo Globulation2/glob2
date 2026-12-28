@@ -7418,6 +7418,10 @@ Giardini ribassati
 Giardini dei viali
 [Mosaic Gardens]
 Giardini a mosaico
+[Sunken Quarter]
+Quartiere sommerso
+[Flood level]
+Livello di inondazione
 [Rift Country]
 Terra del Rift
 [Plate size]

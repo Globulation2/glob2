@@ -7418,6 +7418,10 @@ Jardins rebaixados
 Jardins de passeio
 [Mosaic Gardens]
 Jardins de mosaico
+[Sunken Quarter]
+Bairro submerso
+[Flood level]
+Nível de inundação
 [Rift Country]
 Terra do Rifte
 [Plate size]
