@@ -7426,6 +7426,12 @@ Discord открыт. Вы можете вернуться в игру в люб
 Мозаичные сады
 [Sunken Quarter]
 Затонувший квартал
+[Canal complexity]
+Сложность каналов
+[District spacing]
+Расстояние между кварталами
+[Garden size]
+Размер сада
 [Flood level]
 Уровень затопления
 [Rift Country]

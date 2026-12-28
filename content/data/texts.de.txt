@@ -7426,6 +7426,12 @@ Promenadengärten
 Mosaikgärten
 [Sunken Quarter]
 Versunkenes Viertel
+[Canal complexity]
+Kanalkomplexität
+[District spacing]
+Viertelabstand
+[Garden size]
+Gartengröße
 [Flood level]
 Wasserstand
 [Rift Country]

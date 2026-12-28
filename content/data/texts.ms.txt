@@ -7426,6 +7426,12 @@ Taman persiaran
 Taman mozek
 [Sunken Quarter]
 Daerah Tenggelam
+[Canal complexity]
+Kerumitan terusan
+[District spacing]
+Jarak antara daerah
+[Garden size]
+Saiz kebun
 [Flood level]
 Paras banjir
 [Rift Country]

@@ -7426,6 +7426,12 @@ Jardins de passeio
 Jardins de mosaico
 [Sunken Quarter]
 Bairro submerso
+[Canal complexity]
+Complexidade dos canais
+[District spacing]
+Distância entre bairros
+[Garden size]
+Tamanho da horta
 [Flood level]
 Nível de inundação
 [Rift Country]

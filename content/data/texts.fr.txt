@@ -7426,6 +7426,12 @@ Jardins de promenade
 Jardins en mosaïque
 [Sunken Quarter]
 Quartier englouti
+[Canal complexity]
+Complexité des canaux
+[District spacing]
+Espacement des quartiers
+[Garden size]
+Taille des potagers
 [Flood level]
 Niveau de crue
 [Rift Country]

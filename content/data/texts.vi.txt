@@ -7426,6 +7426,12 @@ Vườn dạo bộ
 Vườn khảm
 [Sunken Quarter]
 Khu phố chìm
+[Canal complexity]
+Độ phức tạp của kênh
+[District spacing]
+Khoảng cách giữa các khu phố
+[Garden size]
+Kích thước vườn
 [Flood level]
 Mực nước lũ
 [Rift Country]

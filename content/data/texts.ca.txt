@@ -7426,6 +7426,12 @@ Jardins de passeig
 Jardins de mosaic
 [Sunken Quarter]
 Barri enfonsat
+[Canal complexity]
+Complexitat dels canals
+[District spacing]
+Distància entre barris
+[Garden size]
+Mida de l’hort
 [Flood level]
 Nivell d’inundació
 [Rift Country]

@@ -5949,7 +5949,7 @@ inline void sunkenQuarterContracts()
 				const auto result = GenerationService().generate(world, request, true);
 				INFO(result.diagnostic());
 				REQUIRE(result);
-				if (w != 8 || h != 8 || teams != 4)
+				if (w != h || teams != 4)
 					continue;
 				auto &map = world.map;
 				int wheat = 0, wood = 0, water = 0;
@@ -5960,21 +5960,48 @@ inline void sunkenQuarterContracts()
 						wheat += map.getResource(x, y).type == WHEAT;
 						wood += map.getResource(x, y).type == WOOD;
 					}
-				REQUIRE(water > 32768);
-				REQUIRE(wheat < 984);
-				REQUIRE(wood < 525);
+				REQUIRE(water > map.getW() * map.getH() / 2);
+				if (w == 8)
+				{
+					REQUIRE(wheat < 984);
+					REQUIRE(wood < 525);
+				}
 				GenerationContext context(request);
 				setSyncRandSeed(4471);
 				for (int tick = 0; tick < 4096; ++tick)
 					map.growResources();
 				REQUIRE(definition.validateWorld(world, context).empty());
-				paintTile(GenerationMap(map).ref(), 128, 128, SLATE_ASHLAR);
+				paintTile(GenerationMap(map).ref(), map.getW() / 2, map.getH() / 2, SLATE_ASHLAR);
 				REQUIRE(!definition.validateWorld(world, context).empty());
 			}
 	// Same seed and size isolate the controls from differences between cities.
 	request.wDec = request.hDec = 8;
 	request.nbTeams = 4;
-	request.seed = 1;
+	std::set<std::int64_t> plans, plazas, homes, distances;
+	for (int seed = 201; seed <= 216; ++seed)
+	{
+		request.seed = seed;
+		Game world(nullptr);
+		const auto result = GenerationService().generate(world, request, true);
+		REQUIRE(result);
+		for (const auto &record : result.telemetry.records())
+		{
+			if (record.key == "sunken-quarter.plan")
+				plans.insert(std::get<std::int64_t>(record.value));
+			if (record.key == "sunken-quarter.plaza")
+				plazas.insert(std::get<std::int64_t>(record.value));
+			if (record.key == "sunken-quarter.home")
+				homes.insert(std::get<std::int64_t>(record.value));
+			if (record.key == "sunken-quarter.setback")
+				distances.insert(std::get<std::int64_t>(record.value));
+		}
+	}
+	REQUIRE(plans.size() == 4);
+	REQUIRE(plazas.size() == 4);
+	REQUIRE(homes.size() == 3);
+	REQUIRE(distances.size() >= 8);
+	request.seed = 201;
+	REQUIRE(definition.controls.size() == 6);
 	for (const auto &control : definition.controls)
 	{
 		auto measure = [&](int value)
@@ -5984,8 +6011,12 @@ inline void sunkenQuarterContracts()
 			Game world(nullptr);
 			const auto result = GenerationService().generate(world, r, true);
 			REQUIRE(result);
-			const std::string key = control.id == "garden-density" ? "gardens.actual" :
-									control.id == "flood-level" ? "canal.width" : "blocks.lost";
+			const std::string key = control.id == "garden-density"     ? "gardens.actual"
+									: control.id == "flood-level"      ? "canal.width"
+									: control.id == "district-spacing" ? "setback"
+									: control.id == "garden-size"      ? "gardens.soil"
+									: control.id == "canal-complexity" ? "blocks.merged"
+																	   : "blocks.lost";
 			for (const auto &record : result.telemetry.records())
 				if (record.key == "sunken-quarter." + key)
 					return std::get<std::int64_t>(record.value);
@@ -5993,7 +6024,12 @@ inline void sunkenQuarterContracts()
 		};
 		const auto low = measure(control.minimum);
 		REQUIRE(low >= 0);
-		REQUIRE(measure(control.maximum) > low);
+		const auto high = measure(control.maximum);
+		REQUIRE(high >= 0);
+		if (control.id == "canal-complexity")
+			REQUIRE(high < low);
+		else
+			REQUIRE(high > low);
 	}
 }
 

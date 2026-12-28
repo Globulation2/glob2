@@ -7426,6 +7426,12 @@ Taman pejalan kaki
 Taman mosaik
 [Sunken Quarter]
 Distrik Tenggelam
+[Canal complexity]
+Kerumitan kanal
+[District spacing]
+Jarak antardistrik
+[Garden size]
+Ukuran kebun
 [Flood level]
 Ketinggian banjir
 [Rift Country]

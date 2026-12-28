@@ -7426,6 +7426,12 @@ Grădini de promenadă
 Grădini mozaic
 [Sunken Quarter]
 Cartierul scufundat
+[Canal complexity]
+Complexitatea canalelor
+[District spacing]
+Distanța între cartiere
+[Garden size]
+Mărimea grădinii
 [Flood level]
 Nivelul inundației
 [Rift Country]

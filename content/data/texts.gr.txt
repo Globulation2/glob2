@@ -7426,6 +7426,12 @@ CPU (αυτόματα)
 Ψηφιδωτοί κήποι
 [Sunken Quarter]
 Βυθισμένη συνοικία
+[Canal complexity]
+Πολυπλοκότητα καναλιών
+[District spacing]
+Απόσταση συνοικιών
+[Garden size]
+Μέγεθος κήπου
 [Flood level]
 Στάθμη πλημμύρας
 [Rift Country]

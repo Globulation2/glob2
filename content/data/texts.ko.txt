@@ -7426,6 +7426,12 @@ AI
 모자이크 정원
 [Sunken Quarter]
 물에 잠긴 지구
+[Canal complexity]
+운하 복잡도
+[District spacing]
+지구 간격
+[Garden size]
+정원 크기
 [Flood level]
 침수 수위
 [Rift Country]

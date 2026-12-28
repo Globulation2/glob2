@@ -7426,6 +7426,12 @@ AI สำหรับ​ทุก​อาณานิคม​ที่​ค�
 สวนโมเสก
 [Sunken Quarter]
 ย่านจมน้ำ
+[Canal complexity]
+ความซับซ้อนของคลอง
+[District spacing]
+ระยะห่างระหว่างย่าน
+[Garden size]
+ขนาดสวน
 [Flood level]
 ระดับน้ำท่วม
 [Rift Country]

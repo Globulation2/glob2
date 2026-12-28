@@ -7426,6 +7426,12 @@ Sprehajalni vrtovi
 Mozaični vrtovi
 [Sunken Quarter]
 Potopljena četrt
+[Canal complexity]
+Razvejanost kanalov
+[District spacing]
+Razmik med četrtmi
+[Garden size]
+Velikost vrta
 [Flood level]
 Višina poplave
 [Rift Country]

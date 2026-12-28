@@ -7426,6 +7426,12 @@ GL மட்டும்
 மொசைக் தோட்டங்கள்
 [Sunken Quarter]
 மூழ்கிய நகர்ப்பகுதி
+[Canal complexity]
+கால்வாய்களின் சிக்கல்
+[District spacing]
+பகுதிகளின் இடைவெளி
+[Garden size]
+தோட்டத்தின் அளவு
 [Flood level]
 வெள்ள அளவு
 [Rift Country]

@@ -7426,6 +7426,12 @@ Kävelypuutarhat
 Mosaiikkipuutarhat
 [Sunken Quarter]
 Uponnut kaupunginosa
+[Canal complexity]
+Kanavien monimutkaisuus
+[District spacing]
+Kaupunginosien väli
+[Garden size]
+Puutarhan koko
 [Flood level]
 Tulvakorkeus
 [Rift Country]

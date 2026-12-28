@@ -5,10 +5,11 @@
 
 struct SunkenQuarterOptions
 {
-	int flood, gardens, ruin;
+	int flood, gardens, ruin, complexity, spacing, size;
 	explicit SunkenQuarterOptions(const GenerationRequest &r)
 		: flood(r.option("flood-level") - 2), gardens(r.option("garden-density")),
-		  ruin(r.option("ruin-density"))
+		  ruin(r.option("ruin-density")), complexity(r.option("canal-complexity")),
+		  spacing(r.option("district-spacing")), size(r.option("garden-size"))
 	{
 	}
 };

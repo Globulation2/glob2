@@ -7426,6 +7426,12 @@ GL فقط
 حدائق الفسيفساء
 [Sunken Quarter]
 الحي الغارق
+[Canal complexity]
+تعقيد القنوات
+[District spacing]
+تباعد الأحياء
+[Garden size]
+حجم الحديقة
 [Flood level]
 مستوى الفيضان
 [Rift Country]

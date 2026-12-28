@@ -7426,6 +7426,12 @@ Pasealekudun lorategiak
 Mosaiko lorategiak
 [Sunken Quarter]
 Urpeko auzoa
+[Canal complexity]
+Kanalen konplexutasuna
+[District spacing]
+Auzoen arteko tartea
+[Garden size]
+Baratzearen tamaina
 [Flood level]
 Uholde maila
 [Rift Country]

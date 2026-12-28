@@ -7426,6 +7426,12 @@ Promenadehaver
 Mosaikhaver
 [Sunken Quarter]
 Det sunkne kvarter
+[Canal complexity]
+Kanalernes kompleksitet
+[District spacing]
+Afstand mellem kvarterer
+[Garden size]
+Havestørrelse
 [Flood level]
 Vandstand
 [Rift Country]

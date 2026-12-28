@@ -7426,6 +7426,12 @@ Promenade Gardens
 Mosaic Gardens
 [Sunken Quarter]
 Sunken Quarter
+[Canal complexity]
+Canal complexity
+[District spacing]
+District spacing
+[Garden size]
+Garden size
 [Flood level]
 Flood level
 [Rift Country]

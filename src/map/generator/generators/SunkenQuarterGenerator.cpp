@@ -5,6 +5,8 @@
 #include "Sketch.h"
 #include "Topology.h"
 #include <algorithm>
+#include <array>
+#include <cstdlib>
 #include <vector>
 
 namespace
@@ -46,7 +48,15 @@ struct City
 	TerrainSketch terrain;
 	std::vector<Rect> homes, gardens;
 	std::vector<Deposit> deposits;
-	int bridges = 0, lost = 0, merged = 0;
+	int bridges = 0, lost = 0, merged = 0, splits = 0;
+	int homeStyle = 0;
+
+	// Local tiles of a home. Reflecting tiles needs one fewer column than vertices.
+	int homeTile(Rect b, int x, int y) const
+	{
+		return index(b.x + (homeStyle == 1 ? b.w - 2 - x : x),
+					 b.y + (homeStyle == 2 ? b.h - 2 - y : y));
+	}
 	explicit City(const GenerationRequest &r)
 		: t(1 << r.wDec, 1 << r.hDec), transpose(t.h > t.w), terrain(t.size(), WATER)
 	{
@@ -77,6 +87,7 @@ struct City
 	void home(Rect b)
 	{
 		homes.push_back(b);
+		const auto first = deposits.size();
 		fill(b, SLATE_ASHLAR);
 		const int x = b.x + 4, y = b.y + 1;
 		fill({x - 3, y, 3, 9}, RIDGE_ROCK);
@@ -88,29 +99,99 @@ struct City
 		// A broken quay across the last lane gives each wing its own small
 		// walkable block. Fruit beds have a permanent gathering edge.
 		fill({b.x, b.y + 24, b.w, 3}, WATER);
-		for (int offset : {5, 18})
-			fill({b.x + offset, b.y + 24, 4, 3}, SLATE_ASHLAR);
+		if (homeStyle == 1)
+			fill({b.x + 9, b.y + 24, 8, 3}, SLATE_ASHLAR);
+		else
+			for (int offset : {5, 18})
+				fill({b.x + offset, b.y + 24, 4, 3}, SLATE_ASHLAR);
+		bridges += homeStyle == 1 ? 1 : 2;
+		if (homeStyle == 2)
+		{
+			// A slip between two short piers. Both keep their own bridge.
+			fill({b.x + 10, b.y + 27, 4, 5}, WATER);
+		}
 		fill({b.x + 23, b.y + 10, 3, 7}, GRASS);
 		for (int f = 0; f < 3; ++f)
 			stock({b.x + 23, b.y + 10 + 2 * f, 2, 2}, CHERRY + f);
 		masonry(b.x + 1, b.y + 13);
 		masonry(b.x + 22, b.y + 28);
+		if (homeStyle == 0)
+			return;
+		for (int v = 0; v < b.h; ++v)
+			for (int u = 0; u < b.w; ++u)
+			{
+				int a = index(b.x + u, b.y + v);
+				int other = index(b.x + (homeStyle == 1 ? b.w - 1 - u : u),
+								  b.y + (homeStyle == 2 ? b.h - 1 - v : v));
+				if (a < other)
+					std::swap(terrain[a], terrain[other]);
+			}
+		for (size_t k = first; k < deposits.size(); ++k)
+		{
+			auto &d = deposits[k];
+			if (homeStyle == 1)
+				d.x = 2 * b.x + b.w - 2 - d.x;
+			else
+				d.y = 2 * b.y + b.h - 2 - d.y;
+		}
 	}
 
-	void plaza(Rect b)
+	// A rectangular market, a stepped square, terraces or uneven broken corners.
+	// Keep continuous axial landings all the way from the water into the green.
+	void plaza(Rect b, int style, GenerationContext &context)
 	{
-		fill(b, SLATE_ASHLAR);
-		fill(b.margin(-3), GRASS);
-		// Four broad, unbuildable landings meet. Keep grass beside each
-		// approach rather than carpeting the entrance in crops.
-		fill({b.cx() - 2, b.y, 5, b.h}, SCREE);
-		fill({b.x, b.cy() - 2, b.w, 5}, SCREE);
+		for (int y = 0; y < b.h; ++y)
+		{
+			int edge = std::min(y, b.h - 1 - y);
+			int inset = style == 1   ? std::max(0, 3 - edge / 4) * 3
+						: style == 2 ? std::max(0, 2 - edge / 6) * 5
+									 : 0;
+			fill({b.x + inset, b.y + y, b.w - 2 * inset, 1}, SLATE_ASHLAR);
+			if (edge >= 3)
+				fill({b.x + inset + 3, b.y + y, b.w - 2 * inset - 6, 1}, GRASS);
+		}
 		for (int dx : {-1, 1})
 			for (int dy : {-1, 1})
 			{
-				int x = b.cx() + dx * (b.w / 2 - 7), y = b.cy() + dy * (b.h / 2 - 7);
+				// Seed the green beside the landings, within reach of canal water.
+				int x = b.cx() + dx * 5,
+					y = b.cy() + dy * std::max(5, b.h / 2 - (b.w == 36 ? 9 : 8));
+				if (style == 3)
+				{
+					const int cut = 4 + int(context.bounded("plaza-inlets", 5));
+					fill({dx < 0 ? b.x : b.x + b.w - cut, dy < 0 ? b.y : b.y + b.h - cut, cut, cut},
+						 WATER);
+				}
+				if (style == 2)
+				{
+					const int terrace = std::min(6, b.w / 2 - 13);
+					fill({dx < 0 ? b.x + 3 : b.x + b.w - 3 - terrace, b.cy() + dy * 5, terrace, 2},
+						 SLATE_ASHLAR);
+				}
 				stock({x - 1, y - 1, 3, 3}, WHEAT);
 			}
+		fill({b.cx() - 2, b.y, 5, b.h}, SCREE);
+		fill({b.x, b.cy() - 2, b.w, 5}, SCREE);
+	}
+
+	// Size changes productive soil on a fixed island so a size change cannot
+	// move the next garden, change the canal network or weaken a starting kit.
+	int court(Rect b, int size, bool timber)
+	{
+		gardens.push_back(b);
+		fill(b, SLATE_ASHLAR);
+		fill({b.x, b.y, 3, b.h - 4}, RIDGE_ROCK);
+		fill({b.x + b.w - 3, b.y + 4, 3, b.h - 4}, RIDGE_ROCK);
+		const int depth = b.h - 4 - 2 * (3 - size);
+		const int width = b.w - 6;
+		Rect soil{b.x + 3, b.cy() - depth / 2, width, depth};
+		fill(soil, GRASS);
+		int wood = timber ? width / 3 : width / 4;
+		stock({soil.x, soil.y, width - wood - 2, std::min(depth - 1, 3 + size)}, WHEAT);
+		stock({soil.x + width - 1 - wood, soil.y + depth - 1 - std::min(depth - 1, 2 + size), wood,
+			   std::min(depth - 1, 2 + size)},
+			  WOOD);
+		return (width - 1) * (depth - 1);
 	}
 };
 
@@ -118,13 +199,21 @@ struct Planner
 {
 	City &city;
 	GenerationContext &context;
-	int flood, ruin;
+	int flood, ruin, complexity;
+	int breachX, breachY;
+	int distance(Rect b) const
+	{
+		const auto &t = city.t;
+		int i = city.index(b.cx(), b.cy());
+		return std::abs(t.offsetX(breachX, t.remainderX(i))) +
+			   std::abs(t.offsetY(breachY, i / t.w));
+	}
 	std::vector<Rect> lots, blocks;
 	// Split each surviving district in quarters. Leave occasional whole blocks,
 	// or lose a corner to the sea. Only bridge the finest lanes.
 	void divide(Rect b, int width)
 	{
-		if (width < 3)
+		if (width < 3 || std::min(b.w, b.h) < width + 7)
 		{
 			blocks.push_back(b);
 			city.fill(b, SLATE_ASHLAR);
@@ -136,6 +225,7 @@ struct Planner
 			}
 			return;
 		}
+		++city.splits;
 		const int lane = width + flood * width / 4;
 		const int jitter = std::max(1, width / 2);
 		auto split = [&](int n)
@@ -146,12 +236,27 @@ struct Planner
 							  {b.x, b.y + c + lane, a, b.h - c - lane},
 							  {b.x + a + lane, b.y + c + lane, b.w - a - lane, b.h - c - lane}};
 		// At the largest scale losing a quarter removes a whole neighbourhood.
-		const int risk = width >= 12 ? ruin / 3 : ruin;
+		// The flood breach leaves neighbouring quays in worse repair.
+		const int risk =
+			(distance(b) < std::min(city.t.w, city.t.h) / 3 ? ruin * 3 / 2 : ruin * 3 / 4) /
+			(width >= 12 ? 3 : 1);
 		const int missing = context.bounded("collapse", 100) < unsigned(risk)
 								? int(context.bounded("collapse", 4))
 								: -1;
 		const bool merge =
-			width <= 4 && missing < 0 && context.bounded("merge", 100) < unsigned(ruin);
+			width <= 4 && missing < 0 &&
+			context.bounded("merge", 100) < unsigned((3 - complexity) * 35 + ruin / 5);
+		const bool avenue = width <= 4 && complexity == 1 && context.bounded("avenues", 2) == 0;
+		if (avenue)
+		{
+			// Two longer blocks with a single crossing.
+			divide({b.x, b.y, b.w, c}, 0);
+			divide({b.x, b.y + c + lane, b.w, b.h - c - lane}, 0);
+			city.fill({b.cx() - 1, b.y + c, 3, lane}, SLATE_ASHLAR);
+			++city.bridges;
+			city.merged += 2;
+			return;
+		}
 		for (int i = 0; i < 4; ++i)
 		{
 			if (i == missing)
@@ -196,7 +301,10 @@ struct Planner
 		const auto wet = pureTiles(city.terrain, t, WATER);
 		int water = std::count(wet.begin(), wet.end(), 1);
 		const int minimum = (51 + 2 * (flood + 1)) * t.size() / 100;
+		// Lose connected stretches of waterfront first. Keep the tie break seeded.
 		context.shuffle(blocks.begin(), blocks.end(), "subsidence");
+		std::stable_sort(blocks.begin(), blocks.end(),
+						 [&](Rect a, Rect b) { return distance(a) < distance(b); });
 		int sunk = 0;
 		for (Rect b : blocks)
 		{
@@ -209,7 +317,11 @@ struct Planner
 					const int i = city.index(x, y);
 					if (city.terrain[i] == WATER ||
 						std::any_of(reserved.begin(), reserved.end(),
-									[&](Rect area) { return area.overlaps({x, y, 1, 1}); }))
+									[&](Rect area)
+									{
+										return area.overlaps(
+											{x % std::max(t.w, t.h), y % std::min(t.w, t.h), 1, 1});
+									}))
 						continue;
 					changed = true;
 					city.terrain[i] = WATER;
@@ -225,7 +337,7 @@ struct Planner
 		context.telemetry.measure("sunken-quarter.blocks.submerged", sunk);
 		// On compact maps a submerged block can leave only the middle of
 		// a bridge. Clear isolated fragments smaller than a building plot.
-		if (std::min(t.w, t.h) == 128)
+		if (sunk || std::min(t.w, t.h) == 128)
 		{
 			std::vector<unsigned char> dry(t.size());
 			for (int i = 0; i < t.size(); ++i)
@@ -242,8 +354,174 @@ struct Planner
 	}
 };
 
-// The long axis takes more districts on a rectangle. The short axis governs
-// the number of cuts, so the narrowest streets stay legible at every size.
+// Put the same paired district on opposing sides of the plaza. On a square
+// the entire scheme can turn a quarter turn. A sideways offset skews the
+// approaches without pulling one pair closer to the green than its opposite.
+std::vector<Rect> districts(GenerationContext &context, int w, int h, int side, int spacing)
+{
+	const int teams = context.request.nbTeams;
+	std::vector<Rect> pairs;
+	auto pairAt = [&](int x, int y) { pairs.push_back({w / 2 + x - 29, h / 2 + y - 16, 58, 32}); };
+	auto range = [&](int lo, int hi)
+	{
+		int step = (hi - lo + 1) / 3;
+		// Favour a shorter swim to the central fields on the normal setting.
+		int offset = spacing == 2 ? step / 2 : (spacing - 1) * step;
+		return lo + offset + int(context.bounded("setback", step));
+	};
+	int sign = context.bounded("facing", 2) ? 1 : -1;
+	if (teams == 8)
+	{
+		const int dx = range(side / 2 + 35, std::min(w / 2 - 33, h));
+		if (h >= 256 && context.bounded("compass", 2))
+		{
+			int dy = range(side / 2 + 22, h / 2 - 21);
+			pairAt(dx, 0);
+			pairAt(-dx, 0);
+			pairAt(0, dy);
+			pairAt(0, -dy);
+		}
+		else
+		{
+			int dy = range(23, h / 2 - 21);
+			for (int sx : {-1, 1})
+				for (int sy : {-1, 1})
+					pairAt(sx * dx, sy * dy);
+		}
+	}
+	else
+	{
+		int dx, dy;
+		if (w > h)
+		{
+			dx = range(side / 2 + 35, std::min(w / 2 - 33, h));
+			dy = int(context.bounded("skew", std::min(side / 2 + 35, h / 2 - 19))) * sign;
+		}
+		else
+		{
+			dy = range(side / 2 + 20, h / 2 - 19);
+			dx = int(context.bounded("skew", std::min(side / 2 + 20, w / 2 - 32))) * sign;
+		}
+		pairAt(dx * sign, dy * sign);
+		if (teams == 4)
+			pairAt(-dx * sign, -dy * sign);
+	}
+	return pairs;
+}
+
+// Stagger the rows independently of the garden sites.
+// The row offset wraps on the city grid.
+void streets(Planner &plan, int w, int h, int pitch, int gap, int mainWidth, int pattern)
+{
+	auto &context = plan.context;
+	int phase = int(context.bounded("grid-phase", pitch));
+	int shift = int(context.bounded("grid-shift", pitch));
+	for (int y = 0; y < h; y += pitch)
+	{
+		int row = y / pitch;
+		int offset = pattern == 1 ? row % 2 * pitch / 2 : pattern == 2 ? row * pitch / 4 : 0;
+		for (int x = 0; x < w; x += pitch)
+		{
+			// Alternating long wharves and narrow alleys in the dockyards.
+			int extra = pattern == 2 && pitch >= 64 ? pitch / 4 : 0;
+			int column = x / pitch;
+			int left = x + phase + offset + (column % 2 ? extra : 0);
+			int width = pitch + (column % 2 ? -extra : extra);
+			int sx = int(context.bounded("districts", 5)) - 2;
+			int sy = int(context.bounded("districts", 5)) - 2;
+			plan.divide({left + gap / 2 + sx, y + shift + gap / 2 + sy, width - gap, pitch - gap},
+						mainWidth / 2);
+		}
+	}
+	// The old city has a rectangular belt canal around its inner wards.
+	if (pattern == 3)
+	{
+		const int radius = h * 3 / 8;
+		const int lane = gap / 2;
+		for (int side : {-1, 1})
+		{
+			plan.city.fill({w / 2 - radius, h / 2 + side * radius - lane / 2, 2 * radius, lane},
+						   WATER);
+			plan.city.fill({w / 2 + side * radius - lane / 2, h / 2 - radius, lane, 2 * radius},
+						   WATER);
+		}
+	}
+}
+
+// Draw a new expansion route for each wing. Try the waterfront, behind
+// the rear quay and the outside flank in seed order. All courts have a
+// moat, even where a reserved plot straddles a previous street.
+void gardens(Planner &plan, const std::vector<Rect> &pairs, std::vector<Rect> &reserved, int w,
+			 int h, int pitch, int court, const SunkenQuarterOptions &options)
+{
+	auto &context = plan.context;
+	auto &city = plan.city;
+	auto free = [&](Rect b)
+	{
+		return b.x >= 2 && b.y >= 2 && b.x + b.w <= w - 2 && b.y + b.h <= h - 2 &&
+			   std::none_of(reserved.begin(), reserved.end(),
+							[&](Rect a) { return a.overlaps(b); }) &&
+			   std::none_of(plan.lots.begin(), plan.lots.end(),
+							[&](Rect a) { return a.margin(4).overlaps(b); });
+	};
+	for (Rect b : pairs)
+		for (int sign : {-1, 1})
+		{
+			int gap = 5 + int(context.bounded("crossing", 9));
+			int skew = int(context.bounded("landing", 11)) - 5;
+			int x = b.cx() + sign * 16 + skew - court / 2;
+			std::array<Rect, 3> choices = {{{x, b.y - court - gap, court, court},
+											{x, b.y + b.h + gap, court, court},
+											{b.cx() + sign * (29 + gap + court / 2) - court / 2,
+											 b.cy() + skew - court / 2, court, court}}};
+			context.shuffle(choices.begin(), choices.end(), "routes");
+			for (Rect c : choices)
+				if (free(c))
+				{
+					plan.lots.push_back(c);
+					break;
+				}
+		}
+	const int nearby = int(plan.lots.size());
+	std::vector<Rect> plots;
+	for (int y = 0; y < h; y += pitch)
+		for (int x = 0; x < w; x += pitch)
+			plots.push_back({x, y, pitch, pitch});
+	context.shuffle(plots.begin(), plots.end(), "garden-sites");
+	for (Rect plot : plots)
+		for (int attempt = 0; attempt < 6; ++attempt)
+		{
+			int x = plot.x + 2 + int(context.bounded("courts", pitch - court - 3));
+			int y = plot.y + 2 + int(context.bounded("courts", pitch - court - 3));
+			Rect lot{x, y, court, court};
+			if (free(lot))
+			{
+				plan.lots.push_back(lot);
+				break;
+			}
+		}
+	const int optional = int(plan.lots.size()) - nearby;
+	const int count = nearby + (optional * options.gardens + 50) / 100;
+	for (int k = 0; k < count; ++k)
+		reserved.push_back(plan.lots[k].margin(2));
+	// Remove masonry before overpainting its footprint with crop land.
+	std::erase_if(city.deposits,
+				  [&](Deposit d)
+				  {
+					  return std::any_of(reserved.begin(), reserved.end(), [&](Rect b)
+										 { return b.overlaps({d.x % w, d.y % h, 2, 2}); });
+				  });
+	for (Rect b : reserved)
+		city.fill(b, WATER);
+	int soil = 0;
+	for (int k = 0; k < count; ++k)
+		soil += city.court(plan.lots[k], options.size, context.bounded("garden-crop", 3) == 0);
+	context.telemetry.measure("sunken-quarter.gardens.nearby", nearby);
+	context.telemetry.measure("sunken-quarter.gardens.available", plan.lots.size());
+	context.telemetry.measure("sunken-quarter.gardens.actual", count);
+	context.telemetry.measure("sunken-quarter.gardens.soil", soil);
+}
+
 City design(GenerationContext &context)
 {
 	const auto &r = context.request;
@@ -251,122 +529,50 @@ City design(GenerationContext &context)
 	const int w = std::max(city.t.w, city.t.h), h = std::min(city.t.w, city.t.h);
 	const int levels = std::min(r.wDec, r.hDec) - 5;
 	const SunkenQuarterOptions options(r);
-	const int flood = options.flood;
 	const int pitch = 1 << (levels + 3);
 	const int mainWidth = levels == 2 ? 8 : 3 << (levels - 1);
-	const int gap = mainWidth + flood * mainWidth / 4;
+	const int gap = mainWidth + options.flood * mainWidth / 4;
 	const int court = levels == 2 ? 14 : 18;
 	const int side = levels == 2 ? 36 : levels == 3 ? 48 : 72;
-	Rect plaza{(w - side) / 2, (h - side) / 2, side, side};
-	std::vector<Rect> pairs;
-	auto pairAt = [&](int x, int y) { pairs.push_back({x - 29, y - 16, 58, 32}); };
-	if (r.nbTeams == 8)
-	{
-		for (int dx : {-1, 1})
-			for (int dy : {-1, 1})
-				pairAt(w / 2 + dx * std::min(w / 4, h / 2 + 16), h / 2 + dy * h / 4);
-	}
-	else if (w > h)
-	{
-		int dx = std::min(w / 4, h / 2 + 16);
-		pairAt(w / 2 - dx, h / 2);
-		if (r.nbTeams == 4)
-			pairAt(w / 2 + dx, h / 2);
-	}
-	else
-	{
-		int dy = std::max(40, h / 4);
-		pairAt(w / 2, h / 2 - dy);
-		if (r.nbTeams == 4)
-			pairAt(w / 2, h / 2 + dy);
-	}
-
-	Planner plan{city, context, flood, options.ruin, {}, {}};
-	// Reserve a moat around each special site before placing neutral gardens.
-	std::vector<Rect> reserved{plaza.margin(5)};
+	const int pattern = context.bounded("plan", 4);
+	const int plazaStyle = context.bounded("plaza", 4);
+	city.homeStyle = context.bounded("house", 3);
+	if (w == h)
+		city.transpose = context.bounded("axis", 2) != 0;
+	const int trim = plazaStyle == 0 ? side / 6 : 0;
+	Rect plaza{(w - side) / 2, (h - side) / 2 + trim, side, side - 2 * trim};
+	const auto pairs = districts(context, w, h, side, options.spacing);
+	std::vector<Rect> reserved{plaza.margin(4)};
 	for (Rect b : pairs)
 		reserved.push_back(b.margin(5));
-	for (int y = 0; y < h; y += pitch)
-		for (int x = 0; x < w; x += pitch)
-		{
-			int sx = int(context.bounded("districts", 3)) - 1;
-			int sy = int(context.bounded("districts", 3)) - 1;
-			Rect b{x + gap / 2 + sx, y + gap / 2 + sy, pitch - gap, pitch - gap};
-			plan.divide(b, mainWidth / 2);
-			const int size = court;
-			int gx = b.x + 1 + int(context.bounded("courts", b.w - size - 1));
-			int gy = b.y + 1 + int(context.bounded("courts", b.h - size - 1));
-			Rect lot{gx, gy, size, size};
-			if (std::none_of(reserved.begin(), reserved.end(),
-							 [&](Rect a) { return a.overlaps(lot); }))
-				plan.lots.push_back(lot);
-		}
-	// Keep a short first swim available. Each pair faces a neutral island
-	// across a canal, with more distant courts drawn from the remaining lots.
-	std::vector<Rect> near;
-	for (Rect b : pairs)
-	{
-		for (int sign : {-1, 1})
-		{
-			Rect island{b.cx() + sign * 16 - court / 2, b.y - court - 5, court, court};
-			if (island.y < 2 ||
-				std::any_of(
-					reserved.begin(), reserved.end(), [&](Rect a) { return a.overlaps(island); }))
-				island = {b.cx() + sign * 45 - court / 2, b.cy() - court / 2, court, court};
-			if (island.x < 2 || island.x + court + 2 > w ||
-				std::any_of(reserved.begin(), reserved.end(),
-							[&](Rect a) { return a.overlaps(island); }))
-				continue;
-			near.push_back(island);
-			std::erase_if(plan.lots, [&](Rect lot) { return island.margin(4).overlaps(lot); });
-		}
-	}
-	context.shuffle(plan.lots.begin(), plan.lots.end(), "garden-sites");
-	plan.lots.insert(plan.lots.begin(), near.begin(), near.end());
-	const int count =
-		int(near.size()) + (int(plan.lots.size() - near.size()) * options.gardens + 50) / 100;
-	// Erase deposits with their lots. Otherwise a stone footing overwritten
-	// with garden grass would silently become a quarry in the new field.
-	for (int k = 0; k < count; ++k)
-		reserved.push_back(plan.lots[k].margin(2));
-	std::erase_if(city.deposits,
-				  [&](Deposit d)
-				  {
-					  return std::any_of(reserved.begin(), reserved.end(),
-										 [&](Rect b) { return b.overlaps({d.x, d.y, 2, 2}); });
-				  });
-	for (Rect b : reserved)
-		city.fill(b, WATER);
-	for (int k = 0; k < count; ++k)
-	{
-		Rect b = plan.lots[k];
-		city.gardens.push_back(b);
-		city.fill(b, SLATE_ASHLAR);
-		city.fill(b.margin(-2), GRASS);
-		city.fill({b.x, b.y, 3, b.h - 4}, RIDGE_ROCK);
-		city.fill({b.x + b.w - 3, b.y + 4, 3, b.h - 4}, RIDGE_ROCK);
-		city.stock({b.x + 4, b.y + 3, court == 14 ? 3 : 6, 6}, WHEAT);
-		city.stock({b.x + b.w - 7, b.y + 4, 3, 5}, WOOD);
-	}
-
-	city.plaza(plaza);
+	int breachX = context.bounded("breach", city.t.w);
+	int breachY = context.bounded("breach", city.t.h);
+	Planner plan{city, context, options.flood, options.ruin, options.complexity, breachX, breachY,
+				 {},   {}};
+	streets(plan, w, h, pitch, gap, mainWidth, pattern);
+	gardens(plan, pairs, reserved, w, h, pitch, court, options);
+	city.plaza(plaza, plazaStyle, context);
 	for (Rect b : pairs)
 	{
 		city.home({b.x, b.y, 27, b.h});
 		city.home({b.x + 31, b.y, 27, b.h});
 		for (int dy : {6, 15})
 			city.fill({b.x + 27, b.y + dy, 4, 4}, SLATE_ASHLAR);
+		city.bridges += 2;
 	}
 	plan.floodBlocks(reserved);
 	dealStarts(context, city.homes);
+	context.telemetry.measure("sunken-quarter.plan", pattern);
+	context.telemetry.measure("sunken-quarter.plaza", plazaStyle);
+	context.telemetry.measure("sunken-quarter.home", city.homeStyle);
+	context.telemetry.measure("sunken-quarter.setback", std::max(std::abs(pairs[0].cx() - w / 2),
+																 std::abs(pairs[0].cy() - h / 2)));
 	context.telemetry.measure("sunken-quarter.levels", levels);
 	context.telemetry.measure("sunken-quarter.canal.width", gap);
-	context.telemetry.measure("sunken-quarter.gardens.nearby", near.size());
-	context.telemetry.measure("sunken-quarter.gardens.available", plan.lots.size());
-	context.telemetry.measure("sunken-quarter.gardens.actual", count);
+	context.telemetry.measure("sunken-quarter.blocks.split", city.splits);
 	context.telemetry.measure("sunken-quarter.blocks.lost", city.lost);
 	context.telemetry.measure("sunken-quarter.blocks.merged", city.merged);
-	context.telemetry.measure("sunken-quarter.bridges.drawn", city.bridges + 6 * pairs.size());
+	context.telemetry.measure("sunken-quarter.bridges.drawn", city.bridges);
 	return city;
 }
 
@@ -387,13 +593,13 @@ bool generate(GenerationWorld &game, GenerationContext &context)
 		Rect b = city.homes[k];
 		for (int y = b.y + 12; y < b.y + 23; ++y)
 			for (int x = b.x + 5; x < b.x + 21; ++x)
-				tiles[city.index(x, y)] = 1;
+				tiles[city.homeTile(b, x - b.x, y - b.y)] = 1;
 		return tiles;
 	};
 	auto anchor = [&](int k)
 	{
 		Rect b = city.homes[k];
-		int i = city.index(b.x + 10, b.y + 13);
+		int i = city.homeTile(b, city.homeStyle == 1 ? 14 : 10, city.homeStyle == 2 ? 17 : 13);
 		return MapGeneratorPoint(city.t.remainderX(i), i / city.t.w);
 	};
 	if (!settleColonies(game, context, "quarter-starts", mask, anchor))
@@ -442,7 +648,7 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 			if (j != k && walk[start] == walk[workers[j].front()])
 				++neighbours;
 		const Rect home = city.homes[k];
-		if (walk[city.index(home.cx(), home.y + 28)] != walk[start])
+		if (walk[city.homeTile(home, 6, 28)] != walk[start])
 			return "The colony cannot walk to its rear quay.";
 		// Test this colony's own frontage, not the rival's across the bridge.
 		for (int type : {int(WHEAT), int(WOOD), int(CHERRY), int(CHERRY) + 1, int(CHERRY) + 2})
@@ -488,14 +694,20 @@ GeneratorDefinition sunkenQuarterDefinition()
 		"sunken-quarter",
 		72,
 		"Sunken Quarter",
-		1,
+		2,
 		false,
 		{GeneratorControl{"flood-level", "Flood level", 1, 3, 1, 2, ControlGroup::Terrain}
 			 .withSearchRange(1, 3),
 		 GeneratorControl{"garden-density", "Garden density", 25, 100, 25, 50, ControlGroup::Layout}
 			 .withSearchRange(25, 75),
 		 GeneratorControl{"ruin-density", "Ruin density", 0, 80, 10, 40, ControlGroup::Layout}
-			 .withSearchRange(20, 60)},
+			 .withSearchRange(20, 60),
+		 GeneratorControl{"canal-complexity", "Canal complexity", 1, 3, 1, 2, ControlGroup::Terrain}
+			 .withSearchRange(1, 3),
+		 GeneratorControl{"district-spacing", "District spacing", 1, 3, 1, 2, ControlGroup::Layout}
+			 .withSearchRange(1, 3),
+		 GeneratorControl{"garden-size", "Garden size", 1, 3, 1, 2, ControlGroup::Layout}
+			 .withSearchRange(1, 3)},
 		generate,
 		true,
 		validateRequest,

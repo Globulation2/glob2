@@ -7426,6 +7426,12 @@ Mga harding pasyalan
 Mga harding mosaiko
 [Sunken Quarter]
 Lubog na Distrito
+[Canal complexity]
+Pagiging masalimuot ng kanal
+[District spacing]
+Agwat ng mga distrito
+[Garden size]
+Laki ng hardin
 [Flood level]
 Antas ng baha
 [Rift Country]
