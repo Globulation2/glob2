@@ -2182,6 +2182,12 @@ Vnútrozemské jazerá
 Tvar blokov
 [Random parameters]
 Náhodné parametre
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Náhodne zvoliť parametre
 [Start quality]

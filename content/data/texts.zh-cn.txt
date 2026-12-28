@@ -2182,6 +2182,12 @@ OpenGL 在此版本中不可用。
 街区形状
 [Random parameters]
 随机参数
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 随机选取参数
 [Start quality]

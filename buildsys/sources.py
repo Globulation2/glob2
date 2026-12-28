@@ -296,6 +296,7 @@ CLIENT_SOURCES = (
     'online/screens/OnlineGeneratorsScreen.cpp',
     'online/screens/BuildingLibraryScreen.cpp',
     'net/lan/screens/LANMenuScreen.cpp',
+    'game/screens/LandscapeGallery.cpp',
     'game/screens/LandscapePickerScreen.cpp',
     'map/preview/LandscapePreviewer.cpp',
     'game/screens/StartQualityScreen.cpp',

@@ -124,7 +124,7 @@ void ChooseMapScreen::select(int index)
 void ChooseMapScreen::editMapParameters(const std::string &path)
 {
 	parametersOnly = true;
-	title = tr("[Size and parameters]");
+	title = tr("[Repeat map]");
 	selectFile(path);
 	showTiling = true;
 }

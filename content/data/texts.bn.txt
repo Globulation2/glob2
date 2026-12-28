@@ -2150,6 +2150,12 @@ Globulation 2-এর কার্সার দেখান।
 ব্লকের আকৃতি
 [Random parameters]
 দৈব পরামিতি
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 পরামিতি দৈবভাবে বাছুন
 [Start quality]

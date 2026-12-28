@@ -2182,6 +2182,12 @@ OpenGL недоступний у цій збірці.
 Форма кварталів
 [Random parameters]
 Випадкові параметри
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Випадково обрати параметри
 [Start quality]

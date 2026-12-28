@@ -2150,6 +2150,12 @@ OpenGL не е наличен в тази компилация.
 Форма на блока
 [Random parameters]
 Случайни параметри
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Случаен избор на параметри
 [Start quality]

@@ -2182,6 +2182,12 @@ Globulation 2のカーソルを表示します。
 街区の形
 [Random parameters]
 ランダムなパラメーター
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 パラメーターをランダム化
 [Start quality]

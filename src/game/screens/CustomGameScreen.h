@@ -6,6 +6,7 @@
 #include "OnlineHandoff.h"
 #include "MapCache.h"
 #include "CustomGameSetup.h"
+#include "LandscapeGallery.h"
 #include "ScriptLibrary.h"
 #include "MapHeader.h"
 #include "StartQuality.h"
@@ -105,9 +106,15 @@ class CustomGameScreen : public Glob2UI::Screen
 	void selectRuleset(const std::string &id);
 	void setRulesView(RulesView view);
 	void chooseRuleset();
+	// The Customize page: a random map's own parameters beside the map they produce, in place
+	// of the tabs until Done (keep) or Cancel (put back what it opened with).
+	void customize();
+	void finishCustomize(bool keep);
+	bool customizeOpen() const { return customizing; }
 
   protected:
-	void onEscape() override { endExecute(CANCEL); }
+	void onEscape() override { customizing ? finishCustomize(false) : endExecute(CANCEL); }
+	void onEvent(const SDL_Event &event) override;
 	bool interceptEvent(const SDL_Event &event) override;
 
   private:
@@ -172,6 +179,30 @@ class CustomGameScreen : public Glob2UI::Screen
 	std::string librarySelection[2];
 	bool expanded[3] = {false, false, false};
 	Glob2UI::Element mapTab(const Glob2UI::Presentation &p, bool narrow);
+	Glob2UI::Element customizePage(const Glob2UI::Presentation &p, bool narrow);
+	Glob2UI::Element framed(const Glob2UI::Presentation &p, Glob2UI::Element panel) const;
+	std::vector<Glob2UI::Element> previewPane(const Glob2UI::Presentation &p, int previewSize, bool withHeading);
+	Glob2UI::Element rerollButton();
+	Glob2UI::Element sharedControls(const Glob2UI::Presentation &p);
+	std::vector<Glob2UI::Element> parameterControls(int section);
+	void parameterChanged();
+	bool customizing = false;
+	GenerationRequest customizeGenerator;
+	int customizeCapacity = 0;
+	std::optional<std::uint32_t> customizeSeed;
+	decltype(CustomGameSetup::mapRevision) customizeRevision = 0;
+	// The landscape gallery shown in the Map tab on wide layouts (see ensureGallery), the
+	// generator method behind each of its entries, the entry whose map the lobby last took
+	// over, and the selection being waited on.
+	std::unique_ptr<LandscapeGallery> gallery;
+	std::vector<int> galleryMethods;
+	int galleryApplied = 0, gallerySelection = 0;
+	Uint32 gallerySelectedAt = 0;
+	bool galleryShown = false;
+	void ensureGallery();
+	void syncGallery(Uint32 tick);
+	std::vector<LandscapeGallery::Entry> galleryEntries(std::vector<int> &methods, int &selected) const;
+	void takeSharedSettings(int wDec, int hDec, int teams);
 	Glob2UI::Element playersTab(const Glob2UI::Presentation &p, bool narrow);
 	// One colony's identity, controller, AI and team controls, built fresh for
 	// whichever arrangement the offered width allows.

@@ -298,6 +298,7 @@ set(GLOB2_CLIENT_SOURCES
     src/online/screens/OnlineGeneratorsScreen.cpp
     src/online/screens/BuildingLibraryScreen.cpp
     src/net/lan/screens/LANMenuScreen.cpp
+    src/game/screens/LandscapeGallery.cpp
     src/game/screens/LandscapePickerScreen.cpp
     src/map/preview/LandscapePreviewer.cpp
     src/game/screens/StartQualityScreen.cpp
@@ -1348,6 +1349,7 @@ set(GLOB2_ANDROID_SOURCES
     src/online/screens/OnlineGeneratorsScreen.cpp
     src/online/screens/BuildingLibraryScreen.cpp
     src/net/lan/screens/LANMenuScreen.cpp
+    src/game/screens/LandscapeGallery.cpp
     src/game/screens/LandscapePickerScreen.cpp
     src/map/preview/LandscapePreviewer.cpp
     src/game/screens/StartQualityScreen.cpp
@@ -2211,6 +2213,7 @@ set(GLOB2_IOS_SOURCES
     src/online/screens/OnlineGeneratorsScreen.cpp
     src/online/screens/BuildingLibraryScreen.cpp
     src/net/lan/screens/LANMenuScreen.cpp
+    src/game/screens/LandscapeGallery.cpp
     src/game/screens/LandscapePickerScreen.cpp
     src/map/preview/LandscapePreviewer.cpp
     src/game/screens/StartQualityScreen.cpp
@@ -3263,6 +3266,7 @@ set(GLOB2_WEB_SOURCES
     src/online/screens/OnlineGeneratorsScreen.cpp
     src/online/screens/BuildingLibraryScreen.cpp
     src/net/lan/screens/LANMenuScreen.cpp
+    src/game/screens/LandscapeGallery.cpp
     src/game/screens/LandscapePickerScreen.cpp
     src/map/preview/LandscapePreviewer.cpp
     src/game/screens/StartQualityScreen.cpp

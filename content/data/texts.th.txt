@@ -2150,6 +2150,12 @@ OpenGL ไม่​พร้อม​ใช้งาน​ใน​เวอร�
 รูปทรง​บล็อก
 [Random parameters]
 พารามิเตอร์​แบบ​สุ่ม
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 สุ่ม​ค่า​พารามิเตอร์
 [Start quality]

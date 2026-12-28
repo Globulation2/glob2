@@ -2150,6 +2150,12 @@ Globulation 2 சுட்டிக்குறியைக் காட்ட�
 தொகுதி வடிவம்
 [Random parameters]
 சீரற்ற அளவுருக்கள்
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 அளவுருக்களைச் சீரற்றதாக மாற்று
 [Start quality]

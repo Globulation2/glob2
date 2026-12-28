@@ -26,27 +26,38 @@ limits when their homes, resources or routes need more room.
   automatically after a 500 ms edit debounce, with generation deferred during a
   drag or open choice menu. The displayed snapshot is the map that launches.
   Randomize, under the preview, rolls the same settings again with a new seed.
-- Landscape, at the top of the map column, opens a sheet showing every landscape as
-  a real map at the current size and colony count, sorted alphabetically by its
-  localized name. Landscapes that cannot be made at that size and colony count
-  (checked up front, before any preview rolls) leave the grid for a collapsed group
-  at its end; opened, each shows why and a button that switches the sheet to the
-  nearest colony count or square size it supports. Regenerate all rolls the sheet
-  again with fresh seeds; Randomize parameters rolls it with every landscape's own
-  controls drawn at random, redrawing any set the world refuses; Reset to defaults
-  puts every landscape back on its registered controls. Use plays exactly the map
-  shown: its seed, and the parameters it was rolled with, come back to the lobby.
-- Right under the landscape chooser, Reset to defaults returns width, height, colony
-  count and the landscape's own controls to their defaults, keeping the landscape
-  itself; Random parameters beside it draws every one of the landscape's controls at
-  random (size, colony count and workers stay). Some combinations make no map: a
-  draw the generator refuses is redrawn on the spot, and one the world refuses is
-  redrawn when the preview fails, up to six times, so the first set that generates a
-  valid map is the one shown.
-- Expand Terrain, Resources and Layout to tune the applicable generator controls.
-  Resource amounts are percentages of the landscape's own default (100). On/off
-  switches are checkbox rows: click one, or press Space or Return while it has
-  focus. Starting workers belong to Game Rules; premade maps retain authored units.
+- The Map tab asks for the three things every random match needs. The landscapes
+  fill its left side as a gallery of real maps at the current size and colony
+  count, sorted alphabetically by localized name, under their tag filters;
+  selecting one plays the map its card shows. Width, Height and Colonies sit under
+  the preview on the right and are set separately, so maps can be rectangular.
+  Landscapes that cannot be made at that size and colony count (checked up front,
+  before any preview rolls) leave the grid for a collapsed group at its end;
+  opened, each shows why and a button that switches to the nearest colony count
+  or square size it supports.
+- Windows too narrow for the gallery, phones included, show a Landscape card
+  instead. It opens the same gallery as a sheet (`LandscapeGallery` is the one
+  component behind both, and behind the editor's new-map picker), which adds
+  Regenerate all (fresh seeds), Randomize parameters (every landscape's own
+  controls drawn at random, redrawing any set the world refuses) and Reset to
+  defaults. Use plays exactly the map shown: its seed, and the parameters it was
+  rolled with, come back to the lobby.
+- Customize, beside Randomize, opens the selected landscape's own parameters as a
+  page of the lobby: Terrain, Resources and Layout on the left, the map they
+  produce on the right (above them on an upright phone). Resource amounts are
+  percentages of the landscape's own default (100). On/off switches are checkbox
+  rows: click one, or press Space or Return while it has focus. Reset to defaults
+  returns width, height, colony count and the landscape's controls to their
+  defaults; Random parameters draws every one of the landscape's controls at random
+  (size, colony count and workers stay). Some combinations make no map: a draw the
+  generator refuses is redrawn on the spot, and one the world refuses is redrawn
+  when the preview fails, up to six times, so the first set that generates a valid
+  map is the one shown. Done keeps the edits; Cancel or Escape puts back the
+  parameters the page opened with. Starting workers belong to Game Rules; premade
+  maps retain authored units.
+- Repeat map, last on the Customize page (and under a premade map's preview), tiles
+  the map shown side by side. It keeps the roll, so the result is played as a
+  premade map.
 - Under a generated map's preview the lobby shows its start quality: the fairness
   (the worst colony's start over the best) and the score it ranked its candidate
   rolls by, with an (i) that opens the breakdown, one row per colony with what was
@@ -120,7 +131,7 @@ The lobby automatically saves choices to `custom-game-settings.txt` in the game'
 writable configuration directory, after edits and when leaving or starting a
 match. Returning to the lobby or restarting the app restores map mode and library,
 premade selection, all generator controls, controller/AI/team assignments
-(including hidden colonies), rules and expanded generator sections. Random mode
+(including hidden colonies) and rules. Random mode
 creates a fresh preview using the saved parameters; temporary maps and seeds are
 not stored as preferences. Generator controls that have a field in the legacy
 map descriptor are saved there; every other control, including every switch and

@@ -2150,6 +2150,12 @@ Inland lakes
 Block shape
 [Random parameters]
 Random parameters
+[Customize]
+Customize
+[Repeat map]
+Repeat map
+[Repeating tiles the map shown side by side and keeps this roll.]
+Repeating tiles the map shown side by side and keeps this roll.
 [Randomize parameters]
 Randomize parameters
 [Start quality]
