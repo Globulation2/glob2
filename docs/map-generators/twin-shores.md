@@ -21,9 +21,12 @@ over and the sea bends around.
 - **Orchards at home.** A grove of each fruit stands in a glade behind every
   home, so the two inns of an island compete for each other's units.
 - **Lush but open.** Woods cover about a tenth of the map and regrow along
-  every coast, yet each home keeps a meadow, and a sand road three tiles wide
-  runs from each home to the front and on to the island-mate. Nothing grows on
-  sand, so the road and the beaches stay open however far the woods spread.
+  every coast, yet each home keeps a meadow, and a trail runs from each home to
+  the front and on to the island-mate. Nothing grows on a trail, so the road
+  stays open however far the woods spread.
+- **Beaches are the landings.** The open shore and the island's ends stand as
+  cliff headlands with beaches between them. A swimmer comes ashore at a
+  beach, at the cove, at the divide, or on the ash shore that faces the spine.
 
 With two colonies both start on one island and the second island is unsettled
 land to expand to.
@@ -36,21 +39,46 @@ coordinates measured from the island's middle and from the spine line, and every
 vertex and tile of the map reads the cell at its folded coordinates. All
 colonies therefore get mirror copies of the same ground, to the tile.
 
-- **Islands** are rounded boxes with a frayed coast and broad one-sided bays.
-  The inner coast bulges round the spine. Land not joined to the home is
-  dropped, and every coast carries a one-vertex beach.
+- **Islands** are rounded boxes whose open shore and ends swell into
+  headlands and draw back into bays, with a finer fray over both. Land not
+  joined to the home is dropped.
 - **The divide** marks the middle of each island beside the land front. It is
   one of three kinds: *narrows* (the island is pinched in), *inlet* (an arm of
   the sea cuts in from the outer coast) or *ridge* (ridge rock crosses from the
   outer coast). Each leaves a front of 20 to 70 tiles on the inner side.
 - **A cove** opens beside each home, with algae at its mouth.
+- **The tarn** is a small lake in the cape behind each home, ringed with loam
+  that is half under wheat. Its outflow, the beck, meanders down to the shore
+  facing the spine. The tarn waters the island's interior, which the sea is too
+  far from. Islands with a cape under 34 tiles (128-tile cells) have none.
+- **Trails** run from each home to the front, where they meet the
+  island-mate's, and out past the tarn to the cape's end.
+- **Crags** are knots of ridge rock that break the capes and the country
+  between home and front into rooms. They hold no stone and keep clear of the
+  home, the trails, the orchard, the cove and the tarn.
+- **Cliffs** stand along stretches of the open shore and the cape's end, two
+  corners deep. The cove, the divide, the trails and the shore facing the spine
+  are never cliff. Every other coast is beach.
+- **The ash shore** is the island's coast opposite the spine: a band of
+  volcanic ash, bare and buildable, where nothing grows. It keeps the landings
+  nearest the spine and the front beside them from overgrowing.
 - **The spine** is a lens in the channel: an obsidian core, a lava crest edged
   with ember field, rock caps at both ends, and a grass shelf four or five
   tiles wide along both flanks with stone faces on it. The two flanks are not
-  joined by land.
+  joined by land. Beyond both ends it runs on as skerries, single rocks in the
+  channel.
+- **The deep** is the middle of every channel, about five tiles off any
+  shore. It swims at three quarters of the speed of the shallows and grows no
+  algae.
+- **An islet** with a beach stands where four islands' channels cross, when
+  the channels are wide enough to leave a swimmer's passage on every side.
 - **Islands run along the longer cell axis**; on a square map the seed chooses.
   The map's origin is shifted at random, and which colony number stands where
   is shuffled.
+
+Each rule group has one look: grass, sand, loam, volcanic ash, trail, ridge
+rock for crags and the ridge divide, cliffs, obsidian for the spine, and
+water with one deep water.
 
 ## Homes
 
@@ -68,6 +96,7 @@ nearest rival across the water on any island length. Round it:
 | Stone on the spine | 3 tiles a face |
 | Ambient wood | 9.5% of the cell, outside the home meadow, the road and the glade |
 | Ambient wheat | 4.2% of the cell, on ground within ten steps of water |
+| Tarn meadow wheat | about half the loam ring |
 
 ### Start fairness
 
@@ -128,14 +157,14 @@ unharvested growth, and a damaged spine.
 | `twin-shores.mates.apart` | Tiles between island-mates |
 | `twin-shores.home.build-sites` | Building sites near a home |
 | `twin-shores.kit.wheat`, `.wood`, `.stone` | Opening deposits placed |
-| `twin-shores.cell.wheat`, `.wood`, `.fruit`, `.spine-stone`, `.algae` | Other deposits placed per colony |
+| `twin-shores.cell.wheat`, `.meadow-wheat`, `.wood`, `.fruit`, `.spine-stone`, `.algae` | Other deposits placed per colony |
 
 ## Known limits
 
 - The islands of one map are copies of each other. Variety is between seeds:
   coast, divide, axis and where the map is cut.
 - Woods left unharvested grow into a belt along every coast within about
-  fifteen tiles of water. The road, the beaches and the island's interior stay
-  open, but late building room near the shore has to be cleared.
+  fifteen tiles of water, and round the tarn. The trails, the beaches and the
+  ash shore stay open, but late building room near the shore has to be cleared.
 - The second war depends on swimming. An AI that never builds pools fights
   only its island-mate.

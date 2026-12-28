@@ -69,6 +69,13 @@ int scaled(int base, int percent)
 	return (base * percent + 50) / 100;
 }
 
+/// Ground a unit walks on, of the kinds this map draws.
+bool walkingGround(int terrain)
+{
+	return terrain == GRASS || terrain == SAND || terrain == TRAIL || terrain == LOAM ||
+		   terrain == VOLCANIC_ASH;
+}
+
 int reflect(int v, int n)
 {
 	if (v < 0)
@@ -268,7 +275,13 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	const CellNoise broad(A + 1, P + 1, std::max(14.0, 0.19 * P), context.stream("twin-shores-coast"));
 	const CellNoise fine(A + 1, P + 1, std::max(7.0, 0.075 * P), context.stream("twin-shores-coast"));
 	const double fray = std::min(0.05 * f.Hh, std::min(f.c0, f.c1) - 3.5);
-	const double bays = std::min(0.2 * f.Hh, 0.6 * f.c1);
+	const double bays = std::min(0.26 * f.Hh, 0.8 * f.c1);
+	// Headlands: the open shore and the island's ends swell out into the channel and draw back,
+	// never closer to the next island than a swimmer needs.
+	const CellNoise swells(A + 1, P + 1, std::max(18.0, 0.3 * P), context.stream("twin-shores-headlands"));
+	// At its most a swell reaches 1.4 times this far out, and the fray a little further.
+	const double swell = std::max(
+		0.0, std::min({0.16 * f.Hh, (f.c1 - 4 - fray) / 1.4, (A - f.Lh - 4 - fray) / 1.4}));
 	const double radius = 0.6 * f.Hh;
 	const double bulgeLength = f.SL + f.cw + 2;
 	const auto innerCoast = [&](double a)
@@ -299,7 +312,11 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			// Fine noise frays the shore both ways; broad noise only ever takes land away, so
 			// the coast is bays between headlands and the channels keep their least width.
 			const double bite = broad.at(a, b);
-			const double n = fray * fine.signedAt(a, b) - bays * bite * bite;
+			// The swell fades out towards the spine's side, whose channel the spine already fills.
+			const double outer = std::clamp((b - f.bc) / (0.6 * f.Hh) + 0.5, 0.0, 1.0);
+			const double n = fray * fine.signedAt(a, b) - bays * bite * bite +
+							 swell * std::max(outer, std::clamp((a - f.Lh + radius) / radius, 0.0, 1.0)) *
+								 (2 * swells.at(a, b) - 0.6);
 			const double qx = a - (f.Lh - radius), qy = std::abs(b - f.bc) - (f.Hh - radius);
 			const double sd = Numeric::hypot(std::max(qx, 0.0), std::max(qy, 0.0)) +
 							  std::min(std::max(qx, qy), 0.0) - radius;
@@ -369,24 +386,170 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			for (int a = 0; a <= 5; ++a)
 				if (island[cell.vi(a, b)] && a <= 3.2 + 1.8 * fine.signedAt(a + A, b))
 					cell.terrain[cell.vi(a, b)] = RIDGE_ROCK;
-	// The drove road: bare sand from each home to the front, meeting the island-mate's at
-	// mid-island. Nothing grows on sand, so however far the woods spread in a long game the two
-	// colonies of an island keep a road to each other three tiles wide.
+	// --- The country on the islands. Everything below is drawn in the cell, so every colony has
+	// the same of it.
+	const double cape = f.Lh - f.ha; // the island behind a home
+	const double orchardA = f.ha + std::min(std::max(homeMeadow - 1, 17.0), f.Lh - f.ha - 9), orchardB = f.hb - 2;
+	// Steps from the sea for land vertices (the tarn below does not count as sea).
+	const auto stepsFromSea = [&]
 	{
-		const double roadB = f.bIn0 + f.front / 2;
+		std::vector<int> steps(cell.terrain.size(), -1);
+		std::vector<int> frontier;
 		for (int b = 0; b <= P; ++b)
 			for (int a = 0; a <= A; ++a)
-				if (cell.terrain[cell.vi(a, b)] == GRASS && Numeric::hypot(a - f.ha, b - f.hb) >= 9 &&
-					segmentDistance(a, b + 1.5 * fine.signedAt(a, P + 40), f.ha, f.hb, 0, roadB) < 1.6)
-					cell.terrain[cell.vi(a, b)] = SAND;
-	}
-	// The beach: island grass beside water.
+				if (cell.terrain[cell.vi(a, b)] == WATER)
+				{
+					steps[cell.vi(a, b)] = 0;
+					frontier.push_back(cell.vi(a, b));
+				}
+		for (size_t head = 0; head < frontier.size(); ++head)
+		{
+			const int a = frontier[head] % (A + 1), b = frontier[head] / (A + 1);
+			if (steps[frontier[head]] >= 12)
+				continue;
+			for (int db = -1; db <= 1; ++db)
+				for (int da = -1; da <= 1; ++da)
+				{
+					const int na = a + da, nb = b + db;
+					if (na < 0 || nb < 0 || na > A || nb > P || steps[cell.vi(na, nb)] >= 0)
+						continue;
+					steps[cell.vi(na, nb)] = steps[frontier[head]] + 1;
+					frontier.push_back(cell.vi(na, nb));
+				}
+		}
+		return steps;
+	};
+	const std::vector<int> fromSea = stepsFromSea();
+	const auto seaSteps = [&](int a, int b)
+	{
+		const int steps = fromSea[cell.vi(a, b)];
+		return steps < 0 ? 99 : steps;
+	};
+	const auto coveDistance = [&](double a, double b)
+	{ return segmentDistance(a, b, headA, headB, mouthA, mouthB); };
+
+	// The tarn: a small lake in the cape behind each home, ringed with loam. It waters the island's
+	// interior, which the sea is too far from, and its meadow is the cape's farmland.
+	const bool hasTarn = cape >= 34 && f.Hh >= 20;
+	const double tarnAlong = 0.6 + 0.012 * context.bounded("twin-shores-tarn", 11);
+	const double tarnA = f.ha + tarnAlong * cape, tarnB = f.bc - 0.28 * f.Hh;
+	const double tarnRadius = std::clamp(0.14 * f.Hh, 3.5, 7.5), tarnMeadow = tarnRadius + 4.5;
+	const double beckPhase = 0.6 * context.bounded("twin-shores-beck", 10);
+	// The beck: the tarn's outflow, a meandering stream down to the shore that faces the spine.
+	// It is water two or three corners wide: a walker goes round by the tarn's far side.
+	const auto beckDistance = [&](double a, double b)
+	{
+		if (!hasTarn || b >= tarnB)
+			return 1e9;
+		const double down = tarnB - b;
+		return std::abs(a - (tarnA + std::min(1.0, down / 6) * (4.0 * std::sin(down / 4.2 + beckPhase) +
+																2.0 * broad.signedAt(tarnA, b))));
+	};
+	const auto tarnDistance = [&](double a, double b)
+	{ return hasTarn ? Numeric::hypot(a - tarnA, 1.25 * (b - tarnB)) : 1e9; };
+	if (hasTarn)
+		for (int b = 0; b <= P; ++b)
+			for (int a = 0; a <= A; ++a)
+			{
+				if (!island[cell.vi(a, b)])
+					continue;
+				if (beckDistance(a, b) <= 1.6)
+				{
+					cell.terrain[cell.vi(a, b)] = WATER;
+					continue;
+				}
+				if (seaSteps(a, b) < 5)
+					continue;
+				const double d = tarnDistance(a, b) + 1.8 * fine.signedAt(a + A, b + P);
+				if (d < tarnRadius)
+					cell.terrain[cell.vi(a, b)] = WATER;
+				else if (d < tarnMeadow)
+					cell.terrain[cell.vi(a, b)] = LOAM;
+			}
+
+	// The tracks: a trail from each home to the front, meeting the island-mate's at mid-island, and
+	// one out to the tarn and the cape's end. Nothing grows on a trail, so however far the woods
+	// spread in a long game the two colonies of an island keep a road to each other.
+	const double roadB = f.bIn0 + f.front / 2;
+	const double wander = std::min(3.5, laneHalf - 2.5);
+	const auto trackDistance = [&](double a, double b)
+	{
+		const double wa = a, wb = b + wander * broad.signedAt(a + A, b);
+		double d = segmentDistance(wa, wb, f.ha, f.hb, 0, roadB);
+		if (hasTarn)
+		{
+			const double bankA = tarnA - tarnMeadow + 1, endA = f.Lh - 0.5 * radius;
+			d = std::min(d, segmentDistance(wa, wb, f.ha, f.hb, bankA, tarnB + 4));
+			d = std::min(d, segmentDistance(wa, wb, bankA, tarnB + 4, tarnA, tarnB + tarnMeadow + 2));
+			d = std::min(d, segmentDistance(wa, wb, tarnA, tarnB + tarnMeadow + 2, endA, f.bc));
+		}
+		return d;
+	};
+	for (int b = 0; b <= P; ++b)
+		for (int a = 0; a <= A; ++a)
+			if (cell.terrain[cell.vi(a, b)] == GRASS && island[cell.vi(a, b)] &&
+				Numeric::hypot(a - f.ha, b - f.hb) >= 9 && seaSteps(a, b) >= 2 && trackDistance(a, b) < 1.6)
+				cell.terrain[cell.vi(a, b)] = TRAIL;
+
+	// Crags: knots of bare rock that break the capes and the country between home and front into
+	// rooms. They hold no stone.
+	const CellNoise crags(A + 1, P + 1, std::max(7.0, 0.065 * P), context.stream("twin-shores-crags"));
+	const double homeClear = std::clamp(0.38 * f.Hh, 11.0, 20.0) + 4;
+	for (int b = 0; b <= P; ++b)
+		for (int a = 0; a <= A; ++a)
+			if (cell.terrain[cell.vi(a, b)] == GRASS && island[cell.vi(a, b)] && seaSteps(a, b) >= 6 &&
+				0.65 * crags.at(a, b) + 0.35 * fine.at(a + 0.5 * A, b + 0.5 * P) > 0.72 && beckDistance(a, b) >= 5 &&
+				Numeric::hypot(a - f.ha, b - f.hb) >= homeClear &&
+				trackDistance(a, b) >= laneHalf + 3 && coveDistance(a, b) >= 10 &&
+				tarnDistance(a, b) >= tarnMeadow + 4 && a >= 8 &&
+				Numeric::hypot(a - orchardA, b - orchardB) >= orchardGlade + 4)
+				cell.terrain[cell.vi(a, b)] = RIDGE_ROCK;
+
+	// Cliffs: the open shore and the cape's end stand as headlands of cliff between beaches. A
+	// swimmer lands on a beach; the cove, the divide and the shore facing the spine are never cliff.
+	const CellNoise headlands(A + 1, P + 1, std::max(12.0, 0.12 * P), context.stream("twin-shores-cliffs"));
+	const double divideClear = (L.divide == kRidge ? 9.0 : bayHalf + 6);
+	for (int b = 0; b <= P; ++b)
+		for (int a = 0; a <= A; ++a)
+			if (cell.terrain[cell.vi(a, b)] == GRASS && island[cell.vi(a, b)] && seaSteps(a, b) <= 2 &&
+				headlands.at(a, b) > 0.5 && (b > f.bc + 0.3 * f.Hh || a > f.Lh - 0.7 * radius) &&
+				a >= divideClear && coveDistance(a, b) >= 12 && trackDistance(a, b) >= 6)
+				cell.terrain[cell.vi(a, b)] = CLIFFS;
+
+	// Ash: the shore that faces the spine lies under its fall. Ash is bare, buildable ground where
+	// nothing grows, so the landings opposite the spine and the front beside them stay open.
+	for (int b = 0; b <= P; ++b)
+		for (int a = 0; a <= A; ++a)
+			if (cell.terrain[cell.vi(a, b)] == GRASS && island[cell.vi(a, b)] && a < f.SL &&
+				b < f.bc - 0.35 * f.Hh &&
+				seaSteps(a, b) <= 4.5 + 1.5 * fine.signedAt(a + A, b + P) - 3.0 * a / f.SL)
+				cell.terrain[cell.vi(a, b)] = VOLCANIC_ASH;
+
+	// An islet where four islands' channels cross: a stepping stone for swimmers, with a grove.
+	const double isletRadius = std::min({f.c1, A - f.Lh, 11.0}) - 3.5;
+	if (isletRadius >= 3.5)
+		for (int b = 0; b <= P; ++b)
+			for (int a = 0; a <= A; ++a)
+			{
+				if (cell.terrain[cell.vi(a, b)] != WATER ||
+					Numeric::hypot(a - A, b - P) >= isletRadius + 0.8 * fine.signedAt(a, b + P))
+					continue;
+				// Never within a swimmer's channel of an island.
+				bool clear = true;
+				for (int db = -5; db <= 5 && clear; ++db)
+					for (int da = -5; da <= 5 && clear; ++da)
+						clear = !island[cell.vi(a + da, b + db)];
+				if (clear)
+					cell.terrain[cell.vi(a, b)] = GRASS;
+			}
+
+	// The beach: grass beside water. Cliff, loam and ash meet the water as they are.
 	{
 		const std::vector<unsigned char> drawn = cell.terrain;
 		for (int b = 0; b <= P; ++b)
 			for (int a = 0; a <= A; ++a)
 			{
-				if (drawn[cell.vi(a, b)] != GRASS)
+				if (drawn[cell.vi(a, b)] != GRASS && drawn[cell.vi(a, b)] != TRAIL)
 					continue;
 				bool shore = false;
 				for (int db = -1; db <= 1 && !shore; ++db)
@@ -433,6 +596,36 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 			}
 	}
 
+	// Skerries: the spine runs on under the sea as a broken line of rocks beyond both its ends.
+	{
+		const CellNoise skerries(A + 1, 2, 5.0, context.stream("twin-shores-skerries"));
+		for (int a = int(f.SL) + 4; a <= A && a < f.SL + 0.5 * (f.Lh - f.SL); ++a)
+			if (skerries.at(a, 0) > 0.62)
+				for (int b = 0; b <= 1; ++b)
+					if (cell.terrain[cell.vi(a, b)] == WATER)
+						cell.terrain[cell.vi(a, b)] = OBSIDIAN_RIDGE;
+	}
+	// The deep: the middle of every channel, well off the shores. It swims slower and grows no
+	// algae, and it shows where the sea is widest.
+	{
+		const std::vector<unsigned char> drawn = cell.terrain;
+		const int reach = 8;
+		for (int b = 0; b <= P; ++b)
+			for (int a = 0; a <= A; ++a)
+			{
+				if (drawn[cell.vi(a, b)] != WATER)
+					continue;
+				const double least = 5.5 + 1.3 * fine.signedAt(a, b);
+				bool deep = true;
+				for (int db = -reach; db <= reach && deep; ++db)
+					for (int da = -reach; da <= reach && deep; ++da)
+						if (da * da + db * db < least * least && drawn[cell.vi(a + da, b + db)] != WATER)
+							deep = false;
+				if (deep)
+					cell.terrain[cell.vi(a, b)] = DEEP_WATER;
+			}
+	}
+
 	// --- Deposits, on the cell's tiles.
 	const auto grass = [&](int a, int b) { return cell.inside(a, b) && cell.pure(a, b, GRASS); };
 	const auto freeGrass = [&](int a, int b) { return grass(a, b) && cell.plan[cell.ti(a, b)] < 0; };
@@ -461,7 +654,6 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		plantNearest(f.ha - sign * 8, f.hb - 9, kKitStone, STONE, 6,
 					 [&](int a, int b) { return fromHome(a, b) >= kSwarmClear + 1; });
 	// The orchard, on the cape behind the home: a grove of each fruit round one point.
-	const double orchardA = f.ha + std::min(std::max(homeMeadow - 1, 17.0), f.Lh - f.ha - 9), orchardB = f.hb - 2;
 	const double orchardTurn = context.bounded("twin-shores-orchard", 360) * kPi / 180;
 	const int groveTiles = scaled(kGroveTiles, o.fruit);
 	int fruitTiles = 0;
@@ -515,13 +707,22 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 					}
 		}
 	};
-	spread(fromWater, [&](int a, int b) { return cell.pure(a, b, WATER); }, kWateredSteps + 1);
-	spread(fromLand, [&](int a, int b) { return !cell.pure(a, b, WATER); }, 4);
-	// The walk from the home to the front, kept as meadow.
-	const double laneB = f.bIn0 + f.front / 2;
+	const auto wet = [&](int a, int b)
+	{
+		for (int corner = 0; corner < 4; ++corner)
+		{
+			const unsigned char terrain = cell.terrain[cell.vi(a + (corner & 1), b + (corner >> 1))];
+			if (terrain != WATER && terrain != DEEP_WATER)
+				return false;
+		}
+		return true;
+	};
+	spread(fromWater, wet, kWateredSteps + 1);
+	spread(fromLand, [&](int a, int b) { return !wet(a, b); }, 4);
+	// The tracks and the orchard, kept as meadow.
 	const auto onLane = [&](int a, int b)
 	{
-		return segmentDistance(a + 0.5, b + 0.5, f.ha, f.hb, 0, laneB) < laneHalf ||
+		return trackDistance(a + 0.5, b + 0.5) < laneHalf ||
 			   Numeric::hypot(a + 0.5 - orchardA, b + 0.5 - orchardB) < orchardGlade;
 	};
 	const auto nearPrize = [&](int a, int b)
@@ -549,6 +750,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	const CellNoise fields(A, P, std::max(10.0, 0.11 * P), context.stream("twin-shores-fields"));
 	const CellNoise woods(A, P, std::max(9.0, 0.085 * P), context.stream("twin-shores-woods"));
 	const CellNoise thickets(A, P, std::max(5.0, 0.04 * P), context.stream("twin-shores-woods"));
+	const CellNoise sprigs(A, P, 3.0, context.stream("twin-shores-sprigs"));
 	const int cellTiles = A * P;
 	const int ambientWheat = plantCover(
 		scaled(int(kWheatShare * cellTiles), o.wheat), WHEAT,
@@ -563,7 +765,18 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		scaled(int(kWoodShare * cellTiles), o.wood), WOOD,
 		[&](int a, int b)
 		{ return a >= frontMeadow && fromHome(a, b) >= homeMeadow && !onLane(a, b) && !nearPrize(a, b); },
-		[&](int a, int b) { return 0.65 * woods.at(a, b) + 0.35 * thickets.at(a, b); });
+		[&](int a, int b)
+		{ return 0.5 * woods.at(a, b) + 0.3 * thickets.at(a, b) + 0.2 * sprigs.at(a, b); });
+	// The tarn's meadow is farmland: about half of its loam is under wheat at an amount of 100.
+	int meadowWheat = 0;
+	for (int b = 0; b < P; ++b)
+		for (int a = 0; a < A; ++a)
+			if (cell.plan[cell.ti(a, b)] < 0 && cell.pure(a, b, LOAM) &&
+				thickets.at(a, b) * 200 < o.wheat)
+			{
+				cell.plan[cell.ti(a, b)] = WHEAT;
+				++meadowWheat;
+			}
 	// Algae off the cove's mouth, in water with water all round it.
 	int algae = 0;
 	{
@@ -603,7 +816,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 		for (int corner = 0; corner < 4; ++corner)
 		{
 			const unsigned char terrain = cell.terrain[cell.vi(a + (corner & 1), b + (corner >> 1))];
-			if (terrain != GRASS && terrain != SAND)
+			if (!walkingGround(terrain))
 				return false;
 		}
 		return true;
@@ -627,7 +840,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 				for (int da = 0; da < 2; ++da)
 				{
 					const int corner = cell.terrain[cell.vi(a + da, b + db)];
-					if (corner != GRASS && corner != SAND)
+					if (!walkingGround(corner))
 						return false;
 				}
 			return true;
@@ -745,6 +958,7 @@ Layout design(const GenerationRequest &request, GenerationContext &context)
 	telemetry.measure("twin-shores.kit.wood", kitWood);
 	telemetry.measure("twin-shores.kit.stone", kitStone);
 	telemetry.measure("twin-shores.cell.wheat", ambientWheat);
+	telemetry.measure("twin-shores.cell.meadow-wheat", meadowWheat);
 	telemetry.measure("twin-shores.cell.wood", ambientWood);
 	telemetry.measure("twin-shores.cell.fruit", fruitTiles);
 	telemetry.measure("twin-shores.cell.spine-stone", spineStone);
@@ -887,5 +1101,5 @@ GeneratorDefinition twinShoresDefinition()
 			 "center:barrier", "fruit:home", "vegetation:lush", "economy:rich-wood",
 			 "economy:scarce-stone", "layout:banded", "feature:islands", "feature:ocean",
 			 "feature:mountains", "feature:volcanic", "feature:forest", "feature:orchard",
-			 "feature:cliffs", "fairness:exact-symmetry"}};
+			 "feature:cliffs", "feature:lakes", "feature:river", "fairness:exact-symmetry"}};
 }

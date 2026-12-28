@@ -5982,13 +5982,16 @@ inline void twinShoresContracts()
 		REQUIRE(result.quality.measured);
 		CHECK(result.quality.fairness >= 0.98);
 		const Torus t(world.map);
-		int water = 0, lava = 0, obsidian = 0;
+		int water = 0, lava = 0, obsidian = 0, deep = 0, cliffs = 0, trail = 0;
 		for (int i = 0; i < t.size(); ++i)
 		{
 			const TerrainType terrain = world.map.vertexTerrainAt(i % t.w, i / t.w);
-			water += terrain == WATER;
+			water += terrain == WATER || terrain == DEEP_WATER;
 			lava += terrain == LAVA || terrain == EMBER_FIELD;
 			obsidian += terrain == OBSIDIAN_RIDGE;
+			deep += terrain == DEEP_WATER;
+			cliffs += terrain == CLIFFS;
+			trail += terrain == TRAIL;
 		}
 		// The sea is a quarter to a half of the map (the water:abundant tag) at the default length, and the spine is there.
 		CHECK(water * 4 >= t.size());
@@ -5996,6 +5999,10 @@ inline void twinShoresContracts()
 			CHECK(water * 2 <= t.size());
 		CHECK(obsidian > 0);
 		CHECK(lava > 0);
+		// The country: deep channels, cliff headlands and the trail between island-mates.
+		CHECK(deep > 0);
+		CHECK(cliffs > 0);
+		CHECK(trail > 0);
 		// Every colony walks to exactly one other, its island-mate, and swims to all the rest.
 		const auto pairing = [&](const Game &game)
 		{
