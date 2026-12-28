@@ -7426,6 +7426,12 @@ GL మాత్రమే
 మొజాయిక్ తోటలు
 [Sunken Quarter]
 మునిగిన ప్రాంతం
+[Canal complexity]
+కాలువల సంక్లిష్టత
+[District spacing]
+ప్రాంతాల మధ్య దూరం
+[Garden size]
+తోట పరిమాణం
 [Flood level]
 వరద స్థాయి
 [Rift Country]

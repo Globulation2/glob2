@@ -7426,6 +7426,12 @@ MCP сървър
 Мозаечни градини
 [Sunken Quarter]
 Потъналият квартал
+[Canal complexity]
+Сложност на каналите
+[District spacing]
+Разстояние между кварталите
+[Garden size]
+Размер на градината
 [Flood level]
 Ниво на наводнение
 [Rift Country]

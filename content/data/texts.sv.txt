@@ -7426,6 +7426,12 @@ Promenadträdgårdar
 Mosaikträdgårdar
 [Sunken Quarter]
 Den sjunkna stadsdelen
+[Canal complexity]
+Kanalernas komplexitet
+[District spacing]
+Avstånd mellan stadsdelar
+[Garden size]
+Trädgårdens storlek
 [Flood level]
 Vattennivå
 [Rift Country]

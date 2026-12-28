@@ -7426,6 +7426,12 @@ MCP सर्वर चालू करें
 मोज़ेक उद्यान
 [Sunken Quarter]
 डूबा हुआ मोहल्ला
+[Canal complexity]
+नहरों की जटिलता
+[District spacing]
+मोहल्लों की दूरी
+[Garden size]
+बगीचे का आकार
 [Flood level]
 बाढ़ का स्तर
 [Rift Country]

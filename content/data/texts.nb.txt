@@ -7426,6 +7426,12 @@ Promenadehager
 Mosaikkhager
 [Sunken Quarter]
 Den sunkne bydelen
+[Canal complexity]
+Kanalenes kompleksitet
+[District spacing]
+Avstand mellom bydeler
+[Garden size]
+Hagestørrelse
 [Flood level]
 Flomnivå
 [Rift Country]

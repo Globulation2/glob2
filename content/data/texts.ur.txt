@@ -7426,6 +7426,12 @@ MCP سرور چالو کریں
 موزیک باغات
 [Sunken Quarter]
 ڈوبا ہوا محلہ
+[Canal complexity]
+نہروں کی پیچیدگی
+[District spacing]
+محلوں کا فاصلہ
+[Garden size]
+باغ کا سائز
 [Flood level]
 سیلاب کی سطح
 [Rift Country]

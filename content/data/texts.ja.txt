@@ -7426,6 +7426,12 @@ AI
 モザイク庭園
 [Sunken Quarter]
 水没地区
+[Canal complexity]
+運河の複雑さ
+[District spacing]
+地区の間隔
+[Garden size]
+庭園の広さ
 [Flood level]
 浸水レベル
 [Rift Country]

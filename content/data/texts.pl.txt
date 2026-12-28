@@ -7426,6 +7426,12 @@ Ogrody spacerowe
 Ogrody mozaikowe
 [Sunken Quarter]
 Zatopiona dzielnica
+[Canal complexity]
+Złożoność kanałów
+[District spacing]
+Odstęp między dzielnicami
+[Garden size]
+Rozmiar ogrodu
 [Flood level]
 Poziom zalania
 [Rift Country]

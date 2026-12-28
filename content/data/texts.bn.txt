@@ -7426,6 +7426,12 @@ MCP সার্ভার চালু করুন
 মোজাইক বাগান
 [Sunken Quarter]
 ডুবে যাওয়া পাড়া
+[Canal complexity]
+খালের জটিলতা
+[District spacing]
+পাড়ার দূরত্ব
+[Garden size]
+বাগানের আকার
 [Flood level]
 বন্যার স্তর
 [Rift Country]

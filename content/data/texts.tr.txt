@@ -7426,6 +7426,12 @@ Gezinti bahçeleri
 Mozaik bahçeler
 [Sunken Quarter]
 Batık Mahalle
+[Canal complexity]
+Kanal karmaşıklığı
+[District spacing]
+Mahalle aralığı
+[Garden size]
+Bahçe boyutu
 [Flood level]
 Taşkın seviyesi
 [Rift Country]

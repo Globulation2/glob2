@@ -7426,6 +7426,12 @@ Discord باز شد. هر زمان بخواهید می‌توانید به با�
 باغ‌های موزاییکی
 [Sunken Quarter]
 محلهٔ غرق‌شده
+[Canal complexity]
+پیچیدگی کانال‌ها
+[District spacing]
+فاصلهٔ محله‌ها
+[Garden size]
+اندازهٔ باغچه
 [Flood level]
 سطح سیلاب
 [Rift Country]

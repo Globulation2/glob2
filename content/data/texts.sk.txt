@@ -7426,6 +7426,12 @@ Promenádne záhrady
 Mozaikové záhrady
 [Sunken Quarter]
 Potopená štvrť
+[Canal complexity]
+Zložitosť kanálov
+[District spacing]
+Rozostup štvrtí
+[Garden size]
+Veľkosť záhrady
 [Flood level]
 Úroveň záplav
 [Rift Country]

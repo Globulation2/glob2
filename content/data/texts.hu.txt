@@ -7426,6 +7426,12 @@ Sétánykertek
 Mozaikkertek
 [Sunken Quarter]
 Elsüllyedt városrész
+[Canal complexity]
+Csatornák összetettsége
+[District spacing]
+Városrészek távolsága
+[Garden size]
+Kertméret
 [Flood level]
 Árvízszint
 [Rift Country]

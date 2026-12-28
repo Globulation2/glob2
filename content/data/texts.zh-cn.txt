@@ -7426,6 +7426,12 @@ AI
 镶嵌花园
 [Sunken Quarter]
 沉没街区
+[Canal complexity]
+运河复杂度
+[District spacing]
+街区间距
+[Garden size]
+花园大小
 [Flood level]
 洪水水位
 [Rift Country]

@@ -7426,6 +7426,12 @@ MCP сервер није доступан у овој апликацији
 Мозаички вртови
 [Sunken Quarter]
 Потопљена четврт
+[Canal complexity]
+Сложеност канала
+[District spacing]
+Размак између четврти
+[Garden size]
+Величина баште
 [Flood level]
 Ниво поплаве
 [Rift Country]

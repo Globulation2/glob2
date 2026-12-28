@@ -7426,6 +7426,12 @@ Promenĝardenoj
 Mozaikaj ĝardenoj
 [Sunken Quarter]
 Subakvigita kvartalo
+[Canal complexity]
+Komplekseco de kanaloj
+[District spacing]
+Distanco inter kvartaloj
+[Garden size]
+Grandeco de ĝardeno
 [Flood level]
 Inunda nivelo
 [Rift Country]

@@ -7426,6 +7426,12 @@ Bustani za matembezi
 Bustani za mosaiki
 [Sunken Quarter]
 Mtaa uliozama
+[Canal complexity]
+Utata wa mifereji
+[District spacing]
+Nafasi kati ya mitaa
+[Garden size]
+Ukubwa wa bustani
 [Flood level]
 Kiwango cha mafuriko
 [Rift Country]

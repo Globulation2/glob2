@@ -7426,6 +7426,12 @@ MCP सर्व्हर सक्षम करा
 मोझॅक बागा
 [Sunken Quarter]
 बुडालेली वस्ती
+[Canal complexity]
+कालव्यांची गुंतागुंत
+[District spacing]
+वस्त्यांमधील अंतर
+[Garden size]
+बागेचा आकार
 [Flood level]
 पुराची पातळी
 [Rift Country]

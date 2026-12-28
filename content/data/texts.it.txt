@@ -7426,6 +7426,12 @@ Giardini dei viali
 Giardini a mosaico
 [Sunken Quarter]
 Quartiere sommerso
+[Canal complexity]
+Complessità dei canali
+[District spacing]
+Distanza tra quartieri
+[Garden size]
+Dimensione degli orti
 [Flood level]
 Livello di inondazione
 [Rift Country]
