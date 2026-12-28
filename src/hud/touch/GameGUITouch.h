@@ -7,6 +7,7 @@
 #include "TouchDial.h"
 #include "TouchCard.h"
 #include "BrushHUD.h"
+#include <ui/HoldTimer.h>
 #include <ui/PositionedControls.h>
 #include "MetricCatalog.h"
 #include <SDL3/SDL.h>
@@ -351,7 +352,7 @@ class GameGUITouch
 	void commitRatios(const SceneBuildingPanel &building, const std::array<int, 3> &ratios);
 	std::string helpTarget;
 	GAGCore::ViewPoint helpOrigin{};
-	Uint64 helpStarted = 0;
+	GAGGUI::ui::HoldTimer helpHold;
 	void checkHelpHold();
 	int heldActionKind = -1, heldActionValue = 0;
 	std::string heldActionLabel;

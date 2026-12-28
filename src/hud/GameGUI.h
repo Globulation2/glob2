@@ -9,6 +9,7 @@ namespace Online { class SkinDownloads; }
 #include <MapCamera.h>
 #include <CooperativeTask.h>
 #include <GAGColor.h>
+#include <ui/HoldTimer.h>
 #include <ui/PositionedControl.h>
 #include <ui/Icon.h>
 
@@ -574,7 +575,8 @@ private:
 		std::string key, identity;
 		GAGGUI::ui::Point at;
 		GAGGUI::ui::Rect more;
-		Uint64 since = 0;
+		Uint64 since = 0; // Hover start; a press uses `hold`.
+		GAGGUI::ui::HoldTimer hold;
 		int page = 0;
 		bool pressed = false, hover = false, open = false, dismissing = false;
 	} hudHelp;

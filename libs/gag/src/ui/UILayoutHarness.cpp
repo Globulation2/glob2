@@ -103,6 +103,12 @@ struct Fixture
 		clock += ms;
 		host.update(clock);
 	}
+	// Keep the pointer as it is through `ms` of ordinary 16 ms frames.
+	void hold(Uint32 ms)
+	{
+		for (; ms > 16; ms -= 16) advance(16);
+		advance(ms);
+	}
 	// Frames until coasting and bouncing stop; returns the offsets visited.
 	std::vector<int> settle(const std::string &key)
 	{
@@ -1346,6 +1352,30 @@ TEST_SUITE("UILayout")
 		}
 	}
 
+	TEST_CASE("a quick click across a stalled frame is not a hold")
+	{
+		int clicks = 0;
+		Fixture f([&](const Presentation &) {
+			return button("help", "Run", [&] { ++clicks; },
+						  {.tooltip = "Start", .tooltipDetails = "Start running the selected task."});
+		}, 340, 200, true);
+		const Point at{20, 20};
+		// The browser stamps a release when it reads it, after the slow frame.
+		f.mouse(SDL_EVENT_MOUSE_BUTTON_DOWN, at);
+		f.advance(700);
+		f.advance(700);
+		CHECK_FALSE(f.host.tooltipOpen());
+		f.clock += 700;
+		f.mouse(SDL_EVENT_MOUSE_BUTTON_UP, at);
+		CHECK_FALSE(f.host.tooltipOpen());
+		CHECK(clicks == 1);
+		f.finger(SDL_EVENT_FINGER_DOWN, at);
+		f.advance(5000);
+		f.finger(SDL_EVENT_FINGER_UP, at);
+		CHECK_FALSE(f.host.tooltipOpen());
+		CHECK(clicks == 2);
+	}
+
 	TEST_CASE("long press and keyboard details never activate the button")
 	{
 		int clicks = 0;
@@ -1355,7 +1385,7 @@ TEST_SUITE("UILayout")
 		}, 340, 200, true);
 		const Point at{20, 20};
 		f.finger(SDL_EVENT_FINGER_DOWN, at);
-		f.advance(599);
+		f.hold(599);
 		CHECK_FALSE(f.host.tooltipOpen());
 		f.advance(1);
 		REQUIRE(f.host.tooltipOpen());
@@ -1374,14 +1404,14 @@ TEST_SUITE("UILayout")
 		f.key(SDLK_ESCAPE);
 		CHECK_FALSE(f.host.tooltipOpen());
 		f.mouse(SDL_EVENT_MOUSE_BUTTON_DOWN, at);
-		f.advance(600);
+		f.hold(600);
 		f.mouse(SDL_EVENT_MOUSE_BUTTON_UP, at);
 		CHECK(f.host.tooltipOpen());
 		f.click(at);
 		CHECK(clicks == 1);
 		f.finger(SDL_EVENT_FINGER_DOWN, at);
 		f.finger(SDL_EVENT_FINGER_MOTION, {20, 60});
-		f.advance(700);
+		f.hold(700);
 		CHECK_FALSE(f.host.tooltipOpen());
 		f.finger(SDL_EVENT_FINGER_UP, {20, 60});
 		CHECK(clicks == 1);
@@ -1394,7 +1424,7 @@ TEST_SUITE("UILayout")
 				{.enabled = false, .tooltip = "Unavailable", .tooltipDetails = std::string(400, 'x') + " end"});
 		}, 168, 140, true);
 		f.finger(SDL_EVENT_FINGER_DOWN, {20, 20});
-		f.advance(600);
+		f.hold(600);
 		f.finger(SDL_EVENT_FINGER_UP, {20, 20});
 		REQUIRE(f.host.tooltipOpen());
 		auto page = f.paint().texts;
@@ -1412,7 +1442,7 @@ TEST_SUITE("UILayout")
 			return value;
 		}, 200, 160);
 		passive.mouse(SDL_EVENT_MOUSE_BUTTON_DOWN, {10, 10});
-		passive.advance(600);
+		passive.hold(600);
 		CHECK(passive.host.tooltipOpen());
 	}
 

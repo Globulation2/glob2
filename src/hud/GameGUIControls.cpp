@@ -154,7 +154,7 @@ bool GameGUI::hudHelpEvent(const SDL_Event &event)
 	h.key = target->key;
 	h.identity = target->identity;
 	h.at = at;
-	h.since = now;
+	h.hold.start(Uint32(now));
 	h.pressed = true;
 	return true;
 }
@@ -185,8 +185,9 @@ void GameGUI::drawHudHelp()
 		}
 	}
 	const auto &theme = Glob2UI::inGameTheme();
-	const unsigned delay = h.pressed || touch->usesHUD() ? 600 : theme.tooltipDelayMs;
-	if (h.key.empty() || (!h.open && (!delay || now - h.since < delay))) return;
+	const unsigned delay = touch->usesHUD() ? HoldTimer::Duration : theme.tooltipDelayMs;
+	if (h.key.empty()) return;
+	if (!h.open && (h.pressed ? !h.hold.reached(Uint32(now)) : !delay || now - h.since < delay)) return;
 	const auto it = std::find_if(controls.begin(), controls.end(), [&](const auto &c) { return c.key == h.key; });
 	if (it == controls.end() || it->key == "game/map" || it->key.ends_with("/scroll") ||
 		(h.pressed && (!it->contains(h.at) || h.identity != it->identity)))

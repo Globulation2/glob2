@@ -2,6 +2,7 @@
 #pragma once
 #include <GestureScroll.h>
 #include "Element.h"
+#include "HoldTimer.h"
 #include <ScrollPhysics.h>
 #include <TouchInput.h>
 #include <functional>
@@ -154,7 +155,7 @@ class Host
 	Tooltip pinned;
 	int tipPage = 0;
 	std::string holdKey;
-	Uint32 holdSince = 0;
+	HoldTimer holdTimer;
 	Node *helpAt(Point point) const;
 	Tooltip helpFor(const Node &node) const;
 	void checkHold(Uint32 tick);

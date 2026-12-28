@@ -894,7 +894,7 @@ bool GameGUITouch::process(SDL_Event &event)
 			{
 				helpTarget = key;
 				helpOrigin = pointerPoint;
-				helpStarted = SDL_GetTicks();
+				helpHold.start(Uint32(SDL_GetTicks()));
 			}
 		}
 	}
@@ -1738,7 +1738,7 @@ void GameGUITouch::select(ViewPoint point)
 
 void GameGUITouch::checkHelpHold()
 {
-	if (helpTarget.empty() || SDL_GetTicks() - helpStarted < 600) return;
+	if (helpTarget.empty() || !helpHold.reached(Uint32(SDL_GetTicks()))) return;
 	const auto key = std::exchange(helpTarget, {});
 	if (activeDialog() || inputBlocked(helpOrigin) || pointerControlKey(helpOrigin) != key ||
 		(placement && placement->dragging) || allocation || fingers.size() > 1) return;

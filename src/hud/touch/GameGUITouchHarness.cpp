@@ -174,7 +174,11 @@ class GameGUITouchHarness
 		pointer.tfinger.y = float(nav.y) / globalContainer->gfx->getH();
 		gui.processEvent(&pointer);
 		REQUIRE(touch.helpTarget == "touch/navigation/buildings");
-		touch.helpStarted -= 600;
+		// One stalled frame is not a hold.
+		touch.helpHold.last -= 5000;
+		glob2test::drawGUI(gui, 0);
+		REQUIRE_FALSE(gui.hudHelp.open);
+		touch.helpHold.elapsed = GAGGUI::ui::HoldTimer::Duration;
 		glob2test::drawGUI(gui, 0);
 		REQUIRE(gui.hudHelp.open);
 		globalContainer->gfx->printScreen("hud-tooltip.bmp");
@@ -197,7 +201,7 @@ class GameGUITouchHarness
 		pointer.type = SDL_EVENT_FINGER_DOWN;
 		gui.processEvent(&pointer);
 		REQUIRE(touch.helpTarget == "touch/stats/worker-count");
-		touch.helpStarted -= 600;
+		touch.helpHold.elapsed = GAGGUI::ui::HoldTimer::Duration;
 		glob2test::drawGUI(gui, 0);
 		REQUIRE(gui.hudHelp.open);
 		pointer.type = SDL_EVENT_FINGER_UP;
