@@ -8722,3 +8722,19 @@ MCP 클라이언트가 게임에 연결할 때 사용할 포트를 선택하세�
 도움말을 표시할 시점 선택
 [help setting display.tooltips details]
 마우스 왼쪽 버튼을 길게 누르면 자세한 정보가 표시됩니다 (F1)
+[Twin Shores]
+쌍둥이 해안
+[Island length]
+섬 길이
+[Island divide]
+섬 구분 지형
+[Narrows]
+잘록한 목
+[Inlet]
+후미
+[Ridge]
+산등성이
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+쌍둥이 해안은 섬마다 식민지를 두 개씩 배치합니다. 식민지 수를 2, 4, 8, 16 중에서 선택하세요.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+이 시드에서는 쌍둥이 해안이 식민지의 땅을 한 덩어리로 유지할 수 없습니다.

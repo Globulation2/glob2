@@ -8722,3 +8722,19 @@ Za podrobnosti pridržite miškino tipko
 Izberite, kdaj naj se prikaže pomoč
 [help setting display.tooltips details]
 Za podrobnosti pridržite miškino tipko (F1)
+[Twin Shores]
+Sestrske obale
+[Island length]
+Dolžina otoka
+[Island divide]
+Ločnica otoka
+[Narrows]
+Ožina
+[Inlet]
+Zaliv
+[Ridge]
+Greben
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Sestrske obale postavijo na vsak otok dve koloniji: izberite 2, 4, 8 ali 16 kolonij.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+S tem semenom Sestrske obale ne morejo ohraniti ozemlja kolonije v enem kosu.

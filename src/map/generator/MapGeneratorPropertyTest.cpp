@@ -61,6 +61,8 @@ const Exception kExceptions[] = {
 	{"sunken-quarter", false, 32, 16, "each district hosts exactly two colonies"},
 	{"islands", false, 32, 16, "colonies start on separate islands"},
 	{"rugged-archipelago", false, 32, 16, "colonies start on separate islands"},
+	{"twin-shores", false, 32, 16,
+	 "two colonies an island; the other islands are a swim away (validator: island-mates walk)"},
 	{"plantations", false, 32, 16, "every colony owns its islands (validator: coloniesApart)"},
 	{"bastion-keys", false, 32, 16, "colonies start on separate keys"},
 	{"continents", false, 32, 16,

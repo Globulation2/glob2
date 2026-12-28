@@ -8722,3 +8722,19 @@ Tekan dan tahan butang tetikus untuk maklumat lanjut
 Pilih masa bantuan dipaparkan
 [help setting display.tooltips details]
 Tekan dan tahan butang tetikus untuk maklumat lanjut (F1)
+[Twin Shores]
+Pantai kembar
+[Island length]
+Panjang pulau
+[Island divide]
+Pemisah pulau
+[Narrows]
+Genting tanah
+[Inlet]
+Teluk kecil
+[Ridge]
+Permatang
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Pantai kembar meletakkan dua koloni di setiap pulau: pilih 2, 4, 8 atau 16 koloni.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Pantai kembar tidak dapat mengekalkan tanah koloni dalam satu bahagian untuk benih ini.

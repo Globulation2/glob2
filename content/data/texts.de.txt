@@ -8722,3 +8722,19 @@ Für mehr Infos Maustaste gedrückt halten
 Wann soll die Hilfe erscheinen?
 [help setting display.tooltips details]
 Für mehr Infos Maustaste gedrückt halten (F1)
+[Twin Shores]
+Zwillingsküsten
+[Island length]
+Insellänge
+[Island divide]
+Inseltrennung
+[Narrows]
+Engstelle
+[Inlet]
+Meeresarm
+[Ridge]
+Grat
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Zwillingsküsten setzt zwei Kolonien auf jede Insel: Wählen Sie 2, 4, 8 oder 16 Kolonien.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Zwillingsküsten kann den Boden einer Kolonie bei diesem Startwert nicht zusammenhängend halten.

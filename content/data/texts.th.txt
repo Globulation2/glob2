@@ -8722,3 +8722,19 @@ AI สำหรับ​ทุก​อาณานิคม​ที่​ค�
 เลือกเวลาที่จะแสดงความช่วยเหลือ
 [help setting display.tooltips details]
 คลิกค้างไว้เพื่อดูข้อมูลเพิ่มเติม (F1)
+[Twin Shores]
+ชายฝั่ง​แฝด
+[Island length]
+ความ​ยาว​เกาะ
+[Island divide]
+แนว​แบ่ง​เกาะ
+[Narrows]
+คอคอด
+[Inlet]
+อ่าว​เล็ก
+[Ridge]
+สันเขา
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+ชายฝั่ง​แฝด​วาง​อาณานิคม​สอง​แห่ง​บน​แต่ละ​เกาะ โปรด​เลือก​อาณานิคม 2, 4, 8 หรือ 16 แห่ง
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+ชายฝั่ง​แฝด​ไม่​สามารถ​รักษา​ผืนดิน​ของ​อาณานิคม​ให้​เป็น​ผืน​เดียว​ได้​ด้วย​ค่า​สุ่ม​นี้

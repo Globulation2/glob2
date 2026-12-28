@@ -8722,3 +8722,19 @@ MCP సర్వర్‌కు కనెక్షన్‌లను అను�
 సహాయం ఎప్పుడు చూపాలో ఎంచుకోండి
 [help setting display.tooltips details]
 మరిన్ని వివరాలకు మౌస్ బటన్ నొక్కి ఉంచండి (F1)
+[Twin Shores]
+జంట తీరాలు
+[Island length]
+ద్వీపం పొడవు
+[Island divide]
+ద్వీప విభాజకం
+[Narrows]
+ఇరుకైన నడుము
+[Inlet]
+సముద్రపు పాయ
+[Ridge]
+కొండ వరుస
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+జంట తీరాలు ప్రతి ద్వీపంలో రెండు కాలనీలను ఉంచుతుంది: 2, 4, 8 లేదా 16 కాలనీలను ఎంచుకోండి.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+ఈ సీడ్‌లో జంట తీరాలు ఒక కాలనీ నేలను ఒకే ముక్కగా ఉంచలేకపోతోంది.

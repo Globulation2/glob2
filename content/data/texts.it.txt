@@ -8722,3 +8722,19 @@ Tieni premuto il tasto del mouse per i dettagli
 Scegli quando mostrare l’aiuto
 [help setting display.tooltips details]
 Tieni premuto il tasto del mouse per i dettagli (F1)
+[Twin Shores]
+Rive gemelle
+[Island length]
+Lunghezza dell'isola
+[Island divide]
+Divisorio dell'isola
+[Narrows]
+Strozzatura
+[Inlet]
+Insenatura
+[Ridge]
+Cresta
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Rive gemelle colloca due colonie su ogni isola: scegli 2, 4, 8 o 16 colonie.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Rive gemelle non riesce a mantenere il terreno di una colonia in un solo pezzo con questo seme.

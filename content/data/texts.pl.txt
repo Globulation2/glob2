@@ -8722,3 +8722,19 @@ Przytrzymaj przycisk myszy, aby zobaczyć szczegóły
 Wybierz, kiedy wyświetlać pomoc
 [help setting display.tooltips details]
 Przytrzymaj przycisk myszy, aby zobaczyć szczegóły (F1)
+[Twin Shores]
+Bliźniacze brzegi
+[Island length]
+Długość wyspy
+[Island divide]
+Podział wyspy
+[Narrows]
+Przewężenie
+[Inlet]
+Zatoka
+[Ridge]
+Grzbiet
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Bliźniacze brzegi umieszczają po dwie kolonie na każdej wyspie: wybierz 2, 4, 8 lub 16 kolonii.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Bliźniacze brzegi nie mogą utrzymać terenu kolonii w jednym kawałku przy tym ziarnie.

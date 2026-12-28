@@ -8722,3 +8722,19 @@ Mantenha o botão do rato premido para saber mais
 Escolha quando mostrar a ajuda
 [help setting display.tooltips details]
 Mantenha o botão do rato premido para saber mais (F1)
+[Twin Shores]
+Costas gémeas
+[Island length]
+Comprimento da ilha
+[Island divide]
+Divisória da ilha
+[Narrows]
+Estreitamento
+[Inlet]
+Enseada
+[Ridge]
+Crista
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Costas gémeas coloca duas colónias em cada ilha: escolha 2, 4, 8 ou 16 colónias.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Costas gémeas não consegue manter o terreno de uma colónia inteiro com esta semente.

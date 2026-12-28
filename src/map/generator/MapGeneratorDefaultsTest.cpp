@@ -2221,34 +2221,35 @@ DOCTEST_TYPE_TO_STRING_AS("evenGround", RegistryEntry<38>);
 DOCTEST_TYPE_TO_STRING_AS("marchland", RegistryEntry<39>);
 DOCTEST_TYPE_TO_STRING_AS("whoAteTheMap", RegistryEntry<40>);
 DOCTEST_TYPE_TO_STRING_AS("riftCountry", RegistryEntry<41>);
-DOCTEST_TYPE_TO_STRING_AS("ruggedArchipelago", RegistryEntry<42>);
-DOCTEST_TYPE_TO_STRING_AS("hungryMarches", RegistryEntry<43>);
-DOCTEST_TYPE_TO_STRING_AS("contestedCommons", RegistryEntry<44>);
-DOCTEST_TYPE_TO_STRING_AS("rainShadow", RegistryEntry<45>);
-DOCTEST_TYPE_TO_STRING_AS("everglades", RegistryEntry<46>);
-DOCTEST_TYPE_TO_STRING_AS("polder", RegistryEntry<47>);
-DOCTEST_TYPE_TO_STRING_AS("carousel", RegistryEntry<48>);
-DOCTEST_TYPE_TO_STRING_AS("oldGrowth", RegistryEntry<49>);
-DOCTEST_TYPE_TO_STRING_AS("anthill", RegistryEntry<50>);
-DOCTEST_TYPE_TO_STRING_AS("coral", RegistryEntry<51>);
-DOCTEST_TYPE_TO_STRING_AS("emoji", RegistryEntry<52>);
-DOCTEST_TYPE_TO_STRING_AS("forts", RegistryEntry<53>);
-DOCTEST_TYPE_TO_STRING_AS("braidedDelta", RegistryEntry<54>);
-DOCTEST_TYPE_TO_STRING_AS("breachableHighlands", RegistryEntry<55>);
-DOCTEST_TYPE_TO_STRING_AS("hedgerowCountry", RegistryEntry<56>);
-DOCTEST_TYPE_TO_STRING_AS("glacis", RegistryEntry<57>);
-DOCTEST_TYPE_TO_STRING_AS("allotments", RegistryEntry<58>);
-DOCTEST_TYPE_TO_STRING_AS("caravanserai", RegistryEntry<59>);
-DOCTEST_TYPE_TO_STRING_AS("braidedRiver", RegistryEntry<60>);
-DOCTEST_TYPE_TO_STRING_AS("drumlinField", RegistryEntry<61>);
-DOCTEST_TYPE_TO_STRING_AS("continents", RegistryEntry<62>);
-DOCTEST_TYPE_TO_STRING_AS("savannah", RegistryEntry<63>);
-DOCTEST_TYPE_TO_STRING_AS("hills", RegistryEntry<64>);
-DOCTEST_TYPE_TO_STRING_AS("riceTerraces", RegistryEntry<65>);
-DOCTEST_TYPE_TO_STRING_AS("locust", RegistryEntry<66>);
-DOCTEST_TYPE_TO_STRING_AS("plantations", RegistryEntry<67>);
-DOCTEST_TYPE_TO_STRING_AS("sunkenQuarter", RegistryEntry<68>);
-DOCTEST_TYPE_TO_STRING_AS("uniform", RegistryEntry<69>);
+DOCTEST_TYPE_TO_STRING_AS("twinShores", RegistryEntry<42>);
+DOCTEST_TYPE_TO_STRING_AS("ruggedArchipelago", RegistryEntry<43>);
+DOCTEST_TYPE_TO_STRING_AS("hungryMarches", RegistryEntry<44>);
+DOCTEST_TYPE_TO_STRING_AS("contestedCommons", RegistryEntry<45>);
+DOCTEST_TYPE_TO_STRING_AS("rainShadow", RegistryEntry<46>);
+DOCTEST_TYPE_TO_STRING_AS("everglades", RegistryEntry<47>);
+DOCTEST_TYPE_TO_STRING_AS("polder", RegistryEntry<48>);
+DOCTEST_TYPE_TO_STRING_AS("carousel", RegistryEntry<49>);
+DOCTEST_TYPE_TO_STRING_AS("oldGrowth", RegistryEntry<50>);
+DOCTEST_TYPE_TO_STRING_AS("anthill", RegistryEntry<51>);
+DOCTEST_TYPE_TO_STRING_AS("coral", RegistryEntry<52>);
+DOCTEST_TYPE_TO_STRING_AS("emoji", RegistryEntry<53>);
+DOCTEST_TYPE_TO_STRING_AS("forts", RegistryEntry<54>);
+DOCTEST_TYPE_TO_STRING_AS("braidedDelta", RegistryEntry<55>);
+DOCTEST_TYPE_TO_STRING_AS("breachableHighlands", RegistryEntry<56>);
+DOCTEST_TYPE_TO_STRING_AS("hedgerowCountry", RegistryEntry<57>);
+DOCTEST_TYPE_TO_STRING_AS("glacis", RegistryEntry<58>);
+DOCTEST_TYPE_TO_STRING_AS("allotments", RegistryEntry<59>);
+DOCTEST_TYPE_TO_STRING_AS("caravanserai", RegistryEntry<60>);
+DOCTEST_TYPE_TO_STRING_AS("braidedRiver", RegistryEntry<61>);
+DOCTEST_TYPE_TO_STRING_AS("drumlinField", RegistryEntry<62>);
+DOCTEST_TYPE_TO_STRING_AS("continents", RegistryEntry<63>);
+DOCTEST_TYPE_TO_STRING_AS("savannah", RegistryEntry<64>);
+DOCTEST_TYPE_TO_STRING_AS("hills", RegistryEntry<65>);
+DOCTEST_TYPE_TO_STRING_AS("riceTerraces", RegistryEntry<66>);
+DOCTEST_TYPE_TO_STRING_AS("locust", RegistryEntry<67>);
+DOCTEST_TYPE_TO_STRING_AS("plantations", RegistryEntry<68>);
+DOCTEST_TYPE_TO_STRING_AS("sunkenQuarter", RegistryEntry<69>);
+DOCTEST_TYPE_TO_STRING_AS("uniform", RegistryEntry<70>);
 
 TEST_CASE_TEMPLATE("default generation repeatability rectangles and rejection [slow][map-generators]", Entry,
     RegistryEntry<0>,
@@ -2320,11 +2321,12 @@ TEST_CASE_TEMPLATE("default generation repeatability rectangles and rejection [s
     RegistryEntry<66>,
     RegistryEntry<67>,
     RegistryEntry<68>,
-    RegistryEntry<69>)
+    RegistryEntry<69>,
+    RegistryEntry<70>)
 {
     DefaultsFixture fixture;
     const auto methods = GeneratorRegistry::builtins().methods();
-    REQUIRE(methods.size() == 70);
+    REQUIRE(methods.size() == 71);
     MapGeneratorDefaultsTest::defaultGenerationContract(methods[Entry::index]);
 }
 

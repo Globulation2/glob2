@@ -8722,3 +8722,19 @@ Tenu la musbutonon premita por detaloj
 Elektu kiam montri helpon
 [help setting display.tooltips details]
 Tenu la musbutonon premita por detaloj (F1)
+[Twin Shores]
+Ĝemelaj bordoj
+[Island length]
+Longo de insulo
+[Island divide]
+Dividilo de insulo
+[Narrows]
+Mallarĝejo
+[Inlet]
+Golfeto
+[Ridge]
+Kresto
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Ĝemelaj bordoj metas du koloniojn sur ĉiun insulon: elektu 2, 4, 8 aŭ 16 koloniojn.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Ĝemelaj bordoj ne povas teni la grundon de kolonio en unu peco kun ĉi tiu semo.

@@ -8722,3 +8722,19 @@ Håll musknappen nedtryckt för mer info
 Välj när hjälpen visas
 [help setting display.tooltips details]
 Håll musknappen nedtryckt för mer info (F1)
+[Twin Shores]
+Tvillingkuster
+[Island length]
+Ölängd
+[Island divide]
+Öns skiljelinje
+[Narrows]
+Avsmalning
+[Inlet]
+Vik
+[Ridge]
+Ås
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Tvillingkuster placerar två kolonier på varje ö: välj 2, 4, 8 eller 16 kolonier.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Tvillingkuster kan inte hålla en kolonis mark i ett stycke med det här fröet.

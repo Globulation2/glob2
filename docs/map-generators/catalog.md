@@ -82,6 +82,7 @@ guide is warranted.
 | [The Hungry Marches](hungry-marches.md) | `hungry-marches` | 69 |
 | [The Last Treeline](last-treeline.md) | `last-treeline` | 70 |
 | [Tidal flats](tidal-flats.md) | `tidal-flats` | 18 |
+| [Twin Shores](twin-shores.md) | `twin-shores` | 73 |
 | [uniform terrain](../../src/map/generator/generators/UniformGenerator.cpp) | `uniform` | 0 |
 | [Watershed](watershed.md) | `watershed` | 13 |
 | [Who Ate the Map?](who-ate-the-map.md) | `who-ate-the-map` | 66 |

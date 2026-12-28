@@ -8722,3 +8722,19 @@ Pindutin nang matagal ang mouse para sa detalye
 Piliin kung kailan lalabas ang tulong
 [help setting display.tooltips details]
 Pindutin nang matagal ang mouse para sa detalye (F1)
+[Twin Shores]
+Kambal na Baybayin
+[Island length]
+Haba ng isla
+[Island divide]
+Hati ng isla
+[Narrows]
+Baywang ng lupa
+[Inlet]
+Look
+[Ridge]
+Tagaytay
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Naglalagay ang Kambal na Baybayin ng dalawang kolonya sa bawat isla: pumili ng 2, 4, 8 o 16 na kolonya.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Hindi mapanatiling buo ng Kambal na Baybayin ang lupa ng isang kolonya gamit ang seed na ito.

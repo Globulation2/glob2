@@ -8722,3 +8722,19 @@ MCP сервер није доступан у овој апликацији
 Изаберите када се приказује помоћ
 [help setting display.tooltips details]
 Држите дугме миша за више информација (F1)
+[Twin Shores]
+Обале близнакиње
+[Island length]
+Дужина острва
+[Island divide]
+Разделница острва
+[Narrows]
+Превлака
+[Inlet]
+Залив
+[Ridge]
+Гребен
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Обале близнакиње постављају по две колоније на свако острво: изаберите 2, 4, 8 или 16 колонија.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Са овим семеном Обале близнакиње не могу да одрже тло колоније у једном комаду.

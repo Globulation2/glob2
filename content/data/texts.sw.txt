@@ -8722,3 +8722,19 @@ Shikilia kitufe cha kipanya kwa maelezo zaidi
 Chagua wakati wa kuonyesha msaada
 [help setting display.tooltips details]
 Shikilia kitufe cha kipanya kwa maelezo zaidi (F1)
+[Twin Shores]
+Fukwe pacha
+[Island length]
+Urefu wa kisiwa
+[Island divide]
+Kigawanyo cha kisiwa
+[Narrows]
+Shingo ya nchi
+[Inlet]
+Hori
+[Ridge]
+Mwinuko wa miamba
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Fukwe pacha huweka makazi mawili kwenye kila kisiwa: chagua makazi 2, 4, 8 au 16.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Fukwe pacha haiwezi kuweka ardhi ya makazi ikiwa kipande kimoja kwa mbegu hii.

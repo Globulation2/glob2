@@ -8722,3 +8722,19 @@ Mantén premut el botó del ratolí per saber-ne més
 Tria quan es mostra l’ajuda
 [help setting display.tooltips details]
 Mantén premut el botó del ratolí per saber-ne més (F1)
+[Twin Shores]
+Costes bessones
+[Island length]
+Longitud de l'illa
+[Island divide]
+Divisòria de l'illa
+[Narrows]
+Estrenyiment
+[Inlet]
+Entrant de mar
+[Ridge]
+Cresta
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Costes bessones posa dues colònies a cada illa: tria 2, 4, 8 o 16 colònies.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Costes bessones no pot mantenir el terreny d'una colònia d'una sola peça amb aquesta llavor.

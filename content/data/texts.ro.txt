@@ -8722,3 +8722,19 @@ Doar manual
 Alege când apare ajutorul
 [help setting display.tooltips details]
 Ține apăsat butonul mouse-ului pentru detalii (F1)
+[Twin Shores]
+Țărmuri gemene
+[Island length]
+Lungimea insulei
+[Island divide]
+Despărțitura insulei
+[Narrows]
+Îngustare
+[Inlet]
+Braț de mare
+[Ridge]
+Creastă
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Țărmuri gemene pune două colonii pe fiecare insulă: alegeți 2, 4, 8 sau 16 colonii.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Țărmuri gemene nu poate păstra terenul unei colonii dintr-o bucată cu această sămânță.

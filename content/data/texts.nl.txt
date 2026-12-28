@@ -8722,3 +8722,19 @@ Houd de muisknop ingedrukt voor meer info
 Kies wanneer hulp verschijnt
 [help setting display.tooltips details]
 Houd de muisknop ingedrukt voor meer info (F1)
+[Twin Shores]
+Tweelingkusten
+[Island length]
+Eilandlengte
+[Island divide]
+Eilandscheiding
+[Narrows]
+Versmalling
+[Inlet]
+Inham
+[Ridge]
+Bergrug
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Tweelingkusten plaatst twee kolonies op elk eiland: kies 2, 4, 8 of 16 kolonies.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Tweelingkusten kan de grond van een kolonie bij deze startwaarde niet aaneengesloten houden.

@@ -8722,3 +8722,19 @@ Discord باز شد. هر زمان بخواهید می‌توانید به با�
 زمان نمایش راهنما را انتخاب کنید
 [help setting display.tooltips details]
 برای جزئیات دکمهٔ ماوس را نگه دارید (F1)
+[Twin Shores]
+کرانه‌های دوقلو
+[Island length]
+طول جزیره
+[Island divide]
+جداکنندهٔ جزیره
+[Narrows]
+باریکه
+[Inlet]
+خور
+[Ridge]
+ستیغ
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+کرانه‌های دوقلو در هر جزیره دو مستعمره می‌گذارد: 2، 4، 8 یا 16 مستعمره انتخاب کنید.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+کرانه‌های دوقلو با این بذر نمی‌تواند زمین یک مستعمره را یکپارچه نگه دارد.

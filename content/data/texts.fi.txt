@@ -8722,3 +8722,19 @@ Saat lisätietoja pitämällä hiiren painiketta pohjassa
 Valitse milloin ohje näytetään
 [help setting display.tooltips details]
 Saat lisätietoja pitämällä hiiren painiketta pohjassa (F1)
+[Twin Shores]
+Kaksoisrannat
+[Island length]
+Saaren pituus
+[Island divide]
+Saaren jakaja
+[Narrows]
+Kapeikko
+[Inlet]
+Lahdeke
+[Ridge]
+Harjanne
+[Twin Shores puts two colonies on each island: choose 2, 4, 8 or 16 colonies.]
+Kaksoisrannat sijoittaa kaksi siirtokuntaa kullekin saarelle: valitse 2, 4, 8 tai 16 siirtokuntaa.
+[Twin Shores cannot keep a colony's ground in one piece on this seed.]
+Kaksoisrannat ei pysty pitämään siirtokunnan maata yhtenäisenä tällä siemenellä.
