@@ -8738,6 +8738,8 @@ Gailurra
 Itsasertz bikiak mapak bi kolonia jartzen ditu uharte bakoitzean: aukeratu 2, 4, 8 edo 16 kolonia.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Itsasertz bikiak mapak ezin du kolonia baten lurra zati bakarrean mantendu hazi honekin.
+[Village]
+Herrixka
 [Free Cities]
 Hiri askeak
 [4]

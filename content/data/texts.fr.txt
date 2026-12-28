@@ -8738,6 +8738,8 @@ Crête
 Rivages jumeaux place deux colonies sur chaque île : choisissez 2, 4, 8 ou 16 colonies.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Rivages jumeaux ne peut pas garder le terrain d'une colonie d'un seul tenant avec cette graine.
+[Village]
+Village
 [Free Cities]
 Villes libres
 [4]

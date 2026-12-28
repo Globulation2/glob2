@@ -8738,6 +8738,8 @@ Bergrug
 Tweelingkusten plaatst twee kolonies op elk eiland: kies 2, 4, 8 of 16 kolonies.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Tweelingkusten kan de grond van een kolonie bij deze startwaarde niet aaneengesloten houden.
+[Village]
+Dorp
 [Free Cities]
 Vrije steden
 [4]

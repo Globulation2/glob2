@@ -8738,6 +8738,8 @@ Højderyg
 Tvillingekyster placerer to kolonier på hver ø: vælg 2, 4, 8 eller 16 kolonier.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Tvillingekyster kan ikke holde en kolonis jord i ét stykke med dette seed.
+[Village]
+Landsby
 [Free Cities]
 Frie byer
 [4]

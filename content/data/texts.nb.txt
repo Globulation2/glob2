@@ -8738,6 +8738,8 @@ Fjellrygg
 Tvillingkyster plasserer to kolonier på hver øy: velg 2, 4, 8 eller 16 kolonier.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Tvillingkyster klarer ikke å holde grunnen til en koloni i ett stykke med dette frøet.
+[Village]
+Landsby
 [Free Cities]
 Frie byer
 [4]

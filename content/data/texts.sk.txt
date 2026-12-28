@@ -8738,6 +8738,8 @@ Hrebeň
 Sesterské brehy umiestňujú na každý ostrov dve kolónie: zvoľte 2, 4, 8 alebo 16 kolónií.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 S týmto seedom Sesterské brehy nedokážu udržať územie kolónie vcelku.
+[Village]
+Dedina
 [Free Cities]
 Slobodné mestá
 [4]

@@ -2354,6 +2354,7 @@ TEST_SUITE("MapGeneratorRegistry")
         {
             r.seed = diameter == 26 ? 1 : 3;
             r.options["town-diameter"] = diameter;
+            r.options["landmark"] = 1; // market
             r.options["gates"] = 3; // six gates
             r.options["gate-width"] = 6;
             Game game(nullptr);
@@ -2402,6 +2403,77 @@ TEST_SUITE("MapGeneratorRegistry")
         r.wDec = 9;
         r.nbTeams = 16;
         REQUIRE(definition.validateRequest(r).empty());
+    }
+    TEST_CASE("Free Cities scales crowded fields and preserves its landmarks [map-generators]")
+    {
+        DefaultsFixture fixture;
+        MapGeneratorDefaultsTest::globalsInit();
+        D r;
+        r.setMethodDefaults(GeneratorRegistry::builtins().idOf("free-cities"));
+        r.wDec = r.hDec = 7;
+        r.nbTeams = 4;
+        r.seed = 711; // A large pond used to wash out part of the market.
+        r.options["landmark"] = 1;
+        r.options["pond-size"] = 125;
+        int lastFood = 0, lastWood = 0, lastStone = -1, lastFruit = -1;
+        for (int amount = 0; amount <= 200; amount += 25)
+        {
+            for (auto key : {"wheat-amount", "wood-amount", "fruit-amount", "stone-amount"})
+                r.options[key] = amount;
+            Game game(nullptr);
+            auto result = GenerationService().generate(game, r, true);
+            INFO(result.diagnostic());
+            REQUIRE(result);
+            int food = 0, wood = 0, stone = 0, fruit = 0;
+            for (int i = 0; i < 128 * 128; ++i)
+            {
+                const auto &resource = game.map.getResource(i);
+                if (resource.type == WHEAT) food += resource.amount;
+                if (resource.type == WOOD) wood += resource.amount;
+                if (resource.type == STONE) ++stone;
+                if (resource.type >= CHERRY && resource.type < CHERRY + 3) ++fruit;
+            }
+            CHECK(food > lastFood);
+            CHECK(wood > lastWood);
+            CHECK(stone > lastStone);
+            CHECK(fruit > lastFruit);
+            CHECK(food - wood == 4 * (72 - 36) * 5);
+            lastFood = food;
+            lastWood = wood;
+            lastStone = stone;
+            lastFruit = fruit;
+        }
+        int lastWater = 0;
+        for (int size : {75, 100, 125})
+        {
+            r.options["pond-size"] = size;
+            Game game(nullptr);
+            REQUIRE(GenerationService().generate(game, r, true));
+            int water = 0;
+            for (int i = 0; i < 128 * 128; ++i)
+                water += game.map.vertexTerrainAt(i) == WATER;
+            CHECK(water > lastWater);
+            lastWater = water;
+        }
+        for (int landmark = 1; landmark <= 3; ++landmark)
+        {
+            r.options["landmark"] = landmark;
+            Game game(nullptr);
+            REQUIRE(GenerationService().generate(game, r, true));
+            int paving = 0, ruins = 0;
+            for (int i = 0; i < 128 * 128; ++i)
+            {
+                auto v = game.map.vertexTerrainAt(i);
+                if (std::abs(i % 128 - 64) <= 4 && std::abs(i / 128 - 64) <= 4)
+                {
+                    paving += v == TRAIL;
+                    ruins += v == BOULDERS;
+                }
+            }
+            if (landmark == 1) CHECK(ruins == 0);
+            if (landmark == 2) CHECK(ruins > paving);
+            if (landmark == 3) CHECK(paving > ruins);
+        }
     }
     TEST_CASE("Stone Highlands ranks trails and reserves groves for occupied valleys [map-generators]")
     {

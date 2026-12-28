@@ -8738,6 +8738,8 @@ Gerinc
 Az Ikerpartok minden szigetre két kolóniát helyez: válassz 2, 4, 8 vagy 16 kolóniát.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Az Ikerpartok ezzel a kezdőértékkel nem tudja egyben tartani egy kolónia földjét.
+[Village]
+Falu
 [Free Cities]
 Szabad városok
 [4]

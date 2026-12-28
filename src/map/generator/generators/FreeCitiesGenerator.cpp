@@ -36,6 +36,7 @@ struct Gate
 struct Deposit
 {
 	int tile, type;
+	int stock = 0;
 };
 struct Layout
 {
@@ -71,7 +72,7 @@ std::vector<Point> sites(const Torus &t, int teams, GenerationContext &c, int &r
 	{
 		int y = (teams + x - 1) / x;
 		int span = std::min(t.w / x, t.h / y);
-		if (span > best)
+		if (span > best || (span == best && c.bounded("free-cities.axis", 2)))
 		{
 			best = span;
 			cols = x;
@@ -89,16 +90,35 @@ std::vector<Point> sites(const Torus &t, int teams, GenerationContext &c, int &r
 	// fields closer to a rival than to their owner.
 	const int jitter = std::min(15, (best - 64) / 4);
 	reach = std::min(47, best / 2 - jitter - 1);
+	// Slide whole rows or columns along the torus. Towns in a row keep
+	// their spacing. Different rows are separated on the other axis.
+	const bool horizontal = c.bounded("free-cities.stagger", 2);
+	const int span = horizontal ? t.w / cols : t.h / rows;
+	const int across = horizontal ? t.h / rows : t.w / cols;
+	// Some seeds trade independent jitter for a much deeper stagger.
+	// Keep at least one axis clear of the central landmark and its banks.
+	const int crossJitter = across >= 128 && c.bounded("free-cities.offset-rows", 2) ? 0 : jitter;
+	const int margin = best >= 96 ? 41 : 31;
+	// Rows just 64 tiles apart need aligned gaps between opposing fields.
+	const int limit = across == 64 ? 1
+					  : across / 2 - crossJitter >= 64 ? span / 3
+													  : std::max(0, span / 2 - jitter - margin);
+	std::vector<int> shifts(horizontal ? t.h : t.w);
+	auto offset = [&](int range) { return int(c.bounded("free-cities.offset-town", 2 * range + 1)) - range; };
 	for (auto &p : out)
 	{
-		p.x = t.x(p.x + int(c.bounded("free-cities.shift-x", 2 * jitter + 1)) - jitter);
-		p.y = t.y(p.y + int(c.bounded("free-cities.shift-y", 2 * jitter + 1)) - jitter);
+		int &shift = shifts[horizontal ? p.y : p.x];
+		if (!shift && limit)
+			shift = (1 + int(c.bounded("free-cities.shear", limit))) *
+					(c.bounded("free-cities.sign", 2) ? 1 : -1);
+		p.x = t.x(p.x + (horizontal ? shift + offset(jitter) : offset(crossJitter)));
+		p.y = t.y(p.y + (horizontal ? offset(crossJitter) : shift + offset(jitter)));
 	}
 	return out;
 }
 
 constexpr Point directions[] = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
-void town(Layout &L, Point p, const FreeCitiesOptions &o, int count, int facing, int cut, int shift)
+void town(Layout &L, Point p, const FreeCitiesOptions &o, int count, int facing, int cut, int shift, Point empty)
 {
 	const auto &t = L.t;
 	const int r = o.radius;
@@ -131,12 +151,12 @@ void town(Layout &L, Point p, const FreeCitiesOptions &o, int count, int facing,
 			for (int y = step - 3; y <= step + 3; ++y)
 				for (int x = step - 3; x <= step + 3; ++x)
 					L.terrain[at(sx * x, sy * y)] = GRASS;
-			if (sx < 0 && sy > 0)
+			if (sx == empty.x && sy == empty.y)
 				continue;
 			for (int y = step - 3; y < step + 3; ++y)
 				for (int x = step - 3; x < step + 3; ++x)
 					L.deposits.push_back(
-						{at(sx > 0 ? x : -x - 1, sy > 0 ? y : -y - 1), sx == sy ? WHEAT : WOOD});
+						{at(sx > 0 ? x : -x - 1, sy > 0 ? y : -y - 1), sx == -empty.x && sy == -empty.y ? WOOD : WHEAT});
 		}
 	for (int side = 0; side < 4; ++side)
 	{
@@ -184,16 +204,17 @@ void farm(Layout &L, Point p, Point n, const FreeCitiesOptions &o, int kind,
 	const int turn = int(c.bounded("free-cities.turn", 5)) - 2;
 	auto at = [&](int a, int b)
 	{ return L.t.at(p.x + a * n.x - b * n.y, p.y + a * n.y + b * n.x); };
-	const int length = 9 + c.bounded("free-cities.length", 6);
+	const double scale = spring ? o.pondSize / 100.0 : 1.;
+	const double length = (9 + c.bounded("free-cities.length", 6)) * scale;
 	const double width = (end - 28) * (.20 + .035 * c.bounded("free-cities.width", 5)) + 1;
-	for (int b = end < 40 ? 6 : -6; b <= 24; ++b)
+	for (int b = end < 40 ? 6 : -6; b <= (end < 40 ? 23 : 24); ++b)
 		for (int a = 28; a <= end; ++a)
 		{
 			int i = at(a, b);
 			// A curving spine, pinched at one end, with smaller inlets.
 			double v = double(b - side) / length;
 			double spine = mid + (end - 28) * (.18 * std::sin(v * 4 + turn) + v * .12 * turn);
-			double u = (a - spine) / width;
+			double u = (a - spine) / (width * scale);
 			double edge = noise.at(i % L.t.w, i / L.t.w) - .5;
 			double f = u * u + v * v + .35 * u * v + 1.48 * edge;
 			if (f < .98)
@@ -212,8 +233,8 @@ void farm(Layout &L, Point p, Point n, const FreeCitiesOptions &o, int kind,
 	// The inner bank faces the gate. Prefer the nearest lobes of the field,
 	// leaving the threshold and a full circuit of the walls clear.
 	std::vector<std::pair<int, int>> order;
-	for (int b = end < 40 ? 6 : 3; b <= 25; ++b)
-		for (int a = 27; a <= end; ++a)
+	for (int b = end < 40 ? 6 : 3; b <= (end < 40 ? 23 : 25); ++b)
+		for (int a = 27; a < end; ++a)
 		{
 			if (narrow && b >= 10 && b <= 15)
 				continue;
@@ -230,9 +251,25 @@ void farm(Layout &L, Point p, Point n, const FreeCitiesOptions &o, int kind,
 			int cost = da * da + db * db + int(110 * noise.at(x + 17, y - 9));
 			order.emplace_back(cost, i);
 		}
+	// On a narrow bank the pond may take the entire near field. Use
+	// the opposite shoulder, keeping the nine-wide lane and the small
+	// orchard/stone patch free. The same stock fits on fewer tiles.
+	const int wanted = 18 + scaledCount(30, food ? o.wheat : o.wood);
+	if (int(order.size()) < wanted)
+		for (int b = -23; b <= (end < 40 ? -6 : -10); ++b)
+			for (int a = 27; a < end; ++a)
+			{
+				if (b >= -18 && b <= -12)
+					continue;
+				int i = at(a + (n.x < 0 || n.y < 0), b + (n.y > 0 || n.x < 0));
+				int x = i % L.t.w, y = i / L.t.w;
+				order.emplace_back(10000 + b * b + int(110 * noise.at(x, y)), i);
+			}
 	std::sort(order.begin(), order.end());
-	int wanted = 18 + scaledCount(30, food ? o.wheat : o.wood);
-	for (int j = 0; j < std::min(wanted, int(order.size())); ++j)
+	const int count = std::min(wanted, int(order.size()));
+	// Match the mean stock of a normal deposit (one to four units).
+	const int stock = wanted * 5 / 2;
+	for (int j = 0; j < count; ++j)
 	{
 		int i = order[j].second;
 		// Keep crop tiles on a single terrain group including their four
@@ -240,7 +277,7 @@ void farm(Layout &L, Point p, Point n, const FreeCitiesOptions &o, int kind,
 		for (int y = 0; y <= 1; ++y)
 			for (int x = 0; x <= 1; ++x)
 				L.terrain[L.t.at(i % L.t.w + x, i / L.t.w + y)] = GRASS;
-		L.deposits.push_back({i, food ? WHEAT : WOOD});
+		L.deposits.push_back({i, food ? WHEAT : WOOD, stock / count + (j < stock % count)});
 	}
 	int size = scaledCount(food ? 8 : 6, food ? o.stone : o.fruit);
 	int fruit = CHERRY + c.bounded("free-cities.orchard", 3);
@@ -251,7 +288,9 @@ void farm(Layout &L, Point p, Point n, const FreeCitiesOptions &o, int kind,
 void countryside(Layout &L, const FreeCitiesOptions &o, GenerationContext &c)
 {
 	const auto &t = L.t;
-	const bool market = c.bounded("free-cities.green", 2);
+	const int landmark = o.landmark ? o.landmark : 1 + c.bounded("free-cities.green", 3);
+	const bool market = landmark == 1;
+	c.telemetry.measure("free-cities.landmark", landmark);
 	L.market = market;
 	c.telemetry.measure("free-cities.market", market);
 	// Keep remote patches apart by a full walking lane. Reserving the
@@ -267,10 +306,13 @@ void countryside(Layout &L, const FreeCitiesOptions &o, GenerationContext &c)
 		reserve(p, L.reach + 13);
 	Point centre{t.w / 2, t.h / 2};
 	reserve(centre, 24);
-	bool compact = false;
-	for (auto p : L.towns)
-		if (std::abs(t.offsetX(p.x, centre.x)) < 45 && std::abs(t.offsetY(p.y, centre.y)) < 45)
-			compact = true;
+	// A full village reaches 15 vertices from the centre. Allow a
+	// transition tile before the nearest farm (up to 25 across).
+	const bool compact = std::any_of(L.towns.begin(), L.towns.end(), [&](Point p)
+	{
+		int x = std::abs(t.offsetX(p.x, centre.x)), y = std::abs(t.offsetY(p.y, centre.y));
+		return std::max(x, y) < L.reach + 17 && std::min(x, y) <= 41;
+	});
 	const int spread = compact ? 3 : 7;
 	const int plaza = compact ? 1 : 4;
 	if (market)
@@ -290,6 +332,25 @@ void countryside(Layout &L, const FreeCitiesOptions &o, GenerationContext &c)
 									  CHERRY + k});
 			}
 		}
+	}
+	else if (landmark == 3)
+	{
+		// Abandoned village. Short paved lanes, offset foundations and
+		// crumbling corners leave crossings through the middle.
+		const int radius = compact ? 4 : 15;
+		for (int y = -radius; y <= radius; ++y)
+			for (int x = -radius; x <= radius; ++x)
+				if (std::abs(x) <= 1 || std::abs(y) <= 1)
+					L.terrain[t.at(centre.x + x, centre.y + y)] = TRAIL;
+		for (int sx : {-1, 1})
+			for (int sy : {-1, 1})
+			{
+				int edge = compact ? 4 : 9 + c.bounded("free-cities.houses", 6);
+				for (int y = compact ? 3 : 5; y <= edge; ++y)
+					for (int x = compact ? 3 : 5; x <= edge; ++x)
+						L.terrain[t.at(centre.x + sx * x, centre.y + sy * y)] =
+							(x >= edge - 1 || y >= edge - 1) && sx != sy ? BOULDERS : TRAIL;
+			}
 	}
 	else
 	{
@@ -372,9 +433,11 @@ Layout design(const GenerationRequest &r, GenerationContext &c)
 	c.telemetry.measure("free-cities.chamfer", cut);
 	c.telemetry.measure("free-cities.facing", facing);
 	PeriodicNoise banks(L.t.w, L.t.h, 5, c.stream("free-cities.banks"));
+	const Point empty{c.bounded("free-cities.kit", 2) ? 1 : -1,
+					  c.bounded("free-cities.kit", 2) ? 1 : -1};
 	for (auto p : L.towns)
 	{
-		town(L, p, o, count, facing, cut, shift);
+		town(L, p, o, count, facing, cut, shift, empty);
 		int angle = c.bounded("free-cities.water-side", 4);
 		for (int k = 0; k < 4; ++k)
 			farm(L, p, directions[(angle + k) % 4], o, k, banks, c);
@@ -413,7 +476,7 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 
 	c.stage = "free-cities fields";
 	int planted = 0;
-	for (auto [i, type] : L.deposits)
+	for (auto [i, type, stock] : L.deposits)
 	{
 		int x = t.remainderX(i), y = i / t.w;
 		if (!map.isResourceAllowed(x, y, type) || map.isResource(x, y))
@@ -421,6 +484,8 @@ bool generate(GenerationWorld &game, GenerationContext &c)
 		map.setResourceByIndex(x, y, type, 1);
 		if (L.inside[i] && (type == WHEAT || type == WOOD))
 			map.setResourceAmount(i, 5);
+		else if (stock)
+			map.setResourceAmount(i, stock);
 		++planted;
 	}
 	c.telemetry.measure("free-cities.requested", L.deposits.size());
@@ -461,6 +526,9 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 	}
 	if (ration != 72 * c.request.nbTeams || timber != 36 * c.request.nbTeams)
 		return "Incomplete opening ration.";
+	for (auto [i, type, stock] : L.deposits)
+		if (stock && (map.getResource(i).type != type || map.getResource(i).amount != stock))
+			return "An outer field lost its stock.";
 	if (L.market)
 	{
 		int fruit = 0;
@@ -557,7 +625,8 @@ std::string validateWorld(const GenerationWorld &game, const GenerationContext &
 } // namespace
 FreeCitiesOptions::FreeCitiesOptions(const GenerationRequest &r)
 	: radius(r.option("town-diameter") / 2), gates(r.option("gates") ? 3 + r.option("gates") : 0),
-	  width(r.option("gate-width")), wheat(r.option("wheat-amount")), wood(r.option("wood-amount")),
+	  width(r.option("gate-width")), pondSize(r.option("pond-size")),
+	  landmark(r.option("landmark")), wheat(r.option("wheat-amount")), wood(r.option("wood-amount")),
 	  stone(r.option("stone-amount")), fruit(r.option("fruit-amount"))
 {
 }
@@ -574,6 +643,10 @@ GeneratorDefinition freeCitiesDefinition()
 				 .withSearchValues({0, 1, 2, 3}),
 			 GeneratorControl{"gate-width", "Gate width", 4, 6, 1, 5, ControlGroup::Layout}
 				 .withSearchRange(4, 6),
+			 GeneratorControl{"pond-size", "Pond size", 75, 125, 25, 100, ControlGroup::Terrain}
+				 .withSearchRange(75, 125),
+			 GeneratorControl::choice("landmark", "Commons centre", {"Automatic", "market", "Ruins", "Village"}, 0)
+				 .withSearchValues({0, 1, 2, 3}),
 			 GeneratorControl::percentage("wheat-amount", "Wheat amount", 200),
 			 GeneratorControl::percentage("wood-amount", "Wood amount", 200),
 			 GeneratorControl::percentage("stone-amount", "Stone amount", 200),

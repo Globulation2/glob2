@@ -8738,6 +8738,8 @@ Sırt
 İkiz kıyılar her adaya iki koloni yerleştirir: 2, 4, 8 veya 16 koloni seçin.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 İkiz kıyılar bu tohumla bir koloninin toprağını tek parça tutamıyor.
+[Village]
+Köy
 [Free Cities]
 Özgür Şehirler
 [4]

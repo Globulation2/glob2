@@ -8738,6 +8738,8 @@ Punggung bukit
 Pantai kembar menempatkan dua koloni di setiap pulau: pilih 2, 4, 8, atau 16 koloni.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Pantai kembar tidak dapat menjaga tanah koloni tetap utuh pada benih ini.
+[Village]
+Desa
 [Free Cities]
 Kota Merdeka
 [4]

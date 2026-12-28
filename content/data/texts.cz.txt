@@ -8738,6 +8738,8 @@ Hřeben
 Sesterské břehy umisťují na každý ostrov dvě kolonie: zvolte 2, 4, 8 nebo 16 kolonií.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 S tímto semínkem Sesterské břehy nedokážou udržet území kolonie vcelku.
+[Village]
+Vesnice
 [Free Cities]
 Svobodná města
 [4]
