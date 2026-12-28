@@ -2150,6 +2150,12 @@ Maziwa ya ndani
 Umbo la kitalu
 [Random parameters]
 Vigezo bila mpangilio
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Chagua vigezo bila mpangilio
 [Start quality]

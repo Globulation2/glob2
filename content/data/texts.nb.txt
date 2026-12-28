@@ -2150,6 +2150,12 @@ Innlandssjøer
 Blokkform
 [Random parameters]
 Tilfeldige parametere
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Tilfeldiggjør parametere
 [Start quality]

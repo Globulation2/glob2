@@ -2182,6 +2182,12 @@ Insjöar
 Kvartersform
 [Random parameters]
 Slumpmässiga parametrar
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Slumpa parametrar
 [Start quality]

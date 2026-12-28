@@ -675,16 +675,16 @@ struct CustomGameSetupHarness
 			{"Alpha", request, -1, {"terrain:dry"}}};
 		LandscapePickerScreen first("Landscape", shown, 2);
 		LandscapePickerScreen second("Landscape", shown, 2);
-		REQUIRE(first.visible == std::vector<int>({1, 3, 2, 0}));
-		REQUIRE(first.visible == second.visible);
+		REQUIRE(first.gallery.visible == std::vector<int>({1, 3, 2, 0}));
+		REQUIRE(first.gallery.visible == second.gallery.visible);
 		REQUIRE(first.selection() == 2);
-		first.filters[0] = "dry";
-		first.rebuild();
-		REQUIRE(first.visible == std::vector<int>({3, 2, 0}));
+		first.gallery.filters[0] = "dry";
+		first.gallery.rebuild();
+		REQUIRE(first.gallery.visible == std::vector<int>({3, 2, 0}));
 		REQUIRE(first.selection() == 2);
-		first.filters[0].clear();
-		first.rebuild();
-		REQUIRE(first.visible == second.visible);
+		first.gallery.filters[0].clear();
+		first.gallery.rebuild();
+		REQUIRE(first.gallery.visible == second.gallery.visible);
 		if (display)
 		{
 			first.beginExecution(globalContainer->gfx);
@@ -728,11 +728,11 @@ struct CustomGameSetupHarness
 		LandscapePickerScreen opened("Landscape", shown, 0);
 		REQUIRE(opened.unavailableShown()); // Symmetric arena, the current one, is ruled out.
 		LandscapePickerScreen picker("Landscape", shown, 2);
-		REQUIRE(picker.visible.size() + picker.unavailable.size() == shown.size());
-		REQUIRE(picker.unavailable.size() == 2);
+		REQUIRE(picker.gallery.visible.size() + picker.gallery.unavailable.size() == shown.size());
+		REQUIRE(picker.gallery.unavailable.size() == 2);
 		REQUIRE(!picker.unavailableShown());
-		for (int i : picker.visible)
-			REQUIRE(picker.incompatible[std::size_t(i)].empty());
+		for (int i : picker.gallery.visible)
+			REQUIRE(picker.gallery.incompatible[std::size_t(i)].empty());
 		if (display)
 		{
 			// Rolls the compatible previews, opens the group and captures it with the grid above.
@@ -746,24 +746,24 @@ struct CustomGameSetupHarness
 				picker.paintFrame(SDL_GetTicks());
 			} while (picker.busy() || !picker.presentationSettled());
 			REQUIRE(picker.host().find("landscape/unavailable"));
-			REQUIRE(!picker.host().find("landscape/fix/" + std::to_string(picker.unavailable.front())));
+			REQUIRE(!picker.host().find("landscape/fix/" + std::to_string(picker.gallery.unavailable.front())));
 			globalContainer->gfx->printScreen(glob2test::artifactDirFromWorkingDirectory() + "/landscape-unavailable-closed.bmp");
 			globalContainer->gfx->nextFrame();
 			picker.setUnavailableShown(true);
 			picker.paintFrame(SDL_GetTicks());
-			picker.host().scrollIntoView("landscape/fix/" + std::to_string(picker.unavailable.back()));
+			picker.host().scrollIntoView("landscape/fix/" + std::to_string(picker.gallery.unavailable.back()));
 			picker.paintFrame(SDL_GetTicks());
-			REQUIRE(picker.host().find("landscape/fix/" + std::to_string(picker.unavailable.front())));
+			REQUIRE(picker.host().find("landscape/fix/" + std::to_string(picker.gallery.unavailable.front())));
 			globalContainer->gfx->printScreen(glob2test::artifactDirFromWorkingDirectory() + "/landscape-unavailable-open.bmp");
 			globalContainer->gfx->nextFrame();
 			picker.endExecute(LandscapePickerScreen::CANCEL);
 			picker.finishExecution();
 		}
 		int fixable = -1, unfixable = 0;
-		for (int i : picker.unavailable)
+		for (int i : picker.gallery.unavailable)
 		{
 			INFO(shown[std::size_t(i)].name);
-			REQUIRE(!picker.incompatible[std::size_t(i)].empty());
+			REQUIRE(!picker.gallery.incompatible[std::size_t(i)].empty());
 			if (!picker.settingsFix(i))
 				++unfixable;
 			else if (fixable < 0 && picker.settingsFix(i)->changes.size() == 1)
@@ -777,12 +777,12 @@ struct CustomGameSetupHarness
 		REQUIRE(picker.settingsFix(comb));
 		REQUIRE(picker.settingsFix(comb)->changes == std::vector<std::pair<std::string, int>>({{"width", 9}, {"height", 9}}));
 		const auto fix = *picker.settingsFix(fixable);
-		const std::size_t ruledOut = picker.unavailable.size();
+		const std::size_t ruledOut = picker.gallery.unavailable.size();
 		REQUIRE(!fix.label.empty());
 		picker.applySettingsFix(fixable);
 		REQUIRE(picker.selection() == fixable);
-		REQUIRE(std::find(picker.visible.begin(), picker.visible.end(), fixable) != picker.visible.end());
-		REQUIRE(picker.incompatible[std::size_t(fixable)].empty());
+		REQUIRE(std::find(picker.gallery.visible.begin(), picker.gallery.visible.end(), fixable) != picker.gallery.visible.end());
+		REQUIRE(picker.gallery.incompatible[std::size_t(fixable)].empty());
 		REQUIRE(picker.sharedTeams() == fix.changes.front().second);
 		std::cout << "PASS " << shown.size() - ruledOut << " of " << shown.size()
 				  << " landscapes fit 256 x 256 with 6 colonies; " << unfixable
@@ -914,8 +914,8 @@ struct CustomGameSetupHarness
 		MapThumbnail image;
 		image.loadFromMap(map);
 		{
-			std::lock_guard<std::mutex> lock(picker.previewer.mutex);
-			for (auto &slot : picker.previewer.slots)
+			std::lock_guard<std::mutex> lock(picker.gallery.previewer.mutex);
+			for (auto &slot : picker.gallery.previewer.slots)
 			{
 				slot.state = LandscapePreviewer::State::Ready;
 				slot.thumbnail = image;
@@ -925,11 +925,11 @@ struct CustomGameSetupHarness
 			}
 		}
 		const auto delivery = Clock::now();
-		picker.refresh();
+		picker.gallery.refresh();
 		picker.paintFrame(SDL_GetTicks());
 		std::cout << "BENCH delivery_ms " << elapsed(delivery) << "\n";
 		int uploaded = 0;
-		for (const auto &tile : picker.tiles)
+		for (const auto &tile : picker.gallery.tiles)
 			if (tile.widget && tile.widget->surface)
 				++uploaded;
 		std::cout << "BENCH initial_uploaded " << uploaded << " / " << entries.size() << "\n";
@@ -953,7 +953,7 @@ struct CustomGameSetupHarness
 			picker.paintFrame(SDL_GetTicks());
 			frames.push_back(elapsed(frame));
 			if (verify)
-				for (const auto &tile : picker.tiles)
+				for (const auto &tile : picker.gallery.tiles)
 					if (tile.widget)
 						REQUIRE((!tile.widget->transitioning && !tile.widget->transitionPending));
 			if (step == 20)
@@ -993,6 +993,70 @@ struct CustomGameSetupHarness
 				CHECK(button.x + button.w <= pane.x + pane.w);
 			}
 		}
+		screen.endExecute(0);
+		screen.finishExecution();
+	}
+
+	// A window wide enough shows the landscapes in the Map tab itself. Selecting a card there
+	// plays the map it shows, the cards follow the size set beside the preview, and edits kept
+	// on the Customize page reach the selected card.
+	static void embeddedGallery()
+	{
+		GAGGUI::ScreenStack screens(*globalContainer->gfx);
+		CustomGameScreen screen(screens);
+		screen.beginExecution(globalContainer->gfx);
+		screen.setMapMode(true);
+		auto pump = [&](const std::function<bool()> &done)
+		{
+			const Uint32 started = SDL_GetTicks();
+			while (!done() && SDL_GetTicks() - started < 120000)
+			{
+				screen.onTimer(SDL_GetTicks());
+				screen.paintFrame(SDL_GetTicks());
+				SDL_Delay(5);
+			}
+			return done();
+		};
+		screen.paintFrame(SDL_GetTicks());
+		REQUIRE((screen.gallery && screen.host().find("landscape/grid") && !screen.host().find("generator/landscape")));
+		REQUIRE((screen.host().find("generator/width") && screen.host().find("generator/height") &&
+				 screen.host().find("generator/colonies") && screen.host().find("map/customize")));
+		REQUIRE(screen.galleryMethods[std::size_t(screen.gallery->selection())] == screen.setup.generator.method);
+		const int river = int(std::find(screen.galleryMethods.begin(), screen.galleryMethods.end(), int(MapGenerationDescriptor::eRIVER)) -
+							  screen.galleryMethods.begin());
+		REQUIRE(river < int(screen.galleryMethods.size()));
+		const int isles = int(std::find(screen.galleryMethods.begin(), screen.galleryMethods.end(), int(MapGenerationDescriptor::eISLES)) -
+							  screen.galleryMethods.begin());
+		const int target = screen.setup.generator.method == MapGenerationDescriptor::eRIVER ? isles : river;
+		const int method = screen.galleryMethods[std::size_t(target)];
+		screen.gallery->select(target);
+		REQUIRE(pump([&] { return screen.setup.generator.method == method; }));
+		// The lobby rolls the seed the card showed.
+		REQUIRE((screen.chosenSeed && screen.chosenSeed == screen.gallery->chosenSeed()));
+		REQUIRE(pump([&] { return screen.validMap; }));
+		// A landscape chosen some other way moves the gallery's selection instead of being undone.
+		const int other = target == river ? isles : river;
+		screen.applyLandscape(screen.galleryMethods[std::size_t(other)], std::nullopt);
+		REQUIRE(pump([&] { return screen.gallery->selection() == other; }));
+		REQUIRE(screen.setup.generator.method == screen.galleryMethods[std::size_t(other)]);
+		// Size set beside the preview reaches the cards.
+		screen.takeSharedSettings(screen.setup.generator.wDec, screen.setup.generator.hDec - 1, screen.setup.capacity);
+		REQUIRE(pump([&] { return screen.gallery->sharedHDec() == screen.setup.generator.hDec; }));
+		REQUIRE(screen.setup.generator.method == screen.galleryMethods[std::size_t(other)]);
+		// Customize: the gallery gives way to the page, and kept edits rebuild the cards.
+		screen.customize();
+		screen.paintFrame(SDL_GetTicks());
+		REQUIRE((screen.customizeOpen() && !screen.host().find("landscape/grid") && screen.host().find("customize/done")));
+		const auto &control = GenerationRequest::controls(screen.setup.generator.method).front();
+		control.set(screen.setup.generator, control.get(screen.setup.generator) == control.maximum ? control.minimum : control.maximum);
+		screen.parameterChanged();
+		const auto edited = screen.setup.generator.options;
+		screen.finishCustomize(true);
+		screen.paintFrame(SDL_GetTicks());
+		REQUIRE((screen.gallery && screen.setup.generator.options == edited));
+		REQUIRE(screen.gallery->entry(screen.gallery->selection()).request.options == edited);
+		screen.onTimer(SDL_GetTicks() + 1000);
+		REQUIRE(screen.setup.generator.options == edited);
 		screen.endExecute(0);
 		screen.finishExecution();
 	}
@@ -1594,12 +1658,13 @@ struct CustomGameSetupHarness
     screen.invalidatePreview();
     screen.selectTab(0);
     capture("random-controls-640");
-    screen.expanded[0] = screen.expanded[1] = screen.expanded[2] = true;
-    screen.invalidate();
-    paint();
-    scrollTo("lobby/map", 180);
+    // The landscape's own parameters live on the Customize page: the three choices every match
+    // needs (landscape, size, colonies) are all the Map tab asks for.
+    REQUIRE((has("generator/width") && has("generator/height") && has("generator/colonies") &&
+           has("map/customize") && !has("generator/water") && !has("generator/reset")));
+    clickControl("map/customize");
+    REQUIRE((screen.customizeOpen() && has("generator/water") && has("customize/done") && !has("tab/0")));
     capture("generator-expanded");
-    scrollTo("lobby/map", 0);
     // Preview appears from the timer, without a Generate control or click.
     REQUIRE(!has("map/generate"));
     screen.onTimer(screen.previewDue - 1);
@@ -1680,17 +1745,10 @@ struct CustomGameSetupHarness
       paint();
       auto *reset = node("generator/reset");
       REQUIRE(!reset->enabled());
-      // Reset to defaults sits at the top of the column, right under the landscape chooser,
-      // with Random parameters beside it (FEEDBACK 2026-09-14).
-      auto *landscape = node("generator/landscape");
+      // Reset to defaults and Random parameters sit side by side (FEEDBACK 2026-09-14), in the
+      // Customize page's action row under every parameter they act on.
       auto *random = node("generator/random");
-      REQUIRE((reset->bounds.y > landscape->bounds.y && reset->bounds.y < landscape->bounds.y + 80 &&
-             random->bounds.y == reset->bounds.y && random->bounds.x > reset->bounds.x && random->enabled()));
-      host.root()->visit([&](GAGGUI::ui::Node &n) {
-        if (n.key.rfind("generator/", 0) == 0 && n.key != "generator/landscape" &&
-            n.key != "generator/reset" && n.key != "generator/random")
-          REQUIRE(n.bounds.y >= reset->bounds.y);
-      });
+      REQUIRE((random->bounds.y == reset->bounds.y && random->bounds.x > reset->bounds.x && random->enabled()));
       preview();
       REQUIRE(screen.validMap);
       capture("reset-640");
@@ -1823,7 +1881,6 @@ struct CustomGameSetupHarness
     // Switches are checkboxes: a click, or Space or Return on the focused row, flips one, and
     // either edit invalidates the preview like any other generator control.
     landscape(GeneratorRegistry::builtins().idOf("fjord-continent"));
-    screen.expanded[0] = screen.expanded[1] = screen.expanded[2] = true;
     preview();
     REQUIRE(screen.validMap);
     {
@@ -1853,6 +1910,22 @@ struct CustomGameSetupHarness
     landscape(MapGenerationDescriptor::eRIVER);
 
     screen.selectTab(0);
+    // Cancel puts back the parameters the page opened with; Done keeps the edits.
+    {
+      const auto kept = screen.setup.generator.options;
+      screen.finishCustomize(true);
+      paint();
+      REQUIRE((!screen.customizeOpen() && has("tab/0") && screen.setup.generator.options == kept));
+      clickControl("map/customize");
+      const auto revision = screen.setup.mapRevision;
+      host.focus("generator/water", true);
+      keyEvent(SDLK_RIGHT);
+      REQUIRE((screen.setup.generator.options != kept && screen.setup.mapRevision != revision));
+      clickControl("customize/cancel");
+      REQUIRE((!screen.customizeOpen() && screen.setup.generator.options == kept && screen.previewPending));
+      preview();
+      REQUIRE(screen.validMap);
+    }
     capture("map-1000");
     // Rectangular terrain and markers must use the same cropped preview area.
     for (auto dimensions : {std::pair{9, 7}, std::pair{7, 9}, std::pair{9, 6}, std::pair{6, 9}}) {
@@ -1954,7 +2027,8 @@ struct CustomGameSetupHarness
       screen.setup.setCapacity(4);
       screen.invalidatePreview();
       paint();
-      REQUIRE(has("generator/landscape"));
+      // Wide layouts show the gallery in the tab; narrower ones a card that opens it as a sheet.
+      REQUIRE(has("generator/landscape") != has("landscape/choice"));
       const auto entries = screen.landscapeEntries();
       REQUIRE(entries.size() == GeneratorRegistry::builtins().methods(false).size());
       for (const auto &[method, request] : entries)
@@ -1969,25 +2043,25 @@ struct CustomGameSetupHarness
       picker.beginExecution(globalContainer->gfx);
       auto &pickerHost = picker.host();
       auto pickerPaint = [&] { picker.paintFrame(SDL_GetTicks()); };
-      REQUIRE((picker.previewer.threadCount() == 2 && picker.busy()));
+      REQUIRE((picker.gallery.previewer.threadCount() == 2 && picker.busy()));
       pickerPaint(); // placeholders while every tile is still pending
       REQUIRE(!pickerHost.find("landscape/sort"));
       globalContainer->gfx->printScreen(output + "/landscape-picker-pending.bmp");
       // Cards in view roll first, and scrolling the grid moves that eligible set with it.
-      picker.updatePreviewPriority();
-      REQUIRE((!picker.viewportSlots.empty() && picker.priorityOrder.size() == shown.size()));
-      REQUIRE(std::find(picker.viewportSlots.begin(), picker.viewportSlots.end(),
-                       picker.priorityOrder.front()) != picker.viewportSlots.end());
+      picker.gallery.updatePreviewPriority();
+      REQUIRE((!picker.gallery.viewportSlots.empty() && picker.gallery.priorityOrder.size() == shown.size()));
+      REQUIRE(std::find(picker.gallery.viewportSlots.begin(), picker.gallery.viewportSlots.end(),
+                       picker.gallery.priorityOrder.front()) != picker.gallery.viewportSlots.end());
       {
         auto *grid = pickerHost.find("landscape/grid");
         REQUIRE((grid && grid->scrollMaximum() > 0));
-        const auto initial = picker.viewportSlots;
+        const auto initial = picker.gallery.viewportSlots;
         grid->scrollBy(grid->scrollMaximum(), pickerHost);
         pickerPaint();
-        picker.updatePreviewPriority();
-        REQUIRE(picker.viewportSlots != initial);
-        REQUIRE(std::find(picker.viewportSlots.begin(), picker.viewportSlots.end(),
-                         picker.priorityOrder.front()) != picker.viewportSlots.end());
+        picker.gallery.updatePreviewPriority();
+        REQUIRE(picker.gallery.viewportSlots != initial);
+        REQUIRE(std::find(picker.gallery.viewportSlots.begin(), picker.gallery.viewportSlots.end(),
+                         picker.gallery.priorityOrder.front()) != picker.gallery.viewportSlots.end());
         grid->scrollBy(-grid->scrollOffset(), pickerHost);
         pickerPaint();
       }
@@ -2000,7 +2074,7 @@ struct CustomGameSetupHarness
         }
         picker.onTimer(SDL_GetTicks());
         pickerPaint();
-        for (auto &tile : picker.tiles) {
+        for (auto &tile : picker.gallery.tiles) {
           if (tile.widget && tile.widget->transitioning) {
             tile.widget->transitionPending = false;
             tile.widget->transitionStarted = SDL_GetTicks() - MapPreview::TransitionDurationMs - 1;
@@ -2054,10 +2128,10 @@ struct CustomGameSetupHarness
       globalContainer->gfx->printScreen(output + "/landscape-picker.bmp");
       auto seedsShown = [&] {
         std::vector<std::uint32_t> seeds;
-        for (const auto &tile : picker.tiles) {
-            const auto slot = std::size_t(&tile - picker.tiles.data());
+        for (const auto &tile : picker.gallery.tiles) {
+            const auto slot = std::size_t(&tile - picker.gallery.tiles.data());
             INFO("landscape=" << shown[slot].name << " slot=" << slot
-                 << " rootSeed=" << picker.previewer.seeds[slot]
+                 << " rootSeed=" << picker.gallery.previewer.seeds[slot]
                  << " state=" << int(tile.preview.state) << " size=" << tile.preview.width
                  << "x" << tile.preview.height << " colonies=" << tile.preview.starts.size()
                  << " diagnostic=" << tile.preview.detail);
@@ -2077,7 +2151,7 @@ struct CustomGameSetupHarness
       REQUIRE((picker.selection() == other && picker.returnCode == 0));
       // Swipes starting on a preview scroll the list without panning or selecting.
       {
-        auto *widget = picker.tiles[other].widget;
+        auto *widget = picker.gallery.tiles[other].widget;
         REQUIRE(widget);
         pickerHost.scrollIntoView("landscape/" + std::to_string(other));
         pickerPaint();
@@ -2139,14 +2213,14 @@ struct CustomGameSetupHarness
       }
       // Keyboard navigation follows the displayed sort/filter order, not the
       // registry identity of a landscape.
-      const auto position = std::find(picker.visible.begin(), picker.visible.end(), other);
-      REQUIRE(position != picker.visible.end());
-      const int left = std::max(0, int(position - picker.visible.begin()) - 1);
+      const auto position = std::find(picker.gallery.visible.begin(), picker.gallery.visible.end(), other);
+      REQUIRE(position != picker.gallery.visible.end());
+      const int left = std::max(0, int(position - picker.gallery.visible.begin()) - 1);
       pickerKey(SDLK_LEFT);
-      REQUIRE(picker.selection() == picker.visible[left]);
+      REQUIRE(picker.selection() == picker.gallery.visible[left]);
       pickerKey(SDLK_DOWN);
-      REQUIRE(picker.selection() == picker.visible[
-          std::min(int(picker.visible.size()) - 1, left + picker.columns)]);
+      REQUIRE(picker.selection() == picker.gallery.visible[
+          std::min(int(picker.gallery.visible.size()) - 1, left + picker.gallery.columns)]);
       pickerKey(SDLK_ESCAPE);
       REQUIRE(picker.returnCode == LandscapePickerScreen::CANCEL);
       // Escape ended the execution; keep driving the same picker for the remaining checks.
@@ -2173,7 +2247,7 @@ struct CustomGameSetupHarness
       {
         bool anyDiffer = false;
         for (size_t i = 0; i < shown.size(); ++i) {
-          const GenerationRequest rolled = picker.previewer.request(i);
+          const GenerationRequest rolled = picker.gallery.previewer.request(i);
           REQUIRE((rolled.method == shown[i].request.method && rolled.nbTeams == 4 &&
                  rolled.wDec == 8 && rolled.hDec == 8));
           REQUIRE(validateGenerationRequest(rolled, GeneratorRegistry::builtins().at(rolled.method))
@@ -2196,7 +2270,7 @@ struct CustomGameSetupHarness
       settle();
       seedsShown();
       for (size_t i = 0; i < shown.size(); ++i) {
-        const GenerationRequest rolled = picker.previewer.request(i);
+        const GenerationRequest rolled = picker.gallery.previewer.request(i);
         GenerationRequest expected;
         expected.setMethodDefaults(shown[i].request.method);
         REQUIRE((rolled.options == expected.options && rolled.nbTeams == 4 && rolled.wDec == 8 &&
@@ -2245,7 +2319,7 @@ struct CustomGameSetupHarness
       globalContainer->gfx->printScreen(output + "/landscape-picker-selected.bmp");
       // The lobby then rolls the very seed the picker showed: same starts, same map header.
       const auto seed = *picker.chosenSeed();
-      const auto starts = picker.tiles[other].preview.starts;
+      const auto starts = picker.gallery.tiles[other].preview.starts;
       // As the lobby's Use does: the parameters travel with the seed. Without them the lobby
       // would keep the random draw it was handed above and roll a different map.
       const GenerationRequest request = picker.chosenRequest();
@@ -2285,7 +2359,7 @@ struct CustomGameSetupHarness
       preview();
       REQUIRE(screen.validMap);
       std::cout << "PASS landscape picker: " << shown.size() << " previews on "
-                << picker.previewer.threadCount()
+                << picker.gallery.previewer.threadCount()
                 << " threads, selection, regeneration and the shown map played\n";
     }
     {
@@ -2930,6 +3004,13 @@ TEST_SUITE("CustomGameSetup")
 		options.height = 600;
 		glob2test::HeadlessGlobals globals(options);
 		CustomGameSetupHarness::translatedMapModesFit();
+	}
+	TEST_CASE("the Map tab's landscape gallery plays the selected card and follows the lobby [display:1000x700][writes-preferences]" *
+			  glob2test::needs({"generators"}))
+	{
+		auto options = setupOptions(true, true);
+		glob2test::HeadlessGlobals globals(options);
+		CustomGameSetupHarness::embeddedGallery();
 	}
     TEST_CASE("the players tab mentions Custom AIs only when the build offers them")
     {

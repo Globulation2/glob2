@@ -2,7 +2,7 @@ const {waitForMainMenu}=require('./main-menu');
 const {test,expect} = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
-const {gameURL,clickMainMenu,clickControl} = require('./main-menu');
+const {gameURL,clickMainMenu,clickControl,control} = require('./main-menu');
 const {openRuntimeHost} = require('./runtime-host');
 const screen=(page,name)=>name==='MainMenuScreen' ? waitForMainMenu(page) : expect.poll(()=>page.evaluate(()=>glob2Diagnostics.snapshot().screen)).toContain(name);
 for (const variant of ['threaded','serial']) {
@@ -22,12 +22,11 @@ test(`${variant} runtime executes shared compute, gradients and save lifecycle t
   expect(await page.evaluate(()=>glob2Diagnostics.snapshot().executionMode)).toBe(variant);
   await clickMainMenu(page,'custom'); await screen(page,'CustomGameScreen');
   await clickControl(page,'map/mode/1');
-  await clickControl(page,'generator/landscape'); await screen(page,'LandscapePickerScreen');
+  // The Map tab's landscape gallery rolls its previews on the same workers the sheet uses.
+  await control(page,'map/customize');
   if (variant==='threaded')
     await expect.poll(()=>page.evaluate(()=>glob2Diagnostics.snapshot().workerCount)).toBeGreaterThan(0);
   else expect(await page.evaluate(()=>glob2Diagnostics.snapshot().workerCount)).toBe(0);
-  await page.locator('#canvas').press('Escape',{delay:80});
-  await screen(page,'CustomGameScreen');
   // The shared harness proves overlapping execution and distinct thread IDs.
   await openRuntimeHost(page, `<canvas id="canvas"></canvas><script>
       var Module={noInitialRun:true,canvas:document.querySelector('canvas'),

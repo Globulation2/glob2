@@ -2182,6 +2182,12 @@ Hồ nội địa
 Hình dạng khu phố
 [Random parameters]
 Tham số ngẫu nhiên
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Chọn tham số ngẫu nhiên
 [Start quality]

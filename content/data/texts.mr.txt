@@ -2150,6 +2150,12 @@ Globulation 2 कर्सर दाखवा.
 खंडाचा आकार
 [Random parameters]
 यादृच्छिक पॅरामीटर्स
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 पॅरामीटर्स यादृच्छिक करा
 [Start quality]

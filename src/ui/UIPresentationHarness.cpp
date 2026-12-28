@@ -114,6 +114,12 @@ std::vector<Fixture> fixtures()
 		 }},
 		{"settings", [](GAGGUI::ScreenStack &) { return std::make_unique<SettingsScreen>(); }},
 		{"custom-game", [](GAGGUI::ScreenStack &s) { return std::make_unique<CustomGameScreen>(s); }},
+		{"custom-game-customize", [](GAGGUI::ScreenStack &s)
+		 {
+			 auto lobby = std::make_unique<CustomGameScreen>(s);
+			 lobby->customize();
+			 return lobby;
+		 }},
 		{"custom-game-players", [](GAGGUI::ScreenStack &s)
 		 {
 			 auto lobby = std::make_unique<CustomGameScreen>(s);

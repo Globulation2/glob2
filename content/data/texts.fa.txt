@@ -2182,6 +2182,12 @@ OpenGL در این نسخه موجود نیست.
 شکل بلوک‌ها
 [Random parameters]
 پارامترهای تصادفی
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 تصادفی‌سازی پارامترها
 [Start quality]

@@ -2174,6 +2174,12 @@ Mga lawa sa loob ng lupain
 Hugis ng bloke
 [Random parameters]
 Mga random na parameter
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 I-randomize ang mga parameter
 [Start quality]

@@ -2182,6 +2182,12 @@ Enlandaj lagoj
 Formo de kvartaloj
 [Random parameters]
 Hazardaj parametroj
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Hazardigi parametrojn
 [Start quality]

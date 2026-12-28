@@ -2182,6 +2182,12 @@ AI 策略與對抗
 街區形狀
 [Random parameters]
 隨機參數
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 隨機選取參數
 [Start quality]

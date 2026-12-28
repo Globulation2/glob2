@@ -402,10 +402,20 @@ test('landscape picker and start-quality details return to the retained custom s
   await page.goto(gameURL()); await screen(page,'MainMenuScreen');
   await clickMainMenu(page,'custom'); await screen(page,'CustomGameScreen');
   await clickControl(page,'map/mode/1'); // Random map.
+  // A wide window lists the landscapes in the Map tab; a narrow one opens them as a sheet.
+  const wide=page.viewportSize();
+  await page.setViewportSize({width:640,height:wide.height});
   await clickControl(page,'generator/landscape'); await screen(page,'LandscapePickerScreen');
   await page.screenshot({path:info.outputPath('landscape-picker.png')});
   await page.locator('#canvas').press('Escape',{delay:80});
   await screen(page,'CustomGameScreen');
+  await page.setViewportSize(wide);
+  await control(page,'map/customize');
+  // The landscape's own parameters are a page of the lobby that Escape leaves.
+  await clickControl(page,'map/customize'); await control(page,'customize/done');
+  await page.screenshot({path:info.outputPath('customize.png')});
+  await page.locator('#canvas').press('Escape',{delay:80});
+  await control(page,'map/customize');
   // The info button appears once the preview has finished generating.
   await clickControl(page,'quality/info',{timeout:60000});
   await screen(page,'StartQualityScreen');

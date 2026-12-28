@@ -110,7 +110,11 @@ custom_game: tabs Map (tab/0), Players & Teams (tab/1), Game Rules (tab/2); star
   matches. Setting up a game against computer opponents:
   - Map tab: map/mode/1 (Random map), then generator/width and generator/height
     (for example select "128") and generator/colonies (select "2" for 2 colonies).
-    generator/landscape opens landscape_picker (below).
+    The landscapes are listed right there: landscape/choice (ui_act select {"value":
+    "Fjord continent"}) picks one, and the preview then shows its map. A narrow window
+    has generator/landscape instead, which opens landscape_picker (below). map/customize
+    opens the landscape's own parameters (generator/<id>, generator/reset,
+    generator/random); customize/done keeps them and customize/cancel puts them back.
   - Players & Teams tab: colony/N/controller (You or AI) and colony/N/ai, the
     AI and its strength; players/ai sets every computer colony at once. Colony
     colours are named once the map preview exists.

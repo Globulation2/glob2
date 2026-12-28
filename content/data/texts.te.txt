@@ -2150,6 +2150,12 @@ Globulation 2 కర్సర్‌ను ప్రదర్శించండ�
 బ్లాక్ ఆకారం
 [Random parameters]
 యాదృచ్ఛిక పారామితులు
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 పారామితులను యాదృచ్ఛికీకరించండి
 [Start quality]

@@ -2182,6 +2182,12 @@ OpenGL غير متوفر في هذا الإصدار.
 شكل الكتل
 [Random parameters]
 معلمات عشوائية
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 اختر معلمات عشوائية
 [Start quality]

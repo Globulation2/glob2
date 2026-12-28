@@ -2182,6 +2182,12 @@ Indsøer
 Karréform
 [Random parameters]
 Tilfældige parametre
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Vælg tilfældige parametre
 [Start quality]

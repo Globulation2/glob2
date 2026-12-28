@@ -2174,6 +2174,12 @@ Tasik pedalaman
 Bentuk blok
 [Random parameters]
 Parameter rawak
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Rawakkan parameter
 [Start quality]

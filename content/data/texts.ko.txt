@@ -2182,6 +2182,12 @@ Globulation 2 커서를 표시합니다.
 블록 모양
 [Random parameters]
 무작위 매개변수
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 매개변수 무작위화
 [Start quality]

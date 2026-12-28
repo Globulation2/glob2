@@ -2150,6 +2150,12 @@ Globulation 2 کا کرسر دکھائیں۔
 قطعے کی شکل
 [Random parameters]
 اتفاقی پیرامیٹرز
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 پیرامیٹرز اتفاقی بنائیں
 [Start quality]

@@ -2182,6 +2182,12 @@ Belső tavak
 Háztömbök alakja
 [Random parameters]
 Véletlen paraméterek
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Paraméterek véletlenszerűen
 [Start quality]

@@ -185,10 +185,14 @@ async function match(page) {
   try {
     await clickMainMenu(page,'custom');
     // Keep the renderer fixture independent of the lobby's default landscape.
+    // A narrow window opens the landscapes as a sheet, whose Use returns exactly the map shown.
+    const wide=page.viewportSize();
+    await page.setViewportSize({width:640,height:wide.height});
     await clickControl(page,'generator/landscape');await screen(page,'LandscapePickerScreen');
     await clickByLabel(page,/^landscape\/\d+$/,'Fingerprint');
     await clickControl(page,'landscape/use',{timeout:60000});
     await screen(page,'CustomGameScreen');
+    await page.setViewportSize(wide);
     await clickControl(page,'generator/colonies');await clickByLabel(page,/popup/,'2');
     for(const dimension of ['width','height']) {
       await clickControl(page,'generator/'+dimension);await clickByLabel(page,/popup/,'128');

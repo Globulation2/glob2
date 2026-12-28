@@ -2182,6 +2182,12 @@ Lagos interiores
 Forma dos quarteirões
 [Random parameters]
 Parâmetros aleatórios
+[Customize]
+
+[Repeat map]
+
+[Repeating tiles the map shown side by side and keeps this roll.]
+
 [Randomize parameters]
 Sortear parâmetros
 [Start quality]

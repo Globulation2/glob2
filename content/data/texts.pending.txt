@@ -80,3 +80,6 @@
 [settings Test crash report]
 [settings The game closes now, as it would after a crash. When it starts again, it offers the crash report.]
 [settings Close the game]
+[Customize]
+[Repeat map]
+[Repeating tiles the map shown side by side and keeps this roll.]
