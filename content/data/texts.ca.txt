@@ -8738,3 +8738,11 @@ Cresta
 Costes bessones posa dues colònies a cada illa: tria 2, 4, 8 o 16 colònies.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Costes bessones no pot mantenir el terreny d'una colònia d'una sola peça amb aquesta llavor.
+[Free Cities]
+Ciutats lliures
+[4]
+4
+[5]
+5
+[6]
+6

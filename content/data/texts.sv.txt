@@ -8738,3 +8738,11 @@ Vik
 Tvillingkuster placerar två kolonier på varje ö: välj 2, 4, 8 eller 16 kolonier.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Tvillingkuster kan inte hålla en kolonis mark i ett stycke med det här fröet.
+[Free Cities]
+Fria städer
+[4]
+4
+[5]
+5
+[6]
+6

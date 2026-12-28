@@ -8738,3 +8738,11 @@ Sống núi
 Bờ biển song sinh đặt hai thuộc địa trên mỗi đảo: hãy chọn 2, 4, 8 hoặc 16 thuộc địa.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Bờ biển song sinh không thể giữ đất của một thuộc địa liền một khối với hạt giống này.
+[Free Cities]
+Thành phố tự do
+[4]
+4
+[5]
+5
+[6]
+6

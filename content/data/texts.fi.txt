@@ -8738,3 +8738,11 @@ Harjanne
 Kaksoisrannat sijoittaa kaksi siirtokuntaa kullekin saarelle: valitse 2, 4, 8 tai 16 siirtokuntaa.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Kaksoisrannat ei pysty pitämään siirtokunnan maata yhtenäisenä tällä siemenellä.
+[Free Cities]
+Vapaat kaupungit
+[4]
+4
+[5]
+5
+[6]
+6

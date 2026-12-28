@@ -8738,3 +8738,11 @@ Mwinuko wa miamba
 Fukwe pacha huweka makazi mawili kwenye kila kisiwa: chagua makazi 2, 4, 8 au 16.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Fukwe pacha haiwezi kuweka ardhi ya makazi ikiwa kipande kimoja kwa mbegu hii.
+[Free Cities]
+Miji Huru
+[4]
+4
+[5]
+5
+[6]
+6

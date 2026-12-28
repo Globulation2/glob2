@@ -8738,3 +8738,11 @@ Cresta
 Costas gemelas coloca dos colonias en cada isla: elige 2, 4, 8 o 16 colonias.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Costas gemelas no puede mantener el terreno de una colonia en una sola pieza con esta semilla.
+[Free Cities]
+Ciudades libres
+[4]
+4
+[5]
+5
+[6]
+6

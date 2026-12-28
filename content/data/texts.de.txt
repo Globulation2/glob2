@@ -8738,3 +8738,11 @@ Grat
 Zwillingsküsten setzt zwei Kolonien auf jede Insel: Wählen Sie 2, 4, 8 oder 16 Kolonien.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Zwillingsküsten kann den Boden einer Kolonie bei diesem Startwert nicht zusammenhängend halten.
+[Free Cities]
+Freie Städte
+[4]
+4
+[5]
+5
+[6]
+6

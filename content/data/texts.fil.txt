@@ -8738,3 +8738,11 @@ Tagaytay
 Naglalagay ang Kambal na Baybayin ng dalawang kolonya sa bawat isla: pumili ng 2, 4, 8 o 16 na kolonya.
 [Twin Shores cannot keep a colony's ground in one piece on this seed.]
 Hindi mapanatiling buo ng Kambal na Baybayin ang lupa ng isang kolonya gamit ang seed na ito.
+[Free Cities]
+Mga Malayang Lungsod
+[4]
+4
+[5]
+5
+[6]
+6

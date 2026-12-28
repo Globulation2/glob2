@@ -42,6 +42,7 @@ guide is warranted.
 | [Fingerprint](fingerprint.md) | `fingerprint` | 26 |
 | [Fjord continent](fjord-continent.md) | `fjord-continent` | 12 |
 | [Forts](forts.md) | `forts` | 35 |
+| [Free Cities](free-cities.md) | `free-cities` | 74 |
 | [Hedgerow Country](hedgerow-country.md) | `hedgerow-country` | 38 |
 | [Hidden Oasis](hidden-oasis.md) | `hidden-oasis` | 57 |
 | [Hilbert River](fractal-maps.md) | `hilbert-river` | 50 |
